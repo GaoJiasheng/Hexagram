@@ -2,6 +2,7 @@
 // 详注 · 本机 Codex CLI 起草与核查(docs/xiangzhu-spec.md §4)。标准与 notes-wf.js 的 DRAFT / VERIFY 相同,只是由 `codex exec` 完成。
 //   node scripts/desk/notes-codex.mjs <corpus>/<slug> [--units u001,u002] [--concurrency 4] [--force]           起草 → out/uNNN.json
 //   node scripts/desk/notes-codex.mjs <corpus>/<slug> --verify [--units …] [--concurrency 4] [--force]           核查:每单元另起一次会话,就地改 out/uNNN.json
+//   补密度:备料时 notes-prep.mjs <书> --topup,这里自动认(args.json 里 topup: true)——只让 Codex 补新条,已有的原样保留
 //   (旧写法 `<书桌书 id>`,如 zhuangzi,仍认:工作目录是 scripts/.desk-notes/<书 id>/)
 // 读 <工作目录>/args.json 与 in/<单元>.json(由 notes-prep.mjs 产出),之后 notes-apply.mjs 合并。
 // 核查:改前的文件留作 out/uNNN.draft.json;核后文件不是合法 JSON、或条数比改前少了两成以上,就还原成改前那份并标出该单元。
@@ -62,6 +63,67 @@ ${SPEC}
 - 原文 o 一个字不能改;k 必须从 o 里原样截取。
 - 密度目标是每百个原文字 12–14 条。**长段(几百字)也要按这个密度逐句往下注,不能一段只挑三五个词**;写完按各段字数核一下总条数,偏少就回头补。
 - 全部单元一次写完整,不要只写一部分就停;最后一句话说明写了多少条即可。`
+
+// ---- 补密度(args.json 里 topup: true;notes-prep.mjs --topup 备的料):只补新条,已有的不动 ----
+const TOPUP = !!args.topup
+const TOPUP_TEXT = `你在给古籍学习 App「观象」的《${args.book}》**补**详注。这本书已经有一批详注,但偏稀;读者点一个带虚线的词,先看到一句话释义,下面再有一段展开。
+
+输入文件(JSON):当前目录下的 in.json
+  · items:各段。ch 章号、chTitle 章题、${SEG_NOTE}、o 原文(底本,一个字不能改)、t 站内译文(参考,可能有错,以原文为准)、old 站内的简注、**have 这一段已经有的详注(已核过)**
+  · redline:本书红线
+
+你只做一件事:在 have 之外**补新条**,使每段「已有 + 新补」合计达到每百个原文字 12–14 条。
+- have 里的条目一条都不要改、不要删、不要重写,也**不要写进 out.json**。
+- 新条的 k 不得与 have 里任何一条在 o 中的位置重叠,也不得重复同一个词;新条之间同样不重叠。
+- 先数这一段的字数与 have 的条数,算出还差几条,再从还没注到的词里挑:难字、通假与古今异义、专名、关键概念、容易按今义读错的常用字、有异文或句读分歧处。已经够密的段可以不补;不要为凑数去注不值得注的虚字。
+- 新条的口径、详略与 have 一致。
+
+${SPEC}
+
+把**新补的条目**写到当前目录下的 out.json,格式:${FORMAT}(只写有新条的段)。
+写完后自查一遍(可以用一小段脚本核):每条 k 是否确为该段 o 的子串、是否与 have 及彼此重叠、d 与 x 字数是否合规、合计密度是否到了每百字 12 条、out.json 是否合法 JSON,有问题就改文件。
+
+补充要求:
+- 只读 in.json、只写 out.json;不要联网,不要读当前目录之外的任何文件,不要改 in.json。
+- 原文 o 一个字不能改;k 必须从 o 里原样截取。
+- 全部单元一次写完整;最后一句话说明各段原有几条、补了几条即可。`
+const VERIFY_TOPUP = `
+
+**这一批是补密度**:in.json 各段的 have 是早先已经核过的详注,它们在 out.json 里原样保留,**一个字都不要动**;你只核 out.json 里不在 have 之内的新条目(按 k 对)。`
+
+/** 补密度:把新条并到已有的后面——已有的原样在前;新条须是原文子串、不与已有及彼此重叠、字数合规,否则丢掉。各段按在原文中的位置排好。 */
+function mergeTopup(input, fresh) {
+  const out = {}
+  let added = 0, dropped = 0
+  for (const it of input.items) {
+    const have = it.have || []
+    const news = Array.isArray(fresh?.[String(it.ch)]?.[String(it.seg)]) ? fresh[String(it.ch)][String(it.seg)] : []
+    const spans = [], seen = new Set()
+    for (const n of have) { const at = it.o.indexOf(n.k); if (at >= 0) spans.push([at, at + n.k.length]); seen.add(n.k) }
+    const list = [...have]
+    for (const n of news) {
+      if (!n || typeof n.k !== 'string' || !n.k || typeof n.d !== 'string' || typeof n.x !== 'string') { dropped++; continue }
+      const at = it.o.indexOf(n.k)
+      if (at < 0 || seen.has(n.k) || spans.some(([a, b]) => at < b && a < at + n.k.length) || len(n.d) > 40 || len(n.x) < 40 || len(n.x) > 150) { dropped++; continue }
+      spans.push([at, at + n.k.length]); seen.add(n.k); added++
+      list.push({ k: n.k, d: n.d, x: n.x, ...(typeof n.r === 'string' && n.r ? { r: n.r } : {}) })
+    }
+    list.sort((a, b) => it.o.indexOf(a.k) - it.o.indexOf(b.k))
+    if (list.length) (out[String(it.ch)] ||= {})[String(it.seg)] = list
+  }
+  return { out, added, dropped }
+}
+/** 补密度的核查之后:已有的条目若被动过(改了、删了),照 have 还原。返回还原了几条。 */
+function restoreHave(input, j) {
+  let n = 0
+  for (const it of input.items) for (const h of it.have || []) {
+    const list = ((j[String(it.ch)] ||= {})[String(it.seg)] ||= [])
+    const i = list.findIndex((x) => x && x.k === h.k)
+    if (i < 0) { list.push(h); n++ } else if (JSON.stringify([list[i].d, list[i].x, list[i].r ?? null]) !== JSON.stringify([h.d, h.x, h.r ?? null])) { list[i] = h; n++ }
+    list.sort((a, b) => it.o.indexOf(a.k) - it.o.indexOf(b.k))
+  }
+  return n
+}
 
 // ---- 对应 notes-wf.js 的 VERIFY,换成 Codex 的读写方式 ----
 const VERIFY_TEXT = `你是《${args.book}》详注的核查者。另一个代理已把详注写到了当前目录下的 out.json;原文与译文在当前目录下的 in.json(items 里每段的 o 是底本原文,${SEG_NOTE};redline 是本书红线)。
@@ -142,12 +204,14 @@ async function draftUnit(id, stats, failed) {
   const src = srcOf(input)
   let reason = ''
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const r = await runCodex(id, DRAFT_TEXT, [[inFile, 'in.json']])
+    const r = await runCodex(id, TOPUP ? TOPUP_TEXT : DRAFT_TEXT, [[inFile, 'in.json']])
     addTok(stats, r)
     const f = path.join(r.tmp, 'out.json')
     let j = null
     if (!fs.existsSync(f)) reason = `codex exit ${r.code},无 out.json:${r.log.slice(-160).replace(/\n/g, ' ')}`
     else { try { j = JSON.parse(fs.readFileSync(f, 'utf8')) } catch { reason = 'out.json 不是合法 JSON' } }
+    let topupNote = ''
+    if (j && TOPUP) { const m = mergeTopup(input, j); j = m.out; topupNote = ` · 补 ${m.added} 条(丢 ${m.dropped})`; if (m.added === 0 && attempt === 1) { reason = '一条新的都没补上'; continue } }
     if (j) {
       const v = validate(j, src)
       if (v.total === 0) { reason = '条数为 0'; continue }
@@ -156,7 +220,7 @@ async function draftUnit(id, stats, failed) {
       const chars = charsOf(input, src)
       stats.ok++; stats.notes += v.total; stats.good += v.good; stats.chars += chars
       for (const [k, n] of Object.entries(v.why)) stats.why[k] = (stats.why[k] || 0) + n
-      console.log(`✓ ${id} ${r.sec}s tokens=${r.tokens || '?'} 条 ${v.total}(每百字 ${(v.total * 100 / chars).toFixed(1)})· 机器校验不合 ${v.total - v.good} ${JSON.stringify(v.why)}${attempt > 1 ? ' [重试后]' : ''}`)
+      console.log(`✓ ${id} ${r.sec}s tokens=${r.tokens || '?'} 条 ${v.total}(每百字 ${(v.total * 100 / chars).toFixed(1)})· 机器校验不合 ${v.total - v.good} ${JSON.stringify(v.why)}${topupNote}${attempt > 1 ? ' [重试后]' : ''}`)
       try { fs.rmSync(r.tmp, { recursive: true }) } catch {}
       return true
     }
@@ -183,7 +247,7 @@ async function verifyUnit(id, stats, failed) {
   const src = srcOf(input)
   const draft = JSON.parse(fs.readFileSync(draftFile, 'utf8'))
   const before = validate(draft, src).total
-  const r = await runCodex(id, VERIFY_TEXT, [[inFile, 'in.json'], [draftFile, 'out.json']])
+  const r = await runCodex(id, VERIFY_TEXT + (TOPUP ? VERIFY_TOPUP : ''), [[inFile, 'in.json'], [draftFile, 'out.json']])
   addTok(stats, r)
   const restore = (why, status) => {
     fs.copyFileSync(draftFile, outFile)
@@ -196,6 +260,8 @@ async function verifyUnit(id, stats, failed) {
     if (r.code !== 0) { restore(`codex exit ${r.code}:${r.log.slice(-160).replace(/\n/g, ' ')}`, 'failed'); failed.push({ id, reason: `codex exit ${r.code}` }); stats.fail++; return false }
     let j
     try { j = JSON.parse(fs.readFileSync(path.join(r.tmp, 'out.json'), 'utf8')) } catch { restore('核后的 out.json 读不出或不是合法 JSON', 'restored'); stats.restored++; ok = true; return true }
+    const putBack = TOPUP ? restoreHave(input, j) : 0
+    if (putBack) console.log(`  ${id} 核查动了已有的 ${putBack} 条,已照原样还原`)
     const v = validate(j, src)
     if (v.total < before * 0.8) { restore(`核后条数 ${v.total},比改前 ${before} 少了两成以上`, 'restored'); stats.restored++; ok = true; return true }
     const a = flat(draft), b = flat(j)
