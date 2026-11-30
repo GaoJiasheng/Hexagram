@@ -1,0 +1,473 @@
+import Foundation
+import Observation
+
+// 组包(规格 docs/desk-reading-spec.md §6.4、§6.4b):一组书共用的概念层——底座卡、概念卡,以后还有 history(小史)、
+// allusions(出典)、course(带读)。真源 scripts/authored/desk-base/<组>.json,闸 scripts/desk/check-desk-base.mjs,
+// 构建产物 public/desk/v1/<组>.base.<哈希>.json;清单里各书条目的 `base: {group, file, bytes}` 指到它,
+// 书自己的读法包根上 `base: "<组>"` 说这本书属哪一组。
+// 解码一律宽容:缺的键当没有,认不出的键不理,单条坏的丢掉那一条(组包会一直长新键)。
+
+/// 组包。
+struct BasePack: Decodable {
+    var group: String
+    var v: Int?
+    var books: [String]
+    var concepts: [String: Concept]
+    /// 这门学问的来路(小史与小传);现在的组包还没有,有了才出。
+    var history: [HistoryItem]
+
+    /// 落点(一律带 book;用的时候按正读的书归一成本书 / 跨书)。
+    typealias Loc = StudyPack.Loc
+
+    struct Concept: Decodable, Hashable {
+        var name: String
+        var aliases: [String]
+        /// basic 底座 · concept 概念;认不出的当 concept。
+        var tier: String
+        var brief: String
+        var body: [String]
+        /// 前置:先懂哪几张(概念 id)。指不到的在用的时候跳过。
+        var needs: [String]
+        var rules: [Point]
+        var eg: Point?
+        var cites: [Point]
+        var schools: [School]
+        var origin: Origin?
+        /// 可算的断言(`shishen(甲,庚)=七杀`),界面上现算一遍,对得上才显示(ConceptCalc)。
+        var calc: [String]
+        var widget: String?
+
+        var isBasic: Bool { tier == "basic" }
+        var tierName: String { isBasic ? "底座" : "概念" }
+
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            name = try c.decode(String.self, forKey: .name)
+            guard !name.isEmpty else { throw DecodingError.dataCorruptedError(forKey: .name, in: c, debugDescription: "没有名字") }
+            aliases = ((try? c.decode([String].self, forKey: .aliases)) ?? []).filter { !$0.isEmpty }
+            tier = (try? c.decode(String.self, forKey: .tier)) ?? "concept"
+            brief = (try? c.decode(String.self, forKey: .brief)) ?? ""
+            body = ((try? c.decode([String].self, forKey: .body)) ?? []).filter { !$0.isEmpty }
+            needs = (try? c.decode([String].self, forKey: .needs)) ?? []
+            rules = (try? c.decode([StudyPack.Lenient<Point>].self, forKey: .rules))?.compactMap(\.value) ?? []
+            eg = try? c.decode(Point.self, forKey: .eg)
+            cites = (try? c.decode([StudyPack.Lenient<Point>].self, forKey: .cites))?.compactMap(\.value) ?? []
+            schools = (try? c.decode([StudyPack.Lenient<School>].self, forKey: .schools))?.compactMap(\.value) ?? []
+            origin = (try? c.decode(Origin.self, forKey: .origin)).flatMap { $0.isEmpty ? nil : $0 }
+            calc = ((try? c.decode([StudyPack.Lenient<String>].self, forKey: .calc))?.compactMap(\.value) ?? [])
+            widget = try? c.decode(String.self, forKey: .widget)
+        }
+        init(name: String, aliases: [String] = [], tier: String = "concept", brief: String = "", needs: [String] = []) {
+            self.name = name; self.aliases = aliases; self.tier = tier; self.brief = brief; self.needs = needs
+            body = []; rules = []; eg = nil; cites = []; schools = []; origin = nil; calc = []; widget = nil
+        }
+        private enum K: String, CodingKey { case name, aliases, tier, brief, body, needs, rules, eg, cites, schools, origin, calc, widget }
+    }
+    /// 一处原文落点 + 一句说明(判法、例、书证共用)。落点必须有,说明可缺。
+    struct Point: Decodable, Hashable {
+        var note: String
+        var at: Loc
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            at = try c.decode(Loc.self, forKey: .at)
+            note = (try? c.decode(String.self, forKey: .note)) ?? ""
+        }
+        private enum K: String, CodingKey { case note, at }
+    }
+    /// 各家:书名(或人名)+ 一句 + 原文落点(可缺)。
+    struct School: Decodable, Hashable {
+        var name: String
+        var note: String
+        var at: Loc?
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            name = try c.decode(String.self, forKey: .name)
+            note = (try? c.decode(String.self, forKey: .note)) ?? ""
+            at = try? c.decode(Loc.self, forKey: .at)
+        }
+        private enum K: String, CodingKey { case name, note, at }
+    }
+    /// 来历:一段话 + 站内导读 / 人物志的原话(引文块)+ 一处落点(可缺)。
+    struct Origin: Decodable, Hashable {
+        var text: String
+        var quotes: [String]
+        var at: Loc?
+        var isEmpty: Bool { text.isEmpty && quotes.isEmpty && at == nil }
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            text = (try? c.decode(String.self, forKey: .text)) ?? ""
+            quotes = ((try? c.decode([String].self, forKey: .quotes)) ?? []).filter { !$0.isEmpty }
+            at = try? c.decode(Loc.self, forKey: .at)
+        }
+        private enum K: String, CodingKey { case text, quotes, at }
+    }
+    /// 小史的一节:题、几段、引文。
+    struct HistoryItem: Decodable, Hashable {
+        var title: String
+        var body: [String]
+        var quotes: [String]
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            title = (try? c.decode(String.self, forKey: .title)) ?? ""
+            body = ((try? c.decode([String].self, forKey: .body)) ?? []).filter { !$0.isEmpty }
+            quotes = ((try? c.decode([String].self, forKey: .quotes)) ?? []).filter { !$0.isEmpty }
+            guard !title.isEmpty || !body.isEmpty else { throw DecodingError.dataCorrupted(.init(codingPath: d.codingPath, debugDescription: "空的一节")) }
+        }
+        private enum K: String, CodingKey { case title, body, quotes }
+    }
+
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: K.self)
+        group = try c.decode(String.self, forKey: .group)
+        v = try? c.decode(Int.self, forKey: .v)
+        books = (try? c.decode([String].self, forKey: .books)) ?? []
+        concepts = (try? c.decode([String: StudyPack.Lenient<Concept>].self, forKey: .concepts))?.compactMapValues(\.value) ?? [:]
+        history = (try? c.decode([StudyPack.Lenient<HistoryItem>].self, forKey: .history))?.compactMap(\.value) ?? []
+        index = Self.makeIndex(concepts)
+    }
+    init(group: String, concepts: [String: Concept], history: [HistoryItem] = []) {
+        self.group = group; v = 1; books = []; self.concepts = concepts; self.history = history
+        index = Self.makeIndex(concepts)
+    }
+    private enum K: String, CodingKey { case group, v, books, concepts, history }
+
+    static let supportedVersion = 1
+    var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
+
+    // MARK: 查询
+
+    /// 名字与别称 → 概念 id(名字优先于别称;闸保证不撞,撞了取 id 小的)。
+    private var index: [String: String] = [:]
+    private static func makeIndex(_ cs: [String: Concept]) -> [String: String] {
+        var out: [String: String] = [:]
+        for (id, c) in cs.sorted(by: { $0.key < $1.key }) { for a in c.aliases where out[a] == nil { out[a] = id } }
+        for (id, c) in cs.sorted(by: { $0.key > $1.key }) { out[c.name] = id }
+        return out
+    }
+    /// 一个词(注的 k)整个等于某概念的名字或别称 → 它的 id。
+    func concept(named k: String) -> String? { index[k.trimmingCharacters(in: .whitespaces)] }
+
+    /// 这张卡的前置里指得到的。
+    func needs(of id: String) -> [String] { (concepts[id]?.needs ?? []).filter { concepts[$0] != nil && $0 != id } }
+
+    /// 用到它的:以它为前置的各卡(底座在前,各按名字的拼音)。
+    func users(of id: String) -> [String] {
+        concepts.filter { $0.key != id && $0.value.needs.contains(id) }.map(\.key).sorted(by: order)
+    }
+
+    /// 底座在前、概念在后,各按名字的拼音。
+    func order(_ a: String, _ b: String) -> Bool {
+        let ca = concepts[a], cb = concepts[b]
+        let ta = ca?.isBasic == true ? 0 : 1, tb = cb?.isBasic == true ? 0 : 1
+        if ta != tb { return ta < tb }
+        let pa = Self.pinyin(ca?.name ?? a), pb = Self.pinyin(cb?.name ?? b)
+        return pa != pb ? pa < pb : a < b
+    }
+    static func pinyin(_ s: String) -> String {
+        (s.applyingTransform(.toLatin, reverse: false) ?? s).applyingTransform(.stripDiacritics, reverse: false) ?? s
+    }
+
+    /// 全部卡,底座在前、概念在后。
+    var allIDs: [String] { concepts.keys.sorted(by: order) }
+
+    /// 按前置深度分层(只看 ids 之内的前置;表里指不到的、不在 ids 里的前置不算):第一层没有前置,往下每层的卡,
+    /// 其前置都落在上面几层,且至少一张在紧上一层。成环的(闸挡,这里兜底)按已走到的深度断开。各层按拼音排。
+    func layers(_ ids: [String]) -> [[String]] {
+        let set = Set(ids)
+        var depth: [String: Int] = [:]
+        var visiting: Set<String> = []
+        func d(_ id: String) -> Int {
+            if let v = depth[id] { return v }
+            if visiting.contains(id) { return 0 }
+            visiting.insert(id)
+            let ns = (concepts[id]?.needs ?? []).filter { set.contains($0) && $0 != id }
+            let v = ns.isEmpty ? 0 : 1 + (ns.map(d).max() ?? -1)
+            visiting.remove(id)
+            depth[id] = v
+            return v
+        }
+        for id in ids where set.contains(id) { _ = d(id) }
+        let n = (depth.values.max() ?? -1) + 1
+        return (0..<n).map { lv in depth.filter { $0.value == lv }.map(\.key).sorted(by: order) }.filter { !$0.isEmpty }
+    }
+
+    /// 底座卡分层(书首页「底座」)。
+    var basicLayers: [[String]] { layers(concepts.filter { $0.value.isBasic }.map(\.key)) }
+
+    /// 卡底常驻的一句(按组);别的组不出。
+    var footnote: String? { Self.footnote(group) }
+    static func footnote(_ group: String) -> String? {
+        switch group {
+        case "mingli": return "只讲书里怎么说\u{FF0C}不作推断。"
+        case "zhongyi": return "研习文献\u{FF0C}不作诊疗。"
+        default: return nil
+        }
+    }
+}
+
+/// 清单里一本书的组包(可选;老清单没有)。写坏了当没有,不连累这本书进书目。
+struct BaseInfo: Codable, Hashable {
+    var group: String
+    var file: String
+    var bytes: Int?
+    init(from d: Decoder) throws {
+        let c = try? d.container(keyedBy: K.self)
+        group = (try? c?.decode(String.self, forKey: .group)) ?? ""
+        file = (try? c?.decode(String.self, forKey: .file)) ?? ""
+        bytes = try? c?.decode(Int.self, forKey: .bytes)
+    }
+    private enum K: String, CodingKey { case group, file, bytes }
+}
+
+// MARK: 载入
+
+/// 组包:下载过的存在 Library 的 packs 目录(base.<组>.json,一组一份,几本书共用),跟着书一起下。
+/// 书通过自己读法包的 `base` 找到组包;没有读法包(或读法包还没下好)时退到清单书条目的 base.group。
+@MainActor
+@Observable
+final class BaseStore {
+    static let shared = BaseStore()
+    @ObservationIgnored private var cache: [String: BasePack?] = [:]
+    @ObservationIgnored private var loading: Set<String> = []
+    @ObservationIgnored private var failed: Set<String> = []
+    /// 下好新包时加一,看着它的界面(书首页)跟着刷新。
+    private(set) var version = 0
+
+    private static let dir: URL = {
+        let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("packs", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d
+    }()
+    private static func local(_ g: String) -> URL { dir.appendingPathComponent("base.\(g).json") }
+    private static func localName(_ g: String) -> String? { UserDefaults.standard.string(forKey: "desk.base.\(g)") }
+
+    /// 这本书属哪一组(没有组包的书 nil)。
+    func group(of book: String) -> String? {
+        if let g = StudyStore.pack(book)?.base, !g.isEmpty { return g }
+        if let g = Library.shared.book(book)?.base?.group, !g.isEmpty { return g }
+        return nil
+    }
+    /// 这本书的组包。
+    func pack(for book: String) -> BasePack? { group(of: book).flatMap { pack($0) } }
+
+    func pack(_ group: String) -> BasePack? {
+        _ = version
+        if let c = cache[group] { return c }
+        #if DEBUG
+        // 调试顶替:DESK_BASE=<组>=<路径>;<组>=<路径>(DESK_BASE 也是内容服务地址的开关,值里有「://」的是地址,这里不认)
+        if let v = ProcessInfo.processInfo.environment["DESK_BASE"], let f = Self.debugPath(v, group),
+           let p = Self.decode(try? Data(contentsOf: URL(fileURLWithPath: f)), group) {
+            cache[group] = p
+            return p
+        }
+        #endif
+        let p = Self.decode(try? Data(contentsOf: Self.local(group)), group)
+        cache[group] = p
+        return p
+    }
+
+    /// DESK_BASE 的值里给这一组的路径(「组=路径;组=路径」);值是网址的返回 nil。
+    nonisolated static func debugPath(_ v: String, _ group: String) -> String? {
+        guard !v.contains("://") else { return nil }
+        for p in v.split(separator: ";").map({ $0.trimmingCharacters(in: .whitespaces) }) {
+            guard let eq = p.firstIndex(of: "="), p[..<eq] == group else { continue }
+            return String(p[p.index(after: eq)...])
+        }
+        return nil
+    }
+
+    nonisolated static func decode(_ d: Data?, _ group: String) -> BasePack? {
+        guard let d, let p = try? JSONDecoder().decode(BasePack.self, from: d), p.group == group, p.isSupported else { return nil }
+        return p
+    }
+
+    /// 清单上这本书挂着组包、本机没有(或文件名变了)就下载。下不到不碍读书,下次再试。
+    func ensure(_ b: BookInfo) async {
+        guard !b.isDeskbook, let info = b.base, !info.group.isEmpty, !info.file.isEmpty,
+              !loading.contains(info.group), !failed.contains(info.file) else { return }
+        let g = info.group
+        if Self.localName(g) == info.file, FileManager.default.fileExists(atPath: Self.local(g).path) { return }
+        loading.insert(g)
+        defer { loading.remove(g) }
+        guard let (data, resp) = try? await Library.session.data(from: Library.base.appendingPathComponent(info.file)),
+              (resp as? HTTPURLResponse)?.statusCode == 200, let p = Self.decode(data, g) else { failed.insert(info.file); return }
+        do { try data.write(to: Self.local(g), options: .atomic) } catch { return }
+        UserDefaults.standard.set(info.file, forKey: "desk.base.\(g)")
+        cache[g] = p
+        version += 1
+    }
+}
+
+// MARK: 打开过的卡
+
+/// 打开过哪几张概念卡(本机;键 desk.concept.seen.<组>,值是逗号连起来的 id 集合)。章首前置条变淡、书首页「底座」打勾。
+/// 不限主线程:排版的绘制(DeskLayoutManager)也读它。
+enum ConceptSeen {
+    static func key(_ group: String) -> String { "desk.concept.seen.\(group)" }
+    static func parse(_ raw: String) -> Set<String> { Set(raw.split(separator: ",").map(String.init)) }
+    static func all(_ group: String) -> Set<String> { parse(UserDefaults.standard.string(forKey: key(group)) ?? "") }
+    static func isSeen(_ group: String, _ id: String) -> Bool { all(group).contains(id) }
+    static func mark(_ group: String, _ id: String) {
+        var s = all(group)
+        guard s.insert(id).inserted else { return }
+        UserDefaults.standard.set(s.sorted().joined(separator: ","), forKey: key(group))
+    }
+}
+
+// MARK: 算一算(calc)
+
+/// 卡上「可算的断言」(语法见 scripts/desk/check-desk-base.mjs 的 CALC_HELP / parseCalc):用干支规则引擎现算,
+/// 算得出、且是卡上写的结果之一,才排成一行读得懂的话。引擎里没有的函数、参数不认的,一律不显示。
+enum ConceptCalc {
+    struct Parsed: Equatable {
+        var fn: String
+        var args: [String]
+        var expect: [String]
+        /// changsheng 的说法:顺逆(默认)· 同生。
+        var school: String
+    }
+    struct Line: Equatable, Hashable {
+        var text: String
+        /// 带 @同生 的:标一句小字。
+        var note: String?
+        var spoken: String
+    }
+
+    static let schools = ["顺逆", "同生"]
+
+    /// 全角括号、逗号、等号、竖线、@ 一律当半角;去掉空白。
+    static func normalize(_ s: String) -> String {
+        var o = s
+        for (a, b) in [("（", "("), ("）", ")"), ("，", ","), ("＝", "="), ("｜", "|"), ("＠", "@")] { o = o.replacingOccurrences(of: a, with: b) }
+        return o.filter { !$0.isWhitespace }
+    }
+
+    /// 解析:函数名(参数,…)=期望值[|期望值…][@说]。读不懂的返回 nil。
+    static func parse(_ src: String) -> Parsed? {
+        let s = normalize(src)
+        guard let open = s.firstIndex(of: "("), let close = s.firstIndex(of: ")"), open < close else { return nil }
+        let fn = String(s[..<open])
+        guard !fn.isEmpty, fn.allSatisfy({ $0.isASCII && $0.isLowercase }) else { return nil }
+        let argStr = s[s.index(after: open)..<close]
+        guard !argStr.contains("("), !argStr.contains(")") else { return nil }
+        var rest = s[s.index(after: close)...]
+        guard rest.first == "=" else { return nil }
+        rest = rest.dropFirst()
+        var school: String?
+        if let at = rest.firstIndex(of: "@") { school = String(rest[rest.index(after: at)...]); rest = rest[..<at] }
+        let expect = rest.split(separator: "|").map(String.init).filter { !$0.isEmpty }
+        guard !expect.isEmpty else { return nil }
+        if let school {
+            guard fn == "changsheng", schools.contains(school) else { return nil }
+        }
+        return Parsed(fn: fn, args: argStr.split(separator: ",").map(String.init).filter { !$0.isEmpty }, expect: expect, school: school ?? "顺逆")
+    }
+
+    /// 现算:引擎算出的值;函数不认、参数个数不对、引擎不认参数的返回 nil。
+    static func evaluate(_ p: Parsed) -> String? {
+        typealias G = GanzhiRules
+        let a = p.args
+        func need(_ n: Int) -> Bool { a.count == n }
+        func pairIn(_ pairs: [[String]]) -> Bool { pairs.contains { Set($0) == Set([a[0], a[1]]) && a[0] != a[1] } }
+        switch p.fn {
+        case "shishen": return need(2) ? G.shishen(day: a[0], other: a[1]) : nil
+        case "ganwx": return need(1) ? G.ganWuxing(a[0]) : nil
+        case "zhiwx": return need(1) ? G.zhiWuxing(a[0]) : nil
+        case "yinyang": return need(1) ? G.yinYang(a[0]) : nil
+        case "sheng": return need(1) ? G.shengOf(a[0]) : nil
+        case "ke": return need(1) ? G.keOf(a[0]) : nil
+        case "shengby": return need(1) ? G.shengBy(a[0]) : nil
+        case "keby": return need(1) ? G.keBy(a[0]) : nil
+        case "rel": return need(2) ? G.relation(a[0], a[1])?.rawValue : nil
+        case "canggan": return need(1) ? G.cangGan(a[0])?.joined() : nil
+        case "yueling": return need(1) ? G.lingWuxing(monthZhi: a[0], rule: .siji) : nil
+        case "wangxiang": return need(2) ? G.wangxiang(a[0], monthZhi: a[1], rule: .siji) : nil
+        case "ganhe":
+            guard need(2), G.isGan(a[0]), G.isGan(a[1]) else { return nil }
+            return G.ganHe.first { Set($0.pair) == Set(a) && a[0] != a[1] }?.hua ?? "否"
+        case "liuhe":
+            guard need(2), G.isZhi(a[0]), G.isZhi(a[1]) else { return nil }
+            guard let h = G.liuhe.first(where: { Set($0.pair) == Set(a) && a[0] != a[1] }) else { return "否" }
+            return h.hua ?? "合"
+        case "chong":
+            guard need(2), G.isZhi(a[0]), G.isZhi(a[1]) else { return nil }
+            return pairIn(G.liuchong) ? "是" : "否"
+        case "hai":
+            guard need(2), G.isZhi(a[0]), G.isZhi(a[1]) else { return nil }
+            return pairIn(G.liuhai) ? "是" : "否"
+        case "xing":
+            guard need(2), G.isZhi(a[0]), G.isZhi(a[1]) else { return nil }
+            let g = G.xing.first { x in a[0] == a[1] ? x.isSelf && x.zhi.contains(a[0]) : !x.isSelf && x.zhi.contains(a[0]) && x.zhi.contains(a[1]) }
+            return g?.name ?? "否"
+        case "sanhe":
+            guard need(3), a.allSatisfy(G.isZhi) else { return nil }
+            return G.sanhe.first { $0.zhi.sorted() == a.sorted() }?.ju ?? "否"
+        case "sanhui":
+            guard need(3), a.allSatisfy(G.isZhi) else { return nil }
+            return G.sanhui.first { $0.zhi.sorted() == a.sorted() }?.fang ?? "否"
+        case "nayin": return need(1) ? G.nayin(a[0]) : nil
+        case "monthgan": return need(2) ? G.monthGan(yearGan: a[0], monthZhi: a[1]) : nil
+        case "hourgan": return need(2) ? G.hourGan(dayGan: a[0], hourZhi: a[1]) : nil
+        case "jiazi": return need(1) ? G.jiaziIndex(a[0]).map { String($0 + 1) } : nil
+        case "changsheng":
+            guard need(2) else { return nil }
+            return G.changsheng(a[0], a[1], rule: p.school == "同生" ? .tongShengTongSi : .yangShunYinNi)
+        default: return nil
+        }
+    }
+
+    /// 一条 calc 的核对结果:nil = 过;否则是给人看的原因(单测逐条报)。
+    static func verify(_ src: String) -> String? {
+        guard let p = parse(src) else { return "读不懂" }
+        guard let got = evaluate(p) else { return "引擎算不出(\(p.fn))" }
+        return p.expect.contains(got) ? nil : "引擎算出「\(got)」,卡上写的是「\(p.expect.joined(separator: "|"))」"
+    }
+
+    /// 能显示的一行;算不出、对不上的 nil。
+    static func line(_ src: String) -> Line? {
+        guard let p = parse(src), let got = evaluate(p), p.expect.contains(got) else { return nil }
+        guard let t = phrase(p, got) else { return nil }
+        return Line(text: t, note: p.fn == "changsheng" && p.school == "同生" ? "此依阴阳同生同死之说" : nil,
+                    spoken: t.replacingOccurrences(of: " · ", with: ",").replacingOccurrences(of: " ", with: ""))
+    }
+
+    /// 各函数的说法模板。
+    static func phrase(_ p: Parsed, _ v: String) -> String? {
+        let a = p.args
+        let j = a.joined(separator: " ")
+        switch p.fn {
+        case "shishen": return "\(a[0]) 见 \(a[1]) · \(v)"
+        case "ganwx", "zhiwx": return "\(a[0]) · 属\(v)"
+        case "yinyang": return "\(a[0]) · \(v)"
+        case "sheng": return "\(a[0]) 生 \(v)"
+        case "ke": return "\(a[0]) 克 \(v)"
+        case "shengby": return "\(v) 生 \(a[0])"
+        case "keby": return "\(v) 克 \(a[0])"
+        case "rel":
+            switch v {
+            case "同": return "\(a[0]) \(a[1]) · 同类"
+            case "生": return "\(a[0]) 生 \(a[1])"
+            case "克": return "\(a[0]) 克 \(a[1])"
+            case "被生": return "\(a[1]) 生 \(a[0])"
+            case "被克": return "\(a[1]) 克 \(a[0])"
+            default: return nil
+            }
+        case "canggan": return "\(a[0]) 藏 " + v.map(String.init).joined(separator: " ")
+        case "yueling": return "\(a[0])月 · \(v)当令"
+        case "wangxiang": return "\(a[0]) 在 \(a[1])月 · \(v)"
+        case "ganhe": return v == "否" ? "\(j) · 不合" : "\(j) · 合化\(v)"
+        case "liuhe": return v == "否" ? "\(j) · 不合" : v == "合" ? "\(j) · 六合" : "\(j) · 六合化\(v)"
+        case "chong": return "\(j) · " + (v == "是" ? "相冲" : "不冲")
+        case "hai": return "\(j) · " + (v == "是" ? "相害" : "不害")
+        case "xing": return "\(j) · " + (v == "否" ? "不刑" : v)
+        case "sanhe": return "\(j) · " + (v == "否" ? "不成局" : "三合\(v)局")
+        case "sanhui": return "\(j) · " + (v == "否" ? "不成方" : "三会\(v)方")
+        case "nayin": return "\(a[0]) · \(v)"
+        case "monthgan": return "\(a[0])年 \(a[1])月 · 月干\(v)"
+        case "hourgan": return "\(a[0])日 \(a[1])时 · 时干\(v)"
+        case "jiazi": return Int(v).map { "\(a[0]) · 六十甲子第\(Numerals.chinese($0))" }
+        case "changsheng": return "\(a[0]) 在 \(a[1]) · \(v)"
+        default: return nil
+        }
+    }
+}

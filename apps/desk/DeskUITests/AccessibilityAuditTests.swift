@@ -92,5 +92,20 @@ final class AccessibilityAuditTests: XCTestCase {
         let study = "shijing=" + URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/shijing.stanza.study.json").path
         try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "shijing", "DESK_CH": "1", "DESK_SEG": "36", "DESK_PATH": "", "DESK_STUDY": study, "DESK_STANZA": "36"]), wait: "叠章对照 · 周南")
     }
+    /// 概念层(规格 §6.3):试验包 Fixtures/zhenquan.needs.study.json(读法包只留第四篇的 needs 与 base)、
+    /// Fixtures/mingli.concepts.base.json(从构建产物 mingli.base.json 裁出第四篇前置条与十神、十二长生用到的十三张卡)。
+    private var conceptEnv: [String: String] {
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures")
+        return ["DESK_STUDY": "zhenquan=" + dir.appendingPathComponent("zhenquan.needs.study.json").path,
+                "DESK_BASE": "mingli=" + dir.appendingPathComponent("mingli.concepts.base.json").path]
+    }
+    /// 子平真诠第四篇:章题下的前置条(念「这一章要用到:五行、地支……」,每个概念一个动作)。
+    func testConceptNeedsReader() throws {
+        try audit(launch(conceptEnv.merging(["DESK_DEMO": "reader", "DESK_BOOK": "zhenquan", "DESK_CH": "4", "DESK_PATH": ""]) { $1 }), wait: "目录")
+    }
+    /// 概念卡「十神」开着:先看 / 用到它的小签、算一算、书里怎么判、书证(各处「去那里」)、卡底常驻一行。
+    func testConceptCard() throws {
+        try audit(launch(conceptEnv.merging(["DESK_DEMO": "reader", "DESK_BOOK": "zhenquan", "DESK_CH": "4", "DESK_PATH": "", "DESK_CONCEPT": "shishen2"]) { $1 }), wait: "算一算")
+    }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }

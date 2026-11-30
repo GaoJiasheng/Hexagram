@@ -19,7 +19,8 @@ final class Library {
 
     #if DEBUG
     /// 调试时从本机起的静态服务取内容包:cd <仓库>/public && python3 -m http.server 8765
-    static let base = URL(string: ProcessInfo.processInfo.environment["DESK_BASE"] ?? "http://localhost:8765/desk/v1/")!
+    // DESK_BASE 另作组包的调试顶替(「组=路径」,见 BaseStore):值里有「://」的才当地址
+    static let base = URL(string: ProcessInfo.processInfo.environment["DESK_BASE"].flatMap { $0.contains("://") ? $0 : nil } ?? "http://localhost:8765/desk/v1/")!
     #else
     static let base = URL(string: "https://hexa.gavin.pub/desk/v1/")!
     #endif
@@ -137,6 +138,7 @@ final class Library {
         if !shelf.contains(b.id) { shelf.append(b.id); UserDefaults.standard.set(shelf, forKey: "desk.shelf") }
         Task { await BaihuaStore.shared.prefetch(b) }     // 白话深读包随书拉;没拉到不碍事,第一次打开时再补
         Task { await StudyStore.ensure(b) }               // 读法包同理(清单有 study 才拉)
+        Task { await BaseStore.shared.ensure(b) }         // 组包同理(清单有 base 才拉;一组一份,几本书共用)
     }
 
     /// 从书桌收起:只是拿走,进度与内容包都留着。

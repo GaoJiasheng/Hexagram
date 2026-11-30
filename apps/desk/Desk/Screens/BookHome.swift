@@ -354,6 +354,14 @@ struct BookHomeScreen: View {
                       showCard: { studyRoute = .card(StudyCardRef(book: book.id, raw: $0)) })
     }
 
+    /// 有组包的书(规格 §6.3 第 4 条):「底座」一块,排在「这本书的形」之后。
+    @ViewBuilder private var baseSection: some View {
+        let store = BaseStore.shared
+        if let base = store.pack(for: book.id), !base.concepts.isEmpty {
+            BaseShelfSection(base: base, accent: accent) { studyRoute = $0 }
+        }
+    }
+
     /// 典籍有结构目录时的宽屏(≥ 1000 点,iPad 竖横都是):左栏介绍、读、目录;右栏「这本书的形」常驻在读的按钮旁边。
     private func classicWide(_ pack: BookPack, _ o: StudyPack.Outline) -> some View {
         HStack(alignment: .top, spacing: 28) {
@@ -371,8 +379,11 @@ struct BookHomeScreen: View {
                 actions
             }
             .frame(maxWidth: .infinity)
-            shapeCard(pack, o, style: .stack)
-                .frame(width: 500)
+            VStack(alignment: .leading, spacing: 18) {
+                shapeCard(pack, o, style: .stack)
+                baseSection
+            }
+            .frame(width: 500)
         }
         .padding(.horizontal, 32)
     }
@@ -398,6 +409,7 @@ struct BookHomeScreen: View {
                                 readButtons
                                 if let pack { reciteEntry(pack) }
                                 if let pack, let shape { shapeCard(pack, shape, style: shapeStyle) }
+                                baseSection
                                 StudySetsEntry(book: book) { studyRoute = $0 }
                                 facts
                                 if let t = MindMapStore.tree(book) { MindMapCard(book: book, tree: t) { mapOpen = HomeMapOpen(walk: false) } }
@@ -432,6 +444,7 @@ struct BookHomeScreen: View {
                 }
             }
             .fullScreenCover(item: $reading) { o in ReaderScreen(model: o.model) }
+            .task { await BaseStore.shared.ensure(book) }
             .sheet(isPresented: $showMarks) {
                 if let pack { HighlightsSheet(book: book, pack: pack) { h in showMarks = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { onRead(h.no) } } }
             }
@@ -444,9 +457,11 @@ struct BookHomeScreen: View {
                 try? await Task.sleep(nanoseconds: 900_000_000); studyRoute = .card(StudyCardRef(book: book.id, raw: k))
             }
             // DESK_SET=<汇读键> / DESK_INDEX=<第二目录键>:直接打开汇读表单 / 第二目录
+            // DESK_OPEN=concepts:打开「全部概念」(配 DESK_CONCEPT_Q=字 筛好)· DESK_OPEN=history:这门学问的来路 · DESK_CONCEPT=<id>:一张概念卡
             .task {
                 let env = ProcessInfo.processInfo.environment
                 let r: StudyRoute? = env["DESK_SET"].map { .set($0) } ?? env["DESK_INDEX"].map { .index($0) }
+                    ?? (env["DESK_OPEN"] == "concepts" ? .concepts : env["DESK_OPEN"] == "history" ? .history : nil) ?? env["DESK_CONCEPT"].map { .concept($0) }
                 guard let r else { return }
                 try? await Task.sleep(nanoseconds: 900_000_000); studyRoute = r
             }

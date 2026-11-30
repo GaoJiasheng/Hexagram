@@ -248,6 +248,9 @@ final class ReaderModel {
     // MARK: 划线
 
     /// 划线记录改了:把已排好的各章重新画一遍(只改属性、不重新分页)。
+    /// 章首前置条的小签重画(打开过的概念卡变淡;不重排)。
+    func redrawChips() { for l in layouts.values { l.redrawChips() } }
+
     func syncHighlights() {
         for (ch, l) in layouts { l.applyHighlights(HighlightStore.shared.inChapter(book: book.id, no: ch)) }
     }

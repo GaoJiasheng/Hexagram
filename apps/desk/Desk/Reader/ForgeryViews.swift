@@ -25,9 +25,11 @@ extension Color {
 /// 一段站内导读的原话:左边一道警示色细线,引文下注「站内导读」。证据卡的 cites、破绽卡 basis.quote 共用。
 struct DaoduQuote: View {
     let quote: String
+    /// 左边那道线的颜色:辨伪用警示色;概念卡的来历用书的主题色。
+    var tint: Color = .inkWarn
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            RoundedRectangle(cornerRadius: 2).fill(Color.inkWarn.opacity(0.6)).frame(width: 3)
+            RoundedRectangle(cornerRadius: 2).fill(tint.opacity(0.6)).frame(width: 3)
             VStack(alignment: .leading, spacing: 6) {
                 Text(quote).font(Fonts.song(17)).lineSpacing(6).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                 Text("—— " + ForgeryText.daodu).font(.system(size: 13)).foregroundStyle(Ink.faint)
@@ -38,8 +40,8 @@ struct DaoduQuote: View {
     }
 }
 
-/// 一处落点的原文两三行(依据、依附):跨书的上面一行写书名与章题;那本书不在本机只写书名。可点的给「去那里」。
-private struct LocExcerpt: View {
+/// 一处落点的原文两三行(依据、依附;概念卡的判法、书证):跨书的上面一行写书名与章题;那本书不在本机只写书名。可点的给「去那里」。
+struct LocExcerpt: View {
     let book: BookInfo
     let pack: BookPack?
     let loc: StudyPack.Loc

@@ -75,6 +75,27 @@ extension TextPageController {
         }
         ns.enumerateSubstrings(in: tv.visible, options: [.byParagraphs]) { sub, r, _, _ in
             guard let sub, r.length > 0 else { return }
+            // 章首前置条(规格 §6.3):单独一个元素,念「这一章要用到:十神、月令……」,每个概念一个动作「概念:十神」
+            if let say = st.attribute(.deskNeeds, at: r.location, effectiveRange: nil) as? String {
+                var chips: [(key: String, name: String)] = []
+                st.enumerateAttribute(.deskCard, in: r) { v, cr, _ in
+                    guard let k = v as? String, case .concept? = StudyEntry(k) else { return }
+                    chips.append((k, ns.substring(with: cr).replacingOccurrences(of: "\u{2060}", with: "").replacingOccurrences(of: "\u{2005}", with: "")))
+                }
+                let e = SegAXElement(accessibilityContainer: clip)
+                e.textView = tv
+                e.localRange = r
+                e.onScroll = scroll
+                e.accessibilityLabel = say
+                e.accessibilityTraits = .staticText
+                e.makeActions = { [weak self] in
+                    chips.map { c in UIAccessibilityCustomAction(name: "概念:" + c.name) { [weak self] _ in self?.onCard?(c.key); return true } }
+                    + [UIAccessibilityCustomAction(name: "下一页") { [weak self] _ in self?.onTurn?(true) ?? false },
+                       UIAccessibilityCustomAction(name: "上一页") { [weak self] _ in self?.onTurn?(false) ?? false }]
+                }
+                els.append(e)
+                return
+            }
             var text = sub.replacingOccurrences(of: "\u{2028}", with: "").replacingOccurrences(of: "\u{FFFC}", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty else { return }
             // 按步分开显示的步名行「第 2 步 · 六可」念作「第 2 步,六可」(并进后面那一段一起念)

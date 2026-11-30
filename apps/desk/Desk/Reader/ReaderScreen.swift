@@ -150,6 +150,7 @@ struct ReaderScreen: View {
         .background { Color.clear.fullScreenCover(item: $recite) { t in ReciteScreen(target: t) } }
         .task { await BaihuaStore.shared.ensure(model.book) }
         .task { await StudyStore.ensure(model.book) }      // 清单上的读法包换了新版就补下(下不到照旧用本机 / 随 App 带的)
+        .task { await BaseStore.shared.ensure(model.book) }      // 组包同理(只有挂了概念层的书有)
         .onChange(of: HighlightStore.shared.version) { _, _ in model.syncHighlights() }
         .onAppear { model.resume() }
         .onDisappear { model.pause(leaving: true) }
@@ -158,6 +159,7 @@ struct ReaderScreen: View {
         .onChange(of: deep == nil) { _, none in if none { model.resume() } else { model.pause() } }    // 白话深读自己计时(记在同一章)
         .onChange(of: recite == nil) { _, none in if none { model.resume() } else { model.pause() } }  // 背诵自己计时
         .onChange(of: sheet?.id) { _, _ in model.touch() }
+        .onChange(of: sheet == nil) { _, closed in if closed { model.redrawChips() } }     // 读过一张概念卡回来:章首前置条上那一签变淡
         .onChange(of: model.current) { _, _ in if peek != nil { withAnimation(.easeOut(duration: 0.2)) { peek = nil } } }   // 翻走了就收起预览条
         .onChange(of: showFinish) { _, on in if !on { model.resume() } }
         #if DEBUG
@@ -168,7 +170,9 @@ struct ReaderScreen: View {
     @ViewBuilder private func sheetView(_ s: ReaderSheet) -> some View {
         switch s {
         case .note(let n):
-            NoteSheet(note: n, accent: theme.accentColor)     // 表单高度按内容定(此前写死 200 / 380,短注下面空一大块)
+            // 注的词是组包里的一个概念(名字或别称):走表单栈,顶上多一条「概念 · 伤官 ›」,点了进概念卡、能退回这条注(规格 §6.3)
+            if BaseStore.shared.pack(for: model.book.id)?.concept(named: n.k) != nil { studyBrowser(.note(n)) }
+            else { NoteSheet(note: n, accent: theme.accentColor) }     // 表单高度按内容定(此前写死 200 / 380,短注下面空一大块)
         case .card(let c):
             studyBrowser(.card(c))
         case .paths:
@@ -432,6 +436,9 @@ struct ReaderScreen: View {
             else if env["DESK_OPEN"] == "end" { model.jumpToEnd() }
             else if env["DESK_OPEN"] == "trans" { model.toggleTranslation() }
             else if let k = env["DESK_CARD"], !k.isEmpty { openCard(k) }      // 周易「line|九二」在卦里出爻位卡
+            else if let c = env["DESK_CONCEPT"], !c.isEmpty { sheet = .study(.concept(c)) }      // 概念卡(组包的概念 id,如 shishen2)
+            else if let k = env["DESK_NOTE"], !k.isEmpty,       // 点了当前章里第一处注这个词的注(DESK_NOTE=伤官;看详注表单顶上的概念入口)
+                    let n = model.chapter(model.current.ch).segs.lazy.compactMap({ $0.n?.first(where: { $0.k == k }) }).first { sheet = .note(n) }
             else if env["DESK_OPEN"] == "gua" { sheet = .study(.gua(model.current.ch)) }      // 周易:卦画表单(当前卦)
             else if let k = env["DESK_SET"], !k.isEmpty { sheet = .study(.set(k)) }      // 直接打开一组汇读
             else if let k = env["DESK_INDEX"], !k.isEmpty { sheet = .study(.index(k)) }  // 直接打开第二目录
@@ -871,18 +878,7 @@ struct NoteSheet: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text(note.k).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
-                    if let r = note.r { Text(r).font(Fonts.num(15, weight: .medium)).foregroundStyle(accent) }
-                }
-                Text(note.d).font(.system(size: 17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
-                if let x = note.x {
-                    HStack(alignment: .top, spacing: 12) {
-                        RoundedRectangle(cornerRadius: 2).fill(accent.opacity(0.7)).frame(width: 3)
-                        Text(x).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.soft)
-                    }
-                    .padding(.top, 2)
-                }
+                NoteContent(note: note, accent: accent)
             }
             .frame(maxWidth: 640, alignment: .leading)
             .padding(24)
@@ -891,6 +887,26 @@ struct NoteSheet: View {
         }
         .background(Ink.paper)
         .modifier(FitDetent(height: measured, fallback: note.x == nil ? 200 : 380, cap: 560))
+    }
+}
+
+/// 一条注的内容:词、读音、释义、展开的一段(注释气泡与带概念入口的详注表单共用)。
+struct NoteContent: View {
+    let note: Note
+    let accent: Color
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(note.k).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
+            if let r = note.r { Text(r).font(Fonts.num(15, weight: .medium)).foregroundStyle(accent) }
+        }
+        Text(note.d).font(.system(size: 17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
+        if let x = note.x {
+            HStack(alignment: .top, spacing: 12) {
+                RoundedRectangle(cornerRadius: 2).fill(accent.opacity(0.7)).frame(width: 3)
+                Text(x).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.soft)
+            }
+            .padding(.top, 2)
+        }
     }
 }
 

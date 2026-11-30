@@ -418,6 +418,23 @@ struct StudyPack: Decodable {
     var dissect: [String: Dissect]
     /// 叠章(诗经):章号 → 各首诗。老包没有这个键,是空表。
     var stanzas: [String: [Stanza]]
+    /// 这本书挂哪一组的组包(规格 §6.4:命理九本是 "mingli");没有概念层的书 nil。
+    var base: String?
+    /// 每章的前置条(机算,规格 §6.2):章号 → 概念 id(已按前置深度由浅到深排)。
+    var needs: [String: [String]]
+    /// 正文里的四柱(机算;命例盘那一单才用,这里只认得、留着)。
+    var pillars: [PillarSpot]
+    struct PillarSpot: Decodable, Hashable {
+        var ch: Int
+        var seg: Int
+        var at: Int?
+        var raw: String?
+        var pillars: [String]
+        var kind: String?
+        var dayun: [String]?
+    }
+    /// 这一章要用到的概念 id(没有的是空)。
+    func needs(ch: Int) -> [String] { needs[String(ch)] ?? [] }
 
     /// 节的起止(由 marks 的 open / close 配出来;交叉、不成对的在构建期被闸挡掉,这里只按栈配)。
     struct Section: Hashable { var key: String; var from: Loc; var to: Loc }
@@ -449,6 +466,9 @@ struct StudyPack: Decodable {
         flaws = (try? c.decode([Lenient<Flaw>].self, forKey: .flaws))?.compactMap(\.value) ?? []
         dissect = (try? c.decode([String: Lenient<Dissect>].self, forKey: .dissect))?.compactMapValues(\.value) ?? [:]
         stanzas = (try? c.decode([String: [Lenient<Stanza>]].self, forKey: .stanzas))?.mapValues { $0.compactMap(\.value) } ?? [:]
+        base = (try? c.decode(String.self, forKey: .base)).flatMap { $0.isEmpty ? nil : $0 }
+        needs = (try? c.decode([String: [Lenient<String>]].self, forKey: .needs))?.mapValues { $0.compactMap(\.value) } ?? [:]
+        pillars = (try? c.decode([Lenient<PillarSpot>].self, forKey: .pillars))?.compactMap(\.value) ?? []
         sections = Self.pairSections(marks)
         // 跨书落点里写的就是本书的,当本书的落点(covers / 反向记号都按本书算)
         let own = book
@@ -463,7 +483,7 @@ struct StudyPack: Decodable {
         // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
         if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -734,10 +754,13 @@ enum StudyStore {
 /// 表滚到这一步的第一组)·「@fold:章:起:止」筛读时略掉的几段,点了展开这一处。
 enum StudyEntry {
     case skeleton(ch: Int), spread(ch: Int, seg: Int, step: Int? = nil), fold(ch: Int, from: Int, to: Int), dissect(ch: Int), flaw(Int), stanza(ch: Int, seg: Int)
+    /// 「@concept:<id>」章首前置条上的一个概念(组包,规格 §6.3)。
+    case concept(String)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
-        if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
+        if p.count == 2, p[0] == "concept", !p[1].isEmpty { self = .concept(p[1]) }
+        else if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
         else if p.count == 2, p[0] == "dissect", let c = Int(p[1]) { self = .dissect(ch: c) }
         else if p.count == 2, p[0] == "flaw", let i = Int(p[1]) { self = .flaw(i) }
         else if p.count == 3, p[0] == "stanza", let c = Int(p[1]), let s = Int(p[2]) { self = .stanza(ch: c, seg: s) }
@@ -754,6 +777,7 @@ enum StudyEntry {
         case .dissect(let c): return "@dissect:\(c)"
         case .flaw(let i): return "@flaw:\(i)"
         case .stanza(let c, let s): return "@stanza:\(c):\(s)"
+        case .concept(let id): return "@concept:" + id
         }
     }
     /// 旁白自定义动作的名字。
@@ -765,6 +789,7 @@ enum StudyEntry {
         case .dissect: return "拆这一卷"
         case .flaw: return "破绽"
         case .stanza: return "叠章对照"
+        case .concept: return "概念"
         }
     }
 }

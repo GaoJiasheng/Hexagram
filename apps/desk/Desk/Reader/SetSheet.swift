@@ -11,8 +11,15 @@ enum StudyRoute: Hashable, Identifiable {
     /// dissect:拆这一卷(伪书,章号)· flaw:一处破绽的卡(flaws 下标),见 ForgeryViews.swift。
     /// stanza:叠章对照(诗经,章号、诗题段),见 StanzaViews.swift。
     case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int, Int? = nil), yao(Int, Int), gua(Int), dissect(Int), flaw(Int), stanza(Int, Int)
+    /// 概念层(组包,规格 §6.3,见 ConceptViews.swift):note 带「概念 · 伤官 ›」入口的详注 · concept 一张概念卡 ·
+    /// concepts 全部概念(可筛)· history 这门学问的来路。这几层不要求这本书有读法包里的别的东西。
+    case note(Note), concept(String), concepts, history
     var id: String {
         switch self {
+        case .note(let n): return "n:" + n.id
+        case .concept(let c): return "o:" + c
+        case .concepts: return "os"
+        case .history: return "h"
         case .card(let c): return "c:" + c.id
         case .set(let k): return "s:" + k
         case .index(let k): return "i:" + k
@@ -34,11 +41,12 @@ enum StudyRoute: Hashable, Identifiable {
         case .dissect(let c): self = .dissect(c)
         case .flaw(let i): self = .flaw(i)
         case .stanza(let c, let t): self = .stanza(c, t)
+        case .concept(let id): self = .concept(id)
         }
     }
     /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
     var isCard: Bool {
-        switch self { case .card, .yao, .flaw, .stanza: return true; default: return false }
+        switch self { case .card, .yao, .flaw, .stanza, .note, .concept: return true; default: return false }
     }
 }
 
@@ -188,8 +196,11 @@ struct StudyBrowser: View {
                 }
                 .padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 2)
             }
-            if let study {
+            if let r = conceptRoute(top) {
+                r
+            } else if let study {
                 switch top {
+                case .note, .concept, .concepts, .history: EmptyView()
                 case .card(let c):
                     StudyCardPage(ref: c, study: study, accent: accent, measured: $measured, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
                                   openSet: { push(.set($0)) })
@@ -228,13 +239,44 @@ struct StudyBrowser: View {
         .id(top)        // 换层时各页自己的滚动、筛选重新来
         .background(Ink.paper)
         .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent,
-                               cap: { switch top { case .yao: return 780; case .stanza: return 720; default: return 620 } }()))
+                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept: return 700; default: return 620 } }()))
         .presentationDragIndicator(.visible)
     }
 
+    /// 概念层的几页(不要求有读法包;组包不在本机时整页空着)。
+    private func conceptRoute(_ r: StudyRoute) -> AnyView? {
+        let base = BaseStore.shared.pack(for: book.id)
+        let jumpTo: (StudyPack.Loc) -> Void = { onJump($0.normalized(book.id), nil) }
+        switch r {
+        case .note(let n):
+            return AnyView(NoteConceptPage(note: n, concept: base?.concept(named: n.k).flatMap { id in base?.concepts[id].map { (id, $0.name) } }, accent: accent,
+                                           measured: $measured, open: { push(.concept($0)) }))
+        case .concept(let id):
+            guard let base else { return AnyView(EmptyView()) }
+            return AnyView(ConceptCardPage(book: book, pack: pack, base: base, id: id, accent: accent, measured: $measured,
+                                           open: { push(.concept($0)) }, jump: jumpTo))
+        case .concepts:
+            guard let base else { return AnyView(EmptyView()) }
+            return AnyView(ConceptListPage(base: base, accent: accent, open: { push(.concept($0)) }))
+        case .history:
+            guard let base else { return AnyView(EmptyView()) }
+            return AnyView(BaseHistoryPage(base: base, accent: accent))
+        default: return nil
+        }
+    }
+
     private var backTitle: String {
-        guard stack.count > 1, let study else { return "返回" }
+        guard stack.count > 1 else { return "返回" }
         switch stack[stack.count - 2] {
+        case .note(let n): return n.k
+        case .concept(let id): return BaseStore.shared.pack(for: book.id)?.concepts[id]?.name ?? "概念"
+        case .concepts: return "全部概念"
+        case .history: return "这门学问的来路"
+        default: break
+        }
+        guard let study else { return "返回" }
+        switch stack[stack.count - 2] {
+        case .note, .concept, .concepts, .history: return "返回"
         case .card(let c): return study.card(c.key)?.name ?? "说明"
         case .set(let k): return study.set(k)?.name ?? "汇读"
         case .index(let k): return study.index(k)?.title ?? "目录"

@@ -1,0 +1,15 @@
+{
+ "book": "zhenquan",
+ "v": 1,
+ "base": "mingli",
+ "needs": {
+  "4": [
+   "wuxing",
+   "dizhi",
+   "sishi",
+   "changsheng",
+   "ganzhi",
+   "wangxiang"
+  ]
+ }
+}

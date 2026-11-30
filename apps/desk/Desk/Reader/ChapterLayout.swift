@@ -32,6 +32,11 @@ extension NSAttributedString.Key {
     /// 破绽(伪书读法包 flaws,规格 §5.1 M):值是逗号分隔的 flaws 下标。字下面一道警示色的波浪线由 DeskLayoutManager 画
     /// (注释是点线、互指是实线、破绽是波浪线,三样分得开);只打属性,不碰排版。
     static let deskFlaw = NSAttributedString.Key("desk.flaw")
+    /// 章首前置条(规格 §6.3)上的一个概念小签:值是「组|概念 id」。底下的圆角底色由 DeskLayoutManager 画,
+    /// 打开过的卡(ConceptSeen)画时整签变淡——不进排版,读过一张卡回来不重排、只重画。
+    static let deskChip = NSAttributedString.Key("desk.chip")
+    /// 前置条这一行(值是「这一章要用到:十神、月令……」,旁白念它)。
+    static let deskNeeds = NSAttributedString.Key("desk.needs")
 }
 
 extension UIColor {
@@ -113,6 +118,18 @@ final class DeskLayoutManager: NSLayoutManager {
                 wave.stroke()
             }
         }
+        // 前置条的小签:圆角底色;打开过的淡一些(字在 drawGlyphs 里一并变淡)
+        ts.enumerateAttribute(.deskChip, in: chars) { v, r, _ in
+            guard let v = v as? String else { return }
+            let g = NSIntersectionRange(glyphRange(forCharacterRange: r, actualCharacterRange: nil), glyphsToShow)
+            guard g.length > 0 else { return }
+            let seen = Self.chipSeen(v)
+            for b in lineBoxes(ts, glyphs: g, origin: origin) {
+                let box = b.insetBy(dx: 0, dy: -b.height * 0.14)
+                tint.withAlphaComponent(seen ? 0.045 : 0.11).setFill()
+                UIBezierPath(roundedRect: box, cornerRadius: box.height / 2).fill()
+            }
+        }
         for b in ruleLines(ts, chars: chars, glyphsToShow: glyphsToShow) {
             tint.withAlphaComponent(0.55).setFill()
             UIBezierPath(roundedRect: b.offsetBy(dx: origin.x, dy: origin.y), cornerRadius: b.width / 2).fill()
@@ -124,6 +141,35 @@ final class DeskLayoutManager: NSLayoutManager {
             tint.withAlphaComponent(0.75).setFill()
             UIBezierPath(roundedRect: CGRect(x: box.minX, y: box.minY + 10, width: 3.5, height: max(box.height - 20, 4)), cornerRadius: 2).fill()
         }
+    }
+
+    /// 小签的值「组|id」→ 这张卡打开过没有。
+    static func chipSeen(_ v: String) -> Bool {
+        let p = v.split(separator: "|", maxSplits: 1).map(String.init)
+        return p.count == 2 && ConceptSeen.isSeen(p[0], p[1])
+    }
+
+    /// 打开过的概念小签,字画淡(只在有 .deskChip 的书上分段画;别的书照旧一次画完)。
+    override func drawGlyphs(forGlyphRange glyphsToShow: NSRange, at origin: CGPoint) {
+        guard let ts = textStorage, let ctx = UIGraphicsGetCurrentContext() else { super.drawGlyphs(forGlyphRange: glyphsToShow, at: origin); return }
+        let chars = characterRange(forGlyphRange: glyphsToShow, actualGlyphRange: nil)
+        var faded: [NSRange] = []
+        ts.enumerateAttribute(.deskChip, in: chars) { v, r, _ in
+            guard let v = v as? String, Self.chipSeen(v) else { return }
+            let g = NSIntersectionRange(glyphRange(forCharacterRange: r, actualCharacterRange: nil), glyphsToShow)
+            if g.length > 0 { faded.append(g) }
+        }
+        guard !faded.isEmpty else { super.drawGlyphs(forGlyphRange: glyphsToShow, at: origin); return }
+        var cur = glyphsToShow.location
+        for f in faded.sorted(by: { $0.location < $1.location }) {
+            if f.location > cur { super.drawGlyphs(forGlyphRange: NSRange(location: cur, length: f.location - cur), at: origin) }
+            ctx.saveGState()
+            ctx.setAlpha(0.42)
+            super.drawGlyphs(forGlyphRange: f, at: origin)
+            ctx.restoreGState()
+            cur = NSMaxRange(f)
+        }
+        if cur < NSMaxRange(glyphsToShow) { super.drawGlyphs(forGlyphRange: NSRange(location: cur, length: NSMaxRange(glyphsToShow) - cur), at: origin) }
     }
 
     /// 一道波浪线(破绽):从 x0 到 x1,中线 y,半个波长一段二次曲线。
@@ -412,6 +458,18 @@ final class ChapterLayout {
         manager.hlStyle = styles
         for r in dirty { manager.invalidateDisplay(forCharacterRange: r) }
         for v in liveViews.allObjects { v.copyHighlights(from: storage, styles: styles) }
+    }
+
+    /// 前置条的小签重画一遍(读过一张概念卡回来:变淡;不动排版)。
+    func redrawChips() {
+        var any = false
+        storage.enumerateAttribute(.deskChip, in: NSRange(location: 0, length: storage.length)) { v, _, stop in if v != nil { any = true; stop.pointee = true } }
+        guard any else { return }
+        manager.invalidateDisplay(forCharacterRange: NSRange(location: 0, length: storage.length))
+        for v in liveViews.allObjects {
+            v.layoutManagerD.invalidateDisplay(forCharacterRange: NSRange(location: 0, length: v.textStorage.length))
+            v.setNeedsDisplay()
+        }
     }
 
     // MARK: 显示用的文本框
@@ -978,7 +1036,35 @@ final class ChapterLayout {
             p.addAttribute(.deskCard, value: StudyEntry.dissect(ch: ch.no).raw, range: NSRange(location: 0, length: p.length - 1))
             return p
         }
-        let below = skel != nil || dis != nil      // 章题下面还接着骨架 / 拆这一卷那两行
+        // 章首的前置条(规格 §6.3):「这一章要用到」+ 各概念的小签(可点出概念卡;打开过的画淡)。读法包有 needs、本机有组包才出;
+        // 没有的书这里是 nil,下面的排法一个字节不变
+        let needsLine: ((CGFloat) -> NSAttributedString)? = {
+            guard let study, let g = study.base, case let ids = study.needs(ch: ch.no), !ids.isEmpty,
+                  let base = BaseStore.shared.pack(g) else { return nil }
+            let named = ids.compactMap { id in base.concepts[id].map { (id, $0.name) } }
+            guard !named.isEmpty else { return nil }
+            return { spacing in
+                let ps = NSMutableParagraphStyle()
+                ps.paragraphSpacing = spacing
+                ps.lineSpacing = style.fontSize * 0.5
+                let size = max(14, style.fontSize * 0.62)
+                let font = UIFont.systemFont(ofSize: size, weight: .medium)
+                let p = NSMutableAttributedString(string: "这一章要用到\u{2003}", attributes: [
+                    .font: UIFont.systemFont(ofSize: max(13, style.fontSize * 0.56), weight: .semibold), .foregroundColor: style.soft, .kern: 1])
+                for (i, (id, name)) in named.enumerated() {
+                    if i > 0 { p.append(NSAttributedString(string: "\u{2004}", attributes: [.font: font])) }
+                    // 签的两头各留四分之一个字的空(U+2005,底色画到这里),字与字、空与字之间不断行(U+2060):一个签不拆到两行
+                    let t = (["\u{2005}"] + name.map(String.init) + ["\u{2005}"]).joined(separator: "\u{2060}")
+                    p.append(NSAttributedString(string: t, attributes: [.font: font, .foregroundColor: style.accent,
+                                                                         .deskChip: g + "|" + id, .deskCard: StudyEntry.concept(id).raw]))
+                }
+                p.append(NSAttributedString(string: "\n", attributes: [.font: font]))
+                p.addAttributes([.paragraphStyle: ps, .deskSeg: -1, .deskNeeds: "这一章要用到\u{FF1A}" + named.map(\.1).joined(separator: "、")],
+                                range: NSRange(location: 0, length: p.length))
+                return p
+            }
+        }()
+        let below = skel != nil || dis != nil || needsLine != nil      // 章题下面还接着骨架 / 拆这一卷那两行 / 前置条
         if !ch.title.isEmpty {
             // 卦名下面一行:读音 + 一句提要;传的第一章:篇首一段说明
             let guaSub: String? = ch.gua.flatMap { g in
@@ -1015,13 +1101,14 @@ final class ChapterLayout {
                 }
                 out.append(sub)
             }
-            if skel != nil { out.append(skelLine(style.fontSize * 1.2)) }
-            else if dis != nil { out.append(disLine(style.fontSize * 1.2)) }
+            if skel != nil { out.append(skelLine(needsLine != nil ? style.fontSize * 0.55 : style.fontSize * 1.2)) }
+            else if dis != nil { out.append(disLine(needsLine != nil ? style.fontSize * 0.55 : style.fontSize * 1.2)) }
         } else if skel != nil {
-            out.append(skelLine(style.fontSize * 1.2))
+            out.append(skelLine(needsLine != nil ? style.fontSize * 0.55 : style.fontSize * 1.2))
         } else if dis != nil {
-            out.append(disLine(style.fontSize * 1.2))
+            out.append(disLine(needsLine != nil ? style.fontSize * 0.55 : style.fontSize * 1.2))
         }
+        if let needsLine { out.append(needsLine(style.fontSize * 1.2)) }
         // 分层版式(读法包 marks;规格 docs/desk-reading-spec.md §2 A):段按所属层的 style 排——flush 顶格 · flush-bold 顶格加重 ·
         // indent 低一格 · quiet 小一号淡一些 · rule 左侧一道细线(DeskLayoutManager 画)。段上方标段名(层名 · label,有卡的带小 i 可点);
         // 节(open … close)起处另起节头。没有 marks 的书照旧平排。周易的卦另有几样数据表达不了的:爻题着色可点、文言节头下一句交代、爻辞与小象挨着。

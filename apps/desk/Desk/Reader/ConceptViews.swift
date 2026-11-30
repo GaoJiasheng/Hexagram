@@ -1,0 +1,457 @@
+import SwiftUI
+
+// 概念层(规格 docs/desk-reading-spec.md §6.3 第 1、3、4 条):详注表单顶上的概念入口、概念卡、全部概念、这门学问的来路、
+// 书首页的「底座」。数据是组包(BasePack);表单都是 StudyBrowser 里的一层,卡与卡之间一路点下去、左上「‹」退回来。
+// 我方写的固定文字只说「书里怎么说」:不出现吉凶、断语、教人套用的话。
+
+/// 一节的小标题(概念卡各节、书首页)。
+private struct ConceptHead: View {
+    let text: String
+    let accent: Color
+    var body: some View {
+        Text(text).font(.system(size: 12.5, weight: .semibold)).kerning(2).foregroundStyle(accent)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// 一个概念的小签:名字,打开过的带一个小勾(书首页)。
+struct ConceptChip: View {
+    let name: String
+    var seen = false
+    var showSeen = false
+    let accent: Color
+    var action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 4) {
+                if showSeen && seen { Image(systemName: "checkmark").font(.system(size: 9.5, weight: .heavy)).foregroundStyle(accent) }
+                Text(name).font(Fonts.song(15))
+                if !showSeen { Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.faint) }
+            }
+            .foregroundStyle(showSeen && seen ? Ink.soft : Ink.text)
+            .padding(.horizontal, 11).padding(.vertical, 7)
+            .background(accent.opacity(showSeen && seen ? 0.05 : 0.09), in: Capsule())
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(name + (showSeen && seen ? ",看过" : ""))
+        .accessibilityHint("看这张卡")
+    }
+}
+
+// MARK: 详注表单顶上的入口
+
+/// 注的词是一个概念时的详注:顶上一条「概念 · 伤官 ›」(点了进概念卡),下面照旧是这条注。
+struct NoteConceptPage: View {
+    let note: Note
+    /// (概念 id, 名字);组包不在本机时 nil,只剩注。
+    let concept: (String, String)?
+    let accent: Color
+    @Binding var measured: CGFloat
+    var open: (String) -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                if let (id, name) = concept {
+                    Button { open(id) } label: {
+                        HStack(spacing: 8) {
+                            Text("概念").font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                            Text("·").foregroundStyle(Ink.faint)
+                            Text(name).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(accent)
+                        }
+                        .padding(.horizontal, 14).padding(.vertical, 11)
+                        .background(accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
+                        .contentShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("概念:" + name)
+                    .accessibilityHint("看这个词本身:前置、书里怎么判、书证")
+                    .accessibilityAddTraits(.isButton)
+                }
+                NoteContent(note: note, accent: accent)
+            }
+            .frame(maxWidth: 640, alignment: .leading)
+            .padding(24)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured = $0 + 12 }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+// MARK: 概念卡
+
+/// 一张概念卡:层级、名字、别称、一句、展开;先看(前置)与用到它的;算一算;书里怎么判;一个例;书证;各家;来历。
+/// 没有数据的节整节不出。卡底常驻一行(只在命理、中医两组)。
+struct ConceptCardPage: View {
+    let book: BookInfo
+    let pack: BookPack?
+    let base: BasePack
+    let id: String
+    let accent: Color
+    @Binding var measured: CGFloat
+    var open: (String) -> Void
+    var jump: (StudyPack.Loc) -> Void
+    /// 用到它的:至多列这么多个。
+    static let usersCap = 8
+
+    var body: some View {
+        if let c = base.concepts[id] {
+            let foot = base.footnote
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(c.tierName).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        Text(c.name).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                        if !c.aliases.isEmpty {
+                            Text("又称\u{FF1A}" + c.aliases.joined(separator: "、")).font(.system(size: 13.5)).foregroundStyle(Ink.soft)
+                        }
+                    }
+                    if !c.brief.isEmpty { para(c.brief, size: 17, weight: .medium, color: Ink.text) }
+                    ForEach(c.body, id: \.self) { para($0, size: 16, color: Ink.soft) }
+                    graph(c)
+                    let lines = c.calc.compactMap(ConceptCalc.line)
+                    if !lines.isEmpty {
+                        VStack(alignment: .leading, spacing: 8) {
+                            ConceptHead(text: "算一算", accent: accent)
+                            ConceptCalcView(lines: lines, accent: accent)
+                        }
+                    }
+                    if !c.rules.isEmpty { section("书里怎么判") { ForEach(Array(c.rules.enumerated()), id: \.offset) { _, p in point(p.note, p.at) } } }
+                    if let eg = c.eg { section("一个例") { point(eg.note, eg.at) } }
+                    if !c.cites.isEmpty { section("书证") { ForEach(Array(c.cites.enumerated()), id: \.offset) { _, p in point(p.note, p.at) } } }
+                    if !c.schools.isEmpty {
+                        section("各家") {
+                            ForEach(Array(c.schools.enumerated()), id: \.offset) { _, s in
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(s.name).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
+                                    if !s.note.isEmpty { para(s.note, size: 15, color: Ink.soft) }
+                                    if let at = s.at { excerpt(at) }
+                                }
+                            }
+                        }
+                    }
+                    if let o = c.origin {
+                        section("来历") {
+                            if !o.text.isEmpty { para(o.text, size: 15.5, color: Ink.text) }
+                            ForEach(o.quotes, id: \.self) { DaoduQuote(quote: $0, tint: accent) }
+                            if let at = o.at { excerpt(at) }
+                        }
+                    }
+                }
+                .frame(maxWidth: 640, alignment: .leading)
+                .padding(.horizontal, 24).padding(.top, 22).padding(.bottom, 20)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured = $0 + 12 + (foot == nil ? 0 : 44) }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if let foot {
+                    Text(foot).font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
+                        .frame(maxWidth: .infinity).padding(.vertical, 12)
+                        .background(alignment: .top) {
+                            Ink.paper.overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5) }.ignoresSafeArea(edges: .bottom)
+                        }
+                }
+            }
+            .onAppear { ConceptSeen.mark(base.group, id) }
+        }
+    }
+
+    /// 先看(前置)一行、用到它的一行。
+    @ViewBuilder private func graph(_ c: BasePack.Concept) -> some View {
+        let needs = base.needs(of: id)
+        let users = base.users(of: id)
+        if !needs.isEmpty || !users.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                if !needs.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        ConceptHead(text: "先看", accent: accent)
+                        ChipFlow(spacing: 8) { ForEach(needs, id: \.self) { chip($0) } }
+                    }
+                }
+                if !users.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        ConceptHead(text: "用到它的", accent: accent)
+                        ChipFlow(spacing: 8) {
+                            ForEach(users.prefix(Self.usersCap), id: \.self) { chip($0) }
+                            if users.count > Self.usersCap {
+                                Text("…等 \(users.count) 个").font(.system(size: 13)).foregroundStyle(Ink.faint).padding(.vertical, 7)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func chip(_ k: String) -> some View {
+        ConceptChip(name: base.concepts[k]?.name ?? k, accent: accent) { open(k) }
+    }
+
+    private func section<C: View>(_ title: String, @ViewBuilder _ c: () -> C) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ConceptHead(text: title, accent: accent)
+            c()
+        }
+    }
+
+    private func para(_ t: String, size: CGFloat, weight: Font.Weight = .regular, color: Color) -> some View {
+        Text(t).font(.system(size: size, weight: weight)).lineSpacing(6).foregroundStyle(color).fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// 一处落点:一句说明 + 原文两三行(k 加重)+ 去那里。
+    private func point(_ note: String, _ at: StudyPack.Loc) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if !note.isEmpty { para(note, size: 15, weight: .medium, color: Ink.text) }
+            excerpt(at)
+        }
+    }
+
+    private func excerpt(_ at: StudyPack.Loc) -> some View {
+        LocExcerpt(book: book, pack: pack, loc: at.normalized(book.id), accent: accent, go: jump)
+    }
+}
+
+// MARK: 算一算
+
+/// 卡上可算的断言,现算对得上的排成一行行小签(「甲 见 庚 · 七杀」)。独立成一个小视图:以后由小表取代(卡上的 widget 键)。
+struct ConceptCalcView: View {
+    let lines: [ConceptCalc.Line]
+    let accent: Color
+    var body: some View {
+        ChipFlow(spacing: 8) {
+            ForEach(lines, id: \.self) { l in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(l.text).font(Fonts.song(15.5)).foregroundStyle(Ink.text)
+                    if let n = l.note { Text(n).font(.system(size: 10.5)).foregroundStyle(Ink.faint) }
+                }
+                .padding(.horizontal, 11).padding(.vertical, 7)
+                .background(Ink.card, in: RoundedRectangle(cornerRadius: 9))
+                .overlay(RoundedRectangle(cornerRadius: 9).stroke(accent.opacity(0.22), lineWidth: 0.75))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(l.spoken + (l.note.map { "。" + $0 } ?? ""))
+            }
+        }
+    }
+}
+
+// MARK: 全部概念
+
+/// 全部概念:顶上筛选框(按名字与别称筛),底座在前、概念在后,各按名字的拼音;点了出卡。
+struct ConceptListPage: View {
+    let base: BasePack
+    let accent: Color
+    var open: (String) -> Void
+    #if DEBUG
+    @State private var query = ProcessInfo.processInfo.environment["DESK_CONCEPT_Q"] ?? ""     // 调试:DESK_CONCEPT_Q=字 打开就筛好
+    #else
+    @State private var query = ""
+    #endif
+    @AppStorage private var seenRaw: String
+
+    init(base: BasePack, accent: Color, open: @escaping (String) -> Void) {
+        self.base = base; self.accent = accent; self.open = open
+        _seenRaw = AppStorage(wrappedValue: "", ConceptSeen.key(base.group))
+    }
+
+    var body: some View {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        let shown = base.allIDs.filter { id in
+            guard !q.isEmpty, let c = base.concepts[id] else { return true }
+            return c.name.contains(q) || c.aliases.contains { $0.contains(q) }
+        }
+        let seen = ConceptSeen.parse(seenRaw)
+        let groups: [(String, [String])] = [("底座", shown.filter { base.concepts[$0]?.isBasic == true }),
+                                             ("概念", shown.filter { base.concepts[$0]?.isBasic != true })].filter { !$0.1.isEmpty }
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("概念 · \(base.concepts.count) 张").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                    Text("全部概念").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                    searchField
+                }
+                .padding(.bottom, 8)
+                ForEach(groups, id: \.0) { g in
+                    Section {
+                        ForEach(g.1, id: \.self) { id in
+                            row(id, seen: seen.contains(id))
+                            Rectangle().fill(Ink.line).frame(height: 0.5)
+                        }
+                    } header: {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(g.0).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                            Spacer()
+                            Text("\(g.1.count)").font(Fonts.num(12, weight: .medium)).foregroundStyle(Ink.faint)
+                        }
+                        .padding(.top, 16).padding(.bottom, 6)
+                        .background(Ink.paper)
+                        .overlay(alignment: .bottom) { Rectangle().fill(Ink.line).frame(height: 0.5) }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(g.0),\(g.1.count) 张")
+                        .accessibilityAddTraits(.isHeader)
+                    }
+                }
+                if shown.isEmpty {
+                    Text("没有找到「\(q)」").font(.system(size: 15)).foregroundStyle(Ink.soft).frame(maxWidth: .infinity).padding(.vertical, 40)
+                }
+            }
+            .frame(maxWidth: 640, alignment: .leading)
+            .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 32)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollDismissesKeyboard(.immediately)
+    }
+
+    private var searchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.faint)
+            TextField("按名字或别称筛", text: $query).font(.system(size: 16)).submitLabel(.search).autocorrectionDisabled()
+            if !query.isEmpty {
+                Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Ink.faint).frame(width: 30, height: 30) }
+                    .accessibilityLabel("清除")
+            }
+        }
+        .padding(.horizontal, 12).padding(.vertical, 7)
+        .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ink.line, lineWidth: 1))
+    }
+
+    private func row(_ id: String, seen: Bool) -> some View {
+        let c = base.concepts[id]
+        return Button { open(id) } label: {
+            HStack(alignment: .top, spacing: 10) {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(c?.name ?? id).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
+                        if let a = c?.aliases, !a.isEmpty { Text(a.joined(separator: "、")).font(.system(size: 12.5)).foregroundStyle(Ink.faint).lineLimit(1) }
+                    }
+                    if let b = c?.brief, !b.isEmpty {
+                        Text(b).font(.system(size: 13.5)).foregroundStyle(Ink.soft).lineSpacing(2).lineLimit(2).multilineTextAlignment(.leading)
+                    }
+                }
+                Spacer(minLength: 4)
+                if seen { Image(systemName: "checkmark").font(.system(size: 11, weight: .heavy)).foregroundStyle(accent).padding(.top, 6) }
+                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint).padding(.top, 6)
+            }
+            .padding(.vertical, 11)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel((c?.name ?? id) + (seen ? ",看过" : "") + ((c?.brief).map { "。" + $0 } ?? ""))
+        .accessibilityHint("看这张卡")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+// MARK: 这门学问的来路
+
+/// 组包的 history:各节题、几段、站内导读的引文。
+struct BaseHistoryPage: View {
+    let base: BasePack
+    let accent: Color
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("来路").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                    Text("这门学问的来路").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                }
+                ForEach(Array(base.history.enumerated()), id: \.offset) { _, h in
+                    VStack(alignment: .leading, spacing: 10) {
+                        if !h.title.isEmpty { Text(h.title).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader) }
+                        ForEach(h.body, id: \.self) { p in
+                            Text(p).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                        }
+                        ForEach(h.quotes, id: \.self) { DaoduQuote(quote: $0, tint: accent) }
+                    }
+                }
+            }
+            .frame(maxWidth: 640, alignment: .leading)
+            .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 32)
+            .frame(maxWidth: .infinity)
+        }
+    }
+}
+
+// MARK: 书首页「底座」
+
+/// 有组包的书的首页一块:底座卡按前置深度分层(一层一行小签,层间一个向下的小箭头),打开过的打勾;
+/// 下面「全部概念 · N 张」与(组包有 history 才有的)「这门学问的来路」。点了在表单里打开。
+struct BaseShelfSection: View {
+    let base: BasePack
+    let accent: Color
+    var open: (StudyRoute) -> Void
+    @AppStorage private var seenRaw: String
+
+    init(base: BasePack, accent: Color, open: @escaping (StudyRoute) -> Void) {
+        self.base = base; self.accent = accent; self.open = open
+        _seenRaw = AppStorage(wrappedValue: "", ConceptSeen.key(base.group))
+    }
+
+    var body: some View {
+        let layers = base.basicLayers
+        let seen = ConceptSeen.parse(seenRaw)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 12) {
+                Image(systemName: "square.stack.3d.down.right").font(.system(size: 16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("底座").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                    Text("读这几本书先要懂的基础\u{FF0C}从上往下一层靠一层").font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                }
+                Spacer(minLength: 0)
+                let n = base.concepts.values.filter(\.isBasic).count
+                Text("看过 \(base.concepts.filter { $0.value.isBasic && seen.contains($0.key) }.count) / \(n)").font(.system(size: 12)).foregroundStyle(Ink.faint)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            if !layers.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(Array(layers.enumerated()), id: \.offset) { i, ids in
+                        if i > 0 {
+                            Image(systemName: "arrow.down").font(.system(size: 10, weight: .semibold)).foregroundStyle(accent.opacity(0.45))
+                                .padding(.leading, 14).accessibilityHidden(true)
+                        }
+                        ChipFlow(spacing: 8) {
+                            ForEach(ids, id: \.self) { id in
+                                ConceptChip(name: base.concepts[id]?.name ?? id, seen: seen.contains(id), showSeen: true, accent: accent) { open(.concept(id)) }
+                            }
+                        }
+                        .accessibilityElement(children: .contain)
+                        .accessibilityLabel("第 \(i + 1) 层")
+                    }
+                }
+            }
+            Rectangle().fill(Ink.line).frame(height: 0.5)
+            row("全部概念", sub: "\(base.concepts.count) 张\u{FF0C}按名字与别称筛", icon: "list.bullet.rectangle") { open(.concepts) }
+            if !base.history.isEmpty {
+                row("这门学问的来路", sub: "\(base.history.count) 节", icon: "point.topleft.down.to.point.bottomright.curvepath") { open(.history) }
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func row(_ title: String, sub: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: icon).font(.system(size: 14)).foregroundStyle(accent).frame(width: 22)
+                Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
+                Text(sub).font(.system(size: 12)).foregroundStyle(Ink.faint)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+            }
+            .padding(.horizontal, 12).padding(.vertical, 10)
+            .background(accent.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
+            .contentShape(RoundedRectangle(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title),\(sub)")
+        .accessibilityAddTraits(.isButton)
+    }
+}
