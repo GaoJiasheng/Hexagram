@@ -351,8 +351,9 @@ private struct OutlineBody: View {
     // MARK: matrix(行 × 列;行名一栏钉在左边,表身横着滑)
 
     private static let rowHeadW: CGFloat = 86
-    private static let cellW: CGFloat = 118
-    private static let cellH: CGFloat = 64
+    private static let cellW: CGFloat = 124
+    // 每格是一句原文(孝经五等之孝):留够三行,否则字与底下的进度记号抢高度,只剩一行加省略号
+    private static let cellH: CGFloat = 94
     private static let colHeadH: CGFloat = 30
 
     @ViewBuilder private var matrix: some View {
@@ -396,7 +397,7 @@ private struct OutlineBody: View {
             let title = cell.title ?? ch?.title ?? ""
             Button { open(cell.at.ch) } label: {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(Fonts.song(14.5)).foregroundStyle(Ink.text).lineLimit(2).multilineTextAlignment(.leading)
+                    Text(title).font(Fonts.song(14.5)).foregroundStyle(Ink.text).lineLimit(3).multilineTextAlignment(.leading)
                     Spacer(minLength: 0)
                     HStack(spacing: 4) {
                         if let n = cell.n { Text("\(n) 处").font(Fonts.num(11, weight: .medium)).foregroundStyle(Ink.faint) }

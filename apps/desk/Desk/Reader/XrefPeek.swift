@@ -33,6 +33,7 @@ struct XrefRef: Hashable {
         case "quote": return reverse ? "被引于" : "引自"
         case "echo": return "又见"
         case "gloss": return reverse ? "解说见" : "所解"
+        case "rebut": return reverse ? "被驳于" : "所驳"      // 荀子驳孟、墨、庄(读法包现写作 gloss,改 rebut 即用这一对)
         case "sequel": return reverse ? "上承" : "下接"
         default: return "又见"
         }
@@ -87,7 +88,7 @@ struct XrefPeekBar: View {
                         .accessibilityLabel("收起")
                     }
                     .font(.system(size: 13, weight: .semibold)).tint(accent)
-                    if foreign && local {
+                    if foreign && local && CrossBook.line(other) != CrossBook.shortPlace(other) {
                         // 跨书:原文上面一行小字写书名与章题(诗经取落点往前最近的诗题)
                         Text(CrossBook.line(other)).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
                             .padding(.bottom, -4)

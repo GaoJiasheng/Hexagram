@@ -217,6 +217,9 @@ final class ReaderModel {
         rebuild()
     }
 
+    /// 读法包换了(刚下好):按新包重排,留在原来那一段。
+    func reloadStudy() { rebuild() }
+
     private func rebuild() {
         guard pageSize != .zero else { return }
         layouts.removeAll()

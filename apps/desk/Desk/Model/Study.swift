@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 
 /// 读法包 v1(格式 docs/desk-reading-spec.md §1;道理 docs/desk-reading-design.md):一本书自己的「形」。
 /// 由 scripts/desk/build-study.mjs 生成;内置六本随 App 带(Desk/Study/<id>.study.json),其余按清单 `study` 下载。
@@ -692,6 +693,11 @@ struct StudyInfo: Codable, Hashable {
 /// 清单上有 `study` 而本机没有、或文件名变了,加书 / 打开书时按需下载;下不到不碍读书,下次再试。
 @MainActor
 enum StudyStore {
+    /// 下好新读法包时加一:书首页在 body 里经 pack() 读到它,加书后马上打开书首页也会在包到了时刷新;阅读页另看它重排。
+    @MainActor @Observable final class Signal {
+        static let shared = Signal()
+        fileprivate(set) var version = 0
+    }
     private static var cache: [String: StudyPack?] = [:]
     private static var loading: Set<String> = []
     /// 本次运行里下失败过的文件(不在每次打开时都去连)。
@@ -707,6 +713,7 @@ enum StudyStore {
     private static func localName(_ id: String) -> String? { UserDefaults.standard.string(forKey: "desk.study.\(id)") }
 
     static func pack(_ book: String) -> StudyPack? {
+        _ = Signal.shared.version
         if let c = cache[book] { return c }
         #if DEBUG
         // 调试入口:DESK_STUDY=<路径> 读这份读法包(只顶替 book 与它相同的那本书),试读法包而不进仓库;
@@ -756,6 +763,7 @@ enum StudyStore {
         do { try data.write(to: local(b.id), options: .atomic) } catch { return }
         UserDefaults.standard.set(info.file, forKey: "desk.study.\(b.id)")
         cache[b.id] = p
+        Signal.shared.version += 1
     }
 }
 

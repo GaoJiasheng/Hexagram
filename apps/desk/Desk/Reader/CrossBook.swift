@@ -30,6 +30,7 @@ enum CrossBook {
     /// 章题与诗题:「商颂 · 玄鸟」「学而第一」;包不在本机返回 nil。
     static func place(_ l: StudyPack.Loc) -> String? {
         guard let id = l.book, let b = info(id), let p = pack(id) else { return nil }
+        if untitledSingle(p) { return poemTitle(p, l) }      // 一篇无题的书(大学、中庸):只写书名,不出「第一篇」
         let name = StudyPlace.name(b, p, ch: l.ch)
         if let t = poemTitle(p, l), t != name { return name + " · " + t }
         return name
@@ -38,7 +39,12 @@ enum CrossBook {
     static func shortPlace(_ l: StudyPack.Loc) -> String {
         guard let id = l.book else { return "" }
         guard let b = info(id), let p = pack(id) else { return bookTitle(id) }
+        if untitledSingle(p) { return poemTitle(p, l) ?? bookTitle(id) }
         return poemTitle(p, l) ?? StudyPlace.name(b, p, ch: l.ch)
+    }
+    /// 全书只一章且这章没有题(大学、中庸):章名「第一篇」说不出什么,用书名。
+    static func untitledSingle(_ p: BookPack) -> Bool {
+        p.chapters.count == 1 && p.chapters[0].title.trimmingCharacters(in: .whitespaces).isEmpty
     }
     /// 预览条上方那一行:「《诗经》· 商颂 · 玄鸟」;包不在本机只出书名。
     static func line(_ l: StudyPack.Loc) -> String {

@@ -338,7 +338,32 @@ struct PillarChartPage: View {
             if quotes.count == 1, let q = quotes.first, PillarQuotes.han((q.text as NSString).substring(from: min((q.text as NSString).length, q.skip.map(NSMaxRange).max() ?? 0))) < 2 {
                 // 穷通宝鉴一类:原书先讲、后列四柱,四柱后面没有紧跟的话——照实说,不另找
                 Text("原书在这里只列四柱\u{FF0C}后面没有紧跟的评语。").font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+                if let c = ownerPack?.chapter(pc.spot.ch), let h = PillarQuotes.heading(pc.spot, text: { c.segs[safe: $0]?.o }) {
+                    headingRow(pc, h)
+                }
             }
+        }
+    }
+
+    /// 只列四柱的命例:列在哪个小标题之下,「去那里」落到那个小标题。
+    private func headingRow(_ pc: PillarCase, _ h: (seg: Int, title: String)) -> some View {
+        let loc = StudyPack.Loc(ch: pc.spot.ch, seg: h.seg, k: h.title, book: owner == book.id ? nil : owner)
+        let line = "列在\u{300C}" + h.title + "\u{300D}之下"
+        return HStack(alignment: .center, spacing: 10) {
+            Text(line).font(.system(size: 13.5)).foregroundStyle(Ink.soft)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Button { jump(loc) } label: {
+                HStack(spacing: 4) {
+                    Text("去那里").font(.system(size: 13.5, weight: .semibold))
+                    Image(systemName: "arrow.right").font(.system(size: 11, weight: .bold))
+                }
+                .foregroundStyle(accent)
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(accent.opacity(0.1), in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("去那里:" + line)
         }
     }
 

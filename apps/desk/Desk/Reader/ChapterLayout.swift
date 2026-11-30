@@ -1252,7 +1252,7 @@ final class ChapterLayout {
             // 段名:在另起了节头的节里只写小标本身(节头已经说了是哪一层),其余写「层名 · 段名」
             if let l = m?.label, !l.isEmpty {
                 let inHeaded = secs.contains { study?.sectionHeaded($0) == true }
-                let text = inHeaded ? l : ([layer?.name].compactMap { $0 }.filter { !$0.isEmpty } + [l]).joined(separator: " · ")
+                let text = inHeaded ? l : ([layer?.name].compactMap { $0 }.filter { !$0.isEmpty && $0 != l } + [l]).joined(separator: " · ")      // 段名与层名同字(近思录「卷首提要」)只写一遍
                 block.append(labelLine(text, m?.card.flatMap { study?.card($0) != nil ? $0 : nil }, i, indent, rule))
             }
             // 摊开(规格 §2 I):有列举的段,段前一行小字「摊开 · 五事 · 七计」,整行一个入口,点了出表。

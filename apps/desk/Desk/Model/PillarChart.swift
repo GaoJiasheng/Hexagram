@@ -325,6 +325,21 @@ enum PillarQuotes {
         return out
     }
 
+    /// 没有紧跟的评语时(穷通宝鉴先论后列四柱):同一章里、四柱所在段之前最近的小标题段(以全角冒号结尾的短段,如「八月丙火：」)。
+    /// 返回段下标与去掉冒号的标题;找不到 nil。text:段下标 → 原文,章外 nil。
+    static func heading(_ s: StudyPack.PillarSpot, text: (Int) -> String?) -> (seg: Int, title: String)? {
+        var j = s.seg - 1
+        while j >= 0, let t = text(j) {
+            let tr = t.trimmingCharacters(in: .whitespacesAndNewlines)
+            if tr.count >= 2, tr.count <= 12, tr.hasSuffix("\u{FF1A}") {
+                let title = String(tr.dropLast()).trimmingCharacters(in: .whitespaces)
+                if han(title) >= 2 { return (j, title) }
+            }
+            j -= 1
+        }
+        return nil
+    }
+
     /// 四柱在原文里的范围:先信 at,对不上再找 raw(找不到 nil)。
     static func rawRange(_ s: StudyPack.PillarSpot, _ ns: NSString) -> NSRange? {
         guard let raw = s.raw, !raw.isEmpty else { return nil }

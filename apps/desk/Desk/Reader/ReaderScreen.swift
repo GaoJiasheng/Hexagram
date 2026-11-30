@@ -152,6 +152,7 @@ struct ReaderScreen: View {
         .task { await StudyStore.ensure(model.book) }      // 清单上的读法包换了新版就补下(下不到照旧用本机 / 随 App 带的)
         .task { await BaseStore.shared.ensure(model.book) }      // 组包同理(只有挂了概念层的书有)
         .onChange(of: HighlightStore.shared.version) { _, _ in model.syncHighlights() }
+        .onChange(of: StudyStore.Signal.shared.version) { _, _ in model.reloadStudy() }      // 读法包刚下好(加书后立即开读):按新包重排
         .onAppear { model.resume() }
         .onDisappear { model.pause(leaving: true) }
         .onChange(of: phase) { _, p in if p == .active { if other == nil && deep == nil { model.resume() } } else { model.pause() } }
@@ -630,7 +631,13 @@ struct ReaderScreen: View {
         guard r.page > 0, model.pageSize != .zero, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id) else { return nil }
         let first = model.layout(r.ch).firstSeg
         guard first.indices.contains(r.page) else { return nil }
-        let s = [study.caption(ch: r.ch, seg: first[r.page]), stepCaption].compactMap { $0 }.joined(separator: " · ")
+        // 节名以章名起头的(孟子「梁惠王上一」接在章名「梁惠王上」后面):去掉重复的章名,页脚成「梁惠王上 · 一」
+        let title = model.chapter(r.ch).title
+        let cap = study.caption(ch: r.ch, seg: first[r.page]).map { c -> String in
+            guard !title.isEmpty, c.hasPrefix(title), c.count > title.count else { return c }
+            return String(c.dropFirst(title.count)).trimmingCharacters(in: CharacterSet(charactersIn: " ·\u{00B7}"))
+        }.flatMap { $0.isEmpty ? nil : $0 }
+        let s = [cap, stepCaption].compactMap { $0 }.joined(separator: " · ")
         return s.isEmpty ? nil : s
     }
 

@@ -32,7 +32,7 @@ export const OUTLINE_KINDS = ['tree', 'grid', 'matrix', 'list', 'chain']
 export const FLAW_KINDS = ['misquote', 'unsourced', 'staged', 'selfclash', 'history']
 // 伪书包里不许出现的「教人施用」句式(粗筛;终审靠人)
 export const USE_WORDS = ['可以用来', '学会这一招', '活学活用', '职场', '谈判技巧', '为我所用']
-export const XREF_KINDS = ['quote', 'echo', 'gloss', 'sequel']
+export const XREF_KINDS = ['quote', 'echo', 'gloss', 'sequel', 'rebut']   // rebut 驳论:这一处在驳对方那句话(荀子驳孟、墨、庄、慎)
 export const SET_KINDS = ['person', 'concept', 'line', 'motif', 'topic', 'pair']
 export const PATH_RULES = ['story', 'monologue', 'dialogue']
 export const QUIZ_KINDS = ['next-line', 'who-said', 'list-recall', 'chengyu-source', 'gua-name', 'whom']

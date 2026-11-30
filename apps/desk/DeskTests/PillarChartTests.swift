@@ -155,6 +155,31 @@ final class PillarChartTests: XCTestCase {
         XCTAssertEqual(PillarQuotes.clip("短"), "短")
     }
 
+    func testHeadingWhenNoComment() throws {
+        // 穷通宝鉴:先论后列四柱,四柱后面没有评语——找同一章里四柱之前最近的小标题(原书卷八「十月庚金」一节,文字取自内容包)
+        let segs: [Int: String] = [
+            79: "九月庚金\(k)",
+            80: "十月庚金\(k)",
+            81: "十月庚金\(c)水冷性寒\(c)非丁莫造\(c)非丙不暖。",
+            82: "丁甲两透\(c)支无水局\(c)一榜有之。",
+            83: "丁亥 辛亥 庚子 壬午",
+            84: "壬辰 辛亥 庚辰 丙子",
+            85: "十一月庚金\(k)",
+        ]
+        let spot = StudyPack.PillarSpot(ch: 8, seg: 84, at: 0, raw: "壬辰 辛亥 庚辰 丙子", pillars: ["壬辰", "辛亥", "庚辰", "丙子"], kind: "case")
+        let other = StudyPack.PillarSpot(ch: 8, seg: 83, at: 0, raw: "丁亥 辛亥 庚子 壬午", pillars: ["丁亥", "辛亥", "庚子", "壬午"], kind: "case")
+        let text: (Int) -> String? = { segs[$0] }
+        let q = PillarQuotes.quotes(spot, spots: [other, spot], text: text)
+        XCTAssertEqual(q.map(\.seg), [84], "下一段是小标题:不算评语")
+        let h = try XCTUnwrap(PillarQuotes.heading(spot, text: text))
+        XCTAssertEqual(h.seg, 80, "取最近的那个,不取更上面的「九月庚金」")
+        XCTAssertEqual(h.title, "十月庚金")
+        // 章首之前没有小标题:不出
+        XCTAssertNil(PillarQuotes.heading(StudyPack.PillarSpot(ch: 8, seg: 2, raw: "x", pillars: [], kind: "case"), text: { [0: "论庚金", 1: "庚金带杀\(c)刚健为最。"][$0] }))
+        // 长段以冒号收尾的不是小标题
+        XCTAssertNil(PillarQuotes.heading(StudyPack.PillarSpot(ch: 1, seg: 1, raw: "x", pillars: [], kind: "case"), text: { [0: "书曰水冷金寒爱丙丁又曰金水伤官要见官\(k)"][$0] }))
+    }
+
     // MARK: 概念卡「一个例」落到命例
 
     func testEgLandsOnCase() throws {
