@@ -1,0 +1,674 @@
+import SwiftUI
+
+// 汇读(E)、说明卡(B)、第二目录(C′)共用的一张表单(规格 docs/desk-reading-spec.md §2 B / E,§1 sets / indexes)。
+// 同一张表单里一层层往下点(卡 → 全书还有 N 处 → 再看说明……),左上「‹」退回上一层,不关表单——
+// 关了再开,读的人就丢了自己是从哪张卡点过来的。
+
+/// 表单里的一层:说明卡 / 一组汇读 / 一张第二目录。
+enum StudyRoute: Hashable, Identifiable {
+    case card(StudyCardRef), set(String), index(String)
+    var id: String {
+        switch self {
+        case .card(let c): return "c:" + c.id
+        case .set(let k): return "s:" + k
+        case .index(let k): return "i:" + k
+        }
+    }
+    var isCard: Bool { if case .card = self { return true }; return false }
+}
+
+/// 汇读的种类名与书首页上的排列次序。
+enum StudyKind {
+    static let order = ["person", "topic", "concept", "motif", "line"]
+    static func label(_ k: String) -> String {
+        ["person": "人物", "topic": "同题", "concept": "概念", "motif": "母题", "line": "一爻"][k] ?? "汇读"
+    }
+}
+
+/// 一处的叫法与原文摘句(汇读条目、互指预览条共用)。
+enum StudyPlace {
+    /// 章名:有序号的题(「学而第一」)、卦、十翼篇章直接用题;短章(道德经)写「第二章 · 美之为美」;其余用题。
+    @MainActor static func name(_ book: BookInfo, _ pack: BookPack, ch: Int) -> String {
+        guard pack.chapters.indices.contains(ch - 1) else { return "第\(Numerals.chinese(ch))\(book.unit)" }
+        let c = pack.chapters[ch - 1]
+        if c.title.isEmpty { return "第\(Numerals.chinese(ch))\(book.unit)" }
+        if c.gua != nil || c.kind == "text" || c.title.contains("第") || book.template != "duanzhang" { return c.title }
+        return "第\(Numerals.chinese(ch))\(book.unit) · \(c.title)"
+    }
+
+    /// 摘句:从 k 前面最近的句读后起(往前最多 before 个字,再远就截断、前面加「…」),k 加重。没有 k 的从段首起。
+    /// 行数由调用处 lineLimit 收。
+    static func excerpt(_ o: String, k: String?, accent: Color, size: CGFloat, before: Int = 16) -> AttributedString {
+        let stops: Set<Character> = ["。", "；", "！", "？", "：", "」"]
+        guard let k, !k.isEmpty, let r = o.range(of: k) else { return AttributedString(o) }
+        var i = r.lowerBound, n = 0
+        var cut = false
+        while i > o.startIndex {
+            let j = o.index(before: i)
+            if stops.contains(o[j]) { break }
+            if n >= before { cut = true; break }
+            i = j; n += 1
+        }
+        var a = AttributedString((cut ? "…" : "") + String(o[i..<r.lowerBound]))
+        var h = AttributedString(k)
+        h.font = Fonts.song(size, bold: true)
+        h.foregroundColor = accent
+        a += h
+        a += AttributedString(String(o[r.upperBound...]))
+        return a
+    }
+
+    /// 一处原文(落点所在段)。
+    @MainActor static func text(_ pack: BookPack?, _ l: StudyPack.Loc) -> String {
+        guard let pack, pack.chapters.indices.contains(l.ch - 1) else { return "" }
+        return pack.chapters[l.ch - 1].text(seg: l.seg ?? 0, layer: "o") ?? ""
+    }
+}
+
+extension StudyPack {
+    /// 一组汇读的条目,按章、段排(数据里是按「问」的先后写的,读的时候按书的次序走)。
+    func orderedItems(_ key: String) -> [SetItem] {
+        (sets[key]?.items ?? []).enumerated()
+            .sorted { ($0.element.at.ch, $0.element.at.seg ?? -1, $0.offset) < ($1.element.at.ch, $1.element.at.seg ?? -1, $1.offset) }
+            .map(\.element)
+    }
+
+    /// 一张卡底下要列的汇读:卡自己写了 set 的、汇读的 card 指向它的、故事卡所在的各组(母题、人物)。
+    func relatedSets(card key: String) -> [(key: String, set: StudySet)] {
+        var out: [(key: String, set: StudySet)] = []
+        func add(_ k: String) { if let s = sets[k], !out.contains(where: { $0.key == k }) { out.append((k, s)) } }
+        if let k = cards[key]?.set { add(k) }
+        for (k, s) in sets.sorted(by: { $0.key < $1.key }) where s.card == key { add(k) }
+        if key.hasPrefix("story:") { for (k, _) in sets(story: key) { add(k) } }
+        return out
+    }
+
+    /// 某组汇读的「顺着读」,从第 index 条起。
+    func trail(_ key: String, index: Int) -> ReaderModel.Trail? {
+        guard let s = sets[key] else { return nil }
+        let locs = orderedItems(key).map(\.at)
+        guard locs.indices.contains(index) else { return nil }
+        return ReaderModel.Trail(name: s.name, locs: locs, index: index)
+    }
+}
+
+// MARK: 表单
+
+/// 说明卡 / 汇读 / 第二目录的表单。onJump:跳到一处(带 trail 的进入顺着读),由调用处关表单、再跳。
+struct StudyBrowser: View {
+    let book: BookInfo
+    let pack: BookPack?
+    let accent: Color
+    var onJump: (StudyPack.Loc, ReaderModel.Trail?) -> Void
+    @State private var stack: [StudyRoute]
+    @State private var measured: CGFloat = 0
+    @State private var detent: PresentationDetent
+
+    /// startDetent:手机上汇读 / 目录一打开停在哪一档(阅读页里半屏,书首页全屏)。
+    init(book: BookInfo, pack: BookPack?, start: StudyRoute, accent: Color, startDetent: PresentationDetent = .large,
+         onJump: @escaping (StudyPack.Loc, ReaderModel.Trail?) -> Void) {
+        self.book = book; self.pack = pack; self.accent = accent; self.onJump = onJump
+        _stack = State(initialValue: [start])
+        _detent = State(initialValue: startDetent)
+    }
+
+    private var study: StudyPack? { StudyStore.pack(book.id) }
+    private var top: StudyRoute { stack.last! }
+
+    /// 往下一层;要去的那一层就是上一层(卡 → 汇读 → 看说明 → 又点回同一组)的,退回去,不叠成一长串。
+    private func push(_ r: StudyRoute) {
+        if stack.count >= 2, stack[stack.count - 2] == r { stack.removeLast(); return }
+        if r != top {
+            // 从卡进汇读 / 目录:表单拉高,列表要地方
+            if top.isCard, !r.isCard { detent = .large }
+            stack.append(r)
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if stack.count > 1 {
+                HStack {
+                    Button { withAnimation(.easeOut(duration: 0.2)) { _ = stack.popLast() } } label: {
+                        Label(backTitle, systemImage: "chevron.left").font(.system(size: 15, weight: .semibold)).foregroundStyle(accent)
+                            .lineLimit(1)
+                    }
+                    .accessibilityLabel("返回:" + backTitle)
+                    Spacer()
+                }
+                .padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 2)
+            }
+            if let study {
+                switch top {
+                case .card(let c):
+                    StudyCardPage(ref: c, study: study, accent: accent, measured: $measured, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
+                                  openSet: { push(.set($0)) })
+                case .set(let k):
+                    StudySetPage(book: book, pack: pack, study: study, key: k, accent: accent,
+                                 openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
+                                 jump: { i in if let t = study.trail(k, index: i) { onJump(t.locs[i], t) } })
+                case .index(let k):
+                    StudyIndexPage(book: book, pack: pack, study: study, key: k, accent: accent,
+                                   openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) }, openSet: { push(.set($0)) },
+                                   jump: onJump)
+                }
+            }
+        }
+        .id(top)        // 换层时各页自己的滚动、筛选重新来
+        .background(Ink.paper)
+        .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent))
+        .presentationDragIndicator(.visible)
+    }
+
+    private var backTitle: String {
+        guard stack.count > 1, let study else { return "返回" }
+        switch stack[stack.count - 2] {
+        case .card(let c): return study.card(c.key)?.name ?? "说明"
+        case .set(let k): return study.set(k)?.name ?? "汇读"
+        case .index(let k): return study.index(k)?.title ?? "目录"
+        }
+    }
+}
+
+/// 只有卡:表单按内容高(同原来的说明卡);有汇读 / 目录:半屏与全屏两档(手机可拉到全屏;iPad 是表单,档位不起作用)。
+private struct StudyDetents: ViewModifier {
+    let cardOnly: Bool
+    let height: CGFloat
+    @Binding var detent: PresentationDetent
+    func body(content: Content) -> some View {
+        if cardOnly { content.modifier(FitDetent(height: height, fallback: 420, cap: 620)) }
+        else { content.presentationDetents([.medium, .large], selection: $detent) }
+    }
+}
+
+// MARK: 说明卡
+
+/// 说明卡的内容(原 StudyCardSheet):kicker、名、爻题拆解、brief、body、例句、层的交代;
+/// 再加由它来的成语、「全书还有 N 处 / 同一母题」、相关的卡(see)。
+struct StudyCardPage: View {
+    let ref: StudyCardRef
+    let study: StudyPack
+    let accent: Color
+    @Binding var measured: CGFloat
+    var openCard: (String) -> Void
+    var openSet: (String) -> Void
+
+    var body: some View {
+        let card = study.card(ref.key)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                if let k = card?.kicker { Text(k).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent) }
+                Text(card?.name ?? "").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
+                    .accessibilityAddTraits(.isHeader)
+                if let t = ref.lineTitle, let ex = YiPart.explain(lineTitle: t) {
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text(t).font(Fonts.song(19, bold: true)).foregroundStyle(accent)
+                        Text(ex).font(.system(size: 16, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
+                    .accessibilityElement(children: .combine)
+                }
+                if let b = card?.brief { Text(b).font(.system(size: 17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text) }
+                ForEach(card?.body ?? [], id: \.self) { p in
+                    Text(p).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.soft)
+                }
+                if let eg = card?.eg {
+                    HStack(alignment: .top, spacing: 12) {
+                        RoundedRectangle(cornerRadius: 2).fill(accent.opacity(0.7)).frame(width: 3)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(eg.q).font(Fonts.song(18)).lineSpacing(6).foregroundStyle(Ink.text)
+                            Text("—— " + eg.from).font(.system(size: 13)).foregroundStyle(Ink.faint)
+                        }
+                    }
+                    .padding(.top, 2)
+                    .accessibilityElement(children: .combine)
+                }
+                if let cy = card?.chengyu, !cy.isEmpty { chengyu(cy) }
+                let rel = study.relatedSets(card: ref.key)
+                if !rel.isEmpty {
+                    VStack(spacing: 8) {
+                        ForEach(rel, id: \.key) { r in setLink(r.key, r.set) }
+                    }
+                    .padding(.top, 4)
+                }
+                // 相关的卡里,已经作为上面汇读的卡出现过的不再列(故事卡的 see 常指向所在母题的卡)
+                let relCards = Set(rel.compactMap(\.set.card))
+                let see = (card?.see ?? []).filter { study.card($0) != nil && !relCards.contains($0) }
+                if !see.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("相关").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)
+                        ChipFlow(spacing: 8) {
+                            ForEach(see, id: \.self) { k in
+                                Button { openCard(k) } label: {
+                                    HStack(spacing: 4) {
+                                        Text(study.card(k)?.name ?? k).font(Fonts.song(15))
+                                        Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.faint)
+                                    }
+                                    .foregroundStyle(Ink.text)
+                                    .padding(.horizontal, 11).padding(.vertical, 7)
+                                    .background(accent.opacity(0.08), in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("相关的卡:" + (study.card(k)?.name ?? k))
+                            }
+                        }
+                    }
+                    .padding(.top, 4)
+                }
+                if let l = card?.layer, let layer = study.layers[l], !layer.note.isEmpty {
+                    Rectangle().fill(Ink.line).frame(height: 0.5).padding(.top, 4)
+                    Text(layer.note).font(.system(size: 14)).lineSpacing(6).foregroundStyle(Ink.faint)
+                }
+            }
+            .frame(maxWidth: 640, alignment: .leading)
+            .padding(24)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured = $0 + 12 }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    /// 由这一则来的成语:成语、出处那句;后人概括的(原文里没有这几个字)标出来。
+    private func chengyu(_ cy: [StudyPack.Chengyu]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("由它来的成语").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)
+            ForEach(cy, id: \.self) { c in
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(c.text).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
+                        if c.later {
+                            Text("后人概括").font(.system(size: 11, weight: .semibold)).foregroundStyle(Ink.soft)
+                                .padding(.horizontal, 6).padding(.vertical, 2).background(Ink.line, in: Capsule())
+                        }
+                    }
+                    if !c.from.isEmpty { Text("出自「\(c.from)」").font(Fonts.song(15)).foregroundStyle(Ink.soft).lineSpacing(4) }
+                    if let n = c.note { Text(n).font(.system(size: 13)).foregroundStyle(Ink.faint) }
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
+        .padding(.top, 2)
+    }
+
+    /// 「全书还有 N 处」/「同一母题」:点了换成那一组汇读。
+    private func setLink(_ key: String, _ s: StudyPack.StudySet) -> some View {
+        let n = s.items.count
+        let title: String = {
+            switch s.kind {
+            case "motif": return "同一母题 · \(s.name)"
+            case "person" where ref.key.hasPrefix("story:"): return "\(s.name)在书里的 \(n) 处"
+            default: return "全书还有 \(n) 处 · \(s.name)"
+            }
+        }()
+        let sub = s.kind == "motif" ? "\(n) 则\u{FF0C}换着讲同一个意思" : "\(StudyKind.label(s.kind))汇读\u{FF0C}按篇次排"
+        return Button { openSet(key) } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "square.stack.3d.up").font(.system(size: 15, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
+                    Text(sub).font(.system(size: 12)).foregroundStyle(Ink.soft)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+            }
+            .padding(.horizontal, 14).padding(.vertical, 11)
+            .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+            .contentShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+// MARK: 汇读
+
+/// 一组汇读:名、种类、卡的一句话;下面按章排各处,每条是那一段原文的两三行(命中的字加重)与条目附注。
+struct StudySetPage: View {
+    let book: BookInfo
+    let pack: BookPack?
+    let study: StudyPack
+    let key: String
+    let accent: Color
+    var openCard: (String) -> Void
+    var jump: (Int) -> Void
+
+    var body: some View {
+        let items = study.orderedItems(key)
+        // 按章分组;条目下标是排好序后的下标(顺着读也按它走)
+        let groups: [(ch: Int, rows: [(i: Int, item: StudyPack.SetItem)])] = items.enumerated().reduce(into: []) { acc, e in
+            if acc.last?.ch == e.element.at.ch { acc[acc.count - 1].rows.append((e.offset, e.element)) }
+            else { acc.append((e.element.at.ch, [(e.offset, e.element)])) }
+        }
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                header(items.count)
+                    .padding(.bottom, 10)
+                ForEach(groups, id: \.ch) { g in
+                    Section {
+                        ForEach(g.rows, id: \.i) { r in row(r.i, r.item, place: g.ch) }
+                    } header: {
+                        HStack(spacing: 8) {
+                            Text(pack.map { StudyPlace.name(book, $0, ch: g.ch) } ?? "第 \(g.ch) \(book.unit)")
+                                .font(.system(size: 12.5, weight: .semibold)).kerning(1).foregroundStyle(accent)
+                            Rectangle().fill(Ink.line).frame(height: 0.5)
+                        }
+                        .padding(.top, 18).padding(.bottom, 2)
+                        .accessibilityAddTraits(.isHeader)
+                    }
+                }
+            }
+            .frame(maxWidth: 640, alignment: .leading)
+            .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 32)
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    @ViewBuilder private func header(_ n: Int) -> some View {
+        let s = study.set(key)
+        let card = s?.card.flatMap { study.card($0) }
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) {
+                Text(StudyKind.label(s?.kind ?? "")).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                Text("· 全书 \(n) 处").font(.system(size: 13)).foregroundStyle(Ink.faint)
+            }
+            Text(s?.name ?? key).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
+                .accessibilityAddTraits(.isHeader)
+            if let a = s?.aliases, !a.isEmpty {
+                Text("又称 " + a.joined(separator: "、")).font(.system(size: 13)).foregroundStyle(Ink.soft)
+            }
+            if let b = card?.brief ?? s?.note {
+                Text(b).font(.system(size: 16, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
+            }
+            if let ck = s?.card, card != nil {
+                Button { openCard(ck) } label: {
+                    HStack(spacing: 4) {
+                        Text("看说明").font(.system(size: 14, weight: .semibold))
+                        Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
+                    }
+                    .foregroundStyle(accent)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(accent.opacity(0.1), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("看说明:" + (card?.name ?? ""))
+            }
+        }
+    }
+
+    private func row(_ i: Int, _ item: StudyPack.SetItem, place ch: Int) -> some View {
+        let o = StudyPlace.text(pack, item.at)
+        return Button { jump(i) } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(StudyPlace.excerpt(o, k: item.at.k, accent: accent, size: 17))
+                    .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text)
+                    .lineLimit(3).multilineTextAlignment(.leading)
+                if let n = item.note, !n.isEmpty {
+                    Text(n).font(.system(size: 13)).foregroundStyle(Ink.soft)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 11)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel([pack.map { StudyPlace.name(book, $0, ch: ch) }, item.note, o.count > 60 ? String(o.prefix(60)) : o].compactMap { $0 }.joined(separator: ","))
+        .accessibilityHint("跳到这一处")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+// MARK: 第二目录
+
+/// 第二目录(孔门四科、寓言目录):条目可按标签(母题)筛;点条目——有落点的跳过去(沿筛出来的这一串顺着读),
+/// 只挂了汇读的进汇读,只有卡的看说明。
+struct StudyIndexPage: View {
+    let book: BookInfo
+    let pack: BookPack?
+    let study: StudyPack
+    let key: String
+    let accent: Color
+    var openCard: (String) -> Void
+    var openSet: (String) -> Void
+    var jump: (StudyPack.Loc, ReaderModel.Trail?) -> Void
+    @State private var tag: String?
+
+    var body: some View {
+        if let ix = study.index(key) {
+            let tags = ix.items.flatMap { $0.tags ?? [] }.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
+            let shown = ix.items.filter { tag == nil || ($0.tags ?? []).contains(tag!) }
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("第二目录 · \(ix.items.count) 条").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        Text(ix.title).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                        if let n = ix.note { Text(n).font(.system(size: 15)).lineSpacing(5).foregroundStyle(Ink.soft) }
+                        HStack(spacing: 8) {
+                            if let c = ix.card, study.card(c) != nil { pill("看说明", icon: "info.circle") { openCard(c) } }
+                            if let at = ix.at { pill("出处", icon: "arrow.right") { jump(at, nil) } }
+                        }
+                    }
+                    .padding(.bottom, 12)
+                    if !tags.isEmpty {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                filterChip("全部", on: tag == nil) { tag = nil }
+                                ForEach(tags, id: \.self) { t in filterChip(study.set(t)?.name ?? t, on: tag == t) { tag = tag == t ? nil : t } }
+                            }
+                            .padding(.vertical, 2)
+                        }
+                        .padding(.bottom, 6)
+                    }
+                    ForEach(Array(shown.enumerated()), id: \.offset) { i, it in
+                        row(it, trail: trailFor(shown, ix, at: i))
+                        Rectangle().fill(Ink.line).frame(height: 0.5)
+                    }
+                }
+                .frame(maxWidth: 640, alignment: .leading)
+                .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 32)
+                .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    /// 从第 i 条起顺着读:只串有落点的条目(筛过的话只串筛出来的)。
+    private func trailFor(_ shown: [StudyPack.IndexItem], _ ix: StudyPack.Index, at i: Int) -> ReaderModel.Trail? {
+        guard shown[i].at != nil else { return nil }
+        let withAt = shown.enumerated().filter { $0.element.at != nil }
+        guard let pos = withAt.firstIndex(where: { $0.offset == i }) else { return nil }
+        let name = tag.flatMap { study.set($0)?.name }.map { ix.title + " · " + $0 } ?? ix.title
+        return ReaderModel.Trail(name: name, locs: withAt.compactMap(\.element.at), index: pos)
+    }
+
+    @ViewBuilder private func row(_ it: StudyPack.IndexItem, trail: ReaderModel.Trail?) -> some View {
+        let sets = (it.sets ?? []).filter { study.set($0) != nil }
+        let card = it.card.flatMap { study.card($0) != nil ? $0 : nil }
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top, spacing: 10) {
+                let head = VStack(alignment: .leading, spacing: 4) {
+                    Text(it.title).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
+                    if let n = it.note { Text(n).font(.system(size: 13)).foregroundStyle(Ink.soft) }
+                    let tagNames = (it.tags ?? []).compactMap { study.set($0)?.name }
+                    if !tagNames.isEmpty { Text(tagNames.joined(separator: " · ")).font(.system(size: 12)).foregroundStyle(accent.opacity(0.85)) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                if it.at != nil || sets.count == 1 || card != nil {
+                    Button {
+                        if let at = it.at { jump(at, trail) } else if sets.count == 1 { openSet(sets[0]) } else if let card { openCard(card) }
+                    } label: { head }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(it.at != nil ? "跳到这一处" : sets.count == 1 ? "看这一组汇读" : "看说明")
+                } else {
+                    // 只挂了几组汇读的条目(四科「德行」):题目只是标题,点下面的人
+                    head.accessibilityAddTraits(.isHeader)
+                }
+                if let card, it.at != nil {
+                    Button { openCard(card) } label: {
+                        Image(systemName: "info.circle").font(.system(size: 17)).foregroundStyle(accent).frame(width: 36, height: 36)
+                    }
+                    .accessibilityLabel("看说明:" + it.title)
+                }
+            }
+            // 一条下挂几组汇读(四科「德行」四个人):逐个列出,点了进那一组
+            if sets.count > 1 {
+                ChipFlow(spacing: 8) {
+                    ForEach(sets, id: \.self) { k in
+                        if let s = study.set(k) {
+                            Button { openSet(k) } label: { SetChip(name: s.name, count: s.items.count, accent: accent) }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("\(s.name),\(s.items.count) 处")
+                        }
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 12)
+    }
+
+    private func pill(_ t: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(t, systemImage: icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(accent)
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(accent.opacity(0.1), in: Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func filterChip(_ t: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(t).font(.system(size: 13.5, weight: on ? .semibold : .regular))
+                .foregroundStyle(on ? .white : Ink.text)
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(on ? AnyShapeStyle(accent) : AnyShapeStyle(Ink.card), in: Capsule())
+                .overlay(Capsule().stroke(on ? .clear : Ink.line, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
+/// 一组汇读的小签:名 + 处数。
+struct SetChip: View {
+    let name: String
+    let count: Int
+    let accent: Color
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            Text(name).font(Fonts.song(15)).foregroundStyle(Ink.text)
+            Text("\(count)").font(Fonts.num(11, weight: .medium)).foregroundStyle(Ink.faint)
+        }
+        .padding(.horizontal, 11).padding(.vertical, 7)
+        .background(accent.opacity(0.08), in: Capsule())
+    }
+}
+
+/// 自动折行的一排小签。
+struct ChipFlow: Layout {
+    var spacing: CGFloat = 8
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let w = proposal.width ?? .infinity
+        var x: CGFloat = 0, y: CGFloat = 0, line: CGFloat = 0, maxX: CGFloat = 0
+        for s in subviews {
+            let z = s.sizeThatFits(.unspecified)
+            if x > 0, x + z.width > w { y += line + spacing; x = 0; line = 0 }
+            x += z.width + spacing; line = max(line, z.height); maxX = max(maxX, x - spacing)
+        }
+        return CGSize(width: proposal.width ?? maxX, height: y + line)
+    }
+    func placeSubviews(in b: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = b.minX, y = b.minY, line: CGFloat = 0
+        for s in subviews {
+            let z = s.sizeThatFits(.unspecified)
+            if x > b.minX, x + z.width > b.maxX { y += line + spacing; x = b.minX; line = 0 }
+            s.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(z))
+            x += z.width + spacing; line = max(line, z.height)
+        }
+    }
+}
+
+// MARK: 书首页的「汇读」一块
+
+/// 书首页:读法包有 sets / indexes 时出。第二目录各一行;汇读按种类分组列名字与处数,点了进表单。
+struct StudySetsEntry: View {
+    let book: BookInfo
+    var open: (StudyRoute) -> Void
+    @State private var expanded: Set<String> = []
+    private static let fold = 12      // 一类超过这么多组先收起
+
+    var body: some View {
+        if let s = StudyStore.pack(book.id), !(s.sets.isEmpty && s.indexes.isEmpty) {
+            let accent = book.theme.accentColor
+            let kinds = Set(s.sets.values.map(\.kind)).sorted { (StudyKind.order.firstIndex(of: $0) ?? 99, $0) < (StudyKind.order.firstIndex(of: $1) ?? 99, $1) }
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 12) {
+                    Image(systemName: "square.stack.3d.up").font(.system(size: 16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("汇读").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                        Text("把散在全书的话按人、按题拢到一起看").font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+                ForEach(s.indexes, id: \.key) { ix in
+                    Button { open(.index(ix.key)) } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "list.bullet.rectangle").font(.system(size: 14)).foregroundStyle(accent)
+                            Text(ix.title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
+                            Text("\(ix.items.count) 条").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                        }
+                        .padding(.horizontal, 12).padding(.vertical, 10)
+                        .background(accent.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
+                        .contentShape(RoundedRectangle(cornerRadius: 10))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(ix.title),\(ix.items.count) 条")
+                }
+                ForEach(kinds, id: \.self) { kind in
+                    let all = ordered(s, kind)
+                    let open1 = expanded.contains(kind) || all.count <= Self.fold + 2
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(StudyKind.label(kind)).font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)
+                            .accessibilityAddTraits(.isHeader)
+                        ChipFlow(spacing: 8) {
+                            ForEach(open1 ? all : Array(all.prefix(Self.fold)), id: \.key) { e in
+                                Button { open(.set(e.key)) } label: { SetChip(name: e.set.name, count: e.set.items.count, accent: accent) }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel("\(e.set.name),\(e.set.items.count) 处")
+                            }
+                            if !open1 {
+                                Button { withAnimation(.easeOut(duration: 0.2)) { _ = expanded.insert(kind) } } label: {
+                                    Text("还有 \(all.count - Self.fold) 个").font(.system(size: 13, weight: .medium)).foregroundStyle(accent)
+                                        .padding(.horizontal, 11).padding(.vertical, 7)
+                                        .overlay(Capsule().stroke(accent.opacity(0.35), lineWidth: 1))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
+        }
+    }
+
+    /// 人物按出现次数多少排(孔子、子路在前);别的按在书里第一次出现的先后。
+    private func ordered(_ s: StudyPack, _ kind: String) -> [(key: String, set: StudyPack.StudySet)] {
+        let first: (StudyPack.StudySet) -> (Int, Int) = { st in st.items.map { ($0.at.ch, $0.at.seg ?? 0) }.min { $0 < $1 } ?? (Int.max, 0) }
+        return s.sets(kind: kind).sorted { a, b in
+            if kind == "person", a.set.items.count != b.set.items.count { return a.set.items.count > b.set.items.count }
+            let fa = first(a.set), fb = first(b.set)
+            return fa != fb ? fa < fb : a.key < b.key
+        }
+    }
+}

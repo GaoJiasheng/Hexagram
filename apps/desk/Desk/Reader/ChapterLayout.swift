@@ -18,6 +18,10 @@ extension NSAttributedString.Key {
     /// 左侧细线(rule 样式的段,故事、引文):值是这道线属于哪一节(节键;不在节里的是「#段号」)。
     /// 值相同、前后相连的几段画成一道线;两节紧挨着时值不同,线在中间断开。
     static let deskRule = NSAttributedString.Key("desk.rule")
+    /// 互指(读法包 xrefs):值是逗号分隔的记号,「f3」= 第 3 条互指的出发处(这几个字说的是别处),「t3」= 第 3 条的被指处。
+    /// 同几个字落在几条互指上的,记号并在一起。下面一道细实线由 DeskLayoutManager 自己画——不用 .underlineStyle,
+    /// 那样与注释词的点线只能留一种;自己画在字的下沿之下,两道线并存,也不碰排版。
+    static let deskXref = NSAttributedString.Key("desk.xref")
 }
 
 /// 给展开的译文画一块带左侧色条的圆角底色(TextKit 自带的背景色只能画直角、贴字)。
@@ -68,6 +72,16 @@ final class DeskLayoutManager: NSLayoutManager {
                         UIBezierPath(roundedRect: b.insetBy(dx: -3, dy: -1), cornerRadius: 5).fill()
                     }
                 }
+            }
+        }
+        // 互指的细实线:贴在字的下沿(下伸部)之下,注释词的点线在基线附近,两道分得开
+        ts.enumerateAttribute(.deskXref, in: chars) { v, r, _ in
+            guard v != nil else { return }
+            let g = NSIntersectionRange(glyphRange(forCharacterRange: r, actualCharacterRange: nil), glyphsToShow)
+            guard g.length > 0 else { return }
+            tint.withAlphaComponent(0.75).setFill()
+            for b in lineBoxes(ts, glyphs: g, origin: origin) {
+                UIBezierPath(rect: CGRect(x: b.minX, y: b.maxY + 0.5, width: b.width, height: 1)).fill()
             }
         }
         for b in ruleLines(ts, chars: chars, glyphsToShow: glyphsToShow) {
@@ -625,6 +639,28 @@ final class ChapterLayout {
         return (k, r)
     }
 
+    /// 某个字上的互指记号(见 .deskXref)。
+    func xrefTokens(atCharacter i: Int) -> [String]? {
+        guard i >= 0, i < storage.length, let v = storage.attribute(.deskXref, at: i, effectiveRange: nil) as? String else { return nil }
+        let t = v.split(separator: ",").map(String.init)
+        return t.isEmpty ? nil : t
+    }
+
+    /// 互指落在一段原文里的哪几个字(utf16,相对原文):有 k 取 k 第一次出现处;被指处没写 k 的,取段首第一个分句——
+    /// 整段画线太重,不画又点不着;取段首一句当「这里被别处说到」的记号。出发处没写 k 的不标(规格只标有 k 的)。
+    static func xrefRange(_ o: String, k: String?, reverse: Bool) -> NSRange? {
+        let ns = o as NSString
+        if let k, !k.isEmpty {
+            let r = ns.range(of: k)
+            return r.location == NSNotFound ? nil : r
+        }
+        guard reverse, ns.length > 0 else { return nil }
+        let stops: Set<unichar> = [0xFF0C, 0x3002, 0xFF1B, 0xFF1A, 0xFF01, 0xFF1F]   // ，。；：！？
+        var end = 0
+        while end < ns.length, end < 16, !stops.contains(ns.character(at: end)) { end += 1 }
+        return end > 0 ? NSRange(location: 0, length: end) : nil
+    }
+
     /// 某个字上的注释(.deskNote 的值是「段:注」)。
     func note(atCharacter i: Int) -> Note? {
         guard i >= 0, i < storage.length, let k = storage.attribute(.deskNote, at: i, effectiveRange: nil) as? String else { return nil }
@@ -756,6 +792,10 @@ final class ChapterLayout {
         tsy.paragraphSpacing = 12 + gap
         tsy.firstLineHeadIndent = 18; tsy.headIndent = 18; tsy.tailIndent = -14
         let verse = style.verse || (ch.verse ?? false)
+        // 这一章里的互指两头(读法包 xrefs 的下标 + 哪一头);先按章筛一遍,逐段时不再扫整张表
+        let xrefEnds: [(i: Int, reverse: Bool, loc: StudyPack.Loc)] = (study?.xrefs ?? []).enumerated().flatMap { i, x in
+            [(i, false, x.from), (i, true, x.to)].filter { $0.2.ch == ch.no && $0.2.seg != nil }
+        }
         for (i, s) in ch.segs.enumerated() {
             let block = NSMutableAttributedString()
             let open = (style.showTranslation || style.revealed.contains(i)) && !(s.t ?? "").isEmpty
@@ -857,6 +897,18 @@ final class ChapterLayout {
                 para.addAttributes([.deskNote: "\(i):\(j)",
                                     .underlineStyle: NSUnderlineStyle.single.rawValue | NSUnderlineStyle.patternDot.rawValue,
                                     .underlineColor: style.accent], range: r)
+            }
+            // 互指:只打属性(线由排版器画),不改字、不改字体,分页不受影响
+            for e in xrefEnds where e.loc.seg == i {
+                guard var r = Self.xrefRange(s.o, k: e.loc.k, reverse: e.reverse) else { continue }
+                let end = shift(NSMaxRange(r), true)
+                r.location = shift(r.location, false)
+                r.length = end - r.location
+                r.location += lead
+                let tok = (e.reverse ? "t" : "f") + String(e.i)
+                var parts: [(NSRange, String?)] = []
+                para.enumerateAttribute(.deskXref, in: r) { v, rr, _ in parts.append((rr, v as? String)) }
+                for (rr, v) in parts { para.addAttribute(.deskXref, value: v.map { $0 + "," + tok } ?? tok, range: rr) }
             }
             // 词的换片处原文是两个全角空格(「愁苦。　　问院落」):断行后它们落在行首、把那一行顶偏,排成近乎零宽(字还在,偏移不变)
             if verse, !breaks.isEmpty {
@@ -1095,6 +1147,7 @@ enum TypesetDump {
             if let v = a[.deskTrans] as? CGFloat { f.append(String(format: "trans=%.1f", v)) }
             if let v = a[.deskNote] { f.append("note=\(v)") }
             if let v = a[.deskRule] { f.append("rule=\(v)") }
+            if let v = a[.deskXref] { f.append("xref=\(v)") }
             if a[.attachment] != nil { f.append("attach") }
             out += f.joined(separator: " ") + " 「\(t.prefix(24))」\n"
         }

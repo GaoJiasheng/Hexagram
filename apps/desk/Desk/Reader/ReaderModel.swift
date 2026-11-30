@@ -36,6 +36,14 @@ final class ReaderModel {
     @ObservationIgnored private var returnSeg = 0
     @ObservationIgnored private weak var returnLayout: ChapterLayout?
     @ObservationIgnored private var turnsSinceJump = 0
+    /// 顺着读:从汇读表单(或第二目录)跳进来时,沿这一组落点走;页脚出「上一处 / 下一处」。翻走几页后自己消失。
+    var trail: Trail?
+    @ObservationIgnored private var trailTurns = 0
+    struct Trail: Equatable {
+        var name: String                 // 组名(问仁、技进乎道、寓言目录)
+        var locs: [StudyPack.Loc]        // 按章段排好的落点
+        var index: Int
+    }
     /// 打开时要先跳到的地方(从别的书的查本书结果点进来)。第一次排好版后执行。
     @ObservationIgnored var initialSpot: Spot?
     /// 学习时长时钟(见 ReadClock);字数:一页显示满 3 秒才计。
@@ -234,6 +242,7 @@ final class ReaderModel {
 
     func jump(toChapter ch: Int) {
         returnPoint = nil
+        trail = nil
         anchorSeg = 0
         current = PageRef(ch: ch, page: 0)
         layoutVersion += 1
@@ -245,6 +254,7 @@ final class ReaderModel {
         current = r
         if !isEndPage(r) { anchorSeg = layout(r.ch).firstSeg[r.page] }
         if returnPoint != nil { turnsSinceJump += 1; if turnsSinceJump > 4 { returnPoint = nil } }
+        if trail != nil { trailTurns += 1; if trailTurns > 3 { trail = nil } }
         remember()
     }
 
@@ -328,6 +338,43 @@ final class ReaderModel {
         current = PageRef(ch: ch, page: pageSize == .zero ? 0 : layout(ch).page(forSeg: seg))
         layoutVersion += 1
         remember()
+    }
+
+    // MARK: 读法包的落点(汇读、互指)
+
+    /// 落点 → 跳转用的 Spot:有 k 的落到 k 第一次出现处,没有的落整段;只到章的落第一段。
+    func spot(_ l: StudyPack.Loc) -> Spot? {
+        guard pack.chapters.indices.contains(l.ch - 1) else { return nil }
+        let seg = l.seg ?? 0
+        guard let o = chapter(l.ch).text(seg: seg, layer: "o") else { return nil }
+        if let k = l.k, !k.isEmpty, let r = o.range(of: k) {
+            let a = o.distance(from: o.startIndex, to: r.lowerBound)
+            return Spot(ch: l.ch, seg: seg, layer: "o", start: a, end: a + k.count)
+        }
+        return Spot(ch: l.ch, seg: seg, layer: "o", start: 0, end: o.count)
+    }
+
+    /// 从汇读表单 / 互指预览跳到一处:记「回到原处」;带 trail 的进入顺着读。
+    func follow(_ l: StudyPack.Loc, trail t: Trail? = nil) {
+        guard let s = spot(l) else { return }
+        if let t { trail = t; trailTurns = 0 }
+        go(to: s, keepReturn: true)
+    }
+
+    /// 顺着读:上一处 / 下一处。「回到原处」仍指最初跳进来之前的那一页,不跟着改。
+    func trailStep(_ d: Int) {
+        guard var t = trail, t.locs.indices.contains(t.index + d), let s = spot(t.locs[t.index + d]) else { return }
+        t.index += d
+        trail = t
+        trailTurns = 0
+        go(to: s)
+    }
+
+    /// 互指记号(f3 / t3)指向的对方那一处的名字:「第十章 · 载营魄」「学而第一」。
+    func xrefTargetName(_ tok: String) -> String? {
+        guard let x = XrefRef(tok), let study = StudyStore.pack(book.id), study.xrefs.indices.contains(x.i) else { return nil }
+        let other = x.reverse ? study.xrefs[x.i].from : study.xrefs[x.i].to
+        return StudyPlace.name(book, pack, ch: other.ch)
     }
 
     #if DEBUG

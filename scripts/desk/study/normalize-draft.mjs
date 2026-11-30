@@ -128,7 +128,7 @@ if (out.outline?.fables) {
     if (f.id && !sections.has(`story:${f.id}`)) notes.push(`寓言「${f.title}」(${f.id}):marks 里没有节 story:${f.id}`)
     return { title: f.title, ...(f.at && { at: f.at }), ...(card && { card }), ...(f.motifs?.length && { tags: f.motifs }) }
   })
-  addIndex({ key: 'fables', title: '寓言目录', note: `${fs_.length} 则,按篇次排;点一则跳到故事起处`, items })
+  addIndex({ key: 'fables', title: '寓言目录', note: `${fs_.length} 则，按篇次排；点一则跳到故事起处`, items })
   did.push(`outline.fables ${fs_.length} 则 → indexes「fables」(title / at / card / tags;part、pian、end、id 丢掉,目录名与 note 是本脚本写的)`)
   delete out.outline.fables
 }

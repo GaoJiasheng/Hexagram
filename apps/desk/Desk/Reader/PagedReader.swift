@@ -21,6 +21,10 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
     var onSeg: ((Int) -> Void)?
     var onHighlight: ((String) -> Void)?
     var onMenu: ((ReaderMenuAction) -> Void)?
+    /// 点了互指的字句:值是这几个字上的互指记号(见 .deskXref)。
+    var onXref: (([String]) -> Void)?
+    /// 互指记号 → 对方那一处的名字(旁白的「又见:…」动作用)。
+    var xrefName: ((String) -> String?)?
     /// 旁白翻页(三指轻扫、「上一页 / 下一页」动作):true 往后。翻得动返回 true。
     var onTurn: ((Bool) -> Bool)?
     /// 此刻是不是「全部展开译文」(那时单段的看译文 / 收起不起作用,不给这个动作)。
@@ -60,7 +64,7 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
         return true
     }
 
-    /// 轻点:注释词 → 出注;划线 → 划线面板;其余正文 → 展开 / 收起这一段的译文。正选着字时轻点只取消选择。
+    /// 轻点:注释词 → 出注;互指 → 预览条;划线 → 划线面板;其余正文 → 展开 / 收起这一段的译文。正选着字时轻点只取消选择。
     @objc private func tapped(_ g: UITapGestureRecognizer) {
         guard let tv = g.view as? ColumnTextView else { return }
         // 正选着字(或长按选字刚松手,轻点手势也会报一次):不出注、不展开,取消选择交给系统
@@ -76,6 +80,11 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
         let box = lm.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: c)
         if let n = layout.note(atCharacter: ch), box.insetBy(dx: -4, dy: -6).contains(p) {
             onNote?(n)
+            return
+        }
+        // 互指:线画在字下沿之下,点的范围往下多放一点
+        if let t = layout.xrefTokens(atCharacter: ch), box.insetBy(dx: -4, dy: -6).offsetBy(dx: 0, dy: 3).contains(p) {
+            onXref?(t)
             return
         }
         if let id = layout.highlightID(atCharacter: ch), box.insetBy(dx: -4, dy: -6).contains(p) {
@@ -282,6 +291,7 @@ struct PagedReader: UIViewControllerRepresentable {
     let endPage: (PageRef) -> AnyView
     var onHighlight: (String) -> Void = { _ in }
     var onMenu: (PageRef, ReaderMenuAction) -> Void = { _, _ in }
+    var onXref: ([String]) -> Void = { _ in }
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -344,6 +354,8 @@ struct PagedReader: UIViewControllerRepresentable {
                 t.onSeg = { [weak self] s in self?.parent.onSeg(r, s) }
                 t.onHighlight = { [weak self] id in self?.parent.onHighlight(id) }
                 t.onMenu = { [weak self] a in self?.parent.onMenu(r, a) }
+                t.onXref = { [weak self] x in self?.parent.onXref(x) }
+                t.xrefName = { [weak m] x in m?.xrefTargetName(x) }
                 t.onTurn = { [weak self] f in self?.turn(from: r, forward: f) ?? false }
                 t.translationAll = { [weak m] in m?.showTranslation ?? false }
                 vc = t

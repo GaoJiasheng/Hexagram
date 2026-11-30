@@ -118,12 +118,19 @@ extension TextPageController {
                 out.append(UIAccessibilityCustomAction(name: "划线") { [weak self] _ in self?.onMenu?(.mark(pieces, color: 0)); return true })
                 out.append(UIAccessibilityCustomAction(name: "批注") { [weak self] _ in self?.onMenu?(.annotate(pieces)); return true })
             }
-            // 这一段里的注释词、划线:各给一个动作
-            var seenNotes = Set<String>(), seenHL = Set<String>()
+            // 这一段里的注释词、划线、互指:各给一个动作
+            var seenNotes = Set<String>(), seenHL = Set<String>(), seenX = Set<String>()
             tv.textStorage.enumerateAttributes(in: local) { attrs, r, _ in
                 if let k = attrs[.deskNote] as? String, !seenNotes.contains(k), let n = layout.note(atCharacter: r.location + tv.offset) {
                     seenNotes.insert(k)
                     out.append(UIAccessibilityCustomAction(name: "注:\(n.k)") { [weak self] _ in self?.onNote?(n); return true })
+                }
+                if let v = attrs[.deskXref] as? String {
+                    for x in v.split(separator: ",").map(String.init) where !seenX.contains(x) {
+                        seenX.insert(x)
+                        guard let name = xrefName?(x) else { continue }
+                        out.append(UIAccessibilityCustomAction(name: "又见:\(name)") { [weak self] _ in self?.onXref?([x]); return true })
+                    }
                 }
                 if let id = attrs[.deskHL] as? String, !seenHL.contains(id) {
                     seenHL.insert(id)

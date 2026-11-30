@@ -300,8 +300,10 @@ struct BookHomeScreen: View {
     @State private var mapOpen: HomeMapOpen?
     @State private var showMarks = false
     @State private var recite: ReciteTarget?
-    /// 结构图上点开的说明卡
-    @State private var studyCard: StudyCardRef?
+    /// 结构图上点开的说明卡、「汇读」一块点开的汇读 / 第二目录(同一张表单)
+    @State private var studyRoute: StudyRoute?
+    /// 从汇读表单跳进去读(就在书首页上叠开阅读页,读完回到这里)
+    @State private var reading: OtherReader?
     @State private var library = Library.shared
     @Environment(\.horizontalSizeClass) private var hSize
     private var accent: Color { book.theme.accentColor }
@@ -335,7 +337,7 @@ struct BookHomeScreen: View {
 
     private func shapeCard(_ pack: BookPack, _ o: StudyPack.Outline, style: BookShapeCard.Style) -> some View {
         BookShapeCard(book: book, pack: pack, outline: o, style: style,
-                      open: { onRead($0) }, showCard: { studyCard = StudyCardRef(book: book.id, raw: $0) })
+                      open: { onRead($0) }, showCard: { studyRoute = .card(StudyCardRef(book: book.id, raw: $0)) })
     }
 
     /// 典籍有结构目录时的宽屏(≥ 1000 点,iPad 竖横都是):左栏介绍、读、目录;右栏「这本书的形」常驻在读的按钮旁边。
@@ -347,6 +349,7 @@ struct BookHomeScreen: View {
                 if let a = book.about { Text(a).font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                 readButtons
                 ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) }
+                StudySetsEntry(book: book) { studyRoute = $0 }
                 facts
                 if let t = MindMapStore.tree(book) { MindMapCard(book: book, tree: t) { mapOpen = HomeMapOpen(walk: false) } }
                 chapters(pack)
@@ -380,6 +383,7 @@ struct BookHomeScreen: View {
                                 readButtons
                                 if let pack { ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) } }
                                 if let pack, let shape { shapeCard(pack, shape, style: shapeStyle) }
+                                StudySetsEntry(book: book) { studyRoute = $0 }
                                 facts
                                 if let t = MindMapStore.tree(book) { MindMapCard(book: book, tree: t) { mapOpen = HomeMapOpen(walk: false) } }
                                 if let pack { chapters(pack) }
@@ -400,7 +404,13 @@ struct BookHomeScreen: View {
             .toolbarBackground(.hidden, for: .navigationBar)
             .fullScreenCover(item: $mapOpen) { m in MindMapScreen(book: book, walk: m.walk) }
             .fullScreenCover(item: $recite) { t in ReciteScreen(target: t) }
-            .sheet(item: $studyCard) { c in StudyCardSheet(ref: c, accent: accent) }
+            .sheet(item: $studyRoute) { r in
+                StudyBrowser(book: book, pack: pack, start: r, accent: accent) { loc, trail in
+                    studyRoute = nil
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { read(loc, trail: trail) }
+                }
+            }
+            .fullScreenCover(item: $reading) { o in ReaderScreen(model: o.model) }
             .sheet(isPresented: $showMarks) {
                 if let pack { HighlightsSheet(book: book, pack: pack) { h in showMarks = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { onRead(h.no) } } }
             }
@@ -410,7 +420,14 @@ struct BookHomeScreen: View {
             // DESK_OPEN=shapecard:打开结构图上第一张带说明卡的块(验说明卡入口)
             .task {
                 guard ProcessInfo.processInfo.environment["DESK_OPEN"] == "shapecard", let k = outline?.nodes?.compactMap(\.card).first else { return }
-                try? await Task.sleep(nanoseconds: 900_000_000); studyCard = StudyCardRef(book: book.id, raw: k)
+                try? await Task.sleep(nanoseconds: 900_000_000); studyRoute = .card(StudyCardRef(book: book.id, raw: k))
+            }
+            // DESK_SET=<汇读键> / DESK_INDEX=<第二目录键>:直接打开汇读表单 / 第二目录
+            .task {
+                let env = ProcessInfo.processInfo.environment
+                let r: StudyRoute? = env["DESK_SET"].map { .set($0) } ?? env["DESK_INDEX"].map { .index($0) }
+                guard let r else { return }
+                try? await Task.sleep(nanoseconds: 900_000_000); studyRoute = r
             }
             #endif
             .confirmationDialog("从这台设备上删掉《\(book.title)》?", isPresented: $askRemove, titleVisibility: .visible) {
@@ -423,6 +440,15 @@ struct BookHomeScreen: View {
                      : "书的文件从这台设备上删掉,要再读得重新导入。阅读记录(进度、时长、划线与批注)可以留着,再导入同一本时接上;连记录一起删的,划线会同时从账号里删掉。")
             }
         }
+    }
+
+    /// 从汇读表单点了一处:叠开阅读页落到那里(带顺着读)。
+    private func read(_ loc: StudyPack.Loc, trail: ReaderModel.Trail?) {
+        guard let pack, pack.chapters.indices.contains(loc.ch - 1) else { return }
+        let m = ReaderModel(book: book, pack: pack, start: ReadPos(ch: loc.ch, seg: loc.seg ?? 0, at: Date()))
+        m.initialSpot = m.spot(loc)
+        m.trail = trail
+        reading = OtherReader(model: m)
     }
 
     private var hero: some View {
