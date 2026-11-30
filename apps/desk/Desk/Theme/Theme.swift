@@ -35,6 +35,26 @@ extension UIColor {
     static let inkSoft = pair("#6F675E", "#A9A195")
     static let inkFaint = pair("#A79F94", "#756E65")
 
+    /// 相对亮度(WCAG)。
+    var luminance: CGFloat {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        getRed(&r, green: &g, blue: &b, alpha: &a)
+        let f: (CGFloat) -> CGFloat = { $0 <= 0.03928 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4) }
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+    }
+    /// 往黑里压,直到与白字的对比度不低于 ratio(本来就够的原样返回)。
+    func darkened(toContrastWithWhite ratio: CGFloat) -> UIColor {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        getRed(&r, green: &g, blue: &b, alpha: &a)
+        var t: CGFloat = 0
+        while t < 0.9 {
+            let c = UIColor(red: r * (1 - t), green: g * (1 - t), blue: b * (1 - t), alpha: a)
+            if 1.05 / (c.luminance + 0.05) >= ratio { return c }
+            t += 0.04
+        }
+        return UIColor(red: r * 0.1, green: g * 0.1, blue: b * 0.1, alpha: a)
+    }
+
     /// 往白里调亮一些(深色模式下的主题色用,免得沉在黑底里)。
     func lifted(_ t: CGFloat) -> UIColor {
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
@@ -93,6 +113,10 @@ struct BookTheme: Codable, Hashable {
     var paper: String
     var accentUI: UIColor { let c = UIColor(hex: accent); return UIColor { $0.userInterfaceStyle == .dark ? c.lifted(0.32) : c } }
     var accentColor: Color { Color(accentUI) }
+    /// 白字压在上面的实底(书首页「接着读」):浅色外观就是主题色;深色外观的主题色往白里提过、配白字看不清,
+    /// 改用原色往黑里压到与白字对比 ≥ 4.5(WCAG AA),各书按自己的主题色算。
+    var solidUI: UIColor { let c = UIColor(hex: accent); return UIColor { $0.userInterfaceStyle == .dark ? c.darkened(toContrastWithWhite: 4.5) : c } }
+    var solidColor: Color { Color(solidUI) }
     var accent2Color: Color { let c = UIColor(hex: accent2); return Color(UIColor { $0.userInterfaceStyle == .dark ? c.lifted(0.25) : c }) }
     /// 纸色:浅色用这本书自己的纸色,深色统一用暖黑
     var paperColor: Color { Color(UIColor.pair(paper, "#171513")) }

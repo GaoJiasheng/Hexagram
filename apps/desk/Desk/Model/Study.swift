@@ -39,6 +39,8 @@ struct StudyPack: Decodable {
         var style: String?    // 原样存;认不出的样式不至于让整层解不开
         var card: String?     // 这一层的说明卡
         var chapters: ChapterRange?   // 整章的层(庄子内 / 外 / 杂篇):覆盖这些章
+        /// 节头(线头)写什么:"kicker" = 用节卡的 kicker 代替层名(颜氏家训「例 · 正 · 魏夫人教子」);nil = 层名
+        var head: String?
         var styleKind: LayerStyle? { style.flatMap(LayerStyle.init(rawValue:)) }
         init(from d: Decoder) throws {
             let c = try d.container(keyedBy: K.self)
@@ -48,8 +50,9 @@ struct StudyPack: Decodable {
             style = try? c.decode(String.self, forKey: .style)
             card = try? c.decode(String.self, forKey: .card)
             chapters = try? c.decode(ChapterRange.self, forKey: .chapters)
+            head = try? c.decode(String.self, forKey: .head)
         }
-        private enum K: String, CodingKey { case name, note, toc, style, card, chapters }
+        private enum K: String, CodingKey { case name, note, toc, style, card, chapters, head }
     }
 
     /// 一段的标记:属哪一层、段名与说明卡、说话人、段旨、汇读键、从这段起 / 到这段止的节。

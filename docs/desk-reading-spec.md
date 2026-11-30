@@ -27,6 +27,8 @@
     "nei":   { "name": "内篇", "style": "flush", "card": "l-nei", "chapters": { "from": 1, "to": 7 } }
   },
   // style:flush 顶格 · flush-bold 顶格加重 · indent 低一格 · rule 左侧一道细线(故事、引文)· quiet 小一号淡一些(后人附益)
+  // head(可选,只认 "kicker",2026-12-01 加):这一层的节头(线头)用节卡的 kicker 代替层名(颜氏家训「例 · 正 · 魏夫人教子」);卡没有 kicker 的仍用层名。
+  //   同一段里开了几节、或节的卡 eg.at.k 不在段首的,App 在各节的 k 处把这一段断开显示,线头、细线各管各的(只分显示、不动坐标,同骨架按步分开)
   // chapters:整章的层(庄子内 / 外 / 杂篇),各层不重叠。带 card 的,构建时给这些章的第 0 段补上 card(该段已有 card 的不动);
   //   App 把「第 0 段只有 card、没有 label 与 layer」当作这一章的卡,排在章题上方。
 

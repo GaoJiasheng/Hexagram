@@ -298,6 +298,8 @@ export function checkStudy(pack, book, opts = {}) {
     cap(w, 'note', l.note, LIMITS.layerNote)
     cap(w, 'toc', l.toc, LIMITS.toc)
     if (l.card != null && !hasCard(l.card)) err(w, `card「${l.card}」没定义`)
+    // head:节头(线头)写什么。只认 "kicker"——用节卡的 kicker 代替层名(颜氏家训「例 · 正 · 魏夫人教子」);不写就是层名
+    if (l.head != null && l.head !== 'kicker') err(w, `head「${l.head}」只能是 kicker`)
     // 整章的层:chapters {from, to} 覆盖这些章;各层之间不重叠
     if (l.chapters != null) {
       const { from, to } = l.chapters

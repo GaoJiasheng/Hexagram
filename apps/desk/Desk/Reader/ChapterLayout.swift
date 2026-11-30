@@ -37,6 +37,8 @@ extension NSAttributedString.Key {
     static let deskChip = NSAttributedString.Key("desk.chip")
     /// 前置条这一行(值是「这一章要用到:十神、月令……」,旁白念它)。
     static let deskNeeds = NSAttributedString.Key("desk.needs")
+    /// 一段里从中间另起的节头(颜氏家训一段开了几则事例,规格 §1 layers.head):值是节键。分页防孤行靠它(节头不落栏底)。
+    static let deskHead = NSAttributedString.Key("desk.head")
 }
 
 extension UIColor {
@@ -662,6 +664,12 @@ final class ChapterLayout {
     }
 
     private var cuts: [Int: CGFloat] = [:]      // 栏(容器下标)→ 截短后的高度
+    /// 这一章有没有段中另起的节头(.deskHead,颜氏家训一段多例):有才在栏缝上防它落在栏底
+    private lazy var hasInlineHeads: Bool = {
+        var any = false
+        storage.enumerateAttribute(.deskHead, in: NSRange(location: 0, length: storage.length)) { v, _, stop in if v != nil { any = true; stop.pointee = true } }
+        return any
+    }()
     private var colFirstSeg: [Int] = []         // 每栏第一个字所属的段
 
     /// 第几栏(容器下标)文字区的高度。文本框必须照这个高度摆——它会把自己的大小写回文字容器,摆高了被截短的那一栏又会多排进一行。
@@ -742,9 +750,17 @@ final class ChapterLayout {
             guard let s1 = storage.attribute(.deskSeg, at: lastChar, longestEffectiveRange: &range, in: NSRange(location: 0, length: storage.length)) as? Int,
                   s1 >= 0 else { continue }
             // 按步分开显示:栏底只剩步名行(连同摊开行),这一步的正文在下一栏——截在它上沿,步名跟着正文走
-            if stepStarts != nil, let cut = stepHeadCut(column: a, pageSize: pageSize) { return cut }
+            if stepStarts != nil || hasInlineHeads, let cut = stepHeadCut(column: a, pageSize: pageSize) { return cut }
             // 诗题落在栏底、诗在下一栏:题目跟着诗走
             if !NSLocationInRange(nextChar, range), chapter.segs.indices.contains(s1), chapter.segs[s1].kind == "title" {
+                let g = manager.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
+                guard g.location > a.location else { continue }
+                let top = manager.lineFragmentRect(forGlyphAt: g.location, effectiveRange: nil).minY
+                if top > pageSize.height * 0.25 { return ceil(top) + 1 }
+                continue
+            }
+            // 小标题(以全角冒号收尾的短段,「十月庚金：」)落在栏底、下一段在下一栏:它跟着下一段走
+            if !NSLocationInRange(nextChar, range), isShortHead(s1) {
                 let g = manager.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
                 guard g.location > a.location else { continue }
                 let top = manager.lineFragmentRect(forGlyphAt: g.location, effectiveRange: nil).minY
@@ -755,8 +771,8 @@ final class ChapterLayout {
             let g = manager.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
             guard g.location > a.location else { continue }             // 这一段从页首就开始了,本身比一页长,拆是应该的
             var top = manager.lineFragmentRect(forGlyphAt: g.location, effectiveRange: nil).minY
-            // 这一段前面紧挨着诗题、诗题也在本栏:截在诗题上沿,题目随诗一起挪到下一栏
-            if s1 > 0, chapter.segs.indices.contains(s1 - 1), chapter.segs[s1 - 1].kind == "title", range.location > 0 {
+            // 这一段前面紧挨着诗题(或小标题)、它也在本栏:截在它的上沿,题目随这一段一起挪到下一栏
+            if s1 > 0, chapter.segs.indices.contains(s1 - 1), chapter.segs[s1 - 1].kind == "title" || isShortHead(s1 - 1), range.location > 0 {
                 var tr = NSRange()
                 if storage.attribute(.deskSeg, at: range.location - 1, longestEffectiveRange: &tr, in: NSRange(location: 0, length: storage.length)) as? Int == s1 - 1 {
                     let tg = manager.glyphRange(forCharacterRange: tr, actualCharacterRange: nil)
@@ -769,6 +785,9 @@ final class ChapterLayout {
                 if v != nil { bodyHere = true; stop.pointee = true }
             }
             if !bodyHere, top > pageSize.height * 0.25 { return ceil(top) + 1 }
+            // 单栏(手机、iPad 竖屏):这一栏还排得下这一段至少 3 行正文,就让它从这里起、拆到下一栏,不整段推走留下大半页空白。
+            // 段名、摊开行、译文跟着所在的那一截走。双栏(iPad 横屏)照旧尽量整段放进一栏
+            if columns == 1, bodyLines(in: NSIntersectionRange(g, a)) >= 3 { return nil }
             let h1 = manager.boundingRect(forGlyphRange: NSIntersectionRange(g, a), in: containers[p]).height
             let h2 = manager.boundingRect(forGlyphRange: NSIntersectionRange(g, b), in: containers[p + 1]).height
             if top > pageSize.height * 0.25, h1 + h2 <= pageSize.height * 0.7 { return ceil(top) + 1 }   // 向上取整再留一点:取小了上一段的最后一行也会被挤走
@@ -778,7 +797,28 @@ final class ChapterLayout {
 
     var pageCount: Int { (containers.count + columns - 1) / columns }
 
-    /// 一栏(字形范围 a)末尾在最后一个正文字之后只剩几行不是正文、其中有步名行(.deskStep):返回该截到的高度
+    /// 第 i 段是不是小标题:以全角冒号收尾、不超过 12 个字(穷通宝鉴「十月庚金：」)。
+    private func isShortHead(_ i: Int) -> Bool {
+        guard chapter.segs.indices.contains(i), chapter.segs[i].kind != "title" else { return false }
+        let o = chapter.segs[i].o.trimmingCharacters(in: .whitespaces)
+        return o.count <= 12 && o.hasSuffix("\u{FF1A}")
+    }
+
+    /// 一段字形里有几行含正文(原文或译文层)。
+    private func bodyLines(in g: NSRange) -> Int {
+        guard g.length > 0 else { return 0 }
+        var n = 0
+        manager.enumerateLineFragments(forGlyphRange: g) { _, _, _, lg, _ in
+            let r = NSIntersectionRange(self.manager.characterRange(forGlyphRange: lg, actualGlyphRange: nil),
+                                        self.manager.characterRange(forGlyphRange: g, actualGlyphRange: nil))
+            var body = false
+            self.storage.enumerateAttribute(.deskLayer, in: r) { v, _, stop in if v != nil { body = true; stop.pointee = true } }
+            if body { n += 1 }
+        }
+        return n
+    }
+
+    /// 一栏(字形范围 a)末尾在最后一个正文字之后只剩几行不是正文、其中有步名行(.deskStep)或段中节头(.deskHead):返回该截到的高度
     /// (最后一个正文字之后第一行的上沿);栏底不是这种情形返回 nil。
     private func stepHeadCut(column a: NSRange, pageSize: CGSize) -> CGFloat? {
         let chars = manager.characterRange(forGlyphRange: a, actualGlyphRange: nil)
@@ -790,6 +830,7 @@ final class ChapterLayout {
         let tail = NSRange(location: lb + 1, length: NSMaxRange(chars) - lb - 1)
         var hasStep = false
         storage.enumerateAttribute(.deskStep, in: tail) { v, _, stop in if v != nil { hasStep = true; stop.pointee = true } }
+        if !hasStep, hasInlineHeads { storage.enumerateAttribute(.deskHead, in: tail) { v, _, stop in if v != nil { hasStep = true; stop.pointee = true } } }
         guard hasStep else { return nil }
         // 最后一个正文字所在那一行的行尾换行之后,就是要挪走的第一行
         let ns = storage.string as NSString
@@ -895,6 +936,17 @@ final class ChapterLayout {
             from = NSMaxRange(r)
         }
         return r
+    }
+
+    /// 原文以「数字 + 顿号」起头(底本自带的条号,近思录「1、濂溪先生曰」)。阿拉伯数字或中文数字都算。
+    static func hasOwnNumber(_ o: String) -> Bool {
+        let digits = Set("0123456789０１２３４５６７８９一二三四五六七八九十百零〇")
+        var n = 0
+        for ch in o {
+            if digits.contains(ch) { n += 1; continue }
+            return n > 0 && ch == "\u{3001}"
+        }
+        return false
     }
 
     /// 韵文断行点(utf16 下标,在这个位置之前插断行):句读 ，。；！？ 之后;紧跟的后引号、括号随前一行;段尾不断。
@@ -1215,24 +1267,69 @@ final class ChapterLayout {
             let lstyle = layer?.styleKind
             let secs = marks.isEmpty ? [] : (study?.sections(at: ch.no, seg: i) ?? [])
             // 这一段的细线归哪一节:最里层的节;不在节里的连着的 rule 段算一道
-            let rule: String? = lstyle == .rule ? (secs.last?.key ?? "~" + (layerKey ?? "")) : nil
-            let indent: CGFloat = switch lstyle { case .indent: zi; case .rule: ruleInset; default: 0 }
+            var rule: String? = lstyle == .rule ? (secs.last?.key ?? "~" + (layerKey ?? "")) : nil
+            let indent0: CGFloat = switch lstyle { case .indent: zi; case .rule: ruleInset; default: 0 }
+            var indent = indent0
+            // 一段多节按落点分开(规格 §1 layers.head 下注):这一段起的几节(节卡的 eg.at 落在本段、带 k)有一节不从段首起,
+            // 就在各节的 k 处断开另起一段,节头各放在自己那一节前面,细线各管各的;段首到第一节 k 之前的字若不在别的节里,不带线。
+            // 只分显示、不动坐标(同按步分开:插进去的换段与节头不进正文层,InsertMap 扣回)。没有这种段的书一个字节不变
+            var exPieces: [(start: Int, rule: String?, heads: [StudyPack.Section])] = []
+            if !isTitle, let st = study, !secs.isEmpty {
+                let L = (s.o as NSString).length
+                let opening = secs.filter { $0.from.ch == ch.no && ($0.from.seg ?? 0) == i && st.sectionHeaded($0) }
+                let starts: [(off: Int, sec: StudyPack.Section)] = opening.map { sec in
+                    var off = 0
+                    if let ck = st.sectionCardKey(sec.key), let at = st.card(ck)?.eg?.at, at.book == nil, at.ch == ch.no, at.seg == i,
+                       let k = at.k, !k.isEmpty {
+                        let r = (s.o as NSString).range(of: k)
+                        if r.location != NSNotFound, r.location < L { off = r.location }
+                    }
+                    return (off, sec)
+                }.enumerated().sorted { ($0.element.off, $0.offset) < ($1.element.off, $1.offset) }.map(\.element)
+                if starts.contains(where: { $0.off > 0 }) {
+                    let outer = secs.filter { o in !opening.contains(o) }
+                    let atZero = starts.filter { $0.off == 0 }
+                    let firstRule: String? = lstyle == .rule ? (atZero.last?.sec.key ?? outer.last?.key) : nil
+                    exPieces = [(0, firstRule, atZero.map(\.sec))]
+                    for st0 in starts where st0.off > 0 {
+                        if let last = exPieces.last, last.start == st0.off {
+                            exPieces[exPieces.count - 1].heads.append(st0.sec)
+                            exPieces[exPieces.count - 1].rule = lstyle == .rule ? st0.sec.key : nil
+                        } else {
+                            exPieces.append((st0.off, lstyle == .rule ? st0.sec.key : nil, [st0.sec]))
+                        }
+                    }
+                    rule = exPieces[0].rule
+                    indent = rule != nil || lstyle != .rule ? indent0 : 0
+                }
+            }
+            let exSplit = !exPieces.isEmpty
+            let pieceIndent: (String?) -> CGFloat = { r in r != nil || lstyle != .rule ? indent0 : 0 }
             os.firstLineHeadIndent = indent; os.headIndent = indent
             // 爻辞与它的小象挨着(同一爻的两段):中间少留一点
             if ch.gua != nil, isLine, !open, ch.segs.indices.contains(i + 1), ch.segs[i + 1].line == s.line { os.paragraphSpacing = style.fontSize * 0.4 }
             // 从这一段起的节:另起节头「层名 · 节名」(外层在前),可点出节的卡
-            for sec in secs where sec.from.ch == ch.no && sec.from.seg == i && study?.sectionHeaded(sec) == true {
-                guard let name = study?.sectionName(sec) else { continue }
+            // 节头的字:「层名 · 节名」;层写了 head: kicker 的,用节卡的 kicker 代替层名(卡没有 kicker 的仍用层名)
+            let secHead: (StudyPack.Section) -> NSMutableAttributedString? = { sec in
+                guard let name = study?.sectionName(sec) else { return nil }
                 let ck = study?.sectionCardKey(sec.key)
                 let hs = NSMutableParagraphStyle()
                 hs.paragraphSpacingBefore = style.fontSize * 0.9
                 hs.paragraphSpacing = style.fontSize * 0.3
-                let h = NSMutableAttributedString(string: ([layer?.name].compactMap { $0 }.filter { !$0.isEmpty } + [name]).joined(separator: " · "))
+                var lead = layer?.name
+                if layer?.head == "kicker", let k = ck.flatMap({ study?.card($0)?.kicker }), !k.isEmpty { lead = k }
+                let h = NSMutableAttributedString(string: ([lead].compactMap { $0 }.filter { !$0.isEmpty } + [name]).joined(separator: " · "))
                 if ck != nil { h.append(mark()) }
                 h.append(NSAttributedString(string: "\n"))
                 h.addAttributes([.font: style.face.uiBold(style.fontSize * 1.08), .foregroundColor: style.accent, .kern: 2, .paragraphStyle: hs, .deskSeg: i],
                                 range: NSRange(location: 0, length: h.length))
                 if let ck { h.addAttribute(.deskCard, value: ck, range: NSRange(location: 0, length: h.length - 1)) }
+                return h
+            }
+            let inlineHeads = Set(exPieces.dropFirst().flatMap(\.heads).map(\.key))
+            for sec in secs where sec.from.ch == ch.no && sec.from.seg == i && study?.sectionHeaded(sec) == true && !inlineHeads.contains(sec.key) {
+                guard let h = secHead(sec) else { continue }
+                let ck = study?.sectionCardKey(sec.key)
                 block.append(h)
                 // 周易文言:节头下面一句交代
                 if ck == "wenyan", let note = wen?.note {
@@ -1269,7 +1366,8 @@ final class ChapterLayout {
                 if let rule { l.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: l.length)) }
                 block.append(l)
             }
-            let tag = isLine || isTitle ? (isLine ? s.label! + "　" : "") : (style.template == "yulu" ? "\(i + 1)  " : "")
+            // 语录体的条号上标;原文自带底本条号(「1、濂溪先生曰」:数字 + 顿号起头)的段不再画,免得叠成「²1、」
+            let tag = isLine || isTitle ? (isLine ? s.label! + "　" : "") : (style.template == "yulu" && !Self.hasOwnNumber(s.o) ? "\(i + 1)  " : "")
             // 韵文:逢 ，。；！？ 断行(与网站同一套句读),行间插 U+2028——同一段落内换行,不另起段,
             // 「一段尽量不拆两栏」照旧按段算;原文层的偏移靠 seps 扣回去,划线、注释坐标不变
             let breaks = verse && !isTitle ? Self.verseBreaks(s.o) : []
@@ -1402,7 +1500,54 @@ final class ChapterLayout {
             // 按步分开显示:从这一段中间起的步,在起点处断开另起一段(换段 + 步名行 + 摊开行插进来,不带正文层,
             // 注释、互指、说话人这些已打好的属性随插入自然分在两截上;划线、偏移由 InsertMap 扣回)。
             // 前几截段后留白同段间,译文仍只跟在最后一截后面
-            if let split = stepSplit, !isTitle {
+            if exSplit {
+                // 一段多节:节的断点与按步断开的断点一起处理。各截先按所属的节打好段落样式与细线,再从后往前插换段 + 步名行 + 节头
+                let L = (s.o as NSString).length
+                let stepBs = stepSplit?.breaks(seg: i).filter { $0.off < L } ?? []
+                let cuts = Array(Set(exPieces.dropFirst().map(\.start) + stepBs.map(\.off))).sorted()
+                let pos: (Int, Bool) -> Int = { u, end in lead + shift(u, end) + pillarShift(u) }
+                let piece: (Int) -> (start: Int, rule: String?, heads: [StudyPack.Section]) = { a in exPieces.last { $0.start <= a } ?? exPieces[0] }
+                var styles: [Int: NSParagraphStyle] = [:]       // 每截起点 → 它的段落样式
+                let bounds = [0] + cuts
+                for (n, a) in bounds.enumerated() {
+                    let last = n == bounds.count - 1
+                    let pc = piece(a)
+                    let ps = (os.mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
+                    let ind = pieceIndent(pc.rule)
+                    ps.firstLineHeadIndent = ind; ps.headIndent = ind
+                    if !last { ps.paragraphSpacing = gap }
+                    styles[a] = ps
+                    let from = a == 0 ? 0 : pos(a, false)
+                    let to = last ? para.length : pos(bounds[n + 1], true)
+                    guard to > from else { continue }
+                    para.addAttribute(.paragraphStyle, value: ps, range: NSRange(location: from, length: to - from))
+                    if let r = pc.rule { para.addAttribute(.deskRule, value: r, range: NSRange(location: from, length: to - from)) }
+                }
+                for (n, c) in cuts.enumerated().reversed() {
+                    let at = pos(c, false)
+                    let prev = bounds[n]                         // 断点 c 前面那一截的起点
+                    let font = para.attribute(.font, at: max(at - 1, 0), effectiveRange: nil) ?? style.face.ui(style.fontSize)
+                    var nl: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: style.text, .paragraphStyle: styles[prev] ?? os, .deskSeg: i]
+                    if let r = piece(prev).rule { nl[.deskRule] = r }
+                    let chunk = NSMutableAttributedString(string: "\n", attributes: nl)
+                    let pc = piece(c)
+                    for b in stepBs where b.off == c {
+                        let h = NSMutableAttributedString(attributedString: stepHead(b, i, pieceIndent(pc.rule)))
+                        if let r = pc.rule { h.addAttribute(.deskRule, value: r, range: NSRange(location: 0, length: h.length)) }
+                        chunk.append(h)
+                    }
+                    if pc.start == c {
+                        for sec in pc.heads {
+                            guard let h = secHead(sec) else { continue }
+                            h.addAttribute(.deskHead, value: sec.key, range: NSRange(location: 0, length: h.length))
+                            chunk.append(h)
+                        }
+                    }
+                    para.insert(chunk, at: at)
+                }
+                rule = exPieces.last?.rule
+                indent = pieceIndent(rule)
+            } else if let split = stepSplit, !isTitle {
                 let bs = split.breaks(seg: i).filter { $0.off < (s.o as NSString).length }
                 if let lastB = bs.last {
                     let mid = (os.mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
@@ -1417,7 +1562,7 @@ final class ChapterLayout {
                     }
                 }
             }
-            if let rule { para.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: para.length)) }
+            if let rule, !exSplit { para.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: para.length)) }
             block.append(para)
             if open, let t = s.t {
                 var tps = tsy
@@ -1690,6 +1835,7 @@ enum TypesetDump {
             if let v = a[.deskCite] { f.append("cite=\(v)") }
             if let v = a[.deskStep] { f.append("step=\(v)") }
             if let v = a[.deskFlaw] { f.append("flaw=\(v)") }
+            if let v = a[.deskHead] { f.append("head=\(v)") }
             if a[.attachment] != nil { f.append("attach") }
             out += f.joined(separator: " ") + " 「\(t.prefix(24))」\n"
         }

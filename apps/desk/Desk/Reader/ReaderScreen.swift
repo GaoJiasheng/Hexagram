@@ -62,7 +62,9 @@ struct ReaderScreen: View {
             backdrop.accessibilityHidden(true)      // 底子与插画只是装饰
             VStack(spacing: 0) {
                 Color.clear.frame(height: 46)     // 给左上、右上的悬浮按钮让出一条,不设整栏
-                if let d = model.book.disclaimers, !d.isEmpty {
+                // 伪书(读法包 kind == forgery):章题上方常驻的「⚠ 托名 · 疑现代伪作」已说了同一件事、且点得开辨伪总卡,不再叠这条灰条;
+                // 读法包还没下到时照旧出(书首页的声明不受影响)
+                if let d = model.book.disclaimers, !d.isEmpty, StudyStore.pack(model.book.id)?.isForgery != true {
                     // 书包的声明:每章第一页顶上一条;别的页留着同样的高度(页面大小不变,不触发重排)
                     DisclaimerBanner(lines: d, compact: true)
                         .frame(maxWidth: 640)
@@ -793,10 +795,20 @@ struct ReaderScreen: View {
                 // 诗经(读法包有 stanzas):「周南 · 关雎」,读到哪首算哪首;没有 stanzas 的书照旧
                 if let pn = poemCaption {
                     Text(model.chapter(model.current.ch).title + " · " + pn).lineLimit(1)
-                    Text(pn).lineLimit(1)
+                    Text(pn).lineLimit(1)       // 两段放不下:保后一段(诗名)
                 } else {
-                    Text(partCaption.map { model.chapter(model.current.ch).title + " · " + $0 } ?? model.caption(model.current.ch)).lineLimit(1)
-                    if let p = partCaption { Text(p).lineLimit(1) }
+                    // 放不下时先省书名(只留章名「第二十三篇 · 性恶篇」),再不够只留篇名、截断
+                    if let p = partCaption {
+                        Text(model.chapter(model.current.ch).title + " · " + p).lineLimit(1)
+                        Text(p).lineLimit(1)
+                    } else {
+                        let c = model.chapter(model.current.ch)
+                        let warn = StudyStore.pack(model.book.id)?.isForgery == true ? "⚠ " : ""      // 伪书的「⚠」省书名时也留着
+                        let label = c.numberedLabel(unit: model.book.unit, spaced: false)
+                        Text(model.caption(model.current.ch)).lineLimit(1)
+                        Text(warn + label).lineLimit(1)
+                        Text(warn + (c.title.isEmpty ? label : c.title)).lineLimit(1)
+                    }
                 }
             }
             .font(.system(size: 12, weight: .medium)).foregroundStyle(theme.accentColor)

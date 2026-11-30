@@ -244,6 +244,9 @@ final class ReaderModel {
             }
             NSLog("DESKPAGECOUNT book=%@ size=%@ cols=%d font=%.0f %@", book.id, "\(pageSize)", columns, fontSize, counts.joined(separator: " "))
             NSLog("DESKVERIFY done ok=%d bad=%d", DeskVerify.ok, DeskVerify.bad)
+            // 同一份结果写到 /tmp/desk-pages-<书>.txt(改分页前后逐书比页数用)
+            try? "book=\(book.id) size=\(pageSize) cols=\(columns) verify ok=\(DeskVerify.ok) bad=\(DeskVerify.bad)\n\(counts.joined(separator: " "))\n"
+                .write(toFile: "/tmp/desk-pages-\(book.id).txt", atomically: true, encoding: .utf8)
         }
         #endif
     }

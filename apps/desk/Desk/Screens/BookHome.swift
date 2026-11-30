@@ -548,7 +548,7 @@ struct BookHomeScreen: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 18).padding(.vertical, 13)
-                .background(accent, in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(.white)
+                .background(book.theme.solidColor, in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(.white)     // 深色外观压深一档,白字看得清
             }
             .buttonStyle(.plain)
             Button {

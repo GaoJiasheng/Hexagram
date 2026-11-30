@@ -120,6 +120,13 @@ describe('读法包闸', () => {
     expect(has(ly({ a: { name: '上', card: 'nope' } }), /card「nope」没定义/)).toBe(true)
   })
 
+  it('层的 head 只认 kicker', () => {
+    const ly = (layers) => run(base({ layers }))
+    expect(ly({ a: { name: '事例', style: 'rule', head: 'kicker' } }).errors).toEqual([])
+    expect(has(ly({ a: { name: '事例', style: 'rule', head: 'name' } }), /head「name」只能是 kicker/)).toBe(true)
+    expect(has(ly({ a: { name: '事例', style: 'rule', head: 1 } }), /head「1」只能是 kicker/)).toBe(true)
+  })
+
   it('第二目录 indexes 与 parallel', () => {
     const sets = { 'person:zigong': { kind: 'person', name: '子贡', items: [{ at: { ch: 2, seg: 1 } }] } }
     const ix = (items, extra = {}) => run(base({ sets, indexes: [{ key: 'k', title: '目', items, ...extra }] }))

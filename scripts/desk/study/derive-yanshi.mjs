@@ -430,7 +430,7 @@ Object.assign(cards, {
 
 // —— 层 ——
 const layers = {
-  shili: { name: '事例', style: 'rule', card: 'l-shili', note: '有具体的人、时、事的叙述，左侧一道细线标出起止，线头写「例 · 正 / 反 / 自述」与事例名。', toc: `${exList.length} 则，按篇可查` },
+  shili: { name: '事例', style: 'rule', head: 'kicker', card: 'l-shili', note: '有具体的人、时、事的叙述，左侧一道细线标出起止，线头写「例 · 正 / 反 / 自述」与事例名。', toc: `${exList.length} 则，按篇可查` },
   zhaji: { name: '学问札记', style: 'flush', card: 'l-zhaji', chapters: { from: 17, to: 18 }, note: '书证、音辞两篇，校勘与音韵的札记，文体与前后各篇不同。', toc: '书证、音辞两篇' },
 }
 
