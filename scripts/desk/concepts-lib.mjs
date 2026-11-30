@@ -58,9 +58,18 @@ export function eraKey(bookId) {
 export function chronological(ids) {
   return ids.map((id, i) => ({ id, i, y: eraKey(id) })).sort((a, b) => (a.y === b.y ? a.i - b.i : a.y < b.y ? -1 : 1)).map((x) => x.id)
 }
+// 书名:书目表里没有 title 的(多数书)退到本机内容包清单 public/desk/v1/manifest.json;再没有才用 id
+let manifestTitles = null
+const manifestTitle = (id) => {
+  if (!manifestTitles) {
+    manifestTitles = {}
+    try { const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/desk/v1/manifest.json'), 'utf8')); for (const b of m.books || m) manifestTitles[b.id] = b.title } catch { /* 没建过内容包 */ }
+  }
+  return manifestTitles[id]
+}
 export const titleOf = (id) => {
   const p = getBook(id)
-  return bookById(id)?.title || p?.title || id
+  return bookById(id)?.title || p?.title || manifestTitle(id) || id
 }
 
 /** 讲出典的注:x 里有这些措辞(粗筛,命中数在 prep 的输出里报)。 */
