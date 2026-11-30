@@ -290,8 +290,23 @@ const fx = {
 }
 if (fx.hexagrams.some((x) => !x.zong || !x.cuo || !x.hu)) throw new Error('夹具:有卦的综 / 错 / 互找不到卦序号')
 
+// ═══ 5 第三期:读法与背诵(机算)═══
+// 每卦的彖传段、大象段:label 为「彖」的那段;label 为「象」而不属某一爻的那段
+const tuanSeg = (c) => c.segs.findIndex((x) => x.label === '彖')
+const daxiangSeg = (c) => c.segs.findIndex((x) => x.label === '象' && x.line == null)
+const gua64 = book.chapters.slice(0, 64)
+for (const c of gua64) if (tuanSeg(c) < 0 || daxiangSeg(c) < 0) throw new Error(`第 ${c.no} 卦找不到彖或大象段`)
+const paths = [
+  { key: 'jing-only', title: '只读经文', note: '只排卦辞与爻辞，传文收起；第一遍可以这么读', layer: 'jing' },
+  { key: 'daxiang', title: '通读大象', note: '六十四卦各一条，多作「君子以……」', items: gua64.map((c) => ({ ch: c.no, seg: daxiangSeg(c) })) },
+  { key: 'tuan', title: '通读彖传', note: '一卦一段，解卦名与卦辞', items: gua64.map((c) => ({ ch: c.no, seg: tuanSeg(c) })) },
+]
+const recite = [
+  { title: '大象六十四条', note: '一卦一条，上句说卦象，下句多是「君子以……」', items: gua64.map((c) => ({ ch: c.no, seg: daxiangSeg(c), note: nameOf(c.no) })) },
+]
+
 // ═══ 输出 ═══
-const derived = { xrefs, sets, outline }
+const derived = { xrefs, sets, outline, paths, recite }
 fs.mkdirSync(OUT_DIR, { recursive: true })
 const w = (f, o) => fs.writeFileSync(path.join(OUT_DIR, f), JSON.stringify(o, null, 1) + '\n')
 // 人核过了(主会话 2026-11-30):直接写进 derived/yijing/,build-study 会并进正式包
