@@ -696,17 +696,23 @@ final class ChapterLayout {
         let study = StudyStore.pack(style.bookID)
         let small = max(12, style.fontSize * 0.52)      // 段名的字号
         // 可点的段名后面跟一个小「i」
-        let mark: () -> NSAttributedString = {
+        // 段名后的小「i」、骨架入口的小图标:一个 SF Symbol 当附件,主题色
+        let glyph: (String, CGFloat) -> NSAttributedString = { name, side in
             let att = NSTextAttachment()
-            let side = small * 1.05
-            att.image = UIImage(systemName: "info.circle", withConfiguration: UIImage.SymbolConfiguration(pointSize: side, weight: .medium))?
+            att.image = UIImage(systemName: name, withConfiguration: UIImage.SymbolConfiguration(pointSize: side, weight: .medium))?
                 .withTintColor(style.accent.withAlphaComponent(0.7), renderingMode: .alwaysOriginal)
-            att.bounds = CGRect(x: 0, y: -side * 0.2, width: side, height: side)
+            let sz = att.image?.size ?? CGSize(width: side, height: side)
+            let w = name == "info.circle" ? side : side * sz.width / max(sz.height, 1)
+            att.bounds = CGRect(x: 0, y: -side * 0.2, width: w, height: side)
+            return NSAttributedString(attachment: att)
+        }
+        let mark: () -> NSAttributedString = {
             let m = NSMutableAttributedString(string: " ")
-            m.append(NSAttributedString(attachment: att))
+            m.append(glyph("info.circle", small * 1.05))
             return m
         }
         let marks = study?.marks(ch: ch.no) ?? [:]
+        let spreads = study?.spreads(ch: ch.no) ?? [:]
         // 章首段只标了卡、没标段名与层:这一章整篇是哪种文字(周易十翼各篇「传 · 系辞传」、庄子的内外杂篇),章题上方标出,可点出卡
         let headCardKey: String? = marks[0].flatMap { m in m.label == nil && m.layer == nil ? m.card : nil }
         let headCard = headCardKey.flatMap { study?.card($0) }
@@ -729,6 +735,25 @@ final class ChapterLayout {
         // 篇首说明:这张卡第一次出现的那一章(系辞上、系辞下各自的第一章)
         let introFirst: Bool = headCardKey.map { k in !(study?.marks ?? [:]).contains { ck, segs in (Int(ck) ?? .max) < ch.no && segs["0"]?.card == k } } ?? false
         let textCard = introFirst ? headCard : nil
+        // 骨架(规格 §2 I):章题下一行小字写这一篇的论点,紧跟「这一篇怎么走」入口。排版里固定的两行,不做页内展开(展开会让分页重排)
+        let skel = study?.skeleton(ch: ch.no).flatMap { $0.steps.isEmpty ? nil : $0 }
+        let skelLine: (CGFloat) -> NSAttributedString = { spacing in
+            guard let sk = skel else { return NSAttributedString() }
+            let ps = NSMutableParagraphStyle()
+            ps.paragraphSpacing = spacing
+            ps.lineSpacing = style.fontSize * 0.28
+            let size = max(14, style.fontSize * 0.62)
+            let p = NSMutableAttributedString(string: sk.thesis.isEmpty ? "" : sk.thesis + "\u{2028}", attributes: [.font: UIFont.systemFont(ofSize: size), .foregroundColor: style.soft])
+            let entry = NSMutableAttributedString(string: "这一篇怎么走 ")
+            entry.append(glyph("chevron.right", max(10, style.fontSize * 0.42)))
+            entry.addAttributes([.font: UIFont.systemFont(ofSize: max(13, style.fontSize * 0.58), weight: .semibold), .foregroundColor: style.accent, .kern: 1],
+                                range: NSRange(location: 0, length: entry.length))
+            p.append(entry)
+            p.append(NSAttributedString(string: "\n", attributes: [.font: UIFont.systemFont(ofSize: size), .foregroundColor: style.soft]))
+            p.addAttributes([.paragraphStyle: ps, .deskSeg: -1], range: NSRange(location: 0, length: p.length))
+            p.addAttribute(.deskCard, value: StudyEntry.skeleton(ch: ch.no).raw, range: NSRange(location: 0, length: p.length - 1))
+            return p
+        }
         if !ch.title.isEmpty {
             // 卦名下面一行:读音 + 一句提要;传的第一章:篇首一段说明
             let guaSub: String? = ch.gua.flatMap { g in
@@ -737,7 +762,7 @@ final class ChapterLayout {
             }.flatMap { $0.isEmpty ? nil : $0 }
             let intro: String? = textCard?.intro
             let hasSub = study != nil && (guaSub != nil || intro != nil)
-            let ts = NSMutableParagraphStyle(); ts.paragraphSpacing = hasSub ? style.fontSize * 0.4 : style.fontSize * 1.3
+            let ts = NSMutableParagraphStyle(); ts.paragraphSpacing = hasSub || skel != nil ? style.fontSize * 0.4 : style.fontSize * 1.3
             let titleFont = style.face.uiBold(style.fontSize * 1.5)
             let line = NSMutableAttributedString()
             if let g = ch.gua {
@@ -753,7 +778,7 @@ final class ChapterLayout {
             out.append(line)
             if hasSub {
                 let ss = NSMutableParagraphStyle()
-                ss.paragraphSpacing = style.fontSize * 1.2
+                ss.paragraphSpacing = skel != nil ? style.fontSize * 0.55 : style.fontSize * 1.2     // 下面还接着骨架那两行
                 ss.lineSpacing = style.fontSize * 0.28
                 let sub = NSMutableAttributedString(string: (guaSub ?? intro ?? "") + "\n", attributes: [
                     .font: UIFont.systemFont(ofSize: max(14, style.fontSize * 0.62)), .foregroundColor: style.soft, .paragraphStyle: ss, .deskSeg: -1])
@@ -765,6 +790,9 @@ final class ChapterLayout {
                 }
                 out.append(sub)
             }
+            if skel != nil { out.append(skelLine(style.fontSize * 1.2)) }
+        } else if skel != nil {
+            out.append(skelLine(style.fontSize * 1.2))
         }
         // 分层版式(读法包 marks;规格 docs/desk-reading-spec.md §2 A):段按所属层的 style 排——flush 顶格 · flush-bold 顶格加重 ·
         // indent 低一格 · quiet 小一号淡一些 · rule 左侧一道细线(DeskLayoutManager 画)。段上方标段名(层名 · label,有卡的带小 i 可点);
@@ -845,6 +873,20 @@ final class ChapterLayout {
                 let inHeaded = secs.contains { study?.sectionHeaded($0) == true }
                 let text = inHeaded ? l : ([layer?.name].compactMap { $0 }.filter { !$0.isEmpty } + [l]).joined(separator: " · ")
                 block.append(labelLine(text, m?.card.flatMap { study?.card($0) != nil ? $0 : nil }, i, indent, rule))
+            }
+            // 摊开(规格 §2 I):有列举的段,段前一行小字「摊开 · 五事 · 七计」,整行一个入口,点了出表。
+            // 走段名行的路子(同字号、同色、同属这一段),分页防孤行、旁白并进后一段都现成
+            if let ls = spreads[i], !ls.isEmpty {
+                let ps = NSMutableParagraphStyle()
+                ps.paragraphSpacing = style.fontSize * 0.22
+                ps.firstLineHeadIndent = indent; ps.headIndent = indent
+                let l = NSMutableAttributedString(attributedString: glyph("tablecells", small * 0.95))
+                l.append(NSAttributedString(string: " " + (["摊开"] + ls.map(\.title)).joined(separator: " · ") + "\n"))
+                l.addAttributes([.font: UIFont.systemFont(ofSize: small, weight: .semibold), .foregroundColor: style.accent, .kern: 2, .paragraphStyle: ps, .deskSeg: i],
+                                range: NSRange(location: 0, length: l.length))
+                l.addAttribute(.deskCard, value: StudyEntry.spread(ch: ch.no, seg: i).raw, range: NSRange(location: 0, length: l.length - 1))
+                if let rule { l.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: l.length)) }
+                block.append(l)
             }
             let tag = isLine || isTitle ? (isLine ? s.label! + "　" : "") : (style.template == "yulu" ? "\(i + 1)  " : "")
             // 韵文:逢 ，。；！？ 断行(与网站同一套句读),行间插 U+2028——同一段落内换行,不另起段,

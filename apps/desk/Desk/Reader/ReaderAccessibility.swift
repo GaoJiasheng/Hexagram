@@ -56,8 +56,8 @@ extension TextPageController {
         }
         // 段名、节名这类不属于正文的短行(「传 · 彖传」「六爻 · 第一遍」):不单独成元素(太矮,点不中),并进紧跟着的那一段——
         // 念的时候先念段名,「这是什么」的动作也挂在那一段上
-        var pendingText: [String] = [], pendingStart: Int?, pendingCard: String?
-        let make: (String, NSRange, NSRange, Int, Bool, String?) -> Void = { [weak self] label, frame, r, seg, header, cardKey in
+        var pendingText: [String] = [], pendingStart: Int?, pendingCards: [String] = []
+        let make: (String, NSRange, NSRange, Int, Bool, [String]) -> Void = { [weak self] label, frame, r, seg, header, cardKeys in
             let e = SegAXElement(accessibilityContainer: clip)
             e.textView = tv
             e.localRange = frame
@@ -67,7 +67,8 @@ extension TextPageController {
             e.makeActions = { [weak self, weak tv] in
                 guard let self, let tv else { return [] }
                 var acts: [UIAccessibilityCustomAction] = []
-                if let k = cardKey { acts.append(UIAccessibilityCustomAction(name: "这是什么") { [weak self] _ in self?.onCard?(k); return true }) }
+                // 说明卡:「这是什么」;骨架的两个入口(StudyEntry):「这一篇怎么走」「摊开成表」
+                for k in cardKeys { acts.append(UIAccessibilityCustomAction(name: StudyEntry(k)?.actionName ?? "这是什么") { [weak self] _ in self?.onCard?(k); return true }) }
                 return acts + self.actions(seg: seg, local: r, tv: tv, layout: layout)
             }
             els.append(e)
@@ -84,19 +85,23 @@ extension TextPageController {
             if !hasLayer, !isTrans, seg >= 0 || (cardHere != nil && r.length < 24) {
                 pendingText.append(text)
                 pendingStart = pendingStart ?? r.location
-                pendingCard = pendingCard ?? cardHere
+                // 并进来的几行各有入口的:说明卡只取第一张(同原来),骨架入口(摊开)另加
+                if let c = cardHere, !pendingCards.contains(c), StudyEntry(c) != nil || !pendingCards.contains(where: { StudyEntry($0) == nil }) { pendingCards.append(c) }
                 return
             }
             let frame = pendingStart.map { NSRange(location: $0, length: NSMaxRange(r) - $0) } ?? r
             let label = (pendingText + [isTrans ? "译文,\(text)" : text]).joined(separator: "。")
             // 正文段里的爻题也带说明卡;篇首那段说明(不属于任何段)不另给动作,动作在章题上
-            make(label, frame, r, seg, seg < 0, pendingCard ?? (hasLayer ? cardHere : nil))
-            pendingText = []; pendingStart = nil; pendingCard = nil
+            // 章题下骨架那两行(论点 + 这一篇怎么走)不属于任何段,也给动作
+            let entryHere = cardHere.flatMap(StudyEntry.init) != nil
+            let own = cardHere.flatMap { hasLayer || entryHere ? $0 : nil }
+            make(label, frame, r, seg, seg < 0 && !entryHere, pendingCards.isEmpty ? (own.map { [$0] } ?? []) : pendingCards)
+            pendingText = []; pendingStart = nil; pendingCards = []
         }
         // 段名落在栏底、正文在下一栏(少见):照旧单独念出来
         if let start = pendingStart {
             let r = NSRange(location: start, length: max(NSMaxRange(tv.visible) - start, 1))
-            make(pendingText.joined(separator: "。"), r, r, -1, true, nil)
+            make(pendingText.joined(separator: "。"), r, r, -1, true, [])
         }
         clip.accessibilityElements = els
     }

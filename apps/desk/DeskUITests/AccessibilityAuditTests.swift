@@ -28,6 +28,8 @@ final class AccessibilityAuditTests: XCTestCase {
     func testYijingReader() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "yijing", "DESK_CH": "1"]), wait: "目录") }
     /// 周易:点段名出来的说明卡
     func testYijingCard() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "yijing", "DESK_CH": "1", "DESK_CARD": "tuan"]), wait: "彖传") }
+    /// 孙子:章题下的论点与「这一篇怎么走」入口、段前的「摊开」行;打开「这一篇怎么走」表单
+    func testSunziSkeleton() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "sunzi", "DESK_CH": "1", "DESK_OPEN": "skeleton"]), wait: "这一篇怎么走 · 4 步") }
     func testBaihua() throws { try audit(launch(["DESK_OPEN": "baihua", "DESK_BOOK": "daodejing", "DESK_CH": "8"]), wait: "回到原文") }
     func testBookHome() throws { try audit(launch(["DESK_DEMO": "home", "DESK_BOOK": "daodejing"]), wait: nil) }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }

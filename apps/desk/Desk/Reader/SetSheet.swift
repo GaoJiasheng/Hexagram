@@ -6,12 +6,21 @@ import SwiftUI
 
 /// 表单里的一层:说明卡 / 一组汇读 / 一张第二目录。
 enum StudyRoute: Hashable, Identifiable {
-    case card(StudyCardRef), set(String), index(String)
+    /// skeleton:这一篇怎么走(章号)· spread:某一段的列举摊开成表(章号、段下标)。
+    case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int)
     var id: String {
         switch self {
         case .card(let c): return "c:" + c.id
         case .set(let k): return "s:" + k
         case .index(let k): return "i:" + k
+        case .skeleton(let c): return "k:\(c)"
+        case .spread(let c, let g): return "p:\(c):\(g)"
+        }
+    }
+    init(_ e: StudyEntry) {
+        switch e {
+        case .skeleton(let c): self = .skeleton(c)
+        case .spread(let c, let g): self = .spread(c, g)
         }
     }
     var isCard: Bool { if case .card = self { return true }; return false }
@@ -99,17 +108,23 @@ struct StudyBrowser: View {
     let book: BookInfo
     let pack: BookPack?
     let accent: Color
+    /// 读者此刻在哪(阅读页里打开时有):「这一篇怎么走」标出当前那一步。
+    var here: StudyPack.Loc?
     var onJump: (StudyPack.Loc, ReaderModel.Trail?) -> Void
     @State private var stack: [StudyRoute]
     @State private var measured: CGFloat = 0
     @State private var detent: PresentationDetent
+    /// 从「这一篇怎么走」点某一组的小签进摊开表:表先滚到那一组。
+    @State private var spreadFocus: String?
 
     /// startDetent:手机上汇读 / 目录一打开停在哪一档(阅读页里半屏,书首页全屏)。
     init(book: BookInfo, pack: BookPack?, start: StudyRoute, accent: Color, startDetent: PresentationDetent = .large,
-         onJump: @escaping (StudyPack.Loc, ReaderModel.Trail?) -> Void) {
-        self.book = book; self.pack = pack; self.accent = accent; self.onJump = onJump
+         here: StudyPack.Loc? = nil, onJump: @escaping (StudyPack.Loc, ReaderModel.Trail?) -> Void) {
+        self.book = book; self.pack = pack; self.accent = accent; self.here = here; self.onJump = onJump
         _stack = State(initialValue: [start])
-        _detent = State(initialValue: startDetent)
+        // iPad 的表单半档太矮:「这一篇怎么走」与摊开表一打开就给整张
+        let skel: Bool = { switch start { case .skeleton, .spread: return true; default: return false } }()
+        _detent = State(initialValue: skel && UIDevice.current.userInterfaceIdiom == .pad ? .large : startDetent)
     }
 
     private var study: StudyPack? { StudyStore.pack(book.id) }
@@ -151,6 +166,14 @@ struct StudyBrowser: View {
                     StudyIndexPage(book: book, pack: pack, study: study, key: k, accent: accent,
                                    openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) }, openSet: { push(.set($0)) },
                                    jump: onJump)
+                case .skeleton(let ch):
+                    StudySkeletonPage(book: book, pack: pack, study: study, ch: ch, accent: accent,
+                                      hereSeg: here?.ch == ch ? here?.seg : nil,
+                                      openSpread: { seg, title in spreadFocus = title; push(.spread(ch, seg)) },
+                                      jump: { seg in onJump(StudyPack.Loc(ch: ch, seg: seg), nil) })
+                case .spread(let ch, let seg):
+                    StudySpreadPage(book: book, pack: pack, study: study, ch: ch, seg: seg, accent: accent, focus: spreadFocus,
+                                    jump: { onJump($0, nil) })
                 }
             }
         }
@@ -166,6 +189,8 @@ struct StudyBrowser: View {
         case .card(let c): return study.card(c.key)?.name ?? "说明"
         case .set(let k): return study.set(k)?.name ?? "汇读"
         case .index(let k): return study.index(k)?.title ?? "目录"
+        case .skeleton: return "这一篇怎么走"
+        case .spread: return "摊开"
         }
     }
 }

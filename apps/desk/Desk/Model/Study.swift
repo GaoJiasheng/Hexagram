@@ -352,6 +352,29 @@ struct StudyPack: Decodable {
     func speaker(_ key: String) -> Speaker? { speakers[key] }
     func path(_ key: String) -> ReadPath? { paths.first { $0.key == key } }
     func skeleton(ch: Int) -> Skeleton? { skeleton[String(ch)] }
+    /// 这一段在骨架的第几步(0 起):起点不晚于它的最后一步;落在两步之间的空当里算前一步,在第一步之前的不算。
+    func stepIndex(ch: Int, seg: Int) -> Int? {
+        guard let steps = skeleton(ch: ch)?.steps else { return nil }
+        return steps.lastIndex { $0.from <= seg }
+    }
+    /// 一组列举锚在哪一段(摊开的入口排在这一段前):条目落点里最靠前的那一段。
+    static func anchorSeg(_ l: StepList) -> Int? { l.items.compactMap(\.at.seg).min() }
+    /// 一章里有列举的段:段下标 → 锚在这一段的各组列举(按骨架里的先后)。
+    func spreads(ch: Int) -> [Int: [StepList]] {
+        var out: [Int: [StepList]] = [:]
+        for s in skeleton(ch: ch)?.steps ?? [] {
+            for l in s.lists ?? [] where !l.items.isEmpty {
+                guard let seg = Self.anchorSeg(l) else { continue }
+                out[seg, default: []].append(l)
+            }
+        }
+        return out
+    }
+    /// 一步的段旨:步自己有 gist 用它;没有的,列出它盖住的各段的段旨(marks[].gist)。
+    func stepGists(ch: Int, _ s: Step) -> [String] {
+        if let g = s.gist, !g.isEmpty { return [g] }
+        return (s.from...max(s.from, s.to)).compactMap { mark(ch: ch, seg: $0)?.gist }.filter { !$0.isEmpty }
+    }
     func index(_ key: String) -> Index? { indexes.first { $0.key == key } }
     /// 这一章适不适合分行读(道德经:排比、对句多的章)。
     func isParallel(ch: Int) -> Bool { parallel.contains(ch) }
@@ -537,6 +560,32 @@ enum StudyStore {
         do { try data.write(to: local(b.id), options: .atomic) } catch { return }
         UserDefaults.standard.set(info.file, forKey: "desk.study.\(b.id)")
         cache[b.id] = p
+    }
+}
+
+/// 排版里 `.deskCard` 的值除了说明卡,还有骨架的两个入口(以「@」起头,卡键不会这样起):
+/// 「@skeleton:章」这一篇怎么走 ·「@spread:章:段」把这一段的列举摊开成表。
+enum StudyEntry {
+    case skeleton(ch: Int), spread(ch: Int, seg: Int)
+    init?(_ raw: String) {
+        guard raw.hasPrefix("@") else { return nil }
+        let p = raw.dropFirst().split(separator: ":").map(String.init)
+        if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
+        else if p.count == 3, p[0] == "spread", let c = Int(p[1]), let s = Int(p[2]) { self = .spread(ch: c, seg: s) }
+        else { return nil }
+    }
+    var raw: String {
+        switch self {
+        case .skeleton(let c): return "@skeleton:\(c)"
+        case .spread(let c, let s): return "@spread:\(c):\(s)"
+        }
+    }
+    /// 旁白自定义动作的名字。
+    var actionName: String {
+        switch self {
+        case .skeleton: return "这一篇怎么走"
+        case .spread: return "摊开成表"
+        }
     }
 }
 

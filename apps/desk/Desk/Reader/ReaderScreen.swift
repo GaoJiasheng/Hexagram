@@ -86,7 +86,7 @@ struct ReaderScreen: View {
                     let curl = turnRaw == PageTurn.curl.rawValue && !reduceMotion     // 减弱动态效果:按滑动
                     PagedReader(model: model, version: model.layoutVersion, curl: curl, backdrop: curl ? { r in pageBackdrop(r) } : nil,
                                 onNote: { n in if closePeek() { return }; model.touch(); sheet = .note(n) },
-                                onCard: { k in if closePeek() { return }; model.touch(); sheet = .card(StudyCardRef(book: model.book.id, raw: k)) },
+                                onCard: { k in if closePeek() { return }; model.touch(); sheet = StudyEntry(k).map { .study(StudyRoute($0)) } ?? .card(StudyCardRef(book: model.book.id, raw: k)) },
                                 onSeg: { r, seg in
                                     if closePeek() { return }       // 预览条开着时,点正文别处只是收起它
                                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -187,7 +187,8 @@ struct ReaderScreen: View {
 
     /// 说明卡 / 汇读 / 第二目录的表单;点了一处:关表单、跳过去(记「回到原处」),从汇读来的进入顺着读。
     private func studyBrowser(_ r: StudyRoute) -> some View {
-        StudyBrowser(book: model.book, pack: model.pack, start: r, accent: theme.accentColor, startDetent: .medium) { loc, trail in
+        StudyBrowser(book: model.book, pack: model.pack, start: r, accent: theme.accentColor, startDetent: .medium,
+                     here: model.isEndPageSafe ? nil : StudyPack.Loc(ch: model.current.ch, seg: model.currentSeg)) { loc, trail in
             sheet = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { model.follow(loc, trail: trail) }
         }
@@ -347,6 +348,8 @@ struct ReaderScreen: View {
             else if let k = env["DESK_CARD"], !k.isEmpty { sheet = .card(StudyCardRef(book: model.book.id, raw: k)) }
             else if let k = env["DESK_SET"], !k.isEmpty { sheet = .study(.set(k)) }      // 直接打开一组汇读
             else if let k = env["DESK_INDEX"], !k.isEmpty { sheet = .study(.index(k)) }  // 直接打开第二目录
+            else if env["DESK_OPEN"] == "skeleton" { sheet = .study(.skeleton(model.current.ch)) }      // 这一篇怎么走(当前章)
+            else if let s = env["DESK_SPREAD"].flatMap(Int.init) { sheet = .study(.spread(model.current.ch, s)) }   // 当前章第 s 段的摊开表
             else if env["DESK_XREF"] == "1", let study = StudyStore.pack(model.book.id) {
                 // 弹出当前章第一条互指的预览条(先找出发处,再找被指处)
                 let ch = model.current.ch
@@ -472,7 +475,18 @@ struct ReaderScreen: View {
         guard r.page > 0, model.pageSize != .zero, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id) else { return nil }
         let first = model.layout(r.ch).firstSeg
         guard first.indices.contains(r.page) else { return nil }
-        return study.caption(ch: r.ch, seg: first[r.page])
+        let s = [study.caption(ch: r.ch, seg: first[r.page]), stepCaption].compactMap { $0 }.joined(separator: " · ")
+        return s.isEmpty ? nil : s
+    }
+
+    /// 论证类的书(读法包有 skeleton):这一页从骨架的第几步开始(「第 2 步 · 五事七计」),接在页脚上(规格 §2 I)。
+    private var stepCaption: String? {
+        let r = model.current
+        guard r.page > 0, model.pageSize != .zero, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id),
+              let steps = study.skeleton(ch: r.ch)?.steps else { return nil }
+        let first = model.layout(r.ch).firstSeg
+        guard first.indices.contains(r.page), let i = study.stepIndex(ch: r.ch, seg: first[r.page]) else { return nil }
+        return "第 \(i + 1) 步 · " + steps[i].title
     }
 
     private var footer: some View {
@@ -535,8 +549,12 @@ struct ReaderScreen: View {
     /// 页脚左边:章名(接这一页在哪一层 / 哪一节)、刚学过的小印、首页的「轻点一段看译文」。
     @ViewBuilder private var footerCaption: some View {
         HStack(spacing: 10) {
-            Text(partCaption.map { model.chapter(model.current.ch).title + " · " + $0 } ?? model.caption(model.current.ch)).font(.system(size: 12, weight: .medium)).foregroundStyle(theme.accentColor)
-                .lineLimit(1)
+            // 放不下(手机上章名 + 节名 + 步名)时只留后半截,不截成「计篇 · 第 2…」
+            ViewThatFits(in: .horizontal) {
+                Text(partCaption.map { model.chapter(model.current.ch).title + " · " + $0 } ?? model.caption(model.current.ch)).lineLimit(1)
+                if let p = partCaption { Text(p).lineLimit(1) }
+            }
+            .font(.system(size: 12, weight: .medium)).foregroundStyle(theme.accentColor)
             if model.learnedFlash == model.current.ch {
                 LearnedStamp(color: theme.accentColor)
                     .transition(reduceMotion ? .opacity : .asymmetric(insertion: .scale(scale: 2.2).combined(with: .opacity), removal: .opacity))   // 减弱动态效果:不盖印,只淡入
