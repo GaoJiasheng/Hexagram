@@ -1,0 +1,774 @@
+{
+ "_note": "站主 2026-12-01 定:观书封面用套色木刻(试样 B)。",
+ "_date": "2026-12-01",
+ "_style": "A two-colour woodblock print designed as a book cover, in the manner of modern Chinese woodcut posters: bold carved shapes, visible knife marks, solid flat areas of ONE colour ({ACCENT}) and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: {MOTIF}. The top third is plain empty cream paper.",
+ "_closing": "No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human faces (people, if any, only as small plain silhouettes seen from behind or far away). Flat, straight-on composition filling the frame edge to edge; no perspective tricks, no drop shadows, no photographed-object look. Do not imitate Japanese ukiyo-e: no Hokusai-style wave, no Mount Fuji cone, no cherry-blossom clichés.",
+ "_motifRequirement": "The MOTIF: one or two English sentences naming the single most central CONCRETE object or simple scene of this book (one artefact, building, animal/plant, or landscape), recognisable at a glance and strong as a silhouette. No abstract diagrams, no heap of small things, not the book itself (unless the book is about books), no portrait of the author or any identifiable real person, no logos, flags or emblems. For heavy subjects (war, disaster, disease, death) choose a restrained object, no blood or corpses. Era and region follow the book (a book on modern life may show a modern object).",
+ "books": {
+  "yule-zhisi": {
+   "motif": "(试样 B1 沿用)",
+   "accent": "#605272",
+   "status": "reused"
+  },
+  "kexue-geming-de-jiegou": {
+   "motif": "(试样 B1 沿用)",
+   "accent": "#635478",
+   "status": "reused"
+  },
+  "xiyinli-xikesi": {
+   "motif": "a single large upright tuning fork, its two broad parallel prongs joined by a deep rounded U above a stout handle.",
+   "accent": "#b0843c",
+   "status": "ok"
+  },
+  "hongshu-rongge": {
+   "motif": "A single great serpent rests in one loose heavy coil, its thick body enclosing a dark hollow and its head raised above the coil.",
+   "accent": "#883631",
+   "status": "ok"
+  },
+  "mimi-xilie": {
+   "motif": "a single massive horseshoe magnet standing upright, with broad blunt poles pointing upward and a heavy U-shaped silhouette",
+   "accent": "#834d63",
+   "status": "ok"
+  },
+  "dierzuoshan": {
+   "motif": "two rugged, asymmetrical mountain peaks separated by a deep valley, with one tiny rear-facing silhouette standing alone on the lower peak and three tiny rear-facing silhouettes climbing together along the broad shoulder of the higher second peak.",
+   "accent": "#3f7d6e",
+   "status": "ok"
+  },
+  "qunti-xinlixue": {
+   "motif": "a single tall, empty wooden leader's chair towering above five small plain silhouettes seen from behind, standing shoulder to shoulder and all facing the same chair",
+   "accent": "#4d4a80",
+   "status": "ok"
+  },
+  "wuhezhizhong": {
+   "motif": "a tightly packed nineteenth-century crowd seen from behind, its small plain silhouettes merging into one broad solid mass beneath a single raised arm",
+   "accent": "#4c5566",
+   "status": "ok"
+  },
+  "wenming-buman": {
+   "motif": "a massive closed iron gate with thick vertical bars, its spear-tipped spikes bent inward toward its own locked center",
+   "accent": "#4a4034",
+   "status": "ok"
+  },
+  "meng-de-jiexi": {
+   "motif": "An empty late-nineteenth-century Viennese bed stands with a tall curved headboard, one broad pillow, and a rumpled blanket carved into a few bold interlocking shapes.",
+   "accent": "#1f4a5c",
+   "status": "ok"
+  },
+  "chensi-lu": {
+   "motif": "a solitary ancient Roman stone citadel, its broad walls and single arched gateway forming a massive, steadfast silhouette",
+   "accent": "#9c5a35",
+   "status": "ok"
+  },
+  "zibei-yu-chaoyue": {
+   "motif": "A broad stone footbridge spans a deep gap, its gently rising arch joining two banks in a simple side elevation",
+   "accent": "#7a7440",
+   "status": "ok"
+  },
+  "ziwo-yu-benwo": {
+   "motif": "A powerful horse strides forward, carrying a tiny plain rider seen from behind who leans back on taut reins",
+   "accent": "#5c3a6b",
+   "status": "ok"
+  },
+  "lixiang-guo": {
+   "motif": "a massive jagged cave mouth cut into a low limestone hillside, with one tiny plain human silhouette seen from behind standing at its threshold",
+   "accent": "#4a7a3f",
+   "status": "ok"
+  },
+  "yizhi-yu-biaoxiang": {
+   "motif": "A solitary small rowboat rides a vast restless sea, with broad jagged bands of water pressing around its stark black hull.",
+   "accent": "#2a3550",
+   "status": "ok"
+  },
+  "shanedebiaan": {
+   "motif": "a deep black abyss splitting a massive rocky cliff, its two jagged walls cut into broad angular silhouettes",
+   "accent": "#3d2f45",
+   "status": "ok"
+  },
+  "huochu-shengming-de-yiyi": {
+   "motif": "a stark section of an Auschwitz concentration-camp fence, two heavy concrete posts holding three taut strands of barbed wire against an empty sky",
+   "accent": "#b06a3e",
+   "status": "ok"
+  },
+  "jiquan-zhuyi-de-qiyuan": {
+   "motif": "a massive closed iron gate of a twentieth-century European prison camp, its thick vertical bars secured by a single heavy horizontal locking bolt",
+   "accent": "#463040",
+   "status": "ok"
+  },
+  "chaoyue-baisui": {
+   "motif": "a sturdy old tree with a thick upright trunk, a broad living canopy and large exposed roots gripping the earth",
+   "accent": "#285e63",
+   "status": "ok"
+  },
+  "xinzang-jianshi": {
+   "motif": "A single anatomical teaching model of the human heart stands upright, its broad tapering body and thick arching vessels forming one bold, restrained silhouette.",
+   "accent": "#a83e34",
+   "status": "ok"
+  },
+  "pinqiong-de-benzhi": {
+   "motif": "a modest unfinished brick house in a contemporary Indian village, with one dark open doorway and a stepped upper wall showing where construction has paused",
+   "accent": "#6b5a3a",
+   "status": "ok"
+  },
+  "xidaduo": {
+   "motif": "a broad Indian river with a single small wooden ferryboat, its curved hull held within wide, interlocking bands of flowing water",
+   "accent": "#2f6b64",
+   "status": "ok"
+  },
+  "yufang-nizhuan-xinzangbing": {
+   "motif": "a single large kale leaf standing upright, its broad ruffled blade and thick branching ribs forming a bold, sturdy silhouette",
+   "accent": "#3f6b4a",
+   "status": "ok"
+  },
+  "danao-jiankang-shu": {
+   "motif": "A single healthy human brain seen from above, its two rounded hemispheres defined by a few broad carved folds.",
+   "accent": "#3a4d72",
+   "status": "ok"
+  },
+  "jie-de-danao": {
+   "motif": "A single oversized human brain rests on a plain dinner plate, its two rounded hemispheres defined by only a few broad carved folds.",
+   "accent": "#6b473a",
+   "status": "ok"
+  },
+  "gaobie-tangniaobing": {
+   "motif": "a single mechanical bathroom scale with a broad rounded rectangular body and one oversized blank circular dial, its lone needle tilted left",
+   "accent": "#2f6675",
+   "status": "ok"
+  },
+  "ranshao": {
+   "motif": "a sturdy mechanical bathroom scale with a broad rectangular platform, an oversized blank circular dial and one thick needle held at a fixed position",
+   "accent": "#a04a26",
+   "status": "ok"
+  },
+  "qiong-chali-baodian": {
+   "motif": "a broad freestanding wooden lattice made of thick interlocking slats, with bold exposed joints and an irregular stepped outer silhouette",
+   "accent": "#3f4a55",
+   "status": "ok"
+  },
+  "chao-jiagong-renqun": {
+   "motif": "a single oversized loaf of factory-made sliced white bread enclosed in a plain plastic bag, its tightly repeated square slices visible through a broad clear window and its twisted bag closure forming a stark silhouette",
+   "accent": "#5a5048",
+   "status": "ok"
+  },
+  "mogui-jingjixue": {
+   "motif": "a large wooden mousetrap baited with a single oversized blank coin, its cocked metal bar and broad base forming one bold silhouette",
+   "accent": "#6b4536",
+   "status": "ok"
+  },
+  "diwu-xiang-xiulian": {
+   "motif": "a single immense iceberg straddling a calm horizontal waterline, its small jagged tip supported by a vast solid submerged body with broad carved facets",
+   "accent": "#3d5245",
+   "status": "ok"
+  },
+  "gaoxiaoneng-qige-xiguan": {
+   "motif": "a single mature tree with a thick upright trunk, deep exposed roots spreading through the earth, and seven broad interlocking branches forming one strong canopy",
+   "accent": "#42566b",
+   "status": "ok"
+  },
+  "zhuoyou-chengxiao-guanlizhe": {
+   "motif": "a single large mechanical stopwatch with a stout winding button, a broad circular case, and one bold hand on a plain unnumbered dial",
+   "accent": "#45504e",
+   "status": "ok"
+  },
+  "yuanze-dalio": {
+   "motif": "a massive industrial cogwheel with five broad spokes and a strong central hub, mounted upright on a low, solid machine base",
+   "accent": "#35455c",
+   "status": "ok"
+  },
+  "sikao-kuai-yu-man": {
+   "motif": "A forked footpath crosses a single bare, gently rounded hill, one branch cutting straight to the crest while the other winds in a long, deliberate curve toward the same crest",
+   "accent": "#443c63",
+   "status": "ok"
+  },
+  "zaosheng": {
+   "motif": "a single round shooting-range target on a stout short stand, with broad uneven concentric rings and five ragged shot holes scattered widely across its face",
+   "accent": "#3f5a5e",
+   "status": "ok"
+  },
+  "chaoji-yuce": {
+   "motif": "A single alert fox stands in profile with one forepaw lifted, pointed ears upright and a large bushy tail curving around its feet.",
+   "accent": "#4b3a54",
+   "status": "ok"
+  },
+  "qiong-baba-fu-baba": {
+   "motif": "A single modest American rental house with a broad pitched roof, a small front porch, one closed door and two dark windows stands firmly on a solid strip of ground.",
+   "accent": "#3d5545",
+   "status": "ok"
+  },
+  "bafeite-zhi-gudong-de-xin": {
+   "motif": "A sturdy American factory with a broad sawtooth roof and one chimney, protected by a wide, calm moat.",
+   "accent": "#5a4632",
+   "status": "ok"
+  },
+  "jingjixue-yuanli": {
+   "motif": "A single sturdy market stall with a broad striped canopy and a simple counter, its bold silhouette evoking everyday exchange and the meeting of buyers and sellers.",
+   "accent": "#3a4f6b",
+   "status": "ok"
+  },
+  "xiaogou-qianqian": {
+   "motif": "A friendly Labrador puppy sits in profile, with floppy ears, a broad muzzle, and its tail curled around its paws.",
+   "accent": "#6b5a2f",
+   "status": "ok"
+  },
+  "sufei-de-shijie": {
+   "motif": "a single large open envelope with its triangular flap raised and one blank sheet of paper protruding from it",
+   "accent": "#5f6a95",
+   "status": "ok"
+  },
+  "qiangpao-bingjun-gangtie": {
+   "motif": "a single enormous ear of domesticated wheat rooted in a broad band of cultivated earth, with heavy grain kernels and two sweeping blade leaves forming one bold silhouette",
+   "accent": "#5f7550",
+   "status": "ok"
+  },
+  "renlei-jianshi": {
+   "motif": "a prehistoric campfire gathers a few small seated human silhouettes seen from behind around one broad rising flame",
+   "accent": "#9c7a2e",
+   "status": "ok"
+  },
+  "zhengzhi-deshi": {
+   "motif": "a solitary empty Chinese imperial throne with a towering solid back and heavy curved armrests, standing alone on a broad stepped dais",
+   "accent": "#4a5f52",
+   "status": "ok"
+  },
+  "wanli-shiwunian": {
+   "motif": "A massive Ming-dynasty imperial palace gate stands firmly shut, its broad double-eaved tiled roof bearing down on two heavy closed doors above a simple stone platform",
+   "accent": "#55524a",
+   "status": "ok"
+  },
+  "shequ-de-yishu": {
+   "motif": "a modest community hall with a wide open doorway, a few small plain silhouettes seen from behind gathered together just inside beneath its single sheltering roof",
+   "accent": "#33645c",
+   "status": "ok"
+  },
+  "shijian-shequ": {
+   "motif": "a single communal workbench where three small plain silhouettes seen from behind work shoulder to shoulder on one broad wooden plank",
+   "accent": "#3d5a6b",
+   "status": "ok"
+  },
+  "buluo": {
+   "motif": "a single large handheld megaphone raised above a compact gathering of small plain human silhouettes seen from behind, its broad open bell pointing upward",
+   "accent": "#6e4a2a",
+   "status": "ok"
+  },
+  "wenhua-mima": {
+   "motif": "a single stout rope formed from three broad strands woven into one strong braid, with the three loose ends clearly visible at its base.",
+   "accent": "#6b3f52",
+   "status": "ok"
+  },
+  "yingxiangli": {
+   "motif": "A single oversized mechanical push-button, its broad round cap poised above a heavy spring inside a simple cutaway housing, suggesting an automatic response waiting to be triggered.",
+   "accent": "#5c3a44",
+   "status": "ok"
+  },
+  "tuandui-tuopu": {
+   "motif": "a long rowing boat carrying four small plain silhouetted rowers seen from far away, their broad oars aligned in one steady rhythm above a single calm band of water",
+   "accent": "#45525f",
+   "status": "ok"
+  },
+  "chongsu-zuzhi": {
+   "motif": "A single broad-canopied tree grows from thick interwoven roots, its short sturdy trunk opening into several equally strong spreading branches and a unified crown of bold foliage.",
+   "accent": "#2d6773",
+   "status": "ok"
+  },
+  "juzai-yiqi": {
+   "motif": "A small group of plain human silhouettes seen from behind gathers closely around one large campfire, its single bold flame rising above their shoulders",
+   "accent": "#7a5038",
+   "status": "ok"
+  },
+  "wenming-de-chongtu": {
+   "motif": "A single massive stone globe with broad, recognizable continent silhouettes, split by deep jagged fault lines into a few large adjoining sections.",
+   "accent": "#5c2727",
+   "status": "ok"
+  },
+  "weilai-jianshi": {
+   "motif": "a colossal robotic hand whose broad angular fingers curve like a cage around one tiny human silhouette standing on its palm, seen from behind",
+   "accent": "#3e7092",
+   "status": "ok"
+  },
+  "shuniu": {
+   "motif": "a monumental Chinese gateway with a single broad open arch and a heavy tiled roof, standing between rolling inland steppe and the open sea",
+   "accent": "#8c923e",
+   "status": "ok"
+  },
+  "heitiane": {
+   "motif": "A single monumental black swan in profile, its long neck curved upright and its broad body floating on a dark blue expanse of still water broken by one stark jagged ripple.",
+   "accent": "#1f2530",
+   "status": "ok"
+  },
+  "fancuiruo": {
+   "motif": "a single old tree with a thick, wind-bent trunk, exposed roots gripping the ground and bold new branches growing from its storm-broken crown. Its broad, vigorous silhouette conveys growth strengthened by repeated shocks.",
+   "accent": "#275c27",
+   "status": "ok"
+  },
+  "weishenme-yao-shuijiao": {
+   "motif": "A single modern bed rests in stillness, with one plump pillow, a thick neatly tucked blanket, a low headboard and sturdy legs forming a bold side silhouette",
+   "accent": "#6b3e92",
+   "status": "ok"
+  },
+  "gelufu-diyike": {
+   "motif": "a compact breakfast factory conveyor belt carrying three large plates of eggs and toast, with chunky rollers and sturdy legs forming a single bold silhouette",
+   "accent": "#3e9292",
+   "status": "ok"
+  },
+  "youxiu-daozhuoyue": {
+   "motif": "A massive industrial flywheel stands upright on a low bearing support, its thick heavy rim joined to a solid central hub by six broad spokes.",
+   "accent": "#65923e",
+   "status": "ok"
+  },
+  "yuanzi-xiguan": {
+   "motif": "A single sturdy tree grows from a small seed still visible at its base, with a thick trunk, a broad compact canopy, and strong spreading roots exposed beneath a simple cutaway of the earth.",
+   "accent": "#3e9255",
+   "status": "ok"
+  },
+  "feibaoli-goutong": {
+   "motif": "a broad wooden bench where two small plain human silhouettes sit side by side, seen from behind, one leaning gently toward the other in attentive listening",
+   "accent": "#95527a",
+   "status": "ok"
+  },
+  "zisi-de-jiyin": {
+   "motif": "a single queen ant in side profile, her large rounded abdomen and six angular legs forming one bold, unmistakable silhouette",
+   "accent": "#327b32",
+   "status": "ok"
+  },
+  "shijian-jianshi": {
+   "motif": "a vast circular black hole surrounded by a single broad, ragged accretion ring, its solid black centre and sweeping blue rim forming one stark celestial silhouette",
+   "accent": "#32327b",
+   "status": "ok"
+  },
+  "zhecai-shi-xinlixue": {
+   "motif": "a single sturdy laboratory balance, its broad horizontal beam and two empty pans held level on a heavy central stand",
+   "accent": "#265e40",
+   "status": "ok"
+  },
+  "bainian-gudu": {
+   "motif": "The solitary Buendía family house in Macondo, a low nineteenth-century Caribbean Colombian house with a broad veranda and clay-tile roof, its outer edges breaking apart in a sweeping wind.",
+   "accent": "#7b3276",
+   "status": "ok"
+  },
+  "qiaobusi-zhuan": {
+   "motif": "a single original Macintosh personal computer, its compact upright body forming a bold silhouette with a small blank screen and one horizontal floppy disk slot, all branding omitted",
+   "accent": "#39265e",
+   "status": "ok"
+  },
+  "zhangkong-tanpan": {
+   "motif": "A single oversized corded telephone receiver stands upright, its thick coiled cord curling beneath it",
+   "accent": "#7b3245",
+   "status": "ok"
+  },
+  "zhutui": {
+   "motif": "A large elephant gently nudging a smaller elephant forward with the tip of its trunk, both shown in bold side-profile silhouettes with ample open space ahead of the smaller elephant.",
+   "accent": "#627b32",
+   "status": "ok"
+  },
+  "cong0-dao1": {
+   "motif": "a single vigorous sprout with two broad leaves breaking through a thick slab of pavement, its stem forcing one bold crack through the otherwise solid surface",
+   "accent": "#4a327b",
+   "status": "ok"
+  },
+  "jingyi-chuangye": {
+   "motif": "a rough, bare-bones prototype car seen in side profile, with two large wheels, a simple open chassis and a small exposed engine",
+   "accent": "#5e2656",
+   "status": "ok"
+  },
+  "congming-de-touzizhe": {
+   "motif": "a heavy cast-iron balance scale holding a single large unmarked coin in each broad pan, its level beam and thick central pillar forming a calm, sturdy silhouette.",
+   "accent": "#475e26",
+   "status": "ok"
+  },
+  "yijiubasi": {
+   "motif": "A single massive wall-mounted telescreen looms frontally, its thick metal casing enclosing one stark unblinking eye on an otherwise empty black screen.",
+   "accent": "#273166",
+   "status": "ok"
+  },
+  "meili-xinshijie": {
+   "motif": "a single oversized glass hatchery bottle with a thick stopper, containing one tiny curled human silhouette seen from behind, suspended in a flat pool of liquid.",
+   "accent": "#6e4373",
+   "status": "ok"
+  },
+  "jijing-de-chuntian": {
+   "motif": "an empty bird's nest cradled in the fork of a stark spring tree branch, with a few curled leaves and no birds",
+   "accent": "#384d2d",
+   "status": "ok"
+  },
+  "qingxing-sikao-de-yishu": {
+   "motif": "A single oversized magnifying glass has a thick black circular rim, a clear cream lens, and a stout muted teal handle angled toward the bottom edge.",
+   "accent": "#338084",
+   "status": "ok"
+  },
+  "manbu-huaerjie": {
+   "motif": "a monumental Wall Street stock exchange facade with a broad triangular pediment and six heavy columns, with one tiny anonymous walker seen from behind at its base",
+   "accent": "#335784",
+   "status": "ok"
+  },
+  "aiyinsitan-zhuan": {
+   "motif": "A single monumental early-twentieth-century Swiss railway clock on a short iron post, with a completely unmarked cream dial and two thick black hands.",
+   "accent": "#4d2766",
+   "status": "ok"
+  },
+  "meiguo-dachengshi-de-sisiyusheng": {
+   "motif": "A lively mid-century American sidewalk beneath a continuous row of old brick walk-up buildings, with broad shopfront openings below apartment windows and a few small pedestrians seen from behind.",
+   "accent": "#846333",
+   "status": "ok"
+  },
+  "gupiao-zuoshou-huiyilu": {
+   "motif": "an early twentieth-century Wall Street stock ticker beneath a broad glass dome, with a single blank paper tape curling from the machine into a loose loop around its heavy base",
+   "accent": "#58223d",
+   "status": "ok"
+  },
+  "zenyang-xuanze-chengzhanggu": {
+   "motif": "a single vigorous young tree with a sturdy trunk, a broad crown of leaves, and thick spreading roots exposed beneath a simple cutaway of the earth",
+   "accent": "#338447",
+   "status": "ok"
+  },
+  "menkou-de-yemanren": {
+   "motif": "a monumental auctioneer's gavel with a broad heavy head and a thick diagonal handle, poised over a low auction block in a stark silhouette",
+   "accent": "#84335f",
+   "status": "ok"
+  },
+  "dakongtou": {
+   "motif": "A single American suburban house with a broad pitched roof stands on a foundation split by one deep jagged crack, with one corner sagging.",
+   "accent": "#808433",
+   "status": "ok"
+  },
+  "gunxueqiu": {
+   "motif": "A single massive snowball rolls down a long, gently sloping snow-covered hillside, leaving one broad continuous track behind it",
+   "accent": "#57663c",
+   "status": "ok"
+  },
+  "shehuixue-de-xiangxiangli": {
+   "motif": "a towering closed factory gate with a single small worker silhouette seen from behind standing at its base, the immense barred structure dwarfing the isolated figure",
+   "accent": "#3a4e5c",
+   "status": "ok"
+  },
+  "xinjiaolunli-yu-zibenzhuyi-jingshen": {
+   "motif": "A massive closed iron cage with a steep gabled roof and thick vertical bars encloses a single tiny standing worker seen from behind.",
+   "accent": "#52453a",
+   "status": "ok"
+  },
+  "richang-shenghuo-zhong-de-ziwo-chengxian": {
+   "motif": "a broad theatre curtain held open at both sides by two small plain silhouettes seen from behind, with a third small plain silhouette standing between them on a bare stage.",
+   "accent": "#63394a",
+   "status": "ok"
+  },
+  "zisha-lun": {
+   "motif": "a single large coarse fishing net hanging like a heavy curtain, its thick knotted mesh intact across most of its breadth but fraying into one wide torn opening near the bottom",
+   "accent": "#38534f",
+   "status": "ok"
+  },
+  "lun-meiguo-de-minzhu": {
+   "motif": "a modest early nineteenth-century New England town hall with a broad gabled roof, a square bell tower and a wide open central doorway",
+   "accent": "#2c3f5c",
+   "status": "ok"
+  },
+  "duzi-da-baoling": {
+   "motif": "a solitary bowling ball with three large finger holes resting at one end of a long, otherwise empty bowling-team bench",
+   "accent": "#6e4f28",
+   "status": "ok"
+  },
+  "shehui-fengong-lun": {
+   "motif": "A single broad stone arch bridge made of a few large, differently shaped interlocking blocks spans a deep narrow gap, its distinct stones fitting tightly together to support one continuous crossing.",
+   "accent": "#5c5230",
+   "status": "ok"
+  },
+  "gudu-de-renqun": {
+   "motif": "a single mid-century radar antenna on a squat pedestal, its broad concave dish shown in simple side profile with a short receiver projecting from its centre",
+   "accent": "#4a5568",
+   "status": "ok"
+  },
+  "ju-yu-dao": {
+   "motif": "a single sheathed Japanese sword with one living chrysanthemum stem curving around its scabbard, a large irregular blossom seen from the side beside the hilt",
+   "accent": "#5c2a3a",
+   "status": "ok"
+  },
+  "jiejiao-shehui": {
+   "motif": "a broad brick tenement street corner in Boston's Italian neighborhood in the late 1930s, with four small plain silhouettes of men seen from behind gathered closely on its low front stoop",
+   "accent": "#7a4535",
+   "status": "ok"
+  },
+  "heiren-de-linghun": {
+   "motif": "a single hanging cloth veil with broad heavy folds, parted by one narrow vertical opening of empty cream space",
+   "accent": "#2b2c4a",
+   "status": "ok"
+  },
+  "liudong-de-xiandaixing": {
+   "motif": "a single modern apartment tower whose rigid rectangular upper structure softens and melts at its base into a broad, shapeless pool, the tower and liquid forming one bold continuous silhouette",
+   "accent": "#2d5f6b",
+   "status": "ok"
+  },
+  "guixun-yu-chengfa": {
+   "motif": "A panopticon prison with a single tall watchtower enclosed by a curved wall of identical barred cells, its opaque black observation windows concealing any watcher.",
+   "accent": "#383b45",
+   "status": "ok"
+  },
+  "shehui-lilun-yu-shehui-jiegou": {
+   "motif": "A single steel arch bridge spans a deep gap between two solid banks, its level deck held by one massive arch and a few thick vertical supports.",
+   "accent": "#363a52",
+   "status": "ok"
+  },
+  "youyu-de-redai": {
+   "motif": "a Bororo circular village in central Brazil, with a few broad thatched houses encircling one empty earthen clearing and a dense tropical forest rising behind them",
+   "accent": "#24463a",
+   "status": "ok"
+  },
+  "xiangtu-zhongguo": {
+   "motif": "a single rough stone breaking the surface of a village pond, with three broad, uneven ripples spreading outward and growing thinner toward the earthen bank",
+   "accent": "#8a6b3f",
+   "status": "ok"
+  },
+  "wenhua-de-jieshi": {
+   "motif": "two cockerels facing each other in a Balinese cockfighting arena, their arched tails and raised wings forming bold opposing silhouettes",
+   "accent": "#52607a",
+   "status": "ok"
+  },
+  "liwu": {
+   "motif": "a single large ceremonial Kula shell necklace, its broad shell discs strung on a thick cord forming a closed hanging loop, with two short fibre tassels at the bottom",
+   "accent": "#8a4a52",
+   "status": "ok"
+  },
+  "jiejing-yu-weixian": {
+   "motif": "A single heavy black shoe resting on the bare top of a large dining table, its unmistakable sole and heel silhouetted above the table's broad violet surface and two stout legs, all seen in simple side elevation.",
+   "accent": "#40384a",
+   "status": "ok"
+  },
+  "guojia-weishenme-shibai": {
+   "motif": "a single modern border city split down the middle by a tall, stark border fence, with a few solid, well-kept buildings on one side and low, crumbling houses on the other, sharing the same continuous desert ground",
+   "accent": "#253a58",
+   "status": "ok"
+  },
+  "zhengyi-lun": {
+   "motif": "a single broad curtain hanging in heavy folds and concealing a row of three small anonymous human silhouettes standing behind it, with only their identical lower legs visible beneath its straight hem",
+   "accent": "#24405e",
+   "status": "ok"
+  },
+  "jiyin-zhuan": {
+   "motif": "a single broad pea pod split open to reveal a row of large round peas, its curved husk and short stem forming one bold upright silhouette",
+   "accent": "#5c3a72",
+   "status": "ok"
+  },
+  "xixifu-shenhua": {
+   "motif": "a huge round boulder on a steep barren mountainside, with a tiny faceless silhouette of Sisyphus seen from behind bracing both hands against it and pushing uphill",
+   "accent": "#4a4438",
+   "status": "ok"
+  },
+  "beiju-de-dansheng": {
+   "motif": "An ancient Greek stone theatre, its broad semicircular tiers enclosing a dark circular orchestra where a compact chorus of tiny plain silhouettes stands with their backs turned.",
+   "accent": "#562248",
+   "status": "ok"
+  },
+  "daode-de-puxi": {
+   "motif": "a single gnarled tree with its thick, tangled roots exposed, the roots curling back and gripping the base of its own trunk beneath a sparse jagged crown",
+   "accent": "#522424",
+   "status": "ok"
+  },
+  "ouxiang-de-huanghun": {
+   "motif": "A nineteenth-century physician's percussion hammer with a long slender wooden handle and a small rounded rubber-tipped transverse head, isolated as one bold diagonal silhouette.",
+   "accent": "#7a4a2e",
+   "status": "ok"
+  },
+  "kuaile-de-kexue": {
+   "motif": "a single nineteenth-century iron hand lantern, its broad loop handle and stout cage framing one large dancing flame",
+   "accent": "#6e7a34",
+   "status": "ok"
+  },
+  "bianxingji": {
+   "motif": "a solitary oversized beetle with a heavy oval shell, six splayed angular legs and short antennae, its broad black silhouette broken by a few rough olive carved shapes",
+   "accent": "#3f4632",
+   "status": "ok"
+  },
+  "juwairen": {
+   "motif": "an empty Algerian beach beneath a huge merciless sun, with a stark black sea band and a single jagged rock cutting into the bare shore.",
+   "accent": "#6f6455",
+   "status": "ok"
+  },
+  "kalamazuofu": {
+   "motif": "a massive rough boulder in a bare Russian field, with a small semicircle of children and one young man in a long nineteenth-century coat gathered beside it, all seen from behind as tiny plain black silhouettes",
+   "accent": "#3a2a2e",
+   "status": "ok"
+  },
+  "nahan": {
+   "motif": "a squat, windowless iron house with a low pitched roof and one tightly sealed door, its massive walls broken only by a few broad seams",
+   "accent": "#6b3320",
+   "status": "ok"
+  },
+  "wuzhong-qiyuan": {
+   "motif": "a single ancient tree with a thick rooted trunk dividing into broad, uneven boughs, some ending in blunt dead stubs and others bearing a bold canopy of living leaves.",
+   "accent": "#2c5d46",
+   "status": "ok"
+  },
+  "chalatusitela-rushishuo": {
+   "motif": "a single taut tightrope stretched between two sheer rocky cliffs above a deep empty abyss",
+   "accent": "#453a72",
+   "status": "ok"
+  },
+  "fuza": {
+   "motif": "a single earthen anthill cut open to reveal a few bold branching tunnels and large chambers, with three simple ant silhouettes moving through the connected passages",
+   "accent": "#127a7a",
+   "status": "ok"
+  },
+  "shuxue-zhimei": {
+   "motif": "A single desktop computer with a broad blank monitor above a compact base and a few wide unmarked keyboard ridges, all joined into one bold, recognisable silhouette.",
+   "accent": "#5c8a72",
+   "status": "ok"
+  },
+  "dafenliu": {
+   "motif": "a low English hillside cut open to expose one immense jagged black coal seam directly beneath a broad cultivated field.",
+   "accent": "#2f4f58",
+   "status": "ok"
+  },
+  "jiuzhidu-yu-dageming": {
+   "motif": "a monumental eighteenth-century French administrative palace with a shattered ornamental pediment above an otherwise intact, rigidly symmetrical facade and a single closed central gate",
+   "accent": "#5c4a5c",
+   "status": "ok"
+  },
+  "jiaohun": {
+   "motif": "A single severed Qing-era queue braid, thick and black, with a blunt cut end and a tied tapering tip, lying in a broad loose curve.",
+   "accent": "#3c4654",
+   "status": "ok"
+  },
+  "dierxing": {
+   "motif": "a single headless dressmaker's mannequin on a broad plain stand, its rigid fitted torso shell split open along one side to reveal empty cream paper within",
+   "accent": "#4b4560",
+   "status": "ok"
+  },
+  "zhanzheng-lun": {
+   "motif": "a single early-nineteenth-century Prussian field cannon seen in stark side profile, its large wooden wheel sunk deep in a broad rut of churned earth.",
+   "accent": "#3c4a63",
+   "status": "ok"
+  },
+  "waerdeng-hu": {
+   "motif": "A small, plain nineteenth-century timber cabin on the wooded shore of Walden Pond in New England, its steep gabled roof and single dark doorway forming a bold silhouette above broad, still water.",
+   "accent": "#4a7359",
+   "status": "ok"
+  },
+  "jishu-de-benzhi": {
+   "motif": "A single steam engine unites a squat boiler, a huge spoked flywheel and a broad piston arm into one compact, powerful silhouette",
+   "accent": "#33477a",
+   "status": "ok"
+  },
+  "zhongguo-zhexue-jianshi": {
+   "motif": "a single ancient Chinese cypress tree, its thick twisting trunk rising from broad exposed roots and dividing into a few powerful spreading branches",
+   "accent": "#2f4470",
+   "status": "ok"
+  },
+  "shi-yu-zhongguo-wenhua": {
+   "motif": "A monumental traditional Chinese palace gateway with closed wooden doors and a single small robed scholar seen from behind standing at its threshold.",
+   "accent": "#6b6070",
+   "status": "ok"
+  },
+  "guofu-lun": {
+   "motif": "A single oversized eighteenth-century straight pin lies diagonally, its broad round head and long tapering shaft forming one bold, unmistakable silhouette.",
+   "accent": "#4f5a3c",
+   "status": "ok"
+  },
+  "shangdi-zhi-shaizi": {
+   "motif": "a single oversized die seen square-on, its five large circular pips cut as cream holes into a bold black square silhouette, with a thick muted-violet rim and rough carved corners.",
+   "accent": "#593a88",
+   "status": "ok"
+  },
+  "yishu-de-gushi": {
+   "motif": "a single ancient Greek marble foot with its toes turned outward, still emerging from a roughly hewn block of stone",
+   "accent": "#2f4a8a",
+   "status": "ok"
+  },
+  "wangu-jianghe": {
+   "motif": "A broad winding river in the Chinese landscape, fed by three bold tributaries flowing between low rugged banks and widening into a vast open estuary",
+   "accent": "#2b5a72",
+   "status": "ok"
+  },
+  "mogui-shuxue": {
+   "motif": "a single World War II twin-engine bomber seen directly from above, its broad wings and tail pierced by a few bold bullet holes while its two engine nacelles remain conspicuously unmarked.",
+   "accent": "#4c6b6b",
+   "status": "ok"
+  },
+  "daode-qingcao-lun": {
+   "motif": "A single broad eighteenth-century wooden bench with two small plain silhouettes seen from behind seated at opposite ends, each turned slightly toward the other in quiet attention.",
+   "accent": "#546b72",
+   "status": "ok"
+  },
+  "zuihao-de-gaobie": {
+   "motif": "a single empty wooden armchair with a high back and broad armrests, standing solidly on a bare floor, its generous seat left open.",
+   "accent": "#8a6b5a",
+   "status": "ok"
+  },
+  "mei-de-licheng": {
+   "motif": "a monumental ancient Chinese bronze ding ritual vessel, its broad body bearing one bold symmetrical taotie beast mask, with two upright rectangular handles and three stout legs forming a powerful silhouette.",
+   "accent": "#8a5230",
+   "status": "ok"
+  },
+  "chan-yu-motuoche": {
+   "motif": "a solitary 1970s touring motorcycle stands in strict side profile, its two heavy wheels, long saddle and exposed engine forming one bold, coherent silhouette",
+   "accent": "#3b4668",
+   "status": "ok"
+  },
+  "jiaoyu-de-mudi": {
+   "motif": "A single vigorous young tree spreads a broad crown of fresh leaves above a stout trunk and deep branching roots exposed in a simple cutaway of the earth",
+   "accent": "#2f5d5a",
+   "status": "ok"
+  },
+  "gaonandu-tanhua": {
+   "motif": "two empty chairs facing each other across a single small table, with a wide jagged crack running down the table's thick pedestal beneath its unbroken top",
+   "accent": "#3f6b70",
+   "status": "ok"
+  },
+  "guanjian-duihua": {
+   "motif": "a single broad stone basin receiving two bold streams of water from opposite sides, their waters joining in one calm, unbroken pool",
+   "accent": "#805c60",
+   "status": "ok"
+  },
+  "jinhua-de-mimi": {
+   "motif": "A single open lotus blossom stands on a short upright stem, its few broad petals curving inward around a small cream centre.",
+   "accent": "#3c3a6b",
+   "status": "ok"
+  },
+  "renxing-de-ruodian": {
+   "motif": "A large 1930s articulated desk lamp bends toward a small distant figure seen from behind, casting a broad solid wedge of light around the figure.",
+   "accent": "#9a8055",
+   "status": "ok"
+  },
+  "qingshang": {
+   "motif": "a single massive railway switch seen directly from above, with thick rails dividing into an abrupt short branch and a broad sweeping curve and a stout control lever integrated at the junction",
+   "accent": "#7d5a86",
+   "status": "ok"
+  },
+  "tanpanli": {
+   "motif": "a single sturdy round negotiation table with two identical empty chairs facing each other across its clear tabletop",
+   "accent": "#2e5f7a",
+   "status": "ok"
+  },
+  "renjian-cihua": {
+   "motif": "A single broad lotus leaf rises above a still pond, with a round moon and its broken reflection held in the open water",
+   "accent": "#4a3f5e",
+   "status": "ok"
+  },
+  "lunyu-biecai": {
+   "motif": "a broad, gnarled apricot tree sheltering a small semicircle of seated listeners, their tiny plain silhouettes seen from behind beneath its low spreading canopy",
+   "accent": "#7a4a2e",
+   "status": "ok"
+  },
+  "zhongguo-wenhua-yaoyi": {
+   "motif": "a traditional Chinese family courtyard house with a broad tiled roof, thick enclosing walls, and one open central doorway",
+   "accent": "#4a5f3c",
+   "status": "ok"
+  },
+  "zhongguo-zhexue-shijiujiang": {
+   "motif": "A single ancient Chinese cypress stands firmly on a broad rocky ledge, its thick exposed roots gripping the stone and its spare crown opening upward.",
+   "accent": "#2f4470",
+   "status": "ok"
+  },
+  "zhongguo-sixiangshi": {
+   "motif": "An ancient Chinese village well has a broad, worn stone rim and a simple wooden windlass, with a single thick rope descending into its dark opening",
+   "accent": "#3f4a55",
+   "status": "ok"
+  },
+  "tan-mei": {
+   "motif": "A solitary ancient Chinese pine tree with a thick twisting trunk, exposed roots and broad, asymmetrical boughs of clustered needles, standing as one bold silhouette.",
+   "accent": "#4a7359",
+   "status": "ok"
+  },
+  "lunyu-xinjie": {
+   "motif": "A single ancient Chinese bamboo-slip scroll, opened into a broad field of blank slats joined by two thick binding cords, with both ends curled inward",
+   "accent": "#5a4632",
+   "status": "ok"
+  }
+ }
+}
