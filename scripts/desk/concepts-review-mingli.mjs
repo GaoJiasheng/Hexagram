@@ -74,6 +74,17 @@ const NEEDS_SET = {     // 名字 → 前置的 id(整条换)
   沐浴: ['changsheng'], 临官: ['changsheng'], 帝旺: ['changsheng'], 入墓: ['changsheng', 'siku'], 清贵: ['guanming'],
 }
 const NEEDS_ADD = { shensha: ['魁罡', '金神', '咸池', '贵人', '驿马', '华盖', '劫煞', '亡神', '孤辰', '将星', '学堂', '三奇', '空亡', '天乙贵人', '勾绞', '隔角', '悬针', '进神', '二德'] }
+// 总名一类的概念,自己的名字在原文里很少出现:给 Codex 找依据时连分名一起搜(不是别称,点这些词不到这张卡)
+const ALSO = {
+  十神: ['比肩', '劫财', '食神', '伤官', '正财', '偏财', '正官', '七杀', '偏官', '正印', '偏印', '印绶'],
+  六十甲子: ['甲子', '六甲'],
+  六冲: ['子午', '卯酉', '寅申', '巳亥', '辰戌', '丑未'],
+  天干五合: ['甲己', '乙庚', '丙辛', '丁壬', '戊癸'],
+  节气: ['立春', '惊蛰', '清明', '立夏', '芒种', '小暑', '立秋', '白露', '寒露', '立冬', '大雪', '小寒'],
+  调候: ['寒暖', '燥湿', '气候'],
+  四柱: ['年月日时'],
+  五行生克: ['生我', '克我', '我生', '我克'],
+}
 const REWIRE = { xiuqiu: 'wangxiang', yuejian: 'yueling', sijue: 'changsheng', juedi: 'changsheng', guandai: 'changsheng' }
 
 // ───────── 执行 ─────────
@@ -125,6 +136,8 @@ const tierOf = Object.fromEntries(clean.map((c) => [c.id, c.tier]))
 const bad = clean.filter((c) => c.tier === 'basic' && c.needs.some((n) => tierOf[n] !== 'basic')).map((c) => c.name)
 if (bad.length) throw new Error('底座卡的前置里有非底座:' + bad.join('、'))
 for (const c of clean) if (c.needs.length > 3) c.needs = c.needs.slice(0, 3)
+for (const c of clean) if (ALSO[c.name]) c.also = ALSO[c.name]
+for (const n of Object.keys(ALSO)) if (!clean.some((c) => c.name === n)) throw new Error('ALSO 里的「' + n + '」不在表里')
 
 for (const [k, v] of Object.entries(report)) console.log(`${k} ${v.length}:${v.join(' · ')}`)
 console.log('校验调整', JSON.stringify(log))

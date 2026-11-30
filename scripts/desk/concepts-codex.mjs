@@ -82,11 +82,18 @@ const MERGE_TEXT = `${BASE_PREAMBLE}现在是合并一步:in.json 里 slices 是
 out.json:{"concepts":[{"id":"…","name":"…","aliases":["…"],"tier":"basic|concept","needs":["…"],"why":"…"}]}
 ${RED}${COMMON}`
 
-const CARD_TEXT = `${BASE_PREAMBLE}现在写一个概念的卡:in.json 里 concept 是这个概念的条目(id、name、aliases、tier、needs、why),needsNames 是它的前置的名字。
+const CARD_TEXT = `${BASE_PREAMBLE}现在写一个概念的卡:in.json 里 concept 是这个概念的条目(id、name、aliases、tier、needs、why;有 also 的,那是这个总名底下的各个分名),needsNames 是它的前置的名字。
 
-你的依据**只有 in.json 里给的东西**:passages(这一组各书里含它的名字或别称的原文段,带 book / ch / seg / o〔原文〕/ t〔站内译文,可能有错,以原文为准〕)、notes(现有详注)、sentences(站内导读 / 家级导读 / 人物志里含这个词的原句)。卡里的每一个说法都要能指回 passages 里的某一段原文:落点照抄 book、ch、seg,k 从那一段的 o 里**原样截取**(精确子串,2–20 字为宜)。不许引 in.json 之外的书、不许凭记忆写原文、不给任何话加引号除非它就在 in.json 里。
+**卡是写给没学过这门学问的读者看的**:他在原文里碰到这个词、不懂,点开这张卡。所以——
+- brief 与 body 第一段先用平常话把这个词讲明白:它是什么、拿什么定出来、和前置概念是什么关系。**第一段不引书,直接讲**;tier 为 basic 的卡尤其如此(比如「十神」:以日干为「我」,别的干与我同类、我生、我克、克我、生我,各分阴阳,得十个名目)。
+- 第二段起再讲书里怎么用它、各书说法有什么不同。各家不一处并陈不裁断。
+- 说话的对象是读者,不是材料:**不许出现「现有详注」「配套说明」「所引文字」「该段」「本段」「此段」「此处」「in.json」「依据」这类指着材料说话的词**;要指一段原文,就说书名(《渊海子平》说……)。
 
-讲「这个词是什么、书里怎么判、靠什么推出来、各书说法有什么不同」。各家不一处并陈不裁断。来历只用 sentences 里的原句(整句或其中一段,放进 origin.quotes,须是 sentences 某句的精确子串);没有就不写 origin。可算的规律写成 calc(语法见 in.json 的 calcHelp;只写你能确定的,写错闸会报),别用文字硬背。${RED}不下断语、不教人套用。
+什么能写:
+- **通则**(这门学问里人人照此推的定名与规律:五行谁生谁克、十神怎么定名、哪两支相冲相合、十二位次的名目与次序、纳音、遁干):可以直接讲,**但凡能写成 calc 的都要同时写进 calc**,由引擎核(语法见 in.json 的 calcHelp;写错闸会报)。calc 必须是讲**这个概念本身**的算例(纳音卡写 nayin(…),不要拿别的函数凑数),2–4 条,挑能让读者看懂规律的。不能由 calc 核、又不在 passages 里的通则,不写。
+- **书里怎么说**:只能来自 in.json——passages(这一组各书里含它的名字、别称或分名的原文段,带 book / ch / seg / o〔原文〕/ t〔站内译文,可能有错,以原文为准〕)、notes(各书已有的注)、sentences(站内导读 / 家级导读 / 人物志里含这个词的原句)。每一条落点照抄 book、ch、seg,k 从那一段的 o 里**原样截取**(精确子串,2–20 字为宜)。不许引 in.json 之外的书、不许凭记忆写原文、不给任何话加引号除非它就在 in.json 里。
+- 来历只用 sentences 里的原句(整句或其中一段,放进 origin.quotes,须是 sentences 某句的精确子串);没有就不写 origin。
+${RED}不下断语、不教人套用。
 
 out.json 是一张卡(只写下面这些键;id / name / aliases / tier / needs 由脚本从条目补,不要写):
 {
@@ -106,7 +113,9 @@ out.json 是一张卡(只写下面这些键;id / name / aliases / tier / needs �
 
 const VERIFY_TEXT = `${BASE_PREAMBLE}现在是核查:out.json 是别人起草的一张概念卡,in.json 是起草时的依据(条目、passages、notes、sentences)。请逐条核对,**就地改 out.json**:
 - 每条落点的 book / ch / seg 是否在 passages(或 notes)里,k 是否是那一段 o 的精确子串;
-- 每个说法能否由那一段原文、现有详注或 sentences 支撑——支撑不了的(凭记忆写的、说过头的、in.json 之外的书与事)改正或删掉,**不要新添 in.json 之外的内容**;
+- 「书里怎么说」的每个说法能否由那一段原文、notes 或 sentences 支撑——支撑不了的(凭记忆写的、说过头的、in.json 之外的书与事)改正或删掉,**不要新添 in.json 之外的内容**;
+- 通则(定名与规律)讲得对不对:能写成 calc 的是否写了、calc 是否讲的是这个概念本身;你确定讲错的改正,拿不准的删掉;
+- 卡是写给没学过的读者看的:brief 与 body 第一段是否用平常话把这个词讲明白了(没有就补上,只用通则与 in.json);有没有「现有详注」「配套说明」「所引文字」「该段」「本段」「此处」「in.json」「依据」这类指着材料说话的词——有就改成对读者说的话(指原文就说书名);
 - origin.quotes 是否是 sentences 的原句;calc 是否确定无误;
 - 有没有吉凶断语、教人套用、功效用法(见红线)、替某一家裁断的话,有就改成「书里怎么说」;
 - 字数是否超限。
@@ -320,16 +329,18 @@ function sentencesWith(terms, max = 8) {
   return out
 }
 /** 这一组各书里含 terms 的原文段:每本 ≤ 12、合计 ≤ 40;书按成书先后;每本优先挑「有同名详注」的段,再均匀取。 */
-function gatherPassages(terms, noteKs) {
+function gatherPassages(terms, noteKs, multi = false) {
   const per = []
   for (const b of bookList) {
     const hits = []
     for (const s of walkSegs(b.id)) {
-      const first = terms.map((w) => s.o.indexOf(w)).filter((i) => i >= 0).sort((a, c) => a - c)[0]
-      if (first === undefined) continue
-      hits.push({ s, first, hasNote: s.n.some((n) => noteKs.has(n.k)) })
+      const pos = terms.map((w) => s.o.indexOf(w)).filter((i) => i >= 0).sort((a, c) => a - c)
+      if (!pos.length) continue
+      hits.push({ s, first: pos[0], score: pos.length, hasNote: s.n.some((n) => noteKs.has(n.k)) })
     }
     if (!hits.length) continue
+    // 总名一类的概念(十神、六冲……)自己的名字很少出现,靠条目的 also 词找段:一段里命中的词越多越靠前(稳定排序,同分保持原次序)
+    if (multi) hits.sort((a, c) => c.score - a.score)
     const pri = hits.filter((h) => h.hasNote), rest = hits.filter((h) => !h.hasNote)
     const pick = pri.slice(0, 12)
     if (pick.length < 12 && rest.length) {
@@ -372,6 +383,8 @@ function sanitizeCard(raw, entry, input, table) {
   const why = {}
   const bump = (r) => { why[r] = (why[r] || 0) + 1 }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { fail: '不是对象' }
+  const meta = /现有详注|配套说明|所引文字|所引各书|in\.json|该段|本段|此段/.exec(JSON.stringify([raw.brief, raw.body, raw.origin?.text, (raw.rules || []).map?.((r) => r?.note), (raw.schools || []).map?.((r) => r?.note), (raw.cites || []).map?.((r) => r?.note)]))
+  if (meta) return { fail: `有指着材料说话的词「${meta[0]}」(卡是写给读者的,指原文请说书名)` }
   const card = { name: entry.name, ...(entry.aliases?.length ? { aliases: entry.aliases } : {}), tier: entry.tier }
   for (const k of ['brief', 'body', 'rules', 'eg', 'cites', 'schools', 'origin', 'calc', 'widget']) if (raw[k] != null) card[k] = structuredClone(raw[k])
   if (entry.needs?.length) card.needs = entry.needs
@@ -434,10 +447,11 @@ function buildCardInput(entry, table) {
   const terms = [entry.name, ...(entry.aliases || [])]
   const matchTerms = terms.filter((t) => len(t) >= 2).length ? terms.filter((t) => len(t) >= 2) : terms
   const noteKs = new Set(terms)
-  const { passages, perBook } = gatherPassages(matchTerms, noteKs)
+  const also = (entry.also || []).filter((t) => len(t) >= 2)
+  const { passages, perBook } = gatherPassages([...matchTerms, ...also], noteKs, also.length > 0)
   return {
     batch: key, books: bookList,
-    concept: { id: entry.id, name: entry.name, aliases: entry.aliases || [], tier: entry.tier, needs: entry.needs || [], why: entry.why || '' },
+    concept: { id: entry.id, name: entry.name, aliases: entry.aliases || [], tier: entry.tier, needs: entry.needs || [], why: entry.why || '', ...(also.length ? { also } : {}) },
     needsNames: (entry.needs || []).map((n) => ({ id: n, name: table.find((c) => c.id === n)?.name })),
     passages, passageCounts: perBook,
     notes: gatherNotes(terms),
