@@ -4,11 +4,11 @@
  "_layout": "Layout: landscape 3:2; the main subject sits in the right or central part, and the lower-left area stays calm with soft washes only.",
  "_closing": "No text, letters, numerals, seals, signatures or frames anywhere in the picture; no human faces, and any people are small, seen from behind or far away.",
  "base/mingli": {
-  "pick": null,
+  "pick": 1,
   "prompt": "An open stone observation terrace at dusk: a tiered bronze water clock (clepsydra) of three stacked vessels standing on it, a thin thread of water falling from one vessel to the next; above, a clear deepening sky with the seven stars of the Northern Dipper and a thin crescent moon; at the terrace edge one bare branch just coming into bud. Instruments for keeping time under the sky; no scrolls, no charts, no people."
  },
  "base/zhongyi": {
-  "pick": null,
+  "pick": 1,
   "prompt": "A quiet mountain valley in early spring: a clear stream running over stones, wild plants growing along the bank and on the slope (ferns, a flowering shrub, tall grasses, an old pine), mist lifting off far ridges; on a flat rock by the water rests a small bundle of bamboo slips tied with cord. Living plants in the wild, not gathered; no baskets, no tools, no buildings, no people."
  },
  "base/lixue": {
