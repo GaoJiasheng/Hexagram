@@ -86,6 +86,7 @@
   // —— G 背与测 ——
   "recite": [ { "title": "大象六十四条", "note": "…", "items": [ {"ch": 1, "seg": 2, "note": "乾"} ] } ],
   "quiz":   [ { "kind": "gua-name", "title": "认卦" } ],          // 题型由 App 内置,数据只点名用哪种
+  // whom「这是对谁说的」(论语,2026-12-01 加)是唯一带 items 的一种:[{ch, seg, k, who}],k 是孔子答语首句(该段原文子串)、who 是问者(speakers 里的人,非引书);闸核 k 回查、who 指得到、k 不重复、≥ 12 条
 
   // —— H 筛读:同一本书的另一条读法 ——
   "paths": [ { "key": "jing-only", "title": "只读经文", "note": "第一遍这么读", "layer": "jing" },

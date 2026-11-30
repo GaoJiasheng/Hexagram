@@ -221,6 +221,31 @@ describe('读法包闸 · 自测', () => {
     expect(q({ quiz: [{ kind: 'gua-name', title: '认卦' }] }).errors).toEqual([])
     expect(bad(run(base({ quiz: [{ kind: 'gua-name', title: '认卦' }] })), /带卦画的章只有 0 个/)).toBe(true)
   })
+
+  // whom:一章十四段「某问。子曰：答n。」,五位问者轮着问
+  const WB = { chapters: [{ no: 1, segs: Array.from({ length: 14 }, (_, i) => ({ o: `${'甲乙丙丁戊'[i % 5]}问仁。子曰：答语第${i}条。` })) }] }
+  const wsp = { kongzi: { name: '孔子' }, jia: { name: '甲' }, yi: { name: '乙' }, bing: { name: '丙' }, ding: { name: '丁' }, wu: { name: '戊' }, shi: { name: '诗', kind: 'book' } }
+  const ids = ['jia', 'yi', 'bing', 'ding', 'wu']
+  const witems = (n) => Array.from({ length: n }, (_, i) => ({ ch: 1, seg: i, k: `答语第${i}条`, who: ids[i % 5] }))
+  const wq = (items, extra = {}) => checkStudy(base({ speakers: wsp, quiz: [{ kind: 'whom', title: '这是对谁说的', items }], ...extra }), WB)
+
+  it('whom:k 回查、who 指得到、k 不重复、≥ 12 条才出得了题(正)', () => {
+    expect(wq(witems(14)).errors).toEqual([])
+    expect(wq(witems(12)).errors).toEqual([])
+  })
+
+  it('whom:回查不上、指不到、重复、条数不够、多余的键都报(反)', () => {
+    const it0 = witems(14)
+    expect(bad(wq([{ ...it0[0], k: '没有这句' }, ...it0.slice(1)]), /k「没有这句」不是该段原文的子串/)).toBe(true)
+    expect(bad(wq([{ ...it0[0], who: 'nobody' }, ...it0.slice(1)]), /who「nobody」不在 speakers 里/)).toBe(true)
+    expect(bad(wq([{ ...it0[0], who: 'shi' }, ...it0.slice(1)]), /是引书/)).toBe(true)
+    expect(bad(wq([...it0, { ...it0[3] }]), /k「答语第3条」重复/)).toBe(true)
+    expect(bad(wq([{ ...it0[0], at: 1 }, ...it0.slice(1)]), /不认识的键「at」/)).toBe(true)
+    expect(bad(wq(witems(11)), /好的题源只有 11 条/)).toBe(true)
+    expect(bad(wq(undefined), /items 须是数组/)).toBe(true)
+    // 别的题型照旧不许带 items
+    expect(bad(q({ quiz: [{ kind: 'gua-name', title: '认卦', items: [] }] }), /不认识的键「items」/)).toBe(true)
+  })
 })
 
 // ————— S2 第一批的增补:跨书落点 / 引书说话人 / chain 与多图 / 辨伪 / 叠章 / 反向互指 —————

@@ -11,6 +11,9 @@ enum QuizKind: String, CaseIterable {
     case listRecall = "list-recall"      // 列举接答(孙子、鬼谷子):逐项显,自己判会不会
     case chengyuSource = "chengyu-source"// 成语出处(庄子):给成语,四选一选出自哪一则
     case guaName = "gua-name"            // 认卦(周易):给卦画选卦名,或给卦名选卦画
+    case whom = "whom"                   // 这是对谁说的(论语):给孔子的答语,四选一选问者;题源在读法包 quiz.items
+    /// 命理底座的客观题(MingliQuiz.swift):题目由干支引擎现出,不由读法包点名(读法包里写了这个 kind 也出不了题)。
+    case mingli = "mingli"
 }
 
 /// 四选一的一项。认卦的「给卦名选卦画」那一变体,选项显示卦画(binary),text 只给读屏以外的地方用。
@@ -50,6 +53,13 @@ struct QuizItem: Identifiable, Hashable {
     var at: StudyPack.Loc
     /// 一轮里限比例的那一类(这是谁说的:说话人键,任何一人不超过四成——不然「孔子」太好猜)。
     var cap: String? = nil
+    /// 命理题:题型与「看这张卡 / 在表里看」的去处。
+    var ref: MingliQuiz.Ref? = nil
+    /// 这是对谁说的:答后显示的那一段原文(问句与答句都在),contextKey 是答句(加重)。
+    var context: String? = nil
+    var contextKey: String? = nil
+    /// 新题型(命理、这是对谁说的)读屏用「选项一」与「对 / 不对，应为某某」的念法。
+    var plainSpoken: Bool { kind == .mingli || kind == .whom }
 
     var isChoice: Bool { !choices.isEmpty }
     var correct: QuizChoice? { choices.indices.contains(answer) ? choices[answer] : nil }
@@ -89,6 +99,8 @@ enum QuizMaker {
         case .listRecall: return listRecall(study: study, pack: pack, unit: unit)
         case .chengyuSource: return chengyu(study: study, pack: pack, unit: unit, rng: &rng)
         case .guaName: return guaName(pack: pack, rng: &rng)
+        case .whom: return whom(q, study: study, pack: pack, unit: unit, rng: &rng)
+        case .mingli: return Bank(items: [], why: "命理底座的题由引擎现出\u{FF0C}不由读法包点名")
         }
     }
 
@@ -131,7 +143,7 @@ enum QuizMaker {
         return (all, all.firstIndex(of: right)!)
     }
 
-    private static func head(_ pack: BookPack, _ ch: Int, unit: String) -> String {
+    fileprivate static func head(_ pack: BookPack, _ ch: Int, unit: String) -> String {
         // 篇题自带序号的(学而第一、始计第一)只写篇题;不带的(道德经「治大国」、庄子「逍遥游」)写「第六十章 · 治大国」
         pack.chapter(ch).map { c in
             if c.kind == "gua" { return "第\(Numerals.chinese(c.no))卦" }
@@ -366,6 +378,42 @@ enum QuizMaker {
     }
 }
 
+// MARK: 这是对谁说的
+
+extension QuizMaker {
+    /// 题源至少这么多条才出(同闸 check-desk-study 的 WHOM_MIN)。
+    static let whomMin = 12
+
+    /// 这是对谁说的(论语):题面是孔子那句答语,四选一选问者。干扰项取书里别的问者(题源里的),同一章里开过口的人优先(更像);
+    /// 孔子与引书不作干扰项。题源一条站不住(落点不在、k 不是原文子串、问者不在 speakers 里)就跳过。
+    fileprivate static func whom(_ q: StudyPack.Quiz, study: StudyPack, pack: BookPack, unit: String, rng: inout QuizRNG) -> Bank {
+        let refs = q.items ?? []
+        let askerName: (String?) -> String? = { w in w.flatMap { study.speaker($0) }.flatMap { $0.isBook ? nil : $0.name } }
+        let askers = refs.compactMap { askerName($0.who) }.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
+        var items: [QuizItem] = []
+        var seen = Set<String>()
+        var dropped = 0
+        for r in refs {
+            guard let k = r.k, !k.isEmpty, let seg = r.seg, let o = pack.chapter(r.ch)?.segs[safe: seg]?.o, o.contains(k),
+                  let name = askerName(r.who), seen.insert(k).inserted else { dropped += 1; continue }
+            // 同一章里开过口的人(除孔子、引书、答案本人)
+            let local = study.marks(ch: r.ch).values.flatMap(\.says).map(\.who)
+                .filter { $0 != "kongzi" && $0 != r.who }.compactMap(askerName)
+                .reduce(into: [String]()) { if !$0.contains($1) && $1 != name { $0.append($1) } }
+            let pool = local.shuffled(using: &rng) + askers.filter { $0 != name && !local.contains($0) }.shuffled(using: &rng)
+            guard let ch = choices(QuizChoice(text: name), from: pool.map { QuizChoice(text: $0) }, rng: &rng) else { dropped += 1; continue }
+            var it = QuizItem(id: "\(r.ch).\(seg)", kind: .whom, head: head(pack, r.ch, unit: unit), prompt: "「\(k)」", question: "这句话是答谁的\u{FF1F}",
+                              choices: ch.choices, answer: ch.answer, source: o, at: StudyPack.Loc(ch: r.ch, seg: seg, k: k), cap: r.who)
+            it.context = o
+            it.contextKey = k
+            items.append(it)
+        }
+        var why: String? = dropped > 0 ? "\(dropped) 条题源站不住\u{FF0C}不出题" : nil
+        if items.count < whomMin { why = "题源只有 \(items.count) 条\u{FF0C}不足 \(whomMin) 条" }
+        return Bank(items: items.count < whomMin ? [] : items, why: why)
+    }
+}
+
 // MARK: 本机记录
 
 /// 自测记录:每本书每种题一份,键 `desk.quiz.<书 id>|<题型>[|<背诵组>]`,值同背诵({题键: Rec})。只在本机,不进同步。
@@ -375,18 +423,21 @@ final class QuizStore {
     private var groups: [String: [String: ReciteStore.Rec]] = [:]
 
     static func key(_ book: String, _ q: StudyPack.Quiz) -> String { "desk.quiz.\(book)|\(q.kind)" + (q.recite.map { "|\($0)" } ?? "") }
+    /// 命理底座的题:不属哪一本书,按组记(九本共用一份),一种题型一份:`desk.quiz.mingli|shishen`;题键带题型与关键参数(`shishen|甲|庚`)。
+    nonisolated static func key(group: String, _ kind: MingliQuiz.Kind) -> String { "desk.quiz.\(group)|\(kind.rawValue)" }
 
-    func recs(_ book: String, _ q: StudyPack.Quiz) -> [String: ReciteStore.Rec] {
-        let k = Self.key(book, q)
+    func recs(_ book: String, _ q: StudyPack.Quiz) -> [String: ReciteStore.Rec] { recs(key: Self.key(book, q)) }
+    func mark(_ book: String, _ q: StudyPack.Quiz, item: String, known: Bool) { mark(key: Self.key(book, q), item: item, known: known) }
+
+    func recs(key k: String) -> [String: ReciteStore.Rec] {
         if let g = groups[k] { return g }
         let g = UserDefaults.standard.data(forKey: k).flatMap { try? JSONDecoder().decode([String: ReciteStore.Rec].self, from: $0) } ?? [:]
         groups[k] = g
         return g
     }
 
-    func mark(_ book: String, _ q: StudyPack.Quiz, item: String, known: Bool) {
-        let k = Self.key(book, q)
-        var g = recs(book, q)
+    func mark(key k: String, item: String, known: Bool) {
+        var g = recs(key: k)
         var r = g[item] ?? ReciteStore.Rec()
         let now = Date().timeIntervalSince1970
         if known { r.n += 1; r.last = now } else { r.again = now }
@@ -396,8 +447,8 @@ final class QuizStore {
     }
 
     #if DEBUG
-    func reset(_ book: String, _ q: StudyPack.Quiz) {
-        let k = Self.key(book, q)
+    func reset(_ book: String, _ q: StudyPack.Quiz) { reset(key: Self.key(book, q)) }
+    func reset(key k: String) {
         groups[k] = [:]
         UserDefaults.standard.removeObject(forKey: k)
     }

@@ -99,6 +99,8 @@ struct ConceptCardPage: View {
     var openPillar: ((Int, String) -> Void)? = nil
     /// 小表的初值(从命例盘「在十神表里看」过来时带上日主与那一格);有它就一打开滚到小表。
     var seed: WidgetSeed? = nil
+    /// 「考一考这张 ›」打开的自测(只出与这张小表对应的题型)。
+    @State private var quiz: QuizTarget?
     /// 用到它的:至多列这么多个。
     static let usersCap = 8
 
@@ -126,6 +128,7 @@ struct ConceptCardPage: View {
                             ConceptHead(text: "拨一拨", accent: accent)
                             MingliWidget(kind: kind, concept: c, book: book, accent: accent, seed: widgetSeed(kind, c), jump: jump)
                             if !lines.isEmpty { CalcFold(lines: lines, accent: accent) }
+                            quizLink(kind)
                         }
                         .id(Self.widgetAnchor)
                     } else if !lines.isEmpty {
@@ -184,7 +187,36 @@ struct ConceptCardPage: View {
         }
     }
 
+    @Environment(\.deskInQuiz) private var inQuiz
     static let widgetAnchor = "concept-widget"
+
+    /// 「考一考这张 ›」:命理组的卡、这张表有对应的题型、这本书的内容包在手边才出。
+    @ViewBuilder private func quizLink(_ kind: MingliTables.Kind) -> some View {
+        let ks = MingliQuiz.kinds(for: kind)
+        if !inQuiz, base.group == MingliQuiz.group, !ks.isEmpty, let pack {
+            Button { quiz = QuizTarget(book: book, pack: pack, quiz: 0, mingli: ks) } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "checklist").font(.system(size: 13, weight: .medium)).accessibilityHidden(true)
+                    Text("考一考这张").font(.system(size: 14.5, weight: .semibold))
+                    Text(ks.map(\.title).joined(separator: "、")).font(.system(size: 12)).foregroundStyle(Ink.faint).lineLimit(1)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.system(size: 10.5, weight: .bold)).accessibilityHidden(true)
+                }
+                .foregroundStyle(accent)
+                .frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("考一考这张\u{FF0C}" + ks.map(\.title).joined(separator: "、"))
+            .accessibilityAddTraits(.isButton)
+            .fullScreenCover(item: $quiz) { t in
+                QuizScreen(target: t) { loc in
+                    quiz = nil
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { jump(loc) }
+                }
+            }
+        }
+    }
 
     /// 一打开就滚到小表:从命例盘带着初值过来,或调试开关 DESK_WIDGET 点名了这张卡的表。
     private var focusWidget: Bool {
@@ -458,10 +490,12 @@ struct BaseShelfSection: View {
     let base: BasePack
     let accent: Color
     var open: (StudyRoute) -> Void
+    /// 「考一考 ›」(命理组,规格 §6.3 第 6 条):进引擎出题的自测。nil 不出这一行。
+    var quiz: (() -> Void)? = nil
     @AppStorage private var seenRaw: String
 
-    init(base: BasePack, accent: Color, open: @escaping (StudyRoute) -> Void) {
-        self.base = base; self.accent = accent; self.open = open
+    init(base: BasePack, accent: Color, open: @escaping (StudyRoute) -> Void, quiz: (() -> Void)? = nil) {
+        self.base = base; self.accent = accent; self.open = open; self.quiz = quiz
         _seenRaw = AppStorage(wrappedValue: "", ConceptSeen.key(base.group))
     }
 
@@ -503,6 +537,10 @@ struct BaseShelfSection: View {
             if !base.history.isEmpty {
                 row("这门学问的来路", sub: "\(base.history.count) 节", icon: "point.topleft.down.to.point.bottomright.curvepath") { open(.history) }
             }
+            if let quiz {
+                row("考一考", sub: "题目由规则现算\u{FF0C}只考规则", icon: "checklist", action: quiz)
+                    .accessibilityIdentifier("考一考")
+            }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -526,5 +564,14 @@ struct BaseShelfSection: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(title),\(sub)")
         .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// 这一层是不是从自测里打开的(是的话概念卡不出「考一考这张」)。
+private struct DeskInQuizKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    var deskInQuiz: Bool {
+        get { self[DeskInQuizKey.self] }
+        set { self[DeskInQuizKey.self] = newValue }
     }
 }

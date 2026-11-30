@@ -246,6 +246,8 @@ struct ReciteEntry: View {
         case .listRecall: return "list.number"
         case .chengyuSource: return "character.book.closed"
         case .guaName: return "square.grid.3x2"
+        case .whom: return "bubble.left.and.bubble.right"
+        case .mingli: return "checklist"
         case nil: return "questionmark.circle"
         }
     }

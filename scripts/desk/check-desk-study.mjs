@@ -35,8 +35,12 @@ export const USE_WORDS = ['可以用来', '学会这一招', '活学活用', '�
 export const XREF_KINDS = ['quote', 'echo', 'gloss', 'sequel']
 export const SET_KINDS = ['person', 'concept', 'line', 'motif', 'topic', 'pair']
 export const PATH_RULES = ['story', 'monologue', 'dialogue']
-export const QUIZ_KINDS = ['next-line', 'who-said', 'list-recall', 'chengyu-source', 'gua-name']
+export const QUIZ_KINDS = ['next-line', 'who-said', 'list-recall', 'chengyu-source', 'gua-name', 'whom']
 export const QUIZ_KEYS = ['kind', 'title', 'recite']
+// 「这是对谁说的」(whom)另带 items:[{ch, seg, k, who}],k 是孔子答语首句(该段原文子串)、who 是问者(speakers 里的人);
+// 别的题型照旧不许带 items。条数 ≥ WHOM_MIN 才算出得了题。
+export const WHOM_ITEM_KEYS = ['ch', 'seg', 'k', 'who']
+export const WHOM_MIN = 12
 // 字数上限(按字符数,不按字节)。§1 只给了前四条;其余几项是照同类比出来的(见交回说明)。
 export const LIMITS = { gist: 30, brief: 60, body: 160, note: 40, intro: 160, layerNote: 160, toc: 60, thesis: 60, label: 12, quizTitle: 16 }
 
@@ -192,8 +196,32 @@ export function quizShortfall(q, pack, book) {
       const n = (book.chapters || []).filter((c) => /^[01]{6}$/.test(c.gua?.binary || '')).length
       return n >= 4 ? null : `书里带卦画的章只有 ${n} 个`
     }
+    case 'whom': {
+      // 逐条的毛病(回查、指不到、重复)由 checkStudy 报;这里只数「好的条」够不够出题
+      const ok = whomGood(q, pack, chs)
+      if (ok.length < WHOM_MIN) return `好的题源只有 ${ok.length} 条(要 ≥ ${WHOM_MIN})`
+      const who = new Set(ok.map((it) => pack.speakers[it.who].name))
+      return who.size >= 4 ? null : `问者只有 ${who.size} 位,凑不齐四个选项`
+    }
     default: return `不认识的题型「${q.kind}」`
   }
+}
+
+/** whom 题源里站得住的那些条:落点在、k 是该段原文子串、who 是 speakers 里的人(不是引书)、k 不与前面的重复。 */
+export function whomGood(q, pack, chs) {
+  const seen = new Set()
+  const out = []
+  for (const it of Array.isArray(q.items) ? q.items : []) {
+    if (!it || typeof it !== 'object' || typeof it.k !== 'string' || !it.k) continue
+    const t = chs.get(it.ch)?.[it.seg]
+    if (typeof t !== 'string' || !t.includes(it.k)) continue
+    const sp = pack.speakers?.[it.who]
+    if (!sp?.name || sp.kind === 'book') continue
+    if (seen.has(it.k)) continue
+    seen.add(it.k)
+    out.push(it)
+  }
+  return out
 }
 
 /**
@@ -525,13 +553,34 @@ export function checkStudy(pack, book, opts = {}) {
   for (const [i, q] of (pack.quiz || []).entries()) {
     const w = `quiz[${i}]${q?.kind ? `「${q.kind}」` : ''}`
     if (!q || typeof q !== 'object') { err(w, '须是对象'); continue }
-    for (const k of Object.keys(q)) if (!QUIZ_KEYS.includes(k)) err(w, `不认识的键「${k}」(只认 ${QUIZ_KEYS.join(' / ')})`)
+    const qKeys = q.kind === 'whom' ? [...QUIZ_KEYS, 'items'] : QUIZ_KEYS
+    for (const k of Object.keys(q)) if (!qKeys.includes(k)) err(w, `不认识的键「${k}」(只认 ${qKeys.join(' / ')})`)
     need(w, 'title', q.title)
     cap(w, 'title', q.title, LIMITS.quizTitle)
     if (!QUIZ_KINDS.includes(q.kind)) { err(w, `kind「${q.kind ?? ''}」不在 ${QUIZ_KINDS.join(' / ')} 里`); continue }
     if (quizKinds.has(q.kind + '|' + (q.recite ?? ''))) err(w, '同一种题点名了两次')
     quizKinds.add(q.kind + '|' + (q.recite ?? ''))
     if (q.recite != null && q.kind !== 'next-line') err(w, 'recite 只给「接下句」(next-line)用')
+    if (q.kind === 'whom') {
+      if (!Array.isArray(q.items)) err(w, 'items 须是数组(每条 {ch, seg, k, who})')
+      const ks = new Set()
+      for (const [j, it] of (Array.isArray(q.items) ? q.items : []).entries()) {
+        const wj = `${w}.items[${j}]`
+        if (!it || typeof it !== 'object') { err(wj, '须是对象'); continue }
+        for (const k of Object.keys(it)) if (!WHOM_ITEM_KEYS.includes(k)) err(wj, `不认识的键「${k}」(只认 ${WHOM_ITEM_KEYS.join(' / ')})`)
+        if (typeof it.k !== 'string' || !it.k) err(wj, '缺 k(孔子答语的首句)')
+        else {
+          const t = chs.get(it.ch)?.[it.seg]
+          if (typeof t !== 'string') err(wj, `第 ${it.ch} 章第 ${it.seg} 段不存在`)
+          else if (!t.includes(it.k)) err(wj, `k「${it.k}」不是该段原文的子串`)
+          if (ks.has(it.k)) err(wj, `k「${it.k}」重复`)
+          ks.add(it.k)
+        }
+        const sp = speakers[it.who]
+        if (!sp) err(wj, `who「${it.who ?? ''}」不在 speakers 里`)
+        else if (sp.kind === 'book') err(wj, `who「${it.who}」是引书,不是问者`)
+      }
+    }
     const why = quizShortfall(q, pack, book)
     if (why) err(w, `这本书出不了这种题:${why}`)
   }

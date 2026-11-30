@@ -116,9 +116,15 @@ private struct Root: View {
             else if demo == "quiz", let b = Library.shared.book(env("DESK_BOOK", "lunyu")), let p = Library.shared.pack(b) {
                 // DESK_DEMO=quiz DESK_BOOK=<id> DESK_QUIZ=<kind>:直接进这本书的这种自测(不给 kind 进第一种);DESK_QUIZ_SEED=<数> 出题顺序固定;
                 // DESK_QUIZ_RESET=1 先清本机记录(其余见 QuizScreen.debugSetup)
+                // 论语「这是对谁说的」:DESK_QUIZ=whom。命理底座(引擎出题,DESK_BOOK 给命理组的书,如 zhenquan):
+                // DESK_QUIZ=mingli 进选题页(十一种)· DESK_QUIZ=mingli:shishen 直接出十神题 · DESK_QUIZ=mingli:shishen,hechong 几种混着考;
+                // DESK_QUIZ_KEY=<题键>(hechong|子|午、yueling|寅|火……)把这一题排第一
                 let qs = StudyStore.pack(b.id)?.quiz ?? []
-                let i = qs.firstIndex { $0.kind == env("DESK_QUIZ", "") } ?? 0
-                QuizScreen(target: QuizTarget(book: b, pack: p, quiz: i, seed: UInt64(env("DESK_QUIZ_SEED", "")))) { loc in print("[quiz] 去原文 \(loc)") }
+                let qk = env("DESK_QUIZ", "")
+                let i = qs.firstIndex { $0.kind == qk } ?? 0
+                let mingli: [MingliQuiz.Kind]? = qk.hasPrefix("mingli") ? MingliQuiz.Kind.allCases : nil
+                let pick: [MingliQuiz.Kind]? = qk.hasPrefix("mingli:") ? qk.dropFirst(7).split(separator: ",").compactMap { MingliQuiz.Kind(rawValue: String($0)) } : nil
+                QuizScreen(target: QuizTarget(book: b, pack: p, quiz: i, seed: UInt64(env("DESK_QUIZ_SEED", "")), mingli: mingli, pick: pick)) { loc in print("[quiz] 去原文 \(loc)") }
             }
             else if demo == "home", let b = Library.shared.book(env("DESK_BOOK", "daodejing")) {
                 BookHomeScreen(book: b) { _ in }

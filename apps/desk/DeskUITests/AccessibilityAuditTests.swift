@@ -134,5 +134,18 @@ final class AccessibilityAuditTests: XCTestCase {
     func testWidgetHechong() throws { try widget("hechong", ["DESK_WIDGET_PICK": "寅"]) }
     func testWidgetNayin() throws { try widget("nayin", ["DESK_WIDGET_PICK": "甲子"]) }
     func testWidgetJieqi() throws { try widget("jieqi", ["DESK_WIDGET_PICK": "甲"]) }
+    /// 命理底座的自测(引擎出题,规格 §6.3 第 6 条):十神题答题中(题干、问句、四个选项读「选项一，七杀」)。组包换成试验包(带小表的七张卡)。
+    func testMingliQuizChoice() throws {
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures")
+        try audit(launch(["DESK_DEMO": "quiz", "DESK_BOOK": "zhenquan", "DESK_QUIZ": "mingli:shishen", "DESK_QUIZ_SEED": "5", "DESK_QUIZ_RESET": "1",
+                          "DESK_BASE": "mingli=" + dir.appendingPathComponent("mingli.widgets.base.json").path]), wait: "选项 A")
+    }
+    /// 论语「这是对谁说的」答后:判定(「不对，应为某某」)、那一段原文(答句加重)、「去那里」。
+    /// 读法包用随 App 带的那份(Desk/Study/lunyu.study.json;模拟器里可能留着下载过的旧包,没有 whom)。
+    func testWhomAnswered() throws {
+        let study = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Desk/Study/lunyu.study.json").path
+        try audit(launch(["DESK_DEMO": "quiz", "DESK_BOOK": "lunyu", "DESK_QUIZ": "whom", "DESK_QUIZ_SEED": "5", "DESK_QUIZ_RESET": "1", "DESK_QUIZ_PICK": "wrong",
+                          "DESK_STUDY": "lunyu=" + study]), wait: "去那里")
+    }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }

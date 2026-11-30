@@ -14,7 +14,8 @@
 //
 //   5. 引《诗》《书》(deriveBookQuotes):marks.*.says 里加 who: shi / shu 的引出语、speakers.shi / shu(kind: book)、
 //      xrefs 里 to.book = shijing 的那些、汇读 motif:yishi(今本无的引诗)。
-//   6. --quiz-out=<文件>:另出「这是对谁说的」题源(deriveWhomQuiz),现有闸与题型不认这一种,所以不进读法包。
+//   6. 「这是对谁说的」题源(deriveWhomQuiz):--write 时写成读法包 quiz 里的一条 {kind: 'whom', title, items: [{ch, seg, k, who}]}
+//      (闸 check-desk-study 的 whom;起草时标过偏弱的 WHOM_DROP 剔掉);--quiz-out=<文件> 另把带问者引子的候选全文导出供人核。
 //
 // 不带参数:打印统计;--report 另把每条的派生结果与判定方式列出来供人核;
 // --write:写进 scripts/authored/desk-study/drafts/lunyu.json(只换 speakers、marks.*.says、person 类 sets 的
@@ -512,7 +513,7 @@ export function yishiSet(yishi) {
 // 同一段里「某问……(引语)子曰……」:问者 = 引子里带名字的人(how 为 direct / fix),引子或其引语是「问」;
 // 紧接着开口的是孔子;题面 = 孔子答语的第一句(到句末标点),答案 = 问者。
 // 收:题面不含问者的称呼(免得泄底)、汉字 ≥ 5、整部《论语》里只出现一次;问者须是 PEOPLE 里有名有姓的(不收「或」「门人」这类)。
-// 现有闸与 App 的题型里没有这一种(who-said 只出「这是谁说的」),所以只出数据文件,不进读法包。
+// --write 时进读法包(quiz 的 whom 一条,见 whomQuizEntry);App 的题型 Desk/Model/Quiz.swift「这是对谁说的」。
 export function deriveWhomQuiz(rows) {
   const hanAll = hanOf(rows.map((r) => r.o).join(''))
   const countIn = (nd) => { let n = 0; for (let i = 0; i + nd.length <= hanAll.length; i++) { let ok = true; for (let j = 0; j < nd.length; j++) if (hanAll[i + j] !== nd[j]) { ok = false; break } if (ok) n++ } return n }
@@ -545,6 +546,17 @@ export function deriveWhomQuiz(rows) {
     }
   }
   return { items: out, skipped }
+}
+
+// 起草者人读时标为偏弱的两条,不进题源(11.12 闵子骞「夫人不言」是孔子说他的话,不像答他;14.19 康子那条题面只是一串人名)。
+// 记作「章.段 问者 id」。
+export const WHOM_DROP = ['11.12 minziqian', '14.19 jikangzi']
+export const WHOM_TITLE = '这是对谁说的'
+
+/** 读法包里 quiz 的那一条(题源去掉偏弱的,每条只留 {ch, seg, k, who})。 */
+export function whomQuizEntry(items) {
+  const drop = new Set(WHOM_DROP)
+  return { kind: 'whom', title: WHOM_TITLE, items: items.filter((it) => !drop.has(`${it.at.ch}.${it.at.seg} ${it.answer}`)).map((it) => ({ ch: it.at.ch, seg: it.at.seg, k: it.at.k, who: it.answer })) }
 }
 
 function main() {
@@ -650,6 +662,11 @@ function main() {
   if (!draft.xrefs.length) delete draft.xrefs
   draft.sets ||= {}
   if (bq.yishi.length) draft.sets['motif:yishi'] = yishiSet(bq.yishi); else delete draft.sets['motif:yishi']
+  // 「这是对谁说的」:quiz 里 whom 那一条整条换(别的题型的点名不动、次序不动;没有就排在最后)
+  const wq = whomQuizEntry(deriveWhomQuiz(rows).items)
+  draft.quiz ||= []
+  const wi = draft.quiz.findIndex((q) => q.kind === 'whom')
+  if (wi >= 0) draft.quiz[wi] = wq; else draft.quiz.push(wq)
   for (const l of bq.log) console.log('  书', l)
   for (const l of bq.doubt) console.log('  存疑', l)
   for (const x of bq.xrefs) console.log('  诗', `${x.from.ch}.${x.from.seg}`, x.note, '←', x.from.k, '→', `${x.to.ch}.${x.to.seg}`)

@@ -7,12 +7,15 @@ import UIKit
 // 出题在 Model/Quiz.swift;记录同背诵(QuizStore,只在本机);做题计入学习时长(ReadClock,记在这一题所在的那一章)。
 
 /// 打开自测:哪一本、读法包 quiz 的第几种。seed 给了就出固定的一轮(调试、截图)。
+/// 命理底座的题(MingliQuiz)另走 mingli:这次可选的题型(一种就直接出题,几种先进选题页);pick 给了就跳过选题页直接出这几种(调试)。
 struct QuizTarget: Identifiable {
     let id = UUID()
     var book: BookInfo
     var pack: BookPack
     var quiz: Int
     var seed: UInt64? = nil
+    var mingli: [MingliQuiz.Kind]? = nil
+    var pick: [MingliQuiz.Kind]? = nil
 }
 
 /// 内容不满一屏时垂直居中偏上(上下留白一比二,内容约在可用高度的三分之一处);长了照旧从顶上排、可滚。背诵与自测共用。
@@ -50,15 +53,36 @@ struct QuizScreen: View {
     @State private var results: [String: Bool] = [:]   // 这一轮:题键 → 会不会
     @State private var rng = QuizRNG()
     @State private var clock = ReadClock()
+    /// 命理题:这一轮出哪几种(nil = 还在选题页)。
+    @State private var kinds: [MingliQuiz.Kind]?
+    /// 命理题答后「看这张卡 / 在表里看」:在自测上面叠开概念卡表单。
+    @State private var route: StudyRoute?
 
     private var book: BookInfo { target.book }
     private var theme: BookTheme { book.theme }
     private var study: StudyPack? { StudyStore.pack(book.id) }
     private var quiz: StudyPack.Quiz? { study?.quiz[safe: target.quiz] }
     private var item: QuizItem? { round[safe: index] }
+    private var isMingli: Bool { target.mingli != nil }
     /// 顶栏题名:读法包的 title;列举接答的 title 举的是一例(「五事是哪五事」),一轮里各题问的是不同的列举,顶栏写题型名
-    private var barTitle: String { quiz?.kind == QuizKind.listRecall.rawValue ? "列举接答" : (quiz?.title ?? "自测") }
+    private var barTitle: String {
+        if isMingli {
+            guard let ks = kinds else { return "考一考" }
+            return ks.count == 1 ? ks[0].title : "命理底座 · 混着考"
+        }
+        return quiz?.kind == QuizKind.listRecall.rawValue ? "列举接答" : (quiz?.title ?? "自测")
+    }
     private var finished: Bool { !round.isEmpty && index >= round.count }
+    /// 这一题记在哪一份本机记录里。
+    private func storeKey(_ it: QuizItem) -> String? {
+        if let r = it.ref { return QuizStore.key(group: MingliQuiz.group, r.kind) }
+        return quiz.map { QuizStore.key(book.id, $0) }
+    }
+    /// 这一轮用到的记录(命理题几种合在一起;题键带题型,不会撞)。
+    private var roundRecs: [String: ReciteStore.Rec] {
+        if let ks = kinds { return ks.reduce(into: [:]) { $0.merge(QuizStore.shared.recs(key: QuizStore.key(group: MingliQuiz.group, $1))) { a, _ in a } } }
+        return quiz.map { QuizStore.shared.recs(book.id, $0) } ?? [:]
+    }
 
     var body: some View {
         ZStack {
@@ -69,6 +93,7 @@ struct QuizScreen: View {
                 topBar
                 if let it = item { question(it).id(it.id + "#\(index)").transition(.opacity) }
                 else if finished { summary }
+                else if isMingli, kinds == nil { mingliPicker }
                 else {
                     Spacer()
                     Text(why ?? "这一种题这本书还出不了").font(Fonts.song(17)).foregroundStyle(Ink.soft).multilineTextAlignment(.center).padding(24)
@@ -80,6 +105,15 @@ struct QuizScreen: View {
         .onChange(of: index) { _, _ in startClock() }
         .onChange(of: phase) { _, p in if p == .active { startClock() } else { clock.settle() } }
         .onDisappear { clock.stop() }
+        .sheet(item: $route) { r in
+            StudyBrowser(book: book, pack: target.pack, start: r, accent: theme.accentColor) { loc, _ in
+                route = nil
+                guard let goTo else { return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { clock.settle(); dismiss(); goTo(loc) }
+            }
+            .environment(\.deskInQuiz, true)      // 自测里打开的概念卡不再出「考一考这张」(免得自测里再开一层自测)
+        }
+        .task { if isMingli { await BaseStore.shared.ensure(book) } }
     }
 
     // MARK: 顶栏
@@ -139,7 +173,7 @@ struct QuizScreen: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(HexFigure.spoken(b, name: nil))
             } else {
-                let size = it.kind == .guaName ? font * 1.6 : it.kind == .whoSaid || it.prompt.count > 60 ? font * 0.82 : it.kind == .listRecall ? font * 0.9 : font
+                let size = it.kind == .guaName ? font * 1.6 : it.kind == .whoSaid || it.prompt.count > 60 ? font * 0.82 : it.kind == .listRecall || it.kind == .whom ? font * 0.9 : font
                 Text(it.prompt).font(Font(Fonts.uiSong(size) as CTFont)).foregroundStyle(Ink.text)
                     .lineSpacing(size * 0.5)
                     .fixedSize(horizontal: false, vertical: true)
@@ -155,7 +189,9 @@ struct QuizScreen: View {
 
     // MARK: 四选一
 
-    private static let letters = ["A", "B", "C", "D"]
+    private static let letters = ["A", "B", "C", "D", "E"]
+    /// 新题型读屏念「选项一」。
+    private static let ordinals = ["一", "二", "三", "四", "五"]
 
     private func options(_ it: QuizItem) -> some View {
         VStack(spacing: 10) {
@@ -203,9 +239,9 @@ struct QuizScreen: View {
         .accessibilityIdentifier("选项 \(letter)")
     }
 
-    /// 读屏:「选项 A,乾」;卦画选项读阴阳;答后接「正确答案」或「你选的,答错了」。
+    /// 读屏:「选项 A,乾」(命理、这是对谁说的念「选项一,七杀」);卦画选项读阴阳;答后接「正确答案」或「你选的,答错了」。
     private func optionSpoken(_ it: QuizItem, _ i: Int, _ c: QuizChoice) -> String {
-        var s = "选项 \(Self.letters[safe: i] ?? "")\u{FF0C}"
+        var s = it.plainSpoken ? "选项\(Self.ordinals[safe: i] ?? "")\u{FF0C}" : "选项 \(Self.letters[safe: i] ?? "")\u{FF0C}"
         if it.figureChoices, let b = c.binary { s += HexFigure.spoken(b, name: picked != nil ? c.text : nil) } else { s += c.text }
         if picked != nil {
             if i == it.answer { s += picked == i ? "\u{FF0C}你选的\u{FF0C}答对了" : "\u{FF0C}正确答案" }
@@ -225,21 +261,69 @@ struct QuizScreen: View {
             HStack(alignment: .top, spacing: 10) {
                 RoundedRectangle(cornerRadius: 1.5).fill(theme.accent2Color.opacity(0.7)).frame(width: 3)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(it.source).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(6).fixedSize(horizontal: false, vertical: true)
+                    if let ctx = it.context {
+                        // 这是对谁说的:那一段原文(问句、答句都在),答句加重
+                        Text(contextText(ctx, it.contextKey)).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(6).fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        Text(it.source).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(6).fixedSize(horizontal: false, vertical: true)
+                    }
                     if let e = it.extra { Text(e).font(.system(size: 13.5)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
                     Text(it.head).font(.system(size: 12)).foregroundStyle(Ink.faint)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .combine)
+            if let r = it.ref { mingliLinks(r) }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: it.ref == nil ? .combine : .contain)
+    }
+
+    private func contextText(_ o: String, _ k: String?) -> AttributedString {
+        var a = AttributedString(o)
+        if let k, !k.isEmpty, let r = a.range(of: k) {
+            a[r].font = Fonts.song(17, bold: true)
+            a[r].foregroundColor = theme.accentColor
+        }
+        return a
+    }
+
+    /// 命理题答后的两个去处:「看这张卡 ›」(概念卡)、「在表里看 ›」(带着这一题的选项打开对应小表)。组包不在本机、找不到卡的不出。
+    @ViewBuilder private func mingliLinks(_ r: MingliQuiz.Ref) -> some View {
+        let base = BaseStore.shared.pack(for: book.id)
+        let card = base.flatMap { b in r.concepts.lazy.compactMap { b.concept(named: $0) }.first ?? r.widget.flatMap { b.widgetCard($0) } }
+        let table = base.flatMap { b in r.widget.flatMap { w in card.flatMap { b.concepts[$0]?.widget == w.rawValue ? $0 : nil } ?? b.widgetCard(w) } }
+        if card != nil || table != nil {
+            HStack(spacing: 8) {
+                if let card { linkButton("看这张卡", hint: "打开「\(base?.concepts[card]?.name ?? "")」概念卡") { route = .concept(card) } }
+                if let table, let w = r.widget { linkButton("在表里看", hint: "打开\(w.title)\u{FF0C}带着这一题的选项") { route = .conceptAt(table, r.seed) } }
+                Spacer(minLength: 0)
+            }
+        }
+    }
+
+    private func linkButton(_ s: String, hint: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 3) {
+                Text(s).font(.system(size: 14.5, weight: .semibold))
+                Image(systemName: "chevron.right").font(.system(size: 10.5, weight: .bold))
+            }
+            .foregroundStyle(theme.accentColor)
+            .padding(.horizontal, 12)
+            .frame(minWidth: 44, minHeight: 44)
+            .background(theme.accentColor.opacity(0.08), in: Capsule())
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(s)
+        .accessibilityHint(hint)
     }
 
     private func verdict(_ it: QuizItem) -> String {
         guard let p = picked else { return "" }
+        if it.plainSpoken { return p == it.answer ? "对" : "不对\u{FF0C}应为\(it.correct?.text ?? "")" }
         if p == it.answer { return "答对了" }
         let l = Self.letters[safe: it.answer] ?? ""
         return it.figureChoices ? "答错了 · 正确的是 \(l)\u{FF08}\(it.correct?.text ?? "")\u{FF09}" : "答错了 · 正确的是 \(l)"
@@ -284,7 +368,7 @@ struct QuizScreen: View {
         if it.isChoice {
             if picked != nil {
                 HStack(spacing: 12) {
-                    if let goTo { secondary("去原文", icon: "book") { clock.settle(); dismiss(); goTo(it.at) } }
+                    if let goTo, it.ref == nil { secondary(it.kind == .whom ? "去那里" : "去原文", icon: "book") { clock.settle(); dismiss(); goTo(it.at) } }
                     primary(index + 1 < round.count ? "下一题" : "看这一轮", icon: "arrow.right") { next() }
                 }
                 .padding(.top, 10)
@@ -345,6 +429,11 @@ struct QuizScreen: View {
             VStack(alignment: .leading, spacing: 16) {
                 Image(systemName: "checkmark.seal").font(.system(size: 36, weight: .light)).foregroundStyle(theme.accentColor).accessibilityHidden(true)
                 Text("这一轮 \(round.count) 题").font(Fonts.song(26, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                if isMingli {
+                    // 命理题:只说对了几题、哪几类还生(混着考按题型,单一题型按答案)
+                    Text("对了 \(round.count - wrong.count) 题。" + (rawKinds(wrong).isEmpty ? "" : "还生的\u{FF1A}" + rawKinds(wrong).joined(separator: "、") + "。"))
+                        .font(Fonts.song(17)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                }
                 Text(wrong.isEmpty ? "这一轮没有答错的。记录只存在这台设备上。" : "下面 \(wrong.count) 题还不会\u{FF0C}下一轮先出。记录只存在这台设备上。")
                     .font(.system(size: 14)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                 if !wrong.isEmpty {
@@ -361,7 +450,11 @@ struct QuizScreen: View {
                     if !wrong.isEmpty { primary("再做这几题", icon: "arrow.counterclockwise") { start(wrong) } }
                     if wrong.isEmpty { primary("再来一轮", icon: "arrow.clockwise") { newRound() } }
                     else { secondary("再来一轮", icon: "arrow.clockwise") { newRound() } }
-                    Button("回书首页") { dismiss() }.font(.system(size: 15, weight: .medium)).foregroundStyle(Ink.soft).padding(.top, 4)
+                    if isMingli, (target.mingli?.count ?? 0) > 1 {
+                        Button("换一种题") { withAnimation(.easeInOut(duration: 0.2)) { round = []; index = 0; kinds = nil } }
+                            .font(.system(size: 15, weight: .medium)).foregroundStyle(theme.accentColor).frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    Button(isMingli ? "关闭" : "回书首页") { dismiss() }.font(.system(size: 15, weight: .medium)).foregroundStyle(Ink.soft).padding(.top, 4)
                         .frame(maxWidth: .infinity)
                 }
                 .padding(.top, 6)
@@ -369,6 +462,66 @@ struct QuizScreen: View {
             .padding(.horizontal, 22)
             .frame(maxWidth: 640)
         }
+    }
+
+    // MARK: 命理题的选题页
+
+    /// 选题页(样式同书首页「背诵与自测」里的自测一节):几种可选时先「这几种混着来」,再各种题型一行(问什么 · 共几题 · 还不会几题)。
+    private var mingliPicker: some View {
+        let offered = target.mingli ?? []
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("考一考").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                Text("命理底座 · 题目由规则现算\u{FF0C}只考规则本身\u{FF0C}不涉吉凶").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 0) {
+                    if offered.count > 1 {
+                        pickerRow(title: "这几种混着来", sub: "每类轮着出", icon: "shuffle", count: offered.reduce(0) { $0 + MingliQuiz.keys($1).count }, wrong: nil) { begin(offered) }
+                    }
+                    ForEach(offered) { k in
+                        if offered.count > 1 || k != offered.first { Rectangle().fill(Ink.line).frame(height: 0.5) }
+                        let recs = QuizStore.shared.recs(key: QuizStore.key(group: MingliQuiz.group, k))
+                        pickerRow(title: k.title, sub: k.sample, icon: k.icon, count: MingliQuiz.keys(k).count,
+                                  wrong: recs.values.filter { !$0.known }.count) { begin([k]) }
+                    }
+                }
+                .padding(.horizontal, 16).padding(.vertical, 4)
+                .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
+                Text("各家说法不一之处不出题\u{FF1A}十二长生只出阳干\u{FF0C}月令只出两说一致的月\u{FF0C}一对地支兼有两种关系的不问。记录只存在这台设备上。")
+                    .font(.system(size: 12)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true).padding(.top, 4)
+            }
+            .padding(.horizontal, 22).padding(.top, 12).padding(.bottom, 30)
+            .frame(maxWidth: 640).frame(maxWidth: .infinity)
+        }
+    }
+
+    private func pickerRow(title: String, sub: String, icon: String, count: Int, wrong: Int?, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: icon).font(.system(size: 14, weight: .medium)).foregroundStyle(theme.accentColor).frame(width: 22)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
+                        Spacer(minLength: 6)
+                        Text("共 \(count) 题").font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                    }
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(sub).font(.system(size: 12.5)).foregroundStyle(Ink.faint).lineLimit(1)
+                        Spacer(minLength: 6)
+                        if let wrong, wrong > 0 { Text("还不会 \(wrong)").font(.system(size: 12)).foregroundStyle(Ink.cinnabar) }
+                    }
+                }
+                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint).accessibilityHidden(true)
+            }
+            .padding(.vertical, 12)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title)\u{FF0C}\(sub)\u{FF0C}共 \(count) 题" + ((wrong ?? 0) > 0 ? "\u{FF0C}还不会 \(wrong!) 题" : ""))
+        .accessibilityAddTraits(.isButton)
     }
 
     private func wrongRow(_ it: QuizItem) -> some View {
@@ -386,6 +539,14 @@ struct QuizScreen: View {
         .padding(.vertical, 11)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(it.head)\u{FF0C}" + (it.kind == .whoSaid ? QuizMaker.spokenMasked(wrongTitle(it)) : wrongTitle(it)) + "\u{FF0C}" + wrongAnswer(it))
+    }
+
+    /// 还生的几类:混着考按题型名,单一题型按正确答案(十神里的哪几个、合冲刑害里的哪几样)。
+    private func rawKinds(_ wrong: [QuizItem]) -> [String] {
+        let multi = (kinds?.count ?? 0) > 1
+        return wrong.map { multi ? ($0.ref?.kind.title ?? $0.head) : ($0.correct?.text ?? "") }
+            .reduce(into: [String]()) { if !$1.isEmpty && !$0.contains($1) { $0.append($1) } }
+            .prefix(6).map { $0 }
     }
 
     private func wrongTitle(_ it: QuizItem) -> String {
@@ -406,6 +567,11 @@ struct QuizScreen: View {
     // MARK: 动作
 
     private func setup() {
+        if let offered = target.mingli {
+            if let seed = target.seed { rng = QuizRNG(seed: seed) }
+            if let p = target.pick, !p.isEmpty { begin(p) } else if offered.count == 1 { begin(offered) }
+            return
+        }
         guard let s = study, let q = quiz, let pack = Optional(target.pack) else { why = "这本书没有这一种自测"; return }
         if let seed = target.seed { rng = QuizRNG(seed: seed) }
         #if DEBUG
@@ -421,7 +587,25 @@ struct QuizScreen: View {
         #endif
     }
 
+    /// 命理题:定下这一轮的题型、出第一轮。
+    private func begin(_ ks: [MingliQuiz.Kind]) {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["DESK_QUIZ_RESET"] == "1" { for k in ks { QuizStore.shared.reset(key: QuizStore.key(group: MingliQuiz.group, k)) } }
+        #endif
+        kinds = ks
+        newRound()
+        #if DEBUG
+        debugSetup()
+        #endif
+    }
+
     private func newRound() {
+        if let ks = kinds {
+            bank = MingliQuiz.bank(ks, rng: &rng)
+            why = bank.isEmpty ? "出不了题" : nil
+            start(MingliQuiz.round(bank, kinds: ks, recs: roundRecs, rng: &rng))
+            return
+        }
         guard let q = quiz else { return }
         // 每一轮重新出选项(干扰项换一批);题目先后照记录排
         if let s = study { bank = QuizMaker.bank(q, study: s, pack: target.pack, unit: book.unit, rng: &rng).items }
@@ -440,16 +624,18 @@ struct QuizScreen: View {
     }
 
     private func pick(_ i: Int) {
-        guard picked == nil, let it = item, let q = quiz else { return }
+        guard picked == nil, let it = item, let key = storeKey(it) else { return }
         clock.touch()
         let ok = i == it.answer
         UIImpactFeedbackGenerator(style: ok ? .soft : .rigid).impactOccurred()
         withAnimation(.easeOut(duration: 0.18)) { picked = i }
         results[it.id] = ok
-        QuizStore.shared.mark(book.id, q, item: it.id, known: ok)
+        QuizStore.shared.mark(key: key, item: it.id, known: ok)
         let l = Self.letters[safe: it.answer] ?? ""
-        UIAccessibility.post(notification: .announcement, argument: ok ? "答对了" : "答错了\u{FF0C}正确答案是 \(l)\u{FF0C}\(it.correct?.text ?? "")")
+        UIAccessibility.post(notification: .announcement, argument: it.plainSpoken ? verdictFor(it, i) : ok ? "答对了" : "答错了\u{FF0C}正确答案是 \(l)\u{FF0C}\(it.correct?.text ?? "")")
     }
+
+    private func verdictFor(_ it: QuizItem, _ i: Int) -> String { i == it.answer ? "对" : "不对\u{FF0C}应为\(it.correct?.text ?? "")" }
 
     private func revealNext(_ it: QuizItem) {
         clock.touch()
@@ -476,7 +662,8 @@ struct QuizScreen: View {
     }
 
     private func startClock() {
-        guard phase == .active, let it = item, let c = target.pack.chapter(it.at.ch) else { clock.settle(); return }
+        // 命理题不属哪一章(at.ch 为 0),不计时
+        guard phase == .active, let it = item, it.at.ch > 0, let c = target.pack.chapter(it.at.ch) else { clock.settle(); return }
         clock.start(c.src)
     }
 
@@ -485,6 +672,11 @@ struct QuizScreen: View {
     /// DESK_QUIZ_SUMMARY=1 整轮自动答完(前三题答错)看小结。出样张用。
     private func debugSetup() {
         let env = ProcessInfo.processInfo.environment
+        // DESK_QUIZ_KEY=<题键>(命理题,如 hechong|子|午、yueling|寅|火):这一题排第一题
+        if let k = env["DESK_QUIZ_KEY"], let ks = kinds, let kd = MingliQuiz.kind(ofKey: k), ks.contains(kd) {
+            var r = QuizRNG(seed: target.seed ?? 1)
+            if let it = MingliQuiz.item(k, rng: &r) { round = [it] + round.filter { $0.id != k }.prefix(QuizMaker.roundSize - 1) }
+        }
         if let v = env["DESK_QUIZ_GUA"] {
             round = round.map { it in
                 guard it.kind == .guaName, let b = it.correct?.binary else { return it }
@@ -506,6 +698,14 @@ struct QuizScreen: View {
         if let p = env["DESK_QUIZ_PICK"], let it = item, it.isChoice {
             let i = p == "right" ? it.answer : p == "wrong" ? (it.answer + 1) % it.choices.count : (Int(p) ?? 0)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { pick(i) }
+            // DESK_QUIZ_OPEN=card|table(命理题,配 PICK):答完再打开「看这张卡」/「在表里看」
+            if let o = env["DESK_QUIZ_OPEN"], let r = it.ref, let base = BaseStore.shared.pack(for: book.id) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+                    let card = r.concepts.lazy.compactMap { base.concept(named: $0) }.first
+                    if o == "card", let card { route = .concept(card) }
+                    if o == "table", let w = r.widget, let t = card.flatMap({ base.concepts[$0]?.widget == w.rawValue ? $0 : nil }) ?? base.widgetCard(w) { route = .conceptAt(t, r.seed) }
+                }
+            }
         }
     }
     #endif
@@ -561,6 +761,23 @@ enum QuizSelfTest {
                 for it in b.items.prefix(2) { print("[quiz-self]   例:", it.head, "|", it.prompt.prefix(40), "|", it.choices.map(\.text), it.answer, it.list.map(\.k)) }
             }
         }
+        // 命理底座(引擎出题):每种题型穷举题键、出一遍,核选项与答案(细的核对在 DeskTests/MingliQuizTests)
+        var total = 0
+        for k in MingliQuiz.Kind.allCases {
+            let keys = MingliQuiz.keys(k)
+            total += keys.count
+            var made = 0
+            for key in keys {
+                var r = QuizRNG(seed: 1)
+                guard let it = MingliQuiz.item(key, rng: &r) else { bad += 1; print("[quiz-self] ✗ \(key) 出不了"); continue }
+                made += 1
+                let n = Set(it.choices.map(\.text)).count
+                if n != it.choices.count || it.correct == nil || !(4...5).contains(n) { bad += 1; print("[quiz-self] ✗ \(key) 选项", it.choices.map(\.text)) }
+            }
+            print("[quiz-self] mingli · \(k.rawValue) \(k.title) · \(made)/\(keys.count) 题")
+            for seed in [3, 4] as [UInt64] { if let it = MingliQuiz.one(k, seed: seed) { print("[quiz-self]   例:", it.prompt, "|", it.question, "|", it.choices.map(\.text), it.correct?.text ?? "", "|", it.source, it.extra ?? "") } }
+        }
+        print("[quiz-self] mingli 合计 \(total) 题")
         print("[quiz-self] 完 · 违规 \(bad)")
     }
 }

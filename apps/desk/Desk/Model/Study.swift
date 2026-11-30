@@ -313,7 +313,15 @@ struct StudyPack: Decodable {
         private struct Noted: Decodable { var note: String? }
         private enum K: String, CodingKey { case title, note, set, items }
     }
-    struct Quiz: Decodable, Hashable { var kind: String; var title: String?; var set: String?; var recite: String?; var items: [Loc]? }
+    struct Quiz: Decodable, Hashable { var kind: String; var title: String?; var set: String?; var recite: String?; var items: [QuizRef]? }
+    /// 题源的一条(现在只有「这是对谁说的」whom 用):落点 + 问者(说话人 id)。
+    struct QuizRef: Decodable, Hashable {
+        var ch: Int
+        var seg: Int?
+        var k: String?
+        var who: String?
+        var loc: Loc { Loc(ch: ch, seg: seg, k: k) }
+    }
 
     // —— H 筛读 ——
     /// 按规则筛段的读法:story 只读故事起止之内 · monologue 只读一人独白 · dialogue 只读问答。

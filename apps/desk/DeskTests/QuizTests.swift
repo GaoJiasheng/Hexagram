@@ -22,7 +22,7 @@ final class QuizTests: XCTestCase {
     /// 每本书点名的每种题都出得来,且出满一轮;打印各书各题的题数(交回说明里引)。
     func testEveryBookEveryKind() throws {
         let expect: [String: [String]] = [
-            "yijing": ["gua-name", "next-line"], "daodejing": ["next-line"], "lunyu": ["next-line", "who-said"],
+            "yijing": ["gua-name", "next-line"], "daodejing": ["next-line"], "lunyu": ["next-line", "who-said", "whom"],
             "sunzi": ["next-line", "list-recall"], "guiguzi": ["next-line", "list-recall"], "zhuangzi": ["next-line", "chengyu-source"],
         ]
         for id in Self.books {
