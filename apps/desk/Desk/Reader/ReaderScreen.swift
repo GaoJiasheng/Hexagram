@@ -47,6 +47,8 @@ struct ReaderScreen: View {
     @State private var wide = false
     /// 正开着的白话深读(全屏盖在阅读页上)。
     @State private var deep: BaihuaTarget?
+    /// 正开着的背诵(「背这一章」,全屏)。
+    @State private var recite: ReciteTarget?
     private var sync: SyncEngine { .shared }
 
     var theme: BookTheme { model.book.theme }
@@ -113,6 +115,7 @@ struct ReaderScreen: View {
                                                                      onDone: finishReplay ? nil : { showFinish = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { dismiss() } }) }
         .background { Color.clear.fullScreenCover(item: $other) { o in ReaderScreen(model: o.model) } }
         .background { Color.clear.fullScreenCover(item: $deep) { t in DeepScreen(target: t) } }
+        .background { Color.clear.fullScreenCover(item: $recite) { t in ReciteScreen(target: t) } }
         .task { await BaihuaStore.shared.ensure(model.book) }
         .task { await StudyStore.ensure(model.book) }      // 清单上的读法包换了新版就补下(下不到照旧用本机 / 随 App 带的)
         .onChange(of: HighlightStore.shared.version) { _, _ in model.syncHighlights() }
@@ -121,6 +124,7 @@ struct ReaderScreen: View {
         .onChange(of: phase) { _, p in if p == .active { if other == nil && deep == nil { model.resume() } } else { model.pause() } }
         .onChange(of: other == nil) { _, none in if none { model.resume() } else { model.pause() } }   // 叠开的另一本书自己计时
         .onChange(of: deep == nil) { _, none in if none { model.resume() } else { model.pause() } }    // 白话深读自己计时(记在同一章)
+        .onChange(of: recite == nil) { _, none in if none { model.resume() } else { model.pause() } }  // 背诵自己计时
         .onChange(of: sheet?.id) { _, _ in model.touch() }
         .onChange(of: showFinish) { _, on in if !on { model.resume() } }
         #if DEBUG
@@ -370,7 +374,9 @@ struct ReaderScreen: View {
 
     /// 悬浮按钮:左上返回,右上三个工具。没有整条顶栏。
     private var chrome: some View {
-        HStack(spacing: 10) {
+        // 多了「背这一章」就是八个钮:手机上间距收到 4,不然最窄的屏放不下
+        let reciteT = ReciteTarget.forChapter(model.current.ch, book: model.book, pack: model.pack)
+        return HStack(spacing: reciteT != nil && hSize != .regular ? 4 : 10) {
             float("chevron.left", label: "返回书桌") { dismiss() }
             Spacer()
             if BaihuaStore.shared.has(model.book, model.current.ch) {
@@ -393,6 +399,10 @@ struct ReaderScreen: View {
                 Image(systemName: "textformat.size").font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
                     .foregroundStyle(Ink.text)
                     .background(.ultraThinMaterial, in: Circle())
+            }
+            // 读法包里有以整章为落点、含这一章的背诵组才出
+            if let t = reciteT {
+                float("text.quote", label: "背这一章") { model.touch(); recite = t }
             }
             float("highlighter", label: "划线与批注") { sheet = .marks }
             float("list.bullet", label: "目录") {

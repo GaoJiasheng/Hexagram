@@ -299,6 +299,7 @@ struct BookHomeScreen: View {
     /// 打开着的脑图(walk = 一打开就从根走读)
     @State private var mapOpen: HomeMapOpen?
     @State private var showMarks = false
+    @State private var recite: ReciteTarget?
     @State private var library = Library.shared
     @Environment(\.horizontalSizeClass) private var hSize
     private var accent: Color { book.theme.accentColor }
@@ -321,6 +322,7 @@ struct BookHomeScreen: View {
                                 if !book.brief.isEmpty { Text(book.brief).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                                 if let a = book.about { Text(a).font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                                 readButtons
+                                if let pack { ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) } }
                                 facts
                                 if let t = MindMapStore.tree(book) { MindMapCard(book: book, tree: t) { mapOpen = HomeMapOpen(walk: false) } }
                                 if let pack { chapters(pack) }
@@ -340,6 +342,7 @@ struct BookHomeScreen: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("关闭") { dismiss() } } }
             .toolbarBackground(.hidden, for: .navigationBar)
             .fullScreenCover(item: $mapOpen) { m in MindMapScreen(book: book, walk: m.walk) }
+            .fullScreenCover(item: $recite) { t in ReciteScreen(target: t) }
             .sheet(isPresented: $showMarks) {
                 if let pack { HighlightsSheet(book: book, pack: pack) { h in showMarks = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { onRead(h.no) } } }
             }
@@ -436,6 +439,7 @@ struct BookHomeScreen: View {
                 VStack(alignment: .leading, spacing: 18) {
                     DisclaimerBanner(lines: book.disclaimers ?? [])
                     readButtons
+                    ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) }
                     zonggang(pack, tree: tree)
                     studyStrip(pack)
                     aboutBlock
@@ -450,6 +454,7 @@ struct BookHomeScreen: View {
             VStack(alignment: .leading, spacing: 18) {
                 DisclaimerBanner(lines: book.disclaimers ?? [])
                 readButtons
+                ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) }
                 zonggang(pack, tree: tree)
                 fenzhang(pack, colors: colors)
                 studyStrip(pack)

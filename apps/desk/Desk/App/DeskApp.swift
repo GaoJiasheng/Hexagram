@@ -101,6 +101,12 @@ private struct Root: View {
                 }
                 .background(Ink.paper.ignoresSafeArea())
             }
+            else if demo == "recite", let b = Library.shared.book(env("DESK_BOOK", "daodejing")), let p = Library.shared.pack(b) {
+                // DESK_DEMO=recite(配 DESK_STUDY=读法包路径):直接进背诵;DESK_GROUP=n 直接进第 n 组(不给就先选组),DESK_CH=n 按「背这一章」进
+                let ch = Int(env("DESK_CH", ""))
+                ReciteScreen(target: ch.flatMap { ReciteTarget.forChapter($0, book: b, pack: p) }
+                             ?? ReciteTarget(book: b, pack: p, group: Int(env("DESK_GROUP", ""))))
+            }
             else if demo == "home", let b = Library.shared.book(env("DESK_BOOK", "daodejing")) {
                 BookHomeScreen(book: b) { _ in }
             }
