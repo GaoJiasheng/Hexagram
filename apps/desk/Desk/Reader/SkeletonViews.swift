@@ -16,13 +16,23 @@ struct StudySkeletonPage: View {
     let accent: Color
     /// 读者此刻所在的段(同一章才有)。
     let hereSeg: Int?
+    /// 读者此刻所在处在那一段原文里的偏移(按步分开显示的章:同一段里有几步,按它判在哪一步)。
+    var hereOff: Int = 0
     /// 段下标、那一组的名字(表滚到它)。
     var openSpread: (Int, String) -> Void
-    var jump: (Int) -> Void
+    /// 点一步:跳到这一步的起点(带 k 的落到那几个字)。
+    var jump: (StudyPack.Step) -> Void
+
+    /// 按步分开显示的章:各步起点(有一步带 k 才有)。
+    private var starts: StepStarts? {
+        guard let sk = study.skeleton(ch: ch), let pack, pack.chapters.indices.contains(ch - 1) else { return nil }
+        let c = pack.chapters[ch - 1]
+        return StepStarts(steps: sk.steps) { c.segs.indices.contains($0) ? c.segs[$0].o : nil }
+    }
 
     var body: some View {
         if let sk = study.skeleton(ch: ch) {
-            let cur = hereSeg.flatMap { study.stepIndex(ch: ch, seg: $0) }
+            let cur = hereSeg.flatMap { seg in starts.map { $0.index(seg: seg, off: hereOff) } ?? study.stepIndex(ch: ch, seg: seg) }
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
@@ -64,7 +74,7 @@ struct StudySkeletonPage: View {
             }
             .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 8) {
-                Button { jump(st.from) } label: {
+                Button { jump(st) } label: {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(st.title).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
@@ -127,30 +137,50 @@ struct StudySpreadPage: View {
     let accent: Color
     /// 一打开先滚到哪一组(从「这一篇怎么走」点小签进来的);没有就从头。
     var focus: String?
+    /// 一打开先滚到哪一步的第一组(从按步分开显示的步名行下的「摊开」进来的)。
+    var focusStep: Int?
     var jump: (StudyPack.Loc) -> Void
 
     var body: some View {
-        let lists = study.spreads(ch: ch)[seg] ?? []
-        let step = study.stepIndex(ch: ch, seg: seg).flatMap { i in study.skeleton(ch: ch).map { (i, $0.steps[i]) } }
+        let groups = study.spreadGroups(ch: ch)[seg] ?? []
+        let lists = groups.map(\.list)
+        let steps = study.skeleton(ch: ch)?.steps ?? []
+        // 一打开对准的那一组:按步进来的取这一步的第一组;点小签进来的取那一组;都没有是第一组
+        let target: Int? = focusStep.flatMap { s in groups.firstIndex { $0.step == s } } ?? focus.flatMap { f in lists.firstIndex { $0.title == f } }
+        // 顶上的步号按对准的那一组所在的步写(同段几步的列举摊在一张表上,不能都写第一组的步);老数据(各组都在同一步)照旧
+        let headStep = (target.map { groups[$0].step } ?? groups.first?.step ?? study.stepIndex(ch: ch, seg: seg)).flatMap { i in steps.indices.contains(i) ? (i, steps[i]) : nil }
+        // 表上的组分属几步:每换一步在那一组上方标一行步名
+        let multi = Set(groups.map(\.step)).count > 1
         ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text((["摊开成表"] + (step.map { ["第 \($0.0 + 1) 步 · \($0.1.title)"] } ?? [])).joined(separator: " · "))
+                    Text((["摊开成表"] + (headStep.map { ["第 \($0.0 + 1) 步 · \($0.1.title)"] } ?? [])).joined(separator: " · "))
                         .font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                     Text(pack.map { StudyPlace.name(book, $0, ch: ch) } ?? "第\(Numerals.chinese(ch))\(book.unit)")
                         .font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                         .accessibilityAddTraits(.isHeader)
                 }
                 .padding(.bottom, 6)
-                ForEach(Array(lists.enumerated()), id: \.offset) { _, l in section(l).id(l.title) }
+                ForEach(Array(groups.enumerated()), id: \.offset) { j, g in
+                    VStack(alignment: .leading, spacing: 0) {
+                        if multi, j == 0 || groups[j - 1].step != g.step, steps.indices.contains(g.step) {
+                            Text("第 \(g.step + 1) 步 · \(steps[g.step].title)")
+                                .font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent.opacity(0.85))
+                                .padding(.top, j == 0 ? 8 : 26)
+                                .accessibilityAddTraits(.isHeader)
+                        }
+                        section(g.list)
+                    }
+                    .id(j)
+                }
             }
             .frame(maxWidth: 640, alignment: .leading)
             .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 32)
             .frame(maxWidth: .infinity)
         }
         // 第一组不必滚(顶上的章题留着)
-        .onAppear { if let focus, focus != lists.first?.title, lists.contains(where: { $0.title == focus }) { proxy.scrollTo(focus, anchor: .top) } }
+        .onAppear { if let target, target > 0 { proxy.scrollTo(target, anchor: .top) } }
         }
     }
 

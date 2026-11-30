@@ -24,6 +24,8 @@ extension NSAttributedString.Key {
     static let deskXref = NSAttributedString.Key("desk.xref")
     /// 说话人(读法包 marks[].says,规格 §2 F):值是说话人的键。只打在点得开(有汇读或人物卡)的名字上;着色另由 .foregroundColor 管。
     static let deskSpeaker = NSAttributedString.Key("desk.speaker")
+    /// 按步分开显示的步名行与它后面的摊开行(规格 §2 I 末):值是第几步(0 起)。分页防孤行、页首判步、旁白改念法靠它。
+    static let deskStep = NSAttributedString.Key("desk.step")
 }
 
 /// 给展开的译文画一块带左侧色条的圆角底色(TextKit 自带的背景色只能画直角、贴字)。
@@ -159,12 +161,25 @@ final class DeskLayoutManager: NSLayoutManager {
             for b in boxes { UIBezierPath(roundedRect: b.insetBy(dx: -2, dy: 0), cornerRadius: 4).fill() }
             // 一条划线可能被同一 id 拆成几段属性(中间夹着注释词),只在真正的末尾画标记
             let tail = fullRange(.deskHL, at: NSMaxRange(r) - 1, local: ts)       // 跨栏的划线,标记画在它真正收尾的那一栏
-            if st.note, NSMaxRange(g) == NSMaxRange(full), NSMaxRange(r) == NSMaxRange(tail), let last = boxes.last {
+            if st.note, NSMaxRange(g) == NSMaxRange(full), NSMaxRange(r) == NSMaxRange(tail), !hlContinues(id, after: NSMaxRange(tail), local: ts), let last = boxes.last {
                 let d: CGFloat = 7
                 HLColor.mark(st.color).setFill()
                 UIBezierPath(ovalIn: CGRect(x: last.maxX - d * 0.2, y: last.minY - d * 0.55, width: d, height: d)).fill()
             }
         }
+    }
+
+    /// 划线在本地下标 i 之后是不是隔着插进去的步名行接着往下(按步分开显示把一段断开时,同一条划线的属性被切成两截):
+    /// 跳过同一段里不属于正文层的字,看下一个正文字是不是同一条划线。
+    private func hlContinues(_ id: String, after i: Int, local ts: NSTextStorage) -> Bool {
+        let st: NSTextStorage = source ?? ts
+        var j = (source == nil ? 0 : sourceOffset) + i
+        guard j > 0, j < st.length, let seg = st.attribute(.deskSeg, at: j - 1, effectiveRange: nil) as? Int else { return false }
+        while j < st.length, st.attribute(.deskLayer, at: j, effectiveRange: nil) == nil {
+            guard st.attribute(.deskSeg, at: j, effectiveRange: nil) as? Int == seg else { return false }
+            j += 1
+        }
+        return j < st.length && st.attribute(.deskHL, at: j, effectiveRange: nil) as? String == id
     }
 
     /// 一段字形逐行的外框(只到字的上下沿)。
@@ -232,6 +247,7 @@ final class ChapterLayout {
         self.chapter = chapter
         bookID = style.bookID
         accent = style.accent
+        stepStarts = Self.stepStarts(chapter, bookID: style.bookID)
         self.columns = max(1, columns)
         self.gutter = self.columns > 1 ? gutter : 0
         columnWidth = floor((pageSize.width - self.gutter * CGFloat(self.columns - 1)) / CGFloat(self.columns))
@@ -262,35 +278,41 @@ final class ChapterLayout {
 
     /// 每页覆盖的字(storage 下标,含两栏)。
     private(set) var pageChars: [NSRange] = []
-    /// 每段每层正文在 storage 里的范围:键 "o3" / "t3"。韵文段的范围里夹着排版插进去的断行符(U+2028),见 seps。
+    /// 每段每层正文在 storage 里的范围:键 "o3" / "t3"。范围里可能夹着排版插进去的字(韵文断行符 U+2028;
+    /// 按步分开显示时断开处的换段与步名行),见 maps。
     private var layerRanges: [String: NSRange] = [:]
-    /// 韵文段里断行符在该层范围内的位置(相对范围起点,utf16,升序)。没有断行的层不在表里。
-    private var seps: [String: [Int]] = [:]
+    /// 插进去的字在该层范围里的位置(InsertMap)。没有插东西的层不在表里。
+    private var maps: [String: InsertMap] = [:]
+    /// 按步分开显示的章:各步起点(读法包里这一章有一步带 k 才有;没有的章为 nil,排法不变)。
+    let stepStarts: StepStarts?
 
-    /// 该层正文第 u 个 utf16 位置在 storage 范围里的相对位置。end:区间的末端(断行符不算进前一行)。
+    /// 该层正文第 u 个 utf16 位置在 storage 范围里的相对位置。end:区间的末端(插进去的字不算进前一截)。
     private func local(_ key: String, _ u: Int, end: Bool) -> Int {
-        guard let l = seps[key] else { return u }
-        var shift = 0
-        for (j, p) in l.enumerated() { let b = p - j; if end ? b < u : b <= u { shift += 1 } else { break } }
-        return u + shift
+        guard let m = maps[key] else { return u }
+        return m.local(u, end: end)
     }
-    /// storage 范围里的相对位置 → 正文的 utf16 位置(扣掉之前的断行符)。
+    /// storage 范围里的相对位置 → 正文的 utf16 位置(扣掉之前插进去的字)。
     private func textU16(_ key: String, _ loc: Int) -> Int {
-        guard let l = seps[key] else { return loc }
-        return loc - l.filter { $0 < loc }.count
+        guard let m = maps[key] else { return loc }
+        return m.text(loc)
     }
     /// 每段第一个字(含前缀)在 storage 里的下标。
     private var segStart: [Int: Int] = [:]
 
     private func indexLayers() {
         let all = NSRange(location: 0, length: storage.length)
+        // 同一段同一层的正文可能被插进去的步名行隔成几截:各截并成一个范围,截与截之间的空当记进 InsertMap
+        var runs: [String: [NSRange]] = [:]
         storage.enumerateAttribute(.deskLayer, in: all) { v, r, _ in
             guard let l = v as? String, let s = storage.attribute(.deskSeg, at: r.location, effectiveRange: nil) as? Int else { return }
-            layerRanges["\(l)\(s)"] = r
-            let sub = (storage.string as NSString).substring(with: r) as NSString
-            var at: [Int] = []
-            for i in 0..<sub.length where sub.character(at: i) == 0x2028 { at.append(i) }
-            if !at.isEmpty { seps["\(l)\(s)"] = at }
+            runs["\(l)\(s)", default: []].append(r)
+        }
+        let ns = storage.string as NSString
+        for (key, rs) in runs {
+            guard let a = rs.first?.location, let last = rs.last else { continue }
+            layerRanges[key] = NSRange(location: a, length: NSMaxRange(last) - a)
+            let m = InsertMap.from(runs: rs.map { NSRange(location: $0.location - a, length: $0.length) }) { ns.character(at: a + $0) == 0x2028 }
+            if !m.isEmpty { maps[key] = m }
         }
         storage.enumerateAttribute(.deskSeg, in: all) { v, r, _ in
             guard let s = v as? Int, s >= 0, segStart[s] == nil else { return }
@@ -340,7 +362,8 @@ final class ChapterLayout {
         var styles: [String: (color: Int, note: Bool)] = [:]
         for h in hs.sorted(by: { $0.at < $1.at }) {      // 重叠的,后改的盖在上面
             guard let r = range(of: h) else { continue }
-            storage.addAttribute(.deskHL, value: h.id, range: r)
+            // 只画在正文上:跨过按步断开处的划线,不盖住中间插进去的步名行
+            for sub in layerRuns(in: r) { storage.addAttribute(.deskHL, value: h.id, range: sub) }
             styles[h.id] = (h.color, h.hasNote)
             dirty.append(r)
         }
@@ -452,6 +475,47 @@ final class ChapterLayout {
         }
     }
     #endif
+
+    /// 一个范围里属于正文层(.deskLayer)的各截。
+    func layerRuns(in r: NSRange) -> [NSRange] {
+        var out: [NSRange] = []
+        storage.enumerateAttribute(.deskLayer, in: NSIntersectionRange(r, NSRange(location: 0, length: storage.length))) { v, rr, _ in if v != nil { out.append(rr) } }
+        return out
+    }
+
+    /// 某一段原文层的整个范围(按步分开显示时含中间插进去的步名行)。
+    func originalRange(seg: Int) -> NSRange? { layerRanges["o\(seg)"] }
+
+    /// 第 p 页页首在哪:(段, 该段原文里的 utf16 偏移)。页首是原文,换算回原文偏移;是步名行,取那一步的起点;
+    /// 是译文(排在整段之后),取段尾;是段名、节头,取段首。
+    func firstPos(page p: Int) -> (seg: Int, off: Int)? {
+        guard pageChars.indices.contains(p) else { return nil }
+        var i = pageChars[p].location
+        var seg: Int?
+        while i < storage.length {
+            guard let s = storage.attribute(.deskSeg, at: i, effectiveRange: nil) as? Int, s >= 0 else {
+                if seg != nil { break }
+                i += 1; continue
+            }
+            if let g = seg, g != s { break }
+            seg = s
+            if let l = storage.attribute(.deskLayer, at: i, effectiveRange: nil) as? String {
+                if l == "o", let lr = layerRanges["o\(s)"] { return (s, textU16("o\(s)", i - lr.location)) }
+                return (s, ((chapter.text(seg: s, layer: "o") ?? "") as NSString).length)
+            }
+            if let st = storage.attribute(.deskStep, at: i, effectiveRange: nil) as? Int, let start = stepStarts?.starts.first(where: { $0.step == st }) {
+                return (s, start.off)
+            }
+            i += 1
+        }
+        return seg.map { ($0, 0) }
+    }
+
+    /// 按步分开显示的章:第 p 页页首在第几步(0 起)。别的章返回 nil(照旧按段判,见 StudyPack.stepIndex)。
+    func stepIndex(page p: Int) -> Int? {
+        guard let st = stepStarts, let pos = firstPos(page: p) else { return nil }
+        return st.index(seg: pos.seg, off: pos.off)
+    }
 
     /// 某个字上的划线 id。
     func highlightID(atCharacter i: Int) -> String? {
@@ -578,6 +642,8 @@ final class ChapterLayout {
             var range = NSRange()
             guard let s1 = storage.attribute(.deskSeg, at: lastChar, longestEffectiveRange: &range, in: NSRange(location: 0, length: storage.length)) as? Int,
                   s1 >= 0 else { continue }
+            // 按步分开显示:栏底只剩步名行(连同摊开行),这一步的正文在下一栏——截在它上沿,步名跟着正文走
+            if stepStarts != nil, let cut = stepHeadCut(column: a, pageSize: pageSize) { return cut }
             // 诗题落在栏底、诗在下一栏:题目跟着诗走
             if !NSLocationInRange(nextChar, range), chapter.segs.indices.contains(s1), chapter.segs[s1].kind == "title" {
                 let g = manager.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
@@ -612,6 +678,29 @@ final class ChapterLayout {
     }
 
     var pageCount: Int { (containers.count + columns - 1) / columns }
+
+    /// 一栏(字形范围 a)末尾在最后一个正文字之后只剩几行不是正文、其中有步名行(.deskStep):返回该截到的高度
+    /// (最后一个正文字之后第一行的上沿);栏底不是这种情形返回 nil。
+    private func stepHeadCut(column a: NSRange, pageSize: CGSize) -> CGFloat? {
+        let chars = manager.characterRange(forGlyphRange: a, actualGlyphRange: nil)
+        var lastBody: Int?
+        storage.enumerateAttribute(.deskLayer, in: chars, options: .reverse) { v, r, stop in
+            if v != nil { lastBody = NSMaxRange(r) - 1; stop.pointee = true }
+        }
+        guard let lb = lastBody, lb + 1 < NSMaxRange(chars) else { return nil }
+        let tail = NSRange(location: lb + 1, length: NSMaxRange(chars) - lb - 1)
+        var hasStep = false
+        storage.enumerateAttribute(.deskStep, in: tail) { v, _, stop in if v != nil { hasStep = true; stop.pointee = true } }
+        guard hasStep else { return nil }
+        // 最后一个正文字所在那一行的行尾换行之后,就是要挪走的第一行
+        let ns = storage.string as NSString
+        var i = tail.location
+        while i < NSMaxRange(tail), ns.character(at: i) != 10 { i += 1 }
+        let start = i + 1
+        guard start < NSMaxRange(chars) else { return nil }
+        let top = manager.lineFragmentRect(forGlyphAt: manager.glyphIndexForCharacter(at: start), effectiveRange: nil).minY
+        return top > pageSize.height * 0.25 ? ceil(top) + 1 : nil
+    }
 
     private func seg(atGlyph g: Int, upTo end: Int) -> Int {
         var i = manager.characterIndexForGlyph(at: g)
@@ -711,6 +800,12 @@ final class ChapterLayout {
             } else { i += 1 }
         }
         return out
+    }
+
+    /// 这一章按不按步分开显示:读法包里这一章的骨架有一步带 k 才按(各步起点),否则 nil。
+    @MainActor static func stepStarts(_ ch: Chapter, bookID: String) -> StepStarts? {
+        guard let sk = StudyStore.pack(bookID)?.skeleton(ch: ch.no), !sk.steps.isEmpty else { return nil }
+        return StepStarts(steps: sk.steps) { ch.segs.indices.contains($0) ? ch.segs[$0].o : nil }
     }
 
     @MainActor static func typeset(_ ch: Chapter, unit: String, style: ReaderStyle) -> NSAttributedString {
@@ -840,6 +935,35 @@ final class ChapterLayout {
             return l
         }
         let gap = style.fontSize * 1.0                  // 段与段之间
+        // 按步分开显示(规格 §2 I 末):这一章有带 k 的步才生效;每一步开头一行小字「第 N 步 · 步名」(同段名行的字号、颜色、字距,
+        // 可点出「这一篇怎么走」),这一步有列举的,后面跟一行「摊开 · …」(只列这一步的各组)。从段中间起的步在那里另起一段。
+        // 步名行与摊开行属于这一步起点所在的那一段(.deskSeg),不进正文层,另打 .deskStep;没有带 k 的章不走这里,排法不变
+        let stepSplit: StepStarts? = skel == nil ? nil : StepStarts(steps: skel!.steps) { ch.segs.indices.contains($0) ? ch.segs[$0].o : nil }
+        let stepHead: (StepStarts.Start, Int, CGFloat) -> NSAttributedString = { st, seg, indent in
+            guard let steps = skel?.steps, steps.indices.contains(st.step) else { return NSAttributedString() }
+            let step = steps[st.step]
+            let ls = NSMutableParagraphStyle()
+            ls.paragraphSpacing = style.fontSize * 0.22
+            ls.firstLineHeadIndent = indent; ls.headIndent = indent
+            let attrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: small, weight: .semibold), .foregroundColor: style.accent, .kern: 2,
+                                                        .paragraphStyle: ls, .deskSeg: seg, .deskStep: st.step]
+            let out = NSMutableAttributedString()
+            let l = NSMutableAttributedString(string: "第 \(st.step + 1) 步 · \(step.title) ")
+            l.append(glyph("chevron.right", small * 0.8))
+            l.append(NSAttributedString(string: "\n"))
+            l.addAttributes(attrs, range: NSRange(location: 0, length: l.length))
+            l.addAttribute(.deskCard, value: StudyEntry.skeleton(ch: ch.no).raw, range: NSRange(location: 0, length: l.length - 1))
+            out.append(l)
+            let lists = (step.lists ?? []).filter { !$0.items.isEmpty && StudyPack.anchorSeg($0) != nil }
+            if let a = lists.first.flatMap(StudyPack.anchorSeg) {
+                let t = NSMutableAttributedString(attributedString: glyph("tablecells", small * 0.95))
+                t.append(NSAttributedString(string: " " + (["摊开"] + lists.map(\.title)).joined(separator: " · ") + "\n"))
+                t.addAttributes(attrs, range: NSRange(location: 0, length: t.length))
+                t.addAttribute(.deskCard, value: StudyEntry.spread(ch: ch.no, seg: a, step: st.step).raw, range: NSRange(location: 0, length: t.length - 1))
+                out.append(t)
+            }
+            return out
+        }
         let tsy = NSMutableParagraphStyle()             // 译文块:左右缩进留出底色的边
         tsy.lineSpacing = style.fontSize * 0.3
         tsy.paragraphSpacingBefore = 12
@@ -909,6 +1033,12 @@ final class ChapterLayout {
                         .font: UIFont.systemFont(ofSize: max(14, style.fontSize * 0.62)), .foregroundColor: style.soft, .paragraphStyle: ns, .deskSeg: i]))
                 }
             }
+            // 按步分开显示:从这一段段首起的步,步名行排在节头之后、段名之前
+            for st in stepSplit?.heads(seg: i) ?? [] {
+                let h = NSMutableAttributedString(attributedString: stepHead(st, i, indent))
+                if let rule { h.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: h.length)) }
+                block.append(h)
+            }
             // 段名:在另起了节头的节里只写小标本身(节头已经说了是哪一层),其余写「层名 · 段名」
             if let l = m?.label, !l.isEmpty {
                 let inHeaded = secs.contains { study?.sectionHeaded($0) == true }
@@ -917,7 +1047,7 @@ final class ChapterLayout {
             }
             // 摊开(规格 §2 I):有列举的段,段前一行小字「摊开 · 五事 · 七计」,整行一个入口,点了出表。
             // 走段名行的路子(同字号、同色、同属这一段),分页防孤行、旁白并进后一段都现成
-            if let ls = spreads[i], !ls.isEmpty {
+            if stepSplit == nil, let ls = spreads[i], !ls.isEmpty {
                 let ps = NSMutableParagraphStyle()
                 ps.paragraphSpacing = style.fontSize * 0.22
                 ps.firstLineHeadIndent = indent; ps.headIndent = indent
@@ -1010,6 +1140,24 @@ final class ChapterLayout {
                 for b in breaks {
                     var j = lead + shift(b, false)
                     while j < ps.length, ps.character(at: j) == 0x3000 { para.addAttribute(.font, value: UIFont.systemFont(ofSize: 1), range: NSRange(location: j, length: 1)); j += 1 }
+                }
+            }
+            // 按步分开显示:从这一段中间起的步,在起点处断开另起一段(换段 + 步名行 + 摊开行插进来,不带正文层,
+            // 注释、互指、说话人这些已打好的属性随插入自然分在两截上;划线、偏移由 InsertMap 扣回)。
+            // 前几截段后留白同段间,译文仍只跟在最后一截后面
+            if let split = stepSplit, !isTitle {
+                let bs = split.breaks(seg: i).filter { $0.off < (s.o as NSString).length }
+                if let lastB = bs.last {
+                    let mid = (os.mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
+                    mid.paragraphSpacing = gap
+                    para.addAttribute(.paragraphStyle, value: mid, range: NSRange(location: 0, length: lead + shift(lastB.off, false)))
+                    for b in bs.reversed() {
+                        let at = lead + shift(b.off, false)
+                        let font = para.attribute(.font, at: max(at - 1, 0), effectiveRange: nil) ?? style.face.ui(style.fontSize)
+                        let chunk = NSMutableAttributedString(string: "\n", attributes: [.font: font, .foregroundColor: style.text, .paragraphStyle: mid, .deskSeg: i])
+                        chunk.append(stepHead(b, i, indent))
+                        para.insert(chunk, at: at)
+                    }
                 }
             }
             if let rule { para.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: para.length)) }
@@ -1201,9 +1349,48 @@ enum TypesetDump {
                 out += "=== 第 \(c.no) 章 · 译文\(open ? "全展开" : "收起") ===\n"
                 out += dump(ChapterLayout.typeset(c, unit: unit, style: st), style: st)
             }
+            // DESK_DUMP_HL=1:另排一遍带划线的(每段原文每隔 37 字划 30 字,跨过按步断开处的也有),逐条写出划线盖住的字与
+            // 「选区 → 划线片段」换算回来的坐标——只写段内坐标、不写 storage 下标,按步分开前后可逐字比
+            if ProcessInfo.processInfo.environment["DESK_DUMP_HL"] == "1" { out += hlDump(c, unit: unit, style: style) }
             try? out.write(toFile: "/tmp/desk-dump-\(c.no).txt", atomically: true, encoding: .utf8)
             NSLog("DESKDUMP ch=%d → /tmp/desk-dump-%d.txt", c.no, c.no)
         }
+    }
+
+    @MainActor private static func hlDump(_ c: Chapter, unit: String, style: ReaderStyle) -> String {
+        var st = style; st.showTranslation = false; st.revealed = []
+        var hs: [Highlight] = []
+        for (i, sg) in c.segs.enumerated() {
+            let n = sg.o.count
+            var a = 0, k = 0
+            while a < n {
+                let b = min(a + 30, n)
+                if let t = sg.o.chars(a, b) {
+                    hs.append(Highlight(id: "h\(i)-\(k)", book: style.bookID, corpus: "", slug: "", ch: c.no, no: c.no, layer: "o", seg: i, start: a, end: b,
+                                        text: t, color: k % 4, note: k % 3 == 0 ? "批注" : nil, at: Date(timeIntervalSince1970: Double(i * 10000 + k))))
+                }
+                a += 37; k += 1
+            }
+        }
+        let l = ChapterLayout(chapter: c, unit: unit, pageSize: CGSize(width: 390, height: 700), style: st, highlights: hs)
+        let ns = l.storage.string as NSString
+        var covered: [String: String] = [:]
+        var stray = 0
+        l.storage.enumerateAttribute(.deskHL, in: NSRange(location: 0, length: l.storage.length)) { v, r, _ in
+            guard let id = v as? String else { return }
+            covered[id, default: ""] += ns.substring(with: r)
+            l.storage.enumerateAttribute(.deskLayer, in: r) { lv, _, _ in if lv == nil { stray += 1 } }
+        }
+        var out = "=== 划线 \(hs.count) 条 · 盖到正文层以外的截数 \(stray) ===\n"
+        var bad = 0
+        for h in hs {
+            let pieces = l.range(of: h).map { l.pieces(in: $0) } ?? []
+            let back = pieces.map { "\($0.seg)/\($0.layer)/\($0.start)-\($0.end)" }.joined(separator: ",")
+            let ok = pieces.count == 1 && pieces[0].seg == h.seg && pieces[0].start == h.start && pieces[0].end == h.end && pieces[0].text == h.text && covered[h.id] == h.text
+            if !ok { bad += 1 }
+            out += "\(h.id) \(h.seg)/\(h.start)-\(h.end) 盖住「\(covered[h.id] ?? "")」 换算回 \(back) \(ok ? "ok" : "BAD")\n"
+        }
+        return out + "=== 换算不一致 \(bad) ===\n"
     }
 
     private static func color(_ v: Any?, _ st: ReaderStyle) -> String {
@@ -1243,6 +1430,7 @@ enum TypesetDump {
             if let v = a[.deskRule] { f.append("rule=\(v)") }
             if let v = a[.deskXref] { f.append("xref=\(v)") }
             if let v = a[.deskSpeaker] { f.append("speaker=\(v)") }
+            if let v = a[.deskStep] { f.append("step=\(v)") }
             if a[.attachment] != nil { f.append("attach") }
             out += f.joined(separator: " ") + " 「\(t.prefix(24))」\n"
         }

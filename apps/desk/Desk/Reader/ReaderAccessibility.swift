@@ -75,8 +75,13 @@ extension TextPageController {
         }
         ns.enumerateSubstrings(in: tv.visible, options: [.byParagraphs]) { sub, r, _, _ in
             guard let sub, r.length > 0 else { return }
-            let text = sub.replacingOccurrences(of: "\u{2028}", with: "").replacingOccurrences(of: "\u{FFFC}", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
+            var text = sub.replacingOccurrences(of: "\u{2028}", with: "").replacingOccurrences(of: "\u{FFFC}", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty else { return }
+            // 按步分开显示的步名行「第 2 步 · 六可」念作「第 2 步,六可」(并进后面那一段一起念)
+            if st.attribute(.deskStep, at: r.location, effectiveRange: nil) != nil, case .skeleton? = (st.attribute(.deskCard, at: r.location, effectiveRange: nil) as? String).flatMap(StudyEntry.init),
+               let dot = text.range(of: " · ") {
+                text.replaceSubrange(dot, with: ",")
+            }
             let seg = st.attribute(.deskSeg, at: r.location, effectiveRange: nil) as? Int ?? -1
             let isTrans = st.attribute(.deskTrans, at: r.location, effectiveRange: nil) != nil
             var hasLayer = false, cardHere: String?
@@ -110,7 +115,13 @@ extension TextPageController {
         // 章题、篇题:只读不操作(翻页仍可三指轻扫)
         guard seg >= 0 else { return [] }
         var out: [UIAccessibilityCustomAction] = []
-        let whole = NSRange(location: local.location + tv.offset, length: local.length)
+        var whole = NSRange(location: local.location + tv.offset, length: local.length)
+        var scan = local
+        // 按步分开显示把一段断成几截(各截各是一个元素、各念各的):划线、批注与这一段里的注释、互指等动作仍作用在整段上(本栏看得见的各截)
+        if layout.stepStarts?.isSplit(seg: seg) == true, let o = layout.originalRange(seg: seg), NSIntersectionRange(o, whole).length > 0 {
+            let w = NSIntersectionRange(o, NSRange(location: tv.visible.location + tv.offset, length: tv.visible.length))
+            if w.length > 0 { whole = w; scan = NSRange(location: w.location - tv.offset, length: w.length) }
+        }
         if seg >= 0 {
             let segs = layout.chapter.segs
             if !(translationAll?() ?? false), segs.indices.contains(seg), !(segs[seg].t ?? "").isEmpty {
@@ -126,7 +137,7 @@ extension TextPageController {
             // 这一段里的注释词、划线、互指:各给一个动作
             var seenNotes = Set<String>(), seenHL = Set<String>(), seenX = Set<String>(), seenWho = Set<String>()
             let study = StudyStore.pack(layout.bookID)
-            tv.textStorage.enumerateAttributes(in: local) { attrs, r, _ in
+            tv.textStorage.enumerateAttributes(in: scan) { attrs, r, _ in
                 if let k = attrs[.deskNote] as? String, !seenNotes.contains(k), let n = layout.note(atCharacter: r.location + tv.offset) {
                     seenNotes.insert(k)
                     out.append(UIAccessibilityCustomAction(name: "注:\(n.k)") { [weak self] _ in self?.onNote?(n); return true })

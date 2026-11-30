@@ -272,6 +272,8 @@ struct StudyPack: Decodable {
         var from: Int         // 本章段下标
         var to: Int
         var lists: [StepList]?    // 这一步里的几组列举(五事、七计……)
+        /// 从 from 那一段中间起的步:这一步开头的几个字(该段原文子串,取第一次出现处);nil = 从段首起。见 StepStarts。
+        var k: String?
     }
     struct StepList: Decodable, Hashable { var title: String; var items: [StepItem] }
     struct StepItem: Decodable, Hashable { var k: String; var at: Loc }
@@ -360,16 +362,7 @@ struct StudyPack: Decodable {
     /// 一组列举锚在哪一段(摊开的入口排在这一段前):条目落点里最靠前的那一段。
     static func anchorSeg(_ l: StepList) -> Int? { l.items.compactMap(\.at.seg).min() }
     /// 一章里有列举的段:段下标 → 锚在这一段的各组列举(按骨架里的先后)。
-    func spreads(ch: Int) -> [Int: [StepList]] {
-        var out: [Int: [StepList]] = [:]
-        for s in skeleton(ch: ch)?.steps ?? [] {
-            for l in s.lists ?? [] where !l.items.isEmpty {
-                guard let seg = Self.anchorSeg(l) else { continue }
-                out[seg, default: []].append(l)
-            }
-        }
-        return out
-    }
+    func spreads(ch: Int) -> [Int: [StepList]] { spreadGroups(ch: ch).mapValues { $0.map(\.list) } }
     /// 一步的段旨:步自己有 gist 用它;没有的,列出它盖住的各段的段旨(marks[].gist)。
     func stepGists(ch: Int, _ s: Step) -> [String] {
         if let g = s.gist, !g.isEmpty { return [g] }
@@ -564,21 +557,23 @@ enum StudyStore {
 }
 
 /// 排版里 `.deskCard` 的值除了说明卡,还有几个入口(以「@」起头,卡键不会这样起):
-/// 「@skeleton:章」这一篇怎么走 ·「@spread:章:段」把这一段的列举摊开成表 ·「@fold:章:起:止」筛读时略掉的几段,点了展开这一处。
+/// 「@skeleton:章」这一篇怎么走 ·「@spread:章:段」把这一段的列举摊开成表(「@spread:章:段:步」从按步分开显示的步名行下进来,
+/// 表滚到这一步的第一组)·「@fold:章:起:止」筛读时略掉的几段,点了展开这一处。
 enum StudyEntry {
-    case skeleton(ch: Int), spread(ch: Int, seg: Int), fold(ch: Int, from: Int, to: Int)
+    case skeleton(ch: Int), spread(ch: Int, seg: Int, step: Int? = nil), fold(ch: Int, from: Int, to: Int)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
         if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
         else if p.count == 3, p[0] == "spread", let c = Int(p[1]), let s = Int(p[2]) { self = .spread(ch: c, seg: s) }
+        else if p.count == 4, p[0] == "spread", let c = Int(p[1]), let s = Int(p[2]), let i = Int(p[3]) { self = .spread(ch: c, seg: s, step: i) }
         else if p.count == 4, p[0] == "fold", let c = Int(p[1]), let a = Int(p[2]), let b = Int(p[3]) { self = .fold(ch: c, from: a, to: b) }
         else { return nil }
     }
     var raw: String {
         switch self {
         case .skeleton(let c): return "@skeleton:\(c)"
-        case .spread(let c, let s): return "@spread:\(c):\(s)"
+        case .spread(let c, let s, let i): return "@spread:\(c):\(s)" + (i.map { ":\($0)" } ?? "")
         case .fold(let c, let a, let b): return "@fold:\(c):\(a):\(b)"
         }
     }

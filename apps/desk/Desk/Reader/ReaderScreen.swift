@@ -201,8 +201,11 @@ struct ReaderScreen: View {
 
     /// 说明卡 / 汇读 / 第二目录的表单;点了一处:关表单、跳过去(记「回到原处」),从汇读来的进入顺着读。
     private func studyBrowser(_ r: StudyRoute) -> some View {
-        StudyBrowser(book: model.book, pack: model.pack, start: r, accent: theme.accentColor, startDetent: .medium,
-                     here: model.isEndPageSafe ? nil : StudyPack.Loc(ch: model.current.ch, seg: model.currentSeg), litHere: litLines) { loc, trail in
+        // 按步分开显示的章:「在读」那一步按页首的 (段, 偏移) 判;别的章照旧按页首段
+        let head = model.isEndPageSafe || model.pageSize == .zero ? nil : model.layout(model.current.ch).stepStarts.flatMap { _ in model.layout(model.current.ch).firstPos(page: model.current.page) }
+        return StudyBrowser(book: model.book, pack: model.pack, start: r, accent: theme.accentColor, startDetent: .medium,
+                     here: model.isEndPageSafe ? nil : StudyPack.Loc(ch: model.current.ch, seg: head?.seg ?? model.currentSeg), hereOff: head?.off ?? 0,
+                     litHere: litLines) { loc, trail in
             sheet = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { model.follow(loc, trail: trail) }
         }
@@ -411,7 +414,11 @@ struct ReaderScreen: View {
             else if let k = env["DESK_SET"], !k.isEmpty { sheet = .study(.set(k)) }      // 直接打开一组汇读
             else if let k = env["DESK_INDEX"], !k.isEmpty { sheet = .study(.index(k)) }  // 直接打开第二目录
             else if env["DESK_OPEN"] == "skeleton" { sheet = .study(.skeleton(model.current.ch)) }      // 这一篇怎么走(当前章)
-            else if let s = env["DESK_SPREAD"].flatMap(Int.init) { sheet = .study(.spread(model.current.ch, s)) }   // 当前章第 s 段的摊开表
+            else if let s = env["DESK_SPREAD"].flatMap(Int.init) { sheet = .study(.spread(model.current.ch, s, env["DESK_SPREAD_STEP"].flatMap(Int.init))) }   // 当前章第 s 段的摊开表(DESK_SPREAD_STEP=i 滚到第 i 步的第一组,同步名行下的摊开)
+            else if let i = env["DESK_STEP"].flatMap(Int.init), let st = StudyStore.pack(model.book.id)?.skeleton(ch: model.current.ch)?.steps[safe: i] {
+                // 等于在「这一篇怎么走」里点第 i 步(0 起):跳到这一步的起点,带 k 的落到那几个字并闪
+                model.follow(StudyPack.Loc(ch: model.current.ch, seg: st.from, k: (st.k ?? "").isEmpty ? nil : st.k))
+            }
             else if env["DESK_XREF"] == "1", let study = StudyStore.pack(model.book.id) {
                 // 弹出当前章第一条互指的预览条(先找出发处,再找被指处)
                 let ch = model.current.ch
@@ -587,7 +594,13 @@ struct ReaderScreen: View {
         let r = model.current
         guard r.page > 0, model.pageSize != .zero, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id),
               let steps = study.skeleton(ch: r.ch)?.steps else { return nil }
-        let first = model.layout(r.ch).firstSeg
+        let l = model.layout(r.ch)
+        // 按步分开显示的章:按页首的 (段, 偏移) 判(同一段里有几步);别的章照旧按页首段
+        if l.stepStarts != nil {
+            guard let i = l.stepIndex(page: r.page), steps.indices.contains(i) else { return nil }
+            return "第 \(i + 1) 步 · " + steps[i].title
+        }
+        let first = l.firstSeg
         guard first.indices.contains(r.page), let i = study.stepIndex(ch: r.ch, seg: first[r.page]) else { return nil }
         return "第 \(i + 1) 步 · " + steps[i].title
     }

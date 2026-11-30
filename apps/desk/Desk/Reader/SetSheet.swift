@@ -6,16 +6,16 @@ import SwiftUI
 
 /// 表单里的一层:说明卡 / 一组汇读 / 一张第二目录。
 enum StudyRoute: Hashable, Identifiable {
-    /// skeleton:这一篇怎么走(章号)· spread:某一段的列举摊开成表(章号、段下标)。
+    /// skeleton:这一篇怎么走(章号)· spread:某一段的列举摊开成表(章号、段下标、一打开滚到哪一步的第一组)。
     /// yao:周易爻位卡(章号即卦序、爻位 1…6)· gua:周易「卦画」表单(章号),见 GuaViews.swift。
-    case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int), yao(Int, Int), gua(Int)
+    case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int, Int? = nil), yao(Int, Int), gua(Int)
     var id: String {
         switch self {
         case .card(let c): return "c:" + c.id
         case .set(let k): return "s:" + k
         case .index(let k): return "i:" + k
         case .skeleton(let c): return "k:\(c)"
-        case .spread(let c, let g): return "p:\(c):\(g)"
+        case .spread(let c, let g, let i): return "p:\(c):\(g)" + (i.map { ":\($0)" } ?? "")
         case .yao(let c, let p): return "y:\(c):\(p)"
         case .gua(let c): return "g:\(c)"
         }
@@ -24,7 +24,7 @@ enum StudyRoute: Hashable, Identifiable {
     init?(_ e: StudyEntry) {
         switch e {
         case .skeleton(let c): self = .skeleton(c)
-        case .spread(let c, let g): self = .spread(c, g)
+        case .spread(let c, let g, let i): self = .spread(c, g, i)
         case .fold: return nil
         }
     }
@@ -118,6 +118,8 @@ struct StudyBrowser: View {
     let accent: Color
     /// 读者此刻在哪(阅读页里打开时有):「这一篇怎么走」标出当前那一步。
     var here: StudyPack.Loc?
+    /// 读者此刻所在处在那一段原文里的偏移(utf16;按步分开显示的章用来判「在读」那一步,别的章不用)。
+    var hereOff: Int = 0
     /// 周易「卦画」表单:当前这一页亮着的爻(阅读页里打开时有)。
     var litHere: Set<Int> = []
     var onJump: (StudyPack.Loc, ReaderModel.Trail?) -> Void
@@ -129,8 +131,8 @@ struct StudyBrowser: View {
 
     /// startDetent:手机上汇读 / 目录一打开停在哪一档(阅读页里半屏,书首页全屏)。
     init(book: BookInfo, pack: BookPack?, start: StudyRoute, accent: Color, startDetent: PresentationDetent = .large,
-         here: StudyPack.Loc? = nil, litHere: Set<Int> = [], onJump: @escaping (StudyPack.Loc, ReaderModel.Trail?) -> Void) {
-        self.book = book; self.pack = pack; self.accent = accent; self.here = here; self.litHere = litHere; self.onJump = onJump
+         here: StudyPack.Loc? = nil, hereOff: Int = 0, litHere: Set<Int> = [], onJump: @escaping (StudyPack.Loc, ReaderModel.Trail?) -> Void) {
+        self.book = book; self.pack = pack; self.accent = accent; self.here = here; self.hereOff = hereOff; self.litHere = litHere; self.onJump = onJump
         _stack = State(initialValue: [start])
         // iPad 的表单半档太矮:「这一篇怎么走」与摊开表一打开就给整张
         let skel: Bool = { switch start { case .skeleton, .spread: return true; default: return false } }()
@@ -180,11 +182,11 @@ struct StudyBrowser: View {
                                    jump: onJump)
                 case .skeleton(let ch):
                     StudySkeletonPage(book: book, pack: pack, study: study, ch: ch, accent: accent,
-                                      hereSeg: here?.ch == ch ? here?.seg : nil,
+                                      hereSeg: here?.ch == ch ? here?.seg : nil, hereOff: hereOff,
                                       openSpread: { seg, title in spreadFocus = title; push(.spread(ch, seg)) },
-                                      jump: { seg in onJump(StudyPack.Loc(ch: ch, seg: seg), nil) })
-                case .spread(let ch, let seg):
-                    StudySpreadPage(book: book, pack: pack, study: study, ch: ch, seg: seg, accent: accent, focus: spreadFocus,
+                                      jump: { st in onJump(StudyPack.Loc(ch: ch, seg: st.from, k: (st.k ?? "").isEmpty ? nil : st.k), nil) })
+                case .spread(let ch, let seg, let step):
+                    StudySpreadPage(book: book, pack: pack, study: study, ch: ch, seg: seg, accent: accent, focus: spreadFocus, focusStep: step,
                                     jump: { onJump($0, nil) })
                 case .yao(let ch, let pos):
                     YaoCardPage(book: book, pack: pack, study: study, ch: ch, pos: pos, accent: accent, measured: $measured,

@@ -56,5 +56,12 @@ final class AccessibilityAuditTests: XCTestCase {
     func testSunziSpread() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "sunzi", "DESK_CH": "11", "DESK_PATH": "", "DESK_SPREAD": "0"]), wait: "摊开成表 · 第 1 步 · 九地") }
     /// 列举接答(孙子:逐项显、会了 / 再来)
     func testQuizListRecall() throws { try audit(launch(["DESK_DEMO": "quiz", "DESK_BOOK": "sunzi", "DESK_QUIZ": "list-recall", "DESK_QUIZ_SEED": "5", "DESK_QUIZ_RESET": "1", "DESK_QUIZ_REVEAL": "-1"]), wait: nil) }
+    /// 鬼谷子捭阖按步分开显示(读法包换成仓库里的试验包 DeskUITests/Fixtures/guiguzi.stepk.study.json:五步、四处从段中间起):
+    /// 步名行并进后一段念、带「这一篇怎么走」「摊开成表」动作,断开后的几截各成元素。
+    /// 试验包的路径由本文件的 #filePath 推出(模拟器里的 App 读得到本机文件),经调试开关 DESK_STUDY 顶替随 App 带的读法包。
+    func testGuiguziStepSplit() throws {
+        let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/guiguzi.stepk.study.json").path
+        try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "guiguzi", "DESK_CH": "1", "DESK_PATH": "", "DESK_STUDY": fixture]), wait: "目录")
+    }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }
