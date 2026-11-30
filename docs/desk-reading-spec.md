@@ -354,6 +354,9 @@
   "xrefs": [ { "from": {"ch": 1, "seg": 5, "k": "邦畿千里，惟民所止"}, "to": {"book": "shijing", "ch": 30, "seg": 12, "k": "邦畿千里"}, "kind": "quote", "note": "引《商颂 · 玄鸟》" } ],
   // 闸:book 须是清单里有的书;那本书的章、段、k 照样回查。from 不许带 book(互指从本书出发)。
 
+  "backrefs": [ { "at": {"ch": 30, "seg": 12}, "from": {"book": "daxue", "ch": 1, "seg": 5, "k": "邦畿千里，惟民所止"}, "note": "…" } ],
+  // backrefs:反向的跨书互指,**机算**(build-study 扫所有书的 xrefs 得出),人写的真源里不许出现;被引的那一段靠它出「被引于《大学》」的记号
+
   // —— F 引书:说话人可以是一部书 ——
   "speakers": { "shi": { "name": "诗", "kind": "book", "book": "shijing" }, "shu": { "name": "书", "kind": "book" } },
   // kind: "book" 的说话人不进「只看一个人」;带 book 的,点了走这一处的跨书互指(xrefs 里 from 落在同一段、k 相交的那条),没有就只着色
