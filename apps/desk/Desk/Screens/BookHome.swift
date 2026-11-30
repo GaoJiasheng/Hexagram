@@ -102,36 +102,46 @@ struct DeskbookChapterRow: View {
     }
 }
 
-/// 总纲的一行(目录顶上的总览 / 脑图):图标、题名、一行小字、右边状态。
-private struct HubRow: View {
+/// 总纲的一张卡片(目录顶上的总览 / 脑图):图标与类名、题名、一行小字;正在读的那张描边加深。
+private struct HubTile: View {
     let icon: String
+    let kicker: String
     let title: String
-    let sub: String
-    var state: String? = nil
-    var done = false
+    let foot: String
     var current = false
+    var done = false
     let accent: Color
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(accent).frame(width: 38, alignment: .leading)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text).lineLimit(2)
-                Text(sub).font(.system(size: 12)).foregroundStyle(Ink.faint).lineLimit(1)
-                if current { Text("正在读").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: icon).font(.system(size: 13, weight: .semibold)).frame(width: 18, height: 18)
+                Text(kicker).font(.system(size: 12, weight: .bold)).kerning(1)
+                Spacer(minLength: 0)
+                if done {
+                    Image(systemName: "checkmark").font(.system(size: 9, weight: .heavy)).foregroundStyle(.white)
+                        .frame(width: 18, height: 18).background(accent, in: RoundedRectangle(cornerRadius: 5))
+                }
             }
-            Spacer(minLength: 6)
-            if done {
-                Image(systemName: "checkmark").font(.system(size: 10, weight: .heavy)).foregroundStyle(.white)
-                    .frame(width: 20, height: 20).background(accent, in: RoundedRectangle(cornerRadius: 5)).accessibilityLabel("读过")
-            } else if let state { Text(state).font(.system(size: 12)).foregroundStyle(Ink.faint) }
-            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+            .frame(height: 18)
+            .foregroundStyle(accent)
+            Text(title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text).lineLimit(2).multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 2)
+            Text(foot).font(.system(size: 12, weight: current ? .semibold : .regular)).foregroundStyle(current ? accent : Ink.faint).lineLimit(1).minimumScaleFactor(0.8)
         }
-        .contentShape(Rectangle())
+        .padding(14)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(accent.opacity(current ? 0.14 : 0.07), in: RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(accent.opacity(current ? 0.55 : 0.2), lineWidth: current ? 1.5 : 1))
+        .contentShape(RoundedRectangle(cornerRadius: 16))
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
     }
 }
 
-/// 书 / 文集的目录:书头(题图、进度、声明)→(观书式的书)总纲:总览、脑图 → 本篇小节 → 全书各章(按分部)。
+/// 书 / 文集的目录:书头(进度、声明)→ 全书各章(按分部)。
+/// 观书式的书:顶上「总纲」两张卡片(总览、脑图),下面「分章」;只列全书,不列正读这一篇的小节。
+/// 别的书 / 文集:正读这一篇的小节另起「本篇」一组。
 struct ArticleTOCSheet: View {
     let book: BookInfo
     let pack: BookPack
@@ -169,24 +179,30 @@ struct ArticleTOCSheet: View {
                     .padding(.vertical, 4)
                 }
                 if hub, q.isEmpty {
+                    // 总纲:总览与脑图各一张卡片并排,形状与下面的章行不同——全书这一层与各章不混在一个列表里
                     Section {
-                        if let o = pack.overview {
-                            let st = OverviewProgress(book, o)
-                            Button { pick(.chapter(0)) } label: {
-                                HubRow(icon: "text.book.closed", title: o.title, sub: "全书总览 · 约 \(st.minutes) 分钟",
-                                       state: st.started ? "读到 \(Int(st.fraction * 100))%" : nil, done: st.done, current: current == 0, accent: accent)
+                        HStack(alignment: .top, spacing: 12) {
+                            if let o = pack.overview {
+                                let st = OverviewProgress(book, o)
+                                Button { pick(.chapter(0)) } label: {
+                                    HubTile(icon: "text.book.closed", kicker: "全书总览", title: o.title,
+                                            foot: current == 0 ? "正在读" : st.done ? "读过" : st.started ? "读到 \(Int(st.fraction * 100))%" : "约 \(st.minutes) 分钟",
+                                            current: current == 0, done: st.done && current != 0, accent: accent)
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
-                            .listRowBackground(current == 0 ? accent.opacity(0.08) : nil)
-                            .id("c0")
-                            if current == 0 { sectionRows }
-                        }
-                        if let openMap, let t = MindMapStore.tree(book) {
-                            Button(action: openMap) {
-                                HubRow(icon: "point.3.connected.trianglepath.dotted", title: "思想脑图", sub: "\(t.branches) 条主线 · \(t.count) 个节点", accent: accent)
+                            if let openMap, let t = MindMapStore.tree(book) {
+                                Button(action: openMap) {
+                                    HubTile(icon: "point.3.connected.trianglepath.dotted", kicker: "思想脑图", title: "全书骨架一张图",
+                                            foot: "\(t.branches) 条主线 · \(t.count) 个节点", accent: accent)
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
+                        .fixedSize(horizontal: false, vertical: true)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                        .id("c0")
                     } header: {
                         TOCHeader(title: "总纲", note: "全书这一层,不是哪一\(book.unit)")
                     }
@@ -233,8 +249,6 @@ struct ArticleTOCSheet: View {
                                 .buttonStyle(.plain)
                                 .listRowBackground(c.no == current ? accent.opacity(0.08) : nil)
                                 .id("c\(c.no)")
-                                // 观书式的书:正读的这一章就地展开它的小节(目录是一棵树,不另起「本篇」一组把总纲与分章隔开)
-                                if hub && q.isEmpty && c.no == current { sectionRows }
                             }
                         } header: {
                             if hub && k == 0 && q.isEmpty {
@@ -247,36 +261,13 @@ struct ArticleTOCSheet: View {
                 }
             }
             .listStyle(.insetGrouped)
-            .onAppear { if hub && current > 2 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { proxy.scrollTo("c\(current)", anchor: .top) } } }
+            .onAppear { if hub && current > 2 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { proxy.scrollTo("c\(current)", anchor: .center) } } }
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: book.isCollection ? "篇名或作者" : "章号或篇名")
             .navigationTitle("目录").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("关闭") { dismiss() } } }
         }
         .presentationDetents([.large])
-    }
-}
-
-extension ArticleTOCSheet {
-    /// 正读的这一篇的小节(挂在它那一行下面,缩进一级)。
-    @ViewBuilder var sectionRows: some View {
-        if sections.count > 1 {
-            ForEach(sections, id: \.index) { s in
-                Button { pick(.section(s.index)) } label: {
-                    HStack(spacing: 10) {
-                        Rectangle().fill(s.index == currentSection ? book.theme.accentColor : Ink.line).frame(width: 2, height: 18)
-                        Text(s.title).font(Fonts.song(15)).foregroundStyle(s.index == currentSection ? book.theme.accentColor : Ink.soft).lineLimit(2)
-                        Spacer()
-                        if s.index == currentSection { Image(systemName: "bookmark.fill").font(.system(size: 12)).foregroundStyle(book.theme.accentColor).accessibilityLabel("读到这里") }
-                    }
-                    .padding(.leading, 50)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .listRowBackground(book.theme.accentColor.opacity(0.04))
-                .listRowSeparator(.hidden)
-            }
-        }
     }
 }
 
