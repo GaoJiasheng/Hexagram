@@ -19,7 +19,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { findPillars, isValidGanZhi, jiaziIndex, GAN, ZHI } from '../../src/features/shared/ganzhi/index.js'
+import { findPillars, isValidGanZhi, jiaziIndex, GAN, ZHI, monthGan, hourGan } from '../../src/features/shared/ganzhi/index.js'
 import { checkBase, gatherDaodu, BASE_SRC } from './check-desk-base.mjs'
 import { makeBookGetter } from './check-desk-study.mjs'
 import { DESK_BOOKS } from './books.mjs'
@@ -73,6 +73,11 @@ export function derivePillars(pack) {
           // 举例的列:四个干支前后紧挨着(只隔空格或顿号)还有别的干支,说明它只是一长串里的四个;或后面 4 字内有「皆」「是也」——泛举
           const edge = new RegExp(`${GZ}[\\s　、]?$`).test(t.slice(Math.max(0, m.index - 3), m.index)) || new RegExp(`^[\\s　、]?${GZ}`).test(t.slice(end, end + 3))
           const eg = edge || /^.{0,4}(皆|是也)/.test(t.slice(end, end + 6))
+          // 遁干自洽(主会话 2026-12-01 补):真排出来的四柱,月干必合五虎遁(年干定寅月之干)、时干必合五鼠遁(日干定子时之干);
+          // 随手并举的四个干支两条都对上的机会约二十五分之一。两条都合、又不是一长串里的四个,就认作命例——
+          // 《三命通会》里「如某某 乙亥、丙戌、辛丑、戊子」这类不带「命」「造」字样的例,靠它认回来。
+          const dun = monthGan(gzs[0][0], gzs[1][1]) === gzs[1][0] && hourGan(gzs[2][0], gzs[3][1]) === gzs[3][0]
+          if (dun && !edge && !dayun) item.kind = 'case'
           if (dayun) {
             item.kind = 'case'; item.dayun = dayun
             if (nextSeg) { item.dayunSeg = si + 1; skipNext.set(`${c.no}|${si + 1}`, item.dayunLen) } else skipUntil = end + item.dayunLen
