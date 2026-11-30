@@ -92,7 +92,13 @@ private struct Root: View {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 14)], spacing: 14) {
                         ForEach(Array(titles.enumerated()), id: \.offset) { i, t in
                             VStack(spacing: 6) {
+                                // DESK_COVER_IMG=<一张套色木刻封面图的路径>:看 print 排法(整图满版、书名在上)在各种书名长度下的样子
+                                if let f = ProcessInfo.processInfo.environment["DESK_COVER_IMG"], let img = UIImage(contentsOfFile: f) {
+                                    CoverView(title: t, line: "作者名", mark: "书", image: img, theme: themes[i % 3], style: .print)
+                                        .frame(width: 104, height: 156).clipShape(RoundedRectangle(cornerRadius: 10))
+                                } else {
                                 DefaultArt(title: t, theme: themes[i % 3], kind: .cover).frame(width: 104, height: 156).clipShape(RoundedRectangle(cornerRadius: 10))
+                                }
                                 Text("\(t.count) 字").font(.caption2).foregroundStyle(Ink.faint)
                             }
                         }

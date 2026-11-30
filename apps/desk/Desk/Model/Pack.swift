@@ -93,6 +93,7 @@ struct BookInfo: Codable, Identifiable, Hashable {
     var sourceLine: String?   // 内容从哪来,一句话
     var about: String?        // book.json 的 description
     var cover: String?        // 包内路径
+    var coverStyle: String?   // 封面的排法:print = 整图满版、书名在上(观书的套色木刻);没有 = 画在上、书名在下
     var banner: String?
     /// 思想脑图(书包根目录的 mindmap.json,导入时解成 mindmap.desk.json):节点数;nil = 这本书没有脑图
     var mindmapNodes: Int?

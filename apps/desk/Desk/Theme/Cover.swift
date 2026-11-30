@@ -9,6 +9,10 @@ struct CoverView: View {
     var mark: String = ""       // 门类印:一个字(易、道、儒……)
     let image: UIImage?
     let theme: BookTheme
+    /// 排法:classic 画在上半、书名在下(典籍的淡彩水墨);print 整图满版、书名排在上三分之一的纸白处(观书的套色木刻,
+    /// 书包 book.json 写了 coverStyle: "print" 才用——图是照这个排法画的,两样不能错配)。
+    var style: Style = .classic
+    enum Style { case classic, print }
 
     private static let paper = Color(red: 0.953, green: 0.902, blue: 0.816)
     private static let ink = Color(red: 0.165, green: 0.149, blue: 0.137)
@@ -34,7 +38,7 @@ struct CoverView: View {
             let small = w < 70
             let ls = lines
             let n = CGFloat(max(ls.map(\.count).max() ?? 1, 2))
-            let fs = ls.count == 1 ? min(w * 0.19, w * 0.80 / n) : min(w * 0.145, w * 0.80 / n)
+            let fs = ls.count == 1 ? min(w * (style == .print ? 0.175 : 0.19), w * 0.80 / n) : min(w * (style == .print ? 0.125 : 0.145), w * 0.80 / n)
             ZStack {
                 Self.paper
                 if let image {
@@ -72,10 +76,11 @@ struct CoverView: View {
                     }
                 }
                 .frame(width: w * 0.84)
-                // 有的插画往下画得深:字后面垫一圈纸色的晕,压在画上也读得清
-                .shadow(color: Self.paper, radius: w * 0.02)
-                .shadow(color: Self.paper.opacity(0.9), radius: w * 0.05)
-                .position(x: w / 2, y: h * (small ? 0.76 : ls.count > 1 ? 0.775 : 0.795))
+                // 有的插画往下画得深:字后面垫一圈纸色的晕,压在画上也读得清(print 的上三分之一本来就是纸白,晕收小)
+                .shadow(color: Self.paper, radius: w * (style == .print ? 0.012 : 0.02))
+                .shadow(color: Self.paper.opacity(style == .print ? 0.6 : 0.9), radius: w * (style == .print ? 0.03 : 0.05))
+                .position(x: w / 2, y: style == .print ? h * (small ? 0.17 : ls.count > 1 ? 0.2 : 0.17)
+                                                       : h * (small ? 0.76 : ls.count > 1 ? 0.775 : 0.795))
                 if !small {
                     Rectangle().stroke(Self.ink.opacity(0.16), lineWidth: max(0.5, w / 240)).padding(w * 0.04)
                 }
@@ -98,7 +103,7 @@ struct BookCover: View {
     let book: BookInfo
     var body: some View {
         CoverView(title: book.title, line: Self.line(book), mark: String((book.category ?? "").prefix(1)),
-                  image: ArtStore.shared.image(book, .cover), theme: book.theme)
+                  image: ArtStore.shared.image(book, .cover), theme: book.theme, style: book.coverStyle == "print" ? .print : .classic)
     }
     static func line(_ b: BookInfo) -> String {
         if let a = b.authors, !a.isEmpty { return a.prefix(2).joined(separator: " ") }
