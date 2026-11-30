@@ -605,6 +605,8 @@
 4. **命例、前置条**(纯脚本,不用模型)。
 5. **带读十课**(Codex 依站内学堂改写成卡与原文交替的序列)。
 6. 每一步的产物主会话抽读;红线照观数组的「研习不断命」:只讲书里怎么说、为什么这么说,不为之背书、不教人套用。
+7. **Claude 代理跑法**(Codex 额度不够、owner 明确放行时;与 Codex 共用备料与过闸,产物落同一处):`concepts-claude.mjs <组> prep`(备输入 + 指令 + `claude/args.json`)→ Workflow 跑 `scripts/desk/concepts-wf.js`(每张卡 Sonnet 起草 → Opus 核查,多则用 `from` / `to` 分段串行)→ `concepts-claude.mjs <组> collect`(过闸收进 `cards/out/`,`verify-state` 记 `by: claude`)→ 照旧 `concepts-apply.mjs <组>`。
+8. 代理写完用 `concepts-claude.mjs <组> check --unit <id> --stage draft|verify` 自查(只检查、不落库);核后项数不足起草稿 6 成的,收卡时记 `restored` 并改用起草稿,与 Codex 同一条规则。
 
 ### 6.6 拆单
 

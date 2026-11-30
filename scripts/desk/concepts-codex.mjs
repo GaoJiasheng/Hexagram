@@ -31,20 +31,19 @@ const opt = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i
 const FORCE = argv.includes('--force'), VERIFY = argv.includes('--verify'), MERGE = argv.includes('--merge')
 const CONC = Number(opt('concurrency', 3))
 const UNITS = opt('units', '') ? opt('units', '').split(',') : null
-const [key, stageArg] = pos
+const IS_MAIN = !!process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)
+let key = IS_MAIN ? pos[0] : undefined
+const stageArg = IS_MAIN ? pos[1] : undefined
 const STAGE = stageArg === 'allusions' ? 'table' : stageArg
-if (!key || !['table', 'cards'].includes(STAGE)) { console.error('用法:node scripts/desk/concepts-codex.mjs <批次> <table|cards|allusions> [--concurrency N] [--units …] [--force] [--verify] [--merge]'); process.exit(1) }
-const batch = batchOf(key)
-const WORK = workDir(key)
-const KIND = batch.kind
-const SLICE = KIND === 'concept' ? 120 : 80
+if (IS_MAIN && (!key || !['table', 'cards'].includes(STAGE))) { console.error('用法:node scripts/desk/concepts-codex.mjs <批次> <table|cards|allusions> [--concurrency N] [--units …] [--force] [--verify] [--merge]'); process.exit(1) }
+// 批次相关的状态:直接运行时按命令行定;被 import 时由 setBatch(组) 设(concepts-claude.mjs 用)
+let batch = null, WORK = '', KIND = '', SLICE = 0, bookList = [], bookNames = '', words = [], daoduCache
+let RED = '', BASE_PREAMBLE = '', TABLE_TEXT = '', MERGE_TEXT = '', ATABLE_TEXT = '', AMERGE_TEXT = '', STORY_TEXT = ''
+export let CARD_TEXT = '', VERIFY_TEXT = ''
+let cardsDir = '', vstateFile = '', vstate = {}
 const STOP_AFTER = 3
-const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
-const writeJson = (f, j) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(j, null, 2) + '\n') }
-const bookList = chronological(batch.books).map((id) => ({ id, title: titleOf(id) }))
-const bookNames = bookList.map((b) => `${b.id}《${b.title}》`).join('、')
-const words = WORDS[WORDS_OF_GROUP[batch.group]] || []
-
+export const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
+export const writeJson = (f, j) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(j, null, 2) + '\n') }
 // ───────────────────────── 指令 ─────────────────────────
 const COMMON = `
 通则:
@@ -52,14 +51,27 @@ const COMMON = `
 - 全部一次写完整,不要只写一部分就停;最后一句话只说明写了多少条。
 - 简体中文、全角标点、平实;字数照各字段的上限(写完数一下)。
 - 写完自查一遍(可以用一小段脚本):out.json 是否合法 JSON、各字段字数是否合规。`
-const RED = batch.group === 'mingli'
+export function setBatch(k, work) {   // work:可选,改用别的工作目录(单测用)
+  key = k
+  batch = batchOf(key)
+  WORK = work || workDir(key)
+  KIND = batch.kind
+  SLICE = KIND === 'concept' ? 120 : 80
+  bookList = chronological(batch.books).map((id) => ({ id, title: titleOf(id) }))
+  bookNames = bookList.map((b) => `${b.id}《${b.title}》`).join('、')
+  words = WORDS[WORDS_OF_GROUP[batch.group]] || []
+  daoduCache = undefined
+  cardsDir = path.join(WORK, 'cards')
+  vstateFile = path.join(cardsDir, 'verify-state.json')
+  vstate = fs.existsSync(vstateFile) ? readJson(vstateFile) : {}
+RED = batch.group === 'mingli'
   ? '命理只讲书里怎么说、为什么这么说,不说吉凶应验、不替命主下断语。'
   : batch.group === 'zhongyi' ? '中医只讲字义、医史与原书结构,不述功效、用法、用量,不下疗效断语。'
   : batch.key === 'dao' ? '内丹只列出处与隐语所指,不演工法。'
   : batch.group === 'fo' ? '佛名相各经分歧并陈不裁断,不劝信。' : '各家不一处并陈不裁断。'
-const BASE_PREAMBLE = `你在给古籍学习 App 整理《${bookList.map((b) => b.title).join('》《')}》这一组书的概念卡。读者是成年的自学者,读原文时卡在不懂的术语上。`
+BASE_PREAMBLE = `你在给古籍学习 App 整理《${bookList.map((b) => b.title).join('》《')}》这一组书的概念卡。读者是成年的自学者,读原文时卡在不懂的术语上。`
 
-const TABLE_TEXT = `${BASE_PREAMBLE}现在是第一步:把一批高频词并成「概念表」。
+TABLE_TEXT = `${BASE_PREAMBLE}现在是第一步:把一批高频词并成「概念表」。
 
 输入 in.json:terms——一批词,每个词是这组书详注里被注过的词(k),带总次数 total、各书次数 byBook、几条现有的注(samples:d 释义、x 展开)。书:${bookNames}。
 
@@ -72,7 +84,7 @@ out.json:{"candidates":[{"id":"…","name":"…","aliases":["…"],"tier":"basic
 - why:≤ 40 字,说明为什么立这个概念(如「出现 111 次,贯穿八本」)。
 ${RED}${COMMON}`
 
-const MERGE_TEXT = `${BASE_PREAMBLE}现在是合并一步:in.json 里 slices 是几片分别归并出来的候选概念(格式同 candidates),各片之间可能把同一个概念立了两遍、前置只能指本片里的概念。
+MERGE_TEXT = `${BASE_PREAMBLE}现在是合并一步:in.json 里 slices 是几片分别归并出来的候选概念(格式同 candidates),各片之间可能把同一个概念立了两遍、前置只能指本片里的概念。
 
 任务:把它们并成**一张**概念表:
 - 去重:同一个概念立了几遍就并成一条(别称取并集,tier 取更合理的那个);
@@ -82,7 +94,7 @@ const MERGE_TEXT = `${BASE_PREAMBLE}现在是合并一步:in.json 里 slices 是
 out.json:{"concepts":[{"id":"…","name":"…","aliases":["…"],"tier":"basic|concept","needs":["…"],"why":"…"}]}
 ${RED}${COMMON}`
 
-const CARD_TEXT = `${BASE_PREAMBLE}现在写一个概念的卡:in.json 里 concept 是这个概念的条目(id、name、aliases、tier、needs、why;有 also 的,那是这个总名底下的各个分名),needsNames 是它的前置的名字。
+CARD_TEXT = `${BASE_PREAMBLE}现在写一个概念的卡:in.json 里 concept 是这个概念的条目(id、name、aliases、tier、needs、why;有 also 的,那是这个总名底下的各个分名),needsNames 是它的前置的名字。
 
 **卡是写给没学过这门学问的读者看的**:他在原文里碰到这个词、不懂,点开这张卡。所以——
 - brief 与 body 第一段先用平常话把这个词讲明白:它是什么、拿什么定出来、和前置概念是什么关系。**第一段不引书,直接讲**;tier 为 basic 的卡尤其如此(比如「十神」:以日干为「我」,别的干与我同类、我生、我克、克我、生我,各分阴阳,得十个名目)。
@@ -111,7 +123,7 @@ out.json 是一张卡(只写下面这些键;id / name / aliases / tier / needs �
 - eg 的落点须是一个具体的例(命例 / 例句),指到段,k 可省。
 - 每条落点的 book 用 in.json 里的书 id。${COMMON}`
 
-const VERIFY_TEXT = `${BASE_PREAMBLE}现在是核查:out.json 是别人起草的一张概念卡,in.json 是起草时的依据(条目、passages、notes、sentences)。请逐条核对,**就地改 out.json**:
+VERIFY_TEXT = `${BASE_PREAMBLE}现在是核查:out.json 是别人起草的一张概念卡,in.json 是起草时的依据(条目、passages、notes、sentences)。请逐条核对,**就地改 out.json**:
 - 每条落点的 book / ch / seg 是否在 passages(或 notes)里,k 是否是那一段 o 的精确子串;
 - 「书里怎么说」的每个说法能否由那一段原文、notes 或 sentences 支撑——支撑不了的(凭记忆写的、说过头的、in.json 之外的书与事)改正或删掉,**不要新添 in.json 之外的内容**;
 - 通则(定名与规律)讲得对不对:能写成 calc 的是否写了、calc 是否讲的是这个概念本身;你确定讲错的改正,拿不准的删掉;
@@ -121,7 +133,7 @@ const VERIFY_TEXT = `${BASE_PREAMBLE}现在是核查:out.json 是别人起草的
 - 字数是否超限。
 格式不变;只写 brief / body / rules / eg / cites / schools / origin / calc / widget 这些键。最后一句话说明改了几处。${RED}${COMMON}`
 
-const ATABLE_TEXT = `你在给古籍学习 App 整理「典故表」。读者是成年的自学者,读诗词文章时想知道一个典故是什么、出在哪里。
+ATABLE_TEXT = `你在给古籍学习 App 整理「典故表」。读者是成年的自学者,读诗词文章时想知道一个典故是什么、出在哪里。
 
 输入 in.json:notes——一批详注(n 是编号,book / ch / seg / k 是它在哪本书哪一处注了哪个词,d 释义,x 展开),它们的 x 里讲到了出典。书:${bookNames}。
 
@@ -130,15 +142,17 @@ const ATABLE_TEXT = `你在给古籍学习 App 整理「典故表」。读者是
 依据只有 in.json 里的注;出处书名取注里写明的;注里没讲出典出处的不要立。不要把一般的词义解释当典故。
 out.json:{"allusions":[…]}${COMMON}`
 
-const AMERGE_TEXT = `你在给古籍学习 App 整理「典故表」:in.json 里 slices 是几片分别归并出来的典故(格式见各条:name / work / piece / phrase / notes〔注编号〕),各片之间可能把同一个典故立了两遍。
+AMERGE_TEXT = `你在给古籍学习 App 整理「典故表」:in.json 里 slices 是几片分别归并出来的典故(格式见各条:name / work / piece / phrase / notes〔注编号〕),各片之间可能把同一个典故立了两遍。
 把它们并成一张:同一典故并成一条(notes 取并集;work、piece、phrase 取注里写明的那个,拿不准就留空,绝不凭记忆补原文);名字不相撞;不添新典故。
 out.json:{"allusions":[{"id":"x1","name":"…","work":"…","piece":"…","phrase":"…","notes":[…]}]}${COMMON}`
 
-const STORY_TEXT = `你在给古籍学习 App 的一个典故写说明。读者是成年的自学者,读诗词文章时遇到这个典故,想知道它讲的是什么。
+STORY_TEXT = `你在给古籍学习 App 的一个典故写说明。读者是成年的自学者,读诗词文章时遇到这个典故,想知道它讲的是什么。
 
 in.json:allusion(典故名 name、出处 from)、notes(书里讲到它的几条详注:book / ch / seg / k / d / x / o)。你的依据**只有这些详注**:典故讲的是什么事,只写注里已经写到的,不补细节、不凭记忆添情节、不加引号引原文。
 out.json:{"story":["2–3 段,每段 ≤ ${LIMITS.story} 字:这个典故说的是什么、出自哪、后来诗文里常用它来指什么(若注里写到)"]}
 不作人生启示、不作评价。${COMMON}`
+}
+if (IS_MAIN) setBatch(key)
 
 // ───────────────────────── 表的校验 ─────────────────────────
 /** 概念候选的整理:id / name / 别称 / 前置 / 环。返回 { list, log }。 */
@@ -317,7 +331,7 @@ async function tableAllusion() {
 }
 
 // ───────────────────────── cards ─────────────────────────
-const daoduText = () => (daoduText.v ??= gatherDaodu(batch.group, batch.books))
+export const daoduText = () => (daoduCache ??= gatherDaodu(batch.group, batch.books))
 function sentencesWith(terms, max = 8) {
   const out = []
   for (const s of daoduText().split(/(?<=[。!?!?\n])/)) {
@@ -379,7 +393,7 @@ function gatherNotes(terms, max = 8) {
 }
 
 /** 概念卡的整理:用闸(checkBase)跑一遍,按报错的路径把不合的字段 / 条目剔掉。返回 { card, why } 或 { fail }。 */
-function sanitizeCard(raw, entry, input, table) {
+export function sanitizeCard(raw, entry, input, table) {
   const why = {}
   const bump = (r) => { why[r] = (why[r] || 0) + 1 }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { fail: '不是对象' }
@@ -413,7 +427,7 @@ function sanitizeCard(raw, entry, input, table) {
     if (!card.origin.quotes?.length) { delete card.origin; bump('origin 没有可用 quotes,整个省掉') }
   }
   for (let pass = 0; pass < 5; pass++) {
-    const { errors } = checkBase({ group: batch.key, v: 1, books: batch.books, concepts: { [entry.id]: card, ...stubs } }, { books: getBook, daodu: daoduText, words: opts2.words })
+    const { errors } = checkBase({ group: batch.key, v: 1, books: batch.books, concepts: { [entry.id]: card, ...stubs } }, { books: getBook, daodu: daoduText, words })
     const mine = errors.filter((e) => e.includes(`concepts.${entry.id}`))
     if (!mine.length) return { card, why }
     const drop = {}   // field → Set(idx)
@@ -446,11 +460,10 @@ function sanitizeCard(raw, entry, input, table) {
   }
   return { fail: '剔了五遍闸仍不过' }
 }
-const opts2 = { words }
 /** 写进 out/ 的只有 Codex 写的那些键;name / aliases / tier / needs 由 table.json 管。 */
-const slim = (c) => { const { name, aliases, tier, needs, ...rest } = c; return rest }
+export const slim = (c) => { const { name, aliases, tier, needs, ...rest } = c; return rest }
 
-function buildCardInput(entry, table) {
+export function buildCardInput(entry, table) {
   const terms = [entry.name, ...(entry.aliases || [])]
   const matchTerms = terms.filter((t) => len(t) >= 2).length ? terms.filter((t) => len(t) >= 2) : terms
   const noteKs = new Set(terms)
@@ -468,11 +481,8 @@ function buildCardInput(entry, table) {
     limits: LIMITS,
   }
 }
-const cardsDir = path.join(WORK, 'cards')
-const vstateFile = path.join(cardsDir, 'verify-state.json')
-const vstate = fs.existsSync(vstateFile) ? readJson(vstateFile) : {}
 const saveState = () => writeJson(vstateFile, vstate)
-const weight = (c) => ['body', 'rules', 'cites', 'schools', 'calc'].reduce((a, k) => a + (Array.isArray(c[k]) ? c[k].length : 0), 0) + (c.eg ? 1 : 0) + (c.origin ? 1 : 0)
+export const weight = (c) => ['body', 'rules', 'cites', 'schools', 'calc'].reduce((a, k) => a + (Array.isArray(c[k]) ? c[k].length : 0), 0) + (c.eg ? 1 : 0) + (c.origin ? 1 : 0)
 
 async function cardsConcept() {
   const tf = path.join(WORK, 'table.json')
@@ -582,7 +592,7 @@ async function verifyStory(id, a, inFile, outFile, failed) {
 }
 
 // ———— 入口(被 import 时不跑,单测用 sanitizeTable)————
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (IS_MAIN) {
   fs.mkdirSync(WORK, { recursive: true })
   if (STAGE === 'table') await (KIND === 'concept' ? tableConcept() : tableAllusion())
   else await (KIND === 'concept' ? cardsConcept() : cardsAllusion())
