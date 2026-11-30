@@ -383,6 +383,13 @@ function sanitizeCard(raw, entry, input, table) {
   const why = {}
   const bump = (r) => { why[r] = (why[r] || 0) + 1 }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { fail: '不是对象' }
+  // 引号一律用直角引号(站内的写法);只动我方写的字,落点的 k 与 origin.quotes 是原文子串、不动
+  const q = (t) => typeof t === 'string' ? t.replace(/\u201C/g, '\u300C').replace(/\u201D/g, '\u300D').replace(/\u2018/g, '\u300E').replace(/\u2019/g, '\u300F') : t
+  if (typeof raw.brief === 'string') raw.brief = q(raw.brief)
+  if (Array.isArray(raw.body)) raw.body = raw.body.map(q)
+  for (const f of ['rules', 'cites', 'schools']) if (Array.isArray(raw[f])) for (const r of raw[f]) if (r && typeof r === 'object') { r.note = q(r.note); if (r.name) r.name = q(r.name) }
+  if (raw.eg && typeof raw.eg === 'object' && !Array.isArray(raw.eg)) raw.eg.note = q(raw.eg.note)
+  if (raw.origin && typeof raw.origin === 'object') raw.origin.text = q(raw.origin.text)
   const meta = /现有详注|配套说明|所引文字|所引各书|in\.json|该段|本段|此段/.exec(JSON.stringify([raw.brief, raw.body, raw.origin?.text, (raw.rules || []).map?.((r) => r?.note), (raw.schools || []).map?.((r) => r?.note), (raw.cites || []).map?.((r) => r?.note)]))
   if (meta) return { fail: `有指着材料说话的词「${meta[0]}」(卡是写给读者的,指原文请说书名)` }
   const card = { name: entry.name, ...(entry.aliases?.length ? { aliases: entry.aliases } : {}), tier: entry.tier }
