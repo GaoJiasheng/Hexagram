@@ -368,7 +368,7 @@ struct BookHomeScreen: View {
                 .accessibilityHidden(true)
             HStack(alignment: .bottom, spacing: 16) {
                 if book.cover != nil {
-                    BookArt(book: book, kind: .cover).frame(width: 86, height: 129).clipShape(RoundedRectangle(cornerRadius: 10))
+                    BookCover(book: book).frame(width: 86, height: 129).clipShape(RoundedRectangle(cornerRadius: 6))
                         .shadow(color: .black.opacity(0.18), radius: 10, y: 5)
                         .accessibilityHidden(true)
                 }

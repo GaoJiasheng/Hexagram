@@ -68,6 +68,21 @@ private struct Root: View {
                 // DESK_OPEN=mindmap DESK_BOOK=g-xxx:直接进脑图(DESK_MAP_CH=n 聚焦第 n 章;DESK_MAP_LEVEL / DESK_MAP_NODE / DESK_MAP_Q / DESK_MAP_WALK 见 MindMapModel)
                 MindMapScreen(book: b, focusChapter: Int(env("DESK_MAP_CH", "")))
             }
+            else if demo == "gallery" {
+                // 整体封面样张:清单里的书(加已导入的书包)从第 DESK_FROM 本起排一屏,看书名、署名、门类印放不放得下
+                let from = Int(env("DESK_FROM", "0")) ?? 0
+                ScrollView {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: Double(env("DESK_W", "104")) ?? 104), spacing: 14)], spacing: 16) {
+                        ForEach(Array(Library.shared.allBooks.dropFirst(from).prefix(60))) { b in
+                            Color.clear.aspectRatio(2.0 / 3.0, contentMode: .fit).overlay(BookCover(book: b))
+                                .clipShape(RoundedRectangle(cornerRadius: 5))
+                                .shadow(color: .black.opacity(0.25), radius: 6, y: 3)
+                        }
+                    }
+                    .padding(20)
+                }
+                .background(Ink.paper.ignoresSafeArea())
+            }
             else if demo == "covers" {
                 // 默认封面样张:书名一到十个字,看题签放不放得下
                 let titles = ["易", "论语", "道德经", "宋词三百首", "唐诗三百首", "黄帝内经·素问", "战国策(选)", "古文观止七十篇", "颜氏家训与近思录", "一部十个字的很长的书名"]

@@ -1,0 +1,108 @@
+import SwiftUI
+
+/// 整体封面(宽高 2:3)。插画只画在上半,下半留着纸白——那是留给书名的。这里把书名、署名、门类印补上去,
+/// 再加一圈细框和一道书脊的暗影,成一张完整的封面。封面总是纸色(不随深浅色变),像一本真的书。
+/// 没有插画的书:纸底上一个淡淡的大字。很小的缩略图(宽不到 70)只留书名。
+struct CoverView: View {
+    let title: String
+    var line: String = ""       // 署名一行:撰人 / 作者
+    var mark: String = ""       // 门类印:一个字(易、道、儒……)
+    let image: UIImage?
+    let theme: BookTheme
+
+    private static let paper = Color(red: 0.953, green: 0.902, blue: 0.816)
+    private static let ink = Color(red: 0.165, green: 0.149, blue: 0.137)
+    private static let soft = Color(red: 0.40, green: 0.365, blue: 0.33)
+    private static let seal = Color(red: 0.78, green: 0.28, blue: 0.19)
+
+    /// 书名分行:去掉括注;有间隔号就在那里分;七个字起对半分两行。
+    private var lines: [String] {
+        var t = title
+        if let i = t.firstIndex(where: { "（(".contains($0) }) { t = String(t[..<i]) }
+        t = t.trimmingCharacters(in: .whitespaces)
+        let parts = t.split(whereSeparator: { "·・".contains($0) }).map { String($0).trimmingCharacters(in: .whitespaces) }
+        if parts.count == 2, parts.allSatisfy({ !$0.isEmpty && $0.count <= 8 }) { return parts }
+        let cs = Array(t)
+        if cs.count <= 6 { return [t] }
+        let half = (cs.count + 1) / 2
+        return [String(cs[..<half]), String(cs[half...])]
+    }
+
+    var body: some View {
+        GeometryReader { g in
+            let w = g.size.width, h = g.size.height
+            let small = w < 70
+            let ls = lines
+            let n = CGFloat(max(ls.map(\.count).max() ?? 1, 2))
+            let fs = ls.count == 1 ? min(w * 0.19, w * 0.80 / n) : min(w * 0.145, w * 0.80 / n)
+            ZStack {
+                Self.paper
+                if let image {
+                    Image(uiImage: image).resizable().scaledToFill().frame(width: w, height: h).clipped()
+                } else {
+                    // 没有插画:上半一抹主题色的淡晕,当中一个大字
+                    LinearGradient(colors: [theme.accentColor.opacity(0.16), theme.accentColor.opacity(0)], startPoint: .top, endPoint: .center)
+                    Text(String(ls.first?.prefix(1) ?? ""))
+                        .font(Fonts.song(w * 0.56, bold: true)).foregroundStyle(theme.accentColor.opacity(0.2))
+                        .position(x: w / 2, y: h * 0.3)
+                }
+                VStack(spacing: w * 0.04) {
+                    VStack(spacing: fs * 0.12) {
+                        ForEach(ls, id: \.self) { l in
+                            Text(l).font(Fonts.song(fs, bold: true)).kerning(ls.count == 1 && l.count <= 3 ? fs * 0.22 : fs * 0.06)
+                                .lineLimit(1).minimumScaleFactor(0.5)
+                        }
+                    }
+                    .foregroundStyle(Self.ink)
+                    if !small {
+                        Rectangle().fill(theme.accentColor.opacity(0.75)).frame(width: w * 0.12, height: max(1, w / 130))
+                        // 门类印与署名排成一行
+                        HStack(spacing: w * 0.03) {
+                            if !mark.isEmpty {
+                                let side = w * 0.092
+                                Text(mark).font(Fonts.song(side * 0.7, bold: true)).foregroundStyle(.white)
+                                    .frame(width: side, height: side)
+                                    .background(Self.seal, in: RoundedRectangle(cornerRadius: side * 0.16))
+                            }
+                            if !line.isEmpty {
+                                Text(line).font(.system(size: max(7, w * 0.058), weight: .medium)).kerning(w * 0.008)
+                                    .foregroundStyle(Self.soft).lineLimit(1).minimumScaleFactor(0.6)
+                            }
+                        }
+                    }
+                }
+                .frame(width: w * 0.84)
+                // 有的插画往下画得深:字后面垫一圈纸色的晕,压在画上也读得清
+                .shadow(color: Self.paper, radius: w * 0.02)
+                .shadow(color: Self.paper.opacity(0.9), radius: w * 0.05)
+                .position(x: w / 2, y: h * (small ? 0.76 : ls.count > 1 ? 0.775 : 0.795))
+                if !small {
+                    Rectangle().stroke(Self.ink.opacity(0.16), lineWidth: max(0.5, w / 240)).padding(w * 0.04)
+                }
+                // 书脊:左边一道暗影、一条亮线
+                HStack(spacing: 0) {
+                    LinearGradient(colors: [.black.opacity(0.16), .black.opacity(0.02), .clear], startPoint: .leading, endPoint: .trailing).frame(width: w * 0.07)
+                    Spacer(minLength: 0)
+                }
+                Rectangle().fill(.white.opacity(0.35)).frame(width: max(0.5, w / 260)).position(x: w * 0.075, y: h / 2)
+            }
+            .frame(width: w, height: h)
+            .clipped()
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// 一本书的封面:官方典籍署撰人(太长就只写时代)、门类印取门类的头一个字;书包署作者。
+struct BookCover: View {
+    let book: BookInfo
+    var body: some View {
+        CoverView(title: book.title, line: Self.line(book), mark: String((book.category ?? "").prefix(1)),
+                  image: ArtStore.shared.image(book, .cover), theme: book.theme)
+    }
+    static func line(_ b: BookInfo) -> String {
+        if let a = b.authors, !a.isEmpty { return a.prefix(2).joined(separator: " ") }
+        if b.origin != nil { return "" }
+        return b.attribution.count <= 11 ? b.attribution : b.era
+    }
+}

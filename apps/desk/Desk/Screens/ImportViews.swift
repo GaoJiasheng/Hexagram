@@ -258,15 +258,9 @@ struct ImportCard: View {
         let accent = b.theme.accentColor
         return VStack(alignment: .leading, spacing: 18) {
             HStack(alignment: .top, spacing: 16) {
-                Group {
-                    if let d = p.cover, let img = UIImage(data: d) {
-                        Image(uiImage: img).resizable().scaledToFill()
-                    } else {
-                        LinearGradient(colors: [accent, b.theme.accent2Color.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                            .overlay(Text(String(b.title.prefix(1))).font(Fonts.song(30, bold: true)).foregroundStyle(.white))
-                    }
-                }
-                .frame(width: 96, height: 144).clipShape(RoundedRectangle(cornerRadius: 10))
+                CoverView(title: b.title, line: BookCover.line(b), mark: String((b.category ?? "").prefix(1)),
+                          image: p.cover.flatMap { UIImage(data: $0) }, theme: b.theme)
+                .frame(width: 96, height: 144).clipShape(RoundedRectangle(cornerRadius: 6))
                 .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
                 .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 6) {

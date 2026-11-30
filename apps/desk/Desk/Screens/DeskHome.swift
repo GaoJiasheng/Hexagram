@@ -453,11 +453,12 @@ struct BookCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Group {
+                // 整张封面(2:3):书名印在封面上,下面只留进度
                 if flexible {
-                    Color.clear.aspectRatio(1, contentMode: .fit)
-                        .overlay(BookArt(book: book, kind: .cover)).clipped()
+                    Color.clear.aspectRatio(2.0 / 3.0, contentMode: .fit)
+                        .overlay(BookCover(book: book)).clipped()
                 } else {
-                    BookArt(book: book, kind: .cover).frame(width: 150, height: 150).clipped()
+                    BookCover(book: book).frame(width: 150, height: 225).clipped()
                 }
             }
             .overlay(alignment: .topLeading) {
@@ -476,7 +477,6 @@ struct BookCard: View {
                 }
             }
             VStack(alignment: .leading, spacing: 6) {
-                Text(book.title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
                 ProgressView(value: Double(learned), total: Double(max(total, 1))).tint(book.theme.accentColor)
                 Text(caption).font(.system(size: 11)).foregroundStyle(Ink.soft).lineLimit(1)
             }

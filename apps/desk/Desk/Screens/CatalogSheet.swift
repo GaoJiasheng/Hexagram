@@ -209,15 +209,9 @@ struct CatalogSheet: View {
     // MARK: 行
 
     private func thumb(_ img: UIImage?, title: String, theme: BookTheme) -> some View {
-        Group {
-            if let img { Image(uiImage: img).resizable().scaledToFill() }
-            else {
-                RoundedRectangle(cornerRadius: 10).fill(theme.accentColor.gradient)
-                    .overlay(Text(String(title.prefix(1))).font(Fonts.song(22, bold: true)).foregroundStyle(.white))
-            }
-        }
-        .frame(width: 44, height: 58).clipShape(RoundedRectangle(cornerRadius: 10))
-        .accessibilityHidden(true)
+        CoverView(title: title, image: img, theme: theme)
+            .frame(width: 48, height: 72).clipShape(RoundedRectangle(cornerRadius: 4))
+            .shadow(color: .black.opacity(0.12), radius: 3, y: 1.5)
     }
 
     private func officialRow(_ b: BookInfo) -> some View {
