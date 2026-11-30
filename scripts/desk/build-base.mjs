@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+// 观象 · 书桌 —— 组包构建(docs/desk-reading-spec.md §6.4b)。
+//   node scripts/desk/build-base.mjs [组…]      读真源 scripts/authored/desk-base/<组>.json → 过闸(check-desk-base.mjs)→ 写
+//                                                 scripts/.cache/desk-base/<组>.base.json
+//   另按组包的 books 出两样机算的东西(同目录):
+//     <书id>.needs.json   { book, chapters: { "<章号>": ["概念 id", …] } }
+//                          每章前置条:该章正文(segs[].o)里出现了哪些概念的 name / aliases(长度 ≥ 2 的才算,单字别称太杂不匹配),
+//                          按前置图的深度(没有前置 = 0,否则 1 + 前置里最深者)从浅到深排,同深度出现多的在前,取至多六个。
+//     <书id>.pillars.json { book, items: [{ ch, seg, at, raw, pillars:[年,月,日,时], kind: 'case'|'generic', dayun?: […] }] }
+//                          仅命理组。四柱 = 连续四个合法干支(引擎 findPillars:至多一个分隔符、阴阳须相配)。分「命例 / 泛举」:
+//                            泛举:四个干支恰是六十甲子里连着的四位(「甲子乙丑丙寅丁卯」那种排列);
+//                            命例:后面紧跟大运;或(不是一长串干支里的四个,后面 4 字内没有「皆」「是也」,且满足其一:前后各 12 字内有「命 造 生 日 时」之一 /
+//                            四柱单独成行(所在行去掉四柱与标点后至多 2 个字)/ 紧接在「如」「又如」后 / 后面 3 字内有「贵 富 贫 贱」);
+//                            其余记为泛举。(启发式,难免有误判:见交回说明)
+//                          大运:四柱后面(同段;或四柱收在段末则看下一段开头)紧跟 ≥ 3 个连着的干支(六十甲子顺数或逆数),记进 dayun,
+//                          这串干支不再另算四柱。
+//   没有真源的组(命理在概念表审完前就没有):照样出 pillars(--pillars-only 的效果),needs 与 base.json 不出。
+//   这一单只出文件,不并进读法包(build-study.mjs 不动)。
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { findPillars, isValidGanZhi, jiaziIndex, GAN, ZHI } from '../../src/features/shared/ganzhi/index.js'
+import { checkBase, gatherDaodu, BASE_SRC } from './check-desk-base.mjs'
+import { makeBookGetter } from './check-desk-study.mjs'
+import { DESK_BOOKS } from './books.mjs'
+import { BATCHES } from './concepts-lib.mjs'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+export const OUT = path.join(ROOT, 'scripts/.cache/desk-base')
+const GZ = `[${GAN.join('')}][${ZHI.join('')}]`
+const DAYUN_RE = new RegExp(`^[\\s　、,，。：:]{0,3}((?:${GZ}[\\s　、,，]?){3,})`)
+const GZ_G = new RegExp(GZ, 'g')
+
+const consecutive = (gzs, step) => gzs.every((g, i) => i === 0 || (jiaziIndex(gzs[i - 1]) + step + 60) % 60 === jiaziIndex(g))
+/** 一串干支里取最长的、连着的开头(顺数或逆数)。 */
+function runPrefix(gzs) {
+  let best = []
+  for (const step of [1, -1]) { let n = 1; while (n < gzs.length && consecutive(gzs.slice(0, n + 1), step)) n++; if (n > best.length) best = gzs.slice(0, n) }
+  return best
+}
+
+/** 一本书的四柱落点。 */
+export function derivePillars(pack) {
+  const items = []
+  const skipNext = new Map()      // 大运落在下一段开头时,下一段开头这段不再另算四柱:`${章}|${段}` → 字数
+  for (const c of pack.chapters || []) {
+    const segs = c.segs || []
+    segs.forEach((s, si) => {
+      const t = typeof s.o === 'string' ? s.o : ''
+      if (!t) return
+      let skipUntil = skipNext.get(`${c.no}|${si}`) ?? -1
+      for (const m of findPillars(t)) {
+        if (m.index < skipUntil) continue
+        const end = m.index + m.raw.length
+        const gzs = m.pillars
+        const generic = consecutive(gzs, 1) || consecutive(gzs, -1)
+        const item = { ch: c.no, seg: si, at: m.index, raw: m.raw, pillars: gzs, kind: 'generic' }
+        if (!generic) {
+          // 先看后面有没有紧跟一串干支:有就是命例带大运(一串连着的 ≥ 3 位,或不连但 ≥ 5 位;恰 4 位不连的当作另一组四柱)
+          let rest = t.slice(end), nextSeg = false
+          if (!rest.replace(/[\s　、,，。：:；;]/g, '') && si + 1 < segs.length) { rest = segs[si + 1]?.o || ''; nextSeg = true }
+          const dm = DAYUN_RE.exec(rest)
+          let dayun = null
+          if (dm) {
+            const all = [...dm[1].matchAll(GZ_G)].map((x) => x[0]).filter(isValidGanZhi)
+            const run = runPrefix(all)
+            dayun = run.length >= 3 ? run : all.length >= 5 ? all : null
+            if (dayun) item.dayunLen = dm[0].length
+          }
+          const near = t.slice(Math.max(0, m.index - 12), m.index) + t.slice(end, end + 12)
+          const line = t.slice(t.lastIndexOf('\n', m.index - 1) + 1, (() => { const e = t.indexOf('\n', end); return e < 0 ? t.length : e })())
+          const alone = line.replace(m.raw, '').replace(/[\s　、,，。：:；;（）()「」]/g, '').length <= 2
+          // 举例的列:四个干支前后紧挨着(只隔空格或顿号)还有别的干支,说明它只是一长串里的四个;或后面 4 字内有「皆」「是也」——泛举
+          const edge = new RegExp(`${GZ}[\\s　、]?$`).test(t.slice(Math.max(0, m.index - 3), m.index)) || new RegExp(`^[\\s　、]?${GZ}`).test(t.slice(end, end + 3))
+          const eg = edge || /^.{0,4}(皆|是也)/.test(t.slice(end, end + 6))
+          if (dayun) {
+            item.kind = 'case'; item.dayun = dayun
+            if (nextSeg) { item.dayunSeg = si + 1; skipNext.set(`${c.no}|${si + 1}`, item.dayunLen) } else skipUntil = end + item.dayunLen
+            delete item.dayunLen
+          } else if (!eg && (/[命造生日时]/.test(near) || alone || /(?:^|[^一-龥])如$|又如$/.test(t.slice(Math.max(0, m.index - 3), m.index)) || /^[，：、;；]?[^，。]{0,2}[贵富贫贱]/.test(t.slice(end, end + 5)))) item.kind = 'case'
+        }
+        items.push(item)
+      }
+    })
+  }
+  return items
+}
+
+/** 概念 id → 深度(没有前置 0,否则 1 + 前置里最深者);有环的不会走到这里(闸已拦)。 */
+export function depths(concepts) {
+  const memo = {}
+  const d = (id, seen = new Set()) => {
+    if (memo[id] != null) return memo[id]
+    if (seen.has(id)) return 0
+    seen.add(id)
+    const ns = (concepts[id]?.needs || []).filter((n) => concepts[n])
+    return (memo[id] = ns.length ? 1 + Math.max(...ns.map((n) => d(n, seen))) : 0)
+  }
+  Object.keys(concepts).forEach((id) => d(id))
+  return memo
+}
+
+/** 一本书每章的前置条。 */
+export function deriveNeeds(pack, concepts, limit = 6) {
+  const dep = depths(concepts)
+  const terms = Object.entries(concepts).map(([id, c]) => ({ id, words: [c.name, ...(c.aliases || [])].filter((w) => [...w].length >= 2) }))
+  const chapters = {}
+  for (const c of pack.chapters || []) {
+    const text = (c.segs || []).map((s) => s.o || '').join('\n')
+    const hit = []
+    for (const { id, words } of terms) {
+      let n = 0
+      for (const w of words) n += text.split(w).length - 1
+      if (n) hit.push({ id, n })
+    }
+    hit.sort((a, b) => dep[a.id] - dep[b.id] || b.n - a.n || (a.id < b.id ? -1 : 1))
+    chapters[c.no] = hit.slice(0, limit).map((h) => h.id)
+  }
+  return chapters
+}
+
+// —— 命令行 ——
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const want = process.argv.slice(2).filter((a) => !a.startsWith('--'))
+  const have = fs.existsSync(BASE_SRC) ? fs.readdirSync(BASE_SRC).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')) : []
+  const groups = want.length ? want : [...new Set([...have, 'mingli'])]
+  const books = makeBookGetter()
+  fs.mkdirSync(OUT, { recursive: true })
+  let bad = 0
+  for (const grp of groups) {
+    const src = path.join(BASE_SRC, `${grp}.json`)
+    let pack = null
+    if (fs.existsSync(src)) pack = JSON.parse(fs.readFileSync(src, 'utf8'))
+    else if (grp !== 'mingli') { console.error(`✗ ${grp}:没有真源 ${path.relative(ROOT, src)}`); bad++; continue }
+    else console.log(`· ${grp}:还没有真源 ${path.relative(ROOT, src)},只出 pillars`)
+    const bookIds = pack?.books || DESK_BOOKS.filter((b) => b.group === grp).map((b) => b.id)
+    if (pack) {
+      const { errors } = checkBase(pack, { books, daodu: () => gatherDaodu(BATCHES[pack.group || grp]?.group ?? (pack.group || grp), bookIds) })
+      for (const e of errors) console.error('✗ ' + e)
+      if (errors.length) { bad += errors.length; console.error(`✗ ${grp}:${errors.length} 处不合,不落盘`); continue }
+      fs.writeFileSync(path.join(OUT, `${grp}.base.json`), JSON.stringify(pack) + '\n')
+      console.log(`✓ ${grp}.base.json(概念 ${Object.keys(pack.concepts || {}).length} · 出典 ${Object.keys(pack.allusions || {}).length})`)
+    }
+    for (const id of bookIds) {
+      const bp = books(id)
+      if (!bp) { console.error(`✗ ${grp}/${id}:清单里没有这本书`); bad++; continue }
+      if (pack?.concepts && Object.keys(pack.concepts).length) {
+        const ch = deriveNeeds(bp, pack.concepts)
+        fs.writeFileSync(path.join(OUT, `${id}.needs.json`), JSON.stringify({ book: id, chapters: ch }) + '\n')
+        const filled = Object.values(ch).filter((a) => a.length).length
+        console.log(`  ${id}.needs.json:${Object.keys(ch).length} 章,有前置条的 ${filled} 章`)
+      }
+      if (grp === 'mingli') {
+        const items = derivePillars(bp)
+        fs.writeFileSync(path.join(OUT, `${id}.pillars.json`), JSON.stringify({ book: id, items }) + '\n')
+        const cs = items.filter((x) => x.kind === 'case')
+        console.log(`  ${id}.pillars.json:命例 ${cs.length} · 泛举 ${items.length - cs.length} · 带大运 ${cs.filter((x) => x.dayun).length}`)
+      }
+    }
+  }
+  process.exit(bad ? 1 : 0)
+}
