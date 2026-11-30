@@ -31,7 +31,8 @@
   "marks": {
     "3": {                       // 第 3 章
       "0":  { "layer": "jing", "label": "卦辞", "card": "judgment" },
-      "5":  { "speaker": "zigong", "gist": "一句段旨" },
+      "5":  { "says": [ {"k": "子贡问曰", "who": "zigong"}, {"k": "子曰", "who": "kongzi", "n": 1} ], "gist": "一句段旨" },
+                                 // says:这一段里谁开口,k 是引出他说话的那几个字(原文子串),同一个 k 在段里出现几次的用 n 指第几次(1 起)
       "12": { "open": "story:paoding" },      // 从这段起是一则故事 / 一节
       "15": { "close": "story:paoding" }
     }
@@ -81,7 +82,7 @@
 **闸**(`scripts/desk/check-desk-study.mjs`,并进 `check-desk-packs`):
 
 - 每个落点的章、段存在;有 `k` 的必须是该段原文的精确子串。
-- `marks` 里的 `layer / card / speaker` 在本包里有定义;`open / close` 成对、不交叉。
+- `marks` 里的 `layer / card` 与 `says[].who` 在本包里有定义;`open / close` 成对、不交叉。
 - `outline` 的 `from / to` 连续不重叠;`matrix` 的格都指得到。
 - `sets` 每条 `items` 至少一个;`person` 类的名字须在所指段里出现。
 - 说明卡 `eg.q` 是所标落点原文的子串;站外引文(没有落点的)单列出来供人核。
