@@ -120,7 +120,11 @@ extension TextPageController {
             // 正文段里的爻题也带说明卡;篇首那段说明(不属于任何段)不另给动作,动作在章题上
             // 章题下骨架那两行(论点 + 这一篇怎么走)不属于任何段,也给动作
             let entryHere = cardHere.flatMap(StudyEntry.init) != nil
-            let own = cardHere.flatMap { hasLayer || entryHere ? $0 : nil }
+            // 正文段里命例后的「盘」字小章:动作由 actions(seg:) 逐处给(一段里可能有几处),这里不重复
+            let own = cardHere.flatMap { k -> String? in
+                if hasLayer, case .pillar? = StudyEntry(k) { return nil }
+                return hasLayer || entryHere ? k : nil
+            }
             make(label, frame, r, seg, seg < 0 && !entryHere, pendingCards.isEmpty ? (own.map { [$0] } ?? []) : pendingCards)
             pendingText = []; pendingStart = nil; pendingCards = []
         }
@@ -158,6 +162,16 @@ extension TextPageController {
             // 这一段里的注释词、划线、互指:各给一个动作
             var seenNotes = Set<String>(), seenHL = Set<String>(), seenX = Set<String>(), seenWho = Set<String>()
             let study = StudyStore.pack(layout.bookID)
+            // 命例后的「盘」字小章(命理书):一处一个动作「命例盘」;一段里有几处的带上四柱,分得开
+            var pillarKeys: [String] = []
+            tv.textStorage.enumerateAttribute(.deskCard, in: scan) { v, _, _ in
+                if let k = v as? String, case .pillar? = StudyEntry(k), !pillarKeys.contains(k) { pillarKeys.append(k) }
+            }
+            for k in pillarKeys {
+                guard case .pillar(let i)? = StudyEntry(k) else { continue }
+                let raw = study?.pillars[safe: i]?.raw ?? ""
+                out.append(UIAccessibilityCustomAction(name: pillarKeys.count > 1 && !raw.isEmpty ? "命例盘:" + raw : "命例盘") { [weak self] _ in self?.onCard?(k); return true })
+            }
             tv.textStorage.enumerateAttributes(in: scan) { attrs, r, _ in
                 if let k = attrs[.deskNote] as? String, !seenNotes.contains(k), let n = layout.note(atCharacter: r.location + tv.offset) {
                     seenNotes.insert(k)

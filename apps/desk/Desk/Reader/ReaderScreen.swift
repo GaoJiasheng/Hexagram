@@ -437,6 +437,9 @@ struct ReaderScreen: View {
             else if env["DESK_OPEN"] == "trans" { model.toggleTranslation() }
             else if let k = env["DESK_CARD"], !k.isEmpty { openCard(k) }      // 周易「line|九二」在卦里出爻位卡
             else if let c = env["DESK_CONCEPT"], !c.isEmpty { sheet = .study(.concept(c)) }      // 概念卡(组包的概念 id,如 shishen2)
+            // 命例盘:DESK_PILLAR=n 开当前章第 n 处命例(0 起,只数 kind case 的)的盘(配 DESK_BOOK、DESK_CH;
+            // 盘里另认 DESK_PILLAR_LIT=<词> 开盘即亮、DESK_PILLAR_CELL=g1 开盘即出这一格的说明,见 PillarChartPage.debugOpen)
+            else if let n = env["DESK_PILLAR"].flatMap(Int.init), let i = StudyStore.pack(model.book.id)?.casePillars(ch: model.current.ch)[safe: n] { sheet = .study(.pillar(i)) }
             else if let k = env["DESK_NOTE"], !k.isEmpty,       // 点了当前章里第一处注这个词的注(DESK_NOTE=伤官;看详注表单顶上的概念入口)
                     let n = model.chapter(model.current.ch).segs.lazy.compactMap({ $0.n?.first(where: { $0.k == k }) }).first { sheet = .note(n) }
             else if env["DESK_OPEN"] == "gua" { sheet = .study(.gua(model.current.ch)) }      // 周易:卦画表单(当前卦)

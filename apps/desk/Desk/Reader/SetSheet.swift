@@ -14,8 +14,11 @@ enum StudyRoute: Hashable, Identifiable {
     /// 概念层(组包,规格 §6.3,见 ConceptViews.swift):note 带「概念 · 伤官 ›」入口的详注 · concept 一张概念卡 ·
     /// concepts 全部概念(可筛)· history 这门学问的来路。这几层不要求这本书有读法包里的别的东西。
     case note(Note), concept(String), concepts, history
+    /// 命例盘(规格 §6.3 第 2 条,见 PillarViews.swift):读法包 pillars 的第几处(全书下标);book:那处在别的书里(从概念卡「排成盘」过去),本书 nil。
+    case pillar(Int, book: String? = nil)
     var id: String {
         switch self {
+        case .pillar(let i, let b): return "m:\(i)" + (b.map { ":" + $0 } ?? "")
         case .note(let n): return "n:" + n.id
         case .concept(let c): return "o:" + c
         case .concepts: return "os"
@@ -42,11 +45,12 @@ enum StudyRoute: Hashable, Identifiable {
         case .flaw(let i): self = .flaw(i)
         case .stanza(let c, let t): self = .stanza(c, t)
         case .concept(let id): self = .concept(id)
+        case .pillar(let i): self = .pillar(i)
         }
     }
     /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
     var isCard: Bool {
-        switch self { case .card, .yao, .flaw, .stanza, .note, .concept: return true; default: return false }
+        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .pillar: return true; default: return false }
     }
 }
 
@@ -200,7 +204,7 @@ struct StudyBrowser: View {
                 r
             } else if let study {
                 switch top {
-                case .note, .concept, .concepts, .history: EmptyView()
+                case .note, .concept, .concepts, .history, .pillar: EmptyView()
                 case .card(let c):
                     StudyCardPage(ref: c, study: study, accent: accent, measured: $measured, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
                                   openSet: { push(.set($0)) })
@@ -239,8 +243,9 @@ struct StudyBrowser: View {
         .id(top)        // 换层时各页自己的滚动、筛选重新来
         .background(Ink.paper)
         .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent,
-                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept: return 700; default: return 620 } }()))
+                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept: return 700; case .pillar: return 760; default: return 620 } }()))
         .presentationDragIndicator(.visible)
+        .modifier(PillarSizing(on: { if case .pillar = stack.first { return true }; return false }()))
     }
 
     /// 概念层的几页(不要求有读法包;组包不在本机时整页空着)。
@@ -254,13 +259,18 @@ struct StudyBrowser: View {
         case .concept(let id):
             guard let base else { return AnyView(EmptyView()) }
             return AnyView(ConceptCardPage(book: book, pack: pack, base: base, id: id, accent: accent, measured: $measured,
-                                           open: { push(.concept($0)) }, jump: jumpTo))
+                                           open: { push(.concept($0)) }, jump: jumpTo,
+                                           openPillar: { i, b in push(.pillar(i, book: b == book.id ? nil : b)) }))
         case .concepts:
             guard let base else { return AnyView(EmptyView()) }
             return AnyView(ConceptListPage(base: base, accent: accent, open: { push(.concept($0)) }))
         case .history:
             guard let base else { return AnyView(EmptyView()) }
             return AnyView(BaseHistoryPage(base: base, accent: accent))
+        case .pillar(let i, let b):
+            // 命例盘不要求组包(没有组包只是「看这张卡」不出);读法包在别的书里的,那本书的内容包须在本机
+            return AnyView(PillarChartPage(book: book, pack: pack, owner: b ?? book.id, index: i, accent: accent, measured: $measured,
+                                           open: { push(.concept($0)) }, jump: jumpTo))
         default: return nil
         }
     }
@@ -272,11 +282,12 @@ struct StudyBrowser: View {
         case .concept(let id): return BaseStore.shared.pack(for: book.id)?.concepts[id]?.name ?? "概念"
         case .concepts: return "全部概念"
         case .history: return "这门学问的来路"
+        case .pillar: return "命例盘"
         default: break
         }
         guard let study else { return "返回" }
         switch stack[stack.count - 2] {
-        case .note, .concept, .concepts, .history: return "返回"
+        case .note, .concept, .concepts, .history, .pillar: return "返回"
         case .card(let c): return study.card(c.key)?.name ?? "说明"
         case .set(let k): return study.set(k)?.name ?? "汇读"
         case .index(let k): return study.index(k)?.title ?? "目录"
@@ -288,6 +299,15 @@ struct StudyBrowser: View {
         case .flaw(let i): return study.flaws[safe: i].map { "破绽 · " + $0.kindName } ?? "破绽"
         case .stanza: return "叠章对照"
         }
+    }
+}
+
+/// 命例盘一打开(从正文的「盘」点进来):iPad 上给大一号的页式表单,横屏时盘与原文才排得下左右两栏;手机与 iOS 17 照旧。
+private struct PillarSizing: ViewModifier {
+    let on: Bool
+    func body(content: Content) -> some View {
+        if on, UIDevice.current.userInterfaceIdiom == .pad, #available(iOS 18.0, *) { content.presentationSizing(.page) }
+        else { content }
     }
 }
 

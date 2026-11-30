@@ -95,6 +95,8 @@ struct ConceptCardPage: View {
     @Binding var measured: CGFloat
     var open: (String) -> Void
     var jump: (StudyPack.Loc) -> Void
+    /// 「一个例」落在一处命例上时的「排成盘 ›」:(那本书读法包 pillars 的下标, 书 id)。
+    var openPillar: ((Int, String) -> Void)? = nil
     /// 用到它的:至多列这么多个。
     static let usersCap = 8
 
@@ -121,7 +123,12 @@ struct ConceptCardPage: View {
                         }
                     }
                     if !c.rules.isEmpty { section("书里怎么判") { ForEach(Array(c.rules.enumerated()), id: \.offset) { _, p in point(p.note, p.at) } } }
-                    if let eg = c.eg { section("一个例") { point(eg.note, eg.at) } }
+                    if let eg = c.eg {
+                        section("一个例") {
+                            point(eg.note, eg.at)
+                            if let openPillar, let hit = Self.egCase(eg.at, book: book, pack: pack) { pillarLink { openPillar(hit.1, hit.0) } }
+                        }
+                    }
                     if !c.cites.isEmpty { section("书证") { ForEach(Array(c.cites.enumerated()), id: \.offset) { _, p in point(p.note, p.at) } } }
                     if !c.schools.isEmpty {
                         section("各家") {
@@ -208,6 +215,35 @@ struct ConceptCardPage: View {
             if !note.isEmpty { para(note, size: 15, weight: .medium, color: Ink.text) }
             excerpt(at)
         }
+    }
+
+    /// 「一个例」的落点正好是一处命例(同一段有命例,或是只有四柱的命例段后面那一两段评语):(书 id, 那本书 pillars 的下标)。
+    @MainActor static func egCase(_ at: StudyPack.Loc, book: BookInfo, pack: BookPack?) -> (String, Int)? {
+        let owner = at.book ?? book.id
+        guard let study = StudyStore.pack(owner), !study.pillars.isEmpty else { return nil }
+        let p = owner == book.id ? pack : CrossBook.pack(owner)
+        guard let c = p?.chapter(at.ch) else { return nil }
+        return study.pillarCase(at: at.local, text: { c.segs[safe: $0]?.o }).flatMap { i in study.pillarCase(i) == nil ? nil : (owner, i) }
+    }
+
+    private func pillarLink(_ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Text("盘").font(.system(size: 10.5, weight: .medium)).foregroundStyle(accent)
+                    .frame(width: 16, height: 16)
+                    .overlay(RoundedRectangle(cornerRadius: 3.5).stroke(accent.opacity(0.75), lineWidth: 0.9))
+                Text("排成盘").font(.system(size: 14, weight: .semibold)).foregroundStyle(accent)
+                Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold)).foregroundStyle(accent)
+            }
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .background(accent.opacity(0.1), in: Capsule())
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("排成盘")
+        .accessibilityHint("把这个例的四柱排成命例盘")
+        .accessibilityAddTraits(.isButton)
     }
 
     private func excerpt(_ at: StudyPack.Loc) -> some View {

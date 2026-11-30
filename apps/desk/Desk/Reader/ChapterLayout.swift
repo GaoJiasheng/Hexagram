@@ -1174,6 +1174,16 @@ final class ChapterLayout {
             if here(x.to) { xrefEnds.append(("t\(i)", true, x.to)) }
         }
         for (i, b) in (study?.backrefs ?? []).enumerated() where here(b.at) { xrefEnds.append(("b\(i)", true, b.at)) }
+        // 命例(规格 §6.3 第 2 条,命理书):这一章各段里 kind == case 的四柱 → (全书下标, 四柱末尾在该段原文里的 utf16 位置)。
+        // 读法包没有 pillars 的书是空表,下面一个字节不变
+        var pillarEnds: [Int: [(idx: Int, end: Int)]] = [:]
+        if let st = study, !st.pillars.isEmpty {
+            for pi in st.casePillars(ch: ch.no) {
+                let p = st.pillars[pi]
+                guard ch.segs.indices.contains(p.seg), let r = PillarQuotes.rawRange(p, ch.segs[p.seg].o as NSString) else { continue }
+                pillarEnds[p.seg, default: []].append((pi, NSMaxRange(r)))
+            }
+        }
         for (i, s) in ch.segs.enumerated() {
             // 筛读:不在路径上的段不排;连着的几段在第一段处收成一行小字(同段名行的字号与颜色),点了展开这一处。
             // 这一行不属于任何段(.deskSeg -1),页首段、续读都落在路径上的段上;段号照旧,划线、注释坐标不受影响
@@ -1374,6 +1384,21 @@ final class ChapterLayout {
                     while j < ps.length, ps.character(at: j) == 0x3000 { para.addAttribute(.font, value: UIFont.systemFont(ofSize: 1), range: NSRange(location: j, length: 1)); j += 1 }
                 }
             }
+            // 命例:四柱后面一枚细线「盘」字小章(样子、大小同诗题后的「叠」),点了出命例盘。不进正文层(划线、注释偏移由 InsertMap 扣回),
+            // 四柱那几个字本身不加线、不变色。注释、互指、破绽等属性都打完了才插,它们的范围不受影响;后面按步断开的位置把它算进去
+            var pillarIns: [(off: Int, len: Int)] = []
+            if !isTitle, let ends = pillarEnds[i] {
+                for e in ends.sorted(by: { $0.end > $1.end }) where e.end <= (s.o as NSString).length {
+                    let at = lead + shift(e.end, true)
+                    let font = para.attribute(.font, at: max(at - 1, 0), effectiveRange: nil) ?? style.face.ui(style.fontSize)
+                    let m = NSMutableAttributedString(attributedString: StanzaBadge.attachment(side: max(13, style.fontSize * 0.68), color: style.accent.withAlphaComponent(0.8), char: "盘"))
+                    m.addAttributes([.font: font, .paragraphStyle: os, .deskSeg: i, .kern: 0, .foregroundColor: style.accent,
+                                     .deskCard: StudyEntry.pillar(e.idx).raw], range: NSRange(location: 0, length: m.length))
+                    para.insert(m, at: at)
+                    pillarIns.append((e.end, m.length))
+                }
+            }
+            let pillarShift: (Int) -> Int = { off in pillarIns.filter { $0.off <= off }.reduce(0) { $0 + $1.len } }
             // 按步分开显示:从这一段中间起的步,在起点处断开另起一段(换段 + 步名行 + 摊开行插进来,不带正文层,
             // 注释、互指、说话人这些已打好的属性随插入自然分在两截上;划线、偏移由 InsertMap 扣回)。
             // 前几截段后留白同段间,译文仍只跟在最后一截后面
@@ -1382,9 +1407,9 @@ final class ChapterLayout {
                 if let lastB = bs.last {
                     let mid = (os.mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
                     mid.paragraphSpacing = gap
-                    para.addAttribute(.paragraphStyle, value: mid, range: NSRange(location: 0, length: lead + shift(lastB.off, false)))
+                    para.addAttribute(.paragraphStyle, value: mid, range: NSRange(location: 0, length: lead + shift(lastB.off, false) + pillarShift(lastB.off)))
                     for b in bs.reversed() {
-                        let at = lead + shift(b.off, false)
+                        let at = lead + shift(b.off, false) + pillarShift(b.off)
                         let font = para.attribute(.font, at: max(at - 1, 0), effectiveRange: nil) ?? style.face.ui(style.fontSize)
                         let chunk = NSMutableAttributedString(string: "\n", attributes: [.font: font, .foregroundColor: style.text, .paragraphStyle: mid, .deskSeg: i])
                         chunk.append(stepHead(b, i, indent))

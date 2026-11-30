@@ -107,5 +107,16 @@ final class AccessibilityAuditTests: XCTestCase {
     func testConceptCard() throws {
         try audit(launch(conceptEnv.merging(["DESK_DEMO": "reader", "DESK_BOOK": "zhenquan", "DESK_CH": "4", "DESK_PATH": "", "DESK_CONCEPT": "shishen2"]) { $1 }), wait: "算一算")
     }
+    /// 命例盘(规格 §6.3 第 2 条):试验包从构建产物裁出——Fixtures/ditiansui.pillar.study.json(滴天髓四、知命带大运的一例)、
+    /// Fixtures/zhenquan.pillar.study.json(子平真诠第六篇不带大运的一例);盘按柱读,各柱带「怎么来的」动作,评语里的字是链接。
+    /// 前一例开盘即亮「伤官」、出时干的说明(亮起与说明两种状态都过一遍审计)。
+    func testPillarChart() throws {
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures")
+        let base = ["DESK_BASE": "mingli=" + dir.appendingPathComponent("mingli.concepts.base.json").path, "DESK_DEMO": "reader", "DESK_PATH": "", "DESK_PILLAR": "0"]
+        try audit(launch(base.merging(["DESK_BOOK": "ditiansui", "DESK_CH": "4", "DESK_SEG": "3", "DESK_PILLAR_LIT": "伤官", "DESK_PILLAR_CELL": "g3",
+                                       "DESK_STUDY": "ditiansui=" + dir.appendingPathComponent("ditiansui.pillar.study.json").path]) { $1 }), wait: "书里的话")
+        try audit(launch(base.merging(["DESK_BOOK": "zhenquan", "DESK_CH": "6", "DESK_SEG": "5",
+                                       "DESK_STUDY": "zhenquan=" + dir.appendingPathComponent("zhenquan.pillar.study.json").path]) { $1 }), wait: "书里的话")
+    }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }

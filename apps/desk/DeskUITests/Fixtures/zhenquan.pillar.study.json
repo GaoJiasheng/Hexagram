@@ -1,0 +1,20 @@
+{
+ "book": "zhenquan",
+ "v": 1,
+ "base": "mingli",
+ "pillars": [
+  {
+   "ch": 6,
+   "seg": 5,
+   "at": 80,
+   "raw": "庚午、乙酉、甲子、乙亥",
+   "pillars": [
+    "庚午",
+    "乙酉",
+    "甲子",
+    "乙亥"
+   ],
+   "kind": "case"
+  }
+ ]
+}

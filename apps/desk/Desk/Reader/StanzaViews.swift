@@ -8,8 +8,8 @@ import UIKit
 /// 「叠」字小章:细线圆角框里一个「叠」字。阅读页的诗题后(TextKit 附件)、诗级目录的诗名后都用这一个样子——
 /// 与注释的点线、互指的实线、破绽的波浪线都不是一类东西(那三样画在字下,它是字旁一枚小章)。
 enum StanzaBadge {
-    /// 画成黑色的图,由调用处 withTintColor 上色(深浅外观跟着主题色走)。
-    static func image(side: CGFloat) -> UIImage {
+    /// 画成黑色的图,由调用处 withTintColor 上色(深浅外观跟着主题色走)。char:框里的字(命理书命例后的「盘」同一个样子)。
+    static func image(side: CGFloat, char: String = "叠") -> UIImage {
         let size = CGSize(width: ceil(side), height: ceil(side))
         return UIGraphicsImageRenderer(size: size).image { _ in
             let lw = max(0.8, side * 0.07)
@@ -19,16 +19,16 @@ enum StanzaBadge {
             path.lineWidth = lw
             path.stroke()
             let font = UIFont.systemFont(ofSize: side * 0.64, weight: .medium)
-            let s = NSAttributedString(string: "叠", attributes: [.font: font, .foregroundColor: UIColor.black])
+            let s = NSAttributedString(string: char, attributes: [.font: font, .foregroundColor: UIColor.black])
             let ts = s.size()
             s.draw(at: CGPoint(x: (size.width - ts.width) / 2, y: (size.height - ts.height) / 2))
         }
     }
 
     /// 排版里用的附件(连同前面一个细空格):与小「i」同一个高低。
-    static func attachment(side: CGFloat, color: UIColor) -> NSAttributedString {
+    static func attachment(side: CGFloat, color: UIColor, char: String = "叠") -> NSAttributedString {
         let att = NSTextAttachment()
-        att.image = image(side: side).withTintColor(color, renderingMode: .alwaysOriginal)
+        att.image = image(side: side, char: char).withTintColor(color, renderingMode: .alwaysOriginal)
         att.bounds = CGRect(x: 0, y: -side * 0.12, width: side, height: side)
         let m = NSMutableAttributedString(string: "\u{2009}")
         m.append(NSAttributedString(attachment: att))

@@ -13,6 +13,20 @@ enum Ink {
     static let cinnabar = Color(UIColor.pair("#C8472F", "#E0654A"))
 }
 
+/// 五行五色(命例盘的天干、地支、藏干,规格 §6.2):木青绿、火朱、土赭、金暗金、水靛蓝。
+/// 浅色在暖白纸上压得住小字(对比约 4:1 以上),深色各提亮一档、降一点饱和,在暖黑底上分得清又不刺眼;
+/// 土(赭)与金(暗金)靠色相分(偏红褐 / 偏黄)。
+enum WuxingColor {
+    static let ui: [String: UIColor] = [
+        "木": .pair("#3B7A48", "#7CBE89"),
+        "火": .pair("#C0412C", "#EE7A63"),
+        "土": .pair("#8A5530", "#CF9A68"),
+        "金": .pair("#8F6E0A", "#E0BD4E"),
+        "水": .pair("#2D5E9E", "#7AA9E6"),
+    ]
+    static func of(_ wx: String) -> Color { ui[wx].map { Color($0) } ?? Ink.text }
+}
+
 extension UIColor {
     static func pair(_ light: String, _ dark: String) -> UIColor {
         UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) }

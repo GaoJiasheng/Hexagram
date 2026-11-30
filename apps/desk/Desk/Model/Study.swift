@@ -422,7 +422,9 @@ struct StudyPack: Decodable {
     var base: String?
     /// 每章的前置条(机算,规格 §6.2):章号 → 概念 id(已按前置深度由浅到深排)。
     var needs: [String: [String]]
-    /// 正文里的四柱(机算;命例盘那一单才用,这里只认得、留着)。
+    /// 正文里的四柱(机算,规格 §6.4):kind「case」命例(正文里四柱后一枚「盘」字小章,点了出命例盘,见 PillarChart.swift)·
+    /// 「generic」泛举的干支(不出盘)。at:四柱在该段原文里的 utf16 下标;dayun:紧跟着的大运(原书所列);
+    /// dayunSeg:大运另起一段时是哪一段。缺 ch / seg / pillars 的条目丢掉。
     var pillars: [PillarSpot]
     struct PillarSpot: Decodable, Hashable {
         var ch: Int
@@ -432,6 +434,7 @@ struct StudyPack: Decodable {
         var pillars: [String]
         var kind: String?
         var dayun: [String]?
+        var dayunSeg: Int?
     }
     /// 这一章要用到的概念 id(没有的是空)。
     func needs(ch: Int) -> [String] { needs[String(ch)] ?? [] }
@@ -754,12 +757,15 @@ enum StudyStore {
 /// 表滚到这一步的第一组)·「@fold:章:起:止」筛读时略掉的几段,点了展开这一处。
 enum StudyEntry {
     case skeleton(ch: Int), spread(ch: Int, seg: Int, step: Int? = nil), fold(ch: Int, from: Int, to: Int), dissect(ch: Int), flaw(Int), stanza(ch: Int, seg: Int)
+    /// 「@pillar:<i>」正文里命例后的「盘」字小章:读法包 pillars 的第 i 处(全书下标)。
+    case pillar(Int)
     /// 「@concept:<id>」章首前置条上的一个概念(组包,规格 §6.3)。
     case concept(String)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
         if p.count == 2, p[0] == "concept", !p[1].isEmpty { self = .concept(p[1]) }
+        else if p.count == 2, p[0] == "pillar", let i = Int(p[1]) { self = .pillar(i) }
         else if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
         else if p.count == 2, p[0] == "dissect", let c = Int(p[1]) { self = .dissect(ch: c) }
         else if p.count == 2, p[0] == "flaw", let i = Int(p[1]) { self = .flaw(i) }
@@ -778,6 +784,7 @@ enum StudyEntry {
         case .flaw(let i): return "@flaw:\(i)"
         case .stanza(let c, let s): return "@stanza:\(c):\(s)"
         case .concept(let id): return "@concept:" + id
+        case .pillar(let i): return "@pillar:\(i)"
         }
     }
     /// 旁白自定义动作的名字。
@@ -790,6 +797,7 @@ enum StudyEntry {
         case .flaw: return "破绽"
         case .stanza: return "叠章对照"
         case .concept: return "概念"
+        case .pillar: return "命例盘"
         }
     }
 }
