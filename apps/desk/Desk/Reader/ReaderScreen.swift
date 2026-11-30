@@ -293,6 +293,7 @@ struct ReaderScreen: View {
         guard !ReaderScreen.debugDone else { return }
         ReaderScreen.debugDone = true
         let env = ProcessInfo.processInfo.environment
+        TypesetDump.run(chapters: model.pack.chapters, unit: model.book.unit, style: model.style)
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             if env["DESK_OPEN"] == "baihua" {
                 // DESK_SUB=1-2 打开这一章的那一篇细粒度白话;DESK_BLOCK=-1 落到最后一块(看篇末)
@@ -411,29 +412,20 @@ struct ReaderScreen: View {
         .accessibilityLabel(label)
     }
 
-    /// 周易的卦:这一页从哪一种文字开始(卦辞 / 彖传 / 爻辞 / 文言传 · 六爻第二遍……),接在页脚的章名后面——
-    /// 文言有二十多段,翻到中间时页面上没有别的东西说明自己在哪。
-    private var yiPartCaption: String? {
+    /// 这一页从哪一层 / 哪一节开始(周易:卦辞 / 彖传 / 爻辞 / 文言 · 六爻第二遍……;庄子:哪一则故事),接在页脚的章名后面——
+    /// 文言有二十多段、一则故事跨几页,翻到中间时页面上没有别的东西说明自己在哪。读法包的 marks 决定(StudyPack.caption)。
+    private var partCaption: String? {
         let r = model.current
-        let c = model.chapter(r.ch)
-        guard c.gua != nil, r.page > 0, model.pageSize != .zero, !model.isEndPageSafe else { return nil }
+        guard r.page > 0, model.pageSize != .zero, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id) else { return nil }
         let first = model.layout(r.ch).firstSeg
-        guard first.indices.contains(r.page), c.segs.indices.contains(first[r.page]), let part = YiPart.of(c.segs[first[r.page]]) else { return nil }
-        switch part {
-        case .line, .xiaoxiang, .use: return "爻辞"
-        case .wenyan:
-            let at = first[r.page] - (c.segs.firstIndex { YiPart.of($0) == .wenyan } ?? 0)
-            let g = StudyStore.pack(model.book.id)?.wenyan?[String(c.src.ch)]?.groups.last { $0.at <= at }
-            // 节名只取前半(「六爻第一遍 · 一问一答」→「六爻第一遍」),手机页脚放得下
-            return "文言" + (g.map { " · " + ($0.title.components(separatedBy: " · ").first ?? $0.title) } ?? "")
-        default: return part.tag
-        }
+        guard first.indices.contains(r.page) else { return nil }
+        return study.caption(ch: r.ch, seg: first[r.page])
     }
 
     private var footer: some View {
         let n = model.pageSize == .zero ? 1 : model.pageCount(model.current.ch)
         return HStack(spacing: 10) {
-            Text(yiPartCaption.map { model.chapter(model.current.ch).title + " · " + $0 } ?? model.caption(model.current.ch)).font(.system(size: 12, weight: .medium)).foregroundStyle(theme.accentColor)
+            Text(partCaption.map { model.chapter(model.current.ch).title + " · " + $0 } ?? model.caption(model.current.ch)).font(.system(size: 12, weight: .medium)).foregroundStyle(theme.accentColor)
                 .lineLimit(1)
             if model.learnedFlash == model.current.ch {
                 LearnedStamp(color: theme.accentColor)

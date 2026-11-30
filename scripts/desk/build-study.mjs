@@ -3,7 +3,8 @@
 //       + scripts/authored/desk-study/derived/<id>/*.json(各书派生脚本产出、人核过的部分,可没有)
 //   → 合并、过闸(check-desk-study.mjs)→ scripts/.cache/desk-study/<id>.study.json(以后发布用)
 //   内置六本另写一份 apps/desk/Desk/Study/<id>.study.json(入库;App 构建时当资源带上)。
-// 周易另有三步(第一期起就有,照旧):卡里引文按 eg.src 回查站内原文、文言分节校验、各卦提要(src/data/yijing/hexagrams.json)。
+// 周易另有四步:卡里引文按 eg.src 回查站内原文、文言分节校验、各卦提要(src/data/yijing/hexagrams.json)——第一期起就有;
+//   外加 marks 由内容包派生(yijingMarks:每段属经属传、段名与卡、爻辞与文言两种节、十翼各篇的卡),App 排版只读它,不再按段名猜。
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -38,6 +39,7 @@ function yijingExtras(src, err) {
     if (!src.layers[c.layer]) err(`卡 ${key}:层 ${c.layer} 没定义`)
     if (!Array.isArray(c.body) || !c.body.length) err(`卡 ${key}:缺正文`)
     const out = { name: c.name, layer: c.layer, kicker: c.kicker, brief: c.brief, body: c.body }
+    if (c.short) out.short = c.short
     if (c.intro) out.intro = c.intro
     if (c.eg) {
       for (const s of c.eg.src || []) if (!textOf(s).includes(c.eg.q)) err(`卡 ${key}:引文「${c.eg.q}」不是 ${s} 原文的子串`)
@@ -69,6 +71,59 @@ function yijingExtras(src, err) {
   }
   if (hexes.length !== 64) err(`hexagrams.json 有 ${hexes.length} 卦`)
   return { cards, wenyan, gua }
+}
+
+// —— 周易的 marks:从内容包每段的 label / line 派生 ——
+// 卦章(kind gua):
+//   每段写 layer(经:卦辞、爻辞、用九用六;传:彖、大象、小象、文言);每种文字第一次出现处写 label + card(小象从第一爻起,用九用六后那条不算)。
+//   两种节:「爻辞」line:<章>——从初爻到最后一条小象,开节那段自己的段名就是节头(label 的 card 与节同卡),不另写节名,页脚因此统称「爻辞」;
+//          「文言」wenyan:<章>——文言各段,另起节头「传 · 文言传」;节内的分节小标(解卦辞、六爻第一遍……)写成段的 label、不带层名。
+//   节键带章号是因为闸要求节键全书唯一;App 找节的卡先找同名卡、再去掉「:章号」找(line、wenyan)。
+// 十翼各篇(kind text):章首段写 card(该篇的卡,不写 label、不写 layer——它不压在经下,不低一格):App 在章题上方标「传 · 系辞传」,该卡第一次出现的那章题下排篇首说明。
+function yijingMarks(book, wenyanSrc, cards, err) {
+  const marks = {}
+  for (const c of book.chapters) {
+    const m = {}
+    const put = (i, o) => { m[i] = { ...(m[i] || {}), ...o } }
+    if (c.kind === 'text') {
+      const slug = c.src?.slug
+      if (!cards[slug]) err(`第 ${c.no} 章(${c.title}):十翼 ${slug} 没有卡`)
+      else put(0, { card: slug })
+    } else if (c.kind === 'gua') {
+      const seen = new Set()
+      let firstLine = -1, lastLine = -1, firstWen = -1, lastWen = -1
+      c.segs.forEach((s, i) => {
+        let part
+        if (s.label === '卦辞') part = 'judgment'
+        else if (s.label === '彖') part = 'tuan'
+        else if (s.label === '文言') part = 'wenyan'
+        else if (s.label === '象') part = s.line == null ? 'daxiang' : 'xiaoxiang'
+        else if (s.line != null) part = s.line === 7 ? 'use' : 'line'
+        if (!part) { err(`第 ${c.no} 章第 ${i} 段:认不出是哪一种文字(label ${s.label})`); return }
+        const jing = part === 'judgment' || part === 'line' || part === 'use'
+        put(i, { layer: jing ? 'jing' : 'zhuan' })
+        if (s.line != null) { if (firstLine < 0) firstLine = i; lastLine = i }
+        if (part === 'wenyan') { if (firstWen < 0) firstWen = i; lastWen = i; return }
+        if (seen.has(part) || (part === 'xiaoxiang' && s.line === 7)) return
+        seen.add(part)
+        const label = { judgment: '卦辞', tuan: '彖传', daxiang: '大象', line: '爻辞', xiaoxiang: '小象', use: s.label }[part]
+        put(i, { label, card: part })
+      })
+      if (firstLine >= 0) { put(firstLine, { open: `line:${c.no}` }); put(lastLine, { close: `line:${c.no}` }) }
+      if (firstWen >= 0) {
+        put(firstWen, { open: `wenyan:${c.no}` }); put(lastWen, { close: `wenyan:${c.no}` })
+        const w = wenyanSrc[String(c.src.ch)]
+        if (!w) err(`第 ${c.no} 章有文言,没有分节`)
+        for (const g of w?.groups || []) {
+          const i = firstWen + g.at
+          if (i > lastWen) { err(`第 ${c.no} 章文言分节「${g.title}」超出文言段`); continue }
+          put(i, { label: g.title })
+        }
+      }
+    }
+    if (Object.keys(m).length) marks[String(c.no)] = Object.fromEntries(Object.entries(m).sort((a, b) => a[0] - b[0]).map(([k, v]) => [String(k), v]))
+  }
+  return marks
 }
 
 // —— 合并:人写的为底,派生片段补进来;同一个键两边都写了算错(免得静默覆盖人核过的字)——
@@ -109,9 +164,11 @@ function build(id) {
   if (src.book && src.book !== id) err(`文件名是 ${id},book 写的是 ${src.book}`)
   let out
   if (id === 'yijing') {
-    // 周易:输出与第一期逐字一致,只多一个 v
+    // 周易:第一期的各键照旧(wenyan 的分节也留着,老版 App 还读它),另加由内容包派生的 marks
     const x = yijingExtras(src, err)
-    out = { book: 'yijing', v: 1, layers: src.layers, cards: x.cards, wenyan: x.wenyan, gua: x.gua }
+    const yb = loadBookPack('yijing')
+    const marks = yb ? yijingMarks(yb, x.wenyan, x.cards, err) : {}
+    out = { book: 'yijing', v: 1, layers: src.layers, marks, cards: x.cards, wenyan: x.wenyan, gua: x.gua }
   } else {
     const { book: _b, v: _v, ...rest } = src
     out = { book: id, v: 1 }

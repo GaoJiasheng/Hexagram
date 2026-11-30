@@ -75,6 +75,7 @@ struct StudyPack: Decodable {
     struct Card: Decodable, Hashable {
         var same: String?     // 与另一张卡同一份内容(系辞上、系辞下 → 系辞)
         var name: String?
+        var short: String?    // 页脚这类窄处用的短名(文言传 → 文言);缺省用 name
         var layer: String?
         var kicker: String?
         var brief: String?
@@ -254,6 +255,52 @@ struct StudyPack: Decodable {
         }
     }
 
+    // MARK: 分层版式(A)
+
+    /// 一段属哪一层:自己标了就是自己的;没标的,跟最里层盖住它的那一节的开头段(故事里的段只在起点写一次层)。
+    func layerKey(ch: Int, seg: Int) -> String? {
+        if let l = mark(ch: ch, seg: seg)?.layer { return l }
+        for s in sections(at: ch, seg: seg).reversed() { if let l = mark(ch: s.from.ch, seg: s.from.seg ?? 0)?.layer { return l } }
+        return nil
+    }
+
+    /// 一节的说明卡键:先找与节键同名的卡,再去掉末尾「:…」找(wenyan:1 → wenyan;各卦的文言是同一张卡)。
+    func sectionCardKey(_ key: String) -> String? {
+        if cards[key] != nil { return key }
+        if let i = key.lastIndex(of: ":"), cards[String(key[..<i])] != nil { return String(key[..<i]) }
+        return nil
+    }
+
+    /// 这一节要不要另起节头。开节那段自己就标了段名、且段名的卡就是这节的卡(周易「经 · 爻辞」)时,段名就是节头,不再重写一行;
+    /// 找不到卡的节没有名字可写,也不起节头(rule 的线照画)。
+    func sectionHeaded(_ s: Section) -> Bool {
+        guard let ck = sectionCardKey(s.key) else { return false }
+        let m = mark(ch: s.from.ch, seg: s.from.seg ?? 0)
+        return !(m?.label != nil && m?.card == ck)
+    }
+
+    /// 节名:卡名;没有卡的,用开节那段的段名。short:页脚用的短名。
+    func sectionName(_ s: Section, short: Bool = false) -> String? {
+        if let k = sectionCardKey(s.key), let c = card(k) ?? cards[k] { return (short ? c.short : nil) ?? c.name }
+        return mark(ch: s.from.ch, seg: s.from.seg ?? 0)?.label
+    }
+
+    /// 页脚接在章名后面的那一截:这一段在哪一节(另起节头的节,再接节内最近的分节小标,只取「 · 」前半)。
+    /// 不在节里的,取本章这一段及以前最近的一个段名(节里的段名不算)。都没有返回 nil。
+    func caption(ch: Int, seg: Int) -> String? {
+        if let s = sections(at: ch, seg: seg).last, let name = sectionName(s, short: true) {
+            guard sectionHeaded(s), s.from.ch == ch else { return name }
+            let from = s.from.seg ?? 0
+            let sub = marks(ch: ch).filter { $0.key >= from && $0.key <= seg && $0.value.label != nil }.max { $0.key < $1.key }?.value.label
+            return name + (sub.map { " · " + ($0.components(separatedBy: " · ").first ?? $0) } ?? "")
+        }
+        let m = marks(ch: ch)
+        for i in stride(from: seg, through: 0, by: -1) {
+            if let l = m[i]?.label, sections(at: ch, seg: i).isEmpty { return l }
+        }
+        return nil
+    }
+
     private static func pairSections(_ marks: [String: [String: Mark]]) -> [Section] {
         // 按阅读次序走一遍:同一段里先开后关(一段自成一节)
         var events: [(ch: Int, seg: Int, close: Bool, key: String)] = []
@@ -313,6 +360,13 @@ enum StudyStore {
 
     static func pack(_ book: String) -> StudyPack? {
         if let c = cache[book] { return c }
+        #if DEBUG
+        // 调试入口:DESK_STUDY=<路径> 读这份读法包(只顶替 book 与它相同的那本书),试读法包而不进仓库
+        if let f = ProcessInfo.processInfo.environment["DESK_STUDY"], let p = decode(try? Data(contentsOf: URL(fileURLWithPath: f)), book) {
+            cache[book] = p
+            return p
+        }
+        #endif
         let p = decode(try? Data(contentsOf: local(book)), book) ?? bundled(book)
         cache[book] = p
         return p
@@ -358,36 +412,8 @@ struct StudyCardRef: Identifiable, Hashable {
     }
 }
 
-/// 周易一卦里的一段是哪一种文字。经:卦辞、爻辞、用九用六;传:彖、大象、小象、文言。
-enum YiPart: String {
-    case judgment, tuan, daxiang, line, xiaoxiang, use, wenyan
-
-    static func of(_ s: Seg) -> YiPart? {
-        switch s.label {
-        case "卦辞": return .judgment
-        case "彖": return .tuan
-        case "文言": return .wenyan
-        case "象": return s.line == nil ? .daxiang : .xiaoxiang
-        default:
-            guard let l = s.line else { return nil }
-            return l == 7 ? .use : .line
-        }
-    }
-
-    var isJing: Bool { self == .judgment || self == .line || self == .use }
-    /// 页面上的段名
-    var tag: String {
-        switch self {
-        case .judgment: "卦辞"
-        case .tuan: "彖传"
-        case .daxiang: "大象"
-        case .line: "爻辞"
-        case .xiaoxiang: "小象"
-        case .use: "用九"
-        case .wenyan: "文言传"
-        }
-    }
-
+/// 周易的爻题(分层版式已改读读法包的 marks,这里只剩说明卡用的爻题拆解)。
+enum YiPart {
     /// 爻题拆开说:「九二」→ 九是阳爻,二是自下而上第二爻。
     static func explain(lineTitle t: String) -> String? {
         let cs = Array(t)
