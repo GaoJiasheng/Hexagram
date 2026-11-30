@@ -11,11 +11,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const PACKS = path.join(ROOT, 'public/desk/v1')
 export const STUDY_CACHE = path.join(ROOT, 'scripts/.cache/desk-study')
 
-export const TOP_KEYS = ['book', 'v', 'layers', 'marks', 'cards', 'outline', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'skeleton', 'wenyan', 'gua']
+export const TOP_KEYS = ['book', 'v', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'wenyan', 'gua']
 export const LAYER_STYLES = ['flush', 'flush-bold', 'indent', 'rule', 'quiet']
 export const OUTLINE_KINDS = ['tree', 'grid', 'matrix', 'list']
 export const XREF_KINDS = ['quote', 'echo', 'gloss', 'sequel']
 export const SET_KINDS = ['person', 'concept', 'line', 'motif', 'topic', 'pair']
+export const PATH_RULES = ['story', 'monologue', 'dialogue']
 // 字数上限(按字符数,不按字节)。§1 只给了前四条;其余几项是照同类比出来的(见交回说明)。
 export const LIMITS = { gist: 30, brief: 60, body: 160, note: 40, intro: 160, layerNote: 160, toc: 60, thesis: 60, label: 12 }
 
@@ -80,12 +81,24 @@ export function checkStudy(pack, book) {
   const hasSpeaker = (k) => Object.hasOwn(speakers, k)
 
   // —— A 分层 ——
+  const chapterLayers = []
   for (const [k, l] of Object.entries(layers)) {
     const w = `layers.${k}`
     need(w, 'name', l.name)
     if (l.style != null && !LAYER_STYLES.includes(l.style)) err(w, `style「${l.style}」不在 ${LAYER_STYLES.join(' / ')} 里`)
     cap(w, 'note', l.note, LIMITS.layerNote)
     cap(w, 'toc', l.toc, LIMITS.toc)
+    if (l.card != null && !hasCard(l.card)) err(w, `card「${l.card}」没定义`)
+    // 整章的层:chapters {from, to} 覆盖这些章;各层之间不重叠
+    if (l.chapters != null) {
+      const { from, to } = l.chapters
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from > to) err(w, `chapters 不对(${from}–${to})`)
+      else {
+        for (const c of [from, to]) if (!chs.has(c)) err(w, `chapters:没有第 ${c} 章`)
+        for (const [k2, r] of chapterLayers) if (from <= r.to && r.from <= to) err(w, `chapters ${from}–${to} 与层「${k2}」的 ${r.from}–${r.to} 重叠`)
+        chapterLayers.push([k, { from, to }])
+      }
+    }
   }
 
   // —— 段标记 ——
@@ -97,30 +110,52 @@ export function checkStudy(pack, book) {
       const w = `marks.${chKey}.${segKey}`
       if (!Number.isInteger(ch) || !Number.isInteger(seg)) { err(w, '章、段键须是整数'); continue }
       if (loc(w, { ch, seg }) == null) continue
-      if (m.layer != null && !hasLayer(m.layer)) err(w, `layer「${m.layer}」没定义`)
-      if (m.card != null && !hasCard(m.card)) err(w, `card「${m.card}」没定义`)
+      for (const f of ['layer', 'label', 'card', 'gist']) if (m[f] != null && typeof m[f] !== 'string') err(w, `${f} 须是字符串(节名与节卡按节键找卡,不在段上写数组)`)
+      if (typeof m.layer === 'string' && !hasLayer(m.layer)) err(w, `layer「${m.layer}」没定义`)
+      if (typeof m.card === 'string' && !hasCard(m.card)) err(w, `card「${m.card}」没定义`)
       if (m.speaker != null && !hasSpeaker(m.speaker)) err(w, `speaker「${m.speaker}」没定义`)
       if (m.set != null && !hasSet(m.set)) err(w, `set「${m.set}」没定义`)
       cap(w, 'gist', m.gist, LIMITS.gist)
       cap(w, 'label', m.label, LIMITS.label)
+      // says:谁开口;k 是引子(该段原文子串),n 指第几次出现(1 起)
+      if (m.says != null) {
+        if (!Array.isArray(m.says)) err(w, 'says 须是数组')
+        else for (const [i, sy] of m.says.entries()) {
+          const sw = `${w}.says[${i}]`
+          if (!hasSpeaker(sy.who)) err(sw, `who「${sy.who}」没定义`)
+          const text = chs.get(ch)[seg]
+          const times = sy.k ? text.split(sy.k).length - 1 : 0
+          if (!sy.k || !times) err(sw, `k「${sy.k ?? ''}」不是该段原文的子串`)
+          else if (sy.n != null && (!Number.isInteger(sy.n) || sy.n < 1 || sy.n > times)) err(sw, `n=${sy.n} 不对(「${sy.k}」在段里出现 ${times} 次)`)
+        }
+      }
+      for (const f of ['open', 'close']) if (m[f] != null && !(typeof m[f] === 'string' || (Array.isArray(m[f]) && m[f].every((x) => typeof x === 'string' && x)))) err(w, `${f} 须是字符串或字符串数组`)
       for (const o of [m.open ?? []].flat()) opens.push({ ch, seg, t: 0, key: o, w })
       for (const c of [m.close ?? []].flat()) opens.push({ ch, seg, t: 1, key: c, w })
     }
   }
-  // 同一段里先开后关(一段成节);全书一个栈:关的必须是最近开的那个,否则就是交叉
+  // 同一段里先开后关(一段成节);全书一个栈:一段上关的几节必须正是栈顶那几节(同段关的几节之间不论先后),否则就是交叉
   opens.sort((a, b) => a.ch - b.ch || a.seg - b.seg || a.t - b.t)
   const stack = []
   const seen = new Set()
-  for (const e of opens) {
+  for (let i = 0; i < opens.length; ) {
+    const e = opens[i]
     if (e.t === 0) {
       if (seen.has(e.key)) err(e.w, `节「${e.key}」开了两次`)
-      seen.add(e.key); stack.push(e)
-    } else if (!stack.length || stack.at(-1).key !== e.key) {
-      const inner = stack.at(-1)
-      err(e.w, stack.some((s) => s.key === e.key) ? `关「${e.key}」时「${inner.key}」(${inner.w})还没关——交叉了` : `关「${e.key}」前没有开`)
-      const i = stack.findIndex((s) => s.key === e.key)
-      if (i >= 0) stack.splice(i, 1)
-    } else stack.pop()
+      seen.add(e.key); stack.push(e); i++
+      continue
+    }
+    const group = []
+    while (i < opens.length && opens[i].t === 1 && opens[i].ch === e.ch && opens[i].seg === e.seg) group.push(opens[i++])
+    const keys = new Set(group.map((g) => g.key))
+    for (const g of group) if (!stack.some((s) => s.key === g.key)) { err(g.w, `关「${g.key}」前没有开`); keys.delete(g.key) }
+    const top = stack.slice(stack.length - keys.size)
+    if (!top.every((s) => keys.has(s.key))) {
+      const inner = stack.filter((s) => !keys.has(s.key)).at(-1)
+      const bad = group.find((g) => keys.has(g.key))
+      err(bad.w, `关「${[...keys].join('、')}」时「${inner.key}」(${inner.w})还没关——交叉了`)
+    }
+    for (let j = stack.length - 1; j >= 0; j--) if (keys.has(stack[j].key)) stack.splice(j, 1)
   }
   for (const s of stack) err(s.w, `节「${s.key}」开了没关`)
 
@@ -143,12 +178,27 @@ export function checkStudy(pack, book) {
         if (t != null && c.eg.q && !t.includes(c.eg.q)) err(`${w}.eg`, `引文「${c.eg.q}」不是落点 ${fmtLoc(c.eg.at)} 原文的子串`)
       } else offsite.push({ book: id, card: k, q: c.eg.q, from: c.eg.from || '' })
     }
+    // 由它来的成语:text 成语;from 原文里的出处句,有落点时须是落点原文子串;later 是后人概括(原文里没有这四个字)
+    if (c.chengyu != null && !Array.isArray(c.chengyu)) err(w, 'chengyu 须是数组')
+    for (const [i, cy] of (Array.isArray(c.chengyu) ? c.chengyu : []).entries()) {
+      const cw = `${w}.chengyu[${i}]`
+      need(cw, 'text', cy.text)
+      need(cw, 'from', cy.from)
+      cap(cw, 'note', cy.note, LIMITS.note)
+      if (cy.later != null && typeof cy.later !== 'boolean') err(cw, 'later 须是 true / false')
+      if (cy.at) {
+        const t = loc(`${cw}.at`, cy.at, { needSeg: true })
+        if (t != null && cy.from && !t.includes(cy.from)) err(cw, `from「${cy.from}」不是落点原文的子串`)
+      }
+    }
   }
 
   // —— C 结构目录 ——
   const o = pack.outline
   if (o) {
     if (!OUTLINE_KINDS.includes(o.kind)) err('outline', `kind「${o.kind}」不在 ${OUTLINE_KINDS.join(' / ')} 里`)
+    cap('outline', 'note', o.note, LIMITS.note)
+    for (const f of Object.keys(o)) if (!['kind', 'title', 'note', 'nodes', 'rows', 'cols', 'cells'].includes(f)) err('outline', `不认识的键「${f}」(第二目录写在顶层 indexes)`)
     const ranged = o.kind === 'tree' || o.kind === 'grid'
     const walk = (nodes, where, parent) => {
       let prev = null
@@ -157,6 +207,7 @@ export function checkStudy(pack, book) {
         need(w, 'title', n.title)
         cap(w, 'note', n.note, LIMITS.note)
         if (n.card != null && !hasCard(n.card)) err(w, `card「${n.card}」没定义`)
+        if (n.layer != null && !hasLayer(n.layer)) err(w, `layer「${n.layer}」没定义`)
         if (n.set != null && !hasSet(n.set)) err(w, `set「${n.set}」没定义`)
         if (n.at) loc(`${w}.at`, n.at)
         const hasRange = n.from != null || n.to != null
@@ -192,6 +243,46 @@ export function checkStudy(pack, book) {
     }
   }
 
+  // —— C′ 第二目录(论语孔门四科、庄子寓言目录……)——
+  if (pack.indexes != null && !Array.isArray(pack.indexes)) err('indexes', '须是数组')
+  const indexKeys = new Set()
+  for (const [i, ix] of (Array.isArray(pack.indexes) ? pack.indexes : []).entries()) {
+    const w = `indexes[${i}]${ix.key ? `「${ix.key}」` : ''}`
+    need(w, 'key', ix.key); need(w, 'title', ix.title)
+    if (indexKeys.has(ix.key)) err(w, 'key 重复')
+    indexKeys.add(ix.key)
+    cap(w, 'note', ix.note, LIMITS.note)
+    if (ix.at) loc(`${w}.at`, ix.at)
+    if (ix.card != null && !hasCard(ix.card)) err(w, `card「${ix.card}」没定义`)
+    if (!Array.isArray(ix.items) || !ix.items.length) { err(w, 'items 至少要有一条'); continue }
+    for (const [j, it] of ix.items.entries()) {
+      const iw = `${w}.items[${j}]${it.title ? `「${it.title}」` : ''}`
+      need(iw, 'title', it.title)
+      cap(iw, 'note', it.note, LIMITS.note)
+      if (it.at) loc(`${iw}.at`, it.at)
+      if (it.card != null && !hasCard(it.card)) err(iw, `card「${it.card}」没定义`)
+      for (const f of ['sets', 'tags']) {
+        if (it[f] == null) continue
+        if (!Array.isArray(it[f])) { err(iw, `${f} 须是数组`); continue }
+        for (const s of it[f]) if (!hasSet(s)) err(iw, `${f} 里的「${s}」没定义`)
+      }
+      if (!it.at && !it.card && !(it.sets || []).length) err(iw, '没有落点、卡、汇读,点了去不了哪里')
+    }
+  }
+
+  // —— 适合分行读的章 ——
+  if (pack.parallel != null) {
+    if (!Array.isArray(pack.parallel)) err('parallel', '须是章号数组')
+    else {
+      const seenCh = new Set()
+      for (const c of pack.parallel) {
+        if (!Number.isInteger(c) || !chs.has(c)) err('parallel', `没有第 ${c} 章`)
+        else if (seenCh.has(c)) err('parallel', `第 ${c} 章写了两次`)
+        seenCh.add(c)
+      }
+    }
+  }
+
   // —— D 互指 ——
   for (const [i, x] of (pack.xrefs || []).entries()) {
     const w = `xrefs[${i}]`
@@ -213,6 +304,7 @@ export function checkStudy(pack, book) {
       const iw = `${w}.items[${i}]`
       const t = loc(iw, it.at, { needSeg: true })
       cap(iw, 'note', it.note, LIMITS.note)
+      if (it.story != null && !seen.has(it.story)) err(iw, `story「${it.story}」不是 marks 里开过的节`)
       if (t != null && s.kind === 'person' && !names.some((n) => t.includes(n))) err(iw, `人名「${names.join(' / ')}」不在该段原文里`)
     }
   }
@@ -231,7 +323,8 @@ export function checkStudy(pack, book) {
     need(w, 'title', r.title)
     if (r.set != null) { if (!hasSet(r.set)) err(w, `set「${r.set}」没定义`) }
     else if (!(r.items || []).length) err(w, 'items 至少要有一条(或给 set)')
-    for (const [j, it] of (r.items || []).entries()) loc(`${w}.items[${j}]`, it)
+    for (const [j, it] of (r.items || []).entries()) { loc(`${w}.items[${j}]`, it); cap(`${w}.items[${j}]`, 'note', it?.note, LIMITS.note) }
+    cap(w, 'note', r.note, LIMITS.note)
   }
   for (const [i, q] of (pack.quiz || []).entries()) {
     const w = `quiz[${i}]`
@@ -252,7 +345,8 @@ export function checkStudy(pack, book) {
     if (p.layer != null && !hasLayer(p.layer)) err(w, `layer「${p.layer}」没定义`)
     if (p.speaker != null && !hasSpeaker(p.speaker)) err(w, `speaker「${p.speaker}」没定义`)
     if (p.set != null && !hasSet(p.set)) err(w, `set「${p.set}」没定义`)
-    if (p.layer == null && p.speaker == null && p.set == null && !(p.items || []).length) err(w, '没说走哪些段(layer / speaker / set / items 至少一样)')
+    if (p.rule != null && !PATH_RULES.includes(p.rule)) err(w, `rule「${p.rule}」不在 ${PATH_RULES.join(' / ')} 里`)
+    if (p.rule == null && p.layer == null && p.speaker == null && p.set == null && !(p.items || []).length) err(w, '没说走哪些段(rule / layer / speaker / set / items 至少一样)')
     for (const [j, it] of (p.items || []).entries()) loc(`${w}.items[${j}]`, it)
   }
 
@@ -273,11 +367,20 @@ export function checkStudy(pack, book) {
       if (!Number.isInteger(st.from) || !Number.isInteger(st.to) || st.from > st.to || st.from < 0 || st.to >= segs.length) err(sw, `段范围 ${st.from}–${st.to} 不对(本章 ${segs.length} 段)`)
       else if (st.from <= prevTo) err(sw, `与前一步重叠(前一步到第 ${prevTo} 段)`)
       else prevTo = st.to
-      for (const [j, it] of (st.items || []).entries()) {
-        const iw = `${sw}.items[${j}]`
-        need(iw, 'k', it.k)
-        if (it.at) { if (it.at.ch !== ch) err(iw, `落点不在本章(第 ${it.at.ch} 章)`); loc(iw, it.at, { needSeg: true }) }
-        else err(iw, '缺落点 at')
+      if (st.items != null) err(sw, 'items 已取消,列举写成 lists: [{title, items}]')
+      if (st.lists != null && !Array.isArray(st.lists)) err(sw, 'lists 须是数组')
+      for (const [li, ls] of (Array.isArray(st.lists) ? st.lists : []).entries()) {
+        const lw = `${sw}.lists[${li}]${ls.title ? `「${ls.title}」` : ''}`
+        need(lw, 'title', ls.title)
+        if (!Array.isArray(ls.items) || !ls.items.length) { err(lw, 'items 至少要有一条'); continue }
+        for (const [j, it] of ls.items.entries()) {
+          const iw = `${lw}.items[${j}]`
+          need(iw, 'k', it.k)
+          if (!it.at) { err(iw, '缺落点 at'); continue }
+          if (it.at.ch !== ch) err(iw, `落点不在本章(第 ${it.at.ch} 章)`)
+          const t = loc(iw, it.at, { needSeg: true })
+          if (t != null && it.k && !t.includes(it.k)) err(iw, `名目「${it.k}」不是该段原文的子串`)
+        }
       }
     }
   }

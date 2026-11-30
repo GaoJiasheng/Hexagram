@@ -16,11 +16,20 @@ struct StudyPack: Decodable {
 
     enum LayerStyle: String { case flush, flushBold = "flush-bold", indent, rule, quiet }
 
+    /// 章号范围(含两端)。
+    struct ChapterRange: Decodable, Hashable {
+        var from: Int
+        var to: Int
+        func contains(_ ch: Int) -> Bool { from <= ch && ch <= to }
+    }
+
     struct Layer: Decodable, Hashable {
         var name: String
         var note: String      // 说明卡底下那一段交代(缺省为空)
         var toc: String?      // 目录里这一层的一句交代
         var style: String?    // 原样存;认不出的样式不至于让整层解不开
+        var card: String?     // 这一层的说明卡
+        var chapters: ChapterRange?   // 整章的层(庄子内 / 外 / 杂篇):覆盖这些章
         var styleKind: LayerStyle? { style.flatMap(LayerStyle.init(rawValue:)) }
         init(from d: Decoder) throws {
             let c = try d.container(keyedBy: K.self)
@@ -28,8 +37,10 @@ struct StudyPack: Decodable {
             note = (try? c.decode(String.self, forKey: .note)) ?? ""
             toc = try? c.decode(String.self, forKey: .toc)
             style = try? c.decode(String.self, forKey: .style)
+            card = try? c.decode(String.self, forKey: .card)
+            chapters = try? c.decode(ChapterRange.self, forKey: .chapters)
         }
-        private enum K: String, CodingKey { case name, note, toc, style }
+        private enum K: String, CodingKey { case name, note, toc, style, card, chapters }
     }
 
     /// 一段的标记:属哪一层、段名与说明卡、说话人、段旨、汇读键、从这段起 / 到这段止的节。
@@ -40,6 +51,7 @@ struct StudyPack: Decodable {
         var speaker: String?
         var gist: String?
         var set: String?
+        var says: [Say]       // 这一段里谁开口(论语)
         var open: [String]    // 一段上可以同时起几节(写成字符串或数组都认)
         var close: [String]
         init(from d: Decoder) throws {
@@ -50,6 +62,7 @@ struct StudyPack: Decodable {
             speaker = try? c.decode(String.self, forKey: .speaker)
             gist = try? c.decode(String.self, forKey: .gist)
             set = try? c.decode(String.self, forKey: .set)
+            says = (try? c.decode([Lenient<Say>].self, forKey: .says))?.compactMap(\.value) ?? []
             open = Self.strings(c, .open)
             close = Self.strings(c, .close)
         }
@@ -57,7 +70,15 @@ struct StudyPack: Decodable {
             if let s = try? c.decode(String.self, forKey: k) { return [s] }
             return (try? c.decode([String].self, forKey: k)) ?? []
         }
-        private enum K: String, CodingKey { case layer, label, card, speaker, gist, set, open, close }
+        private enum K: String, CodingKey { case layer, label, card, speaker, gist, set, says, open, close }
+    }
+    /// 一处开口:k 是引出说话的那几个字(原文子串),n 是它在段里第几次出现(1 起;nil = 第一次)。
+    struct Say: Decodable, Hashable { var k: String; var who: String; var n: Int? }
+
+    /// 数组里某一条解不开只丢那一条。
+    struct Lenient<T: Decodable>: Decodable {
+        var value: T?
+        init(from d: Decoder) throws { value = try? T(from: d) }
     }
 
     struct Eg: Decodable, Hashable {
@@ -72,6 +93,23 @@ struct StudyPack: Decodable {
         }
         private enum K: String, CodingKey { case q, from, at }
     }
+    /// 由这一处来的成语。from 是原文里的出处句;later = 后人概括(原文里没有这几个字)。
+    struct Chengyu: Decodable, Hashable {
+        var text: String
+        var from: String
+        var note: String?
+        var later: Bool
+        var at: Loc?
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            text = try c.decode(String.self, forKey: .text)
+            from = (try? c.decode(String.self, forKey: .from)) ?? ""
+            note = try? c.decode(String.self, forKey: .note)
+            later = (try? c.decode(Bool.self, forKey: .later)) ?? false
+            at = try? c.decode(Loc.self, forKey: .at)
+        }
+        private enum K: String, CodingKey { case text, from, note, later, at }
+    }
     struct Card: Decodable, Hashable {
         var same: String?     // 与另一张卡同一份内容(系辞上、系辞下 → 系辞)
         var name: String?
@@ -84,12 +122,30 @@ struct StudyPack: Decodable {
         var eg: Eg?
         var see: [String]?    // 卡底下列的相关卡,可以接着点
         var set: String?      // 「全书还有 N 处」进的汇读
+        var chengyu: [Chengyu]?   // 由它来的成语
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            same = try? c.decode(String.self, forKey: .same)
+            name = try? c.decode(String.self, forKey: .name)
+            short = try? c.decode(String.self, forKey: .short)
+            layer = try? c.decode(String.self, forKey: .layer)
+            kicker = try? c.decode(String.self, forKey: .kicker)
+            brief = try? c.decode(String.self, forKey: .brief)
+            intro = try? c.decode(String.self, forKey: .intro)
+            body = try? c.decode([String].self, forKey: .body)
+            eg = try? c.decode(Eg.self, forKey: .eg)
+            see = try? c.decode([String].self, forKey: .see)
+            set = try? c.decode(String.self, forKey: .set)
+            chengyu = (try? c.decode([Lenient<Chengyu>].self, forKey: .chengyu))?.compactMap(\.value)
+        }
+        private enum K: String, CodingKey { case same, name, short, layer, kicker, brief, intro, body, eg, see, set, chengyu }
     }
 
     // —— C 结构目录 ——
     struct Outline: Decodable, Hashable {
         var kind: String              // tree · grid · matrix · list
         var title: String?
+        var note: String?             // 这张目录的一句交代(孙子:「通行的一种分法,不是原书所分」)
         var nodes: [Node]?
         var rows: [Axis]?
         var cols: [Axis]?
@@ -103,6 +159,7 @@ struct StudyPack: Decodable {
         var to: Int?
         var at: Loc?          // 指到一处(list)
         var card: String?
+        var layer: String?    // 这一块属哪一层(庄子内篇 → nei)
         var set: String?
         var children: [Node]?
     }
@@ -120,6 +177,34 @@ struct StudyPack: Decodable {
     }
     struct Cell: Decodable, Hashable { var title: String?; var at: Loc; var n: Int? }
 
+    // —— C′ 第二目录(论语孔门四科、庄子寓言目录)——
+    struct Index: Decodable, Hashable {
+        var key: String
+        var title: String
+        var note: String?
+        var at: Loc?          // 这张目录本身出自哪里(四科出先进篇)
+        var card: String?
+        var items: [IndexItem]
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            key = try c.decode(String.self, forKey: .key)
+            title = (try? c.decode(String.self, forKey: .title)) ?? key
+            note = try? c.decode(String.self, forKey: .note)
+            at = try? c.decode(Loc.self, forKey: .at)
+            card = try? c.decode(String.self, forKey: .card)
+            items = (try? c.decode([Lenient<IndexItem>].self, forKey: .items))?.compactMap(\.value) ?? []
+        }
+        private enum K: String, CodingKey { case key, title, note, at, card, items }
+    }
+    struct IndexItem: Decodable, Hashable {
+        var title: String
+        var note: String?
+        var at: Loc?
+        var card: String?
+        var sets: [String]?   // 这一条下挂的汇读(四科「德行」→ 四个人)
+        var tags: [String]?   // 标签(寓言的母题),也是汇读键
+    }
+
     // —— D 互指 ——
     struct Xref: Decodable, Hashable {
         var from: Loc
@@ -129,7 +214,7 @@ struct StudyPack: Decodable {
     }
 
     // —— E 汇读 ——
-    struct SetItem: Decodable, Hashable { var at: Loc; var note: String? }
+    struct SetItem: Decodable, Hashable { var at: Loc; var note: String?; var story: String? }   // story:这一处在哪则故事里(节键)
     struct StudySet: Decodable, Hashable {
         var kind: String      // person · concept · line …
         var name: String
@@ -143,14 +228,36 @@ struct StudyPack: Decodable {
     struct Speaker: Decodable, Hashable { var name: String; var short: String?; var set: String?; var card: String? }
 
     // —— G 背与测 ——
-    struct Recite: Decodable, Hashable { var title: String; var set: String?; var items: [Loc]? }
+    struct Recite: Decodable, Hashable {
+        var title: String
+        var note: String?
+        var set: String?
+        var items: [Loc]?
+        /// 与 items 一一对应的附注(「扶摇直上 · 鲲鹏图南」);没写的是 nil。
+        var itemNotes: [String?]
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            title = try c.decode(String.self, forKey: .title)
+            note = try? c.decode(String.self, forKey: .note)
+            set = try? c.decode(String.self, forKey: .set)
+            items = try? c.decode([Loc].self, forKey: .items)
+            itemNotes = (try? c.decode([Noted].self, forKey: .items))?.map(\.note) ?? []
+        }
+        func note(at i: Int) -> String? { itemNotes.indices.contains(i) ? itemNotes[i] : nil }
+        private struct Noted: Decodable { var note: String? }
+        private enum K: String, CodingKey { case title, note, set, items }
+    }
     struct Quiz: Decodable, Hashable { var kind: String; var title: String?; var set: String?; var recite: String?; var items: [Loc]? }
 
     // —— H 筛读 ——
+    /// 按规则筛段的读法:story 只读故事起止之内 · monologue 只读一人独白 · dialogue 只读问答。
+    enum PathRule: String { case story, monologue, dialogue }
     struct ReadPath: Decodable, Hashable {
         var key: String
         var title: String
         var note: String?
+        var rule: String?     // 原样存;认不出的规则不至于让整条解不开
+        var ruleKind: PathRule? { rule.flatMap(PathRule.init(rawValue:)) }
         var layer: String?
         var speaker: String?
         var set: String?
@@ -164,8 +271,9 @@ struct StudyPack: Decodable {
         var gist: String?
         var from: Int         // 本章段下标
         var to: Int
-        var items: [StepItem]?
+        var lists: [StepList]?    // 这一步里的几组列举(五事、七计……)
     }
+    struct StepList: Decodable, Hashable { var title: String; var items: [StepItem] }
     struct StepItem: Decodable, Hashable { var k: String; var at: Loc }
 
     // —— 周易第一期 ——
@@ -182,12 +290,14 @@ struct StudyPack: Decodable {
     var marks: [String: [String: Mark]]     // 章号 → 段下标 → 标记(键是字符串,照 JSON 原样)
     var cards: [String: Card]
     var outline: Outline?
+    var indexes: [Index]      // 第二目录
     var xrefs: [Xref]
     var sets: [String: StudySet]
     var speakers: [String: Speaker]
     var recite: [Recite]
     var quiz: [Quiz]
     var paths: [ReadPath]
+    var parallel: [Int]       // 适合分行读的章(道德经)
     var skeleton: [String: Skeleton]
     var wenyan: [String: Wenyan]?
     var gua: [String: GuaInfo]?
@@ -205,18 +315,20 @@ struct StudyPack: Decodable {
         marks = (try? c.decode([String: [String: Mark]].self, forKey: .marks)) ?? [:]
         cards = (try? c.decode([String: Card].self, forKey: .cards)) ?? [:]
         outline = try? c.decode(Outline.self, forKey: .outline)
+        indexes = (try? c.decode([Lenient<Index>].self, forKey: .indexes))?.compactMap(\.value) ?? []
         xrefs = (try? c.decode([Xref].self, forKey: .xrefs)) ?? []
         sets = (try? c.decode([String: StudySet].self, forKey: .sets)) ?? [:]
         speakers = (try? c.decode([String: Speaker].self, forKey: .speakers)) ?? [:]
         recite = (try? c.decode([Recite].self, forKey: .recite)) ?? []
         quiz = (try? c.decode([Quiz].self, forKey: .quiz)) ?? []
         paths = (try? c.decode([ReadPath].self, forKey: .paths)) ?? []
+        parallel = (try? c.decode([Int].self, forKey: .parallel)) ?? []
         skeleton = (try? c.decode([String: Skeleton].self, forKey: .skeleton)) ?? [:]
         wenyan = try? c.decode([String: Wenyan].self, forKey: .wenyan)
         gua = try? c.decode([String: GuaInfo].self, forKey: .gua)
         sections = Self.pairSections(marks)
     }
-    private enum K: String, CodingKey { case book, v, layers, marks, cards, outline, xrefs, sets, speakers, recite, quiz, paths, skeleton, wenyan, gua }
+    private enum K: String, CodingKey { case book, v, layers, marks, cards, outline, indexes, xrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -240,6 +352,33 @@ struct StudyPack: Decodable {
     func speaker(_ key: String) -> Speaker? { speakers[key] }
     func path(_ key: String) -> ReadPath? { paths.first { $0.key == key } }
     func skeleton(ch: Int) -> Skeleton? { skeleton[String(ch)] }
+    func index(_ key: String) -> Index? { indexes.first { $0.key == key } }
+    /// 这一章适不适合分行读(道德经:排比、对句多的章)。
+    func isParallel(ch: Int) -> Bool { parallel.contains(ch) }
+    /// 覆盖这一章的整章层(庄子:内 / 外 / 杂篇)。
+    func chapterLayer(ch: Int) -> (key: String, layer: Layer)? {
+        layers.filter { $0.value.chapters?.contains(ch) == true }.min { $0.key < $1.key }.map { ($0.key, $0.value) }
+    }
+    /// 一章的章卡:第 0 段只有 card、没有 label 与 layer 时就是(整章层的卡构建时已补进第 0 段)。
+    func chapterCardKey(ch: Int) -> String? {
+        guard let m = mark(ch: ch, seg: 0), m.label == nil, m.layer == nil else { return nil }
+        return m.card
+    }
+    /// 某一处成语出自哪张卡(反查:点原文里的出处句)。
+    func chengyu(at ch: Int, seg: Int) -> [(card: String, item: Chengyu)] {
+        cards.sorted { $0.key < $1.key }.flatMap { k, c in (c.chengyu ?? []).filter { $0.at?.covers(ch: ch, seg: seg) == true }.map { (k, $0) } }
+    }
+    /// 某一则故事(节键)出现在哪些汇读里。
+    func sets(story key: String) -> [(key: String, set: StudySet)] {
+        sets.filter { $0.value.items.contains { $0.story == key } }.sorted { $0.key < $1.key }.map { ($0.key, $0.value) }
+    }
+    /// 这一段在不在某条读法里:有 items 的以 items 为准(论语独白 / 问答两条是构建期机算好的);
+    /// 只有 rule: story 的,看这一段落不落在 story: 开头的节里;别的判不了返回 nil(由调用方按 layer / speaker / set 筛)。
+    func path(_ p: ReadPath, includes ch: Int, seg: Int) -> Bool? {
+        if let items = p.items, !items.isEmpty { return items.contains { $0.covers(ch: ch, seg: seg) } }
+        if p.ruleKind == .story { return sections(at: ch, seg: seg).contains { $0.key.hasPrefix("story:") } }
+        return nil
+    }
 
     /// 从这一段出发的互指(这一段里有字句说的是别处)。
     func xrefs(from ch: Int, seg: Int) -> [Xref] { xrefs.filter { $0.from.covers(ch: ch, seg: seg) } }

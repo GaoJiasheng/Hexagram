@@ -23,9 +23,12 @@
   // —— A 分层:这本书有哪几层文字,各怎么排 ——
   "layers": {
     "jing":  { "name": "经", "style": "flush-bold", "note": "一句交代", "toc": "目录里的一句" },
-    "zhuan": { "name": "传", "style": "indent" }
+    "zhuan": { "name": "传", "style": "indent" },
+    "nei":   { "name": "内篇", "style": "flush", "card": "l-nei", "chapters": { "from": 1, "to": 7 } }
   },
   // style:flush 顶格 · flush-bold 顶格加重 · indent 低一格 · rule 左侧一道细线(故事、引文)· quiet 小一号淡一些(后人附益)
+  // chapters:整章的层(庄子内 / 外 / 杂篇),各层不重叠。带 card 的,构建时给这些章的第 0 段补上 card(该段已有 card 的不动);
+  //   App 把「第 0 段只有 card、没有 label 与 layer」当作这一章的卡,排在章题上方。
 
   // —— 每段的标记(只写有标记的段)——
   "marks": {
@@ -34,23 +37,36 @@
       "5":  { "says": [ {"k": "子贡问曰", "who": "zigong"}, {"k": "子曰", "who": "kongzi", "n": 1} ], "gist": "一句段旨" },
                                  // says:这一段里谁开口,k 是引出他说话的那几个字(原文子串),同一个 k 在段里出现几次的用 n 指第几次(1 起)
       "12": { "open": "story:paoding" },      // 从这段起是一则故事 / 一节
-      "15": { "close": "story:paoding" }
+      "15": { "close": "story:paoding" },
+      "20": { "open": ["story:a", "story:b"], "close": ["story:a", "story:b"] }   // 同一段起几节写数组
     }
   },
+  // 节的卡就是与节键同名的卡(cards["story:paoding"]),找不到再去掉末尾「:…」找(line:3 → line);节名取卡的 name、页脚取 short。
+  // 段上的 label / card 只能是字符串:不靠同段的 label / card 给节起名。
 
   // —— B 说明卡 ——
   "cards": {
     "judgment": { "name": "卦辞", "layer": "jing", "kicker": "经 · 每卦一条", "brief": "…", "body": ["…"],
-                  "eg": { "q": "原文", "from": "出处", "at": {"ch": 1, "seg": 0} }, "see": ["tuan"] }
+                  "eg": { "q": "原文", "from": "出处", "at": {"ch": 1, "seg": 0} }, "see": ["tuan"] },
+    "story:paoding": { "name": "庖丁解牛", "short": "庖丁",          // short:页脚这类窄处用的短名
+                  "chengyu": [ { "text": "游刃有余", "from": "恢恢乎其于游刃必有余地矣", "later": true, "note": "…", "at": {"ch": 3, "seg": 1} } ] }
+                  // chengyu:由它来的成语。from 是原文里的出处句;later 是后人概括(原文里没有这几个字)
   },
 
   // —— C 结构目录:书的形 ——
   "outline": {
     "kind": "tree",              // tree 树 · grid 方阵(六十四卦)· matrix 表(行 × 列)· list 清单(寓言索引)
     "title": "全书怎么组成",
-    "nodes": [ { "title": "上论", "note": "…", "from": 1, "to": 10, "children": [] } ],
+    "note": "这是通行的一种分法,不是原书所分",
+    "nodes": [ { "title": "上论", "note": "…", "from": 1, "to": 10, "card": "l-shang", "layer": "nei", "children": [] } ],
     "rows": [], "cols": [], "cells": {}     // matrix 才有:cells["行键|列键"] = { title, at: 落点, n? }
   },
+
+  // —— C′ 第二目录:另一种排法的目录(论语孔门四科、庄子寓言目录)——
+  "indexes": [ { "key": "sike", "title": "孔门四科", "note": "…", "at": {"ch": 11, "seg": 1}, "card": "sike",
+                 "items": [ { "title": "德行", "sets": ["person:yanyuan"] },
+                            { "title": "庖丁解牛", "at": {"ch": 3, "seg": 1}, "card": "story:paoding", "tags": ["motif:ji"], "note": "…" } ] } ],
+  // 每条至少有 at / card / sets 之一;sets 是下挂的汇读,tags 是标签(也是汇读键)
 
   // —— D 互指:这一处说的是书里另一处 ——
   "xrefs": [ { "from": {"ch": 76, "seg": 1, "k": "鸣鹤在阴"}, "to": {"ch": 61, "seg": 5}, "kind": "quote", "note": "系辞引中孚九二" } ],
@@ -58,7 +74,8 @@
 
   // —— E 汇读:按一个键把散在各处的话拢到一起 ——
   "sets": {
-    "person:zigong": { "kind": "person", "name": "子贡", "card": "p-zigong", "items": [ { "at": {"ch": 1, "seg": 9, "k": "子贡曰"}, "note": "问" } ] },
+    "person:zigong": { "kind": "person", "name": "子贡", "aliases": ["赐"], "card": "p-zigong", "items": [ { "at": {"ch": 1, "seg": 9, "k": "子贡曰"}, "note": "问" } ] },
+    "motif:ji":      { "kind": "motif", "name": "技", "items": [ { "at": {"ch": 3, "seg": 1}, "story": "story:paoding", "note": "庖丁解牛" } ] },
     "concept:ren":   { "kind": "concept", "name": "仁", "items": [] },
     "line:1.2":      { "kind": "line", "name": "乾 · 九二", "items": [] }
   },
@@ -67,26 +84,39 @@
   "speakers": { "kongzi": { "name": "孔子", "short": "子" }, "zigong": { "name": "子贡", "set": "person:zigong" } },
 
   // —— G 背与测 ——
-  "recite": [ { "title": "大象六十四条", "items": [ {"ch": 1, "seg": 2} ] } ],
+  "recite": [ { "title": "大象六十四条", "note": "…", "items": [ {"ch": 1, "seg": 2, "note": "乾"} ] } ],
   "quiz":   [ { "kind": "gua-name", "title": "认卦" } ],          // 题型由 App 内置,数据只点名用哪种
 
   // —— H 筛读:同一本书的另一条读法 ——
   "paths": [ { "key": "jing-only", "title": "只读经文", "note": "第一遍这么读", "layer": "jing" },
-             { "key": "first5", "title": "先读五章", "items": [ {"ch": 1}, {"ch": 8} ] } ],
+             { "key": "first5", "title": "先读五章", "items": [ {"ch": 1}, {"ch": 8} ] },
+             { "key": "stories", "title": "只读故事", "rule": "story" } ],
+  // rule:story 只读故事起止之内 · monologue 只读一人独白 · dialogue 只读问答;有 rule 时 items 可省(论语那两条的 items 是机算好的)
+  "parallel": [2, 3, 5],                  // 适合分行读的章(道德经:排比、对句多)
 
   // —— I 骨架:一篇的论证怎么走(论证类)——
-  "skeleton": { "1": { "thesis": "这一篇要证什么", "steps": [ { "title": "五事", "from": 1, "to": 3, "items": [ {"k": "道", "at": {"ch": 1, "seg": 2, "k": "道者"}} ] } ] } }
+  "skeleton": { "1": { "thesis": "这一篇要证什么", "steps": [ { "title": "五事七计", "gist": "一句", "from": 1, "to": 3,
+                 "lists": [ { "title": "五事", "items": [ {"k": "道", "at": {"ch": 1, "seg": 2, "k": "道者"}} ] }, { "title": "七计", "items": [] } ] } ] } }
+  // 一步可以有几组列举(lists);原来的 steps[].items 取消
 }
 ```
 
 **闸**(`scripts/desk/check-desk-study.mjs`,并进 `check-desk-packs`):
 
+- 顶层只认上面这些键(另认周易第一期的 `wenyan / gua`),不认识的算错;`outline` 里也只认 `kind / title / note / nodes / rows / cols / cells`。
 - 每个落点的章、段存在;有 `k` 的必须是该段原文的精确子串。
-- `marks` 里的 `layer / card` 与 `says[].who` 在本包里有定义;`open / close` 成对、不交叉。
+- `marks` 里的 `layer / card` 与 `says[].who` 在本包里有定义,`label / card / layer / gist` 是字符串;`says[].k` 是该段原文子串、`n` 不超过出现次数;`open / close` 是字符串或字符串数组,成对、不交叉(同一段上关的几节之间不论先后)。
+- `layers[].chapters` 的章存在、各层不重叠;`layers[].card`、`outline` 节点的 `card / layer` 有定义。
 - `outline` 的 `from / to` 连续不重叠;`matrix` 的格都指得到。
-- `sets` 每条 `items` 至少一个;`person` 类的名字须在所指段里出现。
-- 说明卡 `eg.q` 是所标落点原文的子串;站外引文(没有落点的)单列出来供人核。
-- 字数:`gist` ≤ 30,`brief` ≤ 60,`body` 每段 ≤ 160,`note` ≤ 40。
+- `indexes`:`key` 不重复、有 `title`;落点成立,`card` 与 `sets / tags` 里的汇读键有定义;每条至少有 `at / card / sets` 之一。
+- `parallel` 的章存在、不重复。
+- `sets` 每条 `items` 至少一个;`person` 类的名字(或 `aliases`)须在所指段里出现;条目的 `story` 须是 marks 里开过的节。
+- 说明卡 `eg.q` 是所标落点原文的子串;站外引文(没有落点的)单列出来供人核。`chengyu` 每条有 `text / from`,有落点的 `from` 须是落点原文子串。
+- `paths`:`rule` 只能是 `story / monologue / dialogue`;没有 `rule` 的,`layer / speaker / set / items` 至少一样。
+- `skeleton`:步的段范围依次往后、不重叠;`lists` 每组有 `title`、至少一条;每条的 `at` 在本章、`at.k` 与名目 `k` 都是该段原文子串;写了旧的 `steps[].items` 算错。
+- 字数:`gist` ≤ 30,`brief` ≤ 60,`body` 每段 ≤ 160,`note` ≤ 40(卡的成语、汇读 / 背诵 / 第二目录的条目同此)。
+
+草稿(`scripts/authored/desk-study/drafts/<id>.json`,各书代理起草,build-study 不扫)转正式:`node scripts/desk/study/normalize-draft.mjs <id> [--dry]`——旧写法(步的 `items`、同段数组的 `label / card`、`outline.groups / fables`、写成说明文字的 `rule`……)转成上面的格式,写到 `scripts/authored/desk-study/<id>.json`,顺手过一遍闸;幂等。
 
 ## 2 · 九个通用件
 

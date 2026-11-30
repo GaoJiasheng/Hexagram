@@ -3,6 +3,8 @@
 //       + scripts/authored/desk-study/derived/<id>/*.json(各书派生脚本产出、人核过的部分,可没有)
 //   → 合并、过闸(check-desk-study.mjs)→ scripts/.cache/desk-study/<id>.study.json(以后发布用)
 //   内置六本另写一份 apps/desk/Desk/Study/<id>.study.json(入库;App 构建时当资源带上)。
+//   drafts/ 子目录是各书代理的草稿,不扫;转正式用 scripts/desk/study/normalize-draft.mjs <id>。
+//   合并后展开整章的层:layers[键].chapters 带 card 的,给这些章的第 0 段补 card(expandLayerCards)。
 // 周易另有四步:卡里引文按 eg.src 回查站内原文、文言分节校验、各卦提要(src/data/yijing/hexagrams.json)——第一期起就有;
 //   外加 marks 由内容包派生(yijingMarks:每段属经属传、段名与卡、爻辞与文言两种节、十翼各篇的卡),App 排版只读它,不再按段名猜。
 import fs from 'node:fs'
@@ -128,7 +130,7 @@ function yijingMarks(book, wenyanSrc, cards, err) {
 
 // —— 合并:人写的为底,派生片段补进来;同一个键两边都写了算错(免得静默覆盖人核过的字)——
 const MAP_KEYS = ['layers', 'cards', 'sets', 'speakers', 'skeleton']
-const LIST_KEYS = ['xrefs', 'recite', 'quiz', 'paths']
+const LIST_KEYS = ['xrefs', 'recite', 'quiz', 'paths', 'indexes', 'parallel']
 function merge(base, part, where, err) {
   for (const [k, v] of Object.entries(part)) {
     if (k === 'book' || k === 'v') continue
@@ -145,6 +147,22 @@ function merge(base, part, where, err) {
     } else if (k === 'outline') { if (base.outline) err(`${where}:outline 已有,不覆盖`); else base.outline = v }
     else err(`${where}:不认识的键「${k}」`)
   }
+}
+
+// 整章的层(layers[键].chapters {from, to},庄子内 / 外 / 杂篇)带 card 的:这些章的第 0 段没有 card 就补上这层的卡
+// (App 把「第 0 段只有 card、没有 label 与 layer」当作这一章的卡,排在章题上方)。真源里只写一次,不逐章抄。
+function expandLayerCards(out) {
+  for (const l of Object.values(out.layers || {})) {
+    const r = l.chapters
+    if (!l.card || !r || !Number.isInteger(r.from) || !Number.isInteger(r.to)) continue
+    for (let ch = r.from; ch <= r.to; ch++) {
+      const m = ((out.marks ??= {})[String(ch)] ??= {})
+      const s0 = (m['0'] ??= {})
+      if (s0.card == null) s0.card = l.card
+    }
+  }
+  // 章、段按数序排(新补的第 0 段、新补的章落在该在的位置)
+  if (out.marks) out.marks = Object.fromEntries(Object.entries(out.marks).sort((a, b) => a[0] - b[0]).map(([ch, segs]) => [ch, Object.fromEntries(Object.entries(segs).sort((a, b) => a[0] - b[0]))]))
 }
 
 // 产出的键次序固定(book、v 在前),内容一样则文件一样
@@ -176,6 +194,7 @@ function build(id) {
   }
   const dDir = path.join(ROOT, AUTHORED, 'derived', id)
   if (fs.existsSync(dDir)) for (const f of fs.readdirSync(dDir).filter((f) => f.endsWith('.json')).sort()) merge(out, JSON.parse(fs.readFileSync(path.join(dDir, f), 'utf8')), `derived/${id}/${f}`, err)
+  expandLayerCards(out)
   out = ordered(out)
 
   const book = loadBookPack(id)

@@ -81,4 +81,59 @@ describe('读法包闸', () => {
     expect(has(run(base({ marks: { 1: { 1: { gist: long(31) } } } })), /gist 31 字/)).toBe(true)
     expect(has(run(base({ paths: [{ key: 'p', title: '路', note: long(41), items: [{ ch: 1 }] }] })), /note 41 字/)).toBe(true)
   })
+
+  it('marks:label / card 须是字符串;open / close 可为数组;says 的 who / k / n', () => {
+    const r = run(base({ cards: { a: { name: '甲' } }, marks: { 1: { 1: { label: ['甲', '乙'], card: ['a'], open: ['x', 'y'], close: ['y', 'x'] } } } }))
+    expect(has(r, /label 须是字符串/)).toBe(true)
+    expect(has(r, /card 须是字符串/)).toBe(true)
+    expect(has(r, /交叉|开了/)).toBe(false)
+    const says = (sy) => run(base({ speakers: { kongzi: { name: '孔子' } }, marks: { 1: { 1: { says: [sy] } } } }))
+    expect(says({ k: '子曰', who: 'kongzi' }).errors).toEqual([])
+    expect(has(says({ k: '子曰', who: 'zigong' }), /who「zigong」没定义/)).toBe(true)
+    expect(has(says({ k: '有子曰', who: 'kongzi' }), /k「有子曰」不是/)).toBe(true)
+    expect(has(says({ k: '子曰', who: 'kongzi', n: 2 }), /n=2 不对/)).toBe(true)
+  })
+
+  it('骨架的列举 lists:落点在本章,at.k 与名目 k 都是原文子串;旧 items 报错', () => {
+    const sk = (step) => run(base({ skeleton: { 1: { thesis: '论', steps: [{ title: '步', from: 0, to: 1, ...step }] } } }))
+    expect(sk({ lists: [{ title: '二事', items: [{ k: '学', at: { ch: 1, seg: 1, k: '学而时习之' } }] }] }).errors).toEqual([])
+    expect(has(sk({ lists: [{ title: '二事', items: [{ k: '思', at: { ch: 1, seg: 1, k: '学而时习之' } }] }] }), /名目「思」不是/)).toBe(true)
+    expect(has(sk({ lists: [{ title: '二事', items: [{ k: '学', at: { ch: 2, seg: 1 } }] }] }), /落点不在本章/)).toBe(true)
+    expect(has(sk({ items: [{ k: '学', at: { ch: 1, seg: 1 } }] }), /items 已取消/)).toBe(true)
+  })
+
+  it('整章的层 chapters:章存在、各层不重叠、card 有定义', () => {
+    const ly = (layers) => run(base({ cards: { c: { name: '卡' } }, layers }))
+    expect(ly({ a: { name: '上', chapters: { from: 1, to: 1 }, card: 'c' }, b: { name: '下', chapters: { from: 2, to: 2 } } }).errors).toEqual([])
+    expect(has(ly({ a: { name: '上', chapters: { from: 1, to: 2 } }, b: { name: '下', chapters: { from: 2, to: 2 } } }), /重叠/)).toBe(true)
+    expect(has(ly({ a: { name: '上', chapters: { from: 1, to: 3 } } }), /没有第 3 章/)).toBe(true)
+    expect(has(ly({ a: { name: '上', card: 'nope' } }), /card「nope」没定义/)).toBe(true)
+  })
+
+  it('第二目录 indexes 与 parallel', () => {
+    const sets = { 'person:zigong': { kind: 'person', name: '子贡', items: [{ at: { ch: 2, seg: 1 } }] } }
+    const ix = (items, extra = {}) => run(base({ sets, indexes: [{ key: 'k', title: '目', items, ...extra }] }))
+    expect(ix([{ title: '言语', sets: ['person:zigong'] }, { title: '学', at: { ch: 1, seg: 1 }, tags: ['person:zigong'] }]).errors).toEqual([])
+    expect(has(ix([{ title: '言语', sets: ['person:x'] }]), /sets 里的「person:x」没定义/)).toBe(true)
+    expect(has(ix([{ title: '空' }]), /去不了哪里/)).toBe(true)
+    expect(has(ix([{ title: '卡', card: 'nope' }]), /card「nope」没定义/)).toBe(true)
+    expect(has(ix([]), /items 至少要有一条/)).toBe(true)
+    expect(has(run(base({ outline: { kind: 'list', fables: [] } })), /不认识的键「fables」/)).toBe(true)
+    expect(run(base({ parallel: [1, 2] })).errors).toEqual([])
+    expect(has(run(base({ parallel: [1, 3] })), /没有第 3 章/)).toBe(true)
+    expect(has(run(base({ parallel: [1, 1] })), /写了两次/)).toBe(true)
+  })
+
+  it('卡的成语、汇读条目的 story、path 的 rule', () => {
+    const cy = (c) => run(base({ cards: { a: { name: '甲', chengyu: [c] } } }))
+    expect(cy({ text: '学而时习', from: '学而时习之', later: true, at: { ch: 1, seg: 1, k: '学而时习之' } }).errors).toEqual([])
+    expect(has(cy({ text: '温故知新', from: '温故而知新', at: { ch: 1, seg: 1 } }), /from「温故而知新」不是/)).toBe(true)
+    expect(has(cy({ from: '学而' }), /缺 text/)).toBe(true)
+    const st = (story) => run(base({ marks: { 1: { 1: { open: 'story:a', close: 'story:a' } } }, sets: { 'motif:x': { kind: 'motif', name: '学', items: [{ at: { ch: 1, seg: 1 }, story }] } } }))
+    expect(st('story:a').errors).toEqual([])
+    expect(has(st('a'), /story「a」不是 marks 里开过的节/)).toBe(true)
+    expect(run(base({ paths: [{ key: 's', title: '只读故事', rule: 'story' }] })).errors).toEqual([])
+    expect(has(run(base({ paths: [{ key: 's', title: '只读故事', rule: '故事' }] })), /rule「故事」不在/)).toBe(true)
+    expect(has(run(base({ paths: [{ key: 's', title: '空' }] })), /没说走哪些段/)).toBe(true)
+  })
 })
