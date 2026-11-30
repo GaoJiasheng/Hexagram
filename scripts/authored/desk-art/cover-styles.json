@@ -1,0 +1,269 @@
+{
+ "_readme": "书桌封面风格试样:三种路子 × 八本书 × 2 候选;图里不带字,书名由 scripts/.cache/desk-art/cover-styles/compose.py 排上。size 竖幅 2:3 1024x1536。",
+ "_closing": "No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+ "_common": {
+  "A": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in {COLOR}, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: {EMBLEM}. The whole upper left half is empty cloth.",
+  "B": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of {COLOR} and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: {MOTIF}. The top third is plain empty cream paper.",
+  "C": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: {PATTERN}, repeated as a small regular motif in two close tones of {COLOR}, evenly spaced in a strict grid, edge to edge, perfectly flat."
+ },
+ "books": {
+  "yijing": {
+   "title": "周易",
+   "seal": "易",
+   "color": "deep indigo blue",
+   "emblem": "a sun disc and a thin crescent moon side by side over three short wave lines",
+   "motif": "a mountain rising from water with a sun on one side of the sky and a crescent moon on the other",
+   "pattern": "cloud-and-thunder spiral scrolls as on ancient bronzes"
+  },
+  "lunyu": {
+   "title": "论语",
+   "seal": "儒",
+   "color": "warm ochre brown",
+   "emblem": "a short apricot branch with five blossoms",
+   "motif": "an old apricot tree in blossom leaning over a low earthen terrace on which a zither rests",
+   "pattern": "small five-petal apricot blossoms with short twigs"
+  },
+  "daodejing": {
+   "title": "道德经",
+   "seal": "道",
+   "color": "mineral blue-green",
+   "emblem": "a single curling wave",
+   "motif": "a river winding between two hills into the distance, a single water buffalo standing at the bank",
+   "pattern": "overlapping water-ripple arcs"
+  },
+  "sunzi": {
+   "title": "孙子兵法",
+   "seal": "兵",
+   "color": "dark iron red",
+   "emblem": "the head of a bronze ge dagger-axe",
+   "motif": "a mountain pass between steep cliffs with a watchtower and two banners hanging still",
+   "pattern": "overlapping rows of small armour plates like fish scales"
+  },
+  "shijing": {
+   "title": "诗经",
+   "seal": "诗",
+   "color": "moss green",
+   "emblem": "two ospreys standing on a sandbar among reeds",
+   "motif": "tall reeds by a river at dawn with drops of dew, one water bird far off",
+   "pattern": "small sprigs of plantain leaves with seed spikes"
+  },
+  "suwen": {
+   "title": "黄帝内经素问",
+   "seal": "医",
+   "color": "apricot ochre",
+   "emblem": "a young pine sprig with a few needles and one cone",
+   "motif": "a mountain with a stream, a pine, and the four seasons suggested by four different trees along the slope",
+   "pattern": "small pine sprigs alternating with cloud wisps"
+  },
+  "yule": {
+   "title": "娱乐至死",
+   "seal": "书",
+   "color": "charcoal grey",
+   "emblem": "an old boxy television set with two antennae",
+   "motif": "a large old television set on a table, its screen showing an empty theatre stage with drawn curtains",
+   "pattern": "small boxy television sets with antennae"
+  },
+  "kexue": {
+   "title": "科学革命的结构",
+   "seal": "书",
+   "color": "slate blue",
+   "emblem": "a sun with three nested planetary orbits drawn as thin ellipses",
+   "motif": "two overlapping diagrams of the heavens, one of perfect circles and one of ellipses, slightly out of register with each other",
+   "pattern": "small concentric ellipses like planetary orbits"
+  }
+ },
+ "items": {
+  "A-yijing-0": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in deep indigo blue, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: a sun disc and a thin crescent moon side by side over three short wave lines. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-yijing-1": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in deep indigo blue, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: a sun disc and a thin crescent moon side by side over three short wave lines. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-yijing-0": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of deep indigo blue and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: a mountain rising from water with a sun on one side of the sky and a crescent moon on the other. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-yijing-1": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of deep indigo blue and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: a mountain rising from water with a sun on one side of the sky and a crescent moon on the other. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-yijing-0": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: cloud-and-thunder spiral scrolls as on ancient bronzes, repeated as a small regular motif in two close tones of deep indigo blue, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-yijing-1": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: cloud-and-thunder spiral scrolls as on ancient bronzes, repeated as a small regular motif in two close tones of deep indigo blue, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-lunyu-0": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in warm ochre brown, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: a short apricot branch with five blossoms. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-lunyu-1": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in warm ochre brown, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: a short apricot branch with five blossoms. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-lunyu-0": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of warm ochre brown and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: an old apricot tree in blossom leaning over a low earthen terrace on which a zither rests. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-lunyu-1": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of warm ochre brown and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: an old apricot tree in blossom leaning over a low earthen terrace on which a zither rests. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-lunyu-0": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: small five-petal apricot blossoms with short twigs, repeated as a small regular motif in two close tones of warm ochre brown, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-lunyu-1": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: small five-petal apricot blossoms with short twigs, repeated as a small regular motif in two close tones of warm ochre brown, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-daodejing-0": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in mineral blue-green, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: a single curling wave. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-daodejing-1": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in mineral blue-green, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: a single curling wave. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-daodejing-0": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of mineral blue-green and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: a river winding between two hills into the distance, a single water buffalo standing at the bank. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-daodejing-1": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of mineral blue-green and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: a river winding between two hills into the distance, a single water buffalo standing at the bank. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-daodejing-0": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: overlapping water-ripple arcs, repeated as a small regular motif in two close tones of mineral blue-green, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-daodejing-1": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: overlapping water-ripple arcs, repeated as a small regular motif in two close tones of mineral blue-green, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-sunzi-0": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in dark iron red, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: the head of a bronze ge dagger-axe. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-sunzi-1": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in dark iron red, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: the head of a bronze ge dagger-axe. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-sunzi-0": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of dark iron red and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: a mountain pass between steep cliffs with a watchtower and two banners hanging still. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-sunzi-1": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of dark iron red and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: a mountain pass between steep cliffs with a watchtower and two banners hanging still. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-sunzi-0": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: overlapping rows of small armour plates like fish scales, repeated as a small regular motif in two close tones of dark iron red, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-sunzi-1": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: overlapping rows of small armour plates like fish scales, repeated as a small regular motif in two close tones of dark iron red, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-shijing-0": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in moss green, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: two ospreys standing on a sandbar among reeds. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-shijing-1": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in moss green, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: two ospreys standing on a sandbar among reeds. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-shijing-0": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of moss green and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: tall reeds by a river at dawn with drops of dew, one water bird far off. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-shijing-1": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of moss green and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: tall reeds by a river at dawn with drops of dew, one water bird far off. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-shijing-0": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: small sprigs of plantain leaves with seed spikes, repeated as a small regular motif in two close tones of moss green, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-shijing-1": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: small sprigs of plantain leaves with seed spikes, repeated as a small regular motif in two close tones of moss green, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-suwen-0": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in apricot ochre, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: a young pine sprig with a few needles and one cone. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-suwen-1": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in apricot ochre, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: a young pine sprig with a few needles and one cone. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-suwen-0": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of apricot ochre and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: a mountain with a stream, a pine, and the four seasons suggested by four different trees along the slope. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-suwen-1": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of apricot ochre and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: a mountain with a stream, a pine, and the four seasons suggested by four different trees along the slope. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-suwen-0": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: small pine sprigs alternating with cloud wisps, repeated as a small regular motif in two close tones of apricot ochre, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-suwen-1": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: small pine sprigs alternating with cloud wisps, repeated as a small regular motif in two close tones of apricot ochre, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-yule-0": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in charcoal grey, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: an old boxy television set with two antennae. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-yule-1": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in charcoal grey, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: an old boxy television set with two antennae. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-yule-0": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of charcoal grey and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: a large old television set on a table, its screen showing an empty theatre stage with drawn curtains. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-yule-1": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of charcoal grey and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: a large old television set on a table, its screen showing an empty theatre stage with drawn curtains. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-yule-0": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: small boxy television sets with antennae, repeated as a small regular motif in two close tones of charcoal grey, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-yule-1": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: small boxy television sets with antennae, repeated as a small regular motif in two close tones of charcoal grey, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-kexue-0": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in slate blue, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: a sun with three nested planetary orbits drawn as thin ellipses. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "A-kexue-1": {
+   "prompt": "Front of a traditional Chinese cloth-covered book case seen perfectly flat: plain hand-dyed cloth in slate blue, fine visible weave, slight natural unevenness of dye, nothing else on it except one small emblem block-printed in a single paler tone of the same colour, placed in the lower right third and taking up no more than one sixth of the height: a sun with three nested planetary orbits drawn as thin ellipses. The whole upper left half is empty cloth. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-kexue-0": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of slate blue and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: two overlapping diagrams of the heavens, one of perfect circles and one of ellipses, slightly out of register with each other. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "B-kexue-1": {
+   "prompt": "A two-colour Chinese woodblock print designed as a book cover: bold carved shapes, visible knife marks, solid flat areas of slate blue and ink black printed on warm cream paper, slight misregistration and paper grain, no gradients, no watercolour washes, no fine detail. One large simple motif fills the lower two thirds: two overlapping diagrams of the heavens, one of perfect circles and one of ellipses, slightly out of register with each other. The top third is plain empty cream paper. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-kexue-0": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: small concentric ellipses like planetary orbits, repeated as a small regular motif in two close tones of slate blue, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  },
+  "C-kexue-1": {
+   "prompt": "An all-over repeating pattern in the manner of Chinese brocade endpapers or blue calico, used as a book cover: small concentric ellipses like planetary orbits, repeated as a small regular motif in two close tones of slate blue, evenly spaced in a strict grid, edge to edge, perfectly flat. No text, letters, numerals, characters, seals, signatures, labels or frames anywhere; no human figures or faces. Flat, straight-on view filling the whole frame edge to edge; no perspective, no drop shadows, no photographed-object look.",
+   "status": "ok"
+  }
+ }
+}

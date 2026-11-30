@@ -1,0 +1,30 @@
+{
+ "_readme": "书桌 App「概念层」各组「来路」页题图(6 张)。规格照书桌端 banner:横幅 3:2 1536x1024,淡彩水墨(STYLE 同 scripts/desk/gen-art.mjs),主体在右侧或中部、左下留静。每张 4 张候选;候选存 scripts/.cache/desk-art/base/<键>-<i>.png;样张 scripts/.cache/desk-art/base/contact.jpg。pick 未填,由站主挑。",
+ "_style": "Chinese ink-wash painting with light translucent color washes (淡彩水墨): soft ink lines and wet brush gradients, tinted with pale mineral blue-green, warm ochre and a touch of cinnabar; warm off-white rice-paper ground; airy, luminous, lots of breathing space.",
+ "_layout": "Layout: landscape 3:2; the main subject sits in the right or central part, and the lower-left area stays calm with soft washes only.",
+ "_closing": "No text, letters, numerals, seals, signatures or frames anywhere in the picture; no human faces, and any people are small, seen from behind or far away.",
+ "base/mingli": {
+  "pick": null,
+  "prompt": "An open stone observation terrace at dusk: a tiered bronze water clock (clepsydra) of three stacked vessels standing on it, a thin thread of water falling from one vessel to the next; above, a clear deepening sky with the seven stars of the Northern Dipper and a thin crescent moon; at the terrace edge one bare branch just coming into bud. Instruments for keeping time under the sky; no scrolls, no charts, no people."
+ },
+ "base/zhongyi": {
+  "pick": null,
+  "prompt": "A quiet mountain valley in early spring: a clear stream running over stones, wild plants growing along the bank and on the slope (ferns, a flowering shrub, tall grasses, an old pine), mist lifting off far ridges; on a flat rock by the water rests a small bundle of bamboo slips tied with cord. Living plants in the wild, not gathered; no baskets, no tools, no buildings, no people."
+ },
+ "base/lixue": {
+  "pick": 3,
+  "prompt": "A corner of a Song-dynasty academy study: a plain wooden desk beneath a lattice window, an oil lamp, an open stitched-binding book with pages spread; outside the window a single old tree with twisted limbs in pale mist. Quiet, lamp-lit, scholarly."
+ },
+ "base/fo": {
+  "pick": 3,
+  "prompt": "The end of a winding mountain path where a tall slender stone dhvaja pillar (sutra pillar) with carved eight-sided shaft stands beside a pine tree on a quiet hillside; a few layered ridges in blue-green mist behind. Still and empty, path leading toward it."
+ },
+ "base/yidan": {
+  "pick": 3,
+  "prompt": "A round-bellied bronze tripod cauldron furnace with thin smoke rising; above it, faint and half-hidden in mist, a sun disc and a moon disc hanging side by side; on the ground around its feet scattered long dry yarrow stalks. Warm ochre and cinnabar accents against pale blue-green."
+ },
+ "base/diangu": {
+  "pick": 3,
+  "prompt": "Tiers upon tiers of tall wooden bookshelves packed with bound volumes and bamboo-slip scrolls, a tall wooden ladder leaning against them; from the shelves hang several small wooden tag plaques on cords like bookmarks. A library seen from a slight distance, warm light."
+ }
+}
