@@ -406,7 +406,7 @@ describe('读法包闸 · S2 增补', () => {
       shijing: { book: 'shijing' },
     }
     const { got, skipped } = collectBackrefs(packs)
-    expect(got).toEqual({ shijing: [{ at: { ch: 30, seg: 12, k: '玄鸟' }, from: { book: 'daxue', ch: 1, seg: 5, k: '邦畿' }, note: '引《商颂》' }] })
+    expect(got).toEqual({ shijing: [{ at: { ch: 30, seg: 12, k: '玄鸟' }, from: { book: 'daxue', ch: 1, seg: 5, k: '邦畿' }, kind: 'quote', note: '引《商颂》' }] })
     expect(skipped).toEqual(['daxue → ghost'])
   })
 })

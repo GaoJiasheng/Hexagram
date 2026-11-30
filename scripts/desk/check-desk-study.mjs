@@ -84,6 +84,7 @@ export function collectBackrefs(packs) {
       if (!packs[tb]) { skipped.add(`${src} → ${tb}`); continue }
       const { book: _b, ...at } = x.to
       const br = { at, from: { book: src, ...x.from } }
+      if (x.kind != null) br.kind = x.kind      // 引用 / 重出……App 据此写「被引于」还是「又见」
       if (x.note != null) br.note = x.note
       ;(got[tb] ??= []).push(br)
     }
