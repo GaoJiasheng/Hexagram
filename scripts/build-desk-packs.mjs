@@ -19,7 +19,7 @@
 //   verse?          韵文书(诗词曲、黄庭…):App 按句读断行排
 //   bundled?        随 App 带核心包的那几本(首发六本)
 //   layers          { trans, notes, xiang }:有译文 / 注释 / 详注的章数
-//   study?          { file, bytes }:读法包(<id>.study.<哈希>.json),仅 DESK_STUDY=1 时发布;格式见 docs/desk-reading-spec.md §1
+//   study?          { file, bytes }:读法包(<id>.study.<哈希>.json),有就发布(DESK_STUDY=0 可关;owner 2026-11-30 定打开);格式见 docs/desk-reading-spec.md §1
 //   baihua          { file, bytes, chapters, figs, figsDone, essays?, subs? }:essays = 章级白话篇数、subs = 细粒度白话篇数(有细粒度时才写)
 // 核心包 `{ id, verse?, chapters: [{ no, title, src, kind?, gua?, verse?, segs: [{ o, t?, n?, label?, line?, kind? }], yanyi? }], version }`:
 //   seg.kind 'title'  诗题段(texts.json 设 poemTitles 的书里独立成段的《X》),App 排成章内小标题;原文照旧一字不差
@@ -268,12 +268,12 @@ const classicOf = (corpus, slug) => {
   return classicCache.get(p)
 }
 
-// 读法包(docs/desk-reading-spec.md §1):仅当环境变量 DESK_STUDY=1 才发布;不设则产物与没有这一步时逐字节一致。
+// 读法包(docs/desk-reading-spec.md §1):默认发布(owner 2026-11-30 定打开);DESK_STUDY=0 时不发布,产物与没有这一步时逐字节一致。
 // 取 scripts/.cache/desk-study/<id>.study.json(build-study.mjs 的产物,已过它自己的闸),压成单行、按内容哈希命名;
 // 这里再用 checkStudy 对着刚出的核心包查一遍,不过就报错(读法包落点对不上核心包,发出去会错位)。
 const STUDY_CACHE = path.join(ROOT, 'scripts/.cache/desk-study')
 function buildStudy(spec, body) {
-  if (process.env.DESK_STUDY !== '1') return null
+  if (process.env.DESK_STUDY === '0') return null
   const src = path.join(STUDY_CACHE, `${spec.id}.study.json`)
   if (!exists(path.relative(ROOT, src))) return null
   const pack = JSON.parse(fs.readFileSync(src, 'utf8'))

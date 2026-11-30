@@ -12,6 +12,10 @@ mkdir -p "$H"
 git status --short public/desk/v1/art | awk '$1=="??"{print $2}' | while read d; do mv "$d" "$H/$(basename "$d")"; done
 echo "暂挪未入库插画目录 $(ls "$H" | wc -l | tr -d ' ') 个"
 npm version patch --no-git-tag-version | tail -1 || exit 1
+# 读法包随内容下发(owner 2026-11-30 定打开):先从真源重出一遍,保证线上发的与随 App 带的同源(线上的会盖过 App 里带的)
+# 次序:先不带读法包出一遍内容包(读法包的落点要对着最新的原文核)→ 重出读法包 → 再带着读法包出一遍
+DESK_STUDY=0 node scripts/build-desk-packs.mjs 2>&1 | tail -1 || exit 1
+node scripts/desk/build-study.mjs 2>&1 | tail -1 || exit 1
 node scripts/build-desk-packs.mjs 2>&1 | tail -2 || exit 1
 # 闸:随书桌 App 带的六本(清单里 bundled 的)核心包文件名不许变。书桌 1.0.0 (5) 及更早的包,这六本只从 App 包里读,
 # 线上清单一换文件名就读不出来、点开一屏空白(2026-11-26 走查发现,build 6 起已修)。等修复版成了线上最低版本再放开:
