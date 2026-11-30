@@ -195,6 +195,43 @@ const WING_BOOKS = [
   { key: 'zagua', page: '周易/雜卦', title: '杂卦' },
 ]
 
+// 杂卦里说某一卦的那一段(见 4.5)
+function zaguaOf(name, paras) {
+  const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const head = new RegExp(`(^|[，。；、\\s])${esc}`)
+  return paras.find((p) => head.test(p)) ?? paras.find((p) => p.includes(name)) ?? null
+}
+
+// ---------- 底本订正 ----------
+// 缓存的维基文库页是 2026 年 9 月以前抓的,当时这几处有误。2026-11-30 逐页与现版比对(现版 9 月 27 日经人整批修订),
+// 再到维基文库全站(含四库本历代易注)数两种读法各有多少页用,只收「通行本确作此、原页确系误植」的十处(后两处是拿爻辞与系辞所引互校出来的,现版未改);
+// 现版同时加进了不少一家之言的异文与改字(涣初六添「悔亡」、大畜九三作「日闲舆卫」、履彖添「利贞」……),不取,所以不整页重抓。
+// 每条:[页面, 误, 正, 依据]。缓存里已是正字(日后重抓到修订过的页)就跳过;误、正都找不到则报错。
+// 没动的异文(各本并行,不算错):中孚初九「有他不燕」(一作它)、大有上九「自天佑之」(系辞引作祐)、革「巳日」(一作已)、困六三「蒺藜」(一作蔾)。
+const TEXT_FIXES = [
+  ['周易/復', '不復遠，-{无}-袛悔', '不遠復，-{无}-祇悔', '字序倒、「袛」误(衣旁);小象作「不遠之復」,本底本系辞下引作「不遠復，无祇悔」;全站「不遠復」505 页'],
+  ['周易/姤', '羸豕孚踟躅', '羸豕孚蹢躅', '「踟」误;全站「羸豕孚蹢躅」69 页、「踟躅」0 页'],
+  ['周易/大過', '大過之時義大矣哉', '大過之時大矣哉', '衍「義」字;彖传颐、大过、解、革四卦作「之時大矣哉」;全站 17 页对 0 页'],
+  ['周易/頤', '頤之時義大矣哉', '頤之時大矣哉', '衍「義」字;全站 14 页对 1 页'],
+  ['周易/隨', '隨之時義大矣哉', '隨時之義大矣哉', '通行本作「隨時之義」(王肃本作「隨之時義」,朱子从之而正文未改);全站 81 页对 9 页'],
+  ['周易/需', '以終吉也', '以吉終也', '字序倒;「終」与上句「衍在中也」的「中」为韵;全站 14 页对 2 页'],
+  ['周易/豐', '日中見沫', '日中見沬', '「沫」(末声)误,当作「沬」(未声,音妹);全站 52 页对 21 页'],
+  ['周易/同人', '先號啕而', '先號咷而', '「啕」误;本底本系辞上引此爻作「先號咷而後笑」,旅上九亦作「號咷」;全站 97 页对 1 页'],
+  ['周易/繫辭下', '履校滅趾', '屨校滅趾', '「履」误(形近);本底本噬嗑初九爻辞与小象皆作「屨校滅趾」;全站 63 页对 7 页'],
+  ['周易/同人', '乘其墉，弗克，攻吉', '乘其墉，弗克攻，吉', '句读误;小象「乘其墉，义弗克也；其吉，则困而反则也」,「吉」自为句'],
+]
+function applyTextFixes(pages) {
+  for (const [page, wrong, right, why] of TEXT_FIXES) {
+    const t = pages[page]
+    if (t == null) throw new Error(`底本订正:没有页面 ${page}`)
+    if (t.includes(wrong)) {
+      if (t.split(wrong).length !== 2) throw new Error(`底本订正:${page} 里「${wrong}」不止一处`)
+      pages[page] = t.replace(wrong, right)
+      console.log(`底本订正 ${page}:${wrong} → ${right}(${why})`)
+    } else if (!t.includes(right)) throw new Error(`底本订正:${page} 里误字「${wrong}」与正字「${right}」都找不到,页面变了,请人看`)
+  }
+}
+
 // ---------- 主流程 ----------
 async function main() {
   const index = buildHexagramIndex()
@@ -215,6 +252,7 @@ async function main() {
 
   // 2. 抓取全部页面
   const pages = await fetchPages([...hexPages.values(), ...WING_BOOKS.map((b) => b.page)])
+  applyTextFixes(pages)
 
   // 3. 解析 64 卦
   const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/authored/hexagram-meta.json'), 'utf8'))
@@ -302,8 +340,9 @@ async function main() {
       : hexagram.name === '咸'
         ? xiaPianFirst
         : xuguaParas.find((p) => p.includes(`受之以${hexagram.name}`) || p.includes(`受之${hexagram.name}`)) ?? null
-    // 杂卦:每卦名全篇仅出现一次,取含卦名的段
-    hexagram.zagua = zaguaParas.find((p) => p.includes(hexagram.name)) ?? null
+    // 杂卦:取说这一卦的那一段。不能只看「含卦名」——「涣离也」的「离」是训释不是离卦、「渐女归待男行也」的「归」不是归妹;
+    // 所以先找卦名在句首(段首或紧跟标点、顿号之后)的段,找不到再退回「含卦名」(「亲寡旅也」的旅在句中)
+    hexagram.zagua = zaguaOf(hexagram.name, zaguaParas)
     if (hexagram.xugua && hexagram.zagua) quoteCount++
     if (!hexagram.xugua) allWarnings.push(`序卦引文缺失: ${hexagram.id} ${hexagram.name}`)
     if (!hexagram.zagua) allWarnings.push(`杂卦引文缺失: ${hexagram.id} ${hexagram.name}`)
