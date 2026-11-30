@@ -569,3 +569,33 @@ enum YiPart {
         return nil
     }
 }
+
+// MARK: C 结构目录的查询(书首页的结构图、目录分层用)
+
+extension StudyPack.Node {
+    /// 这个节点盖住的章:自己写了 from / to 就用;只写了 at 的指那一章;都没写的取子节点的最小 / 最大。
+    var span: ClosedRange<Int>? {
+        if let f = from ?? at?.ch { return f...max(f, to ?? f) }
+        let cs = (children ?? []).compactMap(\.span)
+        guard let lo = cs.map(\.lowerBound).min(), let hi = cs.map(\.upperBound).max() else { return nil }
+        return lo...hi
+    }
+    /// 点了进哪一章:at 优先(清单里的一则故事指到段),否则范围的头一章。
+    var target: Int? { at?.ch ?? span?.lowerBound }
+}
+
+extension StudyPack.Outline {
+    enum Kind: String { case tree, grid, matrix, list }
+    var kindValue: Kind? { Kind(rawValue: kind) }
+
+    /// tree 的顶层节点折成目录的分部(代替 book.parts);不是 tree、或有节点算不出范围的,返回 nil 照旧用书自己的分部。
+    var tocParts: [BookPart]? {
+        guard kindValue == .tree, let ns = nodes, !ns.isEmpty else { return nil }
+        var out: [BookPart] = []
+        for n in ns {
+            guard let s = n.span else { return nil }
+            out.append(BookPart(title: n.title, from: s.lowerBound, to: s.upperBound, note: n.note))
+        }
+        return out
+    }
+}

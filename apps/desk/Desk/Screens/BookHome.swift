@@ -300,22 +300,78 @@ struct BookHomeScreen: View {
     @State private var mapOpen: HomeMapOpen?
     @State private var showMarks = false
     @State private var recite: ReciteTarget?
+    /// 结构图上点开的说明卡
+    @State private var studyCard: StudyCardRef?
     @State private var library = Library.shared
     @Environment(\.horizontalSizeClass) private var hSize
     private var accent: Color { book.theme.accentColor }
     private var pack: BookPack? { library.pack(book) }
     private var rec: DeskbookStore.Installed? { DeskbookStore.shared.record(book.id) }
+    /// 读法包里的结构目录(典籍才有;书包没有读法包)
+    private var outline: StudyPack.Outline? {
+        guard let o = StudyStore.pack(book.id)?.outline, o.kindValue != nil else { return nil }
+        return o
+    }
+    /// 手机上结构图一块一屏横着滑;iPad 竖着排
+    private var shapeStyle: BookShapeCard.Style {
+        #if DEBUG
+        if let s = ProcessInfo.processInfo.environment["DESK_SHAPE"] { return s == "carousel" ? .carousel : .stack }   // 在 iPad 上看手机的排法
+        #endif
+        return hSize == .compact ? .carousel : .stack
+    }
+    /// 调试:给了 DESK_SHAPE 就不走宽屏两栏,在 iPad 上看单栏(手机)的排法
+    private var debugNarrow: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.environment["DESK_SHAPE"] != nil
+        #else
+        return false
+        #endif
+    }
+    /// 目录的分部:读法包有 tree 结构目录就按它的顶层分,否则用书自己的分部
+    private func homeParts(_ pack: BookPack) -> [BookPart] {
+        if let p = outline?.tocParts { return p }
+        return book.parts.isEmpty ? [BookPart(title: "", from: 1, to: pack.chapters.count, note: nil)] : book.parts
+    }
+
+    private func shapeCard(_ pack: BookPack, _ o: StudyPack.Outline, style: BookShapeCard.Style) -> some View {
+        BookShapeCard(book: book, pack: pack, outline: o, style: style,
+                      open: { onRead($0) }, showCard: { studyCard = StudyCardRef(book: book.id, raw: $0) })
+    }
+
+    /// 典籍有结构目录时的宽屏(≥ 1000 点,iPad 竖横都是):左栏介绍、读、目录;右栏「这本书的形」常驻在读的按钮旁边。
+    private func classicWide(_ pack: BookPack, _ o: StudyPack.Outline) -> some View {
+        HStack(alignment: .top, spacing: 28) {
+            VStack(alignment: .leading, spacing: 18) {
+                DisclaimerBanner(lines: book.disclaimers ?? [])
+                if !book.brief.isEmpty { Text(book.brief).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
+                if let a = book.about { Text(a).font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
+                readButtons
+                ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) }
+                facts
+                if let t = MindMapStore.tree(book) { MindMapCard(book: book, tree: t) { mapOpen = HomeMapOpen(walk: false) } }
+                chapters(pack)
+                actions
+            }
+            .frame(maxWidth: .infinity)
+            shapeCard(pack, o, style: .stack)
+                .frame(width: 500)
+        }
+        .padding(.horizontal, 32)
+    }
 
     var body: some View {
         NavigationStack {
             GeometryReader { geo in
                 let hub = book.isHub(pack)
-                let wide = hub && geo.size.width >= 1000
+                let shape = hub ? nil : outline
+                let wide = (hub || shape != nil) && geo.size.width >= 1000 && !debugNarrow
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         hero
                         if hub, let pack {
                             hubBody(pack, wide: wide)
+                        } else if wide, let pack, let shape {
+                            classicWide(pack, shape)
                         } else {
                             VStack(alignment: .leading, spacing: 18) {
                                 DisclaimerBanner(lines: book.disclaimers ?? [])
@@ -323,6 +379,7 @@ struct BookHomeScreen: View {
                                 if let a = book.about { Text(a).font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                                 readButtons
                                 if let pack { ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) } }
+                                if let pack, let shape { shapeCard(pack, shape, style: shapeStyle) }
                                 facts
                                 if let t = MindMapStore.tree(book) { MindMapCard(book: book, tree: t) { mapOpen = HomeMapOpen(walk: false) } }
                                 if let pack { chapters(pack) }
@@ -343,12 +400,18 @@ struct BookHomeScreen: View {
             .toolbarBackground(.hidden, for: .navigationBar)
             .fullScreenCover(item: $mapOpen) { m in MindMapScreen(book: book, walk: m.walk) }
             .fullScreenCover(item: $recite) { t in ReciteScreen(target: t) }
+            .sheet(item: $studyCard) { c in StudyCardSheet(ref: c, accent: accent) }
             .sheet(isPresented: $showMarks) {
                 if let pack { HighlightsSheet(book: book, pack: pack) { h in showMarks = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { onRead(h.no) } } }
             }
             #if DEBUG
             .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "homemap" { try? await Task.sleep(nanoseconds: 900_000_000); mapOpen = HomeMapOpen(walk: false) } }
             .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "homewalk" { try? await Task.sleep(nanoseconds: 900_000_000); mapOpen = HomeMapOpen(walk: true) } }
+            // DESK_OPEN=shapecard:打开结构图上第一张带说明卡的块(验说明卡入口)
+            .task {
+                guard ProcessInfo.processInfo.environment["DESK_OPEN"] == "shapecard", let k = outline?.nodes?.compactMap(\.card).first else { return }
+                try? await Task.sleep(nanoseconds: 900_000_000); studyCard = StudyCardRef(book: book.id, raw: k)
+            }
             #endif
             .confirmationDialog("从这台设备上删掉《\(book.title)》?", isPresented: $askRemove, titleVisibility: .visible) {
                 Button("删掉书,留着阅读记录") { DeskbookStore.shared.remove(book.id, records: false); dismiss() }
@@ -733,12 +796,17 @@ struct BookHomeScreen: View {
     private func chapters(_ pack: BookPack) -> some View {
         let marks = Dictionary(grouping: HighlightStore.shared.alive(book: book.id), by: \.no).mapValues(\.count)
         let cur = ProgressStore.shared.pos[book.id]?.ch
-        let parts = book.parts.isEmpty ? [BookPart(title: "", from: 1, to: pack.chapters.count, note: nil)] : book.parts
+        let parts = homeParts(pack)
         return VStack(alignment: .leading, spacing: 0) {
             Text(book.isCollection ? "文章" : "目录").font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text).padding(.bottom, 8)
             ForEach(parts, id: \.self) { p in
                 if !p.title.isEmpty {
-                    Text(p.title).font(Fonts.song(15, bold: true)).foregroundStyle(Ink.soft).padding(.top, 14).padding(.bottom, 4)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(p.title).font(Fonts.song(15, bold: true)).foregroundStyle(Ink.soft)
+                        if let n = p.note, outline?.tocParts != nil { Text(n).font(.system(size: 12)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true) }
+                    }
+                    .padding(.top, 14).padding(.bottom, 4)
+                    .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
                 }
                 ForEach(pack.chapters.filter { $0.no >= p.from && $0.no <= p.to }) { c in
                     Button { onRead(c.no) } label: { DeskbookChapterRow(book: book, c: c, current: c.no == cur, marks: marks[c.no] ?? 0).padding(.vertical, 11) }

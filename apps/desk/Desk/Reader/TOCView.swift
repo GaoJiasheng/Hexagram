@@ -19,8 +19,11 @@ struct TOCSheet: View {
     /// 一次算好的每章标记(划线数、批注数、有无白话、时长),行里只查表。
     private struct Marks { var hl = 0; var notes = 0; var deep = false; var sec = 0 }
 
+    /// 读法包有 tree 结构目录的书按它的顶层分部(组头写节点题名与 note);没有的照旧用书自己的分部。
+    private var outlineParts: [BookPart]? { StudyStore.pack(book.id)?.outline?.tocParts }
     private var parts: [BookPart] {
-        book.parts.isEmpty ? [BookPart(title: "", from: 1, to: model.pack.chapters.count, note: nil)] : book.parts
+        if let p = outlineParts { return p }
+        return book.parts.isEmpty ? [BookPart(title: "", from: 1, to: model.pack.chapters.count, note: nil)] : book.parts
     }
 
     var body: some View {
@@ -205,17 +208,22 @@ struct TOCSheet: View {
 
     private func partHeader(_ p: BookPart, chs: [Chapter], filtered: Bool) -> some View {
         let learned = chs.filter { stats.learned($0.src) }.count
-        return HStack(alignment: .firstTextBaseline, spacing: 8) {
-            if !p.title.isEmpty {
-                Text(p.title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                if !filtered, p.to > p.from {
-                    Text(rangeLabel(p)).font(.system(size: 12)).foregroundStyle(Ink.faint)
+        // 结构目录的组带一句 note(书自己的分部 note 一向不显示,不改它)
+        let note = outlineParts != nil && !filtered ? p.note.flatMap { $0.isEmpty ? nil : $0 } : nil
+        return VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                if !p.title.isEmpty {
+                    Text(p.title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                    if !filtered, p.to > p.from {
+                        Text(rangeLabel(p)).font(.system(size: 12)).foregroundStyle(Ink.faint)
+                    }
+                } else {
+                    Text("全书").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
                 }
-            } else {
-                Text("全书").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                Spacer()
+                if !filtered { Text("学过 \(learned)/\(chs.count)").font(Fonts.num(12, weight: .medium)).foregroundStyle(learned == chs.count ? accent : Ink.faint) }
             }
-            Spacer()
-            if !filtered { Text("学过 \(learned)/\(chs.count)").font(Fonts.num(12, weight: .medium)).foregroundStyle(learned == chs.count ? accent : Ink.faint) }
+            if let note { Text(note).font(.system(size: 12.5)).foregroundStyle(Ink.soft).lineLimit(2).fixedSize(horizontal: false, vertical: true) }
         }
         .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 8)
         .frame(maxWidth: .infinity)
