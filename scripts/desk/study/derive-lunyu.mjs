@@ -12,6 +12,10 @@
 //      它与书桌内容包坐标一致,逐条以子串核过;时人按 mention 字样 grep),note 机械标「问 / 答 / 言 / 被评 / 被提到」。
 //   4. paths 里「只看孔子独白」「只看问答」两条的 items(规则见 PATH_RULES)。
 //
+//   5. 引《诗》《书》(deriveBookQuotes):marks.*.says 里加 who: shi / shu 的引出语、speakers.shi / shu(kind: book)、
+//      xrefs 里 to.book = shijing 的那些、汇读 motif:yishi(今本无的引诗)。
+//   6. --quiz-out=<文件>:另出「这是对谁说的」题源(deriveWhomQuiz),现有闸与题型不认这一种,所以不进读法包。
+//
 // 不带参数:打印统计;--report 另把每条的派生结果与判定方式列出来供人核;
 // --write:写进 scripts/authored/desk-study/drafts/lunyu.json(只换 speakers、marks.*.says、person 类 sets 的
 // items/aliases/name、两条机算 path 的 items;人写的字段不动)。
@@ -19,6 +23,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadBookPack } from '../check-desk-study.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const PACK_DIR = path.join(ROOT, 'public/desk/v1')
@@ -366,6 +371,182 @@ function pathItems(rows) {
   return { mono, dia }
 }
 
+// ——— 引《诗》《书》:着色 + 跨书互指 ———
+// 一、引出语(「《诗》云」「诗曰」「《书》云」「书云」)后面第一个引号里的话;二、没有引出语、但自成『』的引语(「『不忮不求,何用不臧?』」),
+//   在《诗经》里按「只比汉字」搜:整句连续同文,或其中一段连续的小句同文(同文的汉字 ≥ 4 且 ≥ 引语的一半);三、YISHI 表:
+//   人工点名的逸诗(今本无此句)。搜到 → says(who: shi)+ xrefs(kind: quote,to 带 book: shijing,k 从诗经原文切);
+//   搜不到(逸诗)→ 只着色,并入汇读 motif:yishi;引《书》(who: shu)书桌没有《尚书》,只着色。
+//   「诗三百」「不学诗」这类谈论《诗》的不算——不带引出语、也不在『』里的一律不收。
+const SHI_GROUP = (ch) => (ch <= 15 ? null : ch <= 22 ? '小雅' : ch <= 25 ? '大雅' : ch <= 28 ? '周颂' : null)
+const isHan = (c) => /[㐀-鿿\u{20000}-\u{2FFFF}]/u.test(c)
+const hanOf = (t) => [...t].filter(isHan)
+let _shijing = null
+function shijingIdx() {
+  if (_shijing) return _shijing
+  const sj = loadBookPack('shijing')
+  _shijing = sj.chapters.map((c) => {
+    const segs = c.segs.map((s) => (s.kind === 'title' ? '' : s.o))
+    return { ch: c.no, title: c.title, segs, titles: c.segs.map((s) => (s.kind === 'title' ? s.o.replace(/[《》]/g, '') : null)), hs: segs.map(hanOf) }
+  })
+  return _shijing
+}
+function poemLabel(ch, seg) {
+  const C = shijingIdx().find((x) => x.ch === ch)
+  let t = ''
+  for (let i = seg; i >= 0; i--) if (C.titles[i]) { t = C.titles[i]; break }
+  return `《${SHI_GROUP(ch) || C.title}·${t}》`
+}
+const hasSeq = (hay, nd) => { outer: for (let i = 0; i + nd.length <= hay.length; i++) { for (let j = 0; j < nd.length; j++) if (hay[i + j] !== nd[j]) continue outer; return i } return -1 }
+/** 汉字序列 nd 在诗经单段里出现处(一章一段的国风、雅颂;秦风《黄鸟》这类一章几段的,同样按段):返回 { ch, seg, k(从诗经原文切) } */
+function findInShi(nd) {
+  for (const C of shijingIdx()) for (let seg = 0; seg < C.segs.length; seg++) {
+    const a = hasSeq(C.hs[seg], nd)
+    if (a < 0) continue
+    // 汉字下标 a..a+len-1 → 原文码元区间
+    let hi = -1, s = -1, e = -1
+    const t = C.segs[seg]
+    for (let p = 0; p < t.length;) {
+      const cp = t.codePointAt(p), ch = String.fromCodePoint(cp)
+      if (isHan(ch)) { hi++; if (hi === a) s = p; if (hi === a + nd.length - 1) e = p + ch.length }
+      p += ch.length
+    }
+    return { ch: C.ch, seg, k: t.slice(s, e) }
+  }
+  return null
+}
+/** 一句引语 → 诗经里的落点(null = 今本无)。返回 { hit, fromK, note, rest:[没连上的小句] } */
+export function matchShi(q) {
+  const parts = []
+  const re = /[^\uFF0C\u3002\uFF1B\uFF1F\uFF01\uFF1A]+/g
+  for (let m; (m = re.exec(q));) parts.push({ s: m.index, e: m.index + m[0].length, h: hanOf(m[0]) })
+  const all = parts.flatMap((p) => p.h)
+  if (all.length < 4) return null
+  // 1) 整句连续同文
+  const whole = findInShi(all)
+  if (whole) return { hit: whole, fromK: q.slice(parts[0].s, parts.at(-1).e), rest: [], partial: false }
+  // 2) 连续的几个小句同文(取汉字最多的一段)
+  let best = null
+  for (let i = 0; i < parts.length; i++) for (let j = i; j < parts.length; j++) {
+    const nd = parts.slice(i, j + 1).flatMap((p) => p.h)
+    if (nd.length < 4) continue
+    const f = findInShi(nd)
+    if (f && (!best || nd.length > best.n)) best = { n: nd.length, i, j, f }
+  }
+  if (!best || best.n * 2 < all.length) return { hit: null, coincide: best ? { n: best.n, f: best.f, text: q.slice(parts[best.i].s, parts[best.j].e) } : null }
+  const rest = parts.filter((_, x) => x < best.i || x > best.j).map((p) => q.slice(p.s, p.e))
+  return { hit: best.f, fromK: q.slice(parts[best.i].s, parts[best.j].e), rest, partial: true }
+}
+/** 逸诗:人工点名(章.段 → 取段首「…」)。不是《诗经》今本的诗句,只着色。 */
+export const YISHI = { '9.30': '段首「…」整句,旧说逸诗(今本《诗经》无;其中「唐棣之华」四字与《召南·何彼秾矣》首句巧合,下文不同)' }
+const unitAfter = (o, i) => { // 从 i 起(只许隔一个冒号或逗号)第一个引号里的话 → { s, e }(内容的起止码元)
+  let j = i
+  while (j < o.length && (o[j] === COLON || o[j] === COMMA)) j++
+  if (!OPEN.has(o[j])) return null
+  let d = 0
+  for (let x = j; x < o.length; x++) { if (OPEN.has(o[x])) d++; else if (CLOSE.has(o[x])) { d--; if (!d) return { s: j + 1, e: x } } }
+  return null
+}
+const trimEnd = (t) => t.replace(/[\uFF0C\u3002\uFF1B\uFF1A\uFF1F\uFF01\u3001\s]+$/u, '')
+export function deriveBookQuotes(rows) {
+  const says = {}   // 'ch.seg' → [{ k, who, pos }]
+  const xrefs = [], yishi = [], log = [], doubt = []
+  const add = (r, k, who, pos) => (says[r.key] ||= []).push({ k, who, pos })
+  for (const r of rows) {
+    const o = r.o
+    const covered = []   // 已被引出语认领的引号区间
+    // 一、引出语
+    for (const m of o.matchAll(/(《?诗》?|《?书》?)(云|曰)/gu)) {
+      const k = m[0]
+      const isShi = /诗/.test(m[1])
+      const u = unitAfter(o, m.index + k.length)
+      if (!u) continue
+      covered.push(u)
+      add(r, k, isShi ? 'shi' : 'shu', m.index)
+      if (!isShi) { log.push(`${r.key} 引《书》:${o.slice(u.s, u.e)}`); continue }
+      const q = o.slice(u.s, u.e)
+      const mt = matchShi(q)
+      if (!mt?.hit) { yishi.push({ ch: r.ch, seg: r.seg, k: trimEnd(q), why: '今本无' }); continue }
+      xrefs.push(mkX(r, mt))
+    }
+    // 二、『』里没有引出语的引语(顶层或嵌套的 『』)
+    for (let i = 0; i < o.length; i++) {
+      if (o[i] !== LQ2) continue
+      const u = unitAfter(o, i)
+      if (!u || u.s !== i + 1) continue
+      if (covered.some((c) => c.s === u.s)) continue
+      const q = o.slice(u.s, u.e)
+      if (hanOf(q).length < 4) continue
+      const mt = matchShi(q)
+      if (!mt) continue
+      if (!mt.hit) { if (mt.coincide) doubt.push(`${r.key} 「${trimEnd(q)}」只有「${mt.coincide.text}」${mt.coincide.n} 字与《诗经》${mt.coincide.f.ch}.${mt.coincide.f.seg} 巧合,不连`); continue }
+      add(r, trimEnd(q), 'shi', u.s)
+      xrefs.push(mkX(r, mt))
+      if (mt.rest.length) for (const x of mt.rest) yishi.push({ ch: r.ch, seg: r.seg, k: trimEnd(x), why: '今本无' })
+    }
+    // 三、逸诗表
+    if (YISHI[r.key]) {
+      const m = /^「([^」]+)」/.exec(o)
+      if (!m) throw new Error(`YISHI ${r.key}:段首没有「…」`)
+      const q = trimEnd(m[1])
+      const mt = matchShi(q)
+      if (mt?.hit) throw new Error(`YISHI ${r.key}:其实搜得到,不该列逸诗:${q}`)
+      add(r, q, 'shi', 1)
+      yishi.push({ ch: r.ch, seg: r.seg, k: q, why: '今本无' })
+      if (mt?.coincide) doubt.push(`${r.key} 「${q}」只有「${mt.coincide.text}」${mt.coincide.n} 字与《诗经》${poemLabel(mt.coincide.f.ch, mt.coincide.f.seg)}巧合,当逸诗不连`)
+    }
+  }
+  function mkX(r, mt) {
+    const to = { book: 'shijing', ch: mt.hit.ch, seg: mt.hit.seg, k: mt.hit.k }
+    let note = `引${poemLabel(mt.hit.ch, mt.hit.seg)}`
+    if (mt.partial) note += `\uFF1B「${mt.rest.map(trimEnd).join('」「')}」今本无此句`
+    return { from: { ch: r.ch, seg: r.seg, k: trimEnd(mt.fromK) }, to, kind: 'quote', note }
+  }
+  return { says, xrefs, yishi, log, doubt }
+}
+// 逸诗并成的汇读
+export function yishiSet(yishi) {
+  return { kind: 'motif', name: '今本《诗经》无的引诗', items: yishi.map((y) => ({ at: { ch: y.ch, seg: y.seg, k: y.k }, note: '今本《诗经》无此句' })) }
+}
+
+// ——— 「这是对谁说的」:孔子的答语 → 问者 ———
+// 同一段里「某问……(引语)子曰……」:问者 = 引子里带名字的人(how 为 direct / fix),引子或其引语是「问」;
+// 紧接着开口的是孔子;题面 = 孔子答语的第一句(到句末标点),答案 = 问者。
+// 收:题面不含问者的称呼(免得泄底)、汉字 ≥ 5、整部《论语》里只出现一次;问者须是 PEOPLE 里有名有姓的(不收「或」「门人」这类)。
+// 现有闸与 App 的题型里没有这一种(who-said 只出「这是谁说的」),所以只出数据文件,不进读法包。
+export function deriveWhomQuiz(rows) {
+  const hanAll = hanOf(rows.map((r) => r.o).join(''))
+  const countIn = (nd) => { let n = 0; for (let i = 0; i + nd.length <= hanAll.length; i++) { let ok = true; for (let j = 0; j < nd.length; j++) if (hanAll[i + j] !== nd[j]) { ok = false; break } if (ok) n++ } return n }
+  const out = [], skipped = {}
+  const skip = (why) => (skipped[why] = (skipped[why] || 0) + 1)
+  for (const r of rows) {
+    const ss = [...r.says].sort((a, b) => a.pos - b.pos)
+    for (let i = 0; i + 1 < ss.length; i++) {
+      const a = ss[i], b = ss[i + 1]
+      if (a.who === 'kongzi' || b.who !== 'kongzi') continue
+      const p = byId[a.who]
+      if (!p || p.kind === 'generic') { skip('问者不具名'); continue }
+      if (!(a.how === 'direct' || a.how === 'fix')) { skip('问者靠推断'); continue }
+      // 问:引子里有「问」;或问者是这一段里头一个开口的、话以问号收(「子贡曰:「君子亦有恶乎?」」)。孔子先问、别人答、孔子再说的(15.1)不收
+      if (!a.k.includes('问') && !(i === 0 && /\uFF1F\s*$/.test(a.speech || ''))) { skip('引子不是问'); continue }
+      if (/问.+于/.test(a.k)) { skip('转问(问某人于某人)'); continue }
+      const sp = b.speech
+      if (!sp) { skip('孔子无引语'); continue }
+      const m = /^[^。？！；]*[。？！；]?/.exec(sp)
+      const stem = m[0].trim()
+      if (!stem || !r.o.includes(stem)) { skip('切不出题面'); continue }
+      if (/[\u300C\u300D\u300E\u300F]/.test(stem)) { skip('题面带引号'); continue }
+      const h = hanOf(stem)
+      if (h.length < 5) { skip('题面太短'); continue }
+      if (p.forms.concat([p.name]).some((f) => f && stem.includes(f))) { skip('题面带问者名'); continue }
+      if (countIn(h) !== 1) { skip('题面不唯一'); continue }
+      // 同一段里孔子答了几处、问者问了几处:一问一答才收
+      if (ss.filter((x) => x.who === a.who).length !== 1) { skip('问者在段里不止一次开口'); continue }
+      out.push({ at: { ch: r.ch, seg: r.seg, k: trimEnd(stem) }, ask: { k: a.k, who: a.who, name: p.name }, answer: a.who, answerName: p.name })
+    }
+  }
+  return { items: out, skipped }
+}
+
 function main() {
   const rows = deriveAll()
   const how = {}
@@ -391,6 +572,12 @@ function main() {
       console.log(`${tag} ${r.key.padEnd(6)} ${r.says.map((s) => `${s.k}${s.n ? '#' + s.n : ''}→${s.who}${s.how === 'direct' ? '' : '(' + s.how + ')'}`).join(' | ')}   ‖ ${r.o.slice(0, 36)}`)
     }
   }
+  const qo = process.argv.find((a) => a.startsWith('--quiz-out='))
+  if (qo) {
+    const q = deriveWhomQuiz(rows)
+    fs.writeFileSync(qo.slice('--quiz-out='.length), JSON.stringify({ book: 'lunyu', kind: 'whom', items: q.items }, null, 1) + '\n')
+    console.log(`✓ 「对谁说」候选 ${q.items.length} 条;略过:` + Object.entries(q.skipped).map(([k, v]) => `${k} ${v}`).join(' · '))
+  }
   if (!process.argv.includes('--write')) return
   const draft = fs.existsSync(DRAFT) ? JSON.parse(fs.readFileSync(DRAFT, 'utf8')) : { book: 'lunyu', v: 1 }
   // speakers
@@ -413,6 +600,9 @@ function main() {
     if ((draft.cards || {})[`p-${p.id}`]) sp.card = `p-${p.id}`
     draft.speakers[p.id] = sp
   }
+  const bq = deriveBookQuotes(rows)
+  if (Object.values(bq.says).some((a) => a.some((x) => x.who === 'shi'))) draft.speakers.shi = { name: '诗', kind: 'book', book: 'shijing' }
+  if (Object.values(bq.says).some((a) => a.some((x) => x.who === 'shu'))) draft.speakers.shu = { name: '书', kind: 'book' }
   // marks.says
   const marks = draft.marks || {}
   for (const ch of Object.keys(marks)) for (const seg of Object.keys(marks[ch])) delete marks[ch][seg].says
@@ -422,6 +612,26 @@ function main() {
     marks[r.ch][r.seg] ||= {}
     marks[r.ch][r.seg].says = r.says.map((s) => (s.n ? { k: s.k, who: s.who, n: s.n } : { k: s.k, who: s.who }))
   }
+  // 引书的 says:按位置插进已有的 says 里(不动已有各条的顺序与 n)
+  for (const [key, adds] of Object.entries(bq.says)) {
+    const [ch, seg] = key.split('.').map(Number)
+    const row = rows.find((r) => r.key === key)
+    marks[ch] ||= {}
+    marks[ch][seg] ||= {}
+    const list = marks[ch][seg].says || []
+    const posOf = (x) => { const all = indexesOf(row.o, x.k); return all[(x.n || 1) - 1] }
+    for (const a of adds.sort((x, y) => x.pos - y.pos)) {
+      const all = indexesOf(row.o, a.k)
+      const at = all.findIndex((p) => p >= a.pos)
+      const nth = at < 0 ? 1 : at + 1
+      const e = { k: a.k, who: a.who }
+      if (all.length > 1) e.n = nth
+      let ins = list.findIndex((x) => posOf(x) > (all[nth - 1] ?? a.pos))
+      if (ins < 0) ins = list.length
+      list.splice(ins, 0, e)
+    }
+    marks[ch][seg].says = list
+  }
   for (const ch of Object.keys(marks)) { for (const seg of Object.keys(marks[ch])) if (!Object.keys(marks[ch][seg]).length) delete marks[ch][seg]; if (!Object.keys(marks[ch]).length) delete marks[ch] }
   draft.marks = marks
   // 两条机算 path
@@ -430,11 +640,20 @@ function main() {
   const setPath = (key, title, note, rule, items, extra = {}) => {
     const i = draft.paths.findIndex((p) => p.key === key)
     const old = i >= 0 ? draft.paths[i] : {}
-    const p = { key, title: old.title || title, note, rule, ...extra, items }
+    const p = { key, title: old.title || title, note, rule: ['story', 'monologue', 'dialogue'].includes(old.rule) ? old.rule : rule, ...extra, items }
     if (i >= 0) draft.paths[i] = p; else draft.paths.push(p)
   }
   setPath('kongzi-only', '只看孔子独白', `孔子一人开口的 ${mono.length} 条`, PATH_RULES.monologue, mono, { speaker: 'kongzi' })
   setPath('dialogue', '只看问答', `孔子与人对答的 ${dia.length} 条`, PATH_RULES.dialogue, dia)
+  // 引《诗》的跨书互指(只换 to.book 为 shijing 的那些;别的互指不动)
+  draft.xrefs = (draft.xrefs || []).filter((x) => x.to?.book !== 'shijing').concat(bq.xrefs.sort((a, b) => a.from.ch - b.from.ch || a.from.seg - b.from.seg))
+  if (!draft.xrefs.length) delete draft.xrefs
+  draft.sets ||= {}
+  if (bq.yishi.length) draft.sets['motif:yishi'] = yishiSet(bq.yishi); else delete draft.sets['motif:yishi']
+  for (const l of bq.log) console.log('  书', l)
+  for (const l of bq.doubt) console.log('  存疑', l)
+  for (const x of bq.xrefs) console.log('  诗', `${x.from.ch}.${x.from.seg}`, x.note, '←', x.from.k, '→', `${x.to.ch}.${x.to.seg}`)
+  for (const y of bq.yishi) console.log('  逸诗', `${y.ch}.${y.seg}`, y.k)
   fs.writeFileSync(DRAFT, JSON.stringify(draft, null, 1) + '\n')
   console.log(`✓ 写入 ${path.relative(ROOT, DRAFT)} · 按人汇读 ${Object.keys(ps).length} 组 · 独白 ${mono.length} 条 · 问答 ${dia.length} 条`)
 }

@@ -1,257 +1,6 @@
 {
  "book": "lunyu",
  "v": 1,
- "speakers": {
-  "kongzi": {
-   "name": "孔子",
-   "short": "子",
-   "card": "p-kongzi"
-  },
-  "yanyuan": {
-   "name": "颜渊",
-   "set": "person:yanyuan",
-   "card": "p-yanyuan"
-  },
-  "minziqian": {
-   "name": "闵子骞",
-   "set": "person:minziqian",
-   "card": "p-minziqian"
-  },
-  "zhonggong": {
-   "name": "仲弓",
-   "set": "person:zhonggong",
-   "card": "p-zhonggong"
-  },
-  "zaiwo": {
-   "name": "宰我",
-   "set": "person:zaiwo",
-   "card": "p-zaiwo"
-  },
-  "zigong": {
-   "name": "子贡",
-   "set": "person:zigong",
-   "card": "p-zigong"
-  },
-  "ranyou": {
-   "name": "冉有",
-   "set": "person:ranyou",
-   "card": "p-ranyou"
-  },
-  "zilu": {
-   "name": "子路",
-   "set": "person:zilu",
-   "card": "p-zilu"
-  },
-  "ziyou": {
-   "name": "子游",
-   "set": "person:ziyou",
-   "card": "p-ziyou"
-  },
-  "zixia": {
-   "name": "子夏",
-   "set": "person:zixia",
-   "card": "p-zixia"
-  },
-  "zengzi": {
-   "name": "曾子",
-   "set": "person:zengzi",
-   "card": "p-zengzi"
-  },
-  "zizhang": {
-   "name": "子张",
-   "set": "person:zizhang",
-   "card": "p-zizhang"
-  },
-  "youzi": {
-   "name": "有子",
-   "set": "person:youzi",
-   "card": "p-youzi"
-  },
-  "fanchi": {
-   "name": "樊迟",
-   "set": "person:fanchi",
-   "card": "p-fanchi"
-  },
-  "gongxihua": {
-   "name": "公西华",
-   "set": "person:gongxihua",
-   "card": "p-gongxihua"
-  },
-  "yuansi": {
-   "name": "原宪",
-   "set": "person:yuansi",
-   "card": "p-yuansi"
-  },
-  "zengxi": {
-   "name": "曾皙",
-   "set": "person:zengxi",
-   "card": "p-zengxi"
-  },
-  "simaniu": {
-   "name": "司马牛",
-   "set": "person:simaniu",
-   "card": "p-simaniu"
-  },
-  "ziqin": {
-   "name": "子禽",
-   "set": "person:ziqin",
-   "card": "p-ziqin"
-  },
-  "boyu": {
-   "name": "伯鱼",
-   "set": "person:boyu",
-   "card": "p-boyu"
-  },
-  "nangongkuo": {
-   "name": "南宫适",
-   "set": "person:nangongkuo"
-  },
-  "qidiaokai": {
-   "name": "漆雕开"
-  },
-  "lao": {
-   "name": "牢"
-  },
-  "jikangzi": {
-   "name": "季康子",
-   "set": "person:jikangzi",
-   "card": "p-jikangzi"
-  },
-  "aigong": {
-   "name": "鲁哀公",
-   "short": "哀公",
-   "set": "person:aigong",
-   "card": "p-aigong"
-  },
-  "dinggong": {
-   "name": "鲁定公",
-   "short": "定公",
-   "set": "person:dinggong",
-   "card": "p-dinggong"
-  },
-  "qijinggong": {
-   "name": "齐景公",
-   "set": "person:qijinggong",
-   "card": "p-qijinggong"
-  },
-  "shegong": {
-   "name": "叶公",
-   "set": "person:shegong",
-   "card": "p-shegong"
-  },
-  "weilinggong": {
-   "name": "卫灵公",
-   "set": "person:weilinggong",
-   "card": "p-weilinggong"
-  },
-  "yanghuo": {
-   "name": "阳货",
-   "set": "person:yanghuo",
-   "card": "p-yanghuo"
-  },
-  "mengyizi": {
-   "name": "孟懿子"
-  },
-  "mengwubo": {
-   "name": "孟武伯"
-  },
-  "linfang": {
-   "name": "林放"
-  },
-  "wangsunjia": {
-   "name": "王孙贾"
-  },
-  "yifengren": {
-   "name": "仪封人"
-  },
-  "chensibai": {
-   "name": "陈司败"
-  },
-  "taizai": {
-   "name": "大宰"
-  },
-  "dxdangren": {
-   "name": "达巷党人"
-  },
-  "jizicheng": {
-   "name": "棘子成"
-  },
-  "jiziran": {
-   "name": "季子然"
-  },
-  "gongmingjia": {
-   "name": "公明贾"
-  },
-  "shizhe": {
-   "name": "蘧伯玉的使者",
-   "short": "使者"
-  },
-  "zifujingbo": {
-   "name": "子服景伯"
-  },
-  "weishengmu": {
-   "name": "微生亩"
-  },
-  "chenmen": {
-   "name": "晨门"
-  },
-  "hekui": {
-   "name": "荷蒉者"
-  },
-  "jieyu": {
-   "name": "楚狂接舆"
-  },
-  "changju": {
-   "name": "长沮"
-  },
-  "jieni": {
-   "name": "桀溺"
-  },
-  "zhangren": {
-   "name": "荷蓧丈人",
-   "short": "丈人"
-  },
-  "gongsunchao": {
-   "name": "卫公孙朝"
-  },
-  "shusunwushu": {
-   "name": "叔孙武叔"
-  },
-  "yangfu": {
-   "name": "阳肤"
-  },
-  "liuxiahui": {
-   "name": "柳下惠"
-  },
-  "yao": {
-   "name": "尧"
-  },
-  "tang": {
-   "name": "商汤",
-   "short": "汤"
-  },
-  "wuwang": {
-   "name": "周武王",
-   "short": "武王"
-  },
-  "zhougong": {
-   "name": "周公"
-  },
-  "huo": {
-   "name": "或人",
-   "short": "或"
-  },
-  "menren": {
-   "name": "门人"
-  },
-  "congzhe": {
-   "name": "从者"
-  },
-  "ren": {
-   "name": "有人",
-   "short": "人"
-  }
- },
  "marks": {
   "1": {
    "0": {
@@ -387,6 +136,10 @@
       "k": "子贡曰",
       "who": "zigong",
       "n": 2
+     },
+     {
+      "k": "《诗》云",
+      "who": "shi"
      },
      {
       "k": "子曰",
@@ -617,6 +370,10 @@
       "k": "子曰",
       "who": "kongzi",
       "n": 2
+     },
+     {
+      "k": "《书》云",
+      "who": "shu"
      }
     ]
    },
@@ -663,6 +420,10 @@
      {
       "k": "子曰",
       "who": "kongzi"
+     },
+     {
+      "k": "相维辟公，天子穆穆",
+      "who": "shi"
      }
     ]
    },
@@ -723,6 +484,10 @@
      {
       "k": "子夏问曰",
       "who": "zixia"
+     },
+     {
+      "k": "巧笑倩兮，美目盼兮，素以为绚兮",
+      "who": "shi"
      },
      {
       "k": "子曰",
@@ -2148,6 +1913,10 @@
      {
       "k": "召门弟子曰",
       "who": "zengzi"
+     },
+     {
+      "k": "诗云",
+      "who": "shi"
      }
     ]
    },
@@ -2514,6 +2283,10 @@
       "n": 1
      },
      {
+      "k": "不忮不求，何用不臧",
+      "who": "shi"
+     },
+     {
       "k": "子曰",
       "who": "kongzi",
       "n": 2
@@ -2546,6 +2319,10 @@
    },
    "30": {
     "says": [
+     {
+      "k": "唐棣之华，偏其反而；岂不尔思？室是远而",
+      "who": "shi"
+     },
      {
       "k": "子曰",
       "who": "kongzi"
@@ -4209,6 +3986,10 @@
       "who": "hekui"
      },
      {
+      "k": "深则厉，浅则揭",
+      "who": "shi"
+     },
+     {
       "k": "子曰",
       "who": "kongzi"
      }
@@ -4219,6 +4000,10 @@
      {
       "k": "子张曰",
       "who": "zizhang"
+     },
+     {
+      "k": "书云",
+      "who": "shu"
      },
      {
       "k": "子曰",
@@ -6550,52 +6335,53 @@
      }
     ]
    }
-  ],
-  "groups": [
-   {
-    "title": "孔门四科",
-    "card": "sike",
-    "note": "先进篇本文，接在「从我于陈蔡者」之后；「十哲」是后起的叫法。",
-    "at": {
-     "ch": 11,
-     "seg": 1,
-     "k": "德行：颜渊、闵子骞、冉伯牛、仲弓"
-    },
-    "items": [
-     {
-      "title": "德行",
-      "sets": [
-       "person:yanyuan",
-       "person:minziqian",
-       "person:ranboniu",
-       "person:zhonggong"
-      ]
-     },
-     {
-      "title": "言语",
-      "sets": [
-       "person:zaiwo",
-       "person:zigong"
-      ]
-     },
-     {
-      "title": "政事",
-      "sets": [
-       "person:ranyou",
-       "person:zilu"
-      ]
-     },
-     {
-      "title": "文学",
-      "sets": [
-       "person:ziyou",
-       "person:zixia"
-      ]
-     }
-    ]
-   }
   ]
  },
+ "indexes": [
+  {
+   "key": "sike",
+   "title": "孔门四科",
+   "note": "先进篇本文，接在「从我于陈蔡者」之后；「十哲」是后起的叫法。",
+   "at": {
+    "ch": 11,
+    "seg": 1,
+    "k": "德行：颜渊、闵子骞、冉伯牛、仲弓"
+   },
+   "card": "sike",
+   "items": [
+    {
+     "title": "德行",
+     "sets": [
+      "person:yanyuan",
+      "person:minziqian",
+      "person:ranboniu",
+      "person:zhonggong"
+     ]
+    },
+    {
+     "title": "言语",
+     "sets": [
+      "person:zaiwo",
+      "person:zigong"
+     ]
+    },
+    {
+     "title": "政事",
+     "sets": [
+      "person:ranyou",
+      "person:zilu"
+     ]
+    },
+    {
+     "title": "文学",
+     "sets": [
+      "person:ziyou",
+      "person:zixia"
+     ]
+    }
+   ]
+  }
+ ],
  "sets": {
   "person:yanyuan": {
    "kind": "person",
@@ -10533,8 +10319,602 @@
      }
     }
    ]
+  },
+  "motif:yishi": {
+   "kind": "motif",
+   "name": "今本《诗经》无的引诗",
+   "items": [
+    {
+     "at": {
+      "ch": 3,
+      "seg": 7,
+      "k": "素以为绚兮"
+     },
+     "note": "今本《诗经》无此句"
+    },
+    {
+     "at": {
+      "ch": 9,
+      "seg": 30,
+      "k": "唐棣之华，偏其反而；岂不尔思？室是远而"
+     },
+     "note": "今本《诗经》无此句"
+    }
+   ]
   }
  },
+ "speakers": {
+  "kongzi": {
+   "name": "孔子",
+   "short": "子",
+   "card": "p-kongzi"
+  },
+  "yanyuan": {
+   "name": "颜渊",
+   "set": "person:yanyuan",
+   "card": "p-yanyuan"
+  },
+  "minziqian": {
+   "name": "闵子骞",
+   "set": "person:minziqian",
+   "card": "p-minziqian"
+  },
+  "zhonggong": {
+   "name": "仲弓",
+   "set": "person:zhonggong",
+   "card": "p-zhonggong"
+  },
+  "zaiwo": {
+   "name": "宰我",
+   "set": "person:zaiwo",
+   "card": "p-zaiwo"
+  },
+  "zigong": {
+   "name": "子贡",
+   "set": "person:zigong",
+   "card": "p-zigong"
+  },
+  "ranyou": {
+   "name": "冉有",
+   "set": "person:ranyou",
+   "card": "p-ranyou"
+  },
+  "zilu": {
+   "name": "子路",
+   "set": "person:zilu",
+   "card": "p-zilu"
+  },
+  "ziyou": {
+   "name": "子游",
+   "set": "person:ziyou",
+   "card": "p-ziyou"
+  },
+  "zixia": {
+   "name": "子夏",
+   "set": "person:zixia",
+   "card": "p-zixia"
+  },
+  "zengzi": {
+   "name": "曾子",
+   "set": "person:zengzi",
+   "card": "p-zengzi"
+  },
+  "zizhang": {
+   "name": "子张",
+   "set": "person:zizhang",
+   "card": "p-zizhang"
+  },
+  "youzi": {
+   "name": "有子",
+   "set": "person:youzi",
+   "card": "p-youzi"
+  },
+  "fanchi": {
+   "name": "樊迟",
+   "set": "person:fanchi",
+   "card": "p-fanchi"
+  },
+  "gongxihua": {
+   "name": "公西华",
+   "set": "person:gongxihua",
+   "card": "p-gongxihua"
+  },
+  "yuansi": {
+   "name": "原宪",
+   "set": "person:yuansi",
+   "card": "p-yuansi"
+  },
+  "zengxi": {
+   "name": "曾皙",
+   "set": "person:zengxi",
+   "card": "p-zengxi"
+  },
+  "simaniu": {
+   "name": "司马牛",
+   "set": "person:simaniu",
+   "card": "p-simaniu"
+  },
+  "ziqin": {
+   "name": "子禽",
+   "set": "person:ziqin",
+   "card": "p-ziqin"
+  },
+  "boyu": {
+   "name": "伯鱼",
+   "set": "person:boyu",
+   "card": "p-boyu"
+  },
+  "nangongkuo": {
+   "name": "南宫适",
+   "set": "person:nangongkuo"
+  },
+  "qidiaokai": {
+   "name": "漆雕开"
+  },
+  "lao": {
+   "name": "牢"
+  },
+  "jikangzi": {
+   "name": "季康子",
+   "set": "person:jikangzi",
+   "card": "p-jikangzi"
+  },
+  "aigong": {
+   "name": "鲁哀公",
+   "short": "哀公",
+   "set": "person:aigong",
+   "card": "p-aigong"
+  },
+  "dinggong": {
+   "name": "鲁定公",
+   "short": "定公",
+   "set": "person:dinggong",
+   "card": "p-dinggong"
+  },
+  "qijinggong": {
+   "name": "齐景公",
+   "set": "person:qijinggong",
+   "card": "p-qijinggong"
+  },
+  "shegong": {
+   "name": "叶公",
+   "set": "person:shegong",
+   "card": "p-shegong"
+  },
+  "weilinggong": {
+   "name": "卫灵公",
+   "set": "person:weilinggong",
+   "card": "p-weilinggong"
+  },
+  "yanghuo": {
+   "name": "阳货",
+   "set": "person:yanghuo",
+   "card": "p-yanghuo"
+  },
+  "mengyizi": {
+   "name": "孟懿子"
+  },
+  "mengwubo": {
+   "name": "孟武伯"
+  },
+  "linfang": {
+   "name": "林放"
+  },
+  "wangsunjia": {
+   "name": "王孙贾"
+  },
+  "yifengren": {
+   "name": "仪封人"
+  },
+  "chensibai": {
+   "name": "陈司败"
+  },
+  "taizai": {
+   "name": "大宰"
+  },
+  "dxdangren": {
+   "name": "达巷党人"
+  },
+  "jizicheng": {
+   "name": "棘子成"
+  },
+  "jiziran": {
+   "name": "季子然"
+  },
+  "gongmingjia": {
+   "name": "公明贾"
+  },
+  "shizhe": {
+   "name": "蘧伯玉的使者",
+   "short": "使者"
+  },
+  "zifujingbo": {
+   "name": "子服景伯"
+  },
+  "weishengmu": {
+   "name": "微生亩"
+  },
+  "chenmen": {
+   "name": "晨门"
+  },
+  "hekui": {
+   "name": "荷蒉者"
+  },
+  "jieyu": {
+   "name": "楚狂接舆"
+  },
+  "changju": {
+   "name": "长沮"
+  },
+  "jieni": {
+   "name": "桀溺"
+  },
+  "zhangren": {
+   "name": "荷蓧丈人",
+   "short": "丈人"
+  },
+  "gongsunchao": {
+   "name": "卫公孙朝"
+  },
+  "shusunwushu": {
+   "name": "叔孙武叔"
+  },
+  "yangfu": {
+   "name": "阳肤"
+  },
+  "liuxiahui": {
+   "name": "柳下惠"
+  },
+  "yao": {
+   "name": "尧"
+  },
+  "tang": {
+   "name": "商汤",
+   "short": "汤"
+  },
+  "wuwang": {
+   "name": "周武王",
+   "short": "武王"
+  },
+  "zhougong": {
+   "name": "周公"
+  },
+  "huo": {
+   "name": "或人",
+   "short": "或"
+  },
+  "menren": {
+   "name": "门人"
+  },
+  "congzhe": {
+   "name": "从者"
+  },
+  "ren": {
+   "name": "有人",
+   "short": "人"
+  },
+  "shi": {
+   "name": "诗",
+   "kind": "book",
+   "book": "shijing"
+  },
+  "shu": {
+   "name": "书",
+   "kind": "book"
+  }
+ },
+ "recite": [
+  {
+   "title": "名句",
+   "items": [
+    {
+     "ch": 1,
+     "seg": 0,
+     "k": "学而时习之，不亦说乎？有朋自远方来，不亦乐乎？人不知而不愠，不亦君子乎？"
+    },
+    {
+     "ch": 1,
+     "seg": 2,
+     "k": "巧言令色，鲜矣仁"
+    },
+    {
+     "ch": 1,
+     "seg": 3,
+     "k": "吾日三省吾身"
+    },
+    {
+     "ch": 1,
+     "seg": 8,
+     "k": "慎终追远，民德归厚矣"
+    },
+    {
+     "ch": 1,
+     "seg": 11,
+     "k": "礼之用，和为贵"
+    },
+    {
+     "ch": 1,
+     "seg": 15,
+     "k": "不患人之不己知，患不知人也"
+    },
+    {
+     "ch": 2,
+     "seg": 0,
+     "k": "为政以德，譬如北辰，居其所，而众星共之"
+    },
+    {
+     "ch": 2,
+     "seg": 1,
+     "k": "诗三百，一言以蔽之，曰思无邪"
+    },
+    {
+     "ch": 2,
+     "seg": 3,
+     "k": "吾十有五而志于学；三十而立；四十而不惑；五十而知天命；六十而耳顺；七十而从心所欲，不逾矩"
+    },
+    {
+     "ch": 2,
+     "seg": 10,
+     "k": "温故而知新，可以为师矣"
+    },
+    {
+     "ch": 2,
+     "seg": 11,
+     "k": "君子不器"
+    },
+    {
+     "ch": 2,
+     "seg": 14,
+     "k": "学而不思则罔，思而不学则殆"
+    },
+    {
+     "ch": 2,
+     "seg": 16,
+     "k": "知之为知之，不知为不知，是知也"
+    },
+    {
+     "ch": 2,
+     "seg": 21,
+     "k": "人而无信，不知其可也"
+    },
+    {
+     "ch": 2,
+     "seg": 23,
+     "k": "见义不为，无勇也"
+    },
+    {
+     "ch": 3,
+     "seg": 0,
+     "k": "是可忍也，孰不可忍也"
+    },
+    {
+     "ch": 4,
+     "seg": 7,
+     "k": "朝闻道，夕死可矣"
+    },
+    {
+     "ch": 4,
+     "seg": 15,
+     "k": "君子喻于义，小人喻于利"
+    },
+    {
+     "ch": 4,
+     "seg": 16,
+     "k": "见贤思齐焉，见不贤而内自省也"
+    },
+    {
+     "ch": 4,
+     "seg": 24,
+     "k": "德不孤，必有邻"
+    },
+    {
+     "ch": 5,
+     "seg": 14,
+     "k": "敏而好学，不耻下问"
+    },
+    {
+     "ch": 6,
+     "seg": 8,
+     "k": "一箪食，一瓢飮，在陋巷，人不堪其忧，回也不改其乐"
+    },
+    {
+     "ch": 6,
+     "seg": 15,
+     "k": "质胜文则野，文胜质则史。文质彬彬，然后君子"
+    },
+    {
+     "ch": 6,
+     "seg": 17,
+     "k": "知之者，不如好之者，好之者，不如乐之者"
+    },
+    {
+     "ch": 6,
+     "seg": 20,
+     "k": "知者乐水，仁者乐山"
+    },
+    {
+     "ch": 6,
+     "seg": 27,
+     "k": "己欲立而立人，己欲达而达人"
+    },
+    {
+     "ch": 7,
+     "seg": 0,
+     "k": "述而不作，信而好古"
+    },
+    {
+     "ch": 7,
+     "seg": 1,
+     "k": "学而不厌，诲人不倦"
+    },
+    {
+     "ch": 7,
+     "seg": 7,
+     "k": "不愤不启；不悱不发"
+    },
+    {
+     "ch": 7,
+     "seg": 14,
+     "k": "饭疏食，飮水，曲肱而枕之，乐亦在其中矣"
+    },
+    {
+     "ch": 7,
+     "seg": 14,
+     "k": "不义而富且贵，于我如浮云"
+    },
+    {
+     "ch": 7,
+     "seg": 17,
+     "k": "发愤忘食，乐以忘忧，不知老之将至"
+    },
+    {
+     "ch": 7,
+     "seg": 20,
+     "k": "三人行，必有我师焉"
+    },
+    {
+     "ch": 7,
+     "seg": 35,
+     "k": "君子坦荡荡，小人长戚戚"
+    },
+    {
+     "ch": 8,
+     "seg": 6,
+     "k": "士不可以不弘毅，任重而道远"
+    },
+    {
+     "ch": 8,
+     "seg": 13,
+     "k": "不在其位，不谋其政"
+    },
+    {
+     "ch": 9,
+     "seg": 16,
+     "k": "逝者如斯夫！不舍昼夜"
+    },
+    {
+     "ch": 9,
+     "seg": 22,
+     "k": "后生可畏"
+    },
+    {
+     "ch": 9,
+     "seg": 25,
+     "k": "三军可夺帅也，匹夫不可夺志也"
+    },
+    {
+     "ch": 9,
+     "seg": 27,
+     "k": "岁寒，然后知松柏之后凋也"
+    },
+    {
+     "ch": 9,
+     "seg": 28,
+     "k": "知者不惑，仁者不忧，勇者不惧"
+    },
+    {
+     "ch": 11,
+     "seg": 10,
+     "k": "未知生，焉知死"
+    },
+    {
+     "ch": 11,
+     "seg": 14,
+     "k": "过犹不及"
+    },
+    {
+     "ch": 12,
+     "seg": 0,
+     "k": "非礼勿视，非礼勿听，非礼勿言，非礼勿动"
+    },
+    {
+     "ch": 12,
+     "seg": 1,
+     "k": "己所不欲，勿施于人"
+    },
+    {
+     "ch": 12,
+     "seg": 4,
+     "k": "死生有命，富贵在天"
+    },
+    {
+     "ch": 12,
+     "seg": 15,
+     "k": "君子成人之美，不成人之恶"
+    },
+    {
+     "ch": 13,
+     "seg": 2,
+     "k": "名不正，则言不顺"
+    },
+    {
+     "ch": 13,
+     "seg": 5,
+     "k": "其身正，不令而行；其身不正，虽令不从"
+    },
+    {
+     "ch": 13,
+     "seg": 16,
+     "k": "欲速，则不达；见小利，则大事不成"
+    },
+    {
+     "ch": 13,
+     "seg": 22,
+     "k": "君子和而不同，小人同而不和"
+    },
+    {
+     "ch": 14,
+     "seg": 35,
+     "k": "以直报怨，以德报德"
+    },
+    {
+     "ch": 15,
+     "seg": 8,
+     "k": "工欲善其事，必先利其器"
+    },
+    {
+     "ch": 15,
+     "seg": 10,
+     "k": "人无远虑，必有近忧"
+    },
+    {
+     "ch": 15,
+     "seg": 25,
+     "k": "小不忍，则乱大谋"
+    },
+    {
+     "ch": 15,
+     "seg": 37,
+     "k": "有教无类"
+    },
+    {
+     "ch": 15,
+     "seg": 38,
+     "k": "道不同，不相为谋"
+    },
+    {
+     "ch": 17,
+     "seg": 1,
+     "k": "性相近也，习相远也"
+    },
+    {
+     "ch": 18,
+     "seg": 4,
+     "k": "往者不可谏，来者犹可追"
+    },
+    {
+     "ch": 19,
+     "seg": 12,
+     "k": "仕而优则学，学而优则仕"
+    },
+    {
+     "ch": 19,
+     "seg": 20,
+     "k": "君子之过也，如日月之食焉"
+    }
+   ]
+  }
+ ],
  "paths": [
   {
    "key": "first4",
@@ -10559,7 +10939,7 @@
    "key": "kongzi-only",
    "title": "只看孔子独白",
    "note": "孔子一人开口的 269 条",
-   "rule": "这一条只有孔子开口，且只开口一次（一处「子曰」「孔子曰」之类），也没有不带引子的别人的话。",
+   "rule": "monologue",
    "speaker": "kongzi",
    "items": [
     {
@@ -11644,7 +12024,7 @@
    "key": "dialogue",
    "title": "只看问答",
    "note": "孔子与人对答的 132 条",
-   "rule": "这一条有两个以上的人开口，其中一人是孔子。",
+   "rule": "dialogue",
    "items": [
     {
      "ch": 1,
@@ -12243,316 +12623,107 @@
    "set": "person:zhonggong"
   }
  ],
- "recite": [
+ "quiz": [
   {
-   "title": "名句",
-   "items": [
-    {
-     "ch": 1,
-     "seg": 0,
-     "k": "学而时习之，不亦说乎？有朋自远方来，不亦乐乎？人不知而不愠，不亦君子乎？"
-    },
-    {
-     "ch": 1,
-     "seg": 2,
-     "k": "巧言令色，鲜矣仁"
-    },
-    {
-     "ch": 1,
-     "seg": 3,
-     "k": "吾日三省吾身"
-    },
-    {
-     "ch": 1,
-     "seg": 8,
-     "k": "慎终追远，民德归厚矣"
-    },
-    {
-     "ch": 1,
-     "seg": 11,
-     "k": "礼之用，和为贵"
-    },
-    {
-     "ch": 1,
-     "seg": 15,
-     "k": "不患人之不己知，患不知人也"
-    },
-    {
-     "ch": 2,
-     "seg": 0,
-     "k": "为政以德，譬如北辰，居其所，而众星共之"
-    },
-    {
-     "ch": 2,
-     "seg": 1,
-     "k": "诗三百，一言以蔽之，曰思无邪"
-    },
-    {
-     "ch": 2,
-     "seg": 3,
-     "k": "吾十有五而志于学；三十而立；四十而不惑；五十而知天命；六十而耳顺；七十而从心所欲，不逾矩"
-    },
-    {
-     "ch": 2,
-     "seg": 10,
-     "k": "温故而知新，可以为师矣"
-    },
-    {
-     "ch": 2,
-     "seg": 11,
-     "k": "君子不器"
-    },
-    {
-     "ch": 2,
-     "seg": 14,
-     "k": "学而不思则罔，思而不学则殆"
-    },
-    {
-     "ch": 2,
-     "seg": 16,
-     "k": "知之为知之，不知为不知，是知也"
-    },
-    {
-     "ch": 2,
-     "seg": 21,
-     "k": "人而无信，不知其可也"
-    },
-    {
-     "ch": 2,
-     "seg": 23,
-     "k": "见义不为，无勇也"
-    },
-    {
-     "ch": 3,
-     "seg": 0,
-     "k": "是可忍也，孰不可忍也"
-    },
-    {
-     "ch": 4,
-     "seg": 7,
-     "k": "朝闻道，夕死可矣"
-    },
-    {
-     "ch": 4,
-     "seg": 15,
-     "k": "君子喻于义，小人喻于利"
-    },
-    {
-     "ch": 4,
-     "seg": 16,
-     "k": "见贤思齐焉，见不贤而内自省也"
-    },
-    {
-     "ch": 4,
-     "seg": 24,
-     "k": "德不孤，必有邻"
-    },
-    {
-     "ch": 5,
-     "seg": 14,
-     "k": "敏而好学，不耻下问"
-    },
-    {
-     "ch": 6,
-     "seg": 8,
-     "k": "一箪食，一瓢飮，在陋巷，人不堪其忧，回也不改其乐"
-    },
-    {
-     "ch": 6,
-     "seg": 15,
-     "k": "质胜文则野，文胜质则史。文质彬彬，然后君子"
-    },
-    {
-     "ch": 6,
-     "seg": 17,
-     "k": "知之者，不如好之者，好之者，不如乐之者"
-    },
-    {
-     "ch": 6,
-     "seg": 20,
-     "k": "知者乐水，仁者乐山"
-    },
-    {
-     "ch": 6,
-     "seg": 27,
-     "k": "己欲立而立人，己欲达而达人"
-    },
-    {
-     "ch": 7,
-     "seg": 0,
-     "k": "述而不作，信而好古"
-    },
-    {
-     "ch": 7,
-     "seg": 1,
-     "k": "学而不厌，诲人不倦"
-    },
-    {
-     "ch": 7,
-     "seg": 7,
-     "k": "不愤不启；不悱不发"
-    },
-    {
-     "ch": 7,
-     "seg": 14,
-     "k": "饭疏食，飮水，曲肱而枕之，乐亦在其中矣"
-    },
-    {
-     "ch": 7,
-     "seg": 14,
-     "k": "不义而富且贵，于我如浮云"
-    },
-    {
-     "ch": 7,
-     "seg": 17,
-     "k": "发愤忘食，乐以忘忧，不知老之将至"
-    },
-    {
-     "ch": 7,
-     "seg": 20,
-     "k": "三人行，必有我师焉"
-    },
-    {
-     "ch": 7,
-     "seg": 35,
-     "k": "君子坦荡荡，小人长戚戚"
-    },
-    {
-     "ch": 8,
-     "seg": 6,
-     "k": "士不可以不弘毅，任重而道远"
-    },
-    {
-     "ch": 8,
-     "seg": 13,
-     "k": "不在其位，不谋其政"
-    },
-    {
-     "ch": 9,
-     "seg": 16,
-     "k": "逝者如斯夫！不舍昼夜"
-    },
-    {
-     "ch": 9,
-     "seg": 22,
-     "k": "后生可畏"
-    },
-    {
-     "ch": 9,
-     "seg": 25,
-     "k": "三军可夺帅也，匹夫不可夺志也"
-    },
-    {
-     "ch": 9,
-     "seg": 27,
-     "k": "岁寒，然后知松柏之后凋也"
-    },
-    {
-     "ch": 9,
-     "seg": 28,
-     "k": "知者不惑，仁者不忧，勇者不惧"
-    },
-    {
-     "ch": 11,
-     "seg": 10,
-     "k": "未知生，焉知死"
-    },
-    {
-     "ch": 11,
-     "seg": 14,
-     "k": "过犹不及"
-    },
-    {
-     "ch": 12,
-     "seg": 0,
-     "k": "非礼勿视，非礼勿听，非礼勿言，非礼勿动"
-    },
-    {
-     "ch": 12,
-     "seg": 1,
-     "k": "己所不欲，勿施于人"
-    },
-    {
-     "ch": 12,
-     "seg": 4,
-     "k": "死生有命，富贵在天"
-    },
-    {
-     "ch": 12,
-     "seg": 15,
-     "k": "君子成人之美，不成人之恶"
-    },
-    {
-     "ch": 13,
-     "seg": 2,
-     "k": "名不正，则言不顺"
-    },
-    {
-     "ch": 13,
-     "seg": 5,
-     "k": "其身正，不令而行；其身不正，虽令不从"
-    },
-    {
-     "ch": 13,
-     "seg": 16,
-     "k": "欲速，则不达；见小利，则大事不成"
-    },
-    {
-     "ch": 13,
-     "seg": 22,
-     "k": "君子和而不同，小人同而不和"
-    },
-    {
-     "ch": 14,
-     "seg": 35,
-     "k": "以直报怨，以德报德"
-    },
-    {
-     "ch": 15,
-     "seg": 8,
-     "k": "工欲善其事，必先利其器"
-    },
-    {
-     "ch": 15,
-     "seg": 10,
-     "k": "人无远虑，必有近忧"
-    },
-    {
-     "ch": 15,
-     "seg": 25,
-     "k": "小不忍，则乱大谋"
-    },
-    {
-     "ch": 15,
-     "seg": 37,
-     "k": "有教无类"
-    },
-    {
-     "ch": 15,
-     "seg": 38,
-     "k": "道不同，不相为谋"
-    },
-    {
-     "ch": 17,
-     "seg": 1,
-     "k": "性相近也，习相远也"
-    },
-    {
-     "ch": 18,
-     "seg": 4,
-     "k": "往者不可谏，来者犹可追"
-    },
-    {
-     "ch": 19,
-     "seg": 12,
-     "k": "仕而优则学，学而优则仕"
-    },
-    {
-     "ch": 19,
-     "seg": 20,
-     "k": "君子之过也，如日月之食焉"
-    }
-   ]
+   "kind": "next-line",
+   "title": "接下句 · 名句",
+   "recite": "名句"
+  },
+  {
+   "kind": "who-said",
+   "title": "这是谁说的"
+  }
+ ],
+ "xrefs": [
+  {
+   "from": {
+    "ch": 1,
+    "seg": 14,
+    "k": "如切如磋，如琢如磨"
+   },
+   "to": {
+    "book": "shijing",
+    "ch": 5,
+    "seg": 1,
+    "k": "如切如磋，如琢如磨"
+   },
+   "kind": "quote",
+   "note": "引《卫风·淇奥》"
+  },
+  {
+   "from": {
+    "ch": 3,
+    "seg": 1,
+    "k": "相维辟公，天子穆穆"
+   },
+   "to": {
+    "book": "shijing",
+    "ch": 27,
+    "seg": 23,
+    "k": "相维辟公，天子穆穆"
+   },
+   "kind": "quote",
+   "note": "引《周颂·雝》"
+  },
+  {
+   "from": {
+    "ch": 3,
+    "seg": 7,
+    "k": "巧笑倩兮，美目盼兮"
+   },
+   "to": {
+    "book": "shijing",
+    "ch": 5,
+    "seg": 10,
+    "k": "巧笑倩兮，美目盼兮"
+   },
+   "kind": "quote",
+   "note": "引《卫风·硕人》；「素以为绚兮」今本无此句"
+  },
+  {
+   "from": {
+    "ch": 8,
+    "seg": 2,
+    "k": "战战兢兢，如临深渊，如履薄冰"
+   },
+   "to": {
+    "book": "shijing",
+    "ch": 19,
+    "seg": 88,
+    "k": "战战兢兢，如临深渊，如履薄冰"
+   },
+   "kind": "quote",
+   "note": "引《小雅·小旻》"
+  },
+  {
+   "from": {
+    "ch": 9,
+    "seg": 26,
+    "k": "不忮不求，何用不臧"
+   },
+   "to": {
+    "book": "shijing",
+    "ch": 3,
+    "seg": 45,
+    "k": "不忮不求，何用不臧"
+   },
+   "kind": "quote",
+   "note": "引《邶风·雄雉》"
+  },
+  {
+   "from": {
+    "ch": 14,
+    "seg": 41,
+    "k": "深则厉，浅则揭"
+   },
+   "to": {
+    "book": "shijing",
+    "ch": 3,
+    "seg": 47,
+    "k": "深则厉，浅则揭"
+   },
+   "kind": "quote",
+   "note": "引《邶风·匏有苦叶》"
   }
  ]
 }
