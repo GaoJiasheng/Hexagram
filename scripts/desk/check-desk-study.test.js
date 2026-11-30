@@ -1,6 +1,6 @@
 // 读法包 v1 的闸(scripts/desk/check-desk-study.mjs):用内联的假书、假读法包逐条试规则。
 import { describe, it, expect } from 'vitest'
-import { checkStudy } from './check-desk-study.mjs'
+import { checkStudy, collectBackrefs } from './check-desk-study.mjs'
 
 // 两章的假书:第 1 章三段、第 2 章两段
 const BOOK = {
@@ -220,5 +220,190 @@ describe('读法包闸 · 自测', () => {
   it('gua-name:书里要有带卦画的章', () => {
     expect(q({ quiz: [{ kind: 'gua-name', title: '认卦' }] }).errors).toEqual([])
     expect(bad(run(base({ quiz: [{ kind: 'gua-name', title: '认卦' }] })), /带卦画的章只有 0 个/)).toBe(true)
+  })
+})
+
+// ————— S2 第一批的增补:跨书落点 / 引书说话人 / chain 与多图 / 辨伪 / 叠章 / 反向互指 —————
+describe('读法包闸 · S2 增补', () => {
+  const OTHER = { chapters: [{ no: 1, segs: [{ o: '诗三百' }, { o: '邦畿千里，维民所止。' }] }] }
+  const books = (id) => (id === 'other' ? OTHER : id === 'fake' ? BOOK : null)
+  const bk = (extra = {}) => ({ book: 'fake', v: 1, ...extra })
+  const r = (p, o = { books }) => checkStudy(p, BOOK, o)
+  const bad = (res, re) => res.errors.some((e) => re.test(e))
+  const far = (k = '邦畿千里') => ({ book: 'other', ch: 1, seg: 1, k })
+
+  it('K 跨书落点:回查别的书的章、段、k;from 不许带 book;写成本书自己算错;不传取书函数没法核', () => {
+    const x = (to) => bk({ xrefs: [{ kind: 'quote', from: { ch: 1, seg: 1 }, to }] })
+    expect(r(x(far())).errors).toEqual([])
+    expect(bad(r(x(far('不在其中'))), /k 不是该段原文的子串/)).toBe(true)
+    expect(bad(r(x({ book: 'other', ch: 2 })), /没有第 2 章/)).toBe(true)
+    expect(bad(r(x({ book: 'other', ch: 1, seg: 9 })), /只有 2 段/)).toBe(true)
+    expect(bad(r(x({ ...far(), book: 'ghost' })), /book「ghost」不在清单里/)).toBe(true)
+    expect(bad(r(x({ ...far(), book: 'fake' })), /写 book|book 是本书自己/)).toBe(true)
+    expect(bad(r(bk({ xrefs: [{ kind: 'quote', from: { book: 'other', ch: 1, seg: 1 }, to: { ch: 1 } }] })), /这里不许带 book/)).toBe(true)
+    expect(bad(r(x(far()), {}), /没法核跨书落点/)).toBe(true)
+    // 说明卡 eg.at、汇读条目 at 同样可以跨书
+    expect(r(bk({ cards: { a: { name: '甲', eg: { q: '邦畿千里', from: '玄鸟', at: far() } } } })).errors).toEqual([])
+  })
+
+  it('F 引书说话人:kind 只认 book;book 须在清单;who-said 不把引书算作人', () => {
+    const sp = (o) => bk({ speakers: { shi: { name: '诗', ...o } } })
+    expect(r(sp({ kind: 'book', book: 'other' })).errors).toEqual([])
+    expect(r(sp({ kind: 'book' })).errors).toEqual([])
+    expect(bad(r(sp({ kind: 'person' })), /只认 "book"/)).toBe(true)
+    expect(bad(r(sp({ kind: 'book', book: 'ghost' })), /不在清单里/)).toBe(true)
+    expect(bad(r(sp({ book: 'other' })), /book 只给 kind/)).toBe(true)
+    const marks = { 1: { 1: { says: [{ k: '子曰', who: 'shi' }] } } }
+    // 全是引书说话人 → 「没有说话人」;不会因为引书凑数
+    const only = bk({ speakers: { shi: { name: '诗', kind: 'book' } }, marks: { 1: { 2: { says: [{ k: '有子曰', who: 'shi' }] } } }, quiz: [{ kind: 'who-said', title: '谁说的' }] })
+    expect(bad(r(only), /没有说话人/)).toBe(true)
+    expect(marks).toBeTruthy()
+  })
+
+  it('C chain 与多图:outline 可以是数组;chain 节点 title 必填、at / gloss 是落点、note ≤ 40', () => {
+    const chain = { kind: 'chain', title: '链', nodes: [{ title: '格物', note: '一句', at: { ch: 1, seg: 1, k: '学而' }, gloss: far() }, { title: '致知' }] }
+    expect(r(bk({ outline: chain })).errors).toEqual([])
+    expect(r(bk({ outline: [{ kind: 'tree', nodes: [{ title: '全', from: 1, to: 2 }] }, chain] })).errors).toEqual([])
+    expect(bad(r(bk({ outline: [chain, { kind: 'chain', nodes: [{ note: '无题' }] }] })), /outline\[1\].*缺 title/)).toBe(true)
+    expect(bad(r(bk({ outline: { ...chain, nodes: [{ title: 'x', note: '字'.repeat(41) }] } })), /note 41 字/)).toBe(true)
+    expect(bad(r(bk({ outline: { ...chain, nodes: [{ title: 'x', gloss: { ch: 1, seg: 9 } }] } })), /只有 3 段/)).toBe(true)
+    expect(bad(r(bk({ outline: [{ kind: 'tree', nodes: [{ title: 'a', from: 1, to: 1 }, { title: 'b', from: 2, to: 2, gloss: { ch: 1, seg: 0 } }] }] })), /gloss 只给 chain/)).toBe(true)
+  })
+
+  // 伪书:假书两章,导读全文(含 ** 记号)
+  const FBOOK = { chapters: [
+    { no: 1, segs: [{ o: '人之情多矫。' }, { o: '子曰：巧言令色，足恭。' }], yanyi: ['此篇偷换了《论语》的原意，把告诫改成猜忌。'] },
+    { no: 2, segs: [{ o: '此处缺三十六字。' }, { o: '信人莫若信己。' }] },
+  ] }
+  const DAODU = '本书**不见于**任何书目著录。传本来历不明，文字露馅。成书手法是拼贴。'
+  const daodu = (b, d) => (b === 'fake' && d === 'luozhijing' ? DAODU : null)
+  const ev = (quote) => ({ name: '证', brief: '一句', body: ['正文'], cites: [{ quote }] })
+  const fg = (extra = {}) => bk({
+    kind: 'forgery', source: { daodu: 'luozhijing' },
+    dissect: { 1: { says: '说了什么', swap: '偷换在哪', leans: [{ note: '依附《论语》', at: far() }] }, 2: { says: '又说', swap: '又换', spot: '看缺字' } },
+    cards: { 'ev:a': ev('不见于任何书目著录'), 'ev:b': ev('传本来历不明'), 'ev:c': ev('成书手法是拼贴') },
+    indexes: [{ key: 'evidence', title: '凭什么', items: ['a', 'b', 'c'].map((k) => ({ title: k, card: 'ev:' + k })) }],
+    ...extra,
+  })
+  const rf = (p, o = {}) => checkStudy(p, FBOOK, { books: (id) => (id === 'other' ? OTHER : id === 'fake' ? FBOOK : null), daodu, ...o })
+
+  it('M 伪书:一个完整的包过闸;recite / quiz / paths 出现即错', () => {
+    expect(rf(fg()).errors).toEqual([])
+    for (const k of ['recite', 'quiz', 'paths']) expect(bad(rf(fg({ [k]: [] })), new RegExp(`伪书包不给 ${k}`))).toBe(true)
+    expect(bad(rf(fg({ kind: 'fake' })), /只认 "forgery"/)).toBe(true)
+  })
+
+  it('M 伪书:source.daodu 必填且导读存在;每章都要有 dissect', () => {
+    expect(bad(rf(fg({ source: undefined })), /须有 source\.daodu/)).toBe(true)
+    expect(bad(rf(fg({ source: { daodu: 'nope' } })), /没有对应的导读/)).toBe(true)
+    const p = fg(); delete p.dissect[2]
+    expect(bad(rf(p), /第 2 章没有 dissect/)).toBe(true)
+    expect(bad(rf(fg({ dissect: undefined })), /须有 dissect/)).toBe(true)
+  })
+
+  it('M dissect:says / swap 必填 ≤ 80,spot ≤ 60,leans.note 必填 ≤ 40,at 可跨书', () => {
+    const d = (o) => fg({ dissect: { 1: { says: 's', swap: 'w', ...o }, 2: { says: 's', swap: 'w' } } })
+    expect(rf(d({ leans: [] })).errors).toEqual([])
+    expect(bad(rf(d({ says: undefined })), /dissect\.1.*缺 says/)).toBe(true)
+    expect(bad(rf(d({ swap: '字'.repeat(81) })), /swap 81 字/)).toBe(true)
+    expect(bad(rf(d({ spot: '字'.repeat(61) })), /spot 61 字/)).toBe(true)
+    expect(bad(rf(d({ leans: [{ at: far() }] })), /leans\[0\].*缺 note/)).toBe(true)
+    expect(bad(rf(d({ leans: [{ note: '字'.repeat(41) }] })), /note 41 字/)).toBe(true)
+    expect(bad(rf(d({ leans: [{ note: 'x', at: { book: 'other', ch: 1, seg: 9 } }] })), /只有 2 段/)).toBe(true)
+  })
+
+  it('M 证据卡:至少三张 ev:、都挂在 evidence 组、有 cites、quote 是导读全文(去 ** 后)的子串', () => {
+    const p = fg(); delete p.cards['ev:c']; p.indexes[0].items.pop()
+    expect(bad(rf(p), /至少三张/)).toBe(true)
+    const p2 = fg(); p2.indexes[0].items.pop()
+    expect(bad(rf(p2), /cards\.ev:c.*没有挂在/)).toBe(true)
+    const p3 = fg(); delete p3.cards['ev:a'].cites
+    expect(bad(rf(p3), /cards\.ev:a.*须有 cites/)).toBe(true)
+    const p4 = fg(); p4.cards['ev:a'].cites = [{ quote: '导读里没有的话' }]
+    expect(bad(rf(p4), /不是导读「luozhijing」全文的子串/)).toBe(true)
+    const p5 = fg(); p5.cards['ev:a'].cites = [{ quote: '本书**不见于**任何书目' }]
+    expect(bad(rf(p5), /不许带 \*\*/)).toBe(true)
+    const p6 = fg(); p6.indexes = []
+    expect(bad(rf(p6), /缺 key 为 "evidence"/)).toBe(true)
+  })
+
+  it('M flaws:kind、at 带 k、note、trick;按 kind 核 basis', () => {
+    const f = (o) => fg({ flaws: [{ at: { ch: 1, seg: 1, k: '巧言令色' }, kind: 'staged', note: '做旧', ...o }], cards: { ...fg().cards, 'trick:mix': { name: '拼贴', brief: '手法' } } })
+    expect(rf(f({})).errors).toEqual([])
+    expect(rf(f({ trick: 'mix' })).errors).toEqual([])
+    expect(bad(rf(f({ trick: 'nope' })), /trick「nope」没有对应的卡/)).toBe(true)
+    expect(bad(rf(f({ kind: 'forged' })), /不在 misquote/)).toBe(true)
+    expect(bad(rf(f({ at: { ch: 1, seg: 1 } })), /at 必须带 k/)).toBe(true)
+    expect(bad(rf(f({ at: { book: 'other', ch: 1, seg: 1, k: '邦畿' } })), /不许带 book/)).toBe(true)
+    expect(bad(rf(f({ note: undefined })), /缺 note/)).toBe(true)
+    expect(bad(rf(f({ note: '字'.repeat(61) })), /note 61 字/)).toBe(true)
+    // misquote:basis.at 必填,可跨书
+    expect(bad(rf(f({ kind: 'misquote' })), /misquote 须有 basis\.at/)).toBe(true)
+    expect(rf(f({ kind: 'misquote', basis: { at: far() } })).errors).toEqual([])
+    expect(bad(rf(f({ kind: 'misquote', basis: { at: far('不存在') } })), /k 不是该段原文的子串/)).toBe(true)
+    // selfclash:本书、不带 book、不与 at 同段
+    expect(rf(f({ kind: 'selfclash', basis: { at: { ch: 2, seg: 1 } } })).errors).toEqual([])
+    expect(bad(rf(f({ kind: 'selfclash', basis: { at: { ch: 1, seg: 1 } } })), /同一段/)).toBe(true)
+    expect(bad(rf(f({ kind: 'selfclash', basis: { at: far() } })), /不许带 book/)).toBe(true)
+    expect(bad(rf(f({ kind: 'selfclash' })), /selfclash 须有 basis\.at/)).toBe(true)
+    // history:basis.quote 是导读全文或本书延伸的子串
+    expect(rf(f({ kind: 'history', basis: { quote: '传本来历不明' } })).errors).toEqual([])
+    expect(rf(f({ kind: 'history', basis: { quote: '把告诫改成猜忌' } })).errors).toEqual([])
+    expect(bad(rf(f({ kind: 'history', basis: { quote: '史书另有记载' } })), /不是导读全文或本书延伸的子串/)).toBe(true)
+    expect(bad(rf(f({ kind: 'history' })), /history 须有 basis\.quote/)).toBe(true)
+    // unsourced:不许说伪造 / 杜撰 / 编造
+    expect(rf(f({ kind: 'unsourced', note: '出处待考' })).errors).toEqual([])
+    for (const w of ['伪造', '杜撰', '编造']) expect(bad(rf(f({ kind: 'unsourced', note: `此语${w}` })), /不许出现/)).toBe(true)
+  })
+
+  it('M 粗筛:dissect / flaws.note / 卡的 brief、body 里教人施用的句式报错并指出位置', () => {
+    const p = fg(); p.dissect[1].says = '学会这一招'
+    expect(bad(rf(p), /dissect\.1\.says.*学会这一招/)).toBe(true)
+    const p2 = fg({ flaws: [{ at: { ch: 1, seg: 1, k: '足恭' }, kind: 'staged', note: '职场可以用来' }] })
+    expect(bad(rf(p2), /flaws\[0\]\.note.*(职场|可以用来)/)).toBe(true)
+    const p3 = fg(); p3.cards['ev:a'].body = ['谈判技巧一则']
+    expect(bad(rf(p3), /cards\.ev:a\.body\[0\].*谈判技巧/)).toBe(true)
+    const p4 = fg(); p4.cards['ev:a'].brief = '为我所用'
+    expect(bad(rf(p4), /cards\.ev:a\.brief.*为我所用/)).toBe(true)
+  })
+
+  it('M 非伪书的包里出现 flaws / dissect / source / ev: 卡算错', () => {
+    for (const [k, v] of [['flaws', []], ['dissect', {}], ['source', { daodu: 'x' }]]) expect(bad(r(bk({ [k]: v })), new RegExp(`${k} 只有 kind: "forgery"`))).toBe(true)
+    expect(bad(r(bk({ cards: { 'ev:a': { name: '证' } } })), /证据卡.*只有 kind/)).toBe(true)
+  })
+
+  // 叠章:第 1 章 7 段,诗题 0 与 4
+  const SBOOK = { chapters: [{ no: 1, segs: [
+    { o: '《甲》', kind: 'title' }, { o: '采采芣苢' }, { o: '采采芣苢' }, { o: '采采芣苢' },
+    { o: '《乙》', kind: 'title' }, { o: '关关雎鸠' }, { o: '窈窕淑女' },
+  ] }] }
+  const sr = (stanzas) => checkStudy({ book: 's', v: 1, stanzas }, SBOOK)
+  it('L 叠章:title 是诗题段、from ≤ to、不越过下一个诗题段、repeat 布尔、swaps 单字数组', () => {
+    expect(sr({ 1: [{ title: 0, from: 1, to: 3, repeat: true, swaps: ['采', '有'] }, { title: 4, from: 5, to: 6, repeat: false }] }).errors).toEqual([])
+    expect(bad(sr({ 1: [{ title: 1, from: 2, to: 3, repeat: false }] }), /不是诗题段/)).toBe(true)
+    expect(bad(sr({ 1: [{ title: 0, from: 3, to: 2, repeat: false }] }), /from ≤ to/)).toBe(true)
+    expect(bad(sr({ 1: [{ title: 0, from: 1, to: 9, repeat: false }] }), /不对|本章 7 段/)).toBe(true)
+    expect(bad(sr({ 1: [{ title: 0, from: 1, to: 5, repeat: false }] }), /越过了下一个诗题段/)).toBe(true)
+    expect(bad(sr({ 1: [{ title: 0, from: 1, to: 3 }] }), /repeat 须是/)).toBe(true)
+    expect(bad(sr({ 1: [{ title: 0, from: 1, to: 3, repeat: true, swaps: ['采有'] }] }), /swaps 须是单字的数组/)).toBe(true)
+    expect(bad(sr({ 1: [{ title: 0, from: 1, to: 3, repeat: true, swaps: '采' }] }), /swaps 须是单字的数组/)).toBe(true)
+    expect(bad(sr({ 2: [] }), /没有第 2 章/)).toBe(true)
+  })
+
+  it('反向互指 backrefs:at 是本书落点,from 须带别的书;note ≤ 40;collectBackrefs 汇总', () => {
+    const br = (o) => r(bk({ backrefs: [{ at: { ch: 1, seg: 1 }, from: far(), ...o }] }))
+    expect(br({}).errors).toEqual([])
+    expect(bad(br({ at: far() }), /不许带 book/)).toBe(true)
+    expect(bad(br({ from: { ch: 1, seg: 1 } }), /from 必须带 book/)).toBe(true)
+    expect(bad(br({ from: { ...far(), book: 'fake' } }), /不能是本书自己/)).toBe(true)
+    expect(bad(br({ from: far('不存在') }), /k 不是该段原文的子串/)).toBe(true)
+    expect(bad(br({ note: '字'.repeat(41) }), /note 41 字/)).toBe(true)
+    const packs = {
+      daxue: { book: 'daxue', xrefs: [{ kind: 'quote', from: { ch: 1, seg: 5, k: '邦畿' }, to: { book: 'shijing', ch: 30, seg: 12, k: '玄鸟' }, note: '引《商颂》' }, { kind: 'echo', from: { ch: 1, seg: 1 }, to: { ch: 1 } }, { kind: 'quote', from: { ch: 2, seg: 0 }, to: { book: 'ghost', ch: 1 } }] },
+      shijing: { book: 'shijing' },
+    }
+    const { got, skipped } = collectBackrefs(packs)
+    expect(got).toEqual({ shijing: [{ at: { ch: 30, seg: 12, k: '玄鸟' }, from: { book: 'daxue', ch: 1, seg: 5, k: '邦畿' }, note: '引《商颂》' }] })
+    expect(skipped).toEqual(['daxue → ghost'])
   })
 })

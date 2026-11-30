@@ -6,14 +6,18 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { bookById } from './books.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const PACKS = path.join(ROOT, 'public/desk/v1')
 export const STUDY_CACHE = path.join(ROOT, 'scripts/.cache/desk-study')
 
-export const TOP_KEYS = ['book', 'v', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'wenyan', 'gua']
+export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua']
 export const LAYER_STYLES = ['flush', 'flush-bold', 'indent', 'rule', 'quiet']
-export const OUTLINE_KINDS = ['tree', 'grid', 'matrix', 'list']
+export const OUTLINE_KINDS = ['tree', 'grid', 'matrix', 'list', 'chain']
+export const FLAW_KINDS = ['misquote', 'unsourced', 'staged', 'selfclash', 'history']
+// 伪书包里不许出现的「教人施用」句式(粗筛;终审靠人)
+export const USE_WORDS = ['可以用来', '学会这一招', '活学活用', '职场', '谈判技巧', '为我所用']
 export const XREF_KINDS = ['quote', 'echo', 'gloss', 'sequel']
 export const SET_KINDS = ['person', 'concept', 'line', 'motif', 'topic', 'pair']
 export const PATH_RULES = ['story', 'monologue', 'dialogue']
@@ -29,6 +33,62 @@ export function indexBook(pack) {
   const ch = new Map()
   for (const c of pack.chapters || []) ch.set(c.no, (c.segs || []).map((s) => (typeof s.o === 'string' ? s.o : '')))
   return ch
+}
+
+/**
+ * 取书函数:按清单(manifest.json)懒加载、缓存;不在清单里返回 null。
+ * 传给 checkStudy 的第三个参数:{ books: makeBookGetter() }。
+ */
+export function makeBookGetter(dir = PACKS) {
+  const cache = new Map()
+  let manifest = null
+  return (id) => {
+    if (cache.has(id)) return cache.get(id)
+    manifest ??= JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'))
+    const b = manifest.books.find((x) => x.id === id)
+    const pack = b ? JSON.parse(fs.readFileSync(path.join(dir, b.file), 'utf8')) : null
+    cache.set(id, pack)
+    return pack
+  }
+}
+
+/** 一篇站内书级导读的全文:所有字符串字段连起来、去掉 ** 记号(跟 aliasOf 壳)。没有这篇返回 null。 */
+export function daoduWhole(group, slug) {
+  let cur = slug
+  for (let hop = 0; hop < 3 && cur; hop++) {
+    const fp = path.join(ROOT, `src/data/${group}/daodu/${cur}.json`)
+    if (!fs.existsSync(fp)) return null
+    const d = JSON.parse(fs.readFileSync(fp, 'utf8'))
+    if (d?.aliasOf && !Array.isArray(d.blocks)) { cur = d.aliasOf; continue }
+    const out = []
+    const walk = (x) => { if (typeof x === 'string') out.push(x); else if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') Object.values(x).forEach(walk) }
+    walk(d)
+    return out.join('\n').replace(/\*\*/g, '')
+  }
+  return null
+}
+/** 默认的导读取法:书桌书目查出这本书所在的组,再取 src/data/<组>/daodu/<daodu>.json 的全文。 */
+const defaultDaodu = (bookId, daodu) => { const b = bookById(bookId); return b?.group ? daoduWhole(b.group, daodu) : null }
+
+/**
+ * 反向的跨书互指:packs = { 书 id → 读法包(真源合并后) }。扫每本的 xrefs 里 to.book 指到别的书的条目,
+ * 汇成 got = { 被指的书 → [{at, from, note?}] }(at = 那条的 to 去掉 book;from = 那条的 from 加上来源书 id;note 照抄);
+ * 被指的书不在 packs 里(没有读法包)的记进 skipped(「来源 → 目标」)。
+ */
+export function collectBackrefs(packs) {
+  const got = {}, skipped = new Set()
+  for (const [src, pack] of Object.entries(packs)) {
+    for (const x of pack.xrefs || []) {
+      const tb = x.to?.book
+      if (tb == null || tb === src) continue
+      if (!packs[tb]) { skipped.add(`${src} → ${tb}`); continue }
+      const { book: _b, ...at } = x.to
+      const br = { at, from: { book: src, ...x.from } }
+      if (x.note != null) br.note = x.note
+      ;(got[tb] ??= []).push(br)
+    }
+  }
+  return { got, skipped: [...skipped] }
 }
 
 /** 读清单上某本书的内容包(只读)。 */
@@ -90,12 +150,13 @@ export function quizShortfall(q, pack, book) {
       return lowers.size >= 4 ? null : `背诵组「${g.title}」里切得开上下句、下文互不相同的只有 ${lowers.size} 条,凑不齐四个选项`
     }
     case 'who-said': {
-      if (!Object.keys(pack.speakers || {}).length) return '没有说话人(speakers)'
+      const isBook = (w) => pack.speakers?.[w]?.kind === 'book'   // 引书(诗、书、易……)不是「人」,不进「这是谁说的」
+      if (!Object.entries(pack.speakers || {}).some(([, sp]) => sp.kind !== 'book')) return '没有说话人(speakers)'
       const who = new Set()
       let n = 0
       for (const segs of Object.values(pack.marks || {})) for (const m of Object.values(segs || {})) {
         const ws = new Set((m.says || []).map((s) => s.who))
-        if (ws.size === 1) { n++; const w = [...ws][0]; if (pack.speakers[w]?.name) who.add(pack.speakers[w].name) }
+        if (ws.size === 1 && ![...ws].some(isBook)) { n++; const w = [...ws][0]; if (pack.speakers[w]?.name) who.add(pack.speakers[w].name) }
       }
       if (!n) return '没有只有一人开口的段(marks[].says)'
       return who.size >= 4 ? null : `开口的人只有 ${who.size} 位,凑不齐四个选项`
@@ -122,20 +183,42 @@ export function quizShortfall(q, pack, book) {
 
 /**
  * 查一份读法包。pack:读法包;book:内容包(有 chapters[].no / segs[].o)。
+ * opts.books:取书函数 id → 内容包 | null(null = 不在清单里),落点带 book 时用它回查别的书;不传则带 book 的落点报「没法核跨书落点」。
+ * opts.daodu:(书 id, source.daodu) → 导读全文 | null,默认读 src/data(测试可换成假的)。
  * 返回 { errors: [...], offsite: [...] }——offsite 是没有落点的卡片引文,不算错,列出来给人核。
  */
-export function checkStudy(pack, book) {
+export function checkStudy(pack, book, opts = {}) {
   const id = pack?.book || '?'
   const errors = []
   const offsite = []
   const err = (where, msg) => errors.push(`${id} · ${where}:${msg}`)
   const chs = indexBook(book)
-  const fmtLoc = (l) => (l ? `{ch:${l.ch}${l.seg != null ? `,seg:${l.seg}` : ''}${l.k != null ? `,k:「${l.k}」` : ''}}` : '{}')
+  const fmtLoc = (l) => (l ? `{${l.book != null ? `book:${l.book},` : ''}ch:${l.ch}${l.seg != null ? `,seg:${l.seg}` : ''}${l.k != null ? `,k:「${l.k}」` : ''}}` : '{}')
+  // 别的书(跨书落点):按清单取、缓存;不在清单返回 null
+  const otherIdx = new Map()
+  const otherBook = (bid) => {
+    if (!otherIdx.has(bid)) {
+      const p = opts.books ? opts.books(bid) : null
+      otherIdx.set(bid, p ? { pack: p, idx: indexBook(p) } : null)
+    }
+    return otherIdx.get(bid)
+  }
+  // 段的种类(诗题段 kind: title)
+  const kindsOf = (bk, ch) => (bk.chapters || []).find((c) => c.no === ch)?.segs?.map((s) => s.kind) || []
 
   // 落点:返回该段原文(只到章则返回整章拼起来),不成立返回 null 并记错
-  const loc = (where, l, { needSeg = false } = {}) => {
+  const loc = (where, l, { needSeg = false, noBook = false } = {}) => {
     if (!l || typeof l !== 'object' || !Number.isInteger(l.ch)) { err(where, `落点 ${JSON.stringify(l)} 缺章号 ch`); return null }
-    const segs = chs.get(l.ch)
+    let idx = chs
+    if (l.book != null) {
+      if (noBook) { err(where, `落点 ${fmtLoc(l)}:这里不许带 book`); return null }
+      if (typeof l.book !== 'string' || l.book === id) { err(where, `落点 ${fmtLoc(l)}:book 是本书自己(或不是字符串),本书的落点不写 book`); return null }
+      if (!opts.books) { err(where, `落点 ${fmtLoc(l)}:没法核跨书落点(没传取书函数)`); return null }
+      const ob = otherBook(l.book)
+      if (!ob) { err(where, `落点 ${fmtLoc(l)}:book「${l.book}」不在清单里`); return null }
+      idx = ob.idx
+    }
+    const segs = idx.get(l.ch)
     if (!segs) { err(where, `落点 ${fmtLoc(l)}:没有第 ${l.ch} 章`); return null }
     if (l.seg == null) {
       if (needSeg) { err(where, `落点 ${fmtLoc(l)}:须指到段`); return null }
@@ -277,11 +360,15 @@ export function checkStudy(pack, book) {
   }
 
   // —— C 结构目录 ——
-  const o = pack.outline
-  if (o) {
-    if (!OUTLINE_KINDS.includes(o.kind)) err('outline', `kind「${o.kind}」不在 ${OUTLINE_KINDS.join(' / ')} 里`)
-    cap('outline', 'note', o.note, LIMITS.note)
-    for (const f of Object.keys(o)) if (!['kind', 'title', 'note', 'nodes', 'rows', 'cols', 'cells'].includes(f)) err('outline', `不认识的键「${f}」(第二目录写在顶层 indexes)`)
+  // outline 可以是数组(第一张是主图),单个对象照认
+  if (pack.outline != null && typeof pack.outline !== 'object') err('outline', '须是对象或数组')
+  const outlines = Array.isArray(pack.outline) ? pack.outline : pack.outline && typeof pack.outline === 'object' ? [pack.outline] : []
+  for (const [oi, o] of outlines.entries()) {
+    const O = Array.isArray(pack.outline) ? `outline[${oi}]` : 'outline'
+    if (!o || typeof o !== 'object') { err(O, '须是对象'); continue }
+    if (!OUTLINE_KINDS.includes(o.kind)) err(O, `kind「${o.kind}」不在 ${OUTLINE_KINDS.join(' / ')} 里`)
+    cap(O, 'note', o.note, LIMITS.note)
+    for (const f of Object.keys(o)) if (!['kind', 'title', 'note', 'nodes', 'rows', 'cols', 'cells'].includes(f)) err(O, `不认识的键「${f}」(第二目录写在顶层 indexes)`)
     const ranged = o.kind === 'tree' || o.kind === 'grid'
     const walk = (nodes, where, parent) => {
       let prev = null
@@ -292,7 +379,8 @@ export function checkStudy(pack, book) {
         if (n.card != null && !hasCard(n.card)) err(w, `card「${n.card}」没定义`)
         if (n.layer != null && !hasLayer(n.layer)) err(w, `layer「${n.layer}」没定义`)
         if (n.set != null && !hasSet(n.set)) err(w, `set「${n.set}」没定义`)
-        if (n.at) loc(`${w}.at`, n.at)
+        if (n.at) loc(`${w}.at`, n.at, o.kind === 'chain' ? { needSeg: true } : {})
+        if (n.gloss != null) { if (o.kind === 'chain') loc(`${w}.gloss`, n.gloss, { needSeg: true }); else err(w, 'gloss 只给 chain 结构图用') }
         const hasRange = n.from != null || n.to != null
         if (hasRange) {
           if (!Number.isInteger(n.from) || !Number.isInteger(n.to) || n.from > n.to) err(w, `from / to 不对(${n.from}–${n.to})`)
@@ -310,14 +398,14 @@ export function checkStudy(pack, book) {
         walk(n.children, `${w}.children`, hasRange ? n : parent)
       }
     }
-    walk(o.nodes, 'outline.nodes', null)
+    walk(o.nodes, `${O}.nodes`, null)
     if (o.kind === 'matrix') {
       const keyOf = (x) => (typeof x === 'string' ? x : x?.key)
       const rows = new Set((o.rows || []).map(keyOf))
       const cols = new Set((o.cols || []).map(keyOf))
-      if (!rows.size || !cols.size) err('outline', 'matrix 须有 rows 与 cols')
+      if (!rows.size || !cols.size) err(O, 'matrix 须有 rows 与 cols')
       for (const [ck, cell] of Object.entries(o.cells || {})) {
-        const w = `outline.cells「${ck}」`
+        const w = `${O}.cells「${ck}」`
         const [r, c, extra] = ck.split('|')
         if (extra != null || !rows.has(r) || !cols.has(c)) err(w, `格键须是「行键|列键」且行、列都有定义`)
         if (cell.at) loc(`${w}.at`, cell.at)
@@ -370,7 +458,7 @@ export function checkStudy(pack, book) {
   for (const [i, x] of (pack.xrefs || []).entries()) {
     const w = `xrefs[${i}]`
     if (!XREF_KINDS.includes(x.kind)) err(w, `kind「${x.kind}」不在 ${XREF_KINDS.join(' / ')} 里`)
-    loc(`${w}.from`, x.from, { needSeg: true })
+    loc(`${w}.from`, x.from, { needSeg: true, noBook: true })   // 互指从本书出发
     loc(`${w}.to`, x.to)
     cap(w, 'note', x.note, LIMITS.note)
   }
@@ -396,6 +484,13 @@ export function checkStudy(pack, book) {
   for (const [k, sp] of Object.entries(speakers)) {
     const w = `speakers.${k}`
     need(w, 'name', sp.name)
+    if (sp.kind != null && sp.kind !== 'book') err(w, `kind「${sp.kind}」只认 "book"(或不写)`)
+    if (sp.book != null) {
+      if (sp.kind !== 'book') err(w, 'book 只给 kind: "book" 的说话人用')
+      else if (typeof sp.book !== 'string' || sp.book === id) err(w, `book「${sp.book}」不能是本书自己`)
+      else if (!opts.books) err(w, '没法核引书说话人的 book(没传取书函数)')
+      else if (!otherBook(sp.book)) err(w, `book「${sp.book}」不在清单里`)
+    }
     if (sp.set != null && !hasSet(sp.set)) err(w, `set「${sp.set}」没定义`)
     if (sp.card != null && !hasCard(sp.card)) err(w, `card「${sp.card}」没定义`)
   }
@@ -479,12 +574,147 @@ export function checkStudy(pack, book) {
           const iw = `${lw}.items[${j}]`
           need(iw, 'k', it.k)
           if (!it.at) { err(iw, '缺落点 at'); continue }
+          if (it.at.book != null) { err(iw, '骨架列举的落点只能在本书'); continue }
           if (it.at.ch !== ch) err(iw, `落点不在本章(第 ${it.at.ch} 章)`)
           const t = loc(iw, it.at, { needSeg: true })
           if (t != null && it.k && !t.includes(it.k)) err(iw, `名目「${it.k}」不是该段原文的子串`)
         }
       }
     }
+  }
+
+  // —— L 叠章(诗经;机算)——
+  if (pack.stanzas != null && (typeof pack.stanzas !== 'object' || Array.isArray(pack.stanzas))) err('stanzas', '须是对象(章号 → 数组)')
+  else for (const [chKey, list] of Object.entries(pack.stanzas || {})) {
+    const ch = Number(chKey)
+    const sw = `stanzas.${chKey}`
+    const segs = chs.get(ch)
+    if (!segs) { err(sw, `没有第 ${chKey} 章`); continue }
+    if (!Array.isArray(list)) { err(sw, '须是数组'); continue }
+    const kinds = kindsOf(book, ch)
+    for (const [i, st] of list.entries()) {
+      const w = `${sw}[${i}]`
+      const okSeg = (n) => Number.isInteger(n) && n >= 0 && n < segs.length
+      if (!okSeg(st.title)) { err(w, `title ${st.title} 不是本章的段下标(本章 ${segs.length} 段)`); continue }
+      if (kinds[st.title] !== 'title') err(w, `title 指的第 ${st.title} 段不是诗题段(kind 须是 title)`)
+      if (!okSeg(st.from) || !okSeg(st.to) || st.from > st.to) { err(w, `from–to ${st.from}–${st.to} 不对(本章 ${segs.length} 段,须 from ≤ to)`); continue }
+      if (st.from <= st.title) err(w, `from ${st.from} 须在诗题段 ${st.title} 之后`)
+      let next = segs.length
+      for (let j = st.title + 1; j < segs.length; j++) if (kinds[j] === 'title') { next = j; break }
+      if (st.to >= next) err(w, `to ${st.to} 越过了下一个诗题段(第 ${next} 段)`)
+      if (typeof st.repeat !== 'boolean') err(w, 'repeat 须是 true / false')
+      if (st.swaps != null) {
+        if (!Array.isArray(st.swaps) || !st.swaps.every((x) => typeof x === 'string' && [...x].length === 1)) err(w, 'swaps 须是单字的数组')
+      }
+    }
+  }
+
+  // —— 反向的跨书互指(机算):别的书的 xrefs 指到本书,build-study 汇来 ——
+  if (pack.backrefs != null && !Array.isArray(pack.backrefs)) err('backrefs', '须是数组')
+  for (const [i, b] of (Array.isArray(pack.backrefs) ? pack.backrefs : []).entries()) {
+    const w = `backrefs[${i}]`
+    loc(`${w}.at`, b?.at, { noBook: true })
+    if (!b?.from || b.from.book == null) err(w, 'from 必须带 book(引它的那本书)')
+    else if (b.from.book === id) err(w, 'from.book 不能是本书自己')
+    else loc(`${w}.from`, b.from)
+    cap(w, 'note', b?.note, LIMITS.note)
+  }
+
+  // —— M 辨伪 ——
+  if (pack.kind != null && pack.kind !== 'forgery') err('顶层', `kind「${pack.kind}」只认 "forgery"`)
+  const forgery = pack.kind === 'forgery'
+  const strip = (t) => String(t).replace(/\*\*/g, '')
+  if (!forgery) {
+    for (const k of ['flaws', 'dissect', 'source']) if (pack[k] !== undefined) err('顶层', `${k} 只有 kind: "forgery" 的包才有`)
+    for (const [k] of Object.entries(cards)) if (k.startsWith('ev:')) err(`cards.${k}`, '证据卡(ev:)只有 kind: "forgery" 的包才有')
+  } else {
+    for (const k of ['recite', 'quiz', 'paths']) if (pack[k] !== undefined) err('顶层', `伪书包不给 ${k}(不背诵、不自测、不筛读)`)
+    // 导读全文
+    let whole = null
+    const dn = pack.source?.daodu
+    if (typeof dn !== 'string' || !dn) err('source', '伪书包须有 source.daodu(站内书级导读的 slug)')
+    else {
+      const ds = opts.daodu || defaultDaodu
+      whole = ds(id, dn)
+      if (whole == null) err('source', `daodu「${dn}」没有对应的导读(src/data/<组>/daodu/${dn}.json 不存在;书 ${id} 的组见书桌书目)`)
+      else whole = strip(whole)
+    }
+    // 本书各章延伸文字(内容包 chapters[].yanyi 字符串数组)
+    const yanyiText = (book.chapters || []).flatMap((c) => (Array.isArray(c.yanyi) ? c.yanyi : []).filter((x) => typeof x === 'string')).map(strip).join('\n')
+    // 每一章都要有 dissect
+    const dissect = pack.dissect
+    if (dissect == null || typeof dissect !== 'object' || Array.isArray(dissect)) err('dissect', '伪书包须有 dissect(章号 → 拆卷三问)')
+    else {
+      for (const c of chs.keys()) if (!Object.hasOwn(dissect, String(c))) err('dissect', `第 ${c} 章没有 dissect`)
+      for (const [chKey, d] of Object.entries(dissect)) {
+        const w = `dissect.${chKey}`
+        if (!chs.has(Number(chKey))) { err(w, `没有第 ${chKey} 章`); continue }
+        if (!d || typeof d !== 'object') { err(w, '须是对象'); continue }
+        need(w, 'says', d.says); cap(w, 'says', d.says, 80)
+        need(w, 'swap', d.swap); cap(w, 'swap', d.swap, 80)
+        cap(w, 'spot', d.spot, 60)
+        if (d.spot != null && typeof d.spot !== 'string') err(w, 'spot 须是字符串')
+        if (d.leans != null && !Array.isArray(d.leans)) err(w, 'leans 须是数组')
+        for (const [i, ln] of (Array.isArray(d.leans) ? d.leans : []).entries()) {
+          const lw = `${w}.leans[${i}]`
+          need(lw, 'note', ln?.note); cap(lw, 'note', ln?.note, LIMITS.note)
+          if (ln?.at != null) loc(`${lw}.at`, ln.at)
+        }
+      }
+    }
+    // 证据卡
+    const evKeys = Object.keys(cards).filter((k) => k.startsWith('ev:'))
+    if (evKeys.length < 3) err('cards', `证据卡(ev:)至少三张,现在 ${evKeys.length} 张`)
+    const evidence = (Array.isArray(pack.indexes) ? pack.indexes : []).find((ix) => ix.key === 'evidence')
+    if (!evidence) err('indexes', '缺 key 为 "evidence" 的那一组(凭什么说它是伪书)')
+    const inEvidence = new Set((evidence?.items || []).map((it) => it.card))
+    for (const k of evKeys) {
+      const w = `cards.${k}`
+      if (evidence && !inEvidence.has(k)) err(w, '没有挂在 indexes 的 evidence 组里')
+      const cites = cards[k].cites
+      if (!Array.isArray(cites) || !cites.length) { err(w, '证据卡须有 cites(至少一条导读原话)'); continue }
+      for (const [i, ct] of cites.entries()) {
+        const cw = `${w}.cites[${i}]`
+        if (typeof ct?.quote !== 'string' || !ct.quote) { err(cw, '缺 quote'); continue }
+        if (ct.quote.includes('**')) err(cw, 'quote 里不许带 ** 记号')
+        else if (whole != null && !whole.includes(ct.quote)) err(cw, `quote「${ct.quote.slice(0, 24)}…」不是导读「${dn}」全文的子串`)
+      }
+    }
+    // 破绽
+    if (pack.flaws != null && !Array.isArray(pack.flaws)) err('flaws', '须是数组')
+    for (const [i, f] of (Array.isArray(pack.flaws) ? pack.flaws : []).entries()) {
+      const w = `flaws[${i}]${f?.kind ? `「${f.kind}」` : ''}`
+      if (!f || typeof f !== 'object') { err(w, '须是对象'); continue }
+      if (!FLAW_KINDS.includes(f.kind)) err(w, `kind「${f.kind}」不在 ${FLAW_KINDS.join(' / ')} 里`)
+      if (f.at?.k == null) err(w, 'at 必须带 k(波浪线画在哪几个字下面)')
+      loc(`${w}.at`, f.at, { needSeg: true, noBook: true })
+      need(w, 'note', f.note); cap(w, 'note', f.note, 60)
+      if (f.trick != null && !hasCard(`trick:${f.trick}`)) err(w, `trick「${f.trick}」没有对应的卡 cards["trick:${f.trick}"]`)
+      const bas = f.basis
+      if (f.kind === 'misquote') {
+        if (!bas?.at) err(w, 'misquote 须有 basis.at(被引的原文)')
+        else loc(`${w}.basis.at`, bas.at, { needSeg: true })
+      } else if (f.kind === 'selfclash') {
+        if (!bas?.at) err(w, 'selfclash 须有 basis.at(本书另一处)')
+        else if (loc(`${w}.basis.at`, bas.at, { needSeg: true, noBook: true }) != null && f.at && bas.at.ch === f.at.ch && bas.at.seg === f.at.seg) err(w, 'basis.at 与 at 是同一段')
+      } else if (f.kind === 'history') {
+        if (typeof bas?.quote !== 'string' || !bas.quote) err(w, 'history 须有 basis.quote(导读或本书延伸里的原话)')
+        else if (!((whole != null && whole.includes(bas.quote)) || yanyiText.includes(bas.quote))) err(w, `basis.quote「${bas.quote.slice(0, 24)}…」不是导读全文或本书延伸的子串`)
+      } else if (f.kind === 'unsourced') {
+        const m = /伪造|杜撰|编造/.exec(f.note || '')
+        if (m) err(w, `unsourced 只许说「出处待考」,note 里不许出现「${m[0]}」`)
+      }
+    }
+    // 粗筛:教人施用的句式
+    const scan = (where, t) => { for (const w of USE_WORDS) if (typeof t === 'string' && t.includes(w)) err(where, `出现教人施用的句式「${w}」`) }
+    const scanAll = (where, x) => {
+      if (typeof x === 'string') scan(where, x)
+      else if (Array.isArray(x)) x.forEach((y, i) => scanAll(`${where}[${i}]`, y))
+      else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) scanAll(`${where}.${k}`, v)
+    }
+    scanAll('dissect', pack.dissect)
+    for (const [i, f] of (Array.isArray(pack.flaws) ? pack.flaws : []).entries()) scan(`flaws[${i}].note`, f?.note)
+    for (const [k, c] of Object.entries(cards)) { scan(`cards.${k}.brief`, c.brief); scanAll(`cards.${k}.body`, c.body) }
   }
 
   return { errors, offsite }
@@ -497,12 +727,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const ids = want.length ? want : files.map((f) => f.replace(/\.study\.json$/, ''))
   if (!ids.length) { console.error(`✗ ${path.relative(ROOT, STUDY_CACHE)} 下没有读法包(先跑 node scripts/desk/build-study.mjs)`); process.exit(1) }
   let bad = 0
+  const books = makeBookGetter()
   for (const id of ids) {
     const f = path.join(STUDY_CACHE, `${id}.study.json`)
     if (!fs.existsSync(f)) { console.error(`✗ ${id}:没有 ${path.relative(ROOT, f)}`); bad++; continue }
     const book = loadBookPack(id)
     if (!book) { console.error(`✗ ${id}:清单里没有这本书`); bad++; continue }
-    const { errors, offsite } = checkStudy(JSON.parse(fs.readFileSync(f, 'utf8')), book)
+    const { errors, offsite } = checkStudy(JSON.parse(fs.readFileSync(f, 'utf8')), book, { books })
     for (const e of errors) console.error('✗ ' + e)
     bad += errors.length
     if (offsite.length) console.log(`· ${id}:站外引文 ${offsite.length} 条待人核`)

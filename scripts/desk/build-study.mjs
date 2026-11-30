@@ -10,7 +10,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkStudy, loadBookPack, TOP_KEYS, STUDY_CACHE } from './check-desk-study.mjs'
+import { checkStudy, collectBackrefs, loadBookPack, makeBookGetter, TOP_KEYS, STUDY_CACHE } from './check-desk-study.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'))
@@ -129,11 +129,13 @@ function yijingMarks(book, wenyanSrc, cards, err) {
 }
 
 // —— 合并:人写的为底,派生片段补进来;同一个键两边都写了算错(免得静默覆盖人核过的字)——
-const MAP_KEYS = ['layers', 'cards', 'sets', 'speakers', 'skeleton']
-const LIST_KEYS = ['xrefs', 'recite', 'quiz', 'paths', 'indexes', 'parallel']
+const MAP_KEYS = ['layers', 'cards', 'sets', 'speakers', 'skeleton', 'stanzas', 'dissect']
+const SCALAR_KEYS = ['kind', 'source']   // 整份照搬(不拆不拼)
+const LIST_KEYS = ['xrefs', 'recite', 'quiz', 'paths', 'indexes', 'parallel', 'flaws']
 function merge(base, part, where, err) {
   for (const [k, v] of Object.entries(part)) {
     if (k === 'book' || k === 'v') continue
+    if (k === 'backrefs') { err(`${where}:backrefs 是机算的(build-study 从别的书的 xrefs 汇来),真源里不许写`); continue }
     if (MAP_KEYS.includes(k)) {
       base[k] ??= {}
       for (const [kk, vv] of Object.entries(v)) { if (Object.hasOwn(base[k], kk)) err(`${where}:${k}.${kk} 已有,不覆盖`); else base[k][kk] = vv }
@@ -144,7 +146,8 @@ function merge(base, part, where, err) {
         const cur = ((base.marks[ch] ??= {})[seg] ??= {})
         for (const [f, x] of Object.entries(m)) { if (Object.hasOwn(cur, f)) err(`${where}:marks.${ch}.${seg}.${f} 已有,不覆盖`); else cur[f] = x }
       }
-    } else if (k === 'outline') { if (base.outline) err(`${where}:outline 已有,不覆盖`); else base.outline = v }
+    } else if (k === 'outline') { if (base.outline) err(`${where}:outline 已有,不覆盖`); else base.outline = v }   // 对象或数组,整份照搬
+    else if (SCALAR_KEYS.includes(k)) { if (Object.hasOwn(base, k)) err(`${where}:${k} 已有,不覆盖`); else base[k] = v }
     else err(`${where}:不认识的键「${k}」`)
   }
 }
@@ -175,7 +178,8 @@ const stripCards = (cards) => Object.fromEntries(Object.entries(cards || {}).map
   return [k, { ...c, eg }]
 }))
 
-function build(id) {
+// 第一步:合并真源(不过闸;跨书的 backrefs 要等所有书合并完才算得出,过闸放在第二步)
+function assemble(id) {
   const errs = []
   const err = (m) => errs.push(`${id} · ${m}`)
   const src = read(`${AUTHORED}/${id}.json`)
@@ -196,14 +200,19 @@ function build(id) {
   }
   const dDir = path.join(ROOT, AUTHORED, 'derived', id)
   if (fs.existsSync(dDir)) for (const f of fs.readdirSync(dDir).filter((f) => f.endsWith('.json')).sort()) merge(out, JSON.parse(fs.readFileSync(path.join(dDir, f), 'utf8')), `derived/${id}/${f}`, err)
+  if (id === 'yijing' && src.backrefs !== undefined) err(`${id}.json:backrefs 是机算的(build-study 从别的书的 xrefs 汇来),真源里不许写`)
   expandLayerCards(out)
   out = ordered(out)
+  return { out, errs }
+}
 
-  const book = loadBookPack(id)
+// 第二步:过闸(跨书落点按清单取别的书的内容包回查)
+function verify(id, out, errs, books) {
+  const book = books(id)
   let offsite = []
-  if (!book) err('清单里没有这本书(public/desk/v1/manifest.json)')
+  if (!book) errs.push(`${id} · 清单里没有这本书(public/desk/v1/manifest.json)`)
   else {
-    const r = checkStudy(out, book)
+    const r = checkStudy(out, book, { books })
     errs.push(...r.errors)
     // 周易卡的引文按 eg.src 回查过站内原文,不算站外
     offsite = id === 'yijing' ? [] : r.offsite
@@ -211,13 +220,24 @@ function build(id) {
   return { out, errs, offsite }
 }
 
+// 反向的跨书互指(算法在 check-desk-study.mjs 的 collectBackrefs):给被指的那本追加 backrefs;被指的书没有读法包就跳过、打印一行
+function addBackrefs(assembled) {
+  const { got, skipped } = collectBackrefs(Object.fromEntries(Object.entries(assembled).map(([id, r]) => [id, r.out])))
+  for (const [tb, list] of Object.entries(got)) { assembled[tb].out.backrefs = list; assembled[tb].out = ordered(assembled[tb].out) }
+  for (const s of skipped) console.log(`  · 跨书互指 ${s}:被指的书没有读法包,不汇反向互指`)
+}
+
 const want = process.argv.slice(2)
 const ids = fs.readdirSync(path.join(ROOT, AUTHORED)).filter((f) => f.endsWith('.json') && !SKIP.has(f)).map((f) => f.replace(/\.json$/, '')).sort()
 const todo = want.length ? ids.filter((i) => want.includes(i)) : ids
 for (const w of want) if (!ids.includes(w)) { console.error(`✗ 没有 ${AUTHORED}/${w}.json`); process.exit(1) }
 
+// 全部真源都合并一遍(只重建几本时也一样),才算得出每本的 backrefs,结果与全量构建一致;但只对 todo 里的书过闸、落盘
+const assembled = Object.fromEntries(ids.map((id) => [id, assemble(id)]))
+addBackrefs(assembled)
+const getBook = makeBookGetter()
 let failed = false
-const results = todo.map((id) => [id, build(id)])
+const results = todo.map((id) => [id, verify(id, assembled[id].out, [...assembled[id].errs], getBook)])
 for (const [, r] of results) if (r.errs.length) { failed = true; console.error(r.errs.map((e) => '✗ ' + e).join('\n')) }
 if (failed) process.exit(1)   // 有一本不过就一本都不写
 

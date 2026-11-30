@@ -272,13 +272,15 @@ const classicOf = (corpus, slug) => {
 // 取 scripts/.cache/desk-study/<id>.study.json(build-study.mjs 的产物,已过它自己的闸),压成单行、按内容哈希命名;
 // 这里再用 checkStudy 对着刚出的核心包查一遍,不过就报错(读法包落点对不上核心包,发出去会错位)。
 const STUDY_CACHE = path.join(ROOT, 'scripts/.cache/desk-study')
+const studyChecks = []      // {pack, body}:读法包待查
+const corePaths = new Map() // 书 id → 刚写出的核心包文件(取书函数用)
 function buildStudy(spec, body) {
   if (process.env.DESK_STUDY === '0') return null
   const src = path.join(STUDY_CACHE, `${spec.id}.study.json`)
   if (!exists(path.relative(ROOT, src))) return null
   const pack = JSON.parse(fs.readFileSync(src, 'utf8'))
-  const { errors } = checkStudy(pack, body)
-  for (const e of errors) err(`读法包 ${e}`)
+  // 跨书落点要对着别的书的核心包回查,而别的书这一刻可能还没写出来:查延到全部书写完(见文末 studyChecks)
+  studyChecks.push({ pack, body })
   const json = JSON.stringify(pack)
   const file = `${spec.id}.study.${crypto.createHash('sha1').update(json).digest('hex').slice(0, 10)}.json`
   fs.writeFileSync(path.join(OUT, file), json)
@@ -293,6 +295,7 @@ function finish(spec, meta0, chapters, parts, chars) {
   const version = crypto.createHash('sha1').update(json).digest('hex').slice(0, 10)
   const file = `${spec.id}.${version}.json`
   fs.writeFileSync(path.join(OUT, file), JSON.stringify({ ...body, version }))
+  corePaths.set(spec.id, path.join(OUT, file))
   const baihua = buildBaihua(spec, chapters)
   const study = buildStudy(spec, body)
   const disclaimer = disclaimerOf(spec, meta0)
@@ -493,6 +496,11 @@ const ids = new Set()
 for (const b of BOOKS) { if (ids.has(b.id)) err(`书 id「${b.id}」重复`); ids.add(b.id) }
 const books = BOOKS.map((b) => (b.build === 'yijing' ? buildYijing(b) : buildBook(b)))
 for (const b of books) { const a = scanArt(b.id); if (a) b.art = a }
+{
+  const cache = new Map()
+  const getBook = (id) => { if (!corePaths.has(id)) return null; if (!cache.has(id)) cache.set(id, JSON.parse(fs.readFileSync(corePaths.get(id), 'utf8'))); return cache.get(id) }
+  for (const { pack, body } of studyChecks) for (const e of checkStudy(pack, body, { books: getBook }).errors) err(`读法包 ${e}`)
+}
 if (errors.length) { console.error(errors.slice(0, 30).join('\n')); console.error(`✗ ${errors.length} 处校验未过`); process.exit(1) }
 fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify({ v: 1, categories: CATEGORIES.filter((c) => books.some((b) => b.category === c)), books }, null, 1))
 

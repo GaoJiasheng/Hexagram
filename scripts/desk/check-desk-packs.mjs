@@ -7,14 +7,14 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { DESK_BOOKS } from './books.mjs'
-import { checkStudy } from './check-desk-study.mjs'
+import { checkStudy, makeBookGetter } from './check-desk-study.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'public/desk/v1')
 export const FIRST_SIX = ['daodejing', 'lunyu', 'sunzi', 'guiguzi', 'zhuangzi', 'yijing']
 
 // 清单里带 study 的:文件在、字节数对、文件名里的哈希对、内容过读法包的闸(落点对着该书核心包回查)
-export function checkStudyEntry(b, dir = OUT) {
+export function checkStudyEntry(b, dir = OUT, books = makeBookGetter(dir)) {
   const bad = []
   const f = path.join(dir, b.study.file)
   if (!fs.existsSync(f)) return [`${b.id}:缺读法包 ${b.study.file}`]
@@ -27,7 +27,7 @@ export function checkStudyEntry(b, dir = OUT) {
   try { pack = JSON.parse(buf.toString('utf8')) } catch { return [...bad, `${b.id}:读法包不是合法 JSON`] }
   if (pack.book !== b.id) bad.push(`${b.id}:读法包的 book 是「${pack.book}」`)
   const core = path.join(dir, b.file)
-  if (fs.existsSync(core)) bad.push(...checkStudy(pack, JSON.parse(fs.readFileSync(core, 'utf8'))).errors)
+  if (fs.existsSync(core)) bad.push(...checkStudy(pack, JSON.parse(fs.readFileSync(core, 'utf8')), { books }).errors)
   return bad
 }
 
@@ -38,12 +38,13 @@ export function checkManifest(dir = OUT, { strictList = true } = {}) {
   if (!fs.existsSync(mf)) return [`没有 ${path.relative(ROOT, mf)}(先跑 node scripts/build-desk-packs.mjs)`]
   const m = JSON.parse(fs.readFileSync(mf, 'utf8'))
   const ids = new Set()
+  const books = makeBookGetter(dir)
   for (const b of m.books) {
     if (ids.has(b.id)) bad.push(`id「${b.id}」重复`)
     ids.add(b.id)
     if (!/^[a-z0-9-]+$/.test(b.id)) bad.push(`id「${b.id}」不合形态`)
     for (const f of [b.file, b.baihua?.file].filter(Boolean)) if (!fs.existsSync(path.join(dir, f))) bad.push(`${b.id}:缺文件 ${f}`)
-    if (b.study) bad.push(...checkStudyEntry(b, dir))
+    if (b.study) bad.push(...checkStudyEntry(b, dir, books))
     if (!b.category) bad.push(`${b.id}:没有 category`)
     else if (!m.categories?.includes(b.category)) bad.push(`${b.id}:门类「${b.category}」不在 categories 里`)
   }
