@@ -28,6 +28,16 @@ const VERIFY = (a, u) => `你是概念卡「${u.name}」(id:${u.id})的核查者
 除这些文件与 VERIFY.md,不读仓库里别的文件(运行自查命令除外);不委派。写完按 VERIFY.md 末尾的办法自查(命令里的 <id> 是 ${u.id})。
 最后只回几行:改了几处、各是什么(一句一条)、仍拿不准而没改的。`
 
+// 参数也可以只给 {argsFile, from?, to?}:单元多时 args.json 有几十 KB,由一个小代理读进来,省得主会话把整份贴进参数
+if (args && args.argsFile && !args.units) {
+  const loaded = await agent(`读 JSON 文件 ${args.argsFile},把它的内容原样作为结果交回(group、draftMd、verifyMd 三个字符串与 units 数组,units 每项的 id、name、tier、in、draft、out 六个键一个不落、一字不改)。不要做别的事。`, {
+    label: 'load-args', phase: 'Draft', model: 'sonnet',
+    schema: { type: 'object', required: ['group', 'units', 'draftMd', 'verifyMd'], properties: { group: { type: 'string' }, draftMd: { type: 'string' }, verifyMd: { type: 'string' },
+      units: { type: 'array', items: { type: 'object', required: ['id', 'in', 'draft', 'out'], properties: { id: { type: 'string' }, name: { type: 'string' }, tier: { type: 'string' }, in: { type: 'string' }, draft: { type: 'string' }, out: { type: 'string' } } } } } },
+  })
+  if (!loaded) return { group: null, done: [], failed: ['load-args'] }
+  Object.assign(args, loaded)
+}
 const all = args.units || []
 const units = all.slice(args.from ?? 0, args.to ?? all.length)
 log(`概念卡 ${args.group}:本次 ${units.length} 张(共 ${all.length})`)
