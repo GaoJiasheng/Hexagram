@@ -63,7 +63,7 @@
 线二 · 详注(11-30 傍晚最后定:**交 Codex**。当天下午用 Claude 跑了六本,见下):
 6. **X1 补密度四本** 1.8 万字:鬼谷子、大学、中庸、信心铭。连跑脚本现在只补「没有详注的章」,要先加一个补密度的模式。赶在 S1 / S2 用到这几本之前。
 7. **X2 命理七本小的** 31.3 万字:渊海 5.6、真诠 2.4、滴天髓 13.3、穷通 3.1、李虚中 2.6、珞琭子 2.4、玉照 1.8。除三命通会外八本已备好料(`scripts/.desk-notes/mingli--*/in`)。**11-30 进度:六本已入库——玉照 2544、真诠 3163、珞琭子 3087(已发网站 1.35.36)、李虚中 3774、穷通 4389、渊海 8968(已发网站 1.35.37);丢弃 0 条。两批共 326 个代理约 4110 万 token。Opus 核查在命理书上改得多(每单元约一到两成,多是五行生克、十二运、神煞的事实错),说明这类书 Sonnet 起草必须配 Opus 全核。第三批五行大义 + 滴天髓 Claude 只跑了一部分就停了(五行大义 42 单元已起草、滴天髓起草了 59 / 119),**不再用 Claude 续**。**
-   - **Codex 接手(11-30 15:10 起,后台自己跑,不入库、不碰 git)**:五行大义核查 → 滴天髓起草余下的 + 核查 → 三命通会 483 单元起草 + 核查。日志 `scratchpad/codex-chain.log`(会话临时目录);产出在 `scripts/.desk-notes/mingli--*/out`。Codex 额度用尽它自己停,再跑同样的 `notes-codex.mjs <书>` / `--verify` 会跳过做完的单元。**做完后要有人做的**:`notes-apply.mjs mingli/<书>` 入库 → `npm run check-data` → `scripts/desk/notes-release.sh` 发版(这几步要等 owner 让 Claude 继续时再做)。
+   - **owner 11-30 15:15 再定**:跑到一半的两本(五行大义、滴天髓)等 Claude 周额度 17:00 重置后**用 Claude 续完**(`Workflow notes-wf.js`,`resumeFromRunId: wf_1026710a-287`,原参数),**不起新批**;Codex 只压三命通会(483 单元,15:12 起后台跑起草 → 核查,不入库、不碰 git,日志在会话临时目录 `codex-sanming.log`;额度用尽自己停,再跑 `notes-codex.mjs mingli/sanming` / `--verify` 会跳过做完的单元)。三本做完后:`notes-apply.mjs` 入库 → `check-data` → `notes-release.sh` 发版。
 8. **X3 三命通会 52.2 万字**(483 个单元已备料;按实测约 1.2 亿 token,要分几天跑)。五行大义已并进第三批。
    - 守「研习不断命」:只讲书里怎么说、为什么这么说,不背书、不教套用。
    - 命令:`notes-prep.mjs <书>` 备料 → `Workflow scripts/desk/notes-wf.js`(参数 `{jobs:[{dir,book,n}]}`)→ `notes-apply.mjs` 入库 → `npm run check-data`;做法与实测在 `desk-app-plan.md`「详注主线」。
