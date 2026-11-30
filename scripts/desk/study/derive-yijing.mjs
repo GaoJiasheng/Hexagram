@@ -1,6 +1,6 @@
 // 观象 · 书桌:《周易》读法包第二期的机派生部分。 node scripts/desk/study/derive-yijing.mjs [--check-only]
 // 规格 docs/desk-reading-spec.md §1、§3.1。只读内容包与站内数据;产出两份草稿(幂等):
-//   scripts/authored/desk-study/drafts/yijing-derived.json   { xrefs, sets, outline }
+//   scripts/authored/desk-study/derived/yijing/phase2.json   { xrefs, sets, outline }(build-study 并进正式包)
 //   scripts/authored/desk-study/drafts/yijing-fixtures.json  对拍夹具(不进读法包):综 / 错 / 互与 384 爻的位性
 // 并把人写的 yijing.json 与派生结果在内存里照 build-study 的办法合并,过 checkStudy,打印闸的输出。
 //
@@ -294,7 +294,9 @@ if (fx.hexagrams.some((x) => !x.zong || !x.cuo || !x.hu)) throw new Error('夹�
 const derived = { xrefs, sets, outline }
 fs.mkdirSync(OUT_DIR, { recursive: true })
 const w = (f, o) => fs.writeFileSync(path.join(OUT_DIR, f), JSON.stringify(o, null, 1) + '\n')
-w('yijing-derived.json', derived)
+// 人核过了(主会话 2026-11-30):直接写进 derived/yijing/,build-study 会并进正式包
+fs.mkdirSync(path.join(ROOT, 'scripts/authored/desk-study/derived/yijing'), { recursive: true })
+fs.writeFileSync(path.join(ROOT, 'scripts/authored/desk-study/derived/yijing/phase2.json'), JSON.stringify(derived, null, 1) + '\n')
 w('yijing-fixtures.json', fx)
 
 // ═══ 过闸:人写的 yijing.json + 派生,在内存里合并(只做 build-study 里与这几个键有关的那几步)═══
