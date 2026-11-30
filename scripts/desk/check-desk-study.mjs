@@ -449,15 +449,26 @@ export function checkStudy(pack, book) {
     if (!segs) { err(w, `没有第 ${chKey} 章`); continue }
     need(w, 'thesis', sk.thesis)
     cap(w, 'thesis', sk.thesis, LIMITS.thesis)
-    let prevTo = -1
+    let prevTo = -1, prevPos = -1
     for (const [i, st] of (sk.steps || []).entries()) {
       const sw = `${w}.steps[${i}]${st.title ? `「${st.title}」` : ''}`
       need(sw, 'title', st.title)
       cap(sw, 'gist', st.gist, LIMITS.gist)
-      // 步的 from / to 是本章段下标:依次往后、不重叠(中间可以空出不归任何一步的段)
+      // 步的 from / to 是本章段下标:依次往后、不重叠(中间可以空出不归任何一步的段)。
+      // 一段太长、一步从段中间起的:写 k(from 那一段原文里这一步开头的几个字,取第一次出现处);这时可以与前一步同段(前一步的 to == 本步的 from),
+      // 但起点必须在前一步的起点之后。
       if (!Number.isInteger(st.from) || !Number.isInteger(st.to) || st.from > st.to || st.from < 0 || st.to >= segs.length) err(sw, `段范围 ${st.from}–${st.to} 不对(本章 ${segs.length} 段)`)
-      else if (st.from <= prevTo) err(sw, `与前一步重叠(前一步到第 ${prevTo} 段)`)
-      else prevTo = st.to
+      else {
+        let off = 0
+        if (st.k != null) {
+          if (typeof st.k !== 'string' || [...st.k].length < 2 || [...st.k].length > 12) err(sw, 'k 须是 2–12 个字(这一步开头的几个字)')
+          else { off = segs[st.from].indexOf(st.k); if (off < 0) { err(sw, `k「${st.k}」不是第 ${st.from} 段原文的子串`); off = 0 } }
+        }
+        const pos = st.from * 1e6 + off
+        if (st.from < prevTo || (st.from === prevTo && st.k == null)) err(sw, `与前一步重叠(前一步到第 ${prevTo} 段;同段接着起的步要写 k)`)
+        else if (pos <= prevPos) err(sw, '起点不在前一步之后')
+        prevTo = Math.max(prevTo, st.to); prevPos = pos
+      }
       if (st.items != null) err(sw, 'items 已取消,列举写成 lists: [{title, items}]')
       if (st.lists != null && !Array.isArray(st.lists)) err(sw, 'lists 须是数组')
       for (const [li, ls] of (Array.isArray(st.lists) ? st.lists : []).entries()) {

@@ -94,6 +94,16 @@ describe('读法包闸', () => {
     expect(has(says({ k: '子曰', who: 'kongzi', n: 2 }), /n=2 不对/)).toBe(true)
   })
 
+  it('骨架的步可以从段中间起:写 k,同段的几步按起点先后排', () => {
+    const o = BOOK.chapters[0].segs[1].o
+    const a = [...o].slice(0, 2).join(''), b = [...o].slice(3, 5).join('')
+    const sk = (steps) => run(base({ skeleton: { 1: { thesis: '论', steps } } }))
+    expect(sk([{ title: '一', from: 0, to: 1 }, { title: '二', from: 1, to: 1, k: b }]).errors).toEqual([])
+    expect(has(sk([{ title: '一', from: 0, to: 1 }, { title: '二', from: 1, to: 1 }]), /同段接着起的步要写 k/)).toBe(true)
+    expect(has(sk([{ title: '一', from: 1, to: 1, k: b }, { title: '二', from: 1, to: 1, k: a }]), /起点不在前一步之后/)).toBe(true)
+    expect(has(sk([{ title: '一', from: 0, to: 1 }, { title: '二', from: 1, to: 1, k: '原文里没有的字' }]), /不是第 1 段原文的子串/)).toBe(true)
+  })
+
   it('骨架的列举 lists:落点在本章,at.k 与名目 k 都是原文子串;旧 items 报错', () => {
     const sk = (step) => run(base({ skeleton: { 1: { thesis: '论', steps: [{ title: '步', from: 0, to: 1, ...step }] } } }))
     expect(sk({ lists: [{ title: '二事', items: [{ k: '学', at: { ch: 1, seg: 1, k: '学而时习之' } }] }] }).errors).toEqual([])
