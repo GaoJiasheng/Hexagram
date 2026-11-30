@@ -21,7 +21,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { checkBase, gatherDaodu, CALC_HELP, WIDGETS, LIMITS, ID_RE, WORDS, WORDS_OF_GROUP } from './check-desk-base.mjs'
-import { ROOT, workDir, batchOf, chronological, titleOf, walkSegs, getBook, runCodex, len, LIMIT_RE } from './concepts-lib.mjs'
+import { ROOT, workDir, batchOf, chronological, titleOf, walkSegs, getBook, runCodex, len, LIMIT_RE, sanitizeTable } from './concepts-lib.mjs'
+export { sanitizeTable }
 import { DESK_BOOKS } from './books.mjs'
 
 const argv = process.argv.slice(2)
@@ -132,47 +133,6 @@ out.json:{"story":["2–3 段,每段 ≤ ${LIMITS.story} 字:这个典故说的�
 
 // ───────────────────────── 表的校验 ─────────────────────────
 /** 概念候选的整理:id / name / 别称 / 前置 / 环。返回 { list, log }。 */
-export function sanitizeTable(cands, { termSet = null } = {}) {
-  const log = {}
-  const bump = (r) => { log[r] = (log[r] || 0) + 1 }
-  const out = [], ids = new Set(), owner = new Map()
-  for (const c of Array.isArray(cands) ? cands : []) {
-    if (!c || typeof c !== 'object') { bump('不是对象'); continue }
-    if (typeof c.id !== 'string' || !ID_RE.test(c.id)) { bump('id 不合法'); continue }
-    if (ids.has(c.id)) { bump('id 重复'); continue }
-    if (typeof c.name !== 'string' || !c.name || len(c.name) > LIMITS.name) { bump('name 不合法'); continue }
-    if (!['basic', 'concept'].includes(c.tier)) { bump('tier 不合法'); continue }
-    if (owner.has(c.name)) { bump('名字与别的概念撞了(整条弃)'); continue }
-    owner.set(c.name, c.id)
-    const aliases = []
-    for (const a of Array.isArray(c.aliases) ? c.aliases : []) {
-      if (typeof a !== 'string' || !a || a === c.name) { bump('别称为空或等于名字'); continue }
-      if (owner.has(a)) { bump('别称与别的名字 / 别称相撞(弃该别称)'); continue }
-      if (termSet && !termSet.has(a)) { bump('别称不在 terms 里(弃该别称)'); continue }
-      owner.set(a, c.id); aliases.push(a)
-    }
-    ids.add(c.id)
-    out.push({ id: c.id, name: c.name, aliases, tier: c.tier, needs: Array.isArray(c.needs) ? [...new Set(c.needs.filter((n) => typeof n === 'string'))] : [], why: typeof c.why === 'string' ? c.why.slice(0, 80) : '' })
-  }
-  for (const c of out) {
-    const before = c.needs.length
-    c.needs = c.needs.filter((n) => n !== c.id && ids.has(n))
-    if (c.needs.length < before) log['前置指不到(或指自己),已去掉'] = (log['前置指不到(或指自己),已去掉'] || 0) + before - c.needs.length
-  }
-  // 成环:DFS 遇回边去掉那条边
-  const byId = Object.fromEntries(out.map((c) => [c.id, c]))
-  const color = {}
-  const dfs = (id) => {
-    color[id] = 1
-    for (const n of [...byId[id].needs]) {
-      if (color[n] === 1) { byId[id].needs = byId[id].needs.filter((x) => x !== n); bump('前置成环,已去掉一条边') }
-      else if (!color[n]) dfs(n)
-    }
-    color[id] = 2
-  }
-  for (const c of out) if (!color[c.id]) dfs(c.id)
-  return { list: out, log }
-}
 
 // ───────────────────────── 并发调度 ─────────────────────────
 const stats = { stage: STAGE, kind: KIND, ok: 0, fail: 0, skipped: 0, restored: 0, sec: 0, tokens: 0, why: {}, stopped: false, limited: false }
