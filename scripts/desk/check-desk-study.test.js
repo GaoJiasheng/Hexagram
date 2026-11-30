@@ -388,6 +388,9 @@ describe('读法包闸 · S2 增补', () => {
     expect(bad(sr({ 1: [{ title: 0, from: 1, to: 3, repeat: true, swaps: ['采有'] }] }), /swaps 须是单字的数组/)).toBe(true)
     expect(bad(sr({ 1: [{ title: 0, from: 1, to: 3, repeat: true, swaps: '采' }] }), /swaps 须是单字的数组/)).toBe(true)
     expect(bad(sr({ 2: [] }), /没有第 2 章/)).toBe(true)
+    expect(sr({ 1: [{ title: 0, from: 1, to: 3, repeat: true, per: 3 }] }).errors).toEqual([])
+    expect(bad(sr({ 1: [{ title: 0, from: 1, to: 3, repeat: true, per: 2 }] }), /per 2 须是/)).toBe(true)
+    expect(bad(sr({ 1: [{ title: 0, from: 1, to: 3, repeat: true, per: 1 }] }), /per 1 须是/)).toBe(true)
   })
 
   it('反向互指 backrefs:at 是本书落点,from 须带别的书;note ≤ 40;collectBackrefs 汇总', () => {

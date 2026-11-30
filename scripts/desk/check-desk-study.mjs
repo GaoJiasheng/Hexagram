@@ -603,6 +603,7 @@ export function checkStudy(pack, book, opts = {}) {
       for (let j = st.title + 1; j < segs.length; j++) if (kinds[j] === 'title') { next = j; break }
       if (st.to >= next) err(w, `to ${st.to} 越过了下一个诗题段(第 ${next} 段)`)
       if (typeof st.repeat !== 'boolean') err(w, 'repeat 须是 true / false')
+      if (st.per != null && !(Number.isInteger(st.per) && st.per >= 2 && st.per <= 6 && (st.to - st.from + 1) % st.per === 0)) err(w, `per ${st.per} 须是 2–6 的整数,且能整除本诗段数(${st.to - st.from + 1} 段)`)
       if (st.swaps != null) {
         if (!Array.isArray(st.swaps) || !st.swaps.every((x) => typeof x === 'string' && [...x].length === 1)) err(w, 'swaps 须是单字的数组')
       }
