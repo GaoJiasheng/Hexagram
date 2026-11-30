@@ -16,6 +16,8 @@ struct PillarChartPage: View {
     /// 进概念卡(组包的概念 id)。
     var open: (String) -> Void
     var jump: (StudyPack.Loc) -> Void
+    /// 「在十神表里看 ›」:(日主, 那一格的天干;日柱那一格只带日主)→ 十神小表所在的概念卡。组包里没有十神表时 nil,不出这一项。
+    var openTable: ((String, String?) -> Void)? = nil
 
     /// 亮着的一组:点的那个词与它对上的格。同一时刻只亮一组。
     private struct Lit: Equatable { var term: String; var cells: [PillarCell] }
@@ -79,7 +81,8 @@ struct PillarChartPage: View {
 
     #if DEBUG
     /// 截图用:DESK_PILLAR_LIT=<词> 开盘后亮这个词对应的格(同点了评语里的这个词);
-    /// DESK_PILLAR_CELL=g1 / z3 / c0.1 开盘后出这一格的说明(同长按:g 天干、z 地支、c 藏干「柱.第几个」,柱 0 起)。
+    /// DESK_PILLAR_CELL=g1 / z3 / c0.1 开盘后出这一格的说明(同长按:g 天干、z 地支、c 藏干「柱.第几个」,柱 0 起);
+    /// DESK_PILLAR_TABLE=1 再点说明里的「在十神表里看」。
     private func debugOpen(_ pc: PillarCase) {
         let env = ProcessInfo.processInfo.environment
         if let t = env["DESK_PILLAR_LIT"], !t.isEmpty {
@@ -94,6 +97,11 @@ struct PillarChartPage: View {
             case ("c", 2): explained = .cang(n[0], n[1])
             default: break
             }
+        }
+        // DESK_PILLAR_TABLE=1:配 DESK_PILLAR_CELL=g<柱>,开盘后再点说明里的「在十神表里看」(截图用)
+        if env["DESK_PILLAR_TABLE"] == "1", case .gan(let i) = explained, let openTable {
+            let day = pc.chart.dayGan, other: String? = i == 2 ? nil : pc.chart.pillars[i].gan.char
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { openTable(day, other) }
         }
     }
     #endif
@@ -236,8 +244,23 @@ struct PillarChartPage: View {
                 .accessibilityLabel("收起说明")
             }
             Text(x.text).font(.system(size: 15.5)).lineSpacing(5).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
-            if !links.isEmpty {
+            // 说的是天干(十神)才接十神表;说地支、藏干的不接
+            let table: (String, String?)? = { if case .gan(let i) = c { return (pc.chart.dayGan, i == 2 ? nil : pc.chart.pillars[i].gan.char) }; return nil }()
+            if !links.isEmpty || (table != nil && openTable != nil) {
                 ChipFlow(spacing: 8) {
+                    if let (day, other) = table, let openTable {
+                        Button { openTable(day, other) } label: {
+                            HStack(spacing: 4) {
+                                Text("在十神表里看").font(.system(size: 13.5, weight: .semibold))
+                                Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
+                            }
+                            .foregroundStyle(accent)
+                            .padding(.horizontal, 11).padding(.vertical, 6)
+                            .background(accent.opacity(0.1), in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("在十神表里看" + FW.colon + "日主" + day + (other.map { FW.comma + $0 } ?? ""))
+                    }
                     ForEach(links, id: \.0) { id, name in
                         Button { open(id) } label: {
                             HStack(spacing: 4) {

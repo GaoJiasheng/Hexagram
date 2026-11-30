@@ -103,9 +103,9 @@ final class AccessibilityAuditTests: XCTestCase {
     func testConceptNeedsReader() throws {
         try audit(launch(conceptEnv.merging(["DESK_DEMO": "reader", "DESK_BOOK": "zhenquan", "DESK_CH": "4", "DESK_PATH": ""]) { $1 }), wait: "目录")
     }
-    /// 概念卡「十神」开着:先看 / 用到它的小签、算一算、书里怎么判、书证(各处「去那里」)、卡底常驻一行。
+    /// 概念卡「十神」开着:先看 / 用到它的小签、拨一拨(十神表,K6 起取代算一算;算例收在表下)、书里怎么判、书证(各处「去那里」)、卡底常驻一行。
     func testConceptCard() throws {
-        try audit(launch(conceptEnv.merging(["DESK_DEMO": "reader", "DESK_BOOK": "zhenquan", "DESK_CH": "4", "DESK_PATH": "", "DESK_CONCEPT": "shishen2"]) { $1 }), wait: "算一算")
+        try audit(launch(conceptEnv.merging(["DESK_DEMO": "reader", "DESK_BOOK": "zhenquan", "DESK_CH": "4", "DESK_PATH": "", "DESK_CONCEPT": "shishen2"]) { $1 }), wait: "拨一拨")
     }
     /// 命例盘(规格 §6.3 第 2 条):试验包从构建产物裁出——Fixtures/ditiansui.pillar.study.json(滴天髓四、知命带大运的一例)、
     /// Fixtures/zhenquan.pillar.study.json(子平真诠第六篇不带大运的一例);盘按柱读,各柱带「怎么来的」动作,评语里的字是链接。
@@ -118,5 +118,21 @@ final class AccessibilityAuditTests: XCTestCase {
         try audit(launch(base.merging(["DESK_BOOK": "zhenquan", "DESK_CH": "6", "DESK_SEG": "5",
                                        "DESK_STUDY": "zhenquan=" + dir.appendingPathComponent("zhenquan.pillar.study.json").path]) { $1 }), wait: "书里的话")
     }
+    /// 概念卡里的七张小表(规格 §6.3 第 5 条):试验包 Fixtures/mingli.widgets.base.json(从构建产物 mingli.base.json 裁出带 widget 的七张底座卡,
+    /// 原样未改)。DESK_WIDGET 开带这张表的卡并滚到表;PICK / RULE 拨成有内容可读的状态(选中的格、阴干两说不同、六月土旺的小字)。
+    private func widget(_ name: String, _ extra: [String: String] = [:]) throws {
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures")
+        let env = ["DESK_BASE": "mingli=" + dir.appendingPathComponent("mingli.widgets.base.json").path, "DESK_DEMO": "reader", "DESK_PATH": "",
+                   "DESK_STUDY": "zhenquan=" + dir.appendingPathComponent("zhenquan.needs.study.json").path,
+                   "DESK_BOOK": "zhenquan", "DESK_CH": "4", "DESK_WIDGET": name]
+        try audit(launch(env.merging(extra) { $1 }), wait: "拨一拨")
+    }
+    func testWidgetShishen() throws { try widget("shishen", ["DESK_WIDGET_PICK": "甲|庚"]) }
+    func testWidgetShengke() throws { try widget("shengke", ["DESK_WIDGET_PICK": "木"]) }
+    func testWidgetYueling() throws { try widget("yueling", ["DESK_WIDGET_PICK": "辰", "DESK_WIDGET_RULE": "1"]) }
+    func testWidgetChangsheng() throws { try widget("changsheng", ["DESK_WIDGET_PICK": "乙", "DESK_WIDGET_RULE": "1"]) }
+    func testWidgetHechong() throws { try widget("hechong", ["DESK_WIDGET_PICK": "寅"]) }
+    func testWidgetNayin() throws { try widget("nayin", ["DESK_WIDGET_PICK": "甲子"]) }
+    func testWidgetJieqi() throws { try widget("jieqi", ["DESK_WIDGET_PICK": "甲"]) }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }

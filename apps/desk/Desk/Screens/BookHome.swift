@@ -457,11 +457,13 @@ struct BookHomeScreen: View {
                 try? await Task.sleep(nanoseconds: 900_000_000); studyRoute = .card(StudyCardRef(book: book.id, raw: k))
             }
             // DESK_SET=<汇读键> / DESK_INDEX=<第二目录键>:直接打开汇读表单 / 第二目录
-            // DESK_OPEN=concepts:打开「全部概念」(配 DESK_CONCEPT_Q=字 筛好)· DESK_OPEN=history:这门学问的来路 · DESK_CONCEPT=<id>:一张概念卡
+            // DESK_OPEN=concepts:打开「全部概念」(配 DESK_CONCEPT_Q=字 筛好)· DESK_OPEN=history:这门学问的来路 · DESK_CONCEPT=<id>:一张概念卡 · DESK_WIDGET=<表名>:带这张小表的卡(滚到表)
             .task {
                 let env = ProcessInfo.processInfo.environment
-                let r: StudyRoute? = env["DESK_SET"].map { .set($0) } ?? env["DESK_INDEX"].map { .index($0) }
+                let widgetCard: String? = env["DESK_WIDGET"].flatMap(MingliTables.Kind.init(rawValue:)).flatMap { BaseStore.shared.pack(for: book.id)?.widgetCard($0) }
+                var r: StudyRoute? = env["DESK_SET"].map { .set($0) } ?? env["DESK_INDEX"].map { .index($0) }
                     ?? (env["DESK_OPEN"] == "concepts" ? .concepts : env["DESK_OPEN"] == "history" ? .history : nil) ?? env["DESK_CONCEPT"].map { .concept($0) }
+                if r == nil, let widgetCard { r = .concept(widgetCard) }
                 guard let r else { return }
                 try? await Task.sleep(nanoseconds: 900_000_000); studyRoute = r
             }

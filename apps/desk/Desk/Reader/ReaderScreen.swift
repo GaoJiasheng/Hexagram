@@ -436,6 +436,10 @@ struct ReaderScreen: View {
             else if env["DESK_OPEN"] == "end" { model.jumpToEnd() }
             else if env["DESK_OPEN"] == "trans" { model.toggleTranslation() }
             else if let k = env["DESK_CARD"], !k.isEmpty { openCard(k) }      // 周易「line|九二」在卦里出爻位卡
+            // 小表:DESK_WIDGET=<shishen|shengke|yueling|changsheng|hechong|nayin|jieqi> 开带这张表的卡并滚到表
+            // (另认 DESK_WIDGET_PICK、DESK_WIDGET_RULE,见 WidgetSeed.debug)
+            else if let w = env["DESK_WIDGET"].flatMap(MingliTables.Kind.init(rawValue:)),
+                    let id = BaseStore.shared.pack(for: model.book.id)?.widgetCard(w) { sheet = .study(.concept(id)) }
             else if let c = env["DESK_CONCEPT"], !c.isEmpty { sheet = .study(.concept(c)) }      // 概念卡(组包的概念 id,如 shishen2)
             // 命例盘:DESK_PILLAR=n 开当前章第 n 处命例(0 起,只数 kind case 的)的盘(配 DESK_BOOK、DESK_CH;
             // 盘里另认 DESK_PILLAR_LIT=<词> 开盘即亮、DESK_PILLAR_CELL=g1 开盘即出这一格的说明,见 PillarChartPage.debugOpen)

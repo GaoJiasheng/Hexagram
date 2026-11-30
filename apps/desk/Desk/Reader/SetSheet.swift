@@ -14,6 +14,8 @@ enum StudyRoute: Hashable, Identifiable {
     /// 概念层(组包,规格 §6.3,见 ConceptViews.swift):note 带「概念 · 伤官 ›」入口的详注 · concept 一张概念卡 ·
     /// concepts 全部概念(可筛)· history 这门学问的来路。这几层不要求这本书有读法包里的别的东西。
     case note(Note), concept(String), concepts, history
+    /// 一张带小表的概念卡,小表带着初值、一打开滚到表(命例盘「在十神表里看」、调试开关 DESK_WIDGET;见 MingliWidgets.swift)。
+    case conceptAt(String, WidgetSeed)
     /// 命例盘(规格 §6.3 第 2 条,见 PillarViews.swift):读法包 pillars 的第几处(全书下标);book:那处在别的书里(从概念卡「排成盘」过去),本书 nil。
     case pillar(Int, book: String? = nil)
     var id: String {
@@ -21,6 +23,7 @@ enum StudyRoute: Hashable, Identifiable {
         case .pillar(let i, let b): return "m:\(i)" + (b.map { ":" + $0 } ?? "")
         case .note(let n): return "n:" + n.id
         case .concept(let c): return "o:" + c
+        case .conceptAt(let c, let w): return "o:" + c + ":" + (w.pick ?? "") + ":" + (w.other ?? "") + ":" + (w.rule.map(String.init) ?? "")
         case .concepts: return "os"
         case .history: return "h"
         case .card(let c): return "c:" + c.id
@@ -50,7 +53,7 @@ enum StudyRoute: Hashable, Identifiable {
     }
     /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
     var isCard: Bool {
-        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .pillar: return true; default: return false }
+        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .conceptAt, .pillar: return true; default: return false }
     }
 }
 
@@ -204,7 +207,7 @@ struct StudyBrowser: View {
                 r
             } else if let study {
                 switch top {
-                case .note, .concept, .concepts, .history, .pillar: EmptyView()
+                case .note, .concept, .conceptAt, .concepts, .history, .pillar: EmptyView()
                 case .card(let c):
                     StudyCardPage(ref: c, study: study, accent: accent, measured: $measured, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
                                   openSet: { push(.set($0)) })
@@ -243,7 +246,7 @@ struct StudyBrowser: View {
         .id(top)        // 换层时各页自己的滚动、筛选重新来
         .background(Ink.paper)
         .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent,
-                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept: return 700; case .pillar: return 760; default: return 620 } }()))
+                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept, .conceptAt: return 700; case .pillar: return 760; default: return 620 } }()))
         .presentationDragIndicator(.visible)
         .modifier(PillarSizing(on: { if case .pillar = stack.first { return true }; return false }()))
     }
@@ -256,11 +259,12 @@ struct StudyBrowser: View {
         case .note(let n):
             return AnyView(NoteConceptPage(note: n, concept: base?.concept(named: n.k).flatMap { id in base?.concepts[id].map { (id, $0.name) } }, accent: accent,
                                            measured: $measured, open: { push(.concept($0)) }))
-        case .concept(let id):
+        case .concept(let id), .conceptAt(let id, _):
             guard let base else { return AnyView(EmptyView()) }
+            let seed: WidgetSeed? = { if case .conceptAt(_, let w) = r { return w }; return nil }()
             return AnyView(ConceptCardPage(book: book, pack: pack, base: base, id: id, accent: accent, measured: $measured,
                                            open: { push(.concept($0)) }, jump: jumpTo,
-                                           openPillar: { i, b in push(.pillar(i, book: b == book.id ? nil : b)) }))
+                                           openPillar: { i, b in push(.pillar(i, book: b == book.id ? nil : b)) }, seed: seed))
         case .concepts:
             guard let base else { return AnyView(EmptyView()) }
             return AnyView(ConceptListPage(base: base, accent: accent, open: { push(.concept($0)) }))
@@ -269,8 +273,10 @@ struct StudyBrowser: View {
             return AnyView(BaseHistoryPage(base: base, accent: accent))
         case .pillar(let i, let b):
             // 命例盘不要求组包(没有组包只是「看这张卡」不出);读法包在别的书里的,那本书的内容包须在本机
+            // 十神表:本书组包里带十神小表的那张卡(没有就不给「在十神表里看」)
+            let table: ((String, String?) -> Void)? = base?.widgetCard(.shishen).map { id in { day, other in push(.conceptAt(id, WidgetSeed(pick: day, other: other))) } }
             return AnyView(PillarChartPage(book: book, pack: pack, owner: b ?? book.id, index: i, accent: accent, measured: $measured,
-                                           open: { push(.concept($0)) }, jump: jumpTo))
+                                           open: { push(.concept($0)) }, jump: jumpTo, openTable: table))
         default: return nil
         }
     }
@@ -279,7 +285,7 @@ struct StudyBrowser: View {
         guard stack.count > 1 else { return "返回" }
         switch stack[stack.count - 2] {
         case .note(let n): return n.k
-        case .concept(let id): return BaseStore.shared.pack(for: book.id)?.concepts[id]?.name ?? "概念"
+        case .concept(let id), .conceptAt(let id, _): return BaseStore.shared.pack(for: book.id)?.concepts[id]?.name ?? "概念"
         case .concepts: return "全部概念"
         case .history: return "这门学问的来路"
         case .pillar: return "命例盘"
@@ -287,7 +293,7 @@ struct StudyBrowser: View {
         }
         guard let study else { return "返回" }
         switch stack[stack.count - 2] {
-        case .note, .concept, .concepts, .history, .pillar: return "返回"
+        case .note, .concept, .conceptAt, .concepts, .history, .pillar: return "返回"
         case .card(let c): return study.card(c.key)?.name ?? "说明"
         case .set(let k): return study.set(k)?.name ?? "汇读"
         case .index(let k): return study.index(k)?.title ?? "目录"

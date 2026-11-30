@@ -97,12 +97,16 @@ struct ConceptCardPage: View {
     var jump: (StudyPack.Loc) -> Void
     /// 「一个例」落在一处命例上时的「排成盘 ›」:(那本书读法包 pillars 的下标, 书 id)。
     var openPillar: ((Int, String) -> Void)? = nil
+    /// 小表的初值(从命例盘「在十神表里看」过来时带上日主与那一格);有它就一打开滚到小表。
+    var seed: WidgetSeed? = nil
     /// 用到它的:至多列这么多个。
     static let usersCap = 8
 
     var body: some View {
         if let c = base.concepts[id] {
             let foot = base.footnote
+            let kind = c.widget.flatMap(MingliTables.Kind.init(rawValue:))
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 8) {
@@ -116,7 +120,15 @@ struct ConceptCardPage: View {
                     ForEach(c.body, id: \.self) { para($0, size: 16, color: Ink.soft) }
                     graph(c)
                     let lines = c.calc.compactMap(ConceptCalc.line)
-                    if !lines.isEmpty {
+                    if let kind {
+                        // 带小表的底座卡:「拨一拨」取代「算一算」,卡上的算例收在表下一行
+                        VStack(alignment: .leading, spacing: 8) {
+                            ConceptHead(text: "拨一拨", accent: accent)
+                            MingliWidget(kind: kind, concept: c, book: book, accent: accent, seed: widgetSeed(kind, c), jump: jump)
+                            if !lines.isEmpty { CalcFold(lines: lines, accent: accent) }
+                        }
+                        .id(Self.widgetAnchor)
+                    } else if !lines.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
                             ConceptHead(text: "算一算", accent: accent)
                             ConceptCalcView(lines: lines, accent: accent)
@@ -154,6 +166,11 @@ struct ConceptCardPage: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured = $0 + 12 + (foot == nil ? 0 : 44) }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .onAppear {
+                guard kind != nil, focusWidget else { return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo(Self.widgetAnchor, anchor: .top) } }
+            }
+            }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let foot {
                     Text(foot).font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
@@ -165,6 +182,26 @@ struct ConceptCardPage: View {
             }
             .onAppear { ConceptSeen.mark(base.group, id) }
         }
+    }
+
+    static let widgetAnchor = "concept-widget"
+
+    /// 一打开就滚到小表:从命例盘带着初值过来,或调试开关 DESK_WIDGET 点名了这张卡的表。
+    private var focusWidget: Bool {
+        if seed != nil { return true }
+        #if DEBUG
+        if let w = ProcessInfo.processInfo.environment["DESK_WIDGET"], base.concepts[id]?.widget == w { return true }
+        #endif
+        return false
+    }
+
+    /// 小表初值:带进来的 → 调试开关 → 卡上的算例。
+    private func widgetSeed(_ kind: MingliTables.Kind, _ c: BasePack.Concept) -> WidgetSeed {
+        var s = seed ?? WidgetSeed()
+        #if DEBUG
+        s = s.or(WidgetSeed.debug(kind))
+        #endif
+        return s.or(WidgetSeed.from(calc: c.calc, kind: kind))
     }
 
     /// 先看(前置)一行、用到它的一行。
