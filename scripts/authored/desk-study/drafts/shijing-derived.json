@@ -12065,7 +12065,19 @@
         "title": 0,
         "from": 1,
         "to": 10,
-        "repeat": false
+        "repeat": true,
+        "per": 2,
+        "partial": true,
+        "swaps": [
+          "采",
+          "琴",
+          "瑟",
+          "友",
+          "芼",
+          "钟",
+          "鼓",
+          "乐"
+        ]
       },
       {
         "title": 11,
@@ -12077,7 +12089,24 @@
         "title": 15,
         "from": 16,
         "to": 19,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "崔",
+          "嵬",
+          "虺",
+          "隤",
+          "金",
+          "罍",
+          "怀",
+          "高",
+          "冈",
+          "玄",
+          "黄",
+          "兕",
+          "觥",
+          "伤"
+        ]
       },
       {
         "title": 20,
@@ -12166,13 +12195,35 @@
         "title": 40,
         "from": 41,
         "to": 43,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "楚",
+          "马",
+          "蒌",
+          "驹"
+        ]
       },
       {
         "title": 44,
         "from": 45,
         "to": 47,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "枚",
+          "未",
+          "惄",
+          "如",
+          "调",
+          "饥",
+          "肄",
+          "既",
+          "不",
+          "我",
+          "遐",
+          "弃"
+        ]
       },
       {
         "title": 48,
@@ -12208,7 +12259,18 @@
         "title": 4,
         "from": 5,
         "to": 7,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "沼",
+          "于",
+          "沚",
+          "事",
+          "涧",
+          "之",
+          "中",
+          "宫"
+        ]
       },
       {
         "title": 8,
@@ -12289,7 +12351,18 @@
         "title": 24,
         "from": 25,
         "to": 27,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "革",
+          "緎",
+          "自",
+          "公",
+          "退",
+          "食",
+          "缝",
+          "緫"
+        ]
       },
       {
         "title": 28,
@@ -12406,7 +12479,14 @@
         "title": 6,
         "from": 7,
         "to": 10,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "里",
+          "已",
+          "裳",
+          "亡"
+        ]
       },
       {
         "title": 11,
@@ -12549,7 +12629,16 @@
         "title": 81,
         "from": 82,
         "to": 84,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "适",
+          "益",
+          "讁",
+          "敦",
+          "遗",
+          "摧"
+        ]
       },
       {
         "title": 85,
@@ -12588,7 +12677,16 @@
         "title": 99,
         "from": 100,
         "to": 102,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "泚",
+          "弥",
+          "鲜",
+          "洒",
+          "浼",
+          "殄"
+        ]
       },
       {
         "title": 103,
@@ -12738,7 +12836,14 @@
         "title": 34,
         "from": 35,
         "to": 39,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "反",
+          "远",
+          "济",
+          "閟"
+        ]
       }
     ],
     "5": [
@@ -12746,7 +12851,24 @@
         "title": 0,
         "from": 1,
         "to": 3,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "猗",
+          "如",
+          "切",
+          "磋",
+          "琢",
+          "磨",
+          "青",
+          "充",
+          "耳",
+          "琇",
+          "莹",
+          "会",
+          "弁",
+          "星"
+        ]
       },
       {
         "title": 4,
@@ -12973,13 +13095,31 @@
         "title": 30,
         "from": 31,
         "to": 33,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "槛",
+          "菼",
+          "敢",
+          "啍",
+          "璊",
+          "奔"
+        ]
       },
       {
         "title": 34,
         "from": 35,
         "to": 37,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "麻",
+          "嗟",
+          "施",
+          "麦",
+          "国",
+          "食"
+        ]
       }
     ],
     "7": [
@@ -13052,7 +13192,20 @@
         "title": 16,
         "from": 17,
         "to": 19,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "彭",
+          "旁",
+          "英",
+          "翱",
+          "翔",
+          "消",
+          "麃",
+          "乔",
+          "逍",
+          "遥"
+        ]
       },
       {
         "title": 20,
@@ -13208,7 +13361,17 @@
         "title": 58,
         "from": 59,
         "to": 61,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "衿",
+          "心",
+          "嗣",
+          "音",
+          "佩",
+          "思",
+          "来"
+        ]
       },
       {
         "title": 62,
@@ -13359,7 +13522,18 @@
         "title": 15,
         "from": 16,
         "to": 18,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "明",
+          "衣",
+          "裳",
+          "颠",
+          "倒",
+          "召",
+          "晞",
+          "令"
+        ]
       },
       {
         "title": 19,
@@ -13371,7 +13545,14 @@
         "title": 24,
         "from": 25,
         "to": 27,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "骄",
+          "忉",
+          "桀",
+          "怛"
+        ]
       },
       {
         "title": 28,
@@ -13407,7 +13588,18 @@
         "title": 36,
         "from": 37,
         "to": 40,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "汤",
+          "彭",
+          "翱",
+          "翔",
+          "滔",
+          "儦",
+          "游",
+          "敖"
+        ]
       },
       {
         "title": 41,
@@ -13591,13 +13783,50 @@
         "title": 4,
         "from": 5,
         "to": 7,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "枢",
+          "榆",
+          "衣",
+          "裳",
+          "曳",
+          "娄",
+          "车",
+          "马",
+          "驰",
+          "驱",
+          "愉",
+          "栲",
+          "杻",
+          "廷",
+          "内",
+          "洒",
+          "埽",
+          "钟",
+          "鼓",
+          "考",
+          "保"
+        ]
       },
       {
         "title": 8,
         "from": 9,
         "to": 11,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "凿",
+          "襮",
+          "沃",
+          "不",
+          "乐",
+          "皓",
+          "绣",
+          "鹄",
+          "其",
+          "忧"
+        ]
       },
       {
         "title": 12,
@@ -13715,7 +13944,22 @@
         "title": 35,
         "from": 36,
         "to": 40,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "楚",
+          "野",
+          "处",
+          "棘",
+          "域",
+          "息",
+          "夏",
+          "日",
+          "冬",
+          "夜",
+          "居",
+          "室"
+        ]
       },
       {
         "title": 41,
@@ -13740,7 +13984,18 @@
         "title": 0,
         "from": 1,
         "to": 3,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "漆",
+          "栗",
+          "瑟",
+          "耋",
+          "桑",
+          "杨",
+          "簧",
+          "亡"
+        ]
       },
       {
         "title": 4,
@@ -13891,7 +14146,16 @@
         "title": 0,
         "from": 1,
         "to": 3,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "鼓",
+          "下",
+          "羽",
+          "缶",
+          "道",
+          "翿"
+        ]
       },
       {
         "title": 4,
@@ -13903,7 +14167,16 @@
         "title": 8,
         "from": 9,
         "to": 11,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "鲂",
+          "齐",
+          "姜",
+          "鲤",
+          "宋",
+          "子"
+        ]
       },
       {
         "title": 12,
@@ -14030,7 +14303,20 @@
         "title": 4,
         "from": 5,
         "to": 7,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "衣",
+          "伤",
+          "悲",
+          "同",
+          "归",
+          "韠",
+          "蕴",
+          "结",
+          "如",
+          "一"
+        ]
       },
       {
         "title": 8,
@@ -14050,7 +14336,16 @@
         "title": 12,
         "from": 13,
         "to": 15,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "发",
+          "偈",
+          "怛",
+          "飘",
+          "嘌",
+          "吊"
+        ]
       }
     ],
     "14": [
@@ -14082,7 +14377,16 @@
         "title": 4,
         "from": 5,
         "to": 8,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "翼",
+          "称",
+          "服",
+          "咮",
+          "遂",
+          "媾"
+        ]
       },
       {
         "title": 9,
@@ -14180,7 +14484,18 @@
         "title": 38,
         "from": 39,
         "to": 42,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "渚",
+          "无",
+          "所",
+          "处",
+          "陆",
+          "不",
+          "复",
+          "宿"
+        ]
       },
       {
         "title": 43,
@@ -14200,7 +14515,31 @@
         "title": 7,
         "from": 8,
         "to": 12,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "周",
+          "道",
+          "倭",
+          "迟",
+          "我",
+          "心",
+          "伤",
+          "悲",
+          "啴",
+          "骆",
+          "马",
+          "不",
+          "遑",
+          "启",
+          "处",
+          "下",
+          "栩",
+          "父",
+          "止",
+          "杞",
+          "母"
+        ]
       },
       {
         "title": 13,
@@ -14493,13 +14832,32 @@
         "title": 20,
         "from": 21,
         "to": 23,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "牙",
+          "止",
+          "居",
+          "士",
+          "厎"
+        ]
       },
       {
         "title": 24,
         "from": 25,
         "to": 28,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "苗",
+          "朝",
+          "逍",
+          "遥",
+          "藿",
+          "夕",
+          "嘉",
+          "客"
+        ]
       },
       {
         "title": 29,
@@ -14531,7 +14889,24 @@
         "title": 36,
         "from": 37,
         "to": 39,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "蔽",
+          "芾",
+          "樗",
+          "居",
+          "复",
+          "我",
+          "邦",
+          "家",
+          "言",
+          "采",
+          "蓫",
+          "宿",
+          "归",
+          "斯"
+        ]
       },
       {
         "title": 40,
@@ -14613,13 +14988,47 @@
         "title": 0,
         "from": 1,
         "to": 9,
-        "repeat": false
+        "repeat": true,
+        "per": 3,
+        "partial": true,
+        "swaps": [
+          "雨",
+          "维",
+          "与",
+          "女",
+          "转",
+          "弃",
+          "予",
+          "颓",
+          "寘",
+          "于",
+          "怀",
+          "如",
+          "遗"
+        ]
       },
       {
         "title": 10,
         "from": 11,
         "to": 24,
-        "repeat": false
+        "repeat": true,
+        "per": 2,
+        "partial": true,
+        "swaps": [
+          "蒿",
+          "劬",
+          "劳",
+          "蔚",
+          "瘁",
+          "烈",
+          "发",
+          "何",
+          "害",
+          "律",
+          "弗",
+          "不",
+          "卒"
+        ]
       },
       {
         "title": 25,
@@ -14643,7 +15052,20 @@
         "title": 56,
         "from": 57,
         "to": 59,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "冥",
+          "不",
+          "出",
+          "于",
+          "颎",
+          "雍",
+          "兮",
+          "祇",
+          "自",
+          "重"
+        ]
       },
       {
         "title": 60,
@@ -14709,7 +15131,20 @@
         "title": 22,
         "from": 23,
         "to": 25,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "鞸",
+          "琫",
+          "有",
+          "珌",
+          "室",
+          "福",
+          "禄",
+          "既",
+          "同",
+          "邦"
+        ]
       },
       {
         "title": 26,
@@ -14721,19 +15156,58 @@
         "title": 31,
         "from": 32,
         "to": 35,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "羽",
+          "受",
+          "天",
+          "祜",
+          "领",
+          "万",
+          "邦",
+          "屏"
+        ]
       },
       {
         "title": 36,
         "from": 37,
         "to": 40,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "摧",
+          "秣",
+          "艾",
+          "绥"
+        ]
       },
       {
         "title": 41,
         "from": 42,
         "to": 50,
-        "repeat": false
+        "repeat": true,
+        "per": 3,
+        "partial": true,
+        "swaps": [
+          "伊",
+          "何",
+          "嘉",
+          "匪",
+          "他",
+          "柏",
+          "弈",
+          "说",
+          "怿",
+          "期",
+          "时",
+          "具",
+          "来",
+          "上",
+          "怲",
+          "有",
+          "臧"
+        ]
       },
       {
         "title": 51,
@@ -14745,7 +15219,20 @@
         "title": 57,
         "from": 58,
         "to": 60,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "棘",
+          "交",
+          "乱",
+          "四",
+          "国",
+          "榛",
+          "构",
+          "我",
+          "二",
+          "人"
+        ]
       },
       {
         "title": 61,
@@ -14794,7 +15281,16 @@
         "title": 24,
         "from": 25,
         "to": 27,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "息",
+          "暱",
+          "极",
+          "愒",
+          "瘵",
+          "迈"
+        ]
       },
       {
         "title": 28,
@@ -14818,7 +15314,20 @@
         "title": 48,
         "from": 49,
         "to": 53,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "任",
+          "辇",
+          "车",
+          "牛",
+          "哉",
+          "徒",
+          "御",
+          "师",
+          "旅",
+          "处"
+        ]
       },
       {
         "title": 54,
@@ -14898,7 +15407,18 @@
         "title": 71,
         "from": 72,
         "to": 74,
-        "repeat": false
+        "repeat": true,
+        "partial": true,
+        "swaps": [
+          "高",
+          "维",
+          "劳",
+          "朝",
+          "卒",
+          "曷",
+          "没",
+          "出"
+        ]
       },
       {
         "title": 75,
@@ -15455,7 +15975,20 @@
         "title": 13,
         "from": 14,
         "to": 19,
-        "repeat": false
+        "repeat": true,
+        "per": 2,
+        "partial": true,
+        "swaps": [
+          "黄",
+          "明",
+          "下",
+          "舞",
+          "牡",
+          "饮",
+          "酒",
+          "飞",
+          "归"
+        ]
       },
       {
         "title": 20,

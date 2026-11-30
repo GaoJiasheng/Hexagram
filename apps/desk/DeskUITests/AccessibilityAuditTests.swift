@@ -86,5 +86,11 @@ final class AccessibilityAuditTests: XCTestCase {
         let study = "daxue=" + URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/daxue.chain.study.json").path
         try audit(launch(["DESK_DEMO": "home", "DESK_BOOK": "daxue", "DESK_STUDY": study]), wait: "八条目")
     }
+    /// 叠章对照(规格 §5.1 L):诗经芣苢的叠章表单开着(各章「一章：……；换了：采、有」成元素、章首可回正文)。
+    /// 试验包 Fixtures/shijing.stanza.study.json(从机算草稿 drafts/shijing-derived.json 裁周南、秦风两章的 stanzas 与诗级目录)。
+    func testShijingStanzaSheet() throws {
+        let study = "shijing=" + URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/shijing.stanza.study.json").path
+        try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "shijing", "DESK_CH": "1", "DESK_SEG": "36", "DESK_PATH": "", "DESK_STUDY": study, "DESK_STANZA": "36"]), wait: "叠章对照 · 周南")
+    }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }

@@ -9,6 +9,8 @@ struct TOCSheet: View {
     var panel = false
     let pick: (Int) -> Void
     var close: () -> Void = {}
+    /// 打开一张第二目录(诗经的诗级目录):有按 group: 分组的第二目录的书,「上次读到」下面多一行入口。
+    var openIndex: ((String) -> Void)? = nil
     @State private var query = ""
     @FocusState private var searching: Bool
     @Environment(\.dismiss) private var dismiss
@@ -18,6 +20,11 @@ struct TOCSheet: View {
 
     /// 一次算好的每章标记(划线数、批注数、有无白话、时长),行里只查表。
     private struct Marks { var hl = 0; var notes = 0; var deep = false; var sec = 0 }
+
+    /// 条目按 group: 标签分组的第二目录(诗经三百零五篇);没有的书是 nil。
+    private var groupedIndex: StudyPack.Index? {
+        StudyStore.pack(book.id)?.indexes.first { $0.items.contains { ($0.tags ?? []).contains { $0.hasPrefix("group:") } } }
+    }
 
     /// 读法包有 tree 结构目录的书按它的顶层分部(组头写节点题名与 note);没有的照旧用书自己的分部。
     private var outlineParts: [BookPart]? { StudyStore.pack(book.id)?.outline?.tocParts }
@@ -130,6 +137,28 @@ struct TOCSheet: View {
                 shortcut(icon: "bookmark.fill", label: "正在读", chapter: model.chapter(model.current.ch)) {
                     withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo(model.current.ch, anchor: .center) }
                 }
+            }
+            if let open = openIndex, let ix = groupedIndex {
+                // 诗经:章是「周南」「鹿鸣之什」一组,诗才是读的单位——诗级目录(按组分节、可筛诗名)
+                Button { open(ix.key) } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "list.bullet.rectangle").font(.system(size: 14, weight: .semibold)).foregroundStyle(accent)
+                            .frame(width: 32, height: 32).background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 9))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("按篇找").font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft)
+                            Text("\(ix.title) · \(ix.items.count) 条").font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.faint)
+                    }
+                    .padding(10)
+                    .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(Ink.line, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("按篇找:\(ix.title),\(ix.items.count) 条")
+                .accessibilityAddTraits(.isButton)
             }
             if let p = model.plan {
                 // 筛读生效:目录里不在路径上的章变淡

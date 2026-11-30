@@ -1,0 +1,508 @@
+{
+ "book": "shijing",
+ "v": 1,
+ "stanzas": {
+  "1": [
+   {
+    "title": 0,
+    "from": 1,
+    "to": 10,
+    "repeat": false
+   },
+   {
+    "title": 11,
+    "from": 12,
+    "to": 14,
+    "repeat": false
+   },
+   {
+    "title": 15,
+    "from": 16,
+    "to": 19,
+    "repeat": false
+   },
+   {
+    "title": 20,
+    "from": 21,
+    "to": 23,
+    "repeat": true,
+    "swaps": [
+     "累",
+     "绥",
+     "荒",
+     "将",
+     "萦",
+     "成"
+    ]
+   },
+   {
+    "title": 24,
+    "from": 25,
+    "to": 27,
+    "repeat": true,
+    "swaps": [
+     "诜",
+     "振",
+     "薨",
+     "绳",
+     "揖",
+     "蛰"
+    ]
+   },
+   {
+    "title": 28,
+    "from": 29,
+    "to": 31,
+    "repeat": true,
+    "swaps": [
+     "灼",
+     "华",
+     "室",
+     "家",
+     "有",
+     "蕡",
+     "实",
+     "其",
+     "叶",
+     "蓁",
+     "人"
+    ]
+   },
+   {
+    "title": 32,
+    "from": 33,
+    "to": 35,
+    "repeat": true,
+    "swaps": [
+     "椓",
+     "之",
+     "丁",
+     "干",
+     "城",
+     "施",
+     "于",
+     "中",
+     "逵",
+     "好",
+     "仇",
+     "林",
+     "腹",
+     "心"
+    ]
+   },
+   {
+    "title": 36,
+    "from": 37,
+    "to": 39,
+    "repeat": true,
+    "swaps": [
+     "采",
+     "有",
+     "掇",
+     "捋",
+     "袺",
+     "襭"
+    ]
+   },
+   {
+    "title": 40,
+    "from": 41,
+    "to": 43,
+    "repeat": false
+   },
+   {
+    "title": 44,
+    "from": 45,
+    "to": 47,
+    "repeat": false
+   },
+   {
+    "title": 48,
+    "from": 49,
+    "to": 51,
+    "repeat": true,
+    "swaps": [
+     "趾",
+     "子",
+     "定",
+     "姓",
+     "角",
+     "族"
+    ]
+   }
+  ],
+  "11": [
+   {
+    "title": 0,
+    "from": 1,
+    "to": 3,
+    "repeat": false
+   },
+   {
+    "title": 4,
+    "from": 5,
+    "to": 7,
+    "repeat": false
+   },
+   {
+    "title": 8,
+    "from": 9,
+    "to": 11,
+    "repeat": false
+   },
+   {
+    "title": 12,
+    "from": 13,
+    "to": 15,
+    "repeat": true,
+    "swaps": [
+     "苍",
+     "为",
+     "霜",
+     "一",
+     "方",
+     "长",
+     "央",
+     "萋",
+     "未",
+     "晞",
+     "之",
+     "湄",
+     "跻",
+     "坻",
+     "采",
+     "已",
+     "涘",
+     "右",
+     "沚"
+    ]
+   },
+   {
+    "title": 16,
+    "from": 17,
+    "to": 18,
+    "repeat": false
+   },
+   {
+    "title": 19,
+    "from": 20,
+    "to": 31,
+    "repeat": true,
+    "per": 4,
+    "swaps": [
+     "棘",
+     "奄",
+     "息",
+     "特",
+     "桑",
+     "仲",
+     "行",
+     "防",
+     "楚",
+     "针",
+     "虎",
+     "御"
+    ]
+   },
+   {
+    "title": 32,
+    "from": 33,
+    "to": 35,
+    "repeat": true,
+    "swaps": [
+     "鴥",
+     "彼",
+     "晨",
+     "风",
+     "郁",
+     "北",
+     "林",
+     "钦",
+     "山",
+     "有",
+     "苞",
+     "栎",
+     "隰",
+     "六",
+     "駮",
+     "靡",
+     "乐",
+     "棣",
+     "树",
+     "檖",
+     "如",
+     "醉"
+    ]
+   },
+   {
+    "title": 36,
+    "from": 37,
+    "to": 42,
+    "repeat": true,
+    "per": 2,
+    "swaps": [
+     "袍",
+     "戈",
+     "矛",
+     "同",
+     "仇",
+     "泽",
+     "戟",
+     "偕",
+     "作",
+     "裳",
+     "甲",
+     "兵",
+     "行"
+    ]
+   },
+   {
+    "title": 43,
+    "from": 44,
+    "to": 45,
+    "repeat": false
+   },
+   {
+    "title": 46,
+    "from": 47,
+    "to": 48,
+    "repeat": true,
+    "swaps": [
+     "夏",
+     "屋",
+     "渠",
+     "无",
+     "余",
+     "每",
+     "食",
+     "四",
+     "簋",
+     "不",
+     "饱"
+    ]
+   }
+  ]
+ },
+ "indexes": [
+  {
+   "key": "poems",
+   "title": "三百零五篇",
+   "note": "风雅颂、十五国风与各什，依原书次序",
+   "items": [
+    {
+     "title": "关雎",
+     "at": {
+      "ch": 1,
+      "seg": 0
+     },
+     "tags": [
+      "group:zhounan"
+     ],
+     "card": "poem:1.0"
+    },
+    {
+     "title": "葛覃",
+     "at": {
+      "ch": 1,
+      "seg": 11
+     },
+     "tags": [
+      "group:zhounan"
+     ]
+    },
+    {
+     "title": "卷耳",
+     "at": {
+      "ch": 1,
+      "seg": 15
+     },
+     "tags": [
+      "group:zhounan"
+     ]
+    },
+    {
+     "title": "樛木",
+     "at": {
+      "ch": 1,
+      "seg": 20
+     },
+     "tags": [
+      "group:zhounan"
+     ]
+    },
+    {
+     "title": "螽斯",
+     "at": {
+      "ch": 1,
+      "seg": 24
+     },
+     "tags": [
+      "group:zhounan"
+     ]
+    },
+    {
+     "title": "桃夭",
+     "at": {
+      "ch": 1,
+      "seg": 28
+     },
+     "tags": [
+      "group:zhounan"
+     ],
+     "card": "poem:1.28"
+    },
+    {
+     "title": "兔罝",
+     "at": {
+      "ch": 1,
+      "seg": 32
+     },
+     "tags": [
+      "group:zhounan"
+     ],
+     "card": "poem:1.32"
+    },
+    {
+     "title": "芣苢",
+     "at": {
+      "ch": 1,
+      "seg": 36
+     },
+     "tags": [
+      "group:zhounan"
+     ]
+    },
+    {
+     "title": "汉广",
+     "at": {
+      "ch": 1,
+      "seg": 40
+     },
+     "tags": [
+      "group:zhounan"
+     ]
+    },
+    {
+     "title": "汝坟",
+     "at": {
+      "ch": 1,
+      "seg": 44
+     },
+     "tags": [
+      "group:zhounan"
+     ]
+    },
+    {
+     "title": "麟之趾",
+     "at": {
+      "ch": 1,
+      "seg": 48
+     },
+     "tags": [
+      "group:zhounan"
+     ]
+    },
+    {
+     "title": "车邻",
+     "at": {
+      "ch": 11,
+      "seg": 0
+     },
+     "tags": [
+      "group:qin"
+     ]
+    },
+    {
+     "title": "驷驖",
+     "at": {
+      "ch": 11,
+      "seg": 4
+     },
+     "tags": [
+      "group:qin"
+     ]
+    },
+    {
+     "title": "小戎",
+     "at": {
+      "ch": 11,
+      "seg": 8
+     },
+     "tags": [
+      "group:qin"
+     ]
+    },
+    {
+     "title": "蒹葭",
+     "at": {
+      "ch": 11,
+      "seg": 12
+     },
+     "tags": [
+      "group:qin"
+     ]
+    },
+    {
+     "title": "终南",
+     "at": {
+      "ch": 11,
+      "seg": 16
+     },
+     "tags": [
+      "group:qin"
+     ]
+    },
+    {
+     "title": "黄鸟（秦风）",
+     "at": {
+      "ch": 11,
+      "seg": 19
+     },
+     "tags": [
+      "group:qin"
+     ]
+    },
+    {
+     "title": "晨风",
+     "at": {
+      "ch": 11,
+      "seg": 32
+     },
+     "tags": [
+      "group:qin"
+     ]
+    },
+    {
+     "title": "无衣（秦风）",
+     "at": {
+      "ch": 11,
+      "seg": 36
+     },
+     "tags": [
+      "group:qin"
+     ]
+    },
+    {
+     "title": "渭阳",
+     "at": {
+      "ch": 11,
+      "seg": 43
+     },
+     "tags": [
+      "group:qin"
+     ]
+    },
+    {
+     "title": "权舆",
+     "at": {
+      "ch": 11,
+      "seg": 46
+     },
+     "tags": [
+      "group:qin"
+     ]
+    }
+   ]
+  }
+ ]
+}

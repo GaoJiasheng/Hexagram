@@ -9,7 +9,8 @@ enum StudyRoute: Hashable, Identifiable {
     /// skeleton:这一篇怎么走(章号)· spread:某一段的列举摊开成表(章号、段下标、一打开滚到哪一步的第一组)。
     /// yao:周易爻位卡(章号即卦序、爻位 1…6)· gua:周易「卦画」表单(章号),见 GuaViews.swift。
     /// dissect:拆这一卷(伪书,章号)· flaw:一处破绽的卡(flaws 下标),见 ForgeryViews.swift。
-    case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int, Int? = nil), yao(Int, Int), gua(Int), dissect(Int), flaw(Int)
+    /// stanza:叠章对照(诗经,章号、诗题段),见 StanzaViews.swift。
+    case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int, Int? = nil), yao(Int, Int), gua(Int), dissect(Int), flaw(Int), stanza(Int, Int)
     var id: String {
         switch self {
         case .card(let c): return "c:" + c.id
@@ -21,6 +22,7 @@ enum StudyRoute: Hashable, Identifiable {
         case .gua(let c): return "g:\(c)"
         case .dissect(let c): return "d:\(c)"
         case .flaw(let i): return "f:\(i)"
+        case .stanza(let c, let t): return "z:\(c):\(t)"
         }
     }
     /// 入口里能开成表单一层的(筛读略掉的那几段不是表单,在阅读页就地展开)。
@@ -31,11 +33,12 @@ enum StudyRoute: Hashable, Identifiable {
         case .fold: return nil
         case .dissect(let c): self = .dissect(c)
         case .flaw(let i): self = .flaw(i)
+        case .stanza(let c, let t): self = .stanza(c, t)
         }
     }
     /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
     var isCard: Bool {
-        switch self { case .card, .yao, .flaw: return true; default: return false }
+        switch self { case .card, .yao, .flaw, .stanza: return true; default: return false }
     }
 }
 
@@ -217,13 +220,15 @@ struct StudyBrowser: View {
                 case .flaw(let i):
                     StudyFlawPage(book: book, pack: pack, study: study, index: i, accent: accent, measured: $measured,
                                   openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) }, jump: { onJump($0, nil) })
+                case .stanza(let ch, let t):
+                    StudyStanzaPage(book: book, pack: pack, study: study, ch: ch, seg: t, accent: accent, measured: $measured, jump: { onJump($0, nil) })
                 }
             }
         }
         .id(top)        // 换层时各页自己的滚动、筛选重新来
         .background(Ink.paper)
         .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent,
-                               cap: { if case .yao = top { return 780 }; return 620 }()))
+                               cap: { switch top { case .yao: return 780; case .stanza: return 720; default: return 620 } }()))
         .presentationDragIndicator(.visible)
     }
 
@@ -239,6 +244,7 @@ struct StudyBrowser: View {
         case .gua: return "卦画"
         case .dissect: return "拆这一卷"
         case .flaw(let i): return study.flaws[safe: i].map { "破绽 · " + $0.kindName } ?? "破绽"
+        case .stanza: return "叠章对照"
         }
     }
 }
@@ -514,6 +520,8 @@ struct StudySetPage: View {
 
 /// 第二目录(孔门四科、寓言目录):条目可按标签(母题)筛;点条目——有落点的跳过去(沿筛出来的这一串顺着读),
 /// 只挂了汇读的进汇读,只有卡的看说明。
+/// 条目带 `group:` 标签的(诗经三百零五篇按国风 / 各什):按它分成节(节名取结构图里相应节点的题名,没有的取章题),
+/// 顶上一个筛选框输字即筛题名;`group:` 标签不再列成筛选小签。重章的诗名后带「叠」字小章。
 struct StudyIndexPage: View {
     let book: BookInfo
     let pack: BookPack?
@@ -524,13 +532,22 @@ struct StudyIndexPage: View {
     var openSet: (String) -> Void
     var jump: (StudyPack.Loc, ReaderModel.Trail?) -> Void
     @State private var tag: String?
+    #if DEBUG
+    @State private var query = ProcessInfo.processInfo.environment["DESK_INDEX_Q"] ?? ""     // 调试:DESK_INDEX_Q=字 打开就筛好
+    #else
+    @State private var query = ""
+    #endif
+
+    private static func isGroup(_ t: String) -> Bool { t.hasPrefix("group:") }
 
     var body: some View {
         if let ix = study.index(key) {
-            let tags = ix.items.flatMap { $0.tags ?? [] }.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
-            let shown = ix.items.filter { tag == nil || ($0.tags ?? []).contains(tag!) }
+            let grouped = ix.items.contains { ($0.tags ?? []).contains(where: Self.isGroup) }
+            let tags = ix.items.flatMap { $0.tags ?? [] }.filter { !grouped || !Self.isGroup($0) }.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
+            let q = query.trimmingCharacters(in: .whitespaces)
+            let shown = ix.items.filter { (tag == nil || ($0.tags ?? []).contains(tag!)) && (q.isEmpty || $0.title.contains(q)) }
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
+                LazyVStack(alignment: .leading, spacing: 0, pinnedViews: grouped ? [.sectionHeaders] : []) {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("第二目录 · \(ix.items.count) 条").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                         Text(ix.title).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
@@ -541,6 +558,7 @@ struct StudyIndexPage: View {
                         }
                     }
                     .padding(.bottom, 12)
+                    if grouped { searchField.padding(.bottom, 8) }
                     if !tags.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 8) {
@@ -551,16 +569,93 @@ struct StudyIndexPage: View {
                         }
                         .padding(.bottom, 6)
                     }
-                    ForEach(Array(shown.enumerated()), id: \.offset) { i, it in
-                        row(it, trail: trailFor(shown, ix, at: i))
-                        Rectangle().fill(Ink.line).frame(height: 0.5)
+                    if grouped {
+                        ForEach(sections(shown), id: \.key) { sec in
+                            Section {
+                                ForEach(sec.rows, id: \.i) { r in
+                                    row(r.item, trail: trailFor(shown, ix, at: r.i))
+                                    Rectangle().fill(Ink.line).frame(height: 0.5)
+                                }
+                            } header: { sectionHeader(sec.title, kicker: sec.kicker, count: sec.rows.count) }
+                        }
+                        if shown.isEmpty, !q.isEmpty {
+                            Text("没有找到「\(q)」").font(.system(size: 15)).foregroundStyle(Ink.soft)
+                                .frame(maxWidth: .infinity).padding(.vertical, 40)
+                        }
+                    } else {
+                        ForEach(Array(shown.enumerated()), id: \.offset) { i, it in
+                            row(it, trail: trailFor(shown, ix, at: i))
+                            Rectangle().fill(Ink.line).frame(height: 0.5)
+                        }
                     }
                 }
                 .frame(maxWidth: 640, alignment: .leading)
                 .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 32)
                 .frame(maxWidth: .infinity)
             }
+            .scrollDismissesKeyboard(.immediately)
         }
+    }
+
+    private var searchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.faint)
+            TextField("按题名筛", text: $query)
+                .font(.system(size: 16)).submitLabel(.search).autocorrectionDisabled()
+            if !query.isEmpty {
+                Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Ink.faint) }
+                    .accessibilityLabel("清除")
+            }
+        }
+        .padding(.horizontal, 12).padding(.vertical, 9)
+        .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ink.line, lineWidth: 1))
+    }
+
+    /// 按 group: 标签分节(按条目先后):节名取结构图里恰好盖住这一章的节点(上一层节点作小字),没有的取章题(小字是盖住它的顶层节点)。
+    private func sections(_ shown: [StudyPack.IndexItem]) -> [(key: String, title: String, kicker: String?, rows: [(i: Int, item: StudyPack.IndexItem)])] {
+        var out: [(key: String, title: String, kicker: String?, rows: [(i: Int, item: StudyPack.IndexItem)])] = []
+        for (i, it) in shown.enumerated() {
+            let g = (it.tags ?? []).first(where: Self.isGroup) ?? ""
+            if let j = out.firstIndex(where: { $0.key == g }) { out[j].rows.append((i, it)); continue }
+            let name = groupName(g, ch: it.at?.ch)
+            out.append((g, name.title, name.kicker, [(i, it)]))
+        }
+        return out
+    }
+
+    private func groupName(_ g: String, ch: Int?) -> (title: String, kicker: String?) {
+        if let ch {
+            // 深度优先找恰好只盖这一章的节点,带上它的上一层
+            func find(_ ns: [StudyPack.Node], parent: String?) -> (String, String?)? {
+                for n in ns {
+                    if let s = n.span, s.lowerBound == ch, s.upperBound == ch { return (n.title, parent) }
+                    if let s = n.span, s.contains(ch), let hit = find(n.children ?? [], parent: n.title) { return hit }
+                }
+                return nil
+            }
+            let nodes = study.outlines.first { $0.kindValue == .tree }?.nodes ?? []
+            if let hit = find(nodes, parent: nil) { return hit }
+            let top = nodes.first { $0.span?.contains(ch) == true }?.title
+            if let c = pack?.chapters[safe: ch - 1], !c.title.isEmpty { return (c.title, top == c.title ? nil : top) }
+        }
+        return (study.set(g)?.name ?? (g.isEmpty ? "其他" : g), nil)
+    }
+
+    private func sectionHeader(_ title: String, kicker: String?, count: Int) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            if let k = kicker { Text(k).font(.system(size: 12, weight: .semibold)).kerning(1).foregroundStyle(accent) }
+            Text(title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+            Spacer()
+            Text("\(count)").font(Fonts.num(12, weight: .medium)).foregroundStyle(Ink.faint)
+        }
+        .padding(.top, 16).padding(.bottom, 6)
+        .frame(maxWidth: .infinity)
+        .background(Ink.paper)
+        .overlay(alignment: .bottom) { Rectangle().fill(Ink.line).frame(height: 0.5) }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel((kicker.map { $0 + "," } ?? "") + title + ",\(count) 条")
+        .accessibilityAddTraits(.isHeader)
     }
 
     /// 从第 i 条起顺着读:只串有落点的条目(筛过的话只串筛出来的)。
@@ -578,9 +673,15 @@ struct StudyIndexPage: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 10) {
                 let head = VStack(alignment: .leading, spacing: 4) {
-                    Text(it.title).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(it.title).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
+                        // 重章的诗(读法包 stanzas):诗名后同阅读页诗题旁的那枚「叠」字小章
+                        if let at = it.at, at.book == nil, let seg = at.seg, study.poem(ch: at.ch, titleSeg: seg)?.repeat == true {
+                            StanzaBadgeView(accent: accent).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
+                        }
+                    }
                     if let n = it.note { Text(n).font(.system(size: 13)).foregroundStyle(Ink.soft) }
-                    let tagNames = (it.tags ?? []).compactMap { study.set($0)?.name }
+                    let tagNames = (it.tags ?? []).filter { !Self.isGroup($0) }.compactMap { study.set($0)?.name }     // group: 已是节名,不在行里重写
                     if !tagNames.isEmpty { Text(tagNames.joined(separator: " · ")).font(.system(size: 12)).foregroundStyle(accent.opacity(0.85)) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

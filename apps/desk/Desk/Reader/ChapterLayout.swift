@@ -1201,6 +1201,14 @@ final class ChapterLayout {
                 .foregroundColor: isTitle ? style.accent : lstyle == .quiet ? style.soft : style.text, .paragraphStyle: os, .kern: isTitle ? 2 : 0.6, .deskSeg: i])
             let lead = (tag as NSString).length
             para.addAttribute(.deskLayer, value: "o", range: NSRange(location: lead, length: (shown as NSString).length))
+            // 叠章(规格 §5.1 L,诗经):重章的诗,诗题右边一枚细线「叠」字小章,点了出叠章对照。不进正文层(划线、偏移不受影响);
+            // 只有读法包里有 stanzas 且这首 repeat 的诗才加,别的书、别的诗一个字节不变
+            if isTitle, study?.poem(ch: ch.no, titleSeg: i)?.repeat == true {
+                let m = NSMutableAttributedString(attributedString: StanzaBadge.attachment(side: max(13, style.fontSize * 0.68), color: style.accent.withAlphaComponent(0.8)))
+                m.addAttributes([.font: style.face.uiBold(style.fontSize * 1.08), .paragraphStyle: os, .deskSeg: i, .kern: 0,
+                                 .deskCard: StudyEntry.stanza(ch: ch.no, seg: i).raw], range: NSRange(location: 0, length: m.length))
+                para.insert(m, at: para.length - 1)
+            }
             if lead > 0, isLine {
                 para.addAttributes([.font: style.face.uiBold(style.fontSize), .foregroundColor: style.accent], range: NSRange(location: 0, length: lead))
                 // 爻题可点:说这一爻的阴阳与位置(用九 / 用六另有一张卡)

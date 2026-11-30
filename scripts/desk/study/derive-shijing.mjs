@@ -103,6 +103,22 @@ function analyze(p) {
       return { repeat: true, g, stanzas: units.length, swaps }
     }
   }
+  // 部分叠咏(主会话 2026-12-01 补):上面「过半的对数超过一半」只认通篇重章,像《关雎》《汉广》《子衿》《淇奥》这类只有两三章叠的就漏了。
+  // 再放一档:相邻对里有相同字 ≥ 六成的——章数不超过 5 的有一对即算,章数更多的要有两对(《蓼莪》首尾各一对);
+  // 长诗里孤零零一对相似的(《小明》《卷阿》《瞻卬》)不算。这一档写 partial: true,界面上不叠的章标「此章不叠」。
+  for (const g of fg ? [fg] : [1, 2, 3, 4]) {
+    if (n % g || n / g < 2) continue
+    const units = []
+    for (let i = 0; i < n; i += g) units.push(p.segs.slice(i, i + g).join(''))
+    const pairs = []
+    for (let i = 0; i + 1 < units.length; i++) pairs.push(comparePair(units[i], units[i + 1]))
+    const strong = pairs.filter((x) => x.comparable && x.sim >= 0.6)
+    if (strong.length >= 2 || (strong.length === 1 && units.length <= 5)) {
+      const swaps = []
+      for (const pr of strong) for (const ch of [...pr.diffA, ...pr.diffB]) if (!swaps.includes(ch)) swaps.push(ch)
+      return { repeat: true, partial: true, g, stanzas: units.length, swaps }
+    }
+  }
   return { repeat: false, g: 1, stanzas: n, swaps: [] }
 }
 
@@ -112,6 +128,7 @@ for (const p of poems) {
   const a = analyze(p); analysis.set(p, a)
   const st = { title: p.title, from: p.from, to: p.to, repeat: a.repeat }
   if (a.repeat && a.g > 1) st.per = a.g
+  if (a.partial) st.partial = true
   if (a.repeat && a.swaps.length) st.swaps = a.swaps
   ;(stanzas[p.ch] ||= []).push(st)
 }

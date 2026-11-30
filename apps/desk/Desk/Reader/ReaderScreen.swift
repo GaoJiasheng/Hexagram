@@ -178,7 +178,8 @@ struct ReaderScreen: View {
         case .study(let r):
             studyBrowser(r)
         case .toc:
-            TOCSheet(model: model) { ch in sheet = nil; model.jumpFromTOC(toChapter: ch) }
+            TOCSheet(model: model, pick: { ch in sheet = nil; model.jumpFromTOC(toChapter: ch) },
+                     openIndex: { k in sheet = .study(.index(k)) })
         case .marks:
             HighlightsSheet(book: model.book, pack: model.pack) { h in
                 sheet = nil
@@ -357,7 +358,11 @@ struct ReaderScreen: View {
                 TOCSheet(model: model, panel: true, pick: { ch in
                     withAnimation(.easeOut(duration: 0.25)) { tocPanel = false }
                     model.jumpFromTOC(toChapter: ch)
-                }, close: { withAnimation(.easeOut(duration: 0.25)) { tocPanel = false } })
+                }, close: { withAnimation(.easeOut(duration: 0.25)) { tocPanel = false } },
+                openIndex: { k in
+                    withAnimation(.easeOut(duration: 0.25)) { tocPanel = false }
+                    sheet = .study(.index(k))
+                })
                 .accessibilityAddTraits(.isModal)
                 .accessibilityAction(.escape) { withAnimation(.easeOut(duration: 0.25)) { tocPanel = false } }
                 .frame(width: 440)
@@ -433,6 +438,7 @@ struct ReaderScreen: View {
             else if env["DESK_OPEN"] == "dissect" { sheet = .study(.dissect(model.current.ch)) }      // 拆这一卷(伪书,当前章)
             else if let f = env["DESK_FLAW"].flatMap(Int.init) { sheet = .study(.flaw(f)) }      // 伪书第 f 条破绽的卡(flaws 下标)
             else if env["DESK_OPEN"] == "skeleton" { sheet = .study(.skeleton(model.current.ch)) }      // 这一篇怎么走(当前章)
+            else if let t = env["DESK_STANZA"].flatMap(Int.init) { sheet = .study(.stanza(model.current.ch, t)) }      // 叠章对照(诗经:DESK_BOOK=shijing DESK_CH=章 DESK_STANZA=诗题段下标)
             else if let s = env["DESK_SPREAD"].flatMap(Int.init) { sheet = .study(.spread(model.current.ch, s, env["DESK_SPREAD_STEP"].flatMap(Int.init))) }   // 当前章第 s 段的摊开表(DESK_SPREAD_STEP=i 滚到第 i 步的第一组,同步名行下的摊开)
             else if let i = env["DESK_STEP"].flatMap(Int.init), let st = StudyStore.pack(model.book.id)?.skeleton(ch: model.current.ch)?.steps[safe: i] {
                 // 等于在「这一篇怎么走」里点第 i 步(0 起):跳到这一步的起点,带 k 的落到那几个字并闪
@@ -614,6 +620,20 @@ struct ReaderScreen: View {
         return s.isEmpty ? nil : s
     }
 
+    /// 诗经(读法包有 stanzas,规格 §5.1 L):这一页读到哪首诗——页首那一段所在的那首(诗题段也算)。没有 stanzas 的书是 nil。
+    private var poemCaption: String? {
+        let r = model.current
+        guard model.pageSize != .zero, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id) else { return nil }
+        let poems = study.poems(ch: r.ch)
+        guard !poems.isEmpty else { return nil }
+        let first = model.layout(r.ch).firstSeg
+        guard first.indices.contains(r.page) else { return nil }
+        let seg = first[r.page]
+        guard let p = study.poem(ch: r.ch, seg: seg) ?? poems.first(where: { $0.title >= seg }) else { return nil }
+        let name = StudyStanzaPage.name(model.chapter(r.ch), p)
+        return name.isEmpty ? nil : name
+    }
+
     /// 论证类的书(读法包有 skeleton):这一页从骨架的第几步开始(「第 2 步 · 五事七计」),接在页脚上(规格 §2 I)。
     private var stepCaption: String? {
         let r = model.current
@@ -749,8 +769,14 @@ struct ReaderScreen: View {
         HStack(spacing: 10) {
             // 放不下(手机上章名 + 节名 + 步名)时只留后半截,不截成「计篇 · 第 2…」
             ViewThatFits(in: .horizontal) {
-                Text(partCaption.map { model.chapter(model.current.ch).title + " · " + $0 } ?? model.caption(model.current.ch)).lineLimit(1)
-                if let p = partCaption { Text(p).lineLimit(1) }
+                // 诗经(读法包有 stanzas):「周南 · 关雎」,读到哪首算哪首;没有 stanzas 的书照旧
+                if let pn = poemCaption {
+                    Text(model.chapter(model.current.ch).title + " · " + pn).lineLimit(1)
+                    Text(pn).lineLimit(1)
+                } else {
+                    Text(partCaption.map { model.chapter(model.current.ch).title + " · " + $0 } ?? model.caption(model.current.ch)).lineLimit(1)
+                    if let p = partCaption { Text(p).lineLimit(1) }
+                }
             }
             .font(.system(size: 12, weight: .medium)).foregroundStyle(theme.accentColor)
             if model.learnedFlash == model.current.ch {

@@ -344,6 +344,44 @@ struct StudyPack: Decodable {
     struct StepList: Decodable, Hashable { var title: String; var items: [StepItem] }
     struct StepItem: Decodable, Hashable { var k: String; var at: Loc }
 
+    // —— L 叠章(诗经;机算,规格 §5.1 L、§5.1b)——
+    /// 一首诗:title 诗题段、from–to 整首诗的段范围、repeat 是否重章、swaps 机算的换字(可省)、per 一章占几段(缺省 1)。
+    struct Stanza: Decodable, Hashable {
+        var title: Int
+        var from: Int
+        var to: Int
+        var `repeat`: Bool
+        var swaps: [String]?
+        var per: Int?
+        init(title: Int, from: Int, to: Int, repeat r: Bool, swaps: [String]? = nil, per: Int? = nil) {
+            self.title = title; self.from = from; self.to = to; self.repeat = r; self.swaps = swaps; self.per = per
+        }
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            title = try c.decode(Int.self, forKey: .title)
+            from = try c.decode(Int.self, forKey: .from)
+            to = try c.decode(Int.self, forKey: .to)
+            `repeat` = (try? c.decode(Bool.self, forKey: .repeat)) ?? false
+            swaps = try? c.decode([String].self, forKey: .swaps)
+            per = try? c.decode(Int.self, forKey: .per)
+        }
+        private enum K: String, CodingKey { case title, from, to, `repeat`, swaps, per }
+        /// 一章占几段:写坏的(不整除、小于 1)当一段一章。
+        var segsPerStanza: Int {
+            let n = to - from + 1
+            guard let p = per, p >= 1, n > 0, n % p == 0 else { return 1 }
+            return p
+        }
+        /// 各章的段范围。
+        var stanzaRanges: [ClosedRange<Int>] {
+            guard to >= from else { return [] }
+            let g = segsPerStanza
+            return stride(from: from, through: to, by: g).map { $0...min($0 + g - 1, to) }
+        }
+        /// 这一段在不在这首诗里(含诗题)。
+        func contains(seg: Int) -> Bool { title <= seg && seg <= max(to, title) }
+    }
+
     // —— 周易第一期 ——
     struct Group: Codable, Hashable { var at: Int; var title: String }
     struct Wenyan: Codable, Hashable { var note: String; var groups: [Group] }
@@ -378,6 +416,8 @@ struct StudyPack: Decodable {
     var gua: [String: GuaInfo]?
     var flaws: [Flaw]
     var dissect: [String: Dissect]
+    /// 叠章(诗经):章号 → 各首诗。老包没有这个键,是空表。
+    var stanzas: [String: [Stanza]]
 
     /// 节的起止(由 marks 的 open / close 配出来;交叉、不成对的在构建期被闸挡掉,这里只按栈配)。
     struct Section: Hashable { var key: String; var from: Loc; var to: Loc }
@@ -408,6 +448,7 @@ struct StudyPack: Decodable {
         gua = try? c.decode([String: GuaInfo].self, forKey: .gua)
         flaws = (try? c.decode([Lenient<Flaw>].self, forKey: .flaws))?.compactMap(\.value) ?? []
         dissect = (try? c.decode([String: Lenient<Dissect>].self, forKey: .dissect))?.compactMapValues(\.value) ?? [:]
+        stanzas = (try? c.decode([String: [Lenient<Stanza>]].self, forKey: .stanzas))?.mapValues { $0.compactMap(\.value) } ?? [:]
         sections = Self.pairSections(marks)
         // 跨书落点里写的就是本书的,当本书的落点(covers / 反向记号都按本书算)
         let own = book
@@ -422,7 +463,7 @@ struct StudyPack: Decodable {
         // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
         if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -464,6 +505,12 @@ struct StudyPack: Decodable {
         return (s.from...max(s.from, s.to)).compactMap { mark(ch: ch, seg: $0)?.gist }.filter { !$0.isEmpty }
     }
     func index(_ key: String) -> Index? { indexes.first { $0.key == key } }
+    /// 这一章的各首诗(叠章,诗经);没有的是空。
+    func poems(ch: Int) -> [Stanza] { stanzas[String(ch)] ?? [] }
+    /// 诗题在第 seg 段的那首诗。
+    func poem(ch: Int, titleSeg seg: Int) -> Stanza? { poems(ch: ch).first { $0.title == seg } }
+    /// 第 seg 段所在的那首诗(诗题段也算)。
+    func poem(ch: Int, seg: Int) -> Stanza? { poems(ch: ch).first { $0.contains(seg: seg) } }
     /// 这一章适不适合分行读(道德经:排比、对句多的章)。
     func isParallel(ch: Int) -> Bool { parallel.contains(ch) }
     /// 覆盖这一章的整章层(庄子:内 / 外 / 杂篇)。
@@ -683,16 +730,17 @@ enum StudyStore {
 
 /// 排版里 `.deskCard` 的值除了说明卡,还有几个入口(以「@」起头,卡键不会这样起):
 /// 「@dissect:章」拆这一卷(伪书)·「@flaw:i」第 i 条破绽的卡(破绽不打 .deskCard,点波浪线时由阅读页拼这个值走同一条路)·
-/// 「@skeleton:章」这一篇怎么走 ·「@spread:章:段」把这一段的列举摊开成表(「@spread:章:段:步」从按步分开显示的步名行下进来,
+/// 「@stanza:章:诗题段」叠章对照(诗经)·「@skeleton:章」这一篇怎么走 ·「@spread:章:段」把这一段的列举摊开成表(「@spread:章:段:步」从按步分开显示的步名行下进来,
 /// 表滚到这一步的第一组)·「@fold:章:起:止」筛读时略掉的几段,点了展开这一处。
 enum StudyEntry {
-    case skeleton(ch: Int), spread(ch: Int, seg: Int, step: Int? = nil), fold(ch: Int, from: Int, to: Int), dissect(ch: Int), flaw(Int)
+    case skeleton(ch: Int), spread(ch: Int, seg: Int, step: Int? = nil), fold(ch: Int, from: Int, to: Int), dissect(ch: Int), flaw(Int), stanza(ch: Int, seg: Int)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
         if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
         else if p.count == 2, p[0] == "dissect", let c = Int(p[1]) { self = .dissect(ch: c) }
         else if p.count == 2, p[0] == "flaw", let i = Int(p[1]) { self = .flaw(i) }
+        else if p.count == 3, p[0] == "stanza", let c = Int(p[1]), let s = Int(p[2]) { self = .stanza(ch: c, seg: s) }
         else if p.count == 3, p[0] == "spread", let c = Int(p[1]), let s = Int(p[2]) { self = .spread(ch: c, seg: s) }
         else if p.count == 4, p[0] == "spread", let c = Int(p[1]), let s = Int(p[2]), let i = Int(p[3]) { self = .spread(ch: c, seg: s, step: i) }
         else if p.count == 4, p[0] == "fold", let c = Int(p[1]), let a = Int(p[2]), let b = Int(p[3]) { self = .fold(ch: c, from: a, to: b) }
@@ -705,6 +753,7 @@ enum StudyEntry {
         case .fold(let c, let a, let b): return "@fold:\(c):\(a):\(b)"
         case .dissect(let c): return "@dissect:\(c)"
         case .flaw(let i): return "@flaw:\(i)"
+        case .stanza(let c, let s): return "@stanza:\(c):\(s)"
         }
     }
     /// 旁白自定义动作的名字。
@@ -715,6 +764,7 @@ enum StudyEntry {
         case .fold(_, let a, let b): return "展开略去的 \(b - a + 1) 段"
         case .dissect: return "拆这一卷"
         case .flaw: return "破绽"
+        case .stanza: return "叠章对照"
         }
     }
 }
