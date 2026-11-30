@@ -677,7 +677,9 @@ final class ChapterLayout {
         if let g = ch.gua {
             out.append(NSAttributedString(string: "第 \(Numerals.chinese(ch.no)) 卦 · \(g.lower)下\(g.upper)上\n", attributes: capAttrs))
         } else if let k = headCardKey, let c = headCard, let name = c.name {
-            let kicker = ([c.layer.flatMap { study?.layers[$0]?.name }] + [name]).compactMap { $0 }.joined(separator: " · ")
+            // 层名与卡名相同的(庄子「内篇」)只写一遍
+            let layerName = c.layer.flatMap { study?.layers[$0]?.name }
+            let kicker = ([layerName == name ? nil : layerName] + [name]).compactMap { $0 }.joined(separator: " · ")
             let line = NSMutableAttributedString(string: (ch.kind == "text" ? "" : "第 \(Numerals.chinese(ch.no)) \(unit) · ") + kicker)
             line.append(mark())
             line.append(NSAttributedString(string: "\n"))
