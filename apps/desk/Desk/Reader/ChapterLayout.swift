@@ -24,6 +24,9 @@ extension NSAttributedString.Key {
     static let deskXref = NSAttributedString.Key("desk.xref")
     /// 说话人(读法包 marks[].says,规格 §2 F):值是说话人的键。只打在点得开(有汇读或人物卡)的名字上;着色另由 .foregroundColor 管。
     static let deskSpeaker = NSAttributedString.Key("desk.speaker")
+    /// 引书的说话人(speakers[].kind == "book",如「诗云」):值是「说话人键|互指记号」,记号是同一处那条跨书互指(f3),没有就空——
+    /// 点了走那条互指的预览条,空的不响应。不打 .deskSpeaker(不出人物卡)。
+    static let deskCite = NSAttributedString.Key("desk.cite")
     /// 按步分开显示的步名行与它后面的摊开行(规格 §2 I 末):值是第几步(0 起)。分页防孤行、页首判步、旁白改念法靠它。
     static let deskStep = NSAttributedString.Key("desk.step")
 }
@@ -218,6 +221,8 @@ struct ReaderStyle: Equatable {
     var text = UIColor.inkText
     var soft = UIColor.inkSoft
     var faint = UIColor.inkFaint
+    /// 引书说话人(「诗云」)的颜色:主题色往淡墨里调一档,仍看得出是标记(深浅两种外观各自调)。
+    var citeColor: UIColor { accent.mixed(with: soft, 0.45) }
     /// 筛读(规格 §2 H):这一章只排这几段,连着略掉的几段收成一行「…… 略 N 段」。nil = 整章照排。段号不变。
     var visible: Set<Int>? = nil
 }
@@ -740,6 +745,13 @@ final class ChapterLayout {
         return storage.attribute(.deskSpeaker, at: i, effectiveRange: nil) as? String
     }
 
+    /// 某个字上的引书说话人(见 .deskCite):说话人键与同一处跨书互指的记号(没有的 token 为 nil)。
+    func cite(atCharacter i: Int) -> (who: String, token: String?)? {
+        guard i >= 0, i < storage.length, let v = storage.attribute(.deskCite, at: i, effectiveRange: nil) as? String else { return nil }
+        let p = v.split(separator: "|", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
+        return (p[0], p.count > 1 && !p[1].isEmpty ? p[1] : nil)
+    }
+
     /// 某个字上的互指记号(见 .deskXref)。
     func xrefTokens(atCharacter i: Int) -> [String]? {
         guard i >= 0, i < storage.length, let v = storage.attribute(.deskXref, at: i, effectiveRange: nil) as? String else { return nil }
@@ -971,9 +983,15 @@ final class ChapterLayout {
         tsy.firstLineHeadIndent = 18; tsy.headIndent = 18; tsy.tailIndent = -14
         let verse = style.verse || (ch.verse ?? false)
         // 这一章里的互指两头(读法包 xrefs 的下标 + 哪一头);先按章筛一遍,逐段时不再扫整张表
-        let xrefEnds: [(i: Int, reverse: Bool, loc: StudyPack.Loc)] = (study?.xrefs ?? []).enumerated().flatMap { i, x in
-            [(i, false, x.from), (i, true, x.to)].filter { $0.2.ch == ch.no && $0.2.seg != nil }
+        // 跨书互指(to 带 book)的被指处在那本书里,不在本书标;别的书引到本书这一段的(backrefs)标成「b3」,同反向记号
+        typealias XrefEnd = (tok: String, reverse: Bool, loc: StudyPack.Loc)
+        var xrefEnds: [XrefEnd] = []
+        let here: (StudyPack.Loc) -> Bool = { $0.book == nil && $0.ch == ch.no && $0.seg != nil }
+        for (i, x) in (study?.xrefs ?? []).enumerated() {
+            if here(x.from) { xrefEnds.append(("f\(i)", false, x.from)) }
+            if here(x.to) { xrefEnds.append(("t\(i)", true, x.to)) }
         }
+        for (i, b) in (study?.backrefs ?? []).enumerated() where here(b.at) { xrefEnds.append(("b\(i)", true, b.at)) }
         for (i, s) in ch.segs.enumerated() {
             // 筛读:不在路径上的段不排;连着的几段在第一段处收成一行小字(同段名行的字号与颜色),点了展开这一处。
             // 这一行不属于任何段(.deskSeg -1),页首段、续读都落在路径上的段上;段号照旧,划线、注释坐标不受影响
@@ -1113,14 +1131,25 @@ final class ChapterLayout {
             }
             // 说话人(规格 §2 F):引出说话的那几个字(第 n 次出现)染主题色。只改颜色,不改字、不加粗,分页不受影响;
             // 点得开的(有汇读或人物卡)另打 .deskSpeaker,轻点由页面按它出汇读 / 人物卡(注释词仍优先)
-            for say in m?.says ?? [] {
-                guard var r = Self.nthRange(s.o, say.k, say.n ?? 1) else { continue }
+            let sayRanges = (m?.says ?? []).map { Self.nthRange(s.o, $0.k, $0.n ?? 1) }
+            for (si, say) in (m?.says ?? []).enumerated() {
+                guard let raw = sayRanges[si] else { continue }
+                var r = raw
                 let end = shift(NSMaxRange(r), true)
                 r.location = shift(r.location, false)
                 r.length = end - r.location
                 r.location += lead
+                let sp = study?.speaker(say.who)
+                if let sp, sp.isBook {
+                    // 引书(规格 §5.1 F 扩展):淡一档的颜色;点了走同一处的跨书互指(没有就只着色)
+                    para.addAttribute(.foregroundColor, value: style.citeColor, range: r)
+                    let next = sayRanges.compactMap { $0 }.map(\.location).filter { $0 >= NSMaxRange(raw) }.min()
+                    let x = study?.citeXref(ch: ch.no, seg: i, text: s.o, sayRange: raw, nextSay: next)
+                    para.addAttribute(.deskCite, value: say.who + "|" + (x.map { "f\($0)" } ?? ""), range: r)
+                    continue
+                }
                 para.addAttribute(.foregroundColor, value: style.accent, range: r)
-                if let sp = study?.speaker(say.who), sp.set != nil || sp.card != nil { para.addAttribute(.deskSpeaker, value: say.who, range: r) }
+                if let sp, sp.set != nil || sp.card != nil { para.addAttribute(.deskSpeaker, value: say.who, range: r) }
             }
             // 互指:只打属性(线由排版器画),不改字、不改字体,分页不受影响
             for e in xrefEnds where e.loc.seg == i {
@@ -1129,7 +1158,7 @@ final class ChapterLayout {
                 r.location = shift(r.location, false)
                 r.length = end - r.location
                 r.location += lead
-                let tok = (e.reverse ? "t" : "f") + String(e.i)
+                let tok = e.tok
                 var parts: [(NSRange, String?)] = []
                 para.enumerateAttribute(.deskXref, in: r) { v, rr, _ in parts.append((rr, v as? String)) }
                 for (rr, v) in parts { para.addAttribute(.deskXref, value: v.map { $0 + "," + tok } ?? tok, range: rr) }
@@ -1430,6 +1459,7 @@ enum TypesetDump {
             if let v = a[.deskRule] { f.append("rule=\(v)") }
             if let v = a[.deskXref] { f.append("xref=\(v)") }
             if let v = a[.deskSpeaker] { f.append("speaker=\(v)") }
+            if let v = a[.deskCite] { f.append("cite=\(v)") }
             if let v = a[.deskStep] { f.append("step=\(v)") }
             if a[.attachment] != nil { f.append("attach") }
             out += f.joined(separator: " ") + " 「\(t.prefix(24))」\n"

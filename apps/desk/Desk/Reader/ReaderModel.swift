@@ -51,8 +51,10 @@ final class ReaderModel {
     @ObservationIgnored private var unfoldCh: Int?
     @ObservationIgnored private var unfoldSegs: Set<Int> = []
     static func pathDefaultsKey(_ book: String) -> String { "desk.readPath.\(book)" }
-    /// 打开时要先跳到的地方(从别的书的查本书结果点进来)。第一次排好版后执行。
+    /// 打开时要先跳到的地方(从别的书的查本书结果、跨书互指点进来)。第一次排好版后执行。
     @ObservationIgnored var initialSpot: Spot?
+    /// 从别的书跨书互指「去那里」进来的:页脚出「回到《…》」。翻页、跳章都不清它(规格 §5.1 K:跨书回来的路不能丢)。
+    var crossOrigin: CrossOrigin?
     /// 学习时长时钟(见 ReadClock);字数:一页显示满 3 秒才计。
     @ObservationIgnored let clock = ReadClock()
     @ObservationIgnored private var dwell: DispatchWorkItem?
@@ -219,7 +221,8 @@ final class ReaderModel {
         current = PageRef(ch: current.ch, page: layout(current.ch).page(forSeg: anchorSeg))
         layoutVersion += 1
         remember()   // 一打开就算读到这里
-        if let s = initialSpot { initialSpot = nil; go(to: s) }
+        // 打开即跳(查本书、跨书互指):阅读页正从下面盖上来,闪晚一点,落定了才看得见
+        if let s = initialSpot { initialSpot = nil; go(to: s, flashDelay: 0.8) }
         #if DEBUG
         if ProcessInfo.processInfo.environment["DESK_PAGES"] == "1" {
             let l = layout(current.ch)
@@ -254,7 +257,7 @@ final class ReaderModel {
 
     /// 跳到某一处并让它闪两下。是译文层而那段译文没展开,先把它展开。
     /// keepReturn:记下现在的位置,阅读页左下角给「回到原处」。
-    func go(to s: Spot, keepReturn: Bool = false) {
+    func go(to s: Spot, keepReturn: Bool = false, flashDelay: Double = 0.45) {
         guard pageSize != .zero, (1...pack.chapters.count).contains(s.ch) else { initialSpot = s; return }
         if keepReturn {
             returnPoint = current; returnSeg = anchorSeg; returnLayout = layouts[current.ch]; turnsSinceJump = 0
@@ -277,7 +280,7 @@ final class ReaderModel {
         layoutVersion += 1
         remember()
         if let r {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak l] in l?.flash(r) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + flashDelay) { [weak l] in l?.flash(r) }
         }
     }
 
@@ -423,7 +426,8 @@ final class ReaderModel {
 
     /// 落点 → 跳转用的 Spot:有 k 的落到 k 第一次出现处,没有的落整段;只到章的落第一段。
     func spot(_ l: StudyPack.Loc) -> Spot? {
-        guard pack.chapters.indices.contains(l.ch - 1) else { return nil }
+        guard !l.isForeign(to: book.id), pack.chapters.indices.contains(l.ch - 1) else { return nil }     // 别的书的落点不在这本里
+        let l = l.local
         let seg = l.seg ?? 0
         guard let o = chapter(l.ch).text(seg: seg, layer: "o") else { return nil }
         if let k = l.k, !k.isEmpty, let r = o.range(of: k) {
@@ -451,9 +455,20 @@ final class ReaderModel {
 
     /// 互指记号(f3 / t3)指向的对方那一处的名字:「第十章 · 载营魄」「学而第一」。
     func xrefTargetName(_ tok: String) -> String? {
-        guard let x = XrefRef(tok), let study = StudyStore.pack(book.id), study.xrefs.indices.contains(x.i) else { return nil }
-        let other = x.reverse ? study.xrefs[x.i].from : study.xrefs[x.i].to
+        guard let x = XrefRef(tok), let study = StudyStore.pack(book.id), let other = x.peer(study)?.other else { return nil }
+        if other.isForeign(to: book.id) { return CrossBook.line(other) }      // 「《诗经》· 商颂 · 玄鸟」
         return StudyPlace.name(book, pack, ch: other.ch)
+    }
+
+    /// 跨书互指「去那里」:为那本书建一个阅读页模型,落到那一处(排好版后闪一下),页脚记着回本书的路。
+    /// 那本书的内容包不在本机返回 nil(预览条上那时给的是「添到书桌」,不会走到这里)。
+    func crossModel(to l: StudyPack.Loc) -> ReaderModel? {
+        guard let id = l.book, id != book.id, let b = CrossBook.info(id), Library.shared.isDownloaded(b), let p = Library.shared.pack(b),
+              p.chapters.indices.contains(l.ch - 1) else { return nil }
+        let m = ReaderModel(book: b, pack: p, start: ReadPos(ch: l.ch, seg: l.seg ?? 0, at: Date()))
+        m.initialSpot = m.spot(l.local)
+        m.crossOrigin = CrossOrigin(book: book.id, title: book.title)
+        return m
     }
 
     #if DEBUG

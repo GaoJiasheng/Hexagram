@@ -1,0 +1,100 @@
+{
+ "book": "lunyu",
+ "v": 1,
+ "speakers": {
+  "kongzi": {
+   "name": "孔子",
+   "short": "子",
+   "card": "p-kongzi"
+  },
+  "zigong": {
+   "name": "子贡",
+   "set": "person:zigong",
+   "card": "p-zigong"
+  },
+  "shi": {
+   "name": "诗",
+   "kind": "book",
+   "book": "shijing"
+  }
+ },
+ "marks": {
+  "1": {
+   "14": {
+    "says": [
+     {
+      "k": "子贡曰",
+      "who": "zigong",
+      "n": 1
+     },
+     {
+      "k": "子曰",
+      "who": "kongzi",
+      "n": 1
+     },
+     {
+      "k": "子贡曰",
+      "who": "zigong",
+      "n": 2
+     },
+     {
+      "k": "子曰",
+      "who": "kongzi",
+      "n": 2
+     },
+     {
+      "k": "《诗》云",
+      "who": "shi"
+     }
+    ]
+   }
+  }
+ },
+ "xrefs": [
+  {
+   "from": {
+    "ch": 1,
+    "seg": 14,
+    "k": "如切如磋，如琢如磨"
+   },
+   "to": {
+    "book": "shijing",
+    "ch": 5,
+    "seg": 1,
+    "k": "如切如磋，如琢如磨"
+   },
+   "kind": "quote",
+   "note": "子贡引《卫风 · 淇奥》"
+  },
+  {
+   "from": {
+    "ch": 2,
+    "seg": 1,
+    "k": "思无邪"
+   },
+   "to": {
+    "book": "shijing",
+    "ch": 29,
+    "seg": 12,
+    "k": "思无邪"
+   },
+   "kind": "quote",
+   "note": "「思无邪」出《鲁颂 · 駉》"
+  },
+  {
+   "from": {
+    "ch": 14,
+    "seg": 35,
+    "k": "以德报怨"
+   },
+   "to": {
+    "book": "daodejing",
+    "ch": 63,
+    "seg": 1,
+    "k": "报怨以德"
+   },
+   "kind": "echo",
+   "note": "老子「报怨以德」,孔子答以「以直报怨」"
+  }
+ ]
+}

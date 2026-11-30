@@ -63,5 +63,13 @@ final class AccessibilityAuditTests: XCTestCase {
         let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/guiguzi.stepk.study.json").path
         try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "guiguzi", "DESK_CH": "1", "DESK_PATH": "", "DESK_STUDY": fixture]), wait: "目录")
     }
+    /// 跨书互指(规格 §5.1 K):论语学而篇「《诗》云」引书着色 + 跨书互指的细线,预览条开着(指到道德经六十三章,随 App 带、有原文)。
+    /// 试验包:论语 DeskUITests/Fixtures/lunyu.cross.study.json(三条跨书互指、一个 kind: book 的说话人)、
+    /// 道德经 daodejing.backref.study.json(backrefs:被论语引)。DESK_STUDY 用「书id=路径;书id=路径」同时顶替两本。
+    func testCrossBookPeek() throws {
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures")
+        let study = "lunyu=" + dir.appendingPathComponent("lunyu.cross.study.json").path + ";daodejing=" + dir.appendingPathComponent("daodejing.backref.study.json").path
+        try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "lunyu", "DESK_CH": "14", "DESK_SEG": "35", "DESK_PATH": "", "DESK_XREF": "f2", "DESK_STUDY": study]), wait: "去那里:《道德经》· 第六十三章 · 为无为")
+    }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }

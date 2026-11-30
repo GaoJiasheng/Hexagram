@@ -114,7 +114,13 @@ struct ReaderScreen: View {
                                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                                     withAnimation(.spring(duration: 0.3)) { peek = XrefPeek(tokens: t) }
                                 },
-                                onSpeaker: { w in if closePeek() { return }; model.touch(); openSpeaker(w) })
+                                onSpeaker: { w in if closePeek() { return }; model.touch(); openSpeaker(w) },
+                                onCite: { t in
+                                    // 引书的「诗云」:同一处的跨书互指,同点那几个字
+                                    model.touch()
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    withAnimation(.spring(duration: 0.3)) { peek = XrefPeek(tokens: [t]) }
+                                })
                         .id(curl)       // 换翻页方式:重建翻页控制器,停在同一页
                         .onAppear { model.relayout(size: size, fontSize: font, columns: cols, face: face) }
                         .onChange(of: size) { _, s in model.relayout(size: s, fontSize: font, columns: cols, face: face) }
@@ -130,7 +136,7 @@ struct ReaderScreen: View {
         .overlay(alignment: .bottom) {
             XrefPeekBar(book: model.book, pack: model.pack, accent: theme.accentColor, peek: $peek) { loc in
                 withAnimation(.easeOut(duration: 0.2)) { peek = nil }
-                model.follow(loc)
+                goTo(loc)
             }
         }
         .overlay { highlightCard }
@@ -207,8 +213,19 @@ struct ReaderScreen: View {
                      here: model.isEndPageSafe ? nil : StudyPack.Loc(ch: model.current.ch, seg: head?.seg ?? model.currentSeg), hereOff: head?.off ?? 0,
                      litHere: litLines) { loc, trail in
             sheet = nil
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { model.follow(loc, trail: trail) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { goTo(loc, trail: trail) }
         }
+    }
+
+    /// 跳到一处:本书的就地跳(记「回到原处」,带 trail 的顺着读);别的书的(跨书落点)打开那本书的阅读页,页脚「回到《本书》」。
+    private func goTo(_ loc: StudyPack.Loc, trail: ReaderModel.Trail? = nil) {
+        if loc.isForeign(to: model.book.id) {
+            guard let m = model.crossModel(to: loc) else { return }
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            other = OtherReader(model: m)
+            return
+        }
+        model.follow(loc.local, trail: trail)
     }
 
     /// 点了一张卡(排版里 .deskCard 的值)。周易卦里的爻题(「line|九二」)出爻位卡;其余照旧是说明卡。
@@ -419,12 +436,17 @@ struct ReaderScreen: View {
                 // 等于在「这一篇怎么走」里点第 i 步(0 起):跳到这一步的起点,带 k 的落到那几个字并闪
                 model.follow(StudyPack.Loc(ch: model.current.ch, seg: st.from, k: (st.k ?? "").isEmpty ? nil : st.k))
             }
-            else if env["DESK_XREF"] == "1", let study = StudyStore.pack(model.book.id) {
-                // 弹出当前章第一条互指的预览条(先找出发处,再找被指处)
+            else if let xv = env["DESK_XREF"], !xv.isEmpty, let study = StudyStore.pack(model.book.id) {
+                // DESK_XREF=1:弹出当前章第一条互指的预览条(先找出发处,再找被指处,再找别的书引到这里的);
+                // DESK_XREF=f3 / t3 / b3:直接弹这一条(f 出发处 · t 被指处 · b 读法包 backrefs);DESK_XREF_GO=1 再点「去那里」
                 let ch = model.current.ch
-                let f = study.xrefs.firstIndex { $0.from.ch == ch && $0.from.seg != nil }.map { "f\($0)" }
-                    ?? study.xrefs.firstIndex { $0.to.ch == ch && $0.to.seg != nil }.map { "t\($0)" }
+                let f = xv != "1" ? xv : study.xrefs.firstIndex { $0.from.ch == ch && $0.from.seg != nil }.map { "f\($0)" }
+                    ?? study.xrefs.firstIndex { $0.to.book == nil && $0.to.ch == ch && $0.to.seg != nil }.map { "t\($0)" }
+                    ?? study.backrefs.firstIndex { $0.at.ch == ch && $0.at.seg != nil }.map { "b\($0)" }
                 if let f { peek = XrefPeek(tokens: [f]) }
+                if env["DESK_XREF_GO"] == "1", let f, let o = XrefRef(f)?.peer(study)?.other {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { peek = nil; goTo(o) }
+                }
             }
             else if env["DESK_OPEN"] == "note", let n = model.chapter(model.current.ch).segs.lazy.compactMap({ $0.n?.first(where: { $0.x != nil }) ?? $0.n?.first }).first { sheet = .note(n) }
             else if env["DESK_HLTAP"] == "1", let h = HighlightStore.shared.inChapter(book: model.book.id, no: model.current.ch).first(where: \.hasNote) { sheet = .hl(h.id) }
@@ -496,7 +518,8 @@ struct ReaderScreen: View {
         let hasArt = ArtStore.shared.has(model.book, .head(model.current.ch))
         let hasPaths = !(StudyStore.pack(model.book.id)?.paths.isEmpty ?? true)
         return HStack(spacing: 10) {
-            float("chevron.left", label: "返回书桌") { dismiss() }
+            // 跨书进来的:返回键也是回原书原处(这一页叠在原书上面,收起即回)
+            float("chevron.left", label: model.crossOrigin?.label ?? "返回书桌") { dismiss() }
             Spacer()
             if hSize == .regular {
                 if hasDeep { float("book.pages", label: model.book.deepLabel) { openDeepHere() } }
@@ -608,6 +631,8 @@ struct ReaderScreen: View {
     private var footer: some View {
         let n = model.pageSize == .zero ? 1 : model.pageCount(model.current.ch)
         return HStack(spacing: 10) {
+            // 跨书进来的:「↩ 回到《大学》」一直在页脚最前面,直到点了它或退出这本书
+            if let o = model.crossOrigin { crossBack(o) }
             // 顺着读与筛读的小条同一时间只留一条:进了顺着读先收起筛读条(筛读本身不退)
             if let t = model.trail {
                 trailBar(t)
@@ -632,6 +657,25 @@ struct ReaderScreen: View {
         .frame(height: 20)      // 定高:「轻点一段看译文」只在首页出现,页脚高度一变正文区就变,会触发重排把页面弹回去
         .padding(.horizontal, 28)
         .padding(.vertical, 12)
+    }
+
+    /// 「↩ 回到《大学》」:收起这本书,回到原书原处(原书那一页一直叠在下面,没动过)。
+    private func crossBack(_ o: CrossOrigin) -> some View {
+        Button { model.touch(); dismiss() } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "arrow.uturn.backward").font(.system(size: 11, weight: .bold))
+                Text(o.label).font(.system(size: 12.5, weight: .semibold)).lineLimit(1).fixedSize()
+            }
+            .foregroundStyle(theme.accentColor)
+            .padding(.horizontal, 10).padding(.vertical, 4)
+            .background(theme.accentColor.opacity(0.12), in: Capsule())
+            .overlay(Capsule().stroke(theme.accentColor.opacity(0.3), lineWidth: 0.5))
+            .padding(.vertical, 8).contentShape(Rectangle())     // 页脚只有 20 点高:点按区往上下多放
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(o.label)
+        .accessibilityHint("回到原书读到的那一页")
+        .transition(.opacity)
     }
 
     /// 顺着读:「问仁 · 3 / 7　上一处　下一处　×」。放在页脚这一行里(换下章名),页脚定高、在正文区之外,不挡字,也不触发重排。
@@ -712,7 +756,7 @@ struct ReaderScreen: View {
                     .transition(reduceMotion ? .opacity : .asymmetric(insertion: .scale(scale: 2.2).combined(with: .opacity), removal: .opacity))   // 减弱动态效果:不盖印,只淡入
             }
             Spacer()
-            if !model.showTranslation && model.current.page == 0 && !model.isEndPageSafe && model.learnedFlash != model.current.ch {
+            if !model.showTranslation && model.current.page == 0 && !model.isEndPageSafe && model.learnedFlash != model.current.ch && model.crossOrigin == nil {   // 跨书进来的页脚让给「回到《…》」
                 Label("轻点一段看译文", systemImage: "hand.tap").font(.system(size: 12)).foregroundStyle(Ink.faint)
                 Spacer()
             }

@@ -260,10 +260,11 @@ enum QuizMaker {
         for ch in chs {
             guard let c = pack.chapter(ch) else { continue }
             for (seg, m) in study.marks(ch: ch).sorted(by: { $0.key < $1.key }) {
-                let ws = Set(m.says.map(\.who))
+                let says = m.says.filter { study.speaker($0.who)?.isBook != true }     // 引书(诗云、书曰)不算开口的人
+                let ws = Set(says.map(\.who))
                 guard ws.count == 1, let who = ws.first, let sp = study.speaker(who), let o = c.segs[safe: seg]?.o else { continue }
                 let aliases = sp.set.flatMap { study.set($0)?.aliases } ?? []
-                let masked = maskSpeaker(o, says: m.says, name: sp.name, short: sp.short, aliases: aliases)
+                let masked = maskSpeaker(o, says: says, name: sp.name, short: sp.short, aliases: aliases)
                 guard !masked.contains(sp.name), masked != o else { dropped += 1; continue }
                 let pool = Array(top.filter { $0 != sp.name }.prefix(10)).shuffled(using: &rng) + top.filter { $0 != sp.name }.dropFirst(10)
                 guard let chs = choices(QuizChoice(text: sp.name), from: pool.map { QuizChoice(text: $0) }, rng: &rng) else { dropped += 1; continue }

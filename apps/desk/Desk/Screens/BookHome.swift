@@ -460,6 +460,11 @@ struct BookHomeScreen: View {
 
     /// 从汇读表单点了一处:叠开阅读页落到那里(带顺着读)。
     private func read(_ loc: StudyPack.Loc, trail: ReaderModel.Trail?) {
+        // 跨书落点:叠开那本书的阅读页(页脚「回到《本书》」收起即回这里);那本书不在本机就不动
+        if loc.isForeign(to: book.id), let pack, let m = ReaderModel(book: book, pack: pack, start: nil).crossModel(to: loc) {
+            reading = OtherReader(model: m); return
+        }
+        let loc = loc.local
         guard let pack, pack.chapters.indices.contains(loc.ch - 1) else { return }
         let m = ReaderModel(book: book, pack: pack, start: ReadPos(ch: loc.ch, seg: loc.seg ?? 0, at: Date()))
         m.initialSpot = m.spot(loc)

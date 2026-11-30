@@ -1,12 +1,30 @@
 import SwiftUI
 
-/// 互指记号(.deskXref 的一项):「f3」第 3 条互指的出发处,「t3」被指处。
+/// 互指记号(.deskXref 的一项):「f3」第 3 条互指的出发处,「t3」被指处,「b3」读法包 backrefs 第 3 条(别的书引到这里)。
 struct XrefRef: Hashable {
+    enum End: Character { case from = "f", to = "t", back = "b" }
     var i: Int
-    var reverse: Bool      // true = 点的是被指处,要去的是出发处(「谁说到过这里」)
+    var end: End
+    var reverse: Bool { end != .from }     // true = 点的是被指处,要去的是出发处(「谁说到过这里」)
     init?(_ tok: String) {
-        guard let c = tok.first, c == "f" || c == "t", let n = Int(tok.dropFirst()) else { return nil }
-        i = n; reverse = c == "t"
+        guard let c = tok.first, let e = End(rawValue: c), let n = Int(tok.dropFirst()) else { return nil }
+        i = n; end = e
+    }
+    var token: String { String(end.rawValue) + String(i) }
+
+    /// 从点的这一头看过去:关系、对方那一处(可能在别的书,带 book)、附注。记号对不上返回 nil。
+    struct Peer: Equatable { var kind: String; var reverse: Bool; var other: StudyPack.Loc; var note: String? }
+    func peer(_ s: StudyPack) -> Peer? {
+        switch end {
+        case .from, .to:
+            guard s.xrefs.indices.contains(i) else { return nil }
+            let x = s.xrefs[i]
+            return Peer(kind: x.kind, reverse: reverse, other: reverse ? x.from : x.to, note: x.note)
+        case .back:
+            guard s.backrefs.indices.contains(i) else { return nil }
+            let b = s.backrefs[i]
+            return Peer(kind: b.kind ?? "quote", reverse: true, other: b.from, note: b.note)
+        }
     }
 
     /// 这一处与对方的关系,从点的这一头看过去。
@@ -33,22 +51,27 @@ struct XrefPeekBar: View {
     let pack: BookPack
     let accent: Color
     @Binding var peek: XrefPeek?
+    /// 去对方那一处(带 book 的是别的书,由调用处打开那本书)。
     var go: (StudyPack.Loc) -> Void
     @Environment(\.colorScheme) private var scheme
+    private var library: Library { .shared }
 
     var body: some View {
         if let p = peek, let study = StudyStore.pack(book.id) {
-            let refs = p.tokens.compactMap(XrefRef.init).filter { study.xrefs.indices.contains($0.i) }
+            let refs = p.tokens.compactMap(XrefRef.init).compactMap { r in r.peer(study).map { (r, $0) } }
             if refs.indices.contains(p.index) {
-                let r = refs[p.index]
-                let x = study.xrefs[r.i]
-                let other = r.reverse ? x.from : x.to
-                let o = StudyPlace.text(pack, other)
+                let x = refs[p.index].1
+                let other = x.other
+                let foreign = other.isForeign(to: book.id)
+                // 别的书:读 library.downloading 让「添到书桌」下完时这张条跟着刷新
+                let _ = library.downloading.count
+                let local = !foreign || CrossBook.isLocal(other.book ?? "")
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 8) {
-                        Text(XrefRef.kindLabel(x.kind, reverse: r.reverse)).font(.system(size: 12, weight: .semibold)).kerning(1.5)
+                        Text(XrefRef.kindLabel(x.kind, reverse: x.reverse)).font(.system(size: 12, weight: .semibold)).kerning(1.5)
                             .foregroundStyle(accent)
-                        Text(StudyPlace.name(book, pack, ch: other.ch)).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
+                        Text(foreign ? CrossBook.shortPlace(other) : StudyPlace.name(book, pack, ch: other.ch))
+                            .font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
                         Spacer(minLength: 4)
                         if refs.count > 1 {
                             Button { step(-1, refs.count) } label: { Image(systemName: "chevron.left").frame(width: 30, height: 30) }
@@ -64,25 +87,39 @@ struct XrefPeekBar: View {
                         .accessibilityLabel("收起")
                     }
                     .font(.system(size: 13, weight: .semibold)).tint(accent)
-                    Text(StudyPlace.excerpt(o, k: other.k, accent: accent, size: 17))
-                        .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text).lineLimit(3)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    if foreign && local {
+                        // 跨书:原文上面一行小字写书名与章题(诗经取落点往前最近的诗题)
+                        Text(CrossBook.line(other)).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
+                            .padding(.bottom, -4)
+                    }
+                    if local {
+                        Text(StudyPlace.excerpt(StudyPlace.text(pack, other), k: other.k, accent: accent, size: 17))
+                            .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text).lineLimit(3)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } else {
+                        Text("这本书还不在书桌上,添上就能看到原文。").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                     HStack(alignment: .bottom, spacing: 12) {
                         if let n = x.note, !n.isEmpty {
                             Text(n).font(.system(size: 13)).foregroundStyle(Ink.soft).lineLimit(2)
                         }
                         Spacer(minLength: 0)
-                        Button { go(other) } label: {
-                            HStack(spacing: 4) {
-                                Text("去那里").font(.system(size: 14, weight: .semibold))
-                                Image(systemName: "arrow.right").font(.system(size: 12, weight: .bold))
+                        if local {
+                            Button { go(other) } label: {
+                                HStack(spacing: 4) {
+                                    Text("去那里").font(.system(size: 14, weight: .semibold))
+                                    Image(systemName: "arrow.right").font(.system(size: 12, weight: .bold))
+                                }
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 14).padding(.vertical, 8)
+                                .background(accent, in: Capsule())
                             }
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 14).padding(.vertical, 8)
-                            .background(accent, in: Capsule())
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("去那里:" + (foreign ? CrossBook.line(other) : StudyPlace.name(book, pack, ch: other.ch)))
+                        } else if let id = other.book, let b = CrossBook.info(id) {
+                            addButton(b)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("去那里:" + StudyPlace.name(book, pack, ch: other.ch))
                     }
                 }
                 .padding(16)
@@ -103,6 +140,24 @@ struct XrefPeekBar: View {
                 .id(p.tokens.joined())
             }
         }
+    }
+
+    /// 「添到书桌」:走书桌现成的加书(Library.add:下内容包、放上书桌、顺带拉白话与读法包)。下完这张条换成有原文的样子。
+    @ViewBuilder private func addButton(_ b: BookInfo) -> some View {
+        let busy = library.downloading.contains(b.id)
+        let failed = library.failed.contains(b.id)
+        Button { Task { await library.add(b) } } label: {
+            HStack(spacing: 6) {
+                if busy { ProgressView().controlSize(.small).tint(.white) } else { Image(systemName: "plus").font(.system(size: 12, weight: .bold)) }
+                Text(busy ? "正在添" : failed ? "没下下来 · 重试" : "添到书桌").font(.system(size: 14, weight: .semibold))
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 14).padding(.vertical, 8)
+            .background(accent, in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .disabled(busy)
+        .accessibilityLabel(busy ? "正在添《\(b.title)》" : failed ? "《\(b.title)》没下下来,重试" : "把《\(b.title)》添到书桌")
     }
 
     private func step(_ d: Int, _ n: Int) {

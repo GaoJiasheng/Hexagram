@@ -149,6 +149,12 @@ extension TextPageController {
                         out.append(UIAccessibilityCustomAction(name: "又见:\(name)") { [weak self] _ in self?.onXref?([x]); return true })
                     }
                 }
+                // 引书:有同一处跨书互指的「引《诗》:看出处」,没有的不给动作
+                if let v = attrs[.deskCite] as? String, let c = layout.cite(atCharacter: r.location + tv.offset), let t = c.token, !seenX.contains("cite:" + v) {
+                    seenX.insert("cite:" + v)
+                    let name = study?.speaker(c.who)?.name ?? c.who
+                    out.append(UIAccessibilityCustomAction(name: "引《\(name)》:看出处") { [weak self] _ in self?.onCite?(t); return true })
+                }
                 // 说话人:有汇读的「某某的话:汇读」,只有人物卡的「某某:人物卡」(同 P7 入口的命名)
                 if let w = attrs[.deskSpeaker] as? String, !seenWho.contains(w), let sp = study?.speaker(w) {
                     seenWho.insert(w)

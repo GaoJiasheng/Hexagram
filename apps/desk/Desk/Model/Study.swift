@@ -6,12 +6,20 @@ import Foundation
 /// 周易第一期的 wenyan(文言分节)、gua(各卦提要)两个字段保留。
 struct StudyPack: Decodable {
     /// 落点:章号(内容包 chapters[].no,1 起)、段下标(segs 下标,0 起;nil = 整章)、该段原文的精确子串(nil = 整段)。
+    /// book:跨书落点(规格 §5.1 K)——书桌的书 id;nil = 本书。解包时与本书同 id 的已归一成 nil(见 StudyPack.init)。
     struct Loc: Codable, Hashable {
         var ch: Int
         var seg: Int?
         var k: String?
-        /// 这个落点盖不盖得住某一段(只到章的落点盖住整章)。
-        func covers(ch c: Int, seg s: Int) -> Bool { ch == c && (seg == nil || seg == s) }
+        var book: String? = nil
+        /// 这个落点盖不盖得住本书的某一段(只到章的落点盖住整章;别的书的落点一律不盖)。
+        func covers(ch c: Int, seg s: Int) -> Bool { book == nil && ch == c && (seg == nil || seg == s) }
+        /// 指到别的书(相对正读的这本 own)。
+        func isForeign(to own: String) -> Bool { book != nil && book != own }
+        /// 去掉 book(落到那本书自己的坐标里用)。
+        var local: Loc { Loc(ch: ch, seg: seg, k: k) }
+        /// 与本书同 id 的 book 归一成 nil。
+        func normalized(_ own: String) -> Loc { book == own ? local : self }
     }
 
     enum LayerStyle: String { case flush, flushBold = "flush-bold", indent, rule, quiet }
@@ -208,8 +216,16 @@ struct StudyPack: Decodable {
     // —— D 互指 ——
     struct Xref: Decodable, Hashable {
         var from: Loc
-        var to: Loc
+        var to: Loc           // 可带 book:跨书互指(K)
         var kind: String      // quote 引用 · echo 重出 · gloss 解说 · sequel 接着讲
+        var note: String?
+    }
+    /// 被别的书引的这一处(构建时机算,读法包可选键 `backrefs`):at 本书落点,from 引它的那一处(带 book)。
+    /// kind 缺省当 quote(反向念「被引于」)。
+    struct Backref: Decodable, Hashable {
+        var at: Loc
+        var from: Loc
+        var kind: String?
         var note: String?
     }
 
@@ -225,7 +241,13 @@ struct StudyPack: Decodable {
     }
 
     // —— F 说话人 ——
-    struct Speaker: Decodable, Hashable { var name: String; var short: String?; var set: String?; var card: String? }
+    /// kind == "book":说话人是一部书(引《诗》《书》,规格 §5.1「小扩展」F):另一种淡色、不进「只看一个人」,点了走同一处的跨书互指。
+    struct Speaker: Decodable, Hashable {
+        var name: String; var short: String?; var set: String?; var card: String?
+        var kind: String? = nil
+        var book: String? = nil
+        var isBook: Bool { kind == "book" }
+    }
 
     // —— G 背与测 ——
     struct Recite: Decodable, Hashable {
@@ -294,6 +316,7 @@ struct StudyPack: Decodable {
     var outline: Outline?
     var indexes: [Index]      // 第二目录
     var xrefs: [Xref]
+    var backrefs: [Backref]   // 被别的书引的各处(机算;老包没有)
     var sets: [String: StudySet]
     var speakers: [String: Speaker]
     var recite: [Recite]
@@ -318,7 +341,8 @@ struct StudyPack: Decodable {
         cards = (try? c.decode([String: Card].self, forKey: .cards)) ?? [:]
         outline = try? c.decode(Outline.self, forKey: .outline)
         indexes = (try? c.decode([Lenient<Index>].self, forKey: .indexes))?.compactMap(\.value) ?? []
-        xrefs = (try? c.decode([Xref].self, forKey: .xrefs)) ?? []
+        xrefs = (try? c.decode([Lenient<Xref>].self, forKey: .xrefs))?.compactMap(\.value) ?? []
+        backrefs = (try? c.decode([Lenient<Backref>].self, forKey: .backrefs))?.compactMap(\.value) ?? []
         sets = (try? c.decode([String: StudySet].self, forKey: .sets)) ?? [:]
         speakers = (try? c.decode([String: Speaker].self, forKey: .speakers)) ?? [:]
         recite = (try? c.decode([Recite].self, forKey: .recite)) ?? []
@@ -329,8 +353,13 @@ struct StudyPack: Decodable {
         wenyan = try? c.decode([String: Wenyan].self, forKey: .wenyan)
         gua = try? c.decode([String: GuaInfo].self, forKey: .gua)
         sections = Self.pairSections(marks)
+        // 跨书落点里写的就是本书的,当本书的落点(covers / 反向记号都按本书算)
+        let own = book
+        xrefs = xrefs.map { Xref(from: $0.from.local, to: $0.to.normalized(own), kind: $0.kind, note: $0.note) }    // from 不许带 book(闸也挡)
+        backrefs = backrefs.compactMap { b in b.from.isForeign(to: own) ? Backref(at: b.at.local, from: b.from, kind: b.kind, note: b.note) : nil }
+        for (k, st) in sets { var st = st; st.items = st.items.map { var i = $0; i.at = i.at.normalized(own); return i }; sets[k] = st }
     }
-    private enum K: String, CodingKey { case book, v, layers, marks, cards, outline, indexes, xrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua }
+    private enum K: String, CodingKey { case book, v, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -398,8 +427,24 @@ struct StudyPack: Decodable {
 
     /// 从这一段出发的互指(这一段里有字句说的是别处)。
     func xrefs(from ch: Int, seg: Int) -> [Xref] { xrefs.filter { $0.from.covers(ch: ch, seg: seg) } }
-    /// 指到这一段的互指(反向记号:谁引过这一段)。
+    /// 指到这一段的互指(反向记号:谁引过这一段)。只认本书内的;别的书引它的见 backrefs(at:seg:)。
     func xrefs(to ch: Int, seg: Int) -> [Xref] { xrefs.filter { $0.to.covers(ch: ch, seg: seg) } }
+    /// 别的书引到这一段的(读法包 backrefs)。
+    func backrefs(at ch: Int, seg: Int) -> [Backref] { backrefs.filter { $0.at.covers(ch: ch, seg: seg) } }
+
+    /// 引书说话人点了去哪:同一段里从这几个字出发的跨书互指(k 相交的优先;没有相交的,取这几个字之后、本段下一处开口之前起头的第一条)。
+    /// sayRange / 各 k 的位置都是该段原文里的 utf16 区间。找不到返回 nil(只着色,点了不响应)。
+    func citeXref(ch: Int, seg: Int, text o: String, sayRange r: NSRange, nextSay: Int?) -> Int? {
+        let ns = o as NSString
+        let cands: [(i: Int, r: NSRange)] = xrefs.enumerated().compactMap { i, x in
+            guard x.to.book != nil, x.from.covers(ch: ch, seg: seg), let k = x.from.k, !k.isEmpty else { return nil }
+            let kr = ns.range(of: k)
+            return kr.location == NSNotFound ? nil : (i, kr)
+        }
+        if let hit = cands.first(where: { NSIntersectionRange($0.r, r).length > 0 }) { return hit.i }
+        let limit = nextSay ?? ns.length
+        return cands.filter { $0.r.location >= NSMaxRange(r) && $0.r.location < limit }.min { $0.r.location < $1.r.location }?.i
+    }
 
     /// 盖住这一段的节,外层在前、最里层在后。
     func sections(at ch: Int, seg: Int) -> [Section] {
@@ -520,8 +565,10 @@ enum StudyStore {
     static func pack(_ book: String) -> StudyPack? {
         if let c = cache[book] { return c }
         #if DEBUG
-        // 调试入口:DESK_STUDY=<路径> 读这份读法包(只顶替 book 与它相同的那本书),试读法包而不进仓库
-        if let f = ProcessInfo.processInfo.environment["DESK_STUDY"], let p = decode(try? Data(contentsOf: URL(fileURLWithPath: f)), book) {
+        // 调试入口:DESK_STUDY=<路径> 读这份读法包(只顶替 book 与它相同的那本书),试读法包而不进仓库;
+        // 要同时顶替几本:DESK_STUDY=<书id>=<路径>;<书id>=<路径>
+        if let v = ProcessInfo.processInfo.environment["DESK_STUDY"], let f = debugStudyPath(v, book),
+           let p = decode(try? Data(contentsOf: URL(fileURLWithPath: f)), book) {
             cache[book] = p
             return p
         }
@@ -529,6 +576,18 @@ enum StudyStore {
         let p = decode(try? Data(contentsOf: local(book)), book) ?? bundled(book)
         cache[book] = p
         return p
+    }
+
+    /// DESK_STUDY 的值里给这本书的路径:老写法(只一个路径)对哪本书都返回它(解包时 book 不同的自然不用);
+    /// 新写法「id=路径;id=路径」只返回这本书的。路径是绝对路径(以 / 起),id 里不会有 /,据此分辨两种写法。
+    nonisolated static func debugStudyPath(_ v: String, _ book: String) -> String? {
+        let parts = v.split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        guard parts.contains(where: { !$0.hasPrefix("/") }) else { return parts.first }
+        for p in parts {
+            guard let eq = p.firstIndex(of: "="), !p[..<eq].contains("/") else { continue }
+            if p[..<eq] == book { return String(p[p.index(after: eq)...]) }
+        }
+        return nil
     }
 
     private static func bundled(_ book: String) -> StudyPack? {
@@ -627,7 +686,7 @@ struct PathPlan: Equatable {
 extension StudyPack {
     /// 「只看一个人」的动态路径:键 `speaker:<who>`。
     func speakerPath(_ who: String) -> ReadPath? {
-        guard let sp = speakers[who] else { return nil }
+        guard let sp = speakers[who], !sp.isBook else { return nil }      // 引书不进「只看一个人」
         return ReadPath(key: "speaker:" + who, title: "只看" + sp.name, note: nil, rule: nil, layer: nil, speaker: who, set: nil, items: nil)
     }
     /// 按键取读法:数据里的 paths,或 `speaker:<who>`。
@@ -642,7 +701,7 @@ extension StudyPack {
             for s in m.says { says[s.who, default: 0] += 1 }
             for w in Set(m.says.map(\.who)) { segs[w, default: 0] += 1 }
         } }
-        return says.compactMap { k, n in speakers[k].map { (k, $0, n, segs[k] ?? 0) } }
+        return says.compactMap { k, n in speakers[k].flatMap { $0.isBook ? nil : (k, $0, n, segs[k] ?? 0) } }
             .sorted { ($1.says, $0.key) < ($0.says, $1.key) }
     }
 
@@ -658,7 +717,7 @@ extension StudyPack {
             if case .segs(var s) = out[ch] { s.insert(seg); out[ch] = .segs(s) } else { out[ch] = .segs([seg]) }
         }
         if let items = p.items, !items.isEmpty {
-            for l in items { add(l.ch, l.seg) }
+            for l in items where l.book == nil { add(l.ch, l.seg) }
         } else if p.ruleKind == .story {
             for s in sections where s.key.hasPrefix("story:") {
                 for ch in s.from.ch...max(s.from.ch, s.to.ch) where (1...max(n, 1)).contains(ch) {
@@ -680,7 +739,7 @@ extension StudyPack {
                 for (sk, m) in ss where m.says.contains(where: { $0.who == w }) { if let i = Int(sk) { add(ch, i) } }
             }
         } else if let k = p.set, let st = sets[k] {
-            for it in st.items { add(it.at.ch, it.at.seg) }
+            for it in st.items where it.at.book == nil { add(it.at.ch, it.at.seg) }
         }
         return PathPlan(key: p.key, title: p.title, note: p.note, chapters: out)
     }

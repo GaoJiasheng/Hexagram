@@ -77,6 +77,7 @@ enum StudyPlace {
 
     /// 一处原文(落点所在段)。
     @MainActor static func text(_ pack: BookPack?, _ l: StudyPack.Loc) -> String {
+        if let id = l.book, id != pack?.id { return CrossBook.text(l) ?? "" }     // 跨书落点:那本书在本机才有原文
         guard let pack, pack.chapters.indices.contains(l.ch - 1) else { return "" }
         return pack.chapters[l.ch - 1].text(seg: l.seg ?? 0, layer: "o") ?? ""
     }
@@ -85,8 +86,13 @@ enum StudyPlace {
 extension StudyPack {
     /// 一组汇读的条目,按章、段排(数据里是按「问」的先后写的,读的时候按书的次序走)。
     func orderedItems(_ key: String) -> [SetItem] {
+        // 本书各处在前,跨书的(at 带 book)在后、按书聚在一起
         (sets[key]?.items ?? []).enumerated()
-            .sorted { ($0.element.at.ch, $0.element.at.seg ?? -1, $0.offset) < ($1.element.at.ch, $1.element.at.seg ?? -1, $1.offset) }
+            .sorted { a, b in
+                let ba = a.element.at.book ?? "", bb = b.element.at.book ?? ""
+                if ba != bb { return ba.isEmpty || (!bb.isEmpty && ba < bb) }
+                return (a.element.at.ch, a.element.at.seg ?? -1, a.offset) < (b.element.at.ch, b.element.at.seg ?? -1, b.offset)
+            }
             .map(\.element)
     }
 
@@ -103,8 +109,11 @@ extension StudyPack {
     /// 某组汇读的「顺着读」,从第 index 条起。
     func trail(_ key: String, index: Int) -> ReaderModel.Trail? {
         guard let s = sets[key] else { return nil }
-        let locs = orderedItems(key).map(\.at)
-        guard locs.indices.contains(index) else { return nil }
+        let all = orderedItems(key).map(\.at)
+        guard all.indices.contains(index) else { return nil }
+        // 跨书的一处不进顺着读(点它是去那本书):给只含它自己的一条,调用处按 book 改走跨书
+        if all[index].book != nil { return ReaderModel.Trail(name: s.name, locs: [all[index]], index: 0) }
+        let locs = all.filter { $0.book == nil }
         return ReaderModel.Trail(name: s.name, locs: locs, index: index)
     }
 }
@@ -175,7 +184,7 @@ struct StudyBrowser: View {
                 case .set(let k):
                     StudySetPage(book: book, pack: pack, study: study, key: k, accent: accent,
                                  openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
-                                 jump: { i in if let t = study.trail(k, index: i) { onJump(t.locs[i], t) } })
+                                 jump: { i in if let t = study.trail(k, index: i) { onJump(t.locs[t.index], t) } })
                 case .index(let k):
                     StudyIndexPage(book: book, pack: pack, study: study, key: k, accent: accent,
                                    openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) }, openSet: { push(.set($0)) },
@@ -391,20 +400,22 @@ struct StudySetPage: View {
     var body: some View {
         let items = study.orderedItems(key)
         // 按章分组;条目下标是排好序后的下标(顺着读也按它走)
-        let groups: [(ch: Int, rows: [(i: Int, item: StudyPack.SetItem)])] = items.enumerated().reduce(into: []) { acc, e in
-            if acc.last?.ch == e.element.at.ch { acc[acc.count - 1].rows.append((e.offset, e.element)) }
-            else { acc.append((e.element.at.ch, [(e.offset, e.element)])) }
+        // 跨书的条目(at 带 book)排在本书各处之后,按书、章分组
+        let groups: [(ch: Int, book: String?, rows: [(i: Int, item: StudyPack.SetItem)])] = items.enumerated().reduce(into: []) { acc, e in
+            if let l = acc.last, l.ch == e.element.at.ch, l.book == e.element.at.book { acc[acc.count - 1].rows.append((e.offset, e.element)) }
+            else { acc.append((e.element.at.ch, e.element.at.book, [(e.offset, e.element)])) }
         }
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 header(items.count)
                     .padding(.bottom, 10)
-                ForEach(groups, id: \.ch) { g in
+                ForEach(groups, id: \.rows.first?.i) { g in
                     Section {
                         ForEach(g.rows, id: \.i) { r in row(r.i, r.item, place: g.ch) }
                     } header: {
                         HStack(spacing: 8) {
-                            Text(pack.map { StudyPlace.name(book, $0, ch: g.ch) } ?? "第 \(g.ch) \(book.unit)")
+                            Text(g.book.map { CrossBook.bookTitle($0) + (CrossBook.place(StudyPack.Loc(ch: g.ch, book: $0)).map { " · " + $0 } ?? "") }
+                                 ?? pack.map { StudyPlace.name(book, $0, ch: g.ch) } ?? "第 \(g.ch) \(book.unit)")
                                 .font(.system(size: 12.5, weight: .semibold)).kerning(1).foregroundStyle(accent)
                             Rectangle().fill(Ink.line).frame(height: 0.5)
                         }
@@ -468,7 +479,7 @@ struct StudySetPage: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel([pack.map { StudyPlace.name(book, $0, ch: ch) }, item.note, o.count > 60 ? String(o.prefix(60)) : o].compactMap { $0 }.joined(separator: ","))
+        .accessibilityLabel([item.at.book.map { _ in CrossBook.line(item.at) } ?? pack.map { StudyPlace.name(book, $0, ch: ch) }, item.note, o.count > 60 ? String(o.prefix(60)) : o].compactMap { $0 }.joined(separator: ","))
         .accessibilityHint("跳到这一处")
         .accessibilityAddTraits(.isButton)
     }
@@ -529,8 +540,8 @@ struct StudyIndexPage: View {
 
     /// 从第 i 条起顺着读:只串有落点的条目(筛过的话只串筛出来的)。
     private func trailFor(_ shown: [StudyPack.IndexItem], _ ix: StudyPack.Index, at i: Int) -> ReaderModel.Trail? {
-        guard shown[i].at != nil else { return nil }
-        let withAt = shown.enumerated().filter { $0.element.at != nil }
+        guard let at = shown[i].at, at.book == nil else { return nil }       // 跨书的一处不进顺着读
+        let withAt = shown.enumerated().filter { $0.element.at != nil && $0.element.at?.book == nil }
         guard let pos = withAt.firstIndex(where: { $0.offset == i }) else { return nil }
         let name = tag.flatMap { study.set($0)?.name }.map { ix.title + " · " + $0 } ?? ix.title
         return ReaderModel.Trail(name: name, locs: withAt.compactMap(\.element.at), index: pos)

@@ -1,0 +1,36 @@
+{
+ "book": "shijing",
+ "v": 1,
+ "backrefs": [
+  {
+   "at": {
+    "ch": 5,
+    "seg": 1,
+    "k": "如切如磋，如琢如磨"
+   },
+   "from": {
+    "book": "lunyu",
+    "ch": 1,
+    "seg": 14,
+    "k": "如切如磋，如琢如磨"
+   },
+   "kind": "quote",
+   "note": "子贡引以论学"
+  },
+  {
+   "at": {
+    "ch": 29,
+    "seg": 12,
+    "k": "思无邪"
+   },
+   "from": {
+    "book": "lunyu",
+    "ch": 2,
+    "seg": 1,
+    "k": "思无邪"
+   },
+   "kind": "quote",
+   "note": "孔子以一言蔽诗三百"
+  }
+ ]
+}

@@ -41,7 +41,7 @@ enum GuaPlace {
     static func saying(_ study: StudyPack, _ pack: BookPack?, gua n: Int, slug: String) -> StudyPack.Loc? {
         guard let pack else { return nil }
         let chs = Set(pack.chapters.filter { $0.src.slug == slug }.map(\.no))
-        return study.xrefs.first { $0.to.ch == n && chs.contains($0.from.ch) && $0.from.k != nil }?.from
+        return study.xrefs.first { $0.to.book == nil && $0.to.ch == n && chs.contains($0.from.ch) && $0.from.k != nil }?.from
     }
 }
 
