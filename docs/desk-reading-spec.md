@@ -561,6 +561,36 @@
 - **规则引擎**:从站内 `src/features/mingli/` 的引擎移植到 App(十神、藏干、旺相休囚、十二长生、合冲刑害、纳音、节气月令),与站内用同一批夹具对拍,办法同周易的综错互。各家说法不一之处(阴干的长生顺逆、子时换日)引擎给开关,卡上并陈,不拍板。
 - **闸**:概念的 `needs` 无环、都指得到;一切落点回查;`origin` 的引文回查导读;`calc` 逐条过引擎;我方文字里不许出现断语词(「主富贵」「必凶」「此命如何」一类,粗筛)——原典的断语照录在原文里,我方只讲「书里怎么判、依据是什么」。
 
+### 6.4b 组包的格式(真源 `scripts/authored/desk-base/<组>.json`;闸 `scripts/desk/check-desk-base.mjs`)
+
+```jsonc
+{
+  "group": "mingli", "v": 1, "books": ["yuanhai", "zhenquan", "…"],     // 这一组在书桌里的书 id
+  "concepts": {
+    "shangguan": {
+      "name": "伤官", "aliases": ["伤"], "tier": "concept",              // tier:basic 底座 · concept 概念
+      "brief": "一句话(≤ 60 字)", "body": ["展开两三段(每段 ≤ 160 字)"],
+      "needs": ["shishen", "rizhu"],                                     // 前置:先懂哪几个(概念 id;全表无环)
+      "rules": [ { "note": "书里怎么判(≤ 40 字)", "at": {"book": "zhenquan", "ch": 9, "seg": 2, "k": "…"} } ],
+      "eg":    { "at": {"book": "ditiansui", "ch": 12, "seg": 7}, "note": "这个例看什么(≤ 40 字)" },   // 一个命例 / 一句例句
+      "cites": [ { "at": {"book": "lixuzhong", "ch": 1, "seg": 3, "k": "…"}, "note": "≤ 40 字" } ],   // 书证:按成书先后排,跨书
+      "schools": [ { "name": "子平真诠", "note": "这一家怎么讲(≤ 60 字)", "at": {…} } ],              // 各家;只有确有分歧时写
+      "origin": { "text": "来历(≤ 160 字)", "quotes": ["站内导读 / 人物志里的原话,闸核子串"], "at": {…可省} },
+      "calc": [ "shishen(甲,庚)=七杀" ],                                  // 可算的断言,闸用站内引擎逐条验(语法见闸)
+      "widget": "shishen"                                                // 只有 basic 可带:用哪种小表
+    }
+  },
+  "allusions": {                                                         // 出典层(诗词曲、古文等组)
+    "a12": { "name": "庄周梦蝶", "from": "《庄子 · 齐物论》", "at": {"book": "zhuangzi", "ch": 2, "seg": 30, "k": "…"},  // 出处在书桌里:给落点
+             "story": ["出处不在书桌里的才写:故事两三段(每段 ≤ 160 字)"], "uses": [ {"book": "tangshi300", "ch": 1, "seg": 5, "k": "…"} ] }
+  },
+  "history": [ { "title": "从年月日到四柱", "body": ["…"], "quotes": ["站内导读原话"] } ],   // 小史、小传
+  "course":  [ { "title": "第一课 干支", "steps": [ {"concept": "tiangan"}, {"at": {"book": "yuanhai", "ch": 1, "seg": 0}} ] } ]
+}
+```
+- 落点一律带 `book`(组包不属于某一本)。闸:落点与 `k` 回查;`needs` 指得到、无环;`aliases` 不与别的概念的名字或别称撞;`origin.quotes / history.quotes` 是站内导读、人物志的子串;`calc` 过引擎;我方文字不许有断语词(命理)、功效用法词(中医)、工法词(内丹)——粗筛,终审靠人。
+- 各书的 `pillars`(四柱落点)、`needs`(每章的前置条)由脚本从组包与原文机算,进各书自己的读法包。
+
 ### 6.5 内容怎么产(Codex)
 
 1. **概念表**(机 + Codex):脚本从九本详注里统计高频词,Codex 把它们并成一百五十个上下的概念(定名、收别称、连前置),主会话审这张表——这一步最要紧,定下来才往下写。
