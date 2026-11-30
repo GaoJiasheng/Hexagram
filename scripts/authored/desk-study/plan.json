@@ -1,0 +1,28 @@
+{
+  "note": "书桌典籍全量工程的分类与进度(docs/desk-reading-design.md)。classes 是按「读法」分的类,不是门户的分组;status 手工维护,跑 node scripts/desk/reading-tracker.mjs 出跟踪表。",
+  "classes": [
+    { "key": "A", "name": "经传 · 纲目叠层", "shape": "两层文字互相解释,或一纲多目", "devices": "分层版式、说明卡、结构图当目录、书内互指、汇读", "sample": "yijing",
+      "books": ["yijing", "daxue", "zhongyong", "cantongqi"] },
+    { "key": "B", "name": "语录 · 对话", "shape": "一问一答,人是线索", "devices": "说话人、按人汇读、同题并看、说明卡", "sample": "lunyu",
+      "books": ["lunyu", "mengzi", "jinsilu", "chuanxilu", "daxuewen", "wenzi", "wuzi", "liutao", "weigongwendui", "jingangjing", "tanjing", "weimojie", "suwen", "lingshu", "nanjing"] },
+    { "key": "C", "name": "论证篇章", "shape": "一篇是一条论证链", "devices": "段旨骨架、排比成表、概念追踪、(韩非子储说 / 墨子经说)分层与互指", "sample": "sunzi",
+      "books": ["sunzi", "guiguzi", "simafa", "weiliaozi", "sanlue", "xunzi", "yanshi", "xiaojing", "hanfeizi", "shangjunshu", "shenzi", "yinwenzi", "mozi", "changduanjing", "zuowanglun", "tianyinzi"] },
+    { "key": "D", "name": "寓言 · 史事", "shape": "故事是单位,不是段", "devices": "故事卡、按故事汇读、成语出处、(战国策)地图与年代", "sample": "zhuangzi",
+      "books": ["zhuangzi", "liezi", "zhanguoce"] },
+    { "key": "E", "name": "短章 · 格言 · 诵读", "shape": "一章一个念头,靠反复读", "devices": "背诵、概念在全书的出现、版本异文、条目化", "sample": "daodejing",
+      "books": ["daodejing", "qingjingjing", "ganyingpian", "yinfujing", "dingguanjing", "huangting", "xinjing", "sishierzhang", "yijiaojing", "badaren", "amituojing", "xinxinming", "zhengdaoge", "caigentan", "weiluyehua", "xiaochuangyouji"] },
+    { "key": "F", "name": "诗词曲", "shape": "声音与复沓", "devices": "重章叠句并排、韵脚平仄、背诵、诗人 / 体裁 / 地域当目录", "sample": "shijing",
+      "books": ["shijing", "tangshi300", "songci300", "songci-buyi", "yuanqu", "wuzhenpian"] },
+    { "key": "G", "name": "条文与表", "shape": "纸面上被拆成一章章的表", "devices": "表当目录、条文编号;只排原书结构、不述功效", "sample": "shanghanlun",
+      "books": ["shanghanlun", "jinkui", "bencaojing"] },
+    { "key": "H", "name": "命理", "shape": "一套要亲手推的规则", "devices": "原生小件(排盘、藏干、格局四步)、表当目录、歌诀背诵;只排结构、不出判断", "sample": "zhenquan",
+      "books": ["zhenquan", "qiongtong", "ditiansui", "yuanhai", "sanming", "wuxingdayi", "lixuzhong", "luoluzi", "yuzhao"] },
+    { "key": "I", "name": "古文", "shape": "一篇一个作者、一种文体", "devices": "课本篇目筛读、背诵、篇章结构、出处与时代", "sample": "kewen",
+      "books": ["guwenguanzhi", "kewen"] },
+    { "key": "J", "name": "托名伪书", "shape": "要被拆穿的文本", "devices": "「它偷换了什么」;批判框注不能丢", "sample": "luozhijing",
+      "books": ["luozhijing", "rongkujian", "quanmou", "taohuishu", "zhixue"] }
+  ],
+  "status": {
+    "yijing": "第一期已做(build 8),二、三期未做"
+  }
+}
