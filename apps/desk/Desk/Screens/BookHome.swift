@@ -357,11 +357,19 @@ struct BookHomeScreen: View {
     /// 有组包的书(规格 §6.3 第 4 条):「底座」一块,排在「这本书的形」之后。
     @ViewBuilder private var baseSection: some View {
         let store = BaseStore.shared
-        if let base = store.pack(for: book.id), !base.concepts.isEmpty {
-            // 命理组的书(读法包 base == mingli、组包在本机):底座下「考一考 ›」进引擎出题的自测(规格 §6.3 第 6 条)
-            let mingli = base.group == MingliQuiz.group && StudyStore.pack(book.id)?.base == MingliQuiz.group
-            BaseShelfSection(base: base, accent: accent, open: { studyRoute = $0 },
-                             quiz: mingli ? pack.map { p in { quiz = QuizTarget(book: book, pack: p, quiz: 0, mingli: MingliQuiz.Kind.allCases) } } : nil)
+        if let base = store.pack(for: book.id) {
+            // 出典层(规格 §6.7):组包里有典故用到这本书的,出「典故 ›」一行(带这本书用到的条数)
+            let allusions = base.hasAllusions ? base.allusionCounts(in: book.id).count : 0
+            if !base.concepts.isEmpty {
+                // 命理组的书(读法包 base == mingli、组包在本机):底座下「考一考 ›」进引擎出题的自测(规格 §6.3 第 6 条)
+                let mingli = base.group == MingliQuiz.group && StudyStore.pack(book.id)?.base == MingliQuiz.group
+                BaseShelfSection(base: base, accent: accent, open: { studyRoute = $0 },
+                                 quiz: mingli ? pack.map { p in { quiz = QuizTarget(book: book, pack: p, quiz: 0, mingli: MingliQuiz.Kind.allCases) } } : nil,
+                                 allusionCount: allusions)
+            } else if allusions > 0 {
+                // 没有概念卡的组(古文、诗词曲……)不出「底座」,只出这一行
+                AllusionShelfRow(count: allusions, accent: accent) { studyRoute = .allusions }
+            }
         }
     }
 
@@ -461,11 +469,15 @@ struct BookHomeScreen: View {
             }
             // DESK_SET=<汇读键> / DESK_INDEX=<第二目录键>:直接打开汇读表单 / 第二目录
             // DESK_OPEN=concepts:打开「全部概念」(配 DESK_CONCEPT_Q=字 筛好)· DESK_OPEN=history:这门学问的来路 · DESK_CONCEPT=<id>:一张概念卡 · DESK_WIDGET=<表名>:带这张小表的卡(滚到表)
+            // DESK_OPEN=allusions:这本书用到的典故(配 DESK_ALLUSION_Q=字 筛好、DESK_ALLUSION_SORT=chapter 按篇章排)· DESK_ALLUSION=<典故 id>:一张典故卡
             .task {
                 let env = ProcessInfo.processInfo.environment
                 let widgetCard: String? = env["DESK_WIDGET"].flatMap(MingliTables.Kind.init(rawValue:)).flatMap { BaseStore.shared.pack(for: book.id)?.widgetCard($0) }
+                let opened: [String: StudyRoute] = ["concepts": .concepts, "history": .history, "allusions": .allusions]
                 var r: StudyRoute? = env["DESK_SET"].map { .set($0) } ?? env["DESK_INDEX"].map { .index($0) }
-                    ?? (env["DESK_OPEN"] == "concepts" ? .concepts : env["DESK_OPEN"] == "history" ? .history : nil) ?? env["DESK_CONCEPT"].map { .concept($0) }
+                if r == nil { r = env["DESK_OPEN"].flatMap { opened[$0] } }
+                if r == nil { r = env["DESK_CONCEPT"].map { .concept($0) } }
+                if r == nil, let a = env["DESK_ALLUSION"] { r = .allusion(a) }
                 if r == nil, let widgetCard { r = .concept(widgetCard) }
                 guard let r else { return }
                 try? await Task.sleep(nanoseconds: 900_000_000); studyRoute = r

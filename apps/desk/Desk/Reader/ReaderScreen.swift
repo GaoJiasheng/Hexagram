@@ -2,13 +2,14 @@ import SwiftUI
 
 /// 阅读页上弹出的各种面板(同一时刻只有一个)。
 enum ReaderSheet: Identifiable {
-    case note(Note), toc, marks, find(String), hl(String), editNote(String), subs(Int), card(StudyCardRef), study(StudyRoute), paths
+    /// note:注与它在哪(章、段;阅读页点出来的都有)——认它是不是某条典故的用处。
+    case note(Note, StudyPack.Loc?), toc, marks, find(String), hl(String), editNote(String), subs(Int), card(StudyCardRef), study(StudyRoute), paths
     var id: String {
         switch self {
         case .paths: return "paths"
         case .study(let r): return "study:" + r.id
         case .subs(let n): return "subs:\(n)"
-        case .note(let n): return "note:" + n.id
+        case .note(let n, let at): return "note:" + n.id + (at.map { ":\($0.ch):\($0.seg ?? -1)" } ?? "")
         case .card(let c): return "card:" + c.id
         case .toc: return "toc"
         case .marks: return "marks"
@@ -88,7 +89,7 @@ struct ReaderScreen: View {
                     let face = ReadingFont.resolve(fontRaw)
                     let curl = turnRaw == PageTurn.curl.rawValue && !reduceMotion     // 减弱动态效果:按滑动
                     PagedReader(model: model, version: model.layoutVersion, curl: curl, backdrop: curl ? { r in pageBackdrop(r) } : nil,
-                                onNote: { n in if closePeek() { return }; model.touch(); sheet = .note(n) },
+                                onNote: { n, at in if closePeek() { return }; model.touch(); sheet = .note(n, at) },
                                 onCard: { k in
                                     if closePeek() { return }
                                     model.touch()
@@ -172,9 +173,10 @@ struct ReaderScreen: View {
 
     @ViewBuilder private func sheetView(_ s: ReaderSheet) -> some View {
         switch s {
-        case .note(let n):
-            // 注的词是组包里的一个概念(名字或别称):走表单栈,顶上多一条「概念 · 伤官 ›」,点了进概念卡、能退回这条注(规格 §6.3)
-            if BaseStore.shared.pack(for: model.book.id)?.concept(named: n.k) != nil { studyBrowser(.note(n)) }
+        case .note(let n, let at):
+            // 注的词是组包里的一个概念(名字或别称):走表单栈,顶上多一条「概念 · 伤官 ›」,点了进概念卡、能退回这条注(规格 §6.3);
+            // 这一处是组包里某条典故的用处(同书同章同段、k 相合):同样走表单栈,顶上一条「典故 · 尾生抱柱 ›」(规格 §6.7)
+            if noteHasBase(n, at) { studyBrowser(.note(n, at)) }
             else { NoteSheet(note: n, accent: theme.accentColor) }     // 表单高度按内容定(此前写死 200 / 380,短注下面空一大块)
         case .card(let c):
             studyBrowser(.card(c))
@@ -234,6 +236,14 @@ struct ReaderScreen: View {
             return
         }
         model.follow(loc.local, trail: trail)
+    }
+
+    /// 这条注要不要走表单栈:注的词是组包里的概念,或这一处是组包里某条典故的用处。没有组包、组包里两样都没有的书照旧出注释气泡。
+    private func noteHasBase(_ n: Note, _ at: StudyPack.Loc?) -> Bool {
+        guard let base = BaseStore.shared.pack(for: model.book.id) else { return false }
+        if base.concept(named: n.k) != nil { return true }
+        guard base.hasAllusions, let at, let seg = at.seg else { return false }
+        return !base.allusions(book: model.book.id, ch: at.ch, seg: seg, k: n.k).isEmpty
     }
 
     /// 点了一张卡(排版里 .deskCard 的值)。周易卦里的爻题(「line|九二」)出爻位卡;其余照旧是说明卡。
@@ -409,6 +419,14 @@ struct ReaderScreen: View {
 
     #if DEBUG
     /// 调试入口:DESK_OPEN=baihua 直接打开这一章的白话深读(DESK_BLOCK=n 落到第 n 块);DESK_FIND=水 启动后直接打开查本书;DESK_MARKS=1 直接打开划线与批注;DESK_HLTAP=1 打开第一条划线的面板。
+    /// 当前章里第一处这样的注(连带它在哪一段)。
+    private func firstNote(where ok: (Note) -> Bool) -> (Note, StudyPack.Loc)? { firstNote(seg: { $0.first(where: ok) }) }
+    private func firstNote(seg pick: ([Note]) -> Note?) -> (Note, StudyPack.Loc)? {
+        let ch = model.current.ch
+        for (i, sg) in model.chapter(ch).segs.enumerated() { if let ns = sg.n, let n = pick(ns) { return (n, StudyPack.Loc(ch: ch, seg: i, k: n.k)) } }
+        return nil
+    }
+
     private func debugOpen() {
         guard !ReaderScreen.debugDone else { return }
         ReaderScreen.debugDone = true
@@ -448,7 +466,17 @@ struct ReaderScreen: View {
             // 盘里另认 DESK_PILLAR_LIT=<词> 开盘即亮、DESK_PILLAR_CELL=g1 开盘即出这一格的说明,见 PillarChartPage.debugOpen)
             else if let n = env["DESK_PILLAR"].flatMap(Int.init), let i = StudyStore.pack(model.book.id)?.casePillars(ch: model.current.ch)[safe: n] { sheet = .study(.pillar(i)) }
             else if let k = env["DESK_NOTE"], !k.isEmpty,       // 点了当前章里第一处注这个词的注(DESK_NOTE=伤官;看详注表单顶上的概念入口)
-                    let n = model.chapter(model.current.ch).segs.lazy.compactMap({ $0.n?.first(where: { $0.k == k }) }).first { sheet = .note(n) }
+                    let hit = firstNote(where: { $0.k == k }) { sheet = .note(hit.0, hit.1) }
+            // 典故卡:DESK_ALLUSION=<典故 id>(组包 allusions 的键,如 a001);这一条在当前章有用处的,「用到它的地方」标出第一处为「这里」
+            else if let a = env["DESK_ALLUSION"], !a.isEmpty {
+                let ch = model.current.ch
+                let al = BaseStore.shared.pack(for: model.book.id)?.allusions[a]
+                let u = al?.uses.first { $0.book == model.book.id && $0.ch == ch }
+                // DESK_ALLUSION_GO=1:不开卡,等于在卡上点了「原话」的「去那里」(跨书的叠开那本书,页脚「回到《本书》」)
+                if env["DESK_ALLUSION_GO"] == "1", let at = al?.at {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { goTo(at.normalized(model.book.id)) }
+                } else { sheet = .study(.allusion(a, here: u)) }
+            }
             else if env["DESK_OPEN"] == "gua" { sheet = .study(.gua(model.current.ch)) }      // 周易:卦画表单(当前卦)
             else if let k = env["DESK_SET"], !k.isEmpty { sheet = .study(.set(k)) }      // 直接打开一组汇读
             else if let k = env["DESK_INDEX"], !k.isEmpty { sheet = .study(.index(k)) }  // 直接打开第二目录
@@ -473,7 +501,7 @@ struct ReaderScreen: View {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { peek = nil; goTo(o) }
                 }
             }
-            else if env["DESK_OPEN"] == "note", let n = model.chapter(model.current.ch).segs.lazy.compactMap({ $0.n?.first(where: { $0.x != nil }) ?? $0.n?.first }).first { sheet = .note(n) }
+            else if env["DESK_OPEN"] == "note", let hit = firstNote(seg: { ns in ns.first(where: { $0.x != nil }) ?? ns.first }) { sheet = .note(hit.0, hit.1) }
             else if env["DESK_HLTAP"] == "1", let h = HighlightStore.shared.inChapter(book: model.book.id, no: model.current.ch).first(where: \.hasNote) { sheet = .hl(h.id) }
             else if let j = env["DESK_GOHL"], let k = Int(j) {      // 跳到本书第 k 条划线(测跳转与闪动)
                 let all = HighlightStore.shared.alive(book: model.book.id)

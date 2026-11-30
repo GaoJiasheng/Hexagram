@@ -13,7 +13,11 @@ enum StudyRoute: Hashable, Identifiable {
     case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int, Int? = nil), yao(Int, Int), gua(Int), dissect(Int), flaw(Int), stanza(Int, Int)
     /// 概念层(组包,规格 §6.3,见 ConceptViews.swift):note 带「概念 · 伤官 ›」入口的详注 · concept 一张概念卡 ·
     /// concepts 全部概念(可筛)· history 这门学问的来路。这几层不要求这本书有读法包里的别的东西。
-    case note(Note), concept(String), concepts, history
+    /// note 的第二个值:这条注在哪(本书的章、段,k 是注的词;从阅读页点进来才有),认它是不是某条典故的用处。
+    case note(Note, StudyPack.Loc?), concept(String), concepts, history
+    /// 出典层(组包 allusions,规格 §6.7,见 AllusionViews.swift):allusion 一张典故卡(here:从哪一处注点进来的,「用到它的地方」标「这里」)·
+    /// allusions 这本书用到的典故(可筛)。
+    case allusion(String, here: StudyPack.Loc? = nil), allusions
     /// 一张带小表的概念卡,小表带着初值、一打开滚到表(命例盘「在十神表里看」、调试开关 DESK_WIDGET;见 MingliWidgets.swift)。
     case conceptAt(String, WidgetSeed)
     /// 命例盘(规格 §6.3 第 2 条,见 PillarViews.swift):读法包 pillars 的第几处(全书下标);book:那处在别的书里(从概念卡「排成盘」过去),本书 nil。
@@ -21,7 +25,9 @@ enum StudyRoute: Hashable, Identifiable {
     var id: String {
         switch self {
         case .pillar(let i, let b): return "m:\(i)" + (b.map { ":" + $0 } ?? "")
-        case .note(let n): return "n:" + n.id
+        case .note(let n, let at): return "n:" + n.id + (at.map { ":\($0.ch):\($0.seg ?? -1)" } ?? "")
+        case .allusion(let a, let h): return "a:" + a + (h.map { ":\($0.ch):\($0.seg ?? -1)" } ?? "")
+        case .allusions: return "as"
         case .concept(let c): return "o:" + c
         case .conceptAt(let c, let w): return "o:" + c + ":" + (w.pick ?? "") + ":" + (w.other ?? "") + ":" + (w.rule.map(String.init) ?? "")
         case .concepts: return "os"
@@ -53,7 +59,7 @@ enum StudyRoute: Hashable, Identifiable {
     }
     /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
     var isCard: Bool {
-        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .conceptAt, .pillar: return true; default: return false }
+        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .conceptAt, .pillar, .allusion: return true; default: return false }
     }
 }
 
@@ -207,7 +213,7 @@ struct StudyBrowser: View {
                 r
             } else if let study {
                 switch top {
-                case .note, .concept, .conceptAt, .concepts, .history, .pillar: EmptyView()
+                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions: EmptyView()
                 case .card(let c):
                     StudyCardPage(ref: c, study: study, accent: accent, measured: $measured, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
                                   openSet: { push(.set($0)) })
@@ -246,7 +252,7 @@ struct StudyBrowser: View {
         .id(top)        // 换层时各页自己的滚动、筛选重新来
         .background(Ink.paper)
         .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent,
-                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept, .conceptAt: return 700; case .pillar: return 760; default: return 620 } }()))
+                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept, .conceptAt, .allusion: return 700; case .pillar: return 760; default: return 620 } }()))
         .presentationDragIndicator(.visible)
         .modifier(PillarSizing(on: { if case .pillar = stack.first { return true }; return false }()))
     }
@@ -256,9 +262,21 @@ struct StudyBrowser: View {
         let base = BaseStore.shared.pack(for: book.id)
         let jumpTo: (StudyPack.Loc) -> Void = { onJump($0.normalized(book.id), nil) }
         switch r {
-        case .note(let n):
+        case .note(let n, let at):
+            // 同一处既是概念又是典故:两条都出,概念在上(规格 §6.7 出典层)
+            let here = at.map { StudyPack.Loc(ch: $0.ch, seg: $0.seg, k: $0.k ?? n.k, book: book.id) }
+            let allusions: [(String, String)] = here.flatMap { h in
+                h.seg.map { seg in (base?.allusions(book: book.id, ch: h.ch, seg: seg, k: n.k) ?? []).compactMap { id in base?.allusions[id].map { (id, $0.name) } } }
+            } ?? []
             return AnyView(NoteConceptPage(note: n, concept: base?.concept(named: n.k).flatMap { id in base?.concepts[id].map { (id, $0.name) } }, accent: accent,
-                                           measured: $measured, open: { push(.concept($0)) }))
+                                           measured: $measured, open: { push(.concept($0)) },
+                                           allusions: allusions, openAllusion: { push(.allusion($0, here: here)) }))
+        case .allusion(let id, let here):
+            guard let base else { return AnyView(EmptyView()) }
+            return AnyView(AllusionCardPage(book: book, pack: pack, base: base, id: id, here: here, accent: accent, measured: $measured, jump: jumpTo))
+        case .allusions:
+            guard let base else { return AnyView(EmptyView()) }
+            return AnyView(AllusionListPage(book: book, pack: pack, base: base, accent: accent, open: { push(.allusion($0)) }))
         case .concept(let id), .conceptAt(let id, _):
             guard let base else { return AnyView(EmptyView()) }
             let seed: WidgetSeed? = { if case .conceptAt(_, let w) = r { return w }; return nil }()
@@ -284,8 +302,10 @@ struct StudyBrowser: View {
     private var backTitle: String {
         guard stack.count > 1 else { return "返回" }
         switch stack[stack.count - 2] {
-        case .note(let n): return n.k
+        case .note(let n, _): return n.k
         case .concept(let id), .conceptAt(let id, _): return BaseStore.shared.pack(for: book.id)?.concepts[id]?.name ?? "概念"
+        case .allusion(let id, _): return BaseStore.shared.pack(for: book.id)?.allusions[id]?.name ?? "典故"
+        case .allusions: return "典故"
         case .concepts: return "全部概念"
         case .history: return "这门学问的来路"
         case .pillar: return "命例盘"
@@ -293,7 +313,7 @@ struct StudyBrowser: View {
         }
         guard let study else { return "返回" }
         switch stack[stack.count - 2] {
-        case .note, .concept, .conceptAt, .concepts, .history, .pillar: return "返回"
+        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions: return "返回"
         case .card(let c): return study.card(c.key)?.name ?? "说明"
         case .set(let k): return study.set(k)?.name ?? "汇读"
         case .index(let k): return study.index(k)?.title ?? "目录"

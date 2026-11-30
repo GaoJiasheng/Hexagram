@@ -15,6 +15,8 @@ struct BasePack: Decodable {
     var concepts: [String: Concept]
     /// 这门学问的来路(小史与小传);现在的组包还没有,有了才出。
     var history: [HistoryItem]
+    /// 出典层(规格 §6.4b、§6.7):典故 id → 典故。诗词曲、古文、儒法诸组才有;没有的组是空表。
+    var allusions: [String: Allusion]
 
     /// 落点(一律带 book;用的时候按正读的书归一成本书 / 跨书)。
     typealias Loc = StudyPack.Loc
@@ -123,13 +125,19 @@ struct BasePack: Decodable {
         books = (try? c.decode([String].self, forKey: .books)) ?? []
         concepts = (try? c.decode([String: StudyPack.Lenient<Concept>].self, forKey: .concepts))?.compactMapValues(\.value) ?? [:]
         history = (try? c.decode([StudyPack.Lenient<HistoryItem>].self, forKey: .history))?.compactMap(\.value) ?? []
+        allusions = (try? c.decode([String: StudyPack.Lenient<Allusion>].self, forKey: .allusions))?.compactMapValues(\.value) ?? [:]
         index = Self.makeIndex(concepts)
+        usesIndex = Self.makeUsesIndex(allusions)
     }
-    init(group: String, concepts: [String: Concept], history: [HistoryItem] = []) {
-        self.group = group; v = 1; books = []; self.concepts = concepts; self.history = history
+    init(group: String, concepts: [String: Concept], history: [HistoryItem] = [], allusions: [String: Allusion] = [:]) {
+        self.group = group; v = 1; books = []; self.concepts = concepts; self.history = history; self.allusions = allusions
         index = Self.makeIndex(concepts)
+        usesIndex = Self.makeUsesIndex(allusions)
     }
-    private enum K: String, CodingKey { case group, v, books, concepts, history }
+    private enum K: String, CodingKey { case group, v, books, concepts, history, allusions }
+
+    /// 典故用处的反查:书 → 「章:段」→ (典故 id, 那一处的 k)。见 Allusions.swift 的 allusions(book:ch:seg:k:)。
+    private(set) var usesIndex: [String: [String: [(id: String, k: String)]]] = [:]
 
     static let supportedVersion = 1
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }

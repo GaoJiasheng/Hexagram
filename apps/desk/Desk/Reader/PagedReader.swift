@@ -15,7 +15,8 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
     private let layout: ChapterLayout
     private let pageSize: CGSize
     private var columns: [(index: Int, view: ColumnTextView, clip: ColumnClipView)] = []
-    var onNote: ((Note) -> Void)?
+    /// 点了带注的字词:注与它所在的段下标(本页这一章里的)。
+    var onNote: ((Note, Int?) -> Void)?
     /// 点了段名、爻题、篇首说明:值是说明卡的键(见 StudyCardRef)。
     var onCard: ((String) -> Void)?
     var onSeg: ((Int) -> Void)?
@@ -89,7 +90,7 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
             return
         }
         if let n = layout.note(atCharacter: ch), box.insetBy(dx: -4, dy: -6).contains(p) {
-            onNote?(n)
+            onNote?(n, layout.noteSeg(atCharacter: ch))
             return
         }
         // 互指:线画在字下沿之下,点的范围往下多放一点
@@ -305,7 +306,8 @@ struct PagedReader: UIViewControllerRepresentable {
     var curl = false
     /// 仿真翻页时每页的底子(滑动时页面透明,底子是阅读页背后那一层)。
     var backdrop: ((PageRef) -> PageBackdropSpec)?
-    let onNote: (Note) -> Void
+    /// 注与它在哪(这一页所在章、段;k 是注的词)。
+    let onNote: (Note, StudyPack.Loc?) -> Void
     var onCard: (String) -> Void = { _ in }
     let onSeg: (PageRef, Int) -> Void
     let endPage: (PageRef) -> AnyView
@@ -371,7 +373,7 @@ struct PagedReader: UIViewControllerRepresentable {
             }
             else {
                 let t = TextPageController(ref: r, layout: m.layout(r.ch), pageSize: m.pageSize)
-                t.onNote = parent.onNote
+                t.onNote = { [weak self] n, seg in self?.parent.onNote(n, seg.map { StudyPack.Loc(ch: r.ch, seg: $0, k: n.k) }) }
                 t.onCard = { [weak self] k in self?.parent.onCard(k) }
                 t.onSeg = { [weak self] s in self?.parent.onSeg(r, s) }
                 t.onHighlight = { [weak self] id in self?.parent.onHighlight(id) }

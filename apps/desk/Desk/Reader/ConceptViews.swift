@@ -4,8 +4,8 @@ import SwiftUI
 // 书首页的「底座」。数据是组包(BasePack);表单都是 StudyBrowser 里的一层,卡与卡之间一路点下去、左上「‹」退回来。
 // 我方写的固定文字只说「书里怎么说」:不出现吉凶、断语、教人套用的话。
 
-/// 一节的小标题(概念卡各节、书首页)。
-private struct ConceptHead: View {
+/// 一节的小标题(概念卡各节、典故卡各节、书首页)。
+struct ConceptHead: View {
     let text: String
     let accent: Color
     var body: some View {
@@ -41,7 +41,8 @@ struct ConceptChip: View {
 
 // MARK: 详注表单顶上的入口
 
-/// 注的词是一个概念时的详注:顶上一条「概念 · 伤官 ›」(点了进概念卡),下面照旧是这条注。
+/// 注的词是一个概念、或这一处是某条典故的用处时的详注:顶上一条「概念 · 伤官 ›」/「典故 · 尾生抱柱 ›」(点了进卡),
+/// 下面照旧是这条注。两样都是的两条都出,概念在上;一处是几条典故的用处(「苹、蘩」)各出一条。
 struct NoteConceptPage: View {
     let note: Note
     /// (概念 id, 名字);组包不在本机时 nil,只剩注。
@@ -49,28 +50,22 @@ struct NoteConceptPage: View {
     let accent: Color
     @Binding var measured: CGFloat
     var open: (String) -> Void
+    /// (典故 id, 名字):这一处用到的典故(出典层,规格 §6.7)。
+    var allusions: [(String, String)] = []
+    var openAllusion: (String) -> Void = { _ in }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                if let (id, name) = concept {
-                    Button { open(id) } label: {
-                        HStack(spacing: 8) {
-                            Text("概念").font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
-                            Text("·").foregroundStyle(Ink.faint)
-                            Text(name).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                            Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(accent)
+                if concept != nil || !allusions.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        if let (id, name) = concept {
+                            entry("概念", name, hint: "看这个词本身:前置、书里怎么判、书证") { open(id) }
                         }
-                        .padding(.horizontal, 14).padding(.vertical, 11)
-                        .background(accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
-                        .contentShape(RoundedRectangle(cornerRadius: 12))
+                        ForEach(allusions, id: \.0) { a in
+                            entry("典故", a.1, hint: "看这个典故:出处、原话或故事、还有哪里用到它") { openAllusion(a.0) }
+                        }
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("概念:" + name)
-                    .accessibilityHint("看这个词本身:前置、书里怎么判、书证")
-                    .accessibilityAddTraits(.isButton)
                 }
                 NoteContent(note: note, accent: accent)
             }
@@ -79,6 +74,28 @@ struct NoteConceptPage: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured = $0 + 12 }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+
+    /// 顶上的一条入口:「概念 · 伤官 ›」「典故 · 尾生抱柱 ›」(读屏念「概念:伤官」「典故,尾生抱柱」)。
+    private func entry(_ kind: String, _ name: String, hint: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Text(kind).font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                Text("·").foregroundStyle(Ink.faint)
+                Text(name).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(accent)
+            }
+            .padding(.horizontal, 14).padding(.vertical, 11)
+            .frame(minHeight: 44)
+            .background(accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
+            .contentShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(kind == "概念" ? "概念:" + name : kind + "\u{FF0C}" + name)
+        .accessibilityHint(hint)
+        .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -492,10 +509,12 @@ struct BaseShelfSection: View {
     var open: (StudyRoute) -> Void
     /// 「考一考 ›」(命理组,规格 §6.3 第 6 条):进引擎出题的自测。nil 不出这一行。
     var quiz: (() -> Void)? = nil
+    /// 这本书用到的典故条数(出典层,规格 §6.7);0 不出「典故 ›」那一行。
+    var allusionCount = 0
     @AppStorage private var seenRaw: String
 
-    init(base: BasePack, accent: Color, open: @escaping (StudyRoute) -> Void, quiz: (() -> Void)? = nil) {
-        self.base = base; self.accent = accent; self.open = open; self.quiz = quiz
+    init(base: BasePack, accent: Color, open: @escaping (StudyRoute) -> Void, quiz: (() -> Void)? = nil, allusionCount: Int = 0) {
+        self.base = base; self.accent = accent; self.open = open; self.quiz = quiz; self.allusionCount = allusionCount
         _seenRaw = AppStorage(wrappedValue: "", ConceptSeen.key(base.group))
     }
 
@@ -536,6 +555,9 @@ struct BaseShelfSection: View {
             row("全部概念", sub: "\(base.concepts.count) 张\u{FF0C}按名字与别称筛", icon: "list.bullet.rectangle") { open(.concepts) }
             if !base.history.isEmpty {
                 row("这门学问的来路", sub: "\(base.history.count) 节", icon: "point.topleft.down.to.point.bottomright.curvepath") { open(.history) }
+            }
+            if allusionCount > 0 {
+                row("典故", sub: "这本书用到 \(allusionCount) 个", icon: "text.quote") { open(.allusions) }
             }
             if let quiz {
                 row("考一考", sub: "题目由规则现算\u{FF0C}只考规则", icon: "checklist", action: quiz)

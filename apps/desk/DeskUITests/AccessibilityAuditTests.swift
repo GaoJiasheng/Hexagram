@@ -147,5 +147,29 @@ final class AccessibilityAuditTests: XCTestCase {
         try audit(launch(["DESK_DEMO": "quiz", "DESK_BOOK": "lunyu", "DESK_QUIZ": "whom", "DESK_QUIZ_SEED": "5", "DESK_QUIZ_RESET": "1", "DESK_QUIZ_PICK": "wrong",
                           "DESK_STUDY": "lunyu=" + study]), wait: "去那里")
     }
+    /// 出典层(规格 §6.7):试验包 Fixtures/guwen.allusions.base.json(从 Codex 的典故表 scripts/.desk-concepts/guwen/table.json 转成组包形态、裁十二条;
+    /// 站外几条的 story 是「夹具占位」)、Fixtures/guwenguanzhi.allusion.study.json(读法包只有 base)。
+    private var allusionEnv: [String: String] {
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures")
+        return ["DESK_STUDY": "guwenguanzhi=" + dir.appendingPathComponent("guwenguanzhi.allusion.study.json").path,
+                "DESK_BASE": "guwen=" + dir.appendingPathComponent("guwen.allusions.base.json").path,
+                "DESK_DEMO": "reader", "DESK_BOOK": "guwenguanzhi", "DESK_PATH": ""]
+    }
+    /// 典故卡「独善其身」开着:出处在书桌里(原话 · 去那里)、用到它的地方(本书三处标「这里」、课本补编一处、不在本机的书给「添到书桌」)。
+    func testAllusionCard() throws {
+        try audit(launch(allusionEnv.merging(["DESK_CH": "126", "DESK_ALLUSION": "a200"]) { $1 }), wait: "用到它的地方 · 4 处")
+    }
+    /// 典故卡「大义灭亲」:出处不在书桌里、有转述(说的是 · 卡底小字)。
+    func testAllusionStoryCard() throws {
+        try audit(launch(allusionEnv.merging(["DESK_CH": "3", "DESK_ALLUSION": "a004"]) { $1 }), wait: "说的是")
+    }
+    /// 详注顶上的典故入口(「苹、蘩」一处是两条典故的用处:两条都出,念「典故,采蘩祭祀」)。
+    func testAllusionNoteEntry() throws {
+        try audit(launch(allusionEnv.merging(["DESK_CH": "2", "DESK_SEG": "1", "DESK_NOTE": "苹、蘩"]) { $1 }), wait: "典故\u{FF0C}采蘩祭祀")
+    }
+    /// 书首页「典故 ›」进的列表(按出处分节、筛选框、排法两颗)。
+    func testAllusionList() throws {
+        try audit(launch(allusionEnv.merging(["DESK_DEMO": "home", "DESK_OPEN": "allusions"]) { $1 }), wait: "这本书用到的典故")
+    }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }

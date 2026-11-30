@@ -175,7 +175,7 @@ extension TextPageController {
             tv.textStorage.enumerateAttributes(in: scan) { attrs, r, _ in
                 if let k = attrs[.deskNote] as? String, !seenNotes.contains(k), let n = layout.note(atCharacter: r.location + tv.offset) {
                     seenNotes.insert(k)
-                    out.append(UIAccessibilityCustomAction(name: "注:\(n.k)") { [weak self] _ in self?.onNote?(n); return true })
+                    out.append(UIAccessibilityCustomAction(name: "注:\(n.k)") { [weak self] _ in self?.onNote?(n, Int(k.split(separator: ":").first ?? "")); return true })
                 }
                 // 破绽(伪书):「破绽:引文对不上」
                 if let v = attrs[.deskFlaw] as? String {

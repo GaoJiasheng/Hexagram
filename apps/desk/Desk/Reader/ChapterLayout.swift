@@ -924,6 +924,12 @@ final class ChapterLayout {
         return ns[parts[1]]
     }
 
+    /// 某个字上的注在这一章的第几段(.deskNote 的值「段:注」的前一半);出典层认「这一处」用。只是查询,不碰排版。
+    func noteSeg(atCharacter i: Int) -> Int? {
+        guard i >= 0, i < storage.length, let k = storage.attribute(.deskNote, at: i, effectiveRange: nil) as? String else { return nil }
+        return k.split(separator: ":").first.flatMap { Int($0) }
+    }
+
     /// k 在 o 里第 n 次出现的范围(utf16;n 从 1 起)。
     static func nthRange(_ o: String, _ k: String, _ n: Int) -> NSRange? {
         let ns = o as NSString
