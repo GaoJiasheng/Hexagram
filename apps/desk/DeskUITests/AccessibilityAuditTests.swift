@@ -44,5 +44,17 @@ final class AccessibilityAuditTests: XCTestCase {
     func testQuizChoice() throws { try audit(launch(["DESK_DEMO": "quiz", "DESK_BOOK": "lunyu", "DESK_QUIZ": "who-said", "DESK_QUIZ_SEED": "5", "DESK_QUIZ_RESET": "1"]), wait: "选项 A") }
     /// 书首页「背诵与自测」卡(论语:名句一组 + 接下句、这是谁说的两种自测)
     func testBookHomeQuizCard() throws { try audit(launch(["DESK_DEMO": "home", "DESK_BOOK": "lunyu"]), wait: "背诵与自测") }
+    /// 汇读表单(论语:子贡一组,顶上人物卡入口、按章排的各处)
+    func testLunyuSetSheet() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "lunyu", "DESK_CH": "1", "DESK_PATH": "", "DESK_SET": "person:zigong"]), wait: "子贡") }
+    /// 第二目录(庄子:寓言目录,可按母题筛)
+    func testZhuangziIndex() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "zhuangzi", "DESK_CH": "1", "DESK_PATH": "", "DESK_INDEX": "fables"]), wait: nil) }
+    /// 互指预览条(周易:系辞上第八章引爻辞处)
+    func testYijingXrefPeek() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "yijing", "DESK_CH": "72", "DESK_SEG": "1", "DESK_PATH": "", "DESK_XREF": "1"]), wait: nil) }
+    /// 鬼谷子:章题上方术语卡入口、论点与「这一篇怎么走」、摊开行
+    func testGuiguziReader() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "guiguzi", "DESK_CH": "1", "DESK_PATH": ""]), wait: "目录") }
+    /// 摊开表(孙子九地篇)
+    func testSunziSpread() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "sunzi", "DESK_CH": "11", "DESK_PATH": "", "DESK_SPREAD": "0"]), wait: "摊开成表 · 第 1 步 · 九地") }
+    /// 列举接答(孙子:逐项显、会了 / 再来)
+    func testQuizListRecall() throws { try audit(launch(["DESK_DEMO": "quiz", "DESK_BOOK": "sunzi", "DESK_QUIZ": "list-recall", "DESK_QUIZ_SEED": "5", "DESK_QUIZ_RESET": "1", "DESK_QUIZ_REVEAL": "-1"]), wait: nil) }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }
