@@ -23,6 +23,8 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
     var onMenu: ((ReaderMenuAction) -> Void)?
     /// 点了互指的字句:值是这几个字上的互指记号(见 .deskXref)。
     var onXref: (([String]) -> Void)?
+    /// 点了着色的说话人名字:值是说话人的键(见 .deskSpeaker)。
+    var onSpeaker: ((String) -> Void)?
     /// 互指记号 → 对方那一处的名字(旁白的「又见:…」动作用)。
     var xrefName: ((String) -> String?)?
     /// 旁白翻页(三指轻扫、「上一页 / 下一页」动作):true 往后。翻得动返回 true。
@@ -89,6 +91,11 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
         }
         if let id = layout.highlightID(atCharacter: ch), box.insetBy(dx: -4, dy: -6).contains(p) {
             onHighlight?(id)
+            return
+        }
+        // 说话人的名字:出他的汇读(没有汇读的出人物卡)。注释词、互指、划线在前
+        if let who = layout.speaker(atCharacter: ch), box.insetBy(dx: -4, dy: -6).contains(p) {
+            onSpeaker?(who)
             return
         }
         // 段名、爻题:出说明卡(点在这一行的字附近才算,行尾的空白仍是「展开译文」)
@@ -292,6 +299,7 @@ struct PagedReader: UIViewControllerRepresentable {
     var onHighlight: (String) -> Void = { _ in }
     var onMenu: (PageRef, ReaderMenuAction) -> Void = { _, _ in }
     var onXref: ([String]) -> Void = { _ in }
+    var onSpeaker: (String) -> Void = { _ in }
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -355,6 +363,7 @@ struct PagedReader: UIViewControllerRepresentable {
                 t.onHighlight = { [weak self] id in self?.parent.onHighlight(id) }
                 t.onMenu = { [weak self] a in self?.parent.onMenu(r, a) }
                 t.onXref = { [weak self] x in self?.parent.onXref(x) }
+                t.onSpeaker = { [weak self] w in self?.parent.onSpeaker(w) }
                 t.xrefName = { [weak m] x in m?.xrefTargetName(x) }
                 t.onTurn = { [weak self] f in self?.turn(from: r, forward: f) ?? false }
                 t.translationAll = { [weak m] in m?.showTranslation ?? false }

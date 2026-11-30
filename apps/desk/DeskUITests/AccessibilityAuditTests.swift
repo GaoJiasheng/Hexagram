@@ -30,6 +30,10 @@ final class AccessibilityAuditTests: XCTestCase {
     func testYijingCard() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "yijing", "DESK_CH": "1", "DESK_CARD": "tuan"]), wait: "彖传") }
     /// 孙子:章题下的论点与「这一篇怎么走」入口、段前的「摊开」行;打开「这一篇怎么走」表单
     func testSunziSkeleton() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "sunzi", "DESK_CH": "1", "DESK_OPEN": "skeleton"]), wait: "这一篇怎么走 · 4 步") }
+    /// 论语:说话人着色(可点的名字带「某某的话:汇读」动作)、筛读生效(「…… 略 N 段」行与页脚读法条)、读法表单开着
+    func testLunyuPathSheet() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "lunyu", "DESK_CH": "1", "DESK_PATH": "kongzi-only", "DESK_OPEN": "paths"]), wait: "同一本书的另一条读法") }
+    /// 论语:筛读生效、表单关着(阅读页本身:略去行、页脚读法条、「更多」按钮)
+    func testLunyuPathReader() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "lunyu", "DESK_CH": "1", "DESK_PATH": "kongzi-only"]), wait: "更多") }
     func testBaihua() throws { try audit(launch(["DESK_OPEN": "baihua", "DESK_BOOK": "daodejing", "DESK_CH": "8"]), wait: "回到原文") }
     func testBookHome() throws { try audit(launch(["DESK_DEMO": "home", "DESK_BOOK": "daodejing"]), wait: nil) }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }

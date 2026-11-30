@@ -17,10 +17,12 @@ enum StudyRoute: Hashable, Identifiable {
         case .spread(let c, let g): return "p:\(c):\(g)"
         }
     }
-    init(_ e: StudyEntry) {
+    /// 入口里能开成表单一层的(筛读略掉的那几段不是表单,在阅读页就地展开)。
+    init?(_ e: StudyEntry) {
         switch e {
         case .skeleton(let c): self = .skeleton(c)
         case .spread(let c, let g): self = .spread(c, g)
+        case .fold: return nil
         }
     }
     var isCard: Bool { if case .card = self { return true }; return false }

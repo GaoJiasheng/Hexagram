@@ -22,6 +22,8 @@ extension NSAttributedString.Key {
     /// 同几个字落在几条互指上的,记号并在一起。下面一道细实线由 DeskLayoutManager 自己画——不用 .underlineStyle,
     /// 那样与注释词的点线只能留一种;自己画在字的下沿之下,两道线并存,也不碰排版。
     static let deskXref = NSAttributedString.Key("desk.xref")
+    /// 说话人(读法包 marks[].says,规格 §2 F):值是说话人的键。只打在点得开(有汇读或人物卡)的名字上;着色另由 .foregroundColor 管。
+    static let deskSpeaker = NSAttributedString.Key("desk.speaker")
 }
 
 /// 给展开的译文画一块带左侧色条的圆角底色(TextKit 自带的背景色只能画直角、贴字)。
@@ -201,6 +203,8 @@ struct ReaderStyle: Equatable {
     var text = UIColor.inkText
     var soft = UIColor.inkSoft
     var faint = UIColor.inkFaint
+    /// 筛读(规格 §2 H):这一章只排这几段,连着略掉的几段收成一行「…… 略 N 段」。nil = 整章照排。段号不变。
+    var visible: Set<Int>? = nil
 }
 
 /// 一章的排版与分页:整章排成一条文字流,按栏的大小切进一个个文字容器(TextKit 1 的多容器分页)。
@@ -209,6 +213,7 @@ struct ReaderStyle: Equatable {
 @MainActor
 final class ChapterLayout {
     let chapter: Chapter
+    let bookID: String
     let storage: NSTextStorage
     let manager = DeskLayoutManager()
     /// 每栏一个容器(第 p 页是下标 p*columns ..< (p+1)*columns,最后一页可能不满)。
@@ -225,6 +230,7 @@ final class ChapterLayout {
 
     init(chapter: Chapter, unit: String, pageSize: CGSize, columns: Int = 1, gutter: CGFloat = 56, style: ReaderStyle, highlights: [Highlight] = []) {
         self.chapter = chapter
+        bookID = style.bookID
         accent = style.accent
         self.columns = max(1, columns)
         self.gutter = self.columns > 1 ? gutter : 0
@@ -639,6 +645,12 @@ final class ChapterLayout {
         return (k, r)
     }
 
+    /// 某个字上的说话人(见 .deskSpeaker)。
+    func speaker(atCharacter i: Int) -> String? {
+        guard i >= 0, i < storage.length else { return nil }
+        return storage.attribute(.deskSpeaker, at: i, effectiveRange: nil) as? String
+    }
+
     /// 某个字上的互指记号(见 .deskXref)。
     func xrefTokens(atCharacter i: Int) -> [String]? {
         guard i >= 0, i < storage.length, let v = storage.attribute(.deskXref, at: i, effectiveRange: nil) as? String else { return nil }
@@ -667,6 +679,20 @@ final class ChapterLayout {
         let parts = k.split(separator: ":").compactMap { Int($0) }
         guard parts.count == 2, chapter.segs.indices.contains(parts[0]), let ns = chapter.segs[parts[0]].n, ns.indices.contains(parts[1]) else { return nil }
         return ns[parts[1]]
+    }
+
+    /// k 在 o 里第 n 次出现的范围(utf16;n 从 1 起)。
+    static func nthRange(_ o: String, _ k: String, _ n: Int) -> NSRange? {
+        let ns = o as NSString
+        guard !k.isEmpty else { return nil }
+        var from = 0, r = NSRange(location: NSNotFound, length: 0)
+        for _ in 0..<max(n, 1) {
+            guard from <= ns.length else { return nil }
+            r = ns.range(of: k, range: NSRange(location: from, length: ns.length - from))
+            guard r.location != NSNotFound else { return nil }
+            from = NSMaxRange(r)
+        }
+        return r
     }
 
     /// 韵文断行点(utf16 下标,在这个位置之前插断行):句读 ，。；！？ 之后;紧跟的后引号、括号随前一行;段尾不断。
@@ -825,6 +851,21 @@ final class ChapterLayout {
             [(i, false, x.from), (i, true, x.to)].filter { $0.2.ch == ch.no && $0.2.seg != nil }
         }
         for (i, s) in ch.segs.enumerated() {
+            // 筛读:不在路径上的段不排;连着的几段在第一段处收成一行小字(同段名行的字号与颜色),点了展开这一处。
+            // 这一行不属于任何段(.deskSeg -1),页首段、续读都落在路径上的段上;段号照旧,划线、注释坐标不受影响
+            if let vis = style.visible, !vis.contains(i) {
+                if i == 0 || vis.contains(i - 1) {
+                    var j = i
+                    while j + 1 < ch.segs.count, !vis.contains(j + 1) { j += 1 }
+                    let fs = NSMutableParagraphStyle()
+                    fs.paragraphSpacing = gap
+                    let l = NSMutableAttributedString(string: "…… 略 \(j - i + 1) 段\n", attributes: [
+                        .font: UIFont.systemFont(ofSize: small, weight: .semibold), .foregroundColor: style.accent, .kern: 2, .paragraphStyle: fs, .deskSeg: -1])
+                    l.addAttribute(.deskCard, value: StudyEntry.fold(ch: ch.no, from: i, to: j).raw, range: NSRange(location: 0, length: l.length - 1))
+                    out.append(l)
+                }
+                continue
+            }
             let block = NSMutableAttributedString()
             let open = (style.showTranslation || style.revealed.contains(i)) && !(s.t ?? "").isEmpty
             let os = NSMutableParagraphStyle()
@@ -939,6 +980,17 @@ final class ChapterLayout {
                 para.addAttributes([.deskNote: "\(i):\(j)",
                                     .underlineStyle: NSUnderlineStyle.single.rawValue | NSUnderlineStyle.patternDot.rawValue,
                                     .underlineColor: style.accent], range: r)
+            }
+            // 说话人(规格 §2 F):引出说话的那几个字(第 n 次出现)染主题色。只改颜色,不改字、不加粗,分页不受影响;
+            // 点得开的(有汇读或人物卡)另打 .deskSpeaker,轻点由页面按它出汇读 / 人物卡(注释词仍优先)
+            for say in m?.says ?? [] {
+                guard var r = Self.nthRange(s.o, say.k, say.n ?? 1) else { continue }
+                let end = shift(NSMaxRange(r), true)
+                r.location = shift(r.location, false)
+                r.length = end - r.location
+                r.location += lead
+                para.addAttribute(.foregroundColor, value: style.accent, range: r)
+                if let sp = study?.speaker(say.who), sp.set != nil || sp.card != nil { para.addAttribute(.deskSpeaker, value: say.who, range: r) }
             }
             // 互指:只打属性(线由排版器画),不改字、不改字体,分页不受影响
             for e in xrefEnds where e.loc.seg == i {
@@ -1190,6 +1242,7 @@ enum TypesetDump {
             if let v = a[.deskNote] { f.append("note=\(v)") }
             if let v = a[.deskRule] { f.append("rule=\(v)") }
             if let v = a[.deskXref] { f.append("xref=\(v)") }
+            if let v = a[.deskSpeaker] { f.append("speaker=\(v)") }
             if a[.attachment] != nil { f.append("attach") }
             out += f.joined(separator: " ") + " 「\(t.prefix(24))」\n"
         }

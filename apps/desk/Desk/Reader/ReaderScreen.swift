@@ -2,9 +2,10 @@ import SwiftUI
 
 /// 阅读页上弹出的各种面板(同一时刻只有一个)。
 enum ReaderSheet: Identifiable {
-    case note(Note), toc, marks, find(String), hl(String), editNote(String), subs(Int), card(StudyCardRef), study(StudyRoute)
+    case note(Note), toc, marks, find(String), hl(String), editNote(String), subs(Int), card(StudyCardRef), study(StudyRoute), paths
     var id: String {
         switch self {
+        case .paths: return "paths"
         case .study(let r): return "study:" + r.id
         case .subs(let n): return "subs:\(n)"
         case .note(let n): return "note:" + n.id
@@ -86,7 +87,15 @@ struct ReaderScreen: View {
                     let curl = turnRaw == PageTurn.curl.rawValue && !reduceMotion     // 减弱动态效果:按滑动
                     PagedReader(model: model, version: model.layoutVersion, curl: curl, backdrop: curl ? { r in pageBackdrop(r) } : nil,
                                 onNote: { n in if closePeek() { return }; model.touch(); sheet = .note(n) },
-                                onCard: { k in if closePeek() { return }; model.touch(); sheet = StudyEntry(k).map { .study(StudyRoute($0)) } ?? .card(StudyCardRef(book: model.book.id, raw: k)) },
+                                onCard: { k in
+                                    if closePeek() { return }
+                                    model.touch()
+                                    if let e = StudyEntry(k) {
+                                        // 筛读略掉的那一行:就地展开这一处
+                                        if case .fold(let c, let a, let b) = e { UIImpactFeedbackGenerator(style: .light).impactOccurred(); model.unfold(ch: c, from: a, to: b); return }
+                                        sheet = StudyRoute(e).map { .study($0) }
+                                    } else { sheet = .card(StudyCardRef(book: model.book.id, raw: k)) }
+                                },
                                 onSeg: { r, seg in
                                     if closePeek() { return }       // 预览条开着时,点正文别处只是收起它
                                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -104,7 +113,8 @@ struct ReaderScreen: View {
                                     model.touch()
                                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                                     withAnimation(.spring(duration: 0.3)) { peek = XrefPeek(tokens: t) }
-                                })
+                                },
+                                onSpeaker: { w in if closePeek() { return }; model.touch(); openSpeaker(w) })
                         .id(curl)       // 换翻页方式:重建翻页控制器,停在同一页
                         .onAppear { model.relayout(size: size, fontSize: font, columns: cols, face: face) }
                         .onChange(of: size) { _, s in model.relayout(size: s, fontSize: font, columns: cols, face: face) }
@@ -155,6 +165,10 @@ struct ReaderScreen: View {
             NoteSheet(note: n, accent: theme.accentColor)     // 表单高度按内容定(此前写死 200 / 380,短注下面空一大块)
         case .card(let c):
             studyBrowser(.card(c))
+        case .paths:
+            PathSheet(book: model.book, pack: model.pack, current: model.pathKey) { k in
+                withAnimation(.easeOut(duration: 0.2)) { model.setPath(k) }
+            }
         case .study(let r):
             studyBrowser(r)
         case .toc:
@@ -192,6 +206,13 @@ struct ReaderScreen: View {
             sheet = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { model.follow(loc, trail: trail) }
         }
+    }
+
+    /// 点了着色的说话人:有汇读开他的汇读(表单顶上有人物卡入口),没有汇读、有人物卡的开人物卡(孔子)。
+    private func openSpeaker(_ who: String) {
+        guard let sp = StudyStore.pack(model.book.id)?.speaker(who) else { return }
+        if let k = sp.set { sheet = .study(.set(k)) }
+        else if let c = sp.card { sheet = .card(StudyCardRef(book: model.book.id, raw: c)) }
     }
 
     /// 预览条开着就收起它,返回 true(这一次轻点到此为止)。
@@ -333,6 +354,8 @@ struct ReaderScreen: View {
         ReaderScreen.debugDone = true
         let env = ProcessInfo.processInfo.environment
         TypesetDump.run(chapters: model.pack.chapters, unit: model.book.unit, style: model.style)
+        // DESK_PATH=<路径键> 启动即生效(speaker:<who> 只看一个人;空串 = 通读);DESK_OPEN=paths 打开读法表单
+        if let k = env["DESK_PATH"] { model.setPath(k.isEmpty ? nil : k) }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             if env["DESK_OPEN"] == "baihua" {
                 // DESK_SUB=1-2 打开这一章的那一篇细粒度白话;DESK_BLOCK=-1 落到最后一块(看篇末)
@@ -342,6 +365,16 @@ struct ReaderScreen: View {
             }
             else if let q = env["DESK_FIND"], !q.isEmpty { sheet = .find(q) }
             else if env["DESK_MARKS"] == "1" { sheet = .marks }
+            else if env["DESK_OPEN"] == "paths" { sheet = .paths }
+            else if let w = env["DESK_SPEAKER"], !w.isEmpty { openSpeaker(w) }      // 等于点了这个人的名字
+            else if let f = env["DESK_UNFOLD"].flatMap(Int.init) {                    // 展开当前章第 f 段所在的那一处略去段
+                if let vis = model.plan?.visible(model.current.ch), !vis.contains(f) {
+                    var a = f, b = f
+                    while a > 0, !vis.contains(a - 1) { a -= 1 }
+                    while b + 1 < model.chapter(model.current.ch).segs.count, !vis.contains(b + 1) { b += 1 }
+                    model.unfold(ch: model.current.ch, from: a, to: b)
+                }
+            }
             else if env["DESK_OPEN"] == "toc" { if wide { tocPanel = true } else { sheet = .toc } }
             else if env["DESK_OPEN"] == "end" { model.jumpToEnd() }
             else if env["DESK_OPEN"] == "trans" { model.toggleTranslation() }
@@ -418,45 +451,86 @@ struct ReaderScreen: View {
         }
     }
 
-    /// 悬浮按钮:左上返回,右上三个工具。没有整条顶栏。
+    /// 悬浮按钮:左上返回,右上几个工具。没有整条顶栏。
+    /// 手机(compact 宽度):返回 · 译 · 大小 · 目录 · 更多——其余(白话深读、插画、背这一章、读法、划线批注)收进「更多」,每项带字;
+    /// 筛读生效时「更多」上一个小圆点。iPad(regular 宽度)照旧全摆出来,多一个「读法」。
     private var chrome: some View {
-        // 多了「背这一章」就是八个钮:手机上间距收到 4,不然最窄的屏放不下
         let reciteT = ReciteTarget.forChapter(model.current.ch, book: model.book, pack: model.pack)
-        return HStack(spacing: reciteT != nil && hSize != .regular ? 4 : 10) {
+        let hasDeep = BaihuaStore.shared.has(model.book, model.current.ch)
+        let hasArt = ArtStore.shared.has(model.book, .head(model.current.ch))
+        let hasPaths = !(StudyStore.pack(model.book.id)?.paths.isEmpty ?? true)
+        return HStack(spacing: 10) {
             float("chevron.left", label: "返回书桌") { dismiss() }
             Spacer()
-            if BaihuaStore.shared.has(model.book, model.current.ch) {
-                float("book.pages", label: model.book.deepLabel) {
-                    model.touch()
-                    // 有细粒度白话的章:先给选单(正读到的那一首标出来)
-                    if !BaihuaStore.shared.subs(model.book, model.current.ch).isEmpty { sheet = .subs(model.current.ch) } else { openDeep(model.current.ch) }
+            if hSize == .regular {
+                if hasDeep { float("book.pages", label: model.book.deepLabel) { openDeepHere() } }
+                if hasArt { float(showArt ? "photo.fill" : "photo", label: showArt ? "隐藏插画" : "显示插画", on: showArt) { showArt.toggle() } }
+                translateButton
+                settingsButton
+                if let t = reciteT { float("text.quote", label: "背这一章") { model.touch(); recite = t } }
+                if hasPaths { float("line.3.horizontal.decrease", label: model.pathKey != nil ? "读法,已生效" : "读法", on: model.pathKey != nil) { model.touch(); sheet = .paths } }
+                float("highlighter", label: "划线与批注") { sheet = .marks }
+                tocButton
+            } else {
+                translateButton
+                settingsButton
+                tocButton
+                Menu {
+                    if hasDeep { Button { openDeepHere() } label: { Label(model.book.deepLabel, systemImage: "book.pages") } }
+                    if hasArt { Button { showArt.toggle() } label: { Label(showArt ? "隐藏插画" : "显示插画", systemImage: showArt ? "photo.fill" : "photo") } }
+                    if let t = reciteT { Button { model.touch(); recite = t } label: { Label("背这一章", systemImage: "text.quote") } }
+                    if hasPaths {
+                        Button { model.touch(); sheet = .paths } label: {
+                            Label(model.pathKey != nil ? "读法 · \(model.plan?.title ?? "")" : "读法", systemImage: "line.3.horizontal.decrease")
+                        }
+                    }
+                    Button { sheet = .marks } label: { Label("划线与批注", systemImage: "highlighter") }
+                } label: {
+                    Image(systemName: "ellipsis").font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+                        .foregroundStyle(Ink.text)
+                        .background(.ultraThinMaterial, in: Circle())
+                        .overlay(alignment: .topTrailing) {
+                            if model.pathKey != nil {
+                                Circle().fill(theme.accentColor).frame(width: 9, height: 9)
+                                    .overlay(Circle().stroke(Ink.paper, lineWidth: 1.5)).offset(x: -1, y: 1)
+                            }
+                        }
                 }
-            }
-            if ArtStore.shared.has(model.book, .head(model.current.ch)) {
-                float(showArt ? "photo.fill" : "photo", label: showArt ? "隐藏插画" : "显示插画", on: showArt) { showArt.toggle() }
-            }
-            Button { model.toggleTranslation() } label: {
-                Text("译").font(Fonts.song(15, bold: true)).frame(width: 38, height: 38)
-                    .foregroundStyle(model.showTranslation ? .white : Ink.text)
-                    .background(model.showTranslation ? AnyShapeStyle(theme.accentColor) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
-            }
-            .accessibilityLabel(model.showTranslation ? "收起全部译文" : "展开全部译文")
-            ReadingSettingsButton(onChange: { model.touch() }) {
-                Image(systemName: "textformat.size").font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
-                    .foregroundStyle(Ink.text)
-                    .background(.ultraThinMaterial, in: Circle())
-            }
-            // 读法包里有以整章为落点、含这一章的背诵组才出
-            if let t = reciteT {
-                float("text.quote", label: "背这一章") { model.touch(); recite = t }
-            }
-            float("highlighter", label: "划线与批注") { sheet = .marks }
-            float("list.bullet", label: "目录") {
-                if wide { withAnimation(.spring(duration: 0.35)) { tocPanel = true } } else { sheet = .toc }
+                .accessibilityLabel("更多")
+                .accessibilityValue(model.pathKey != nil ? "读法已生效" : "")
             }
         }
         .padding(.horizontal, 16)
         .padding(.top, 4)
+    }
+
+    private var translateButton: some View {
+        Button { model.toggleTranslation() } label: {
+            Text("译").font(Fonts.song(15, bold: true)).frame(width: 38, height: 38)
+                .foregroundStyle(model.showTranslation ? .white : Ink.text)
+                .background(model.showTranslation ? AnyShapeStyle(theme.accentColor) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+        }
+        .accessibilityLabel(model.showTranslation ? "收起全部译文" : "展开全部译文")
+    }
+
+    private var settingsButton: some View {
+        ReadingSettingsButton(onChange: { model.touch() }) {
+            Image(systemName: "textformat.size").font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+                .foregroundStyle(Ink.text)
+                .background(.ultraThinMaterial, in: Circle())
+        }
+    }
+
+    private var tocButton: some View {
+        float("list.bullet", label: "目录") {
+            if wide { withAnimation(.spring(duration: 0.35)) { tocPanel = true } } else { sheet = .toc }
+        }
+    }
+
+    /// 白话深读:有细粒度白话的章先给选单(正读到的那一首标出来)。
+    private func openDeepHere() {
+        model.touch()
+        if !BaihuaStore.shared.subs(model.book, model.current.ch).isEmpty { sheet = .subs(model.current.ch) } else { openDeep(model.current.ch) }
     }
 
     private func float(_ icon: String, label: String, on: Bool = false, action: @escaping () -> Void) -> some View {
@@ -492,8 +566,11 @@ struct ReaderScreen: View {
     private var footer: some View {
         let n = model.pageSize == .zero ? 1 : model.pageCount(model.current.ch)
         return HStack(spacing: 10) {
+            // 顺着读与筛读的小条同一时间只留一条:进了顺着读先收起筛读条(筛读本身不退)
             if let t = model.trail {
                 trailBar(t)
+            } else if model.pathKey != nil, let p = model.plan {
+                pathBar(p)
             } else {
                 footerCaption
             }
@@ -530,6 +607,36 @@ struct ReaderScreen: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("不顺着读了")
+        }
+        .transition(.opacity)
+    }
+
+    /// 筛读生效时的小条:「读法 · 只看孔子独白」,点 × 退出(回到通读,停在同一段)。样式照顺着读那条。
+    private func pathBar(_ p: PathPlan) -> some View {
+        HStack(spacing: 4) {
+            // 整条可点:回到读法表单(换一条或退出);点按区撑到 44 点高
+            Button { model.touch(); sheet = .paths } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: "line.3.horizontal.decrease").font(.system(size: 11, weight: .semibold)).foregroundStyle(theme.accentColor)
+                    ViewThatFits(in: .horizontal) {
+                        Text("读法 · \(p.title)  ").foregroundStyle(theme.accentColor) + Text(model.chapter(model.current.ch).title).foregroundStyle(Ink.faint)
+                        Text("读法 · \(p.title)").foregroundStyle(theme.accentColor)
+                    }
+                    .font(.system(size: 12, weight: .semibold)).lineLimit(1)
+                }
+                .padding(.vertical, 15).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("读法生效中,\(p.title)")
+            .accessibilityHint("换一条读法或退出")
+            Spacer(minLength: 6)
+            Button { withAnimation(.easeOut(duration: 0.2)) { model.setPath(nil) } } label: {
+                Image(systemName: "xmark").font(.system(size: 10, weight: .bold)).foregroundStyle(Ink.soft)
+                    .frame(width: 22, height: 22).background(Ink.line.opacity(0.7), in: Circle())
+                    .padding(.vertical, 11).padding(.horizontal, 11).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("退出读法,通读全书")
         }
         .transition(.opacity)
     }
@@ -571,6 +678,7 @@ struct ReaderScreen: View {
     private func endPage(_ r: PageRef) -> some View {
         let ch = model.chapter(r.ch)
         let last = r.ch == model.pack.chapters.count
+        let next = model.nextChapter(after: r.ch)       // 筛读时是路径上的下一章
         return ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 HStack(spacing: 10) {
@@ -596,17 +704,28 @@ struct ReaderScreen: View {
                         finishReplay = false; showFinish = true
                     }, replay: { model.pause(); finishReplay = true; showFinish = true })
                     .padding(.top, 8)
-                } else {
-                    Button { model.jump(toChapter: r.ch + 1) } label: {
+                } else if let next {
+                    Button { model.jump(toChapter: next) } label: {
                         HStack {
                             VStack(alignment: .leading, spacing: 3) {
-                                Text("下一\(model.book.unit)").font(.system(size: 12)).opacity(0.85)
-                                Text(model.chapter(r.ch + 1).title).font(Fonts.song(18, bold: true))
+                                Text(model.plan != nil ? "读法 · 下一\(model.book.unit)" : "下一\(model.book.unit)").font(.system(size: 12)).opacity(0.85)
+                                Text(model.chapter(next).title).font(Fonts.song(18, bold: true))
                             }
                             Spacer()
                             Image(systemName: "arrow.right")
                         }
                         .padding(18).background(theme.accentColor, in: RoundedRectangle(cornerRadius: 16)).foregroundStyle(.white)
+                    }
+                    .padding(.top, 8)
+                } else if let p = model.plan {
+                    // 读法走到头了(不是全书最后一章)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("「\(p.title)」到这里读完了").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                        Button { withAnimation { model.setPath(nil) } } label: {
+                            Label("通读全书", systemImage: "book").font(.system(size: 15, weight: .semibold)).foregroundStyle(theme.accentColor)
+                                .padding(.horizontal, 14).padding(.vertical, 8).background(theme.accentColor.opacity(0.1), in: Capsule())
+                        }
+                        .buttonStyle(.plain)
                     }
                     .padding(.top, 8)
                 }

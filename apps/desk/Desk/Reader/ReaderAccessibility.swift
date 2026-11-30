@@ -101,7 +101,7 @@ extension TextPageController {
         // 段名落在栏底、正文在下一栏(少见):照旧单独念出来
         if let start = pendingStart {
             let r = NSRange(location: start, length: max(NSMaxRange(tv.visible) - start, 1))
-            make(pendingText.joined(separator: "。"), r, r, -1, true, [])
+            make(pendingText.joined(separator: "。"), r, r, -1, true, pendingCards)      // 筛读略掉的一行落在栏底时,展开的动作仍在
         }
         clip.accessibilityElements = els
     }
@@ -124,7 +124,8 @@ extension TextPageController {
                 out.append(UIAccessibilityCustomAction(name: "批注") { [weak self] _ in self?.onMenu?(.annotate(pieces)); return true })
             }
             // 这一段里的注释词、划线、互指:各给一个动作
-            var seenNotes = Set<String>(), seenHL = Set<String>(), seenX = Set<String>()
+            var seenNotes = Set<String>(), seenHL = Set<String>(), seenX = Set<String>(), seenWho = Set<String>()
+            let study = StudyStore.pack(layout.bookID)
             tv.textStorage.enumerateAttributes(in: local) { attrs, r, _ in
                 if let k = attrs[.deskNote] as? String, !seenNotes.contains(k), let n = layout.note(atCharacter: r.location + tv.offset) {
                     seenNotes.insert(k)
@@ -136,6 +137,11 @@ extension TextPageController {
                         guard let name = xrefName?(x) else { continue }
                         out.append(UIAccessibilityCustomAction(name: "又见:\(name)") { [weak self] _ in self?.onXref?([x]); return true })
                     }
+                }
+                // 说话人:有汇读的「某某的话:汇读」,只有人物卡的「某某:人物卡」(同 P7 入口的命名)
+                if let w = attrs[.deskSpeaker] as? String, !seenWho.contains(w), let sp = study?.speaker(w) {
+                    seenWho.insert(w)
+                    out.append(UIAccessibilityCustomAction(name: sp.set != nil ? "\(sp.name)的话:汇读" : "\(sp.name):人物卡") { [weak self] _ in self?.onSpeaker?(w); return true })
                 }
                 if let id = attrs[.deskHL] as? String, !seenHL.contains(id) {
                     seenHL.insert(id)

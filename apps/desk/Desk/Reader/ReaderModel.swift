@@ -44,6 +44,13 @@ final class ReaderModel {
         var locs: [StudyPack.Loc]        // 按章段排好的落点
         var index: Int
     }
+    /// 筛读(规格 §2 H):正生效的读法(路径键与它落到书上的样子)。按书记到本机,下次打开还在;不进云同步。
+    private(set) var pathKey: String?
+    @ObservationIgnored private(set) var plan: PathPlan?
+    /// 筛读时点开的略去段:只在这一章(换章复原),记在内存里。
+    @ObservationIgnored private var unfoldCh: Int?
+    @ObservationIgnored private var unfoldSegs: Set<Int> = []
+    static func pathDefaultsKey(_ book: String) -> String { "desk.readPath.\(book)" }
     /// 打开时要先跳到的地方(从别的书的查本书结果点进来)。第一次排好版后执行。
     @ObservationIgnored var initialSpot: Spot?
     /// 学习时长时钟(见 ReadClock);字数:一页显示满 3 秒才计。
@@ -64,6 +71,68 @@ final class ReaderModel {
         current = PageRef(ch: ch, page: 0)
         anchorSeg = start?.seg ?? 0
         clock.tickHandler = { [weak self] in self?.checkLearned() }
+        if let k = UserDefaults.standard.string(forKey: Self.pathDefaultsKey(book.id)), let p = makePlan(k) {
+            pathKey = k; plan = p
+            // 段级路径下,停在一段都不在路径上的章没意思:挪到路径上的下一章
+            if !p.isChapterLevel, !p.onPath(current.ch), let c = pathChapter(from: current.ch) { current = PageRef(ch: c, page: 0); anchorSeg = 0 }
+        }
+    }
+
+    // MARK: 筛读
+
+    private func makePlan(_ key: String) -> PathPlan? {
+        guard let study = StudyStore.pack(book.id), let p = study.readPath(key) else { return nil }
+        let chs = pack.chapters
+        let plan = study.plan(p, chapters: chs.count) { ch in chs.indices.contains(ch - 1) ? chs[ch - 1].segs.count : 0 }
+        return plan.chapters.isEmpty ? nil : plan
+    }
+
+    /// 路径上从 ch 起(含)往后第一章;没有就从头找。
+    private func pathChapter(from ch: Int) -> Int? {
+        guard let p = plan else { return ch }
+        let n = pack.chapters.count
+        return (ch...max(ch, n)).first(where: p.onPath) ?? (1...max(n, 1)).first(where: p.onPath)
+    }
+
+    /// 选一条读法(nil = 通读全书)。停在同一段;这一章不在路径上的,挪到路径上的下一章。
+    func setPath(_ key: String?) {
+        let p = key.flatMap(makePlan)
+        pathKey = p == nil ? nil : key
+        plan = p
+        if let k = pathKey { UserDefaults.standard.set(k, forKey: Self.pathDefaultsKey(book.id)) }
+        else { UserDefaults.standard.removeObject(forKey: Self.pathDefaultsKey(book.id)) }
+        unfoldCh = nil; unfoldSegs = []
+        if let p, !p.onPath(current.ch), let c = pathChapter(from: current.ch) {
+            current = PageRef(ch: c, page: 0); anchorSeg = 0; returnPoint = nil
+        }
+        guard pageSize != .zero else { return }
+        rebuild()
+    }
+
+    /// 读法里下一章 / 上一章(没有读法就是相邻一章)。
+    func nextChapter(after ch: Int) -> Int? {
+        let n = pack.chapters.count
+        guard ch < n else { return nil }
+        guard let p = plan else { return ch + 1 }
+        return ((ch + 1)...n).first(where: p.onPath)
+    }
+    func prevChapter(before ch: Int) -> Int? {
+        guard ch > 1 else { return nil }
+        guard let p = plan else { return ch - 1 }
+        return (1..<ch).reversed().first(where: p.onPath)
+    }
+
+    /// 点开一处略掉的段:只展开这一处,落到它的第一段。
+    func unfold(ch: Int, from: Int, to: Int) {
+        guard pageSize != .zero, from <= to else { return }
+        if unfoldCh != ch { if let u = unfoldCh { layouts[u] = nil }; unfoldSegs = [] }
+        unfoldCh = ch
+        unfoldSegs.formUnion(from...to)
+        layouts[ch] = nil
+        anchorSeg = from
+        current = PageRef(ch: ch, page: layout(ch).page(forSeg: from))
+        layoutVersion += 1
+        remember()
     }
 
     var style: ReaderStyle {
@@ -98,6 +167,7 @@ final class ReaderModel {
         if let l = layouts[ch] { return l }
         var st = style
         st.revealed = revealed[ch] ?? []
+        st.visible = plan?.visible(ch).map { unfoldCh == ch ? $0.union(unfoldSegs) : $0 }
         let l = ChapterLayout(chapter: chapter(ch), unit: book.unit, pageSize: pageSize, columns: columns, style: st,
                               highlights: HighlightStore.shared.inChapter(book: book.id, no: ch))
         layouts[ch] = l
@@ -112,12 +182,12 @@ final class ReaderModel {
 
     func after(_ r: PageRef) -> PageRef? {
         if r.page + 1 < pageCount(r.ch) { return PageRef(ch: r.ch, page: r.page + 1) }
-        return r.ch < pack.chapters.count ? PageRef(ch: r.ch + 1, page: 0) : nil
+        return nextChapter(after: r.ch).map { PageRef(ch: $0, page: 0) }      // 筛读时跳到路径上的下一章
     }
 
     func before(_ r: PageRef) -> PageRef? {
         if r.page > 0 { return PageRef(ch: r.ch, page: r.page - 1) }
-        return r.ch > 1 ? PageRef(ch: r.ch - 1, page: pageCount(r.ch - 1) - 1) : nil
+        return prevChapter(before: r.ch).map { PageRef(ch: $0, page: pageCount($0) - 1) }
     }
 
     /// 页面大小、栏数(转屏)或「显示译文」变了:重排,落回原来那一段。
@@ -193,6 +263,13 @@ final class ReaderModel {
             revealed[s.ch, default: []].insert(s.seg)
             layouts[s.ch] = nil
         }
+        // 筛读时要去的那一段被略掉了(汇读、查本书、顺着读跳进来):就地展开它,不退出读法
+        if let vis = plan?.visible(s.ch), !vis.contains(s.seg), !(unfoldCh == s.ch && unfoldSegs.contains(s.seg)) {
+            if unfoldCh != s.ch { if let u = unfoldCh { layouts[u] = nil }; unfoldSegs = [] }
+            unfoldCh = s.ch
+            unfoldSegs.insert(s.seg)
+            layouts[s.ch] = nil
+        }
         let l = layout(s.ch)
         let r = l.range(seg: s.seg, layer: s.layer, start: s.start, end: s.end)
         anchorSeg = s.seg
@@ -259,6 +336,8 @@ final class ReaderModel {
     }
 
     private func remember() {
+        // 点开的略去段换章复原:离开那一章就丢掉它的排版,回来重新收起
+        if let u = unfoldCh, u != current.ch { unfoldCh = nil; unfoldSegs = []; layouts[u] = nil }
         ProgressStore.shared.set(book.id, ch: current.ch, seg: anchorSeg)
         if active { clock.start(chapter(current.ch).src); clock.touch(); armDwell(); arm() }
     }

@@ -563,21 +563,23 @@ enum StudyStore {
     }
 }
 
-/// 排版里 `.deskCard` 的值除了说明卡,还有骨架的两个入口(以「@」起头,卡键不会这样起):
-/// 「@skeleton:章」这一篇怎么走 ·「@spread:章:段」把这一段的列举摊开成表。
+/// 排版里 `.deskCard` 的值除了说明卡,还有几个入口(以「@」起头,卡键不会这样起):
+/// 「@skeleton:章」这一篇怎么走 ·「@spread:章:段」把这一段的列举摊开成表 ·「@fold:章:起:止」筛读时略掉的几段,点了展开这一处。
 enum StudyEntry {
-    case skeleton(ch: Int), spread(ch: Int, seg: Int)
+    case skeleton(ch: Int), spread(ch: Int, seg: Int), fold(ch: Int, from: Int, to: Int)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
         if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
         else if p.count == 3, p[0] == "spread", let c = Int(p[1]), let s = Int(p[2]) { self = .spread(ch: c, seg: s) }
+        else if p.count == 4, p[0] == "fold", let c = Int(p[1]), let a = Int(p[2]), let b = Int(p[3]) { self = .fold(ch: c, from: a, to: b) }
         else { return nil }
     }
     var raw: String {
         switch self {
         case .skeleton(let c): return "@skeleton:\(c)"
         case .spread(let c, let s): return "@spread:\(c):\(s)"
+        case .fold(let c, let a, let b): return "@fold:\(c):\(a):\(b)"
         }
     }
     /// 旁白自定义动作的名字。
@@ -585,7 +587,107 @@ enum StudyEntry {
         switch self {
         case .skeleton: return "这一篇怎么走"
         case .spread: return "摊开成表"
+        case .fold(_, let a, let b): return "展开略去的 \(b - a + 1) 段"
         }
+    }
+}
+
+// MARK: H 筛读(规格 §2 H)
+
+/// 一条读法落到书上:每一章是整章在路径上,还是只有其中几段;不在表里的章不在路径上。
+struct PathPlan: Equatable {
+    enum Span: Equatable { case whole, segs(Set<Int>) }
+    var key: String
+    var title: String
+    var note: String?
+    var chapters: [Int: Span]
+
+    /// 全是整章(先读四篇、道经、只读内篇):正文不筛,只管目录变淡与翻页跳章。
+    var isChapterLevel: Bool { chapters.values.allSatisfy { $0 == .whole } }
+    /// 这一章在不在路径上(有段在才算)。
+    func onPath(_ ch: Int) -> Bool {
+        switch chapters[ch] {
+        case .whole: return true
+        case .segs(let s): return !s.isEmpty
+        case nil: return false
+        }
+    }
+    /// 这一章要排哪几段:nil = 整章照排;集合 = 只排这几段(不在路径上的章,段级路径下是空集——整章收成一行)。
+    func visible(_ ch: Int) -> Set<Int>? {
+        switch chapters[ch] {
+        case .whole: return nil
+        case .segs(let s): return s
+        case nil: return isChapterLevel ? nil : []
+        }
+    }
+    var chapterCount: Int { chapters.keys.filter(onPath).count }
+    /// 段数(整章的按 segs 数那一章的段数)。
+    func segCount(_ segs: (Int) -> Int) -> Int {
+        chapters.reduce(0) { n, e in
+            switch e.value { case .whole: return n + segs(e.key); case .segs(let s): return n + s.count }
+        }
+    }
+}
+
+extension StudyPack {
+    /// 「只看一个人」的动态路径:键 `speaker:<who>`。
+    func speakerPath(_ who: String) -> ReadPath? {
+        guard let sp = speakers[who] else { return nil }
+        return ReadPath(key: "speaker:" + who, title: "只看" + sp.name, note: nil, rule: nil, layer: nil, speaker: who, set: nil, items: nil)
+    }
+    /// 按键取读法:数据里的 paths,或 `speaker:<who>`。
+    func readPath(_ key: String) -> ReadPath? {
+        if key.hasPrefix("speaker:") { return speakerPath(String(key.dropFirst("speaker:".count))) }
+        return path(key)
+    }
+    /// 开口的人,按 says 出现次数多少排:人、开口几次、涉及几段。
+    func speakerRanking() -> [(key: String, speaker: Speaker, says: Int, segs: Int)] {
+        var says: [String: Int] = [:], segs: [String: Int] = [:]
+        for (_, ss) in marks { for (_, m) in ss {
+            for s in m.says { says[s.who, default: 0] += 1 }
+            for w in Set(m.says.map(\.who)) { segs[w, default: 0] += 1 }
+        } }
+        return says.compactMap { k, n in speakers[k].map { (k, $0, n, segs[k] ?? 0) } }
+            .sorted { ($1.says, $0.key) < ($0.says, $1.key) }
+    }
+
+    /// 一条读法落到书上(书有 chapters 章,第 ch 章 segs(ch) 段)。取法依次:items(机算好的、或章级的「先读几篇」)·
+    /// rule: story(故事起止之内)· layer(标了这一层的段,与 layers[].chapters 盖住的整章)· speaker(这个人开口的段)· set(汇读各处)。
+    func plan(_ p: ReadPath, chapters n: Int, segs: (Int) -> Int) -> PathPlan {
+        var out: [Int: PathPlan.Span] = [:]
+        func add(_ ch: Int, _ seg: Int?) {
+            guard (1...max(n, 1)).contains(ch) else { return }
+            guard let seg else { out[ch] = .whole; return }
+            if case .whole = out[ch] { return }
+            guard seg >= 0, seg < segs(ch) else { return }
+            if case .segs(var s) = out[ch] { s.insert(seg); out[ch] = .segs(s) } else { out[ch] = .segs([seg]) }
+        }
+        if let items = p.items, !items.isEmpty {
+            for l in items { add(l.ch, l.seg) }
+        } else if p.ruleKind == .story {
+            for s in sections where s.key.hasPrefix("story:") {
+                for ch in s.from.ch...max(s.from.ch, s.to.ch) where (1...max(n, 1)).contains(ch) {
+                    let a = ch == s.from.ch ? (s.from.seg ?? 0) : 0
+                    let b = ch == s.to.ch ? (s.to.seg ?? segs(ch) - 1) : segs(ch) - 1
+                    if a <= b { for i in a...b { add(ch, i) } }
+                }
+            }
+        } else if let l = p.layer {
+            if let r = layers[l]?.chapters { for ch in r.from...max(r.from, r.to) { add(ch, nil) } }
+            for ck in marks.keys {
+                guard let ch = Int(ck), (1...max(n, 1)).contains(ch) else { continue }
+                if case .whole = out[ch] { continue }
+                for i in 0..<segs(ch) where layerKey(ch: ch, seg: i) == l { add(ch, i) }
+            }
+        } else if let w = p.speaker {
+            for (ck, ss) in marks {
+                guard let ch = Int(ck) else { continue }
+                for (sk, m) in ss where m.says.contains(where: { $0.who == w }) { if let i = Int(sk) { add(ch, i) } }
+            }
+        } else if let k = p.set, let st = sets[k] {
+            for it in st.items { add(it.at.ch, it.at.seg) }
+        }
+        return PathPlan(key: p.key, title: p.title, note: p.note, chapters: out)
     }
 }
 

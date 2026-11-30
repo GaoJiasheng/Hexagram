@@ -131,6 +131,19 @@ struct TOCSheet: View {
                     withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo(model.current.ch, anchor: .center) }
                 }
             }
+            if let p = model.plan {
+                // 筛读生效:目录里不在路径上的章变淡
+                HStack(spacing: 8) {
+                    Image(systemName: "line.3.horizontal.decrease").font(.system(size: 12, weight: .semibold))
+                    Text("读法 · \(p.title)").font(.system(size: 13, weight: .semibold))
+                    Text("亮着的 \(p.chapterCount) \(book.unit)在路径上").font(.system(size: 12)).foregroundStyle(Ink.soft)
+                    Spacer(minLength: 0)
+                }
+                .foregroundStyle(accent)
+                .padding(.horizontal, 12).padding(.vertical, 8)
+                .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+                .accessibilityElement(children: .combine)
+            }
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.faint)
                 TextField("章号或篇名", text: $query)
@@ -242,8 +255,12 @@ struct TOCSheet: View {
 
     // MARK: 一行
 
+    /// 筛读生效、这一章不在路径上。
+    private func offPath(_ no: Int) -> Bool { model.plan.map { !$0.onPath(no) } ?? false }
+
     private func row(_ c: Chapter, part p: BookPart, _ m: Marks) -> some View {
         let current = c.no == model.current.ch
+        let off = offPath(c.no)
         // 十翼的篇章:题名里重复的部名(「系辞上 · 」)去掉
         var title = c.title
         if c.kind == "text", !p.title.isEmpty, title.hasPrefix(p.title + " · ") { title = String(title.dropFirst(p.title.count + 3)) }
@@ -261,6 +278,7 @@ struct TOCSheet: View {
                 indicators(m)
                 ChapterMark(sec: m.sec, color: accent)
             }
+            .opacity(off ? 0.36 : 1)
             .padding(.horizontal, 20).padding(.vertical, 11)
             .background(current ? accent.opacity(0.09) : .clear)
             .overlay(alignment: .leading) { if current { Rectangle().fill(accent).frame(width: 3) } }
@@ -268,7 +286,7 @@ struct TOCSheet: View {
         }
         .buttonStyle(.plain)
         .id(c.no)
-        .accessibilityLabel(accessibility(c, title: title, m, current: current))
+        .accessibilityLabel(accessibility(c, title: title, m, current: current) + (off ? ",不在读法上" : ""))
     }
 
     /// 行尾的小标记:划线条数(有批注换成批注图标)、白话深读、读了几分钟。都很淡,一眼扫过不吵。
@@ -313,6 +331,7 @@ struct TOCSheet: View {
         let current = c.no == model.current.ch
         let learned = m.sec >= Stats.learnedSec
         let g = c.gua!
+        let off = offPath(c.no)
         return Button { pick(c.no) } label: {
             VStack(spacing: 5) {
                 Image(uiImage: Hexagram.image(binary: g.binary, size: CGSize(width: 30, height: 26), color: .black))
@@ -321,6 +340,7 @@ struct TOCSheet: View {
                 Text(Numerals.chinese(c.no)).font(Fonts.num(10, weight: .medium)).foregroundStyle(Ink.faint)
             }
             .frame(maxWidth: .infinity).padding(.vertical, 9)
+            .opacity(off ? 0.36 : 1)
             .background(current ? accent.opacity(0.12) : learned ? accent.opacity(0.05) : Ink.card, in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(current ? accent : Ink.line, lineWidth: current ? 1.5 : 0.5))
             .overlay(alignment: .topTrailing) {
@@ -334,7 +354,7 @@ struct TOCSheet: View {
         }
         .buttonStyle(.plain)
         .id(c.no)
-        .accessibilityLabel("第\(Numerals.chinese(c.no))卦,\(g.fullName)" + (current ? ",正在读" : "") + (learned ? ",学过" : "") + (m.hl > 0 ? ",有划线" : ""))
+        .accessibilityLabel("第\(Numerals.chinese(c.no))卦,\(g.fullName)" + (current ? ",正在读" : "") + (learned ? ",学过" : "") + (m.hl > 0 ? ",有划线" : "") + (off ? ",不在读法上" : ""))
     }
 
     // MARK: 数据
