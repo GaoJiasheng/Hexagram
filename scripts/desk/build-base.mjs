@@ -77,12 +77,14 @@ export function derivePillars(pack) {
           // 随手并举的四个干支两条都对上的机会约二十五分之一。两条都合、又不是一长串里的四个,就认作命例——
           // 《三命通会》里「如某某 乙亥、丙戌、辛丑、戊子」这类不带「命」「造」字样的例,靠它认回来。
           const dun = monthGan(gzs[0][0], gzs[1][1]) === gzs[1][0] && hourGan(gzs[2][0], gzs[3][1]) === gzs[3][0]
-          if (dun && !edge && !dayun) item.kind = 'case'
+          // 并举的日、时(「……等日」「止有四日:……」「……乙巳时」)不是命例:后面三个字里紧跟着日 / 时 / 月,或前面刚说过「四日」「十日」「等日」
+          const listy = /^[，、]?[等四十之]?[日时月]/.test(t.slice(end, end + 3)) || /(四日|十日|等日)[：:，]?$/.test(t.slice(Math.max(0, m.index - 5), m.index))
+          if (dun && !edge && !dayun && !listy) item.kind = 'case'
           if (dayun) {
             item.kind = 'case'; item.dayun = dayun
             if (nextSeg) { item.dayunSeg = si + 1; skipNext.set(`${c.no}|${si + 1}`, item.dayunLen) } else skipUntil = end + item.dayunLen
             delete item.dayunLen
-          } else if (!eg && (/[命造生日时]/.test(near) || alone || /(?:^|[^一-龥])如$|又如$/.test(t.slice(Math.max(0, m.index - 3), m.index)) || /^[，：、;；]?[^，。]{0,2}[贵富贫贱]/.test(t.slice(end, end + 5)))) item.kind = 'case'
+          } else if (!eg && !listy && (/[命造生日时]/.test(near) || alone || /(?:^|[^一-龥])如$|又如$/.test(t.slice(Math.max(0, m.index - 3), m.index)) || /^[，：、;；]?[^，。]{0,2}[贵富贫贱]/.test(t.slice(end, end + 5)))) item.kind = 'case'
         }
         items.push(item)
       }
