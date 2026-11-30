@@ -343,6 +343,48 @@
 - **C 结构图加一种 `chain`**:一条从左到右的链(手机上竖排),每一环一个词、底下一句原文;读到哪一环,那一环亮(页脚的步名已经有,链图接上同一个位置判断)。大学八条目、中庸「诚」的梯子、近思录十四卷的次第、孝经五等之孝都用它。
 - **章号**:孟子、近思录的最小单位是「章 / 条」而不是段。孟子一章跨好几段,用 `marks` 的 `open / close`(节键 `zhang:<篇>.<序>`)标出,页脚与汇读里指认用「梁惠王上 · 七」;近思录条首本来有编号,照用。
 
+### 5.1b 格式细则(读法包 v1 的增补;闸逐条核)
+
+```jsonc
+{
+  "kind": "forgery",                 // 只有托名伪书写;写了它,recite / quiz / paths 三个键不许出现
+  "source": { "daodu": "luozhijing" },   // 证据卡引文回查的那篇站内书级导读(src/data/<组>/daodu/<slug>.json)
+
+  // —— K 跨书:落点多一个可选的 book(书桌的书 id);凡是落点都可以带 ——
+  "xrefs": [ { "from": {"ch": 1, "seg": 5, "k": "邦畿千里，惟民所止"}, "to": {"book": "shijing", "ch": 30, "seg": 12, "k": "邦畿千里"}, "kind": "quote", "note": "引《商颂 · 玄鸟》" } ],
+  // 闸:book 须是清单里有的书;那本书的章、段、k 照样回查。from 不许带 book(互指从本书出发)。
+
+  // —— F 引书:说话人可以是一部书 ——
+  "speakers": { "shi": { "name": "诗", "kind": "book", "book": "shijing" }, "shu": { "name": "书", "kind": "book" } },
+  // kind: "book" 的说话人不进「只看一个人」;带 book 的,点了走这一处的跨书互指(xrefs 里 from 落在同一段、k 相交的那条),没有就只着色
+
+  // —— C 结构图 chain ——
+  "outline": { "kind": "chain", "title": "八条目", "note": "…", "nodes": [ { "title": "格物", "note": "原文一句", "at": {"ch": 1, "seg": 0, "k": "致知在格物"}, "gloss": {"ch": 1, "seg": 6} } ] },
+  // chain 的节点:title 必填;at 是经文里说它的那一处(判「读到哪一环」用它所在的步 / 段);gloss 是后文解它的那一段(可省,可带 book)
+  // 一本书可以有不止一张结构图:outline 可以是数组(第一张是主图);鬼谷子等旧包的单个对象照认
+
+  // —— M 辨伪 ——
+  "flaws": [ { "at": {"ch": 1, "seg": 0, "k": "巧言、令色、足恭"}, "kind": "misquote", "note": "一句说明(≤ 60 字)", "trick": "mixquote",
+               "basis": { "at": {"book": "lunyu", "ch": 5, "seg": 24, "k": "…"} } } ],
+  // kind:misquote(basis.at 必填,指到被引的原文)· unsourced(basis 可无;note 只许说「出处待考」之类,不许说伪造)·
+  //      staged(basis 可无,依据就是正文)· selfclash(basis.at 必填,本书另一处)· history(basis.quote 必填,须是 source.daodu 那篇导读或本书延伸的原话子串)
+  // trick:挂到哪一种手法(cards 里的 trick:<键>),可省
+  "dissect": { "1": { "says": "它说了什么(≤ 80 字,照原文概括,不加评价)",
+                      "leans": [ { "note": "依附什么(≤ 40 字)", "at": {"book": "lunyu", "ch": 5, "seg": 24} } ],   // at 可省
+                      "swap": "偷换在哪(≤ 80 字)", "spot": "怎么识破(≤ 60 字,可省)" } },
+  "cards": { "ev:catalog": { "name": "著录里查不到", "brief": "…", "body": ["…"], "cites": [ { "quote": "导读原话" } ] } },
+  // 证据卡(键以 ev: 开头)必须带 cites,每条 quote 是 source.daodu 那篇导读的精确子串(比对前去掉导读里的 ** 记号)
+  "indexes": [ { "key": "evidence", "title": "凭什么说它是伪书", "items": [ { "title": "著录里查不到", "card": "ev:catalog" } ] } ],
+
+  // —— L 叠章(诗经;机算)——
+  "stanzas": { "1": [ { "title": 0, "from": 1, "to": 5, "repeat": false }, { "title": 21, "from": 22, "to": 24, "repeat": true, "swaps": ["采", "有", "掇", "捋", "袺", "襭"] } ] }
+  // 每首诗:title 诗题段、from–to 各章所在的段(一章一段)、repeat 是否重章(相邻两章相同的字过半)、swaps 换掉的字(机算,可省)
+}
+```
+
+- 伪书包(`kind: "forgery"`)另核:每一章都有 `dissect`;`cards` 里有 `ev:` 证据卡至少三张、且都挂在 `indexes` 的 `evidence` 里;说明文字(dissect、flaws.note、卡)里不许出现教人施用的句式——这一条机器只做粗筛(「可以用来」「学会这一招」「职场」「谈判」一类词),终审靠人。
+- `marks` 的节键 `zhang:<章>.<序>`(孟子的章):`open / close` 成对,页脚与汇读指认用章题 + 序数。
+
 ### 5.2 读法卡
 
 **孟子**(B 对话 + 论辩;14 篇、743 段、4.5 万字,段长中位 34 字、最长 446)
