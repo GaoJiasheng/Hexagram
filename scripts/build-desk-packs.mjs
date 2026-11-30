@@ -19,6 +19,7 @@
 //   verse?          韵文书(诗词曲、黄庭…):App 按句读断行排
 //   bundled?        随 App 带核心包的那几本(首发六本)
 //   layers          { trans, notes, xiang }:有译文 / 注释 / 详注的章数
+//   study?          { file, bytes }:读法包(<id>.study.<哈希>.json),仅 DESK_STUDY=1 时发布;格式见 docs/desk-reading-spec.md §1
 //   baihua          { file, bytes, chapters, figs, figsDone, essays?, subs? }:essays = 章级白话篇数、subs = 细粒度白话篇数(有细粒度时才写)
 // 核心包 `{ id, verse?, chapters: [{ no, title, src, kind?, gua?, verse?, segs: [{ o, t?, n?, label?, line?, kind? }], yanyi? }], version }`:
 //   seg.kind 'title'  诗题段(texts.json 设 poemTitles 的书里独立成段的《X》),App 排成章内小标题;原文照旧一字不差
@@ -28,6 +29,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
+import { checkStudy } from './desk/check-desk-study.mjs'
 import { figKey, checkFig } from './desk/fig-gate.mjs'
 import { DESK_BOOKS, CATEGORIES, COLLISIONS } from './desk/books.mjs'
 import { subChapter, isSubKey } from './lib/sub-chapter.mjs'
@@ -266,6 +268,23 @@ const classicOf = (corpus, slug) => {
   return classicCache.get(p)
 }
 
+// 读法包(docs/desk-reading-spec.md §1):仅当环境变量 DESK_STUDY=1 才发布;不设则产物与没有这一步时逐字节一致。
+// 取 scripts/.cache/desk-study/<id>.study.json(build-study.mjs 的产物,已过它自己的闸),压成单行、按内容哈希命名;
+// 这里再用 checkStudy 对着刚出的核心包查一遍,不过就报错(读法包落点对不上核心包,发出去会错位)。
+const STUDY_CACHE = path.join(ROOT, 'scripts/.cache/desk-study')
+function buildStudy(spec, body) {
+  if (process.env.DESK_STUDY !== '1') return null
+  const src = path.join(STUDY_CACHE, `${spec.id}.study.json`)
+  if (!exists(path.relative(ROOT, src))) return null
+  const pack = JSON.parse(fs.readFileSync(src, 'utf8'))
+  const { errors } = checkStudy(pack, body)
+  for (const e of errors) err(`读法包 ${e}`)
+  const json = JSON.stringify(pack)
+  const file = `${spec.id}.study.${crypto.createHash('sha1').update(json).digest('hex').slice(0, 10)}.json`
+  fs.writeFileSync(path.join(OUT, file), json)
+  return { file, bytes: Buffer.byteLength(json) }
+}
+
 // 写出一本书的包,返回 manifest 条目(meta0:站内 texts.json 的书目元数据;易经没有,用 spec 里的字段)
 function finish(spec, meta0, chapters, parts, chars) {
   const verse = !!meta0.verse
@@ -275,6 +294,7 @@ function finish(spec, meta0, chapters, parts, chars) {
   const file = `${spec.id}.${version}.json`
   fs.writeFileSync(path.join(OUT, file), JSON.stringify({ ...body, version }))
   const baihua = buildBaihua(spec, chapters)
+  const study = buildStudy(spec, body)
   const disclaimer = disclaimerOf(spec, meta0)
   // 有几章带译文 / 注释 / 详注(书目页一行小字用)
   const layers = {
@@ -307,6 +327,7 @@ function finish(spec, meta0, chapters, parts, chars) {
     file,
     bytes: Buffer.byteLength(json),
     ...(baihua ? { baihua } : {}),
+    ...(study ? { study } : {}),
   }
 }
 

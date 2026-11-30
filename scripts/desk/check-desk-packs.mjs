@@ -7,10 +7,29 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { DESK_BOOKS } from './books.mjs'
+import { checkStudy } from './check-desk-study.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'public/desk/v1')
 export const FIRST_SIX = ['daodejing', 'lunyu', 'sunzi', 'guiguzi', 'zhuangzi', 'yijing']
+
+// 清单里带 study 的:文件在、字节数对、文件名里的哈希对、内容过读法包的闸(落点对着该书核心包回查)
+export function checkStudyEntry(b, dir = OUT) {
+  const bad = []
+  const f = path.join(dir, b.study.file)
+  if (!fs.existsSync(f)) return [`${b.id}:缺读法包 ${b.study.file}`]
+  const buf = fs.readFileSync(f)
+  if (buf.length !== b.study.bytes) bad.push(`${b.id}:读法包字节数 ${buf.length} 与清单 ${b.study.bytes} 不符`)
+  const m = /^([a-z0-9-]+)\.study\.([0-9a-f]{10})\.json$/.exec(b.study.file)
+  if (!m || m[1] !== b.id) bad.push(`${b.id}:读法包文件名「${b.study.file}」形态不对`)
+  else if (crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10) !== m[2]) bad.push(`${b.id}:读法包文件名里的哈希与内容不符`)
+  let pack
+  try { pack = JSON.parse(buf.toString('utf8')) } catch { return [...bad, `${b.id}:读法包不是合法 JSON`] }
+  if (pack.book !== b.id) bad.push(`${b.id}:读法包的 book 是「${pack.book}」`)
+  const core = path.join(dir, b.file)
+  if (fs.existsSync(core)) bad.push(...checkStudy(pack, JSON.parse(fs.readFileSync(core, 'utf8'))).errors)
+  return bad
+}
 
 // 返回问题清单(空 = 过)
 export function checkManifest(dir = OUT, { strictList = true } = {}) {
@@ -24,6 +43,7 @@ export function checkManifest(dir = OUT, { strictList = true } = {}) {
     ids.add(b.id)
     if (!/^[a-z0-9-]+$/.test(b.id)) bad.push(`id「${b.id}」不合形态`)
     for (const f of [b.file, b.baihua?.file].filter(Boolean)) if (!fs.existsSync(path.join(dir, f))) bad.push(`${b.id}:缺文件 ${f}`)
+    if (b.study) bad.push(...checkStudyEntry(b, dir))
     if (!b.category) bad.push(`${b.id}:没有 category`)
     else if (!m.categories?.includes(b.category)) bad.push(`${b.id}:门类「${b.category}」不在 categories 里`)
   }
