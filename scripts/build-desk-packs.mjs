@@ -20,6 +20,8 @@
 //   bundled?        随 App 带核心包的那几本(首发六本)
 //   layers          { trans, notes, xiang }:有译文 / 注释 / 详注的章数
 //   study?          { file, bytes }:读法包(<id>.study.<哈希>.json),有就发布(DESK_STUDY=0 可关;owner 2026-11-30 定打开);格式见 docs/desk-reading-spec.md §1
+//   base?           { group, file, bytes }:组包(<组>.base.<哈希>.json,概念层,一组书共用一份;同组各书指向同一个文件),只在这本书的读法包里带 base 键时才有
+//                   (DESK_STUDY=0 时与读法包一同不带);格式见 docs/desk-reading-spec.md §6.4b
 //   baihua          { file, bytes, chapters, figs, figsDone, essays?, subs? }:essays = 章级白话篇数、subs = 细粒度白话篇数(有细粒度时才写)
 // 核心包 `{ id, verse?, chapters: [{ no, title, src, kind?, gua?, verse?, segs: [{ o, t?, n?, label?, line?, kind? }], yanyi? }], version }`:
 //   seg.kind 'title'  诗题段(texts.json 设 poemTitles 的书里独立成段的《X》),App 排成章内小标题;原文照旧一字不差
@@ -274,6 +276,20 @@ const classicOf = (corpus, slug) => {
 const STUDY_CACHE = path.join(ROOT, 'scripts/.cache/desk-study')
 const studyChecks = []      // {pack, body}:读法包待查
 const corePaths = new Map() // 书 id → 刚写出的核心包文件(取书函数用)
+// 组包(读法包里 base: "<组>"):scripts/.cache/desk-base/<组>.base.json 压成单行、按内容哈希命名,同一组只写一次
+const BASE_CACHE = path.join(ROOT, 'scripts/.cache/desk-base')
+const baseEntries = new Map()   // 组 → { group, file, bytes }
+function buildBase(group) {
+  if (baseEntries.has(group)) return baseEntries.get(group)
+  const src = path.join(BASE_CACHE, `${group}.base.json`)
+  if (!fs.existsSync(src)) { err(`读法包要用组包「${group}」,但没有 ${path.relative(ROOT, src)}(先跑 node scripts/desk/build-base.mjs ${group})`); return null }
+  const json = JSON.stringify(JSON.parse(fs.readFileSync(src, 'utf8')))
+  const file = `${group}.base.${crypto.createHash('sha1').update(json).digest('hex').slice(0, 10)}.json`
+  fs.writeFileSync(path.join(OUT, file), json)
+  const e = { group, file, bytes: Buffer.byteLength(json) }
+  baseEntries.set(group, e)
+  return e
+}
 function buildStudy(spec, body) {
   if (process.env.DESK_STUDY === '0') return null
   const src = path.join(STUDY_CACHE, `${spec.id}.study.json`)
@@ -284,7 +300,8 @@ function buildStudy(spec, body) {
   const json = JSON.stringify(pack)
   const file = `${spec.id}.study.${crypto.createHash('sha1').update(json).digest('hex').slice(0, 10)}.json`
   fs.writeFileSync(path.join(OUT, file), json)
-  return { file, bytes: Buffer.byteLength(json) }
+  const base = pack.base ? buildBase(pack.base) : null
+  return { file, bytes: Buffer.byteLength(json), base }
 }
 
 // 写出一本书的包,返回 manifest 条目(meta0:站内 texts.json 的书目元数据;易经没有,用 spec 里的字段)
@@ -297,7 +314,7 @@ function finish(spec, meta0, chapters, parts, chars) {
   fs.writeFileSync(path.join(OUT, file), JSON.stringify({ ...body, version }))
   corePaths.set(spec.id, path.join(OUT, file))
   const baihua = buildBaihua(spec, chapters)
-  const study = buildStudy(spec, body)
+  const { base, ...study } = buildStudy(spec, body) || {}
   const disclaimer = disclaimerOf(spec, meta0)
   // 有几章带译文 / 注释 / 详注(书目页一行小字用)
   const layers = {
@@ -330,7 +347,8 @@ function finish(spec, meta0, chapters, parts, chars) {
     file,
     bytes: Buffer.byteLength(json),
     ...(baihua ? { baihua } : {}),
-    ...(study ? { study } : {}),
+    ...(study.file ? { study } : {}),
+    ...(base ? { base } : {}),
   }
 }
 

@@ -410,3 +410,36 @@ describe('读法包闸 · S2 增补', () => {
     expect(skipped).toEqual(['daxue → ghost'])
   })
 })
+
+// 组包接线:base / needs / pillars(机算键)
+describe('读法包闸 · 组包接线', () => {
+  const GRP = { group: 'g', v: 1, books: ['fake'], concepts: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {}, g: {} } }
+  const bases = (g) => (g === 'g' ? GRP : null)
+  const BOOK2 = { chapters: [{ no: 1, segs: [{ o: '年柱甲子、月柱乙丑。' }, { o: '命：丙寅丁卯戊辰己巳' }] }] }
+  const go = (p) => checkStudy(p, BOOK2, { bases })
+  const item = (o = {}) => ({ ch: 1, seg: 1, at: 2, raw: '丙寅丁卯戊辰己巳', pillars: ['丙寅', '丁卯', '戊辰', '己巳'], kind: 'case', ...o })
+
+  it('正:三样齐全的过', () => {
+    const r = go(base({ base: 'g', needs: { 1: ['a', 'b'] }, pillars: [item({ dayun: ['庚午', '辛未', '壬申'] })] }))
+    expect(r.errors).toEqual([])
+  })
+  it('反:base 不存在 / 书不在组里 / 缺 base', () => {
+    expect(has(go(base({ base: 'nope' })), /组包「nope」不存在/)).toBe(true)
+    expect(has(checkStudy(base({ book: 'other', base: 'g' }), BOOK2, { bases }), /不在组包「g」的 books/)).toBe(true)
+    expect(has(go(base({ needs: { 1: ['a'] } })), /没有 base/)).toBe(true)
+  })
+  it('反:needs 章号、概念 id、条数、重复', () => {
+    expect(has(go(base({ base: 'g', needs: { 9: ['a'] } })), /没有第 9 章/)).toBe(true)
+    expect(has(go(base({ base: 'g', needs: { 1: ['zz'] } })), /概念「zz」不在组包/)).toBe(true)
+    expect(has(go(base({ base: 'g', needs: { 1: ['a', 'b', 'c', 'd', 'e', 'f', 'g'] } })), /7 条,超过 6/)).toBe(true)
+    expect(has(go(base({ base: 'g', needs: { 1: ['a', 'a'] } })), /重复/)).toBe(true)
+  })
+  it('反:pillars 落点、raw、干支、kind、dayun', () => {
+    expect(has(go(base({ base: 'g', pillars: [item({ seg: 7 })] })), /只有 2 段/)).toBe(true)
+    expect(has(go(base({ base: 'g', pillars: [item({ at: 3 })] })), /不是该段原文从下标 3 起的子串/)).toBe(true)
+    expect(has(go(base({ base: 'g', pillars: [item({ pillars: ['丙寅', '丁卯', '戊辰'] })] })), /恰是四个合法干支/)).toBe(true)
+    expect(has(go(base({ base: 'g', pillars: [item({ pillars: ['丙寅', '丁卯', '戊辰', '甲丑'] })] })), /恰是四个合法干支/)).toBe(true)
+    expect(has(go(base({ base: 'g', pillars: [item({ kind: 'maybe' })] })), /kind「maybe」/)).toBe(true)
+    expect(has(go(base({ base: 'g', pillars: [item({ dayun: ['庚午', '甲丑'] })] })), /dayun/)).toBe(true)
+  })
+})

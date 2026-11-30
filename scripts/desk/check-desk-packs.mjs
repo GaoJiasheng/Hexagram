@@ -26,9 +26,45 @@ export function checkStudyEntry(b, dir = OUT, books = makeBookGetter(dir)) {
   let pack
   try { pack = JSON.parse(buf.toString('utf8')) } catch { return [...bad, `${b.id}:读法包不是合法 JSON`] }
   if (pack.book !== b.id) bad.push(`${b.id}:读法包的 book 是「${pack.book}」`)
+  // 读法包里的 base:对着清单里这本书挂的那份组包核(不看 scripts/.cache,发布出去的才算数)
+  const bases = (g) => { const bf = b.base?.group === g ? path.join(dir, b.base.file) : null; return bf && fs.existsSync(bf) ? JSON.parse(fs.readFileSync(bf, 'utf8')) : null }
   const core = path.join(dir, b.file)
-  if (fs.existsSync(core)) bad.push(...checkStudy(pack, JSON.parse(fs.readFileSync(core, 'utf8')), { books }).errors)
+  if (fs.existsSync(core)) bad.push(...checkStudy(pack, JSON.parse(fs.readFileSync(core, 'utf8')), { books, bases }).errors)
   return bad
+}
+
+// 清单里带 base 的:文件在、字节数对、文件名 <组>.base.<哈希>.json 的哈希对、组名对得上、本书在组包 books 里;
+// 与本书读法包的 base 键互相对得上(读法包写了 base 清单就得有,反之亦然)
+export function checkBaseEntry(b, dir = OUT) {
+  const bad = []
+  const e = b.base
+  if (!e || typeof e.group !== 'string' || typeof e.file !== 'string') return [`${b.id}:base 条目缺 group / file`]
+  const f = path.join(dir, e.file)
+  if (!fs.existsSync(f)) return [`${b.id}:缺组包 ${e.file}`]
+  const buf = fs.readFileSync(f)
+  if (buf.length !== e.bytes) bad.push(`${b.id}:组包字节数 ${buf.length} 与清单 ${e.bytes} 不符`)
+  const m = /^([a-z][a-z0-9]*)\.base\.([0-9a-f]{10})\.json$/.exec(e.file)
+  if (!m || m[1] !== e.group) bad.push(`${b.id}:组包文件名「${e.file}」形态不对(应为 ${e.group}.base.<哈希>.json)`)
+  else if (crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10) !== m[2]) bad.push(`${b.id}:组包文件名里的哈希与内容不符`)
+  try {
+    const g = JSON.parse(buf.toString('utf8'))
+    if (g.group !== e.group) bad.push(`${b.id}:组包里的 group 是「${g.group}」,清单写「${e.group}」`)
+    if (!(g.books || []).includes(b.id)) bad.push(`${b.id}:本书不在组包「${e.group}」的 books 里`)
+  } catch { bad.push(`${b.id}:组包不是合法 JSON`) }
+  return bad
+}
+
+// 读法包里的 base 键与清单的 base 条目互相对得上
+function checkBaseLink(b, dir) {
+  if (!b.study) return b.base ? [`${b.id}:清单有 base 却没有读法包(study)`] : []
+  const f = path.join(dir, b.study.file)
+  if (!fs.existsSync(f)) return []     // 缺文件另有一条报
+  let g
+  try { g = JSON.parse(fs.readFileSync(f, 'utf8')).base } catch { return [] }
+  if (g == null && b.base) return [`${b.id}:清单有 base,读法包里没有 base 键`]
+  if (g != null && !b.base) return [`${b.id}:读法包写了 base「${g}」,清单里没有 base 条目`]
+  if (g != null && g !== b.base.group) return [`${b.id}:读法包的 base「${g}」与清单的组「${b.base.group}」不一致`]
+  return []
 }
 
 // 返回问题清单(空 = 过)
@@ -45,9 +81,15 @@ export function checkManifest(dir = OUT, { strictList = true } = {}) {
     if (!/^[a-z0-9-]+$/.test(b.id)) bad.push(`id「${b.id}」不合形态`)
     for (const f of [b.file, b.baihua?.file].filter(Boolean)) if (!fs.existsSync(path.join(dir, f))) bad.push(`${b.id}:缺文件 ${f}`)
     if (b.study) bad.push(...checkStudyEntry(b, dir, books))
+    if (b.base) bad.push(...checkBaseEntry(b, dir))
+    bad.push(...checkBaseLink(b, dir))
     if (!b.category) bad.push(`${b.id}:没有 category`)
     else if (!m.categories?.includes(b.category)) bad.push(`${b.id}:门类「${b.category}」不在 categories 里`)
   }
+  // 同一组的各书指向同一个组包文件
+  const byGroup = new Map()
+  for (const b of m.books) if (b.base?.group) byGroup.set(b.base.group, new Set([...(byGroup.get(b.base.group) || []), b.base.file]))
+  for (const [g, files] of byGroup) if (files.size > 1) bad.push(`组「${g}」的各书指向了不同的组包文件:${[...files].join('、')}`)
   const bundled = m.books.filter((b) => b.bundled).map((b) => b.id)
   if (bundled.join() !== FIRST_SIX.join()) bad.push(`随 App 带的应是首发六本,清单里是 ${bundled.join(' ')}`)
   const want = DESK_BOOKS.map((b) => b.id)

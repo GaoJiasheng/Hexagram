@@ -118,6 +118,8 @@
 - `skeleton`:步的段范围依次往后、不重叠(带 `k` 的步可与前一步同段,`k` 是该段原文子串,同段各步按起点先后排);`lists` 每组有 `title`、至少一条;每条的 `at` 在本章、`at.k` 与名目 `k` 都是该段原文子串;写了旧的 `steps[].items` 算错。
 - 字数:`gist` ≤ 30,`brief` ≤ 60,`body` 每段 ≤ 160,`note` ≤ 40(卡的成语、汇读 / 背诵 / 第二目录的条目同此)。
 
+**组包接线(三个机算根键,2026-12-01;不由人写,真源里出现算错,由 `build-study` 并进来)**:`base: "<组>"`(这本书用的组包,组包的 `books` 须含本书)· `needs: {"<章号>": ["<概念 id>", …]}`(每章前置条,id 须在组包 `concepts` 里,每章 ≤ 6、不重复)· `pillars: [{ch, seg, at, raw, pillars, kind, dayun?}]`(四柱落点:`raw` 是该段原文从 UTF-16 下标 `at` 起的精确子串,`pillars` 恰四个合法干支,`kind` 为 `case` / `generic`,`dayun` 各项合法干支)。清单里用了组包的书另带 `base: {group, file, bytes}`(见 §6.4b)。
+
 草稿(`scripts/authored/desk-study/drafts/<id>.json`,各书代理起草,build-study 不扫)转正式:`node scripts/desk/study/normalize-draft.mjs <id> [--dry]`——旧写法(步的 `items`、同段数组的 `label / card`、`outline.groups / fables`、写成说明文字的 `rule`……)转成上面的格式,写到 `scripts/authored/desk-study/<id>.json`,顺手过一遍闸;幂等。
 
 ## 2 · 九个通用件
@@ -590,6 +592,7 @@
 ```
 - 落点一律带 `book`(组包不属于某一本)。闸:落点与 `k` 回查;`needs` 指得到、无环;`aliases` 不与别的概念的名字或别称撞;`origin.quotes / history.quotes` 是站内导读、人物志的子串;`calc` 过引擎;我方文字不许有断语词(命理)、功效用法词(中医)、工法词(内丹)——粗筛,终审靠人。
 - 各书的 `pillars`(四柱落点)、`needs`(每章的前置条)由脚本从组包与原文机算,进各书自己的读法包。
+- **接线**:`build-base.mjs` 出 `scripts/.cache/desk-base/<组>.base.json` 与各书的 `needs / pillars` 产物;`build-study.mjs` 把它们并进读法包的 `base / needs / pillars` 三个根键(格式见 §1 末;属组包而无人写真源的书出只含这三键的读法包,例 `{"book":"sanming","v":1,"base":"mingli","needs":{"1":["yinyang","wuxing"]},"pillars":[{"ch":8,"seg":0,"at":339,"raw":"甲子乙丑、甲午乙未","pillars":["甲子","乙丑","甲午","乙未"],"kind":"generic"}]}`)。`build-desk-packs.mjs` 把组包按内容哈希拷成 `<组>.base.<哈希>.json`,清单里该组每本书的条目带 `base: {"group":"mingli","file":"mingli.base.<哈希>.json","bytes":N}`(同组各书指向同一个文件;`DESK_STUDY=0` 时不带);`check-desk-packs` 核文件在、哈希与文件名一致、字节数对、同组同文件、读法包的 `base` 键与清单一致。
 
 ### 6.5 内容怎么产(Codex)
 

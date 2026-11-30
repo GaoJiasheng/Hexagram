@@ -15,6 +15,8 @@ npm version patch --no-git-tag-version | tail -1 || exit 1
 # 读法包随内容下发(owner 2026-11-30 定打开):先从真源重出一遍,保证线上发的与随 App 带的同源(线上的会盖过 App 里带的)
 # 次序:先不带读法包出一遍内容包(读法包的落点要对着最新的原文核)→ 重出读法包 → 再带着读法包出一遍
 DESK_STUDY=0 node scripts/build-desk-packs.mjs 2>&1 | tail -1 || exit 1
+# 组包(概念层)先从真源出一遍:每本书读法包里的 needs / pillars 与 base 都依赖它(build-study 也会在产物过期时自动补跑,这里显式做一遍)
+for f in scripts/authored/desk-base/*.json; do node scripts/desk/build-base.mjs "$(basename "$f" .json)" 2>&1 | grep -E '^(✓|✗)' || exit 1; done
 node scripts/desk/build-study.mjs 2>&1 | tail -1 || exit 1
 node scripts/build-desk-packs.mjs 2>&1 | tail -2 || exit 1
 # 闸:随书桌 App 带的六本(清单里 bundled 的)核心包文件名不许变。书桌 1.0.0 (5) 及更早的包,这六本只从 App 包里读,

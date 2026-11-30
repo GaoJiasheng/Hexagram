@@ -4,13 +4,20 @@
 //   → 合并、过闸(check-desk-study.mjs)→ scripts/.cache/desk-study/<id>.study.json(以后发布用)
 //   内置六本另写一份 apps/desk/Desk/Study/<id>.study.json(入库;App 构建时当资源带上)。
 //   drafts/ 子目录是各书代理的草稿,不扫;转正式用 scripts/desk/study/normalize-draft.mjs <id>。
+//   组包接线(docs/desk-reading-spec.md §1 / §6.4b):书若属某个组包(scripts/authored/desk-base/<组>.json 的 books),把
+//     scripts/.cache/desk-base/<书>.needs.json / .pillars.json(build-base 的机算产物)并进读法包的 needs / pillars,另写 base: "<组>"。
+//     这三个键不由人写——真源里出现算错。属于组包但没有人写真源的书(命理九本),出一份只含机算键的读法包 {book, v:1, base, needs, pillars}
+//     (空的键省掉,三样全空就不出包);不带参数时这些书一并出,带书 id 时只出点名的。
+//     先决条件:要出的书所在的组,若 scripts/.cache/desk-base/<组>.base.json 不在、比真源旧、或书的 needs.json 缺,
+//     这里自动先调 `build-base.mjs <组>`(过不了闸就整体报错退出);发版脚本里也显式先跑一遍 build-base,两处并不冲突。
 //   合并后展开整章的层:layers[键].chapters 带 card 的,给这些章的第 0 段补 card(expandLayerCards)。
 // 周易另有四步:卡里引文按 eg.src 回查站内原文、文言分节校验、各卦提要(src/data/yijing/hexagrams.json)——第一期起就有;
 //   外加 marks 由内容包派生(yijingMarks:每段属经属传、段名与卡、爻辞与文言两种节、十翼各篇的卡),App 排版只读它,不再按段名猜。
 import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkStudy, collectBackrefs, loadBookPack, makeBookGetter, TOP_KEYS, STUDY_CACHE } from './check-desk-study.mjs'
+import { checkStudy, collectBackrefs, loadBookPack, makeBookGetter, TOP_KEYS, STUDY_CACHE, BASE_CACHE, BASE_AUTHORED, MACHINE_KEYS } from './check-desk-study.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'))
@@ -135,6 +142,7 @@ const LIST_KEYS = ['xrefs', 'recite', 'quiz', 'paths', 'indexes', 'parallel', 'f
 function merge(base, part, where, err) {
   for (const [k, v] of Object.entries(part)) {
     if (k === 'book' || k === 'v') continue
+    if (MACHINE_KEYS.includes(k)) { err(`${where}:${k} 是机算的(build-study 从组包 scripts/authored/desk-base/ 与 scripts/.cache/desk-base/ 并进来),真源里不许写`); continue }
     if (k === 'backrefs') { err(`${where}:backrefs 是机算的(build-study 从别的书的 xrefs 汇来),真源里不许写`); continue }
     if (MAP_KEYS.includes(k)) {
       base[k] ??= {}
@@ -202,8 +210,46 @@ function assemble(id) {
   if (fs.existsSync(dDir)) for (const f of fs.readdirSync(dDir).filter((f) => f.endsWith('.json')).sort()) merge(out, JSON.parse(fs.readFileSync(path.join(dDir, f), 'utf8')), `derived/${id}/${f}`, err)
   if (id === 'yijing' && src.backrefs !== undefined) err(`${id}.json:backrefs 是机算的(build-study 从别的书的 xrefs 汇来),真源里不许写`)
   expandLayerCards(out)
-  out = ordered(out)
+  out = ordered(attachBase(out))
   return { out, errs }
+}
+
+// —— 组包接线 ——
+const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
+const jsonNames = (dir, re) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => re.test(f)).map((f) => f.replace(re, '')).sort() : [])
+// 书 id → 组:真源的 books 优先,产物(无真源的组)其次
+const BOOK_GROUP = new Map()
+for (const g of jsonNames(BASE_CACHE, /\.base\.json$/)) for (const b of readJson(path.join(BASE_CACHE, `${g}.base.json`)).books || []) BOOK_GROUP.set(b, g)
+for (const g of jsonNames(BASE_AUTHORED, /\.json$/)) for (const b of readJson(path.join(BASE_AUTHORED, `${g}.json`)).books || []) BOOK_GROUP.set(b, g)
+
+// 先决条件:这些书所在的组,产物缺 / 旧了就先跑 build-base
+function ensureBase(bookIds) {
+  const groups = new Set(bookIds.map((b) => BOOK_GROUP.get(b)).filter((g) => g && fs.existsSync(path.join(BASE_AUTHORED, `${g}.json`))))
+  for (const g of groups) {
+    const src = path.join(BASE_AUTHORED, `${g}.json`)
+    const out = path.join(BASE_CACHE, `${g}.base.json`)
+    const books = readJson(src).books || []
+    const stale = !fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(src).mtimeMs || books.some((b) => !fs.existsSync(path.join(BASE_CACHE, `${b}.needs.json`)))
+    if (!stale) continue
+    console.log(`· 组包「${g}」的产物缺或比真源旧,先跑 build-base.mjs ${g}`)
+    try { execFileSync(process.execPath, [path.join(ROOT, 'scripts/desk/build-base.mjs'), g], { stdio: 'inherit' }) } catch { console.error(`✗ build-base ${g} 没过,先把组包真源修好`); process.exit(1) }
+  }
+}
+
+// 把组包的机算键并进一本书的读法包(没有组包的书原样返回;空的键省掉)
+function attachBase(out) {
+  const g = BOOK_GROUP.get(out.book)
+  if (!g || !fs.existsSync(path.join(BASE_CACHE, `${g}.base.json`))) return out
+  const rd = (f) => (fs.existsSync(path.join(BASE_CACHE, f)) ? readJson(path.join(BASE_CACHE, f)) : null)
+  const needs = Object.fromEntries(Object.entries(rd(`${out.book}.needs.json`)?.chapters || {}).filter(([, a]) => a.length))
+  const pillars = rd(`${out.book}.pillars.json`)?.items || []
+  if (!Object.keys(needs).length && !pillars.length) return out
+  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}) }
+}
+// 属于组包、没有人写真源的书:只含机算键的读法包;全空返回 null
+function assembleBaseOnly(id) {
+  const out = attachBase({ book: id, v: 1 })
+  return out.base ? { out: ordered(out), errs: [] } : null
 }
 
 // 第二步:过闸(跨书落点按清单取别的书的内容包回查)
@@ -228,12 +274,20 @@ function addBackrefs(assembled) {
 }
 
 const want = process.argv.slice(2)
-const ids = fs.readdirSync(path.join(ROOT, AUTHORED)).filter((f) => f.endsWith('.json') && !SKIP.has(f)).map((f) => f.replace(/\.json$/, '')).sort()
-const todo = want.length ? ids.filter((i) => want.includes(i)) : ids
-for (const w of want) if (!ids.includes(w)) { console.error(`✗ 没有 ${AUTHORED}/${w}.json`); process.exit(1) }
-
+const authoredIds = fs.readdirSync(path.join(ROOT, AUTHORED)).filter((f) => f.endsWith('.json') && !SKIP.has(f)).map((f) => f.replace(/\.json$/, '')).sort()
+const baseOnlyIds = [...BOOK_GROUP.keys()].filter((b) => !authoredIds.includes(b)).sort()
+const ids = [...authoredIds, ...baseOnlyIds].sort()
+for (const w of want) if (!ids.includes(w)) { console.error(`✗ 没有 ${AUTHORED}/${w}.json,也不属于任何组包`); process.exit(1) }
+const todo0 = want.length ? ids.filter((i) => want.includes(i)) : ids
+ensureBase(todo0)
 // 全部真源都合并一遍(只重建几本时也一样),才算得出每本的 backrefs,结果与全量构建一致;但只对 todo 里的书过闸、落盘
-const assembled = Object.fromEntries(ids.map((id) => [id, assemble(id)]))
+const assembled = {}
+for (const id of ids) {
+  const a = authoredIds.includes(id) ? assemble(id) : assembleBaseOnly(id)
+  if (a) assembled[id] = a
+}
+const todo = todo0.filter((i) => assembled[i])
+for (const i of todo0) if (!assembled[i]) console.log(`· ${i}:属于组包但机算键全空,不出读法包`)
 addBackrefs(assembled)
 const getBook = makeBookGetter()
 let failed = false

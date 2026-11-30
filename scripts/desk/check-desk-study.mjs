@@ -7,12 +7,26 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bookById } from './books.mjs'
+import { isValidGanZhi } from '../../src/features/shared/ganzhi/index.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const PACKS = path.join(ROOT, 'public/desk/v1')
 export const STUDY_CACHE = path.join(ROOT, 'scripts/.cache/desk-study')
+export const BASE_CACHE = path.join(ROOT, 'scripts/.cache/desk-base')
+export const BASE_AUTHORED = path.join(ROOT, 'scripts/authored/desk-base')
+// 机算键(组包的接线,docs/desk-reading-spec.md §1 / §6.4b):由 build-study 从组包与 scripts/.cache/desk-base/ 并进来,人写的真源里不许出现
+export const MACHINE_KEYS = ['base', 'needs', 'pillars']
+export const NEEDS_MAX = 6
+export const PILLAR_KINDS = ['case', 'generic']
 
-export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua']
+/** 取一份组包:先看构建产物 scripts/.cache/desk-base/<组>.base.json,没有再看真源;都没有返回 null。 */
+export function loadBase(group, cacheDir = BASE_CACHE, authoredDir = BASE_AUTHORED) {
+  if (typeof group !== 'string' || !/^[a-z][a-z0-9]*$/.test(group)) return null
+  for (const f of [path.join(cacheDir, `${group}.base.json`), path.join(authoredDir, `${group}.json`)]) if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'))
+  return null
+}
+
+export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua', 'base', 'needs', 'pillars']
 export const LAYER_STYLES = ['flush', 'flush-bold', 'indent', 'rule', 'quiet']
 export const OUTLINE_KINDS = ['tree', 'grid', 'matrix', 'list', 'chain']
 export const FLAW_KINDS = ['misquote', 'unsourced', 'staged', 'selfclash', 'history']
@@ -717,6 +731,43 @@ export function checkStudy(pack, book, opts = {}) {
     scanAll('dissect', pack.dissect)
     for (const [i, f] of (Array.isArray(pack.flaws) ? pack.flaws : []).entries()) scan(`flaws[${i}].note`, f?.note)
     for (const [k, c] of Object.entries(cards)) { scan(`cards.${k}.brief`, c.brief); scanAll(`cards.${k}.body`, c.body) }
+  }
+
+  // —— N 组包接线(机算:build-study 并进来;base / needs / pillars,格式见 spec §6.4b)——
+  if (pack.base != null || pack.needs != null || pack.pillars != null) {
+    const wb = pack.base
+    const grp = typeof wb === 'string' ? (opts.bases ? opts.bases(wb) : loadBase(wb)) : null
+    if (wb == null) err('base', '有 needs / pillars 却没有 base(这本书用哪个组包)')
+    else if (typeof wb !== 'string') err('base', '须是组名字符串')
+    else if (!grp) err('base', `组包「${wb}」不存在(没有 scripts/.cache/desk-base/${wb}.base.json,也没有真源)`)
+    else if (!(grp.books || []).includes(pack.book)) err('base', `本书不在组包「${wb}」的 books 里`)
+    if (pack.needs != null) {
+      if (typeof pack.needs !== 'object' || Array.isArray(pack.needs)) err('needs', '须是 {章号: [概念 id…]}')
+      else for (const [chKey, ids] of Object.entries(pack.needs)) {
+        const w = `needs.${chKey}`
+        if (!/^\d+$/.test(chKey) || !chs.has(Number(chKey))) { err(w, `书里没有第 ${chKey} 章`); continue }
+        if (!Array.isArray(ids)) { err(w, '须是概念 id 数组'); continue }
+        if (ids.length > NEEDS_MAX) err(w, `${ids.length} 条,超过 ${NEEDS_MAX}`)
+        if (new Set(ids).size !== ids.length) err(w, '有重复的概念 id')
+        if (grp?.concepts) for (const id of ids) if (!Object.hasOwn(grp.concepts, id)) err(w, `概念「${id}」不在组包「${wb}」的 concepts 里`)
+      }
+    }
+    if (pack.pillars != null) {
+      if (!Array.isArray(pack.pillars)) err('pillars', '须是数组')
+      else for (const [i, p] of pack.pillars.entries()) {
+        const w = `pillars[${i}]`
+        if (!p || typeof p !== 'object') { err(w, '须是对象'); continue }
+        const text = loc(w, { ch: p.ch, seg: p.seg }, { needSeg: true })
+        if (text != null) {
+          if (!Number.isInteger(p.at) || p.at < 0) err(w, `at「${p.at}」须是非负整数(UTF-16 下标)`)
+          else if (typeof p.raw !== 'string' || !p.raw || text.slice(p.at, p.at + p.raw.length) !== p.raw) err(w, `raw「${p.raw}」不是该段原文从下标 ${p.at} 起的子串`)
+        }
+        if (!Array.isArray(p.pillars) || p.pillars.length !== 4 || !p.pillars.every((g) => typeof g === 'string' && isValidGanZhi(g))) err(w, `pillars ${JSON.stringify(p.pillars)} 须恰是四个合法干支`)
+        if (!PILLAR_KINDS.includes(p.kind)) err(w, `kind「${p.kind}」不在 ${PILLAR_KINDS.join(' / ')} 里`)
+        if (p.dayun != null && !(Array.isArray(p.dayun) && p.dayun.every((g) => typeof g === 'string' && isValidGanZhi(g)))) err(w, `dayun ${JSON.stringify(p.dayun)} 的各项须是合法干支`)
+        if (p.dayunSeg != null) loc(`${w}.dayunSeg`, { ch: p.ch, seg: p.dayunSeg }, { needSeg: true })
+      }
+    }
   }
 
   return { errors, offsite }
