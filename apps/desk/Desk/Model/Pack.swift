@@ -74,6 +74,7 @@ struct BookInfo: Codable, Identifiable, Hashable {
     var bytes: Int
     var art: ArtInfo?         // 插画(可选;老清单没有,一张图都没有的书也没有)
     var baihua: BaihuaInfo?   // 白话深读包(可选;没有白话的书没有)
+    var study: StudyInfo?     // 读法包(可选;老清单没有,没写读法的书也没有)
     // —— 官方典籍的清单字段(老清单没有,解码为 nil)——
     var disclaimer: DisclaimerValue?   // 原样的声明值;解码后换成 disclaimers
     var verse: Bool?          // 韵文书:按句读断行排

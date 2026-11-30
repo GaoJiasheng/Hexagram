@@ -114,6 +114,7 @@ struct ReaderScreen: View {
         .background { Color.clear.fullScreenCover(item: $other) { o in ReaderScreen(model: o.model) } }
         .background { Color.clear.fullScreenCover(item: $deep) { t in DeepScreen(target: t) } }
         .task { await BaihuaStore.shared.ensure(model.book) }
+        .task { await StudyStore.ensure(model.book) }      // 清单上的读法包换了新版就补下(下不到照旧用本机 / 随 App 带的)
         .onChange(of: HighlightStore.shared.version) { _, _ in model.syncHighlights() }
         .onAppear { model.resume() }
         .onDisappear { model.pause(leaving: true) }

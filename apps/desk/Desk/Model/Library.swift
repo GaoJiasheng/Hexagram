@@ -99,13 +99,13 @@ final class Library {
         return u
     }
 
-    /// 这本书在某个目录里的任意一版核心包(文件名「<id>.<哈希>.json」,不含白话包)。
+    /// 这本书在某个目录里的任意一版核心包(文件名「<id>.<哈希>.json」,不含白话包、读法包)。
     private func anyPack(_ b: BookInfo, in d: URL?) -> URL? {
         guard let d else { return nil }
         // 有几份就取最近写下的那份(文件名里是内容哈希,字典序和新旧无关)
         let mtime = { (u: URL) in (try? u.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast }
         return ((try? FileManager.default.contentsOfDirectory(atPath: d.path)) ?? [])
-            .filter { $0.hasPrefix("\(b.id).") && !$0.hasPrefix("\(b.id).baihua.") && $0.hasSuffix(".json") }
+            .filter { $0.hasPrefix("\(b.id).") && !$0.hasPrefix("\(b.id).baihua.") && !$0.hasPrefix("\(b.id).study.") && $0.hasSuffix(".json") }
             .map { d.appendingPathComponent($0) }
             .max { mtime($0) < mtime($1) }
     }
@@ -136,6 +136,7 @@ final class Library {
         }
         if !shelf.contains(b.id) { shelf.append(b.id); UserDefaults.standard.set(shelf, forKey: "desk.shelf") }
         Task { await BaihuaStore.shared.prefetch(b) }     // 白话深读包随书拉;没拉到不碍事,第一次打开时再补
+        Task { await StudyStore.ensure(b) }               // 读法包同理(清单有 study 才拉)
     }
 
     /// 从书桌收起:只是拿走,进度与内容包都留着。
