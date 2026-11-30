@@ -399,7 +399,11 @@ struct StudyPack: Decodable {
     /// 一段属哪一层:自己标了就是自己的;没标的,跟最里层盖住它的那一节的开头段(故事里的段只在起点写一次层)。
     func layerKey(ch: Int, seg: Int) -> String? {
         if let l = mark(ch: ch, seg: seg)?.layer { return l }
-        for s in sections(at: ch, seg: seg).reversed() { if let l = mark(ch: s.from.ch, seg: s.from.seg ?? 0)?.layer { return l } }
+        for s in sections(at: ch, seg: seg).reversed() {
+            if let l = mark(ch: s.from.ch, seg: s.from.seg ?? 0)?.layer { return l }
+            // 开节那段没标层的,用这一节的卡所属的层(庄子的故事卡都属「故事」层:八十九则不必在段上各写一遍)
+            if let ck = sectionCardKey(s.key), let l = cards[ck]?.layer, layers[l] != nil { return l }
+        }
         return nil
     }
 

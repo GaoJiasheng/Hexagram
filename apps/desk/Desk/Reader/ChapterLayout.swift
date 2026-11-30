@@ -672,7 +672,7 @@ final class ChapterLayout {
         }
         let marks = study?.marks(ch: ch.no) ?? [:]
         // 章首段只标了卡、没标段名与层:这一章整篇是哪种文字(周易十翼各篇「传 · 系辞传」、庄子的内外杂篇),章题上方标出,可点出卡
-        let headCardKey: String? = marks[0].flatMap { m in m.label == nil && m.layer == nil && m.open.isEmpty ? m.card : nil }
+        let headCardKey: String? = marks[0].flatMap { m in m.label == nil && m.layer == nil ? m.card : nil }
         let headCard = headCardKey.flatMap { study?.card($0) }
         if let g = ch.gua {
             out.append(NSAttributedString(string: "第 \(Numerals.chinese(ch.no)) 卦 · \(g.lower)下\(g.upper)上\n", attributes: capAttrs))

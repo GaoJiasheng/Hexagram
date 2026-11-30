@@ -184,7 +184,7 @@ export function checkStudy(pack, book) {
       const cw = `${w}.chengyu[${i}]`
       need(cw, 'text', cy.text)
       need(cw, 'from', cy.from)
-      cap(cw, 'note', cy.note, LIMITS.note)
+      cap(cw, 'note', cy.note, 60)      // 成语的说明取自站内寓言索引,比别处的 note 长一点
       if (cy.later != null && typeof cy.later !== 'boolean') err(cw, 'later 须是 true / false')
       if (cy.at) {
         const t = loc(`${cw}.at`, cy.at, { needSeg: true })

@@ -5641,6 +5641,10 @@
     },
     "person:kongzi": {
       "kind": "person",
+      "aliases": [
+        "仲尼",
+        "孔丘"
+      ],
       "name": "孔子",
       "card": "p-kongzi",
       "items": [
@@ -6584,6 +6588,9 @@
     },
     "person:huizi": {
       "kind": "person",
+      "aliases": [
+        "惠施"
+      ],
       "name": "惠子",
       "card": "p-huizi",
       "items": [
@@ -6791,6 +6798,10 @@
     },
     "person:laodan": {
       "kind": "person",
+      "aliases": [
+        "老耼",
+        "老子"
+      ],
       "name": "老聃",
       "card": "p-laodan",
       "items": [
@@ -7246,6 +7257,9 @@
     },
     "person:yanhui": {
       "kind": "person",
+      "aliases": [
+        "颜渊"
+      ],
       "name": "颜回",
       "card": "p-yanhui",
       "items": [
@@ -7397,6 +7411,10 @@
     },
     "person:liezi": {
       "kind": "person",
+      "aliases": [
+        "子列子",
+        "列御寇"
+      ],
       "name": "列子",
       "card": "p-liezi",
       "items": [
@@ -7484,6 +7502,9 @@
     },
     "person:zhuangzhou": {
       "kind": "person",
+      "aliases": [
+        "庄子"
+      ],
       "name": "庄周",
       "card": "p-zhuangzhou",
       "items": [
@@ -8075,6 +8096,7 @@
     },
     "person:zigong": {
       "kind": "person",
+      "aliases": [],
       "name": "子贡",
       "card": "p-zigong",
       "items": [

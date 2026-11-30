@@ -248,7 +248,7 @@ for (const p of PERSONS) {
       items.push(it);
     });
   }
-  sets[p.key] = { kind: 'person', name: p.name, card: p.card, items };
+  sets[p.key] = { kind: 'person', aliases: p.names.filter((n) => n !== p.name), name: p.name, card: p.card, items };
 }
 
 // outline.fables
