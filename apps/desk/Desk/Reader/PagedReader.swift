@@ -16,6 +16,8 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
     private let pageSize: CGSize
     private var columns: [(index: Int, view: ColumnTextView, clip: ColumnClipView)] = []
     var onNote: ((Note) -> Void)?
+    /// 点了段名、爻题、篇首说明:值是说明卡的键(见 StudyCardRef)。
+    var onCard: ((String) -> Void)?
     var onSeg: ((Int) -> Void)?
     var onHighlight: ((String) -> Void)?
     var onMenu: ((ReaderMenuAction) -> Void)?
@@ -80,8 +82,17 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
             onHighlight?(id)
             return
         }
+        // 段名、爻题:出说明卡(点在这一行的字附近才算,行尾的空白仍是「展开译文」)
+        if let hit = layout.card(atCharacter: ch) {
+            let lr = NSIntersectionRange(NSRange(location: hit.range.location - tv.offset, length: hit.range.length), NSRange(location: 0, length: tv.textStorage.length))
+            if lr.length > 0, lm.boundingRect(forGlyphRange: lm.glyphRange(forCharacterRange: lr, actualCharacterRange: nil), in: c).insetBy(dx: -14, dy: -8).contains(p) {
+                onCard?(hit.key)
+                return
+            }
+        }
         if let s = layout.seg(atCharacter: ch) { onSeg?(s) }
     }
+
 
     /// 长按选字后的菜单:换成我们自己的——划线(四色)、批注、查本书、拷贝。不要系统的查询、翻译、共享。
     /// 选中的只有章题、条号等不属于任何段的字时,不给划线 / 批注。
@@ -266,6 +277,7 @@ struct PagedReader: UIViewControllerRepresentable {
     /// 仿真翻页时每页的底子(滑动时页面透明,底子是阅读页背后那一层)。
     var backdrop: ((PageRef) -> PageBackdropSpec)?
     let onNote: (Note) -> Void
+    var onCard: (String) -> Void = { _ in }
     let onSeg: (PageRef, Int) -> Void
     let endPage: (PageRef) -> AnyView
     var onHighlight: (String) -> Void = { _ in }
@@ -328,6 +340,7 @@ struct PagedReader: UIViewControllerRepresentable {
             else {
                 let t = TextPageController(ref: r, layout: m.layout(r.ch), pageSize: m.pageSize)
                 t.onNote = parent.onNote
+                t.onCard = { [weak self] k in self?.parent.onCard(k) }
                 t.onSeg = { [weak self] s in self?.parent.onSeg(r, s) }
                 t.onHighlight = { [weak self] id in self?.parent.onHighlight(id) }
                 t.onMenu = { [weak self] a in self?.parent.onMenu(r, a) }

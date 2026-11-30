@@ -54,23 +54,49 @@ extension TextPageController {
             guard let f = Self.isForward(d) else { return false }
             return self?.onTurn?(f) ?? false
         }
+        // 段名、节名这类不属于正文的短行(「传 · 彖传」「六爻 · 第一遍」):不单独成元素(太矮,点不中),并进紧跟着的那一段——
+        // 念的时候先念段名,「这是什么」的动作也挂在那一段上
+        var pendingText: [String] = [], pendingStart: Int?, pendingCard: String?
+        let make: (String, NSRange, NSRange, Int, Bool, String?) -> Void = { [weak self] label, frame, r, seg, header, cardKey in
+            let e = SegAXElement(accessibilityContainer: clip)
+            e.textView = tv
+            e.localRange = frame
+            e.onScroll = scroll
+            e.accessibilityLabel = label
+            e.accessibilityTraits = header ? [.header, .staticText] : .staticText
+            e.makeActions = { [weak self, weak tv] in
+                guard let self, let tv else { return [] }
+                var acts: [UIAccessibilityCustomAction] = []
+                if let k = cardKey { acts.append(UIAccessibilityCustomAction(name: "这是什么") { [weak self] _ in self?.onCard?(k); return true }) }
+                return acts + self.actions(seg: seg, local: r, tv: tv, layout: layout)
+            }
+            els.append(e)
+        }
         ns.enumerateSubstrings(in: tv.visible, options: [.byParagraphs]) { sub, r, _, _ in
             guard let sub, r.length > 0 else { return }
-            let text = sub.replacingOccurrences(of: "\u{2028}", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let text = sub.replacingOccurrences(of: "\u{2028}", with: "").replacingOccurrences(of: "\u{FFFC}", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty else { return }
             let seg = st.attribute(.deskSeg, at: r.location, effectiveRange: nil) as? Int ?? -1
             let isTrans = st.attribute(.deskTrans, at: r.location, effectiveRange: nil) != nil
-            let e = SegAXElement(accessibilityContainer: clip)
-            e.textView = tv
-            e.localRange = r
-            e.onScroll = scroll
-            e.accessibilityLabel = isTrans ? "译文,\(text)" : text
-            e.accessibilityTraits = seg < 0 ? [.header, .staticText] : .staticText
-            e.makeActions = { [weak self, weak tv] in
-                guard let self, let tv else { return [] }
-                return self.actions(seg: seg, local: r, tv: tv, layout: layout)
+            var hasLayer = false, cardHere: String?
+            st.enumerateAttribute(.deskLayer, in: r) { v, _, stop in if v != nil { hasLayer = true; stop.pointee = true } }
+            st.enumerateAttribute(.deskCard, in: r) { v, _, stop in if let k = v as? String { cardHere = k; stop.pointee = true } }
+            if !hasLayer, !isTrans, seg >= 0 || (cardHere != nil && r.length < 24) {
+                pendingText.append(text)
+                pendingStart = pendingStart ?? r.location
+                pendingCard = pendingCard ?? cardHere
+                return
             }
-            els.append(e)
+            let frame = pendingStart.map { NSRange(location: $0, length: NSMaxRange(r) - $0) } ?? r
+            let label = (pendingText + [isTrans ? "译文,\(text)" : text]).joined(separator: "。")
+            // 正文段里的爻题也带说明卡;篇首那段说明(不属于任何段)不另给动作,动作在章题上
+            make(label, frame, r, seg, seg < 0, pendingCard ?? (hasLayer ? cardHere : nil))
+            pendingText = []; pendingStart = nil; pendingCard = nil
+        }
+        // 段名落在栏底、正文在下一栏(少见):照旧单独念出来
+        if let start = pendingStart {
+            let r = NSRange(location: start, length: max(NSMaxRange(tv.visible) - start, 1))
+            make(pendingText.joined(separator: "。"), r, r, -1, true, nil)
         }
         clip.accessibilityElements = els
     }

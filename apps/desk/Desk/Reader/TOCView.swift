@@ -36,6 +36,7 @@ struct TOCSheet: View {
                     let q = query.trimmingCharacters(in: .whitespaces)
                     ForEach(parts, id: \.self) { p in
                         let chs = model.pack.chapters.filter { $0.no >= p.from && $0.no <= p.to && matches($0, q) }
+                        if q.isEmpty, let b = layerBanner(p) { layerBannerView(b.name, b.note) }
                         if !chs.isEmpty {
                             Section {
                                 if chs.allSatisfy({ $0.gua != nil }) { guaGrid(chs, marks) }
@@ -174,6 +175,30 @@ struct TOCSheet: View {
         if let n = Int(q) { return c.no == n }
         if c.title.contains(q) || (c.gua?.name.contains(q) ?? false) { return true }
         return Numerals.chinese(c.no) == q.replacingOccurrences(of: "第", with: "").replacingOccurrences(of: book.unit, with: "")
+    }
+
+    // MARK: 经 / 传两层(读法包里有交代的书才有;现在只有周易)
+
+    /// 这一部是不是「经」或「传」的第一部:是的话返回这一层的名字与一句交代。
+    private func layerBanner(_ p: BookPart) -> (name: String, note: String)? {
+        guard let layers = StudyStore.pack(book.id)?.layers else { return nil }
+        let isGua: (BookPart) -> Bool = { model.chapter($0.from).gua != nil }
+        let isText: (BookPart) -> Bool = { model.chapter($0.from).kind == "text" }
+        if p == parts.first(where: isGua), let l = layers["jing"], let t = l.toc { return (l.name, t) }
+        if p == parts.first(where: isText), let l = layers["zhuan"], let t = l.toc { return (l.name, t) }
+        return nil
+    }
+
+    private func layerBannerView(_ name: String, _ note: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text(name).font(Fonts.song(20, bold: true)).foregroundStyle(.white)
+                .frame(width: 36, height: 36).background(accent, in: RoundedRectangle(cornerRadius: 9))
+            Text(note).font(.system(size: 13)).lineSpacing(4).foregroundStyle(Ink.soft)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, 20).padding(.top, 22).padding(.bottom, 2)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(name)。\(note)")
     }
 
     // MARK: 分部组头

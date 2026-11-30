@@ -2,11 +2,12 @@ import SwiftUI
 
 /// 阅读页上弹出的各种面板(同一时刻只有一个)。
 enum ReaderSheet: Identifiable {
-    case note(Note), toc, marks, find(String), hl(String), editNote(String), subs(Int)
+    case note(Note), toc, marks, find(String), hl(String), editNote(String), subs(Int), card(StudyCardRef)
     var id: String {
         switch self {
         case .subs(let n): return "subs:\(n)"
         case .note(let n): return "note:" + n.id
+        case .card(let c): return "card:" + c.id
         case .toc: return "toc"
         case .marks: return "marks"
         case .find(let q): return "find:" + q
@@ -80,6 +81,7 @@ struct ReaderScreen: View {
                     let curl = turnRaw == PageTurn.curl.rawValue && !reduceMotion     // 减弱动态效果:按滑动
                     PagedReader(model: model, version: model.layoutVersion, curl: curl, backdrop: curl ? { r in pageBackdrop(r) } : nil,
                                 onNote: { model.touch(); sheet = .note($0) },
+                                onCard: { model.touch(); sheet = .card(StudyCardRef(book: model.book.id, raw: $0)) },
                                 onSeg: { r, seg in
                                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                                     model.touch()
@@ -129,6 +131,8 @@ struct ReaderScreen: View {
         switch s {
         case .note(let n):
             NoteSheet(note: n, accent: theme.accentColor)     // 表单高度按内容定(此前写死 200 / 380,短注下面空一大块)
+        case .card(let c):
+            StudyCardSheet(ref: c, accent: theme.accentColor)
         case .toc:
             TOCSheet(model: model) { ch in sheet = nil; model.jumpFromTOC(toChapter: ch) }
         case .marks:
@@ -300,6 +304,7 @@ struct ReaderScreen: View {
             else if env["DESK_OPEN"] == "toc" { if wide { tocPanel = true } else { sheet = .toc } }
             else if env["DESK_OPEN"] == "end" { model.jumpToEnd() }
             else if env["DESK_OPEN"] == "trans" { model.toggleTranslation() }
+            else if let k = env["DESK_CARD"], !k.isEmpty { sheet = .card(StudyCardRef(book: model.book.id, raw: k)) }
             else if env["DESK_OPEN"] == "note", let n = model.chapter(model.current.ch).segs.lazy.compactMap({ $0.n?.first(where: { $0.x != nil }) ?? $0.n?.first }).first { sheet = .note(n) }
             else if env["DESK_HLTAP"] == "1", let h = HighlightStore.shared.inChapter(book: model.book.id, no: model.current.ch).first(where: \.hasNote) { sheet = .hl(h.id) }
             else if let j = env["DESK_GOHL"], let k = Int(j) {      // 跳到本书第 k 条划线(测跳转与闪动)
@@ -405,10 +410,30 @@ struct ReaderScreen: View {
         .accessibilityLabel(label)
     }
 
+    /// 周易的卦:这一页从哪一种文字开始(卦辞 / 彖传 / 爻辞 / 文言传 · 六爻第二遍……),接在页脚的章名后面——
+    /// 文言有二十多段,翻到中间时页面上没有别的东西说明自己在哪。
+    private var yiPartCaption: String? {
+        let r = model.current
+        let c = model.chapter(r.ch)
+        guard c.gua != nil, r.page > 0, model.pageSize != .zero, !model.isEndPageSafe else { return nil }
+        let first = model.layout(r.ch).firstSeg
+        guard first.indices.contains(r.page), c.segs.indices.contains(first[r.page]), let part = YiPart.of(c.segs[first[r.page]]) else { return nil }
+        switch part {
+        case .line, .xiaoxiang, .use: return "爻辞"
+        case .wenyan:
+            let at = first[r.page] - (c.segs.firstIndex { YiPart.of($0) == .wenyan } ?? 0)
+            let g = StudyStore.pack(model.book.id)?.wenyan?[String(c.src.ch)]?.groups.last { $0.at <= at }
+            // 节名只取前半(「六爻第一遍 · 一问一答」→「六爻第一遍」),手机页脚放得下
+            return "文言" + (g.map { " · " + ($0.title.components(separatedBy: " · ").first ?? $0.title) } ?? "")
+        default: return part.tag
+        }
+    }
+
     private var footer: some View {
         let n = model.pageSize == .zero ? 1 : model.pageCount(model.current.ch)
         return HStack(spacing: 10) {
-            Text(model.caption(model.current.ch)).font(.system(size: 12, weight: .medium)).foregroundStyle(theme.accentColor)
+            Text(yiPartCaption.map { model.chapter(model.current.ch).title + " · " + $0 } ?? model.caption(model.current.ch)).font(.system(size: 12, weight: .medium)).foregroundStyle(theme.accentColor)
+                .lineLimit(1)
             if model.learnedFlash == model.current.ch {
                 LearnedStamp(color: theme.accentColor)
                     .transition(reduceMotion ? .opacity : .asymmetric(insertion: .scale(scale: 2.2).combined(with: .opacity), removal: .opacity))   // 减弱动态效果:不盖印,只淡入
@@ -514,6 +539,59 @@ struct NoteSheet: View {
         }
         .background(Ink.paper)
         .modifier(FitDetent(height: measured, fallback: note.x == nil ? 200 : 380, cap: 560))
+    }
+}
+
+/// 说明卡:这一种文字是什么(卦辞、彖传、文言传……),属于经还是传。内容来自读法包。
+struct StudyCardSheet: View {
+    let ref: StudyCardRef
+    let accent: Color
+    @State private var measured: CGFloat = 0
+    var body: some View {
+        let pack = StudyStore.pack(ref.book)
+        let card = pack?.card(ref.key)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                if let k = card?.kicker { Text(k).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent) }
+                Text(card?.name ?? "").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
+                    .accessibilityAddTraits(.isHeader)
+                if let t = ref.lineTitle, let ex = YiPart.explain(lineTitle: t) {
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text(t).font(Fonts.song(19, bold: true)).foregroundStyle(accent)
+                        Text(ex).font(.system(size: 16, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
+                    .accessibilityElement(children: .combine)
+                }
+                if let b = card?.brief { Text(b).font(.system(size: 17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text) }
+                ForEach(card?.body ?? [], id: \.self) { p in
+                    Text(p).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.soft)
+                }
+                if let eg = card?.eg {
+                    HStack(alignment: .top, spacing: 12) {
+                        RoundedRectangle(cornerRadius: 2).fill(accent.opacity(0.7)).frame(width: 3)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(eg.q).font(Fonts.song(18)).lineSpacing(6).foregroundStyle(Ink.text)
+                            Text("—— " + eg.from).font(.system(size: 13)).foregroundStyle(Ink.faint)
+                        }
+                    }
+                    .padding(.top, 2)
+                    .accessibilityElement(children: .combine)
+                }
+                if let l = card?.layer, let layer = pack?.layers[l] {
+                    Rectangle().fill(Ink.line).frame(height: 0.5).padding(.top, 4)
+                    Text(layer.note).font(.system(size: 14)).lineSpacing(6).foregroundStyle(Ink.faint)
+                }
+            }
+            .frame(maxWidth: 640, alignment: .leading)
+            .padding(24)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured = $0 + 12 }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .background(Ink.paper)
+        .modifier(FitDetent(height: measured, fallback: 420, cap: 620))
     }
 }
 

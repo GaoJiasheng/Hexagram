@@ -11,6 +11,10 @@ extension NSAttributedString.Key {
     static let deskLayer = NSAttributedString.Key("desk.layer")
     /// 划线:值是划线 id。只是文字属性,不影响排版(加删划线不重新分页)。
     static let deskHL = NSAttributedString.Key("desk.hl")
+    /// 可点开说明卡的段名、爻题、篇首说明:值是「卡键」或「卡键|爻题」(见 StudyCardRef)。
+    static let deskCard = NSAttributedString.Key("desk.card")
+    /// 低一格排的段(周易的传文):值是缩进量。展开的译文框照它让出左边。
+    static let deskIndent = NSAttributedString.Key("desk.indent")
 }
 
 /// 给展开的译文画一块带左侧色条的圆角底色(TextKit 自带的背景色只能画直角、贴字)。
@@ -89,6 +93,7 @@ final class DeskLayoutManager: NSLayoutManager {
             // 底边从末行的字(usedRect)往下量,不从行框往上扣段后留白:排版器在两种情况下不给末行带段后留白——
             // 文字流的最后一段(单栏文本框装的字正好止于这段译文),和栏底放不下留白时。照「行框 − 留白」扣,末行就被扣掉了。
             if endsHere, !lastUsed.isNull { box.size.height = lastUsed.maxY + pad - box.minY }
+            if let ind = ts.attribute(.deskIndent, at: r.location, effectiveRange: nil) as? CGFloat { box.origin.x += ind; box.size.width -= ind }
             out.append(box)
         }
         return out
@@ -542,6 +547,12 @@ final class ChapterLayout {
                     if tg.location > a.location { top = manager.lineFragmentRect(forGlyphAt: tg.location, effectiveRange: nil).minY }
                 }
             }
+            // 这一段留在本栏的只有段名(「传 · 彖传」那一行),正文全在下一栏:不论多长,段名跟着正文走
+            var bodyHere = false
+            storage.enumerateAttribute(.deskLayer, in: NSIntersectionRange(range, manager.characterRange(forGlyphRange: a, actualGlyphRange: nil))) { v, _, stop in
+                if v != nil { bodyHere = true; stop.pointee = true }
+            }
+            if !bodyHere, top > pageSize.height * 0.25 { return ceil(top) + 1 }
             let h1 = manager.boundingRect(forGlyphRange: NSIntersectionRange(g, a), in: containers[p]).height
             let h2 = manager.boundingRect(forGlyphRange: NSIntersectionRange(g, b), in: containers[p + 1]).height
             if top > pageSize.height * 0.25, h1 + h2 <= pageSize.height * 0.7 { return ceil(top) + 1 }   // 向上取整再留一点:取小了上一段的最后一行也会被挤走
@@ -573,6 +584,14 @@ final class ChapterLayout {
     func seg(atCharacter i: Int) -> Int? {
         guard i >= 0, i < storage.length, let s = storage.attribute(.deskSeg, at: i, effectiveRange: nil) as? Int, s >= 0 else { return nil }
         return s
+    }
+
+    /// 某个字上的说明卡(段名、爻题、篇首说明)与它在 storage 里的整段范围。
+    func card(atCharacter i: Int) -> (key: String, range: NSRange)? {
+        guard i >= 0, i < storage.length else { return nil }
+        var r = NSRange()
+        guard let k = storage.attribute(.deskCard, at: i, longestEffectiveRange: &r, in: NSRange(location: 0, length: storage.length)) as? String else { return nil }
+        return (k, r)
     }
 
     /// 某个字上的注释(.deskNote 的值是「段:注」)。
@@ -607,13 +626,42 @@ final class ChapterLayout {
         let cap = NSMutableParagraphStyle(); cap.paragraphSpacing = 6
         let capAttrs: [NSAttributedString.Key: Any] = [
             .font: UIFont.systemFont(ofSize: max(13, style.fontSize * 0.5), weight: .semibold), .foregroundColor: style.accent, .kern: 4, .paragraphStyle: cap, .deskSeg: -1]
+        let study = StudyStore.pack(style.bookID)
+        let small = max(12, style.fontSize * 0.52)      // 段名的字号
+        // 可点的段名后面跟一个小「i」
+        let mark: () -> NSAttributedString = {
+            let att = NSTextAttachment()
+            let side = small * 1.05
+            att.image = UIImage(systemName: "info.circle", withConfiguration: UIImage.SymbolConfiguration(pointSize: side, weight: .medium))?
+                .withTintColor(style.accent.withAlphaComponent(0.7), renderingMode: .alwaysOriginal)
+            att.bounds = CGRect(x: 0, y: -side * 0.2, width: side, height: side)
+            let m = NSMutableAttributedString(string: " ")
+            m.append(NSAttributedString(attachment: att))
+            return m
+        }
+        let textCard = ch.kind == "text" ? study?.card(ch.src.slug) : nil      // 单独成篇的传(系辞、说卦、序卦、杂卦)
         if let g = ch.gua {
             out.append(NSAttributedString(string: "第 \(Numerals.chinese(ch.no)) 卦 · \(g.lower)下\(g.upper)上\n", attributes: capAttrs))
+        } else if let c = textCard, let name = c.name {
+            let line = NSMutableAttributedString(string: "传 · \(name)")
+            line.append(mark())
+            line.append(NSAttributedString(string: "\n"))
+            line.addAttributes(capAttrs, range: NSRange(location: 0, length: line.length))
+            line.addAttribute(.kern, value: 2, range: NSRange(location: 0, length: line.length))
+            line.addAttribute(.deskCard, value: ch.src.slug, range: NSRange(location: 0, length: line.length - 1))
+            out.append(line)
         } else if ch.kind != "text" {
             out.append(NSAttributedString(string: "第 \(Numerals.chinese(ch.no)) \(unit)\n", attributes: capAttrs))
         }
         if !ch.title.isEmpty {
-            let ts = NSMutableParagraphStyle(); ts.paragraphSpacing = style.fontSize * 1.3
+            // 卦名下面一行:读音 + 一句提要;传的第一章:篇首一段说明
+            let guaSub: String? = ch.gua.flatMap { g in
+                let sum = study?.gua?[String(ch.src.ch)]?.summary
+                return [g.pinyin, sum ?? ""].filter { !$0.isEmpty }.joined(separator: "　")
+            }.flatMap { $0.isEmpty ? nil : $0 }
+            let intro: String? = ch.src.ch == 1 ? textCard?.intro : nil
+            let hasSub = study != nil && (guaSub != nil || intro != nil)
+            let ts = NSMutableParagraphStyle(); ts.paragraphSpacing = hasSub ? style.fontSize * 0.4 : style.fontSize * 1.3
             let titleFont = style.face.uiBold(style.fontSize * 1.5)
             let line = NSMutableAttributedString()
             if let g = ch.gua {
@@ -627,6 +675,38 @@ final class ChapterLayout {
             line.append(NSAttributedString(string: ch.title + "\n"))
             line.addAttributes([.font: titleFont, .foregroundColor: style.text, .paragraphStyle: ts, .deskSeg: -1], range: NSRange(location: 0, length: line.length))
             out.append(line)
+            if hasSub {
+                let ss = NSMutableParagraphStyle()
+                ss.paragraphSpacing = style.fontSize * 1.2
+                ss.lineSpacing = style.fontSize * 0.28
+                let sub = NSMutableAttributedString(string: (guaSub ?? intro ?? "") + "\n", attributes: [
+                    .font: UIFont.systemFont(ofSize: max(14, style.fontSize * 0.62)), .foregroundColor: style.soft, .paragraphStyle: ss, .deskSeg: -1])
+                if guaSub != nil, let g = ch.gua, !g.pinyin.isEmpty {
+                    sub.addAttributes([.font: UIFont.systemFont(ofSize: max(14, style.fontSize * 0.62), weight: .semibold).rounded, .foregroundColor: style.accent],
+                                      range: NSRange(location: 0, length: (g.pinyin as NSString).length))
+                } else if intro != nil {
+                    sub.addAttribute(.deskCard, value: ch.src.slug, range: NSRange(location: 0, length: sub.length - 1))
+                }
+                out.append(sub)
+            }
+        }
+        // 周易一卦之内:经(卦辞、爻辞、用九用六)顶格、加重;传(彖、象、文言)低一格。各种文字第一次出现处标段名,点段名出说明卡。
+        let yi = ch.gua != nil
+        let zi = style.fontSize + 0.6                   // 低一格:一个字宽
+        let wen = study?.wenyan?[String(ch.src.ch)]
+        var wenAt = -1                                  // 文言的第几段
+        var seenParts = Set<YiPart>()
+        let labelLine: (String, String?, Int, CGFloat) -> NSAttributedString = { text, card, seg, indent in
+            let ls = NSMutableParagraphStyle()
+            ls.paragraphSpacing = style.fontSize * 0.22
+            ls.firstLineHeadIndent = indent; ls.headIndent = indent
+            let l = NSMutableAttributedString(string: text)
+            if card != nil, study != nil { l.append(mark()) }
+            l.append(NSAttributedString(string: "\n"))
+            l.addAttributes([.font: UIFont.systemFont(ofSize: small, weight: .semibold), .foregroundColor: style.accent, .kern: 2, .paragraphStyle: ls, .deskSeg: seg],
+                            range: NSRange(location: 0, length: l.length))
+            if let card, study != nil { l.addAttribute(.deskCard, value: card, range: NSRange(location: 0, length: l.length - 1)) }
+            return l
         }
         let gap = style.fontSize * 1.0                  // 段与段之间
         let tsy = NSMutableParagraphStyle()             // 译文块:左右缩进留出底色的边
@@ -645,6 +725,41 @@ final class ChapterLayout {
             // 语录体(论语)每条前面标条号,小一号、主题色,方便「某篇第几条」这样指认
             let isLine = s.line != nil && s.label != nil && s.label != "象"
             let isTitle = s.kind == "title"          // 诗题(《关雎》):章内小标题
+            let part = yi ? YiPart.of(s) : nil
+            let indent: CGFloat = part.map { $0.isJing ? 0 : zi } ?? 0
+            if let part {
+                os.firstLineHeadIndent = indent; os.headIndent = indent
+                // 爻辞与它的小象挨着:中间少留一点
+                if part.isJing, !open, ch.segs.indices.contains(i + 1), YiPart.of(ch.segs[i + 1]) == .xiaoxiang { os.paragraphSpacing = style.fontSize * 0.4 }
+                if part == .wenyan {
+                    wenAt += 1
+                    if wenAt == 0 {
+                        // 文言另起一节:节名大一号,下面一句交代
+                        let hs = NSMutableParagraphStyle()
+                        hs.paragraphSpacingBefore = style.fontSize * 0.9
+                        hs.paragraphSpacing = style.fontSize * 0.3
+                        let h = NSMutableAttributedString(string: "传 · 文言传")
+                        if study != nil { h.append(mark()) }
+                        h.append(NSAttributedString(string: "\n"))
+                        h.addAttributes([.font: style.face.uiBold(style.fontSize * 1.08), .foregroundColor: style.accent, .kern: 2, .paragraphStyle: hs, .deskSeg: i],
+                                        range: NSRange(location: 0, length: h.length))
+                        if study != nil { h.addAttribute(.deskCard, value: "wenyan", range: NSRange(location: 0, length: h.length - 1)) }
+                        block.append(h)
+                        if let note = wen?.note {
+                            let ns = NSMutableParagraphStyle()
+                            ns.lineSpacing = style.fontSize * 0.25
+                            ns.paragraphSpacing = style.fontSize * 0.7
+                            block.append(NSAttributedString(string: note + "\n", attributes: [
+                                .font: UIFont.systemFont(ofSize: max(14, style.fontSize * 0.62)), .foregroundColor: style.soft, .paragraphStyle: ns, .deskSeg: i]))
+                        }
+                    }
+                    if let g = wen?.groups.first(where: { $0.at == wenAt }) { block.append(labelLine(g.title, nil, i, indent)) }
+                } else if !seenParts.contains(part), !(part == .xiaoxiang && s.line == 7) {
+                    seenParts.insert(part)
+                    let name = part == .use ? (s.label ?? part.tag) : part.tag
+                    block.append(labelLine((part.isJing ? "经 · " : "传 · ") + name, part.rawValue, i, indent))
+                }
+            }
             let tag = isLine || isTitle ? (isLine ? s.label! + "　" : "") : (style.template == "yulu" ? "\(i + 1)  " : "")
             // 韵文:逢 ，。；！？ 断行(与网站同一套句读),行间插 U+2028——同一段落内换行,不另起段,
             // 「一段尽量不拆两栏」照旧按段算;原文层的偏移靠 seps 扣回去,划线、注释坐标不变
@@ -669,12 +784,16 @@ final class ChapterLayout {
                     .kern: 2, .paragraphStyle: ls, .deskSeg: i]))
             }
             let para = NSMutableAttributedString(string: tag + shown + "\n", attributes: [
-                .font: isTitle ? style.face.uiBold(style.fontSize * 1.08) : style.face.ui(style.fontSize),
+                .font: isTitle ? style.face.uiBold(style.fontSize * 1.08) : part?.isJing == true ? style.face.uiBold(style.fontSize) : style.face.ui(style.fontSize),
                 .foregroundColor: isTitle ? style.accent : style.text, .paragraphStyle: os, .kern: isTitle ? 2 : 0.6, .deskSeg: i])
             let lead = (tag as NSString).length
             para.addAttribute(.deskLayer, value: "o", range: NSRange(location: lead, length: (shown as NSString).length))
             if lead > 0, isLine {
                 para.addAttributes([.font: style.face.uiBold(style.fontSize), .foregroundColor: style.accent], range: NSRange(location: 0, length: lead))
+                // 爻题可点:说这一爻的阴阳与位置(用九 / 用六另有一张卡)
+                if yi, study != nil, let l = s.label {
+                    para.addAttribute(.deskCard, value: s.line == 7 ? "use" : "line|\(l)", range: NSRange(location: 0, length: (l as NSString).length))
+                }
             } else if lead > 0 {
                 para.addAttributes([.font: UIFont.systemFont(ofSize: style.fontSize * 0.5, weight: .semibold).rounded, .foregroundColor: style.accent,
                                     .baselineOffset: style.fontSize * 0.28, .kern: 0], range: NSRange(location: 0, length: lead))
@@ -702,8 +821,14 @@ final class ChapterLayout {
             }
             block.append(para)
             if open, let t = s.t {
+                var tps = tsy
+                if indent > 0, let c = tsy.mutableCopy() as? NSMutableParagraphStyle {
+                    c.firstLineHeadIndent += indent; c.headIndent += indent
+                    tps = c
+                }
                 let tb = NSMutableAttributedString(string: t + "\n", attributes: [
-                    .font: UIFont.systemFont(ofSize: max(15, style.fontSize * 0.62)), .foregroundColor: style.soft, .paragraphStyle: tsy, .deskSeg: i, .deskTrans: CGFloat(12)])   // 与段前留白相当
+                    .font: UIFont.systemFont(ofSize: max(15, style.fontSize * 0.62)), .foregroundColor: style.soft, .paragraphStyle: tps, .deskSeg: i, .deskTrans: CGFloat(12)])   // 与段前留白相当
+                if indent > 0 { tb.addAttribute(.deskIndent, value: indent, range: NSRange(location: 0, length: tb.length)) }
                 tb.addAttribute(.deskLayer, value: "t", range: NSRange(location: 0, length: (t as NSString).length))
                 block.append(tb)
             }
