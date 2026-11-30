@@ -52,12 +52,14 @@ const VERIFY = (dir, book, id) => `你是《${book}》详注的核查者。另�
 // jobs 里的一项可以写成 {dir, book, n}:展开成 n 个单元 u001…
 const uid = (i) => 'u' + String(i + 1).padStart(3, '0')
 const jobs = (args.jobs || args.ids.map((id) => ({ dir: args.dir, book: args.book, id })))
-  .flatMap((j) => (j.n ? Array.from({ length: j.n }, (_, i) => ({ dir: j.dir, book: j.book, id: uid(i) })) : [j]))
+  // 续跑时可写 {dir, book, from, n, verifyOnly}:只展开 u<from>…u<n>
+  .flatMap((j) => (j.n ? Array.from({ length: j.n - (j.from || 1) + 1 }, (_, i) => ({ dir: j.dir, book: j.book, id: uid(i + (j.from || 1) - 1), verifyOnly: j.verifyOnly })) : [j]))
 log(`详注:${jobs.length} 个单元(${[...new Set(jobs.map((j) => j.book))].join('、')})`)
 // args.verifyOnly:起草已由别处完成(如本机 Codex 写好了 out/<单元>.json),这里只跑核查
 const results = await pipeline(
   jobs,
-  (j) => args.verifyOnly ? Promise.resolve({ notes: 0 }) : agent(DRAFT(j.dir, j.book, j.id), { label: `注:${j.book} ${j.id}`, phase: 'Draft', schema: SCHEMA, model: 'sonnet' }),
+  // 单个 job 也可带 verifyOnly(续跑时:已有 out 的单元只核,没有的照常起草)
+  (j) => (args.verifyOnly || j.verifyOnly) ? Promise.resolve({ notes: 0 }) : agent(DRAFT(j.dir, j.book, j.id), { label: `注:${j.book} ${j.id}`, phase: 'Draft', schema: SCHEMA, model: 'sonnet' }),
   // args.verifyModel:整批核查用哪个模型(默认 opus);全站连跑时用 'sonnet' 做全量核查,Opus 另跑抽查(owner 2026-11-23 定)
   (draft, j) => agent(VERIFY(j.dir, j.book, j.id), { label: `核:${j.book} ${j.id}`, phase: 'Verify', schema: SCHEMA, model: args.verifyModel || 'opus' })
     .then((v) => ({ book: j.book, id: j.id, draft: draft?.notes ?? 0, kept: v?.notes ?? 0, changed: v?.changed ?? 0, note: v?.note || '' })),
