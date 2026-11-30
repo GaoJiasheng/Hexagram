@@ -54,6 +54,21 @@ final class GuaRulesTests: XCTestCase {
         }
     }
 
+    /// 按住一爻看之卦:翻转这一位(同站内 getBianGua)。
+    func testZhiGua() {
+        XCTAssertEqual(GuaRules.zhi(of: 1, pos: 1), 44, "乾初九变 → 姤")
+        XCTAssertEqual(GuaRules.zhi(of: 2, pos: 1), 24, "坤初六变 → 复")
+        XCTAssertEqual(GuaRules.zhi(of: 11, pos: 3), 19, "泰九三变 → 临")
+        XCTAssertEqual(GuaRules.bian("111111", moving: [1, 2]), "001111")
+        XCTAssertNil(GuaRules.zhi(of: 1, pos: 7))
+        // 一爻变两次回到本卦;六十四卦每一爻变出的都是别的卦
+        for n in 1...64 { for pos in 1...6 {
+            let z = GuaRules.zhi(of: n, pos: pos)
+            XCTAssertNotNil(z); XCTAssertNotEqual(z, n)
+            XCTAssertEqual(GuaRules.zhi(of: z!, pos: pos), n)
+        } }
+    }
+
     func testBadInput() {
         XCTAssertNil(GuaRules.analyze(0, "111111"))
         XCTAssertNil(GuaRules.analyze(1, "1111"))

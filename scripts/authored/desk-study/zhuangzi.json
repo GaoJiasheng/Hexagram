@@ -8223,5 +8223,16 @@
    "note": "只排故事起止之内的段，议论收起",
    "rule": "story"
   }
+ ],
+ "quiz": [
+  {
+   "kind": "next-line",
+   "title": "接下句 · 名句",
+   "recite": "名句"
+  },
+  {
+   "kind": "chengyu-source",
+   "title": "成语出自哪一则"
+  }
  ]
 }

@@ -300,6 +300,9 @@ struct BookHomeScreen: View {
     @State private var mapOpen: HomeMapOpen?
     @State private var showMarks = false
     @State private var recite: ReciteTarget?
+    @State private var quiz: QuizTarget?
+    /// 宽屏两栏时目录收成一行(结构图是 tree / grid 时与目录重复),点开照旧
+    @State private var tocOpen = false
     /// 结构图上点开的说明卡、「汇读」一块点开的汇读 / 第二目录(同一张表单)
     @State private var studyRoute: StudyRoute?
     /// 从汇读表单跳进去读(就在书首页上叠开阅读页,读完回到这里)
@@ -335,6 +338,12 @@ struct BookHomeScreen: View {
         return book.parts.isEmpty ? [BookPart(title: "", from: 1, to: pack.chapters.count, note: nil)] : book.parts
     }
 
+    /// 背诵(与自测)那一块:点背诵组直接进那一组,点自测进那一种题。
+    private func reciteEntry(_ pack: BookPack) -> some View {
+        ReciteEntry(book: book, pack: pack, open: { g in recite = ReciteTarget(book: book, pack: pack, group: g) },
+                    quiz: { i in quiz = QuizTarget(book: book, pack: pack, quiz: i) })
+    }
+
     private func shapeCard(_ pack: BookPack, _ o: StudyPack.Outline, style: BookShapeCard.Style) -> some View {
         BookShapeCard(book: book, pack: pack, outline: o, style: style,
                       open: { onRead($0) }, showCard: { studyRoute = .card(StudyCardRef(book: book.id, raw: $0)) })
@@ -348,11 +357,12 @@ struct BookHomeScreen: View {
                 if !book.brief.isEmpty { Text(book.brief).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                 if let a = book.about { Text(a).font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                 readButtons
-                ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) }
+                reciteEntry(pack)
                 StudySetsEntry(book: book) { studyRoute = $0 }
                 facts
                 if let t = MindMapStore.tree(book) { MindMapCard(book: book, tree: t) { mapOpen = HomeMapOpen(walk: false) } }
-                chapters(pack)
+                // 结构图是 tree / grid 的,右栏已经是一份目录:左栏的目录收成一行(list / matrix 不重复,照旧)
+                if o.kindValue == .tree || o.kindValue == .grid { foldedChapters(pack) } else { chapters(pack) }
                 actions
             }
             .frame(maxWidth: .infinity)
@@ -381,7 +391,7 @@ struct BookHomeScreen: View {
                                 if !book.brief.isEmpty { Text(book.brief).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                                 if let a = book.about { Text(a).font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                                 readButtons
-                                if let pack { ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) } }
+                                if let pack { reciteEntry(pack) }
                                 if let pack, let shape { shapeCard(pack, shape, style: shapeStyle) }
                                 StudySetsEntry(book: book) { studyRoute = $0 }
                                 facts
@@ -404,6 +414,12 @@ struct BookHomeScreen: View {
             .toolbarBackground(.hidden, for: .navigationBar)
             .fullScreenCover(item: $mapOpen) { m in MindMapScreen(book: book, walk: m.walk) }
             .fullScreenCover(item: $recite) { t in ReciteScreen(target: t) }
+            .fullScreenCover(item: $quiz) { t in
+                QuizScreen(target: t) { loc in
+                    quiz = nil
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { read(loc, trail: nil) }
+                }
+            }
             .sheet(item: $studyRoute) { r in
                 StudyBrowser(book: book, pack: pack, start: r, accent: accent) { loc, trail in
                     studyRoute = nil
@@ -528,7 +544,7 @@ struct BookHomeScreen: View {
                 VStack(alignment: .leading, spacing: 18) {
                     DisclaimerBanner(lines: book.disclaimers ?? [])
                     readButtons
-                    ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) }
+                    reciteEntry(pack)
                     zonggang(pack, tree: tree)
                     studyStrip(pack)
                     aboutBlock
@@ -543,7 +559,7 @@ struct BookHomeScreen: View {
             VStack(alignment: .leading, spacing: 18) {
                 DisclaimerBanner(lines: book.disclaimers ?? [])
                 readButtons
-                ReciteEntry(book: book, pack: pack) { recite = ReciteTarget(book: book, pack: pack) }
+                reciteEntry(pack)
                 zonggang(pack, tree: tree)
                 fenzhang(pack, colors: colors)
                 studyStrip(pack)
@@ -817,6 +833,34 @@ struct BookHomeScreen: View {
             if book.origin == .imported { Label("自己导入:只存在这台设备上,不上传", systemImage: "lock.iphone").labelStyle(.titleAndIcon) }
         }
         .font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+    }
+
+    /// 宽屏两栏的目录收成一行「全部篇目 · N 章」,点开展开成平常的目录。
+    @ViewBuilder private func foldedChapters(_ pack: BookPack) -> some View {
+        if tocOpen {
+            VStack(alignment: .trailing, spacing: 6) {
+                Button { withAnimation(.easeOut(duration: 0.2)) { tocOpen = false } } label: {
+                    Label("收起目录", systemImage: "chevron.up").font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
+                }
+                .buttonStyle(.plain)
+                chapters(pack)
+            }
+        } else {
+            Button { withAnimation(.easeOut(duration: 0.2)) { tocOpen = true } } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "list.bullet").font(.system(size: 15, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                    Text("全部篇目 · \(pack.chapters.count) \(book.unit)").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.down").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                }
+                .padding(.horizontal, 16).padding(.vertical, 14)
+                .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
+                .contentShape(RoundedRectangle(cornerRadius: 14))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("全部篇目,\(pack.chapters.count) \(book.unit),已收起")
+            .accessibilityHint("展开目录")
+        }
     }
 
     private func chapters(_ pack: BookPack) -> some View {

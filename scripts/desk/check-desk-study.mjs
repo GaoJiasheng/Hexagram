@@ -17,8 +17,10 @@ export const OUTLINE_KINDS = ['tree', 'grid', 'matrix', 'list']
 export const XREF_KINDS = ['quote', 'echo', 'gloss', 'sequel']
 export const SET_KINDS = ['person', 'concept', 'line', 'motif', 'topic', 'pair']
 export const PATH_RULES = ['story', 'monologue', 'dialogue']
+export const QUIZ_KINDS = ['next-line', 'who-said', 'list-recall', 'chengyu-source', 'gua-name']
+export const QUIZ_KEYS = ['kind', 'title', 'recite']
 // 字数上限(按字符数,不按字节)。§1 只给了前四条;其余几项是照同类比出来的(见交回说明)。
-export const LIMITS = { gist: 30, brief: 60, body: 160, note: 40, intro: 160, layerNote: 160, toc: 60, thesis: 60, label: 12 }
+export const LIMITS = { gist: 30, brief: 60, body: 160, note: 40, intro: 160, layerNote: 160, toc: 60, thesis: 60, label: 12, quizTitle: 16 }
 
 const len = (s) => [...String(s ?? '')].length
 
@@ -35,6 +37,87 @@ export function loadBookPack(id, dir = PACKS) {
   const b = m.books.find((x) => x.id === id)
   if (!b) return null
   return JSON.parse(fs.readFileSync(path.join(dir, b.file), 'utf8'))
+}
+
+// —— 自测出题的几条硬规则(与 App 的 Desk/Model/Quiz.swift 一致)——
+const STOPS = new Set(['\uFF0C', '\u3002', '\uFF1B', '\uFF1A', '\uFF1F', '\uFF01', ',', '.', ';', ':', '?', '!', '\n'])
+const CLOSERS = new Set(['\u300D', '\u300F', '\u201D', '\u2019', '\uFF09', ')', '\u3011'])
+/** 按句读切句(同背诵 ReciteDeck.clauses)。 */
+export function clauses(s) {
+  const out = []
+  let cur = '', cut = false
+  for (const ch of String(s)) {
+    if (cut && !CLOSERS.has(ch)) { if (cur) out.push(cur); cur = ''; cut = false }
+    cur += ch
+    if (STOPS.has(ch)) cut = true
+  }
+  if (cur.trim()) out.push(cur)
+  return out
+}
+/** 接下句:一条切成上句与下文。上句到第一个句号 / 分号 / 问号 / 叹号为止(不在中间的只取第一句);冒号收尾的引子(「象曰：」)并进上句。切不开返回 null。 */
+const MAJOR = /[\u3002\uFF1B\uFF1F\uFF01.;?!]$/
+const endOf = (c) => { let t = c.trim(); while (t && CLOSERS.has(t.at(-1))) t = t.slice(0, -1); return t }
+export function splitLine(text) {
+  const cl = clauses(String(text).trim())
+  let u = 0
+  while (u < cl.length - 1 && /[\uFF1A:]$/.test(endOf(cl[u]))) u++
+  const m = cl.findIndex((c, i) => i >= u && MAJOR.test(endOf(c)))
+  if (m >= 0 && m < cl.length - 1) u = m
+  if (u + 1 >= cl.length) return null
+  const lower = cl.slice(u + 1).join('').trim()
+  if (!lower) return null
+  return { upper: cl.slice(0, u + 1).join('').trim(), lower }
+}
+
+/** 某种题在这本书里出不出得来;出得来返回 null,出不来返回原因。 */
+export function quizShortfall(q, pack, book) {
+  const chs = indexBook(book)
+  const textOf = (l) => {
+    const segs = chs.get(l?.ch)
+    if (!segs) return null
+    if (l.seg == null) return segs.join('')
+    const t = segs[l.seg]
+    if (t == null) return null
+    return l.k != null ? (t.includes(l.k) ? l.k : null) : t
+  }
+  switch (q.kind) {
+    case 'next-line': {
+      const groups = pack.recite || []
+      const g = q.recite != null ? groups.find((r) => r.title === q.recite) : groups[0]
+      if (!g) return q.recite != null ? `没有背诵组「${q.recite}」` : '没有背诵组(recite)'
+      const locs = g.items || (g.set ? (pack.sets?.[g.set]?.items || []).map((x) => x.at) : [])
+      const lowers = new Set(locs.map(textOf).filter(Boolean).map(splitLine).filter(Boolean).map((x) => x.lower))
+      return lowers.size >= 4 ? null : `背诵组「${g.title}」里切得开上下句、下文互不相同的只有 ${lowers.size} 条,凑不齐四个选项`
+    }
+    case 'who-said': {
+      if (!Object.keys(pack.speakers || {}).length) return '没有说话人(speakers)'
+      const who = new Set()
+      let n = 0
+      for (const segs of Object.values(pack.marks || {})) for (const m of Object.values(segs || {})) {
+        const ws = new Set((m.says || []).map((s) => s.who))
+        if (ws.size === 1) { n++; const w = [...ws][0]; if (pack.speakers[w]?.name) who.add(pack.speakers[w].name) }
+      }
+      if (!n) return '没有只有一人开口的段(marks[].says)'
+      return who.size >= 4 ? null : `开口的人只有 ${who.size} 位,凑不齐四个选项`
+    }
+    case 'list-recall': {
+      let n = 0
+      for (const sk of Object.values(pack.skeleton || {})) for (const st of sk.steps || []) for (const l of st.lists || []) if ((l.items || []).length >= 3 && l.items.length <= 12) n++
+      return n ? null : '骨架里没有 3–12 项的列举(skeleton[].steps[].lists)'
+    }
+    case 'chengyu-source': {
+      const names = new Set()
+      let n = 0
+      for (const c of Object.values(pack.cards || {})) if ((c.chengyu || []).length && c.name) { names.add(c.name); n += c.chengyu.length }
+      if (!n) return '说明卡里没有成语(cards[].chengyu)'
+      return names.size >= 4 ? null : `带成语的故事只有 ${names.size} 则,凑不齐四个选项`
+    }
+    case 'gua-name': {
+      const n = (book.chapters || []).filter((c) => /^[01]{6}$/.test(c.gua?.binary || '')).length
+      return n >= 4 ? null : `书里带卦画的章只有 ${n} 个`
+    }
+    default: return `不认识的题型「${q.kind}」`
+  }
 }
 
 /**
@@ -326,14 +409,22 @@ export function checkStudy(pack, book) {
     for (const [j, it] of (r.items || []).entries()) { loc(`${w}.items[${j}]`, it); cap(`${w}.items[${j}]`, 'note', it?.note, LIMITS.note) }
     cap(w, 'note', r.note, LIMITS.note)
   }
+  // 自测:题型由 App 内置(QUIZ_KINDS),题目全从包里已有的数据现场出;这里核「点名的题型这本书出不出得来」——
+  // 至少要能出一题,四选一的还要凑得出三个干扰项(规则与 App 的 Desk/Model/Quiz.swift 同一套)
+  const quizKinds = new Set()
   for (const [i, q] of (pack.quiz || []).entries()) {
-    const w = `quiz[${i}]`
-    need(w, 'kind', q.kind)
-    if (q.set != null && !hasSet(q.set)) err(w, `set「${q.set}」没定义`)
-    if (q.recite != null && !(pack.recite || []).some((r) => r.title === q.recite)) err(w, `recite「${q.recite}」没有这一组`)
-    for (const [j, it] of (q.items || []).entries()) loc(`${w}.items[${j}]`, it)
+    const w = `quiz[${i}]${q?.kind ? `「${q.kind}」` : ''}`
+    if (!q || typeof q !== 'object') { err(w, '须是对象'); continue }
+    for (const k of Object.keys(q)) if (!QUIZ_KEYS.includes(k)) err(w, `不认识的键「${k}」(只认 ${QUIZ_KEYS.join(' / ')})`)
+    need(w, 'title', q.title)
+    cap(w, 'title', q.title, LIMITS.quizTitle)
+    if (!QUIZ_KINDS.includes(q.kind)) { err(w, `kind「${q.kind ?? ''}」不在 ${QUIZ_KINDS.join(' / ')} 里`); continue }
+    if (quizKinds.has(q.kind + '|' + (q.recite ?? ''))) err(w, '同一种题点名了两次')
+    quizKinds.add(q.kind + '|' + (q.recite ?? ''))
+    if (q.recite != null && q.kind !== 'next-line') err(w, 'recite 只给「接下句」(next-line)用')
+    const why = quizShortfall(q, pack, book)
+    if (why) err(w, `这本书出不了这种题:${why}`)
   }
-
   // —— H 筛读 ——
   const pathKeys = new Set()
   for (const [i, p] of (pack.paths || []).entries()) {

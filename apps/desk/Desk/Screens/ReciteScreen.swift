@@ -68,7 +68,7 @@ enum ReciteDeck {
     /// 断句的标点:句末与句中停顿(顿号不断——「居善地、心善渊」一类连举照一句背)。全角一律写转义(见 CLAUDE.md 数据规则 4)。
     private static let stops: Set<Character> = ["\u{FF0C}", "\u{3002}", "\u{FF1B}", "\u{FF1A}", "\u{FF1F}", "\u{FF01}", ",", ".", ";", ":", "?", "!", "\n"]
     /// 句末标点后面紧跟的收引号、收括号归上一句。
-    private static let closers: Set<Character> = ["\u{300D}", "\u{300F}", "\u{201D}", "\u{2019}", "\u{FF09}", ")", "\u{3011}"]
+    static let closers: Set<Character> = ["\u{300D}", "\u{300F}", "\u{201D}", "\u{2019}", "\u{FF09}", ")", "\u{3011}"]
 
     static func clauses(_ s: String) -> [String] {
         var out: [String] = []
@@ -167,35 +167,111 @@ struct ReciteTarget: Identifiable {
 }
 
 /// 书首页上的「背诵」一块:每组一行进度,点了进背诵。读法包里没有 recite 就不出。
+/// 读法包点名了自测(quiz)的书,这一块改成「背诵与自测」:上面各背诵组(带进度,点一组直接进),下面一节「自测」列点名的题型(共 N 题)。
 struct ReciteEntry: View {
     let book: BookInfo
     let pack: BookPack
-    var open: () -> Void
+    /// 进背诵:nil = 先选组
+    var open: (Int?) -> Void
+    /// 进第几种自测;nil = 不出自测一节
+    var quiz: ((Int) -> Void)? = nil
     private var store: ReciteStore { .shared }
 
     var body: some View {
-        if let s = StudyStore.pack(book.id), !s.recite.isEmpty {
+        if let s = StudyStore.pack(book.id), !s.recite.isEmpty || !s.quiz.isEmpty {
             let rows = s.recite.map { g in (g.title, store.progress(book.id, g.title, cards: ReciteDeck.cards(g, study: s, pack: pack, book: book))) }
-            Button(action: open) {
-                HStack(spacing: 12) {
-                    Image(systemName: "text.quote").font(.system(size: 16, weight: .medium)).foregroundStyle(book.theme.accentColor).frame(width: 22)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("背诵").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                        Text(rows.map { "\($0.0) \($0.1.known) / \($0.1.total)" }.joined(separator: " · "))
-                            .font(.system(size: 12.5)).foregroundStyle(Ink.soft).lineLimit(2)
+            if let quiz, !s.quiz.isEmpty {
+                combined(s, rows: rows, quiz: quiz)
+            } else if !s.recite.isEmpty {
+                Button { open(nil) } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "text.quote").font(.system(size: 16, weight: .medium)).foregroundStyle(book.theme.accentColor).frame(width: 22)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("背诵").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                            Text(rows.map { "\($0.0) \($0.1.known) / \($0.1.total)" }.joined(separator: " · "))
+                                .font(.system(size: 12.5)).foregroundStyle(Ink.soft).lineLimit(2)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
                     }
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                    .padding(.horizontal, 16).padding(.vertical, 13)
+                    .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
+                    .contentShape(RoundedRectangle(cornerRadius: 14))
                 }
-                .padding(.horizontal, 16).padding(.vertical, 13)
-                .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
-                .contentShape(RoundedRectangle(cornerRadius: 14))
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("背诵," + rows.map { "\($0.0),会了 \($0.1.known) 条,共 \($0.1.total) 条" }.joined(separator: ";"))
+                .accessibilityAddTraits(.isButton)
             }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("背诵," + rows.map { "\($0.0),会了 \($0.1.known) 条,共 \($0.1.total) 条" }.joined(separator: ";"))
-            .accessibilityAddTraits(.isButton)
         }
+    }
+
+    private func combined(_ s: StudyPack, rows: [(String, (known: Int, total: Int))], quiz: @escaping (Int) -> Void) -> some View {
+        let accent = book.theme.accentColor
+        return VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 10) {
+                Image(systemName: "text.quote").font(.system(size: 16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                Text("背诵与自测").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                Spacer(minLength: 0)
+                Text("记录只在本机").font(.system(size: 11.5)).foregroundStyle(Ink.faint)
+            }
+            .padding(.bottom, 6)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("背诵与自测")
+            ForEach(Array(rows.enumerated()), id: \.offset) { i, r in
+                Rectangle().fill(Ink.line).frame(height: 0.5)
+                row(title: r.0, sub: "会了 \(r.1.known) / \(r.1.total)", icon: nil, value: r.1.total > 0 ? Double(r.1.known) / Double(r.1.total) : 0) { open(i) }
+                    .accessibilityLabel("背诵 · \(r.0),会了 \(r.1.known) 条,共 \(r.1.total) 条")
+            }
+            Text("自测").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)
+                .padding(.top, rows.isEmpty ? 4 : 16).padding(.bottom, 6)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(Array(s.quiz.enumerated()), id: \.offset) { i, q in
+                let n = QuizCount.of(book, pack: pack, q, study: s)
+                Rectangle().fill(Ink.line).frame(height: 0.5)
+                row(title: q.title ?? q.kind, sub: n > 0 ? "共 \(n) 题" : "这本书出不了这种题", icon: Self.icon(q.kind), value: nil) { quiz(i) }
+                    .disabled(n == 0)
+                    .accessibilityLabel("自测 · \(q.title ?? q.kind)," + (n > 0 ? "共 \(n) 题" : "出不了题"))
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 13)
+        .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    static func icon(_ kind: String) -> String {
+        switch QuizKind(rawValue: kind) {
+        case .nextLine: return "text.append"
+        case .whoSaid: return "person.wave.2"
+        case .listRecall: return "list.number"
+        case .chengyuSource: return "character.book.closed"
+        case .guaName: return "square.grid.3x2"
+        case nil: return "questionmark.circle"
+        }
+    }
+
+    private func row(title: String, sub: String, icon: String?, value: Double?, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                if let icon {
+                    Image(systemName: icon).font(.system(size: 14, weight: .medium)).foregroundStyle(book.theme.accentColor).frame(width: 22)
+                }
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
+                        Spacer(minLength: 6)
+                        Text(sub).font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                    }
+                    if let value { ProgressBar(value: value, tint: book.theme.accentColor) }
+                }
+                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint)
+            }
+            .padding(.vertical, 11)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -354,7 +430,7 @@ struct ReciteScreen: View {
                 }
                 .accessibilityElement(children: .combine)
                 .padding(.bottom, 14)
-                ScrollView {
+                TopThirdScroll {
                     VStack(alignment: .leading, spacing: 18) {
                         masked(cl, font: font)
                             .lineSpacing(font * 0.62)
@@ -379,7 +455,6 @@ struct ReciteScreen: View {
                     }
                     .padding(.vertical, 8)
                 }
-                .scrollIndicators(.hidden)
                 aids(c, all: all, count: cl.count)
                 answerButtons
             }

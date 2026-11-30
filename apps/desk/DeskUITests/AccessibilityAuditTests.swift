@@ -40,5 +40,9 @@ final class AccessibilityAuditTests: XCTestCase {
     func testYijingYaoCard() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "yijing", "DESK_CH": "1", "DESK_PATH": "", "DESK_CARD": "line|九二"]), wait: "这一爻别处还讲到 5 处") }
     func testBaihua() throws { try audit(launch(["DESK_OPEN": "baihua", "DESK_BOOK": "daodejing", "DESK_CH": "8"]), wait: "回到原文") }
     func testBookHome() throws { try audit(launch(["DESK_DEMO": "home", "DESK_BOOK": "daodejing"]), wait: nil) }
+    /// 自测:四选一题面(论语「这是谁说的」,遮名念作「某某」,选项读「选项 A,某某」),固定种子、先清本机记录
+    func testQuizChoice() throws { try audit(launch(["DESK_DEMO": "quiz", "DESK_BOOK": "lunyu", "DESK_QUIZ": "who-said", "DESK_QUIZ_SEED": "5", "DESK_QUIZ_RESET": "1"]), wait: "选项 A") }
+    /// 书首页「背诵与自测」卡(论语:名句一组 + 接下句、这是谁说的两种自测)
+    func testBookHomeQuizCard() throws { try audit(launch(["DESK_DEMO": "home", "DESK_BOOK": "lunyu"]), wait: "背诵与自测") }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }

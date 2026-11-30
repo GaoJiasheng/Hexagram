@@ -187,6 +187,8 @@ function build(id) {
     const yb = loadBookPack('yijing')
     const marks = yb ? yijingMarks(yb, x.wenyan, x.cards, err) : {}
     out = { book: 'yijing', v: 1, layers: src.layers, marks, cards: x.cards, wenyan: x.wenyan, gua: x.gua }
+    // 自测的点名(quiz)人写在 yijing.json;各题由 App 从包里现成的数据出
+    if (src.quiz) out.quiz = src.quiz
   } else {
     const { book: _b, v: _v, ...rest } = src
     out = { book: id, v: 1 }

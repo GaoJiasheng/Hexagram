@@ -8252,6 +8252,17 @@
    ]
   }
  ],
+ "quiz": [
+  {
+   "kind": "next-line",
+   "title": "接下句 · 名句",
+   "recite": "名句"
+  },
+  {
+   "kind": "chengyu-source",
+   "title": "成语出自哪一则"
+  }
+ ],
  "paths": [
   {
    "key": "nei-only",

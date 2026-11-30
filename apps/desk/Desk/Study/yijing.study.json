@@ -8240,6 +8240,17 @@
    ]
   }
  ],
+ "quiz": [
+  {
+   "kind": "gua-name",
+   "title": "认卦"
+  },
+  {
+   "kind": "next-line",
+   "title": "接下句 · 大象",
+   "recite": "大象六十四条"
+  }
+ ],
  "paths": [
   {
    "key": "jing-only",

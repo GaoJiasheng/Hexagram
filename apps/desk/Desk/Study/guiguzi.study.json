@@ -1318,6 +1318,17 @@
    ]
   }
  ],
+ "quiz": [
+  {
+   "kind": "next-line",
+   "title": "接下句 · 名句",
+   "recite": "名句"
+  },
+  {
+   "kind": "list-recall",
+   "title": "六可是哪六可"
+  }
+ ],
  "paths": [
   {
    "key": "first4",

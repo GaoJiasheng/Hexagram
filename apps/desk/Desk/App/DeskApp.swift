@@ -107,6 +107,13 @@ private struct Root: View {
                 ReciteScreen(target: ch.flatMap { ReciteTarget.forChapter($0, book: b, pack: p) }
                              ?? ReciteTarget(book: b, pack: p, group: Int(env("DESK_GROUP", ""))))
             }
+            else if demo == "quiz", let b = Library.shared.book(env("DESK_BOOK", "lunyu")), let p = Library.shared.pack(b) {
+                // DESK_DEMO=quiz DESK_BOOK=<id> DESK_QUIZ=<kind>:直接进这本书的这种自测(不给 kind 进第一种);DESK_QUIZ_SEED=<数> 出题顺序固定;
+                // DESK_QUIZ_RESET=1 先清本机记录(其余见 QuizScreen.debugSetup)
+                let qs = StudyStore.pack(b.id)?.quiz ?? []
+                let i = qs.firstIndex { $0.kind == env("DESK_QUIZ", "") } ?? 0
+                QuizScreen(target: QuizTarget(book: b, pack: p, quiz: i, seed: UInt64(env("DESK_QUIZ_SEED", "")))) { loc in print("[quiz] 去原文 \(loc)") }
+            }
             else if demo == "home", let b = Library.shared.book(env("DESK_BOOK", "daodejing")) {
                 BookHomeScreen(book: b) { _ in }
             }
@@ -128,6 +135,7 @@ private struct Root: View {
                 try? await Task.sleep(nanoseconds: 1_200_000_000)
                 ImportCenter.shared.open(URL(fileURLWithPath: p))
             }
+            if env("DESK_QUIZ_SELFTEST", "") == "1" { QuizSelfTest.run() }
             if env("DESK_STATS", "") == "1" { await StatsSeed.run() }
             if env("DESK_SEEDMIG", "") == "1" { seedMigration() }
             // DESK_ADD_N=15:把书目里前 15 本官方典籍下到本机(量内存用);DESK_PACKS_ALL=1:照改之前的统计把下过的书整本读进内存

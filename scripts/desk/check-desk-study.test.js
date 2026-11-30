@@ -137,3 +137,78 @@ describe('读法包闸', () => {
     expect(has(run(base({ paths: [{ key: 's', title: '空' }] })), /没说走哪些段/)).toBe(true)
   })
 })
+
+// —— 自测(quiz):题型白名单、recite 指得到、这本书出不出得来 ——
+describe('读法包闸 · 自测', () => {
+  // 一章十段:四条名句、四个人各开口一段、一段两人对话
+  const QB = {
+    chapters: [
+      { no: 1, segs: [
+        { o: '甲曰：学而时习之，不亦说乎？' }, { o: '乙曰：温故而知新，可以为师矣。' }, { o: '丙曰：三人行，必有我师焉。' },
+        { o: '丁曰：知之为知之，不知为不知。' }, { o: '戊问。甲曰：可。' }, { o: '道，天，地，将，法。' },
+      ] },
+      ...Array.from({ length: 4 }, (_, i) => ({ no: i + 2, gua: { binary: ['111111', '000000', '100010', '010001'][i] }, segs: [{ o: '卦' }] })),
+    ],
+  }
+  const ok4 = [0, 1, 2, 3].map((s) => ({ ch: 1, seg: s }))
+  const sp = { jia: { name: '甲' }, yi: { name: '乙' }, bing: { name: '丙' }, ding: { name: '丁' }, wu: { name: '戊' } }
+  const says = { 1: { 0: { says: [{ k: '甲曰', who: 'jia' }] }, 1: { says: [{ k: '乙曰', who: 'yi' }] }, 2: { says: [{ k: '丙曰', who: 'bing' }] }, 3: { says: [{ k: '丁曰', who: 'ding' }] }, 4: { says: [{ k: '戊问', who: 'wu' }, { k: '甲曰', who: 'jia' }] } } }
+  const q = (extra) => checkStudy(base(extra), QB)
+  const bad = (r, re) => r.errors.some((e) => re.test(e))
+
+  it('splitLine:按句读切上句与下文,冒号引子并进上句;只有一句的切不开', async () => {
+    const { splitLine } = await import('./check-desk-study.mjs')
+    expect(splitLine('道可道，非常道')).toEqual({ upper: '道可道，', lower: '非常道' })
+    expect(splitLine('象曰：天行健，君子以自强不息。')).toEqual({ upper: '象曰：天行健，', lower: '君子以自强不息。' })
+    expect(splitLine('象曰：山上有泽，咸；君子以虚受人。')).toEqual({ upper: '象曰：山上有泽，咸；', lower: '君子以虚受人。' })
+    expect(splitLine('学而时习之，不亦说乎？有朋自远方来，不亦乐乎？')).toEqual({ upper: '学而时习之，不亦说乎？', lower: '有朋自远方来，不亦乐乎？' })
+    expect(splitLine('上善若水')).toBe(null)
+    expect(splitLine('子曰：「学而时习之。」')).toBe(null)
+  })
+
+  it('kind 白名单、只认 kind / title / recite、title 必填', () => {
+    expect(bad(q({ quiz: [{ kind: 'essay', title: '作文' }] }), /kind「essay」不在/)).toBe(true)
+    expect(bad(q({ quiz: [{ kind: 'gua-name', title: '认卦', set: 'x' }] }), /不认识的键「set」/)).toBe(true)
+    expect(bad(q({ quiz: [{ kind: 'gua-name' }] }), /缺 title/)).toBe(true)
+    expect(q({ quiz: [{ kind: 'gua-name', title: '认卦' }] }).errors).toEqual([])
+  })
+
+  it('next-line:recite 指到的组须存在,且切得开的条凑得齐四个选项;recite 只给 next-line', () => {
+    const recite = [{ title: '名句', items: ok4 }, { title: '三条', items: ok4.slice(0, 3) }]
+    expect(q({ recite, quiz: [{ kind: 'next-line', title: '接下句', recite: '名句' }] }).errors).toEqual([])
+    expect(q({ recite, quiz: [{ kind: 'next-line', title: '接下句' }] }).errors).toEqual([])   // 省了取第一组
+    expect(bad(q({ recite, quiz: [{ kind: 'next-line', title: '接下句', recite: '没有' }] }), /没有背诵组「没有」/)).toBe(true)
+    expect(bad(q({ recite, quiz: [{ kind: 'next-line', title: '接下句', recite: '三条' }] }), /凑不齐四个选项/)).toBe(true)
+    expect(bad(q({ quiz: [{ kind: 'next-line', title: '接下句' }] }), /没有背诵组/)).toBe(true)
+    expect(bad(q({ recite, quiz: [{ kind: 'gua-name', title: '认卦', recite: '名句' }] }), /recite 只给/)).toBe(true)
+  })
+
+  it('who-said:要有 speakers 与一人开口的段,开口的人凑得齐四位', () => {
+    expect(q({ speakers: sp, marks: says, quiz: [{ kind: 'who-said', title: '这是谁说的' }] }).errors).toEqual([])
+    expect(bad(q({ quiz: [{ kind: 'who-said', title: '这是谁说的' }] }), /没有说话人/)).toBe(true)
+    const three = { 1: { 0: says[1][0], 1: says[1][1], 2: says[1][2] } }
+    expect(bad(q({ speakers: sp, marks: three, quiz: [{ kind: 'who-said', title: '这是谁说的' }] }), /只有 3 位/)).toBe(true)
+  })
+
+  it('list-recall:骨架里要有 3–12 项的列举', () => {
+    const items = (n) => Array.from({ length: n }, (_, i) => ({ k: '道天地将法'[i % 5], at: { ch: 1, seg: 5 } }))
+    const sk = (n) => ({ 1: { thesis: '论', steps: [{ title: '五事', from: 0, to: 5, lists: [{ title: '五事', items: items(n) }] }] } })
+    expect(q({ skeleton: sk(5), quiz: [{ kind: 'list-recall', title: '五事是哪五事' }] }).errors).toEqual([])
+    expect(bad(q({ skeleton: sk(2), quiz: [{ kind: 'list-recall', title: '五事是哪五事' }] }), /3–12 项/)).toBe(true)
+    expect(bad(q({ quiz: [{ kind: 'list-recall', title: '五事是哪五事' }] }), /3–12 项/)).toBe(true)
+  })
+
+  it('chengyu-source:带成语的故事凑得齐四则', () => {
+    const card = (n) => ({ name: n, chengyu: [{ text: n + '成语', from: '学而时习之', at: { ch: 1, seg: 0, k: '学而时习之' } }] })
+    const cards4 = { a: card('甲则'), b: card('乙则'), c: card('丙则'), d: card('丁则') }
+    expect(q({ cards: cards4, quiz: [{ kind: 'chengyu-source', title: '成语出自哪一则' }] }).errors).toEqual([])
+    const { d: _d, ...cards3 } = cards4
+    expect(bad(q({ cards: cards3, quiz: [{ kind: 'chengyu-source', title: '成语出自哪一则' }] }), /只有 3 则/)).toBe(true)
+    expect(bad(q({ quiz: [{ kind: 'chengyu-source', title: '成语出自哪一则' }] }), /没有成语/)).toBe(true)
+  })
+
+  it('gua-name:书里要有带卦画的章', () => {
+    expect(q({ quiz: [{ kind: 'gua-name', title: '认卦' }] }).errors).toEqual([])
+    expect(bad(run(base({ quiz: [{ kind: 'gua-name', title: '认卦' }] })), /带卦画的章只有 0 个/)).toBe(true)
+  })
+})

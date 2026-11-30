@@ -282,7 +282,8 @@ struct YaoCardPage: View {
 // MARK: 卦画表单
 
 /// 「卦画」表单:上半大卦画——六爻一道一行(上爻在顶),每行爻题与爻辞第一句,点一行去那一爻(带回原处);当前页亮着的爻用主题色。
-/// 下半是相连的卦。
+/// 长按一行(第三期「按住一爻看之卦」):这一行就地展开一小块——「这一爻变(阳变阴),成某卦」+ 那一卦的小卦画与卦名,点了去那一卦;
+/// 再长按或点别处收起。只摆结构,不说吉凶、不说之卦主什么。下半是相连的卦。
 struct GuaSheetPage: View {
     let book: BookInfo
     let pack: BookPack?
@@ -291,6 +292,8 @@ struct GuaSheetPage: View {
     let accent: Color
     let lit: Set<Int>
     var jump: (StudyPack.Loc) -> Void
+    /// 长按展开着的那一爻
+    @State private var held: Int?
 
     var body: some View {
         ScrollView {
@@ -300,7 +303,7 @@ struct GuaSheetPage: View {
                         Text("卦画 · 第\(Numerals.chinese(ch))卦").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                         Text(g.fullName.isEmpty ? g.name : g.fullName).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                             .accessibilityAddTraits(.isHeader)
-                        Text("上卦\(g.upper) · 下卦\(g.lower) · 点一爻去读它").font(.system(size: 13)).foregroundStyle(Ink.soft)
+                        Text("上卦\(g.upper) · 下卦\(g.lower) · 点一爻去读它\u{FF0C}按住看它变成什么卦").font(.system(size: 13)).foregroundStyle(Ink.soft)
                     }
                     .padding(.bottom, 14)
                     VStack(spacing: 0) {
@@ -312,8 +315,27 @@ struct GuaSheetPage: View {
                 .frame(maxWidth: 640, alignment: .leading)
                 .padding(.horizontal, 24).padding(.top, 22).padding(.bottom, 32)
                 .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
+                .onTapGesture { if held != nil { withAnimation(.easeOut(duration: 0.18)) { held = nil } } }   // 点别处收起
             }
         }
+        #if DEBUG
+        .onAppear { if let p = ProcessInfo.processInfo.environment["DESK_GUA_HOLD"].flatMap(Int.init), (1...6).contains(p) { held = p } }
+        #endif
+    }
+
+    private func toggle(_ pos: Int) {
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        withAnimation(.easeOut(duration: 0.2)) { held = held == pos ? nil : pos }
+        if held == pos, let z = GuaRules.zhi(of: ch, pos: pos) {
+            UIAccessibility.post(notification: .announcement, argument: changeLine(pos) + "\u{FF0C}成" + (GuaRules.name(of: z) ?? "") + "卦")
+        }
+    }
+
+    /// 「这一爻变(阳变阴)」
+    private func changeLine(_ pos: Int) -> String {
+        let yang = GuaPlace.binary(pack, ch: ch).map { Array($0)[pos - 1] == "1" } ?? true
+        return "这一爻变\u{FF08}\(yang ? "阳变阴" : "阴变阳")\u{FF09}"
     }
 
     @ViewBuilder private func lineRow(_ c: Chapter, _ b: String, _ pos: Int) -> some View {
@@ -321,22 +343,65 @@ struct GuaSheetPage: View {
         let seg = GuaPlace.yaoSeg(c, pos: pos)
         let o = seg.flatMap { c.segs[safe: $0]?.o } ?? ""
         let on = lit.contains(pos)
-        Button { if let seg { jump(StudyPack.Loc(ch: ch, seg: seg)) } } label: {
+        let open = held == pos
+        VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 14) {
-                HexBar(yang: p?.isYang ?? false, width: 72, height: 11, color: on ? accent : Ink.faint.opacity(0.6))
-                Text(p?.title ?? "").font(Fonts.song(17, bold: true)).foregroundStyle(on ? accent : Ink.text).frame(width: 40, alignment: .leading)
+                HexBar(yang: p?.isYang ?? false, width: 72, height: 11, color: on || open ? accent : Ink.faint.opacity(0.6))
+                Text(p?.title ?? "").font(Fonts.song(17, bold: true)).foregroundStyle(on || open ? accent : Ink.text).frame(width: 40, alignment: .leading)
                 Text(GuaPlace.firstSentence(o)).font(Fonts.song(16)).foregroundStyle(Ink.soft).lineLimit(1)
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .padding(.vertical, 10)
             .contentShape(Rectangle())
+            .onTapGesture {
+                if held != nil { withAnimation(.easeOut(duration: 0.18)) { held = nil }; return }   // 展开着时点哪里都先收起
+                if let seg { jump(StudyPack.Loc(ch: ch, seg: seg)) }
+            }
+            .onLongPressGesture(minimumDuration: 0.4) { toggle(pos) }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel([p?.title, p.map { $0.isYang ? "阳爻" : "阴爻" }, on ? "这一页上" : nil, o].compactMap { $0 }.joined(separator: ","))
+            .accessibilityHint(seg == nil ? "" : "去读这一爻")
+            .accessibilityAddTraits(seg == nil ? [] : .isButton)
+            .accessibilityAction { if let seg { jump(StudyPack.Loc(ch: ch, seg: seg)) } }
+            .accessibilityAction(named: open ? "收起之卦" : "看这一爻变成什么卦") { toggle(pos) }
+            if open, let z = GuaRules.zhi(of: ch, pos: pos) { zhiBlock(pos, z) }
+        }
+    }
+
+    /// 之卦一小块:一句结构 + 那一卦的小卦画(变的那一爻主题色)与卦名,点了去那一卦。
+    private func zhiBlock(_ pos: Int, _ z: Int) -> some View {
+        let zb = GuaRules.binary(of: z) ?? ""
+        let name = pack?.chapter(z)?.gua?.name ?? GuaRules.name(of: z) ?? ""
+        let full = pack?.chapter(z)?.gua?.fullName ?? name
+        return Button { jump(StudyPack.Loc(ch: z)) } label: {
+            HStack(spacing: 14) {
+                HexFigure(binary: zb, width: 30, bar: 4, gap: 3) { $0 == pos ? accent : Ink.text.opacity(0.7) }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(changeLine(pos) + "\u{FF0C}成").font(.system(size: 13.5)).foregroundStyle(Ink.soft)
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(name).font(Fonts.song(20, bold: true)).foregroundStyle(Ink.text)
+                        if full != name { Text(full).font(Fonts.song(14)).foregroundStyle(Ink.soft) }
+                        Text("第\(Numerals.chinese(z))卦").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                    }
+                }
+                Spacer(minLength: 0)
+                HStack(spacing: 3) {
+                    Text("去这一卦").font(.system(size: 13, weight: .semibold))
+                    Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
+                }
+                .foregroundStyle(accent)
+            }
+            .padding(.horizontal, 14).padding(.vertical, 12)
+            .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+            .contentShape(RoundedRectangle(cornerRadius: 12))
         }
         .buttonStyle(.plain)
-        .disabled(seg == nil)
+        .padding(.leading, 86).padding(.bottom, 10)
+        .transition(.opacity.combined(with: .move(edge: .top)))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel([p?.title, p.map { $0.isYang ? "阳爻" : "阴爻" }, on ? "这一页上" : nil, o].compactMap { $0 }.joined(separator: ","))
-        .accessibilityHint("去读这一爻")
+        .accessibilityLabel(changeLine(pos) + "\u{FF0C}成\(name)卦\u{FF0C}\(full)\u{FF0C}第\(Numerals.chinese(z))卦")
+        .accessibilityHint("去这一卦")
         .accessibilityAddTraits(.isButton)
     }
 }

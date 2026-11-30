@@ -12555,5 +12555,16 @@
    "note": "仲弓开口与被说起的各条",
    "set": "person:zhonggong"
   }
+ ],
+ "quiz": [
+  {
+   "kind": "next-line",
+   "title": "接下句 · 名句",
+   "recite": "名句"
+  },
+  {
+   "kind": "who-said",
+   "title": "这是谁说的"
+  }
  ]
 }

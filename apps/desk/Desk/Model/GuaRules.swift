@@ -100,6 +100,18 @@ enum GuaRules {
             title: lineTitle(pos, yang: isYang), corresTitle: lineTitle(cp, yang: corresYang))
     }
 
+    /// 变卦(getBianGua):把这几爻(1…6)阴阳翻过来。只一爻动时就是「之卦」。
+    static func bian(_ b: String, moving: [Int]) -> String {
+        var c = Array(b)
+        for pos in moving where c.indices.contains(pos - 1) { c[pos - 1] = c[pos - 1] == "1" ? "0" : "1" }
+        return String(c)
+    }
+    /// 第 n 卦第 pos 爻变,成第几卦。
+    static func zhi(of n: Int, pos: Int) -> Int? {
+        guard (1...6).contains(pos), let b = binary(of: n) else { return nil }
+        return number(of: bian(b, moving: [pos]))
+    }
+
     /// 相连的卦(综、错、互回到卦序号)。
     struct Links: Equatable { var zong: Int; var cuo: Int; var hu: Int }
     static func links(of n: Int) -> Links? {
