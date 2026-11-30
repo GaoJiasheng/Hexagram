@@ -94,7 +94,7 @@ struct ReaderScreen: View {
                                         // 筛读略掉的那一行:就地展开这一处
                                         if case .fold(let c, let a, let b) = e { UIImpactFeedbackGenerator(style: .light).impactOccurred(); model.unfold(ch: c, from: a, to: b); return }
                                         sheet = StudyRoute(e).map { .study($0) }
-                                    } else { sheet = .card(StudyCardRef(book: model.book.id, raw: k)) }
+                                    } else { openCard(k) }
                                 },
                                 onSeg: { r, seg in
                                     if closePeek() { return }       // 预览条开着时,点正文别处只是收起它
@@ -202,9 +202,37 @@ struct ReaderScreen: View {
     /// 说明卡 / 汇读 / 第二目录的表单;点了一处:关表单、跳过去(记「回到原处」),从汇读来的进入顺着读。
     private func studyBrowser(_ r: StudyRoute) -> some View {
         StudyBrowser(book: model.book, pack: model.pack, start: r, accent: theme.accentColor, startDetent: .medium,
-                     here: model.isEndPageSafe ? nil : StudyPack.Loc(ch: model.current.ch, seg: model.currentSeg)) { loc, trail in
+                     here: model.isEndPageSafe ? nil : StudyPack.Loc(ch: model.current.ch, seg: model.currentSeg), litHere: litLines) { loc, trail in
             sheet = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { model.follow(loc, trail: trail) }
+        }
+    }
+
+    /// 点了一张卡(排版里 .deskCard 的值)。周易卦里的爻题(「line|九二」)出爻位卡;其余照旧是说明卡。
+    private func openCard(_ k: String) {
+        let ref = StudyCardRef(book: model.book.id, raw: k)
+        let ch = model.current.ch
+        if ref.key == "line", let t = ref.lineTitle, model.chapter(ch).gua != nil, let pos = GuaRules.position(ofTitle: t) {
+            sheet = .study(.yao(ch, pos)); return
+        }
+        sheet = .card(ref)
+    }
+
+    /// 周易:当前这一页上有哪几爻的爻辞 / 小象(页脚小卦画与卦画表单亮这几道)。章末页、卦辞 / 彖 / 大象 / 文言页是空集。
+    private var litLines: Set<Int> {
+        let r = model.current
+        guard model.pageSize != .zero, !model.isEndPageSafe else { return [] }
+        let c = model.chapter(r.ch)
+        guard c.gua != nil else { return [] }
+        return GuaPlace.lit(c, segs: model.layout(r.ch).segs(onPage: r.page))
+    }
+
+    /// 页脚左侧的小卦画(六十四卦各章;十翼不出)。筛读条、顺着读条占着页脚时不出(调用处只在通常的页脚里放它)。
+    @ViewBuilder private var footerGua: some View {
+        if model.pageSize != .zero, let g = model.chapter(model.current.ch).gua, g.binary.count == 6 {
+            MiniGuaButton(binary: g.binary, name: g.name, lit: litLines, accent: theme.accentColor) {
+                model.touch(); sheet = .study(.gua(model.current.ch))
+            }
         }
     }
 
@@ -378,7 +406,8 @@ struct ReaderScreen: View {
             else if env["DESK_OPEN"] == "toc" { if wide { tocPanel = true } else { sheet = .toc } }
             else if env["DESK_OPEN"] == "end" { model.jumpToEnd() }
             else if env["DESK_OPEN"] == "trans" { model.toggleTranslation() }
-            else if let k = env["DESK_CARD"], !k.isEmpty { sheet = .card(StudyCardRef(book: model.book.id, raw: k)) }
+            else if let k = env["DESK_CARD"], !k.isEmpty { openCard(k) }      // 周易「line|九二」在卦里出爻位卡
+            else if env["DESK_OPEN"] == "gua" { sheet = .study(.gua(model.current.ch)) }      // 周易:卦画表单(当前卦)
             else if let k = env["DESK_SET"], !k.isEmpty { sheet = .study(.set(k)) }      // 直接打开一组汇读
             else if let k = env["DESK_INDEX"], !k.isEmpty { sheet = .study(.index(k)) }  // 直接打开第二目录
             else if env["DESK_OPEN"] == "skeleton" { sheet = .study(.skeleton(model.current.ch)) }      // 这一篇怎么走(当前章)
@@ -572,7 +601,10 @@ struct ReaderScreen: View {
             } else if model.pathKey != nil, let p = model.plan {
                 pathBar(p)
             } else {
-                footerCaption
+                HStack(spacing: 10) {
+                    footerGua
+                    footerCaption
+                }
             }
             // 翻页点:这一章有几页、现在在第几页
             HStack(spacing: 5) {
@@ -695,6 +727,13 @@ struct ReaderScreen: View {
                     ForEach(y, id: \.self) { p in
                         Text(p).font(.system(size: 15)).lineSpacing(7).foregroundStyle(Ink.soft)
                     }
+                }
+                // 周易每卦:相连的卦(综、错、互、卦序前后,序卦 / 杂卦说它的那一句)
+                if ch.gua != nil, let study = StudyStore.pack(model.book.id) {
+                    RelatedGuaView(book: model.book, pack: model.pack, study: study, ch: r.ch, accent: theme.accentColor) { loc in
+                        model.touch(); model.follow(loc)
+                    }
+                    .padding(.top, 4)
                 }
                 if last {
                     FinishButton(pack: model.pack, finish: {

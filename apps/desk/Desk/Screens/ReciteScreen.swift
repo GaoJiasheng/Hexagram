@@ -30,7 +30,7 @@ enum ReciteDeck {
         var seen = Set<String>()
         for l in locs {
             guard let c = pack.chapter(l.ch), l.ch > 0 else { continue }
-            let head = "第\(Numerals.chinese(c.no))\(book.unit) · \(c.title)"
+            let head = c.numberedLabel(unit: book.unit, spaced: false)
             if let s = l.seg {
                 guard let seg = c.segs[safe: s] else { continue }
                 var text = seg.o, key = "\(l.ch).\(s)"

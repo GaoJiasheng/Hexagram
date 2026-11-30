@@ -159,6 +159,14 @@ struct Chapter: Codable, Identifiable, Hashable {
     var meta: ChapterMeta?   // 书包的章才有:副题、作者、日期、分钟、题头图、字数、一句话、有无文章
     var verse: Bool?         // 只有部分章是韵文的书:这一章按句读断行排
     var id: Int { no }
+
+    /// 「第 N 卦 · 乾为天」「第八章 · 上善若水」;周易十翼(kind == text)与全书总览(第 0 章)只用题名,不排号——
+    /// 不然十翼第八章会叫成「第七十二卦」。spaced:数字两边要不要空格(各处原样)。
+    func numberedLabel(unit: String, spaced: Bool = true) -> String {
+        if kind == "text" || no == 0 { return title }
+        let head = spaced ? "第 \(Numerals.chinese(no)) \(unit)" : "第\(Numerals.chinese(no))\(unit)"
+        return title.isEmpty ? head : head + " · " + title
+    }
 }
 
 /// 书包里一章的目录信息(导入时从 book.json 与章文件里摘出,目录、书的首页用,不用再开章文件)。

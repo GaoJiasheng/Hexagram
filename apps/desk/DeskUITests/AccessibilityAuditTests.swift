@@ -34,6 +34,10 @@ final class AccessibilityAuditTests: XCTestCase {
     func testLunyuPathSheet() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "lunyu", "DESK_CH": "1", "DESK_PATH": "kongzi-only", "DESK_OPEN": "paths"]), wait: "同一本书的另一条读法") }
     /// 论语:筛读生效、表单关着(阅读页本身:略去行、页脚读法条、「更多」按钮)
     func testLunyuPathReader() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "lunyu", "DESK_CH": "1", "DESK_PATH": "kongzi-only"]), wait: "更多") }
+    /// 周易第二期:乾卦阅读页(页脚小卦画)、卦画表单开着(六爻行 + 相连的卦)
+    func testYijingGuaSheet() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "yijing", "DESK_CH": "1", "DESK_SEG": "5", "DESK_PATH": "", "DESK_OPEN": "gua"]), wait: "相连的卦") }
+    /// 周易第二期:点爻题出的爻位卡(乾九二,卡底有一爻一汇入口)
+    func testYijingYaoCard() throws { try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "yijing", "DESK_CH": "1", "DESK_PATH": "", "DESK_CARD": "line|九二"]), wait: "这一爻别处还讲到 5 处") }
     func testBaihua() throws { try audit(launch(["DESK_OPEN": "baihua", "DESK_BOOK": "daodejing", "DESK_CH": "8"]), wait: "回到原文") }
     func testBookHome() throws { try audit(launch(["DESK_DEMO": "home", "DESK_BOOK": "daodejing"]), wait: nil) }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }

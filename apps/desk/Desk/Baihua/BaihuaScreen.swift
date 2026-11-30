@@ -673,7 +673,7 @@ struct BaihuaScreen: View {
                 Button { nav?.go(n.no, 0, nil) } label: {
                     HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(book.isCollection ? "下一篇" : "下一\(book.unit) · 第 \(Numerals.chinese(n.no)) \(book.unit)").font(.system(size: 12)).opacity(0.85)
+                            Text(book.isCollection || n.kind == "text" ? "下一篇" : "下一\(book.unit) · 第 \(Numerals.chinese(n.no)) \(book.unit)").font(.system(size: 12)).opacity(0.85)
                             Text(n.title).font(Fonts.song(18, bold: true)).multilineTextAlignment(.leading)
                             if let s = n.meta?.subtitle ?? n.meta?.idea { Text(s).font(.system(size: 13)).opacity(0.85).lineLimit(2).multilineTextAlignment(.leading) }
                         }

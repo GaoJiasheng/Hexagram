@@ -495,7 +495,7 @@ struct BookHomeScreen: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(pos == nil ? (fromOverview ? "从总览读起" : "开始读") : "接着读").font(Fonts.song(17, bold: true))
                     if let p = pos, let c = pack?.chapter(p.ch) {
-                        Text(book.isCollection || p.ch == 0 ? c.title : "第 \(Numerals.chinese(p.ch)) \(book.unit) · \(c.title)").font(.system(size: 12)).opacity(0.85).lineLimit(1)
+                        Text(book.isCollection || p.ch == 0 ? c.title : c.numberedLabel(unit: book.unit)).font(.system(size: 12)).opacity(0.85).lineLimit(1)
                     } else if fromOverview, let o = pack?.overview {
                         Text(o.title).font(.system(size: 12)).opacity(0.85).lineLimit(1)
                     }
@@ -694,7 +694,7 @@ struct BookHomeScreen: View {
                 Button { onRead(p.ch) } label: {
                     HStack(spacing: 10) {
                         Image(systemName: "bookmark.fill").font(.system(size: 13)).foregroundStyle(accent)
-                        Text("接着读 · 第 \(Numerals.chinese(p.ch)) \(book.unit) · \(c.title)").font(.system(size: 14, weight: .semibold)).foregroundStyle(Ink.text).lineLimit(1)
+                        Text("接着读 · " + c.numberedLabel(unit: book.unit)).font(.system(size: 14, weight: .semibold)).foregroundStyle(Ink.text).lineLimit(1)
                         Spacer(minLength: 4)
                         Image(systemName: "arrow.right").font(.system(size: 12, weight: .bold)).foregroundStyle(accent)
                     }

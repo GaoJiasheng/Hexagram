@@ -7,7 +7,8 @@ import SwiftUI
 /// 表单里的一层:说明卡 / 一组汇读 / 一张第二目录。
 enum StudyRoute: Hashable, Identifiable {
     /// skeleton:这一篇怎么走(章号)· spread:某一段的列举摊开成表(章号、段下标)。
-    case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int)
+    /// yao:周易爻位卡(章号即卦序、爻位 1…6)· gua:周易「卦画」表单(章号),见 GuaViews.swift。
+    case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int), yao(Int, Int), gua(Int)
     var id: String {
         switch self {
         case .card(let c): return "c:" + c.id
@@ -15,6 +16,8 @@ enum StudyRoute: Hashable, Identifiable {
         case .index(let k): return "i:" + k
         case .skeleton(let c): return "k:\(c)"
         case .spread(let c, let g): return "p:\(c):\(g)"
+        case .yao(let c, let p): return "y:\(c):\(p)"
+        case .gua(let c): return "g:\(c)"
         }
     }
     /// 入口里能开成表单一层的(筛读略掉的那几段不是表单,在阅读页就地展开)。
@@ -25,7 +28,10 @@ enum StudyRoute: Hashable, Identifiable {
         case .fold: return nil
         }
     }
-    var isCard: Bool { if case .card = self { return true }; return false }
+    /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
+    var isCard: Bool {
+        switch self { case .card, .yao: return true; default: return false }
+    }
 }
 
 /// 汇读的种类名与书首页上的排列次序。
@@ -112,6 +118,8 @@ struct StudyBrowser: View {
     let accent: Color
     /// 读者此刻在哪(阅读页里打开时有):「这一篇怎么走」标出当前那一步。
     var here: StudyPack.Loc?
+    /// 周易「卦画」表单:当前这一页亮着的爻(阅读页里打开时有)。
+    var litHere: Set<Int> = []
     var onJump: (StudyPack.Loc, ReaderModel.Trail?) -> Void
     @State private var stack: [StudyRoute]
     @State private var measured: CGFloat = 0
@@ -121,12 +129,14 @@ struct StudyBrowser: View {
 
     /// startDetent:手机上汇读 / 目录一打开停在哪一档(阅读页里半屏,书首页全屏)。
     init(book: BookInfo, pack: BookPack?, start: StudyRoute, accent: Color, startDetent: PresentationDetent = .large,
-         here: StudyPack.Loc? = nil, onJump: @escaping (StudyPack.Loc, ReaderModel.Trail?) -> Void) {
-        self.book = book; self.pack = pack; self.accent = accent; self.here = here; self.onJump = onJump
+         here: StudyPack.Loc? = nil, litHere: Set<Int> = [], onJump: @escaping (StudyPack.Loc, ReaderModel.Trail?) -> Void) {
+        self.book = book; self.pack = pack; self.accent = accent; self.here = here; self.litHere = litHere; self.onJump = onJump
         _stack = State(initialValue: [start])
         // iPad 的表单半档太矮:「这一篇怎么走」与摊开表一打开就给整张
         let skel: Bool = { switch start { case .skeleton, .spread: return true; default: return false } }()
-        _detent = State(initialValue: skel && UIDevice.current.userInterfaceIdiom == .pad ? .large : startDetent)
+        // 卦画表单上下两半(六爻、相连的卦)要一起看:一打开就给整张
+        let gua: Bool = { if case .gua = start { return true }; return false }()
+        _detent = State(initialValue: gua || (skel && UIDevice.current.userInterfaceIdiom == .pad) ? .large : startDetent)
     }
 
     private var study: StudyPack? { StudyStore.pack(book.id) }
@@ -176,12 +186,19 @@ struct StudyBrowser: View {
                 case .spread(let ch, let seg):
                     StudySpreadPage(book: book, pack: pack, study: study, ch: ch, seg: seg, accent: accent, focus: spreadFocus,
                                     jump: { onJump($0, nil) })
+                case .yao(let ch, let pos):
+                    YaoCardPage(book: book, pack: pack, study: study, ch: ch, pos: pos, accent: accent, measured: $measured,
+                                openSet: { push(.set($0)) }, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) })
+                case .gua(let ch):
+                    GuaSheetPage(book: book, pack: pack, study: study, ch: ch, accent: accent,
+                                 lit: litHere, jump: { onJump($0, nil) })
                 }
             }
         }
         .id(top)        // 换层时各页自己的滚动、筛选重新来
         .background(Ink.paper)
-        .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent))
+        .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent,
+                               cap: { if case .yao = top { return 780 }; return 620 }()))
         .presentationDragIndicator(.visible)
     }
 
@@ -193,6 +210,8 @@ struct StudyBrowser: View {
         case .index(let k): return study.index(k)?.title ?? "目录"
         case .skeleton: return "这一篇怎么走"
         case .spread: return "摊开"
+        case .yao(let c, let p): return (GuaRules.name(of: c).map { $0 + " · " } ?? "") + GuaPlace.lineTitle(pack, ch: c, pos: p)
+        case .gua: return "卦画"
         }
     }
 }
@@ -202,8 +221,10 @@ private struct StudyDetents: ViewModifier {
     let cardOnly: Bool
     let height: CGFloat
     @Binding var detent: PresentationDetent
+    /// 爻位卡一行一项、卡底还有一爻一汇的入口:封顶放高些,一打开就看得到底。
+    var cap: CGFloat = 620
     func body(content: Content) -> some View {
-        if cardOnly { content.modifier(FitDetent(height: height, fallback: 420, cap: 620)) }
+        if cardOnly { content.modifier(FitDetent(height: height, fallback: 420, cap: cap)) }
         else { content.presentationDetents([.medium, .large], selection: $detent) }
     }
 }
