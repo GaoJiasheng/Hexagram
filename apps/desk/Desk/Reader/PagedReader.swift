@@ -68,7 +68,7 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
         return true
     }
 
-    /// 轻点:注释词 → 出注;互指 → 预览条;划线 → 划线面板;其余正文 → 展开 / 收起这一段的译文。正选着字时轻点只取消选择。
+    /// 轻点:破绽 → 破绽卡;注释词 → 出注;互指 → 预览条;划线 → 划线面板;其余正文 → 展开 / 收起这一段的译文。正选着字时轻点只取消选择。
     @objc private func tapped(_ g: UITapGestureRecognizer) {
         guard let tv = g.view as? ColumnTextView else { return }
         // 正选着字(或长按选字刚松手,轻点手势也会报一次):不出注、不展开,取消选择交给系统
@@ -82,6 +82,12 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
         let local = lm.characterIndexForGlyph(at: glyph)
         let ch = local + tv.offset
         let box = lm.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: c)
+        // 破绽(伪书才有):排在注释词之前——这类书读的就是破绽,而被标的那句往往字字有注,注在前破绽就点不到了。
+        // 句里的注在破绽卡底下照列(StudyFlawPage「这句里的字词」)。波浪线在字下沿之下,点的范围往下多放。
+        if let f = layout.flawIndices(atCharacter: ch)?.first, box.insetBy(dx: -4, dy: -6).offsetBy(dx: 0, dy: 4).contains(p) {
+            onCard?(StudyEntry.flaw(f).raw)
+            return
+        }
         if let n = layout.note(atCharacter: ch), box.insetBy(dx: -4, dy: -6).contains(p) {
             onNote?(n)
             return

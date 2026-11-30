@@ -71,5 +71,20 @@ final class AccessibilityAuditTests: XCTestCase {
         let study = "lunyu=" + dir.appendingPathComponent("lunyu.cross.study.json").path + ";daodejing=" + dir.appendingPathComponent("daodejing.backref.study.json").path
         try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "lunyu", "DESK_CH": "14", "DESK_SEG": "35", "DESK_PATH": "", "DESK_XREF": "f2", "DESK_STUDY": study]), wait: "去那里:《道德经》· 第六十三章 · 为无为")
     }
+    /// 辨伪(规格 §5.1 M):罗织经卷一阅读页——章题上方「⚠ 托名 · 疑现代伪作」、「拆这一卷」入口、破绽波浪线(段上「破绽:引文对不上」动作)。
+    /// 试验包 Fixtures/luozhijing.forgery.study.json(草稿 drafts/luozhijing.json 过一遍 build-study 的合并与展开)。
+    private var forgeryStudy: String { "luozhijing=" + URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/luozhijing.forgery.study.json").path }
+    func testForgeryReader() throws {
+        try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "luozhijing", "DESK_CH": "1", "DESK_PATH": "", "DESK_STUDY": forgeryStudy]), wait: "目录")
+    }
+    /// 「拆这一卷」表单开着(三问 + 怎么识破、依附各处的「去那里」、底下常驻一行)
+    func testForgeryDissect() throws {
+        try audit(launch(["DESK_DEMO": "reader", "DESK_BOOK": "luozhijing", "DESK_CH": "1", "DESK_PATH": "", "DESK_STUDY": forgeryStudy, "DESK_OPEN": "dissect"]), wait: "它说了什么")
+    }
+    /// 大学书首页:八条目链(第一张结构图)+ 全篇怎么分的树(只写 at 的节点)。试验包 Fixtures/daxue.chain.study.json
+    func testDaxueChainHome() throws {
+        let study = "daxue=" + URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/daxue.chain.study.json").path
+        try audit(launch(["DESK_DEMO": "home", "DESK_BOOK": "daxue", "DESK_STUDY": study]), wait: "八条目")
+    }
     func testMindMap() throws { try audit(launch(["DESK_OPEN": "mindmap", "DESK_BOOK": "g-bafeite-zhi-gudong-de-xin"]), wait: "走读") }
 }

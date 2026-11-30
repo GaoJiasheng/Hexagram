@@ -142,6 +142,14 @@ extension TextPageController {
                     seenNotes.insert(k)
                     out.append(UIAccessibilityCustomAction(name: "注:\(n.k)") { [weak self] _ in self?.onNote?(n); return true })
                 }
+                // 破绽(伪书):「破绽:引文对不上」
+                if let v = attrs[.deskFlaw] as? String {
+                    for f in v.split(separator: ",").compactMap({ Int($0) }) where !seenX.contains("flaw:\(f)") {
+                        seenX.insert("flaw:\(f)")
+                        guard let fl = study?.flaws[safe: f] else { continue }
+                        out.append(UIAccessibilityCustomAction(name: "破绽:" + fl.kindName) { [weak self] _ in self?.onCard?(StudyEntry.flaw(f).raw); return true })
+                    }
+                }
                 if let v = attrs[.deskXref] as? String {
                     for x in v.split(separator: ",").map(String.init) where !seenX.contains(x) {
                         seenX.insert(x)

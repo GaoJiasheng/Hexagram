@@ -131,6 +131,8 @@ struct StudyPack: Decodable {
         var see: [String]?    // 卡底下列的相关卡,可以接着点
         var set: String?      // 「全书还有 N 处」进的汇读
         var chengyu: [Chengyu]?   // 由它来的成语
+        /// 证据卡(键以 ev: 起)的引文:每条是站内书级导读的原话(闸核子串),排成引文块、注「站内导读」(规格 §5.1b)。
+        var cites: [Cite]?
         init(from d: Decoder) throws {
             let c = try d.container(keyedBy: K.self)
             same = try? c.decode(String.self, forKey: .same)
@@ -145,13 +147,15 @@ struct StudyPack: Decodable {
             see = try? c.decode([String].self, forKey: .see)
             set = try? c.decode(String.self, forKey: .set)
             chengyu = (try? c.decode([Lenient<Chengyu>].self, forKey: .chengyu))?.compactMap(\.value)
+            cites = (try? c.decode([Lenient<Cite>].self, forKey: .cites))?.compactMap(\.value).filter { !$0.quote.isEmpty }
         }
-        private enum K: String, CodingKey { case same, name, short, layer, kicker, brief, intro, body, eg, see, set, chengyu }
+        private enum K: String, CodingKey { case same, name, short, layer, kicker, brief, intro, body, eg, see, set, chengyu, cites }
     }
+    struct Cite: Decodable, Hashable { var quote: String }
 
     // —— C 结构目录 ——
     struct Outline: Decodable, Hashable {
-        var kind: String              // tree · grid · matrix · list
+        var kind: String              // tree · grid · matrix · list · chain
         var title: String?
         var note: String?             // 这张目录的一句交代(孙子:「通行的一种分法,不是原书所分」)
         var nodes: [Node]?
@@ -165,7 +169,8 @@ struct StudyPack: Decodable {
         var note: String?
         var from: Int?        // 章号范围(tree / grid)
         var to: Int?
-        var at: Loc?          // 指到一处(list)
+        var at: Loc?          // 指到一处(list;chain 的一环:经文里说它的那一处)
+        var gloss: Loc?       // chain 的一环:后文解它的那一段(可跨书)
         var card: String?
         var layer: String?    // 这一块属哪一层(庄子内篇 → nei)
         var set: String?
@@ -227,6 +232,45 @@ struct StudyPack: Decodable {
         var from: Loc
         var kind: String?
         var note: String?
+    }
+
+    // —— M 辨伪(规格 §5.1 M、§5.1b;只有 kind == "forgery" 的包才有)——
+    /// 一处破绽:落点、类型、一句说明、依据(basis.at 对方原文 / basis.quote 站内导读原话)、挂到哪一种手法(cards["trick:<键>"])。
+    struct Flaw: Decodable, Hashable {
+        var at: Loc
+        var kind: String
+        var note: String?
+        var trick: String?
+        var basis: Basis?
+        struct Basis: Decodable, Hashable { var at: Loc?; var quote: String? }
+        /// 类型的中文名(五种;认不出的写「破绽」)。
+        var kindName: String { Self.names[kind] ?? "破绽" }
+        static let names = ["misquote": "引文对不上", "unsourced": "出处待考", "staged": "做旧的痕迹", "selfclash": "自相矛盾", "history": "偷换史事"]
+        /// 手法卡的键:数据里写 trick 的短键(staged),卡在 cards["trick:staged"];已写全的照用。
+        var trickCard: String? { trick.map { $0.hasPrefix("trick:") ? $0 : "trick:" + $0 } }
+    }
+    /// 拆这一卷:它说了什么 · 它依附什么 · 偷换在哪 · 怎么识破(可省)。
+    struct Dissect: Decodable, Hashable {
+        var says: String
+        var leans: [Lean]
+        var swap: String
+        var spot: String?
+        struct Lean: Decodable, Hashable { var note: String; var at: Loc? }
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            says = (try? c.decode(String.self, forKey: .says)) ?? ""
+            leans = (try? c.decode([Lenient<Lean>].self, forKey: .leans))?.compactMap(\.value) ?? []
+            swap = (try? c.decode(String.self, forKey: .swap)) ?? ""
+            spot = try? c.decode(String.self, forKey: .spot)
+        }
+        private enum K: String, CodingKey { case says, leans, swap, spot }
+        /// 章题下那一行用的头一句:到第一个「。」或「；」为止(含),没有就整句。
+        var firstSentence: String {
+            let stops: Set<Character> = ["。", "；", "！", "？"]
+            guard let i = says.firstIndex(where: { stops.contains($0) }) else { return says }
+            // 断在分号上的:话没说完,不留一个悬着的「;」,换成省略号
+            return says[i] == "；" ? String(says[..<i]) + "…" : String(says[...i])
+        }
     }
 
     // —— E 汇读 ——
@@ -310,10 +354,16 @@ struct StudyPack: Decodable {
 
     var book: String
     var v: Int?               // 第一期的周易文件没有,当 1
+    /// 「forgery」= 托名伪书(规格 §5.1 M):阅读页常驻「⚠ 托名 · 疑现代伪作」、破绽、拆这一卷,不出背诵 / 自测 / 读法。
+    var kind: String?
+    var isForgery: Bool { kind == "forgery" }
     var layers: [String: Layer]
     var marks: [String: [String: Mark]]     // 章号 → 段下标 → 标记(键是字符串,照 JSON 原样)
     var cards: [String: Card]
-    var outline: Outline?
+    /// 结构图:数据里可以是一个对象,也可以是数组(第一张是主图,规格 §5.1b)。认不出 kind 的不丢,由调用处跳过。
+    var outlines: [Outline]
+    /// 主图(第一张)。
+    var outline: Outline? { outlines.first }
     var indexes: [Index]      // 第二目录
     var xrefs: [Xref]
     var backrefs: [Backref]   // 被别的书引的各处(机算;老包没有)
@@ -326,6 +376,8 @@ struct StudyPack: Decodable {
     var skeleton: [String: Skeleton]
     var wenyan: [String: Wenyan]?
     var gua: [String: GuaInfo]?
+    var flaws: [Flaw]
+    var dissect: [String: Dissect]
 
     /// 节的起止(由 marks 的 open / close 配出来;交叉、不成对的在构建期被闸挡掉,这里只按栈配)。
     struct Section: Hashable { var key: String; var from: Loc; var to: Loc }
@@ -335,11 +387,13 @@ struct StudyPack: Decodable {
         let c = try d.container(keyedBy: K.self)
         book = try c.decode(String.self, forKey: .book)
         v = try? c.decode(Int.self, forKey: .v)
+        kind = try? c.decode(String.self, forKey: .kind)
         // 一块解不开只丢这一块:读法包是新加字段最多的地方
         layers = (try? c.decode([String: Layer].self, forKey: .layers)) ?? [:]
         marks = (try? c.decode([String: [String: Mark]].self, forKey: .marks)) ?? [:]
         cards = (try? c.decode([String: Card].self, forKey: .cards)) ?? [:]
-        outline = try? c.decode(Outline.self, forKey: .outline)
+        if let a = try? c.decode([Lenient<Outline>].self, forKey: .outline) { outlines = a.compactMap(\.value) }
+        else { outlines = (try? c.decode(Outline.self, forKey: .outline)).map { [$0] } ?? [] }
         indexes = (try? c.decode([Lenient<Index>].self, forKey: .indexes))?.compactMap(\.value) ?? []
         xrefs = (try? c.decode([Lenient<Xref>].self, forKey: .xrefs))?.compactMap(\.value) ?? []
         backrefs = (try? c.decode([Lenient<Backref>].self, forKey: .backrefs))?.compactMap(\.value) ?? []
@@ -352,14 +406,23 @@ struct StudyPack: Decodable {
         skeleton = (try? c.decode([String: Skeleton].self, forKey: .skeleton)) ?? [:]
         wenyan = try? c.decode([String: Wenyan].self, forKey: .wenyan)
         gua = try? c.decode([String: GuaInfo].self, forKey: .gua)
+        flaws = (try? c.decode([Lenient<Flaw>].self, forKey: .flaws))?.compactMap(\.value) ?? []
+        dissect = (try? c.decode([String: Lenient<Dissect>].self, forKey: .dissect))?.compactMapValues(\.value) ?? [:]
         sections = Self.pairSections(marks)
         // 跨书落点里写的就是本书的,当本书的落点(covers / 反向记号都按本书算)
         let own = book
         xrefs = xrefs.map { Xref(from: $0.from.local, to: $0.to.normalized(own), kind: $0.kind, note: $0.note) }    // from 不许带 book(闸也挡)
         backrefs = backrefs.compactMap { b in b.from.isForeign(to: own) ? Backref(at: b.at.local, from: b.from, kind: b.kind, note: b.note) : nil }
         for (k, st) in sets { var st = st; st.items = st.items.map { var i = $0; i.at = i.at.normalized(own); return i }; sets[k] = st }
+        flaws = flaws.map { var f = $0; f.at = f.at.local; let b = f.basis?.at?.normalized(own); f.basis?.at = b; return f }     // 破绽落在本书
+        for (k, d) in dissect { var d = d; d.leans = d.leans.map { var l = $0; l.at = l.at?.normalized(own); return l }; dissect[k] = d }
+        for (i, o) in outlines.enumerated() {
+            outlines[i].nodes = o.nodes?.map { $0.normalized(own) }
+        }
+        // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
+        if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -383,6 +446,9 @@ struct StudyPack: Decodable {
     func speaker(_ key: String) -> Speaker? { speakers[key] }
     func path(_ key: String) -> ReadPath? { paths.first { $0.key == key } }
     func skeleton(ch: Int) -> Skeleton? { skeleton[String(ch)] }
+    func dissect(ch: Int) -> Dissect? { dissect[String(ch)] }
+    /// 落在这一段的破绽(flaws 的下标)。
+    func flaws(ch: Int, seg: Int) -> [Int] { flaws.indices.filter { flaws[$0].at.covers(ch: ch, seg: seg) } }
     /// 这一段在骨架的第几步(0 起):起点不晚于它的最后一步;落在两步之间的空当里算前一步,在第一步之前的不算。
     func stepIndex(ch: Int, seg: Int) -> Int? {
         guard let steps = skeleton(ch: ch)?.steps else { return nil }
@@ -616,14 +682,17 @@ enum StudyStore {
 }
 
 /// 排版里 `.deskCard` 的值除了说明卡,还有几个入口(以「@」起头,卡键不会这样起):
+/// 「@dissect:章」拆这一卷(伪书)·「@flaw:i」第 i 条破绽的卡(破绽不打 .deskCard,点波浪线时由阅读页拼这个值走同一条路)·
 /// 「@skeleton:章」这一篇怎么走 ·「@spread:章:段」把这一段的列举摊开成表(「@spread:章:段:步」从按步分开显示的步名行下进来,
 /// 表滚到这一步的第一组)·「@fold:章:起:止」筛读时略掉的几段,点了展开这一处。
 enum StudyEntry {
-    case skeleton(ch: Int), spread(ch: Int, seg: Int, step: Int? = nil), fold(ch: Int, from: Int, to: Int)
+    case skeleton(ch: Int), spread(ch: Int, seg: Int, step: Int? = nil), fold(ch: Int, from: Int, to: Int), dissect(ch: Int), flaw(Int)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
         if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
+        else if p.count == 2, p[0] == "dissect", let c = Int(p[1]) { self = .dissect(ch: c) }
+        else if p.count == 2, p[0] == "flaw", let i = Int(p[1]) { self = .flaw(i) }
         else if p.count == 3, p[0] == "spread", let c = Int(p[1]), let s = Int(p[2]) { self = .spread(ch: c, seg: s) }
         else if p.count == 4, p[0] == "spread", let c = Int(p[1]), let s = Int(p[2]), let i = Int(p[3]) { self = .spread(ch: c, seg: s, step: i) }
         else if p.count == 4, p[0] == "fold", let c = Int(p[1]), let a = Int(p[2]), let b = Int(p[3]) { self = .fold(ch: c, from: a, to: b) }
@@ -634,6 +703,8 @@ enum StudyEntry {
         case .skeleton(let c): return "@skeleton:\(c)"
         case .spread(let c, let s, let i): return "@spread:\(c):\(s)" + (i.map { ":\($0)" } ?? "")
         case .fold(let c, let a, let b): return "@fold:\(c):\(a):\(b)"
+        case .dissect(let c): return "@dissect:\(c)"
+        case .flaw(let i): return "@flaw:\(i)"
         }
     }
     /// 旁白自定义动作的名字。
@@ -642,6 +713,8 @@ enum StudyEntry {
         case .skeleton: return "这一篇怎么走"
         case .spread: return "摊开成表"
         case .fold(_, let a, let b): return "展开略去的 \(b - a + 1) 段"
+        case .dissect: return "拆这一卷"
+        case .flaw: return "破绽"
         }
     }
 }
@@ -789,8 +862,19 @@ extension StudyPack.Node {
     var target: Int? { at?.ch ?? span?.lowerBound }
 }
 
+extension StudyPack.Node {
+    /// 与本书同 id 的 book 归一成 nil(子节点一并)。
+    func normalized(_ own: String) -> StudyPack.Node {
+        var n = self
+        n.at = at?.normalized(own)
+        n.gloss = gloss?.normalized(own)
+        n.children = children?.map { $0.normalized(own) }
+        return n
+    }
+}
+
 extension StudyPack.Outline {
-    enum Kind: String { case tree, grid, matrix, list }
+    enum Kind: String { case tree, grid, matrix, list, chain }
     var kindValue: Kind? { Kind(rawValue: kind) }
 
     /// tree 的顶层节点折成目录的分部(代替 book.parts);不是 tree、或有节点算不出范围的,返回 nil 照旧用书自己的分部。
@@ -802,5 +886,40 @@ extension StudyPack.Outline {
             out.append(BookPart(title: n.title, from: s.lowerBound, to: s.upperBound, note: n.note))
         }
         return out
+    }
+}
+
+// MARK: C 结构图 chain:读到哪一环(规格 §5.1「小扩展」C)
+
+extension StudyPack.Outline {
+    /// 一处在书里的先后:(章, 段, 段内 utf16 偏移);有 k 的取 k 第一次出现处,没有的取段首。别的书的落点返回 nil。
+    static func order(_ l: StudyPack.Loc, text: (Int, Int) -> String?) -> (Int, Int, Int)? {
+        guard l.book == nil else { return nil }
+        let seg = l.seg ?? 0
+        var off = 0
+        if let k = l.k, !k.isEmpty, let o = text(l.ch, seg) {
+            let r = (o as NSString).range(of: k)
+            if r.location != NSNotFound { off = r.location }
+        }
+        return (l.ch, seg, off)
+    }
+
+    /// 链上读到哪一环(0 起;不是 chain、或读的位置在所有环之前返回 nil)。
+    /// pos:读到的 (章, 段, 页首在该段原文里的 utf16 偏移)。text(章, 段):本书该段原文(算 k 的位置)。
+    /// 每一环有一两个「点」:经文里说它的 at,与本书之内解它的 gloss(跨书的 gloss 不算)。取不晚于 pos 的点里最靠后的那个,
+    /// 它属哪一环就亮哪一环;同一个点几环共有(两环的 gloss 在同一段)取链上靠前的。
+    /// 只按 at 判会出错:大学八环的 at 全在首段、且原文先倒着说一遍,链序与原文先后相反——读到后文解「正心」那一段时,
+    /// 按 at 判永远落在最后一环;算上 gloss 才对得上「读到哪一环」。
+    func chainLit(ch: Int, seg: Int, off: Int, text: (Int, Int) -> String?) -> Int? {
+        guard kindValue == .chain, let ns = nodes else { return nil }
+        let pos = (ch, seg, off)
+        var best: (key: (Int, Int, Int), ring: Int)?
+        for (i, n) in ns.enumerated() {
+            for l in [n.at, n.gloss].compactMap({ $0 }) {
+                guard let k = Self.order(l, text: text), k <= pos else { continue }
+                if best == nil || k > best!.key { best = (k, i) }      // 同点的不换:保留链上靠前的
+            }
+        }
+        return best?.ring
     }
 }

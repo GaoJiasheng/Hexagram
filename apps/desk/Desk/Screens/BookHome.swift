@@ -338,15 +338,20 @@ struct BookHomeScreen: View {
         return book.parts.isEmpty ? [BookPart(title: "", from: 1, to: pack.chapters.count, note: nil)] : book.parts
     }
 
-    /// 背诵(与自测)那一块:点背诵组直接进那一组,点自测进那一种题。
-    private func reciteEntry(_ pack: BookPack) -> some View {
+    /// 背诵(与自测)那一块:点背诵组直接进那一组,点自测进那一种题。伪书不出(规格 §5.1 M)。
+    @ViewBuilder private func reciteEntry(_ pack: BookPack) -> some View {
+        if StudyStore.pack(book.id)?.isForgery != true { reciteCard(pack) }
+    }
+    private func reciteCard(_ pack: BookPack) -> some View {
         ReciteEntry(book: book, pack: pack, open: { g in recite = ReciteTarget(book: book, pack: pack, group: g) },
                     quiz: { i in quiz = QuizTarget(book: book, pack: pack, quiz: i) })
     }
 
     private func shapeCard(_ pack: BookPack, _ o: StudyPack.Outline, style: BookShapeCard.Style) -> some View {
-        BookShapeCard(book: book, pack: pack, outline: o, style: style,
-                      open: { onRead($0) }, showCard: { studyRoute = .card(StudyCardRef(book: book.id, raw: $0)) })
+        // 几张结构图依次排(第一张是主图);chain 的环、只写了 at 的节点落到那一段(叠开阅读页,收起即回书首页)
+        BookShapeCard(book: book, pack: pack, outlines: StudyStore.pack(book.id)?.outlines ?? [o], style: style,
+                      open: { onRead($0) }, openAt: { read($0, trail: nil) },
+                      showCard: { studyRoute = .card(StudyCardRef(book: book.id, raw: $0)) })
     }
 
     /// 典籍有结构目录时的宽屏(≥ 1000 点,iPad 竖横都是):左栏介绍、读、目录;右栏「这本书的形」常驻在读的按钮旁边。

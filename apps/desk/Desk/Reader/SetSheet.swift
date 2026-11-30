@@ -8,7 +8,8 @@ import SwiftUI
 enum StudyRoute: Hashable, Identifiable {
     /// skeleton:这一篇怎么走(章号)· spread:某一段的列举摊开成表(章号、段下标、一打开滚到哪一步的第一组)。
     /// yao:周易爻位卡(章号即卦序、爻位 1…6)· gua:周易「卦画」表单(章号),见 GuaViews.swift。
-    case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int, Int? = nil), yao(Int, Int), gua(Int)
+    /// dissect:拆这一卷(伪书,章号)· flaw:一处破绽的卡(flaws 下标),见 ForgeryViews.swift。
+    case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int, Int? = nil), yao(Int, Int), gua(Int), dissect(Int), flaw(Int)
     var id: String {
         switch self {
         case .card(let c): return "c:" + c.id
@@ -18,6 +19,8 @@ enum StudyRoute: Hashable, Identifiable {
         case .spread(let c, let g, let i): return "p:\(c):\(g)" + (i.map { ":\($0)" } ?? "")
         case .yao(let c, let p): return "y:\(c):\(p)"
         case .gua(let c): return "g:\(c)"
+        case .dissect(let c): return "d:\(c)"
+        case .flaw(let i): return "f:\(i)"
         }
     }
     /// 入口里能开成表单一层的(筛读略掉的那几段不是表单,在阅读页就地展开)。
@@ -26,11 +29,13 @@ enum StudyRoute: Hashable, Identifiable {
         case .skeleton(let c): self = .skeleton(c)
         case .spread(let c, let g, let i): self = .spread(c, g, i)
         case .fold: return nil
+        case .dissect(let c): self = .dissect(c)
+        case .flaw(let i): self = .flaw(i)
         }
     }
     /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
     var isCard: Bool {
-        switch self { case .card, .yao: return true; default: return false }
+        switch self { case .card, .yao, .flaw: return true; default: return false }
     }
 }
 
@@ -144,14 +149,18 @@ struct StudyBrowser: View {
         self.book = book; self.pack = pack; self.accent = accent; self.here = here; self.hereOff = hereOff; self.litHere = litHere; self.onJump = onJump
         _stack = State(initialValue: [start])
         // iPad 的表单半档太矮:「这一篇怎么走」与摊开表一打开就给整张
-        let skel: Bool = { switch start { case .skeleton, .spread: return true; default: return false } }()
+        let skel: Bool = { switch start { case .skeleton, .spread, .dissect: return true; default: return false } }()
         // 卦画表单上下两半(六爻、相连的卦)要一起看:一打开就给整张
         let gua: Bool = { if case .gua = start { return true }; return false }()
-        _detent = State(initialValue: gua || (skel && UIDevice.current.userInterfaceIdiom == .pad) ? .large : startDetent)
+        // 拆这一卷:底下常驻的那一行要落在屏底,半档时会被截在屏外——一打开就给整张
+        let dissect: Bool = { if case .dissect = start { return true }; return false }()
+        _detent = State(initialValue: gua || dissect || (skel && UIDevice.current.userInterfaceIdiom == .pad) ? .large : startDetent)
     }
 
     private var study: StudyPack? { StudyStore.pack(book.id) }
     private var top: StudyRoute { stack.last! }
+    /// 跳过去:伪书不进「顺着读」(规格 §5.1 M:不给筛读一类的读法),只落到那一处。
+    private func jump(_ l: StudyPack.Loc, _ t: ReaderModel.Trail?) { onJump(l, study?.isForgery == true ? nil : t) }
 
     /// 往下一层;要去的那一层就是上一层(卡 → 汇读 → 看说明 → 又点回同一组)的,退回去,不叠成一长串。
     private func push(_ r: StudyRoute) {
@@ -184,11 +193,11 @@ struct StudyBrowser: View {
                 case .set(let k):
                     StudySetPage(book: book, pack: pack, study: study, key: k, accent: accent,
                                  openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
-                                 jump: { i in if let t = study.trail(k, index: i) { onJump(t.locs[t.index], t) } })
+                                 jump: { i in if let t = study.trail(k, index: i) { jump(t.locs[t.index], t) } })
                 case .index(let k):
                     StudyIndexPage(book: book, pack: pack, study: study, key: k, accent: accent,
                                    openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) }, openSet: { push(.set($0)) },
-                                   jump: onJump)
+                                   jump: { jump($0, $1) })
                 case .skeleton(let ch):
                     StudySkeletonPage(book: book, pack: pack, study: study, ch: ch, accent: accent,
                                       hereSeg: here?.ch == ch ? here?.seg : nil, hereOff: hereOff,
@@ -203,6 +212,11 @@ struct StudyBrowser: View {
                 case .gua(let ch):
                     GuaSheetPage(book: book, pack: pack, study: study, ch: ch, accent: accent,
                                  lit: litHere, jump: { onJump($0, nil) })
+                case .dissect(let ch):
+                    StudyDissectPage(book: book, pack: pack, study: study, ch: ch, accent: accent, jump: { onJump($0, nil) })
+                case .flaw(let i):
+                    StudyFlawPage(book: book, pack: pack, study: study, index: i, accent: accent, measured: $measured,
+                                  openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) }, jump: { onJump($0, nil) })
                 }
             }
         }
@@ -223,6 +237,8 @@ struct StudyBrowser: View {
         case .spread: return "摊开"
         case .yao(let c, let p): return (GuaRules.name(of: c).map { $0 + " · " } ?? "") + GuaPlace.lineTitle(pack, ch: c, pos: p)
         case .gua: return "卦画"
+        case .dissect: return "拆这一卷"
+        case .flaw(let i): return study.flaws[safe: i].map { "破绽 · " + $0.kindName } ?? "破绽"
         }
     }
 }
@@ -285,6 +301,12 @@ struct StudyCardPage: View {
                     .accessibilityElement(children: .combine)
                 }
                 if let cy = card?.chengyu, !cy.isEmpty { chengyu(cy) }
+                // 证据卡的引文:站内导读的原话,一条一块
+                if let cs = card?.cites, !cs.isEmpty {
+                    VStack(alignment: .leading, spacing: 10) {
+                        ForEach(cs, id: \.self) { c in DaoduQuote(quote: c.quote) }
+                    }
+                }
                 let rel = study.relatedSets(card: ref.key)
                 if !rel.isEmpty {
                     VStack(spacing: 8) {
@@ -356,20 +378,23 @@ struct StudyCardPage: View {
     /// 「全书还有 N 处」/「同一母题」:点了换成那一组汇读。
     private func setLink(_ key: String, _ s: StudyPack.StudySet) -> some View {
         let n = s.items.count
+        // 伪书的辨伪总卡:「它依附的原文 N 处 ›」(条目是跨书落点,点了走跨书那条路)
+        let forgery = study.isForgery && ref.key == "forgery"
         let title: String = {
+            if forgery { return "\(s.name) \(n) 处" }
             switch s.kind {
             case "motif": return "同一母题 · \(s.name)"
             case "person" where ref.key.hasPrefix("story:"): return "\(s.name)在书里的 \(n) 处"
             default: return "全书还有 \(n) 处 · \(s.name)"
             }
         }()
-        let sub = s.kind == "motif" ? "\(n) 则\u{FF0C}换着讲同一个意思" : "\(StudyKind.label(s.kind))汇读\u{FF0C}按篇次排"
+        let sub: String? = forgery ? nil : s.kind == "motif" ? "\(n) 则\u{FF0C}换着讲同一个意思" : "\(StudyKind.label(s.kind))汇读\u{FF0C}按篇次排"
         return Button { openSet(key) } label: {
             HStack(spacing: 12) {
                 Image(systemName: "square.stack.3d.up").font(.system(size: 15, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
-                    Text(sub).font(.system(size: 12)).foregroundStyle(Ink.soft)
+                    if let sub { Text(sub).font(.system(size: 12)).foregroundStyle(Ink.soft) }
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
@@ -677,7 +702,8 @@ struct StudySetsEntry: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
-                ForEach(s.indexes, id: \.key) { ix in
+                // 伪书的证据卡组、手法卡组已经排在「这本书的形」里,这里不再列
+                ForEach(s.isForgery ? [] : s.indexes, id: \.key) { ix in
                     Button { open(.index(ix.key)) } label: {
                         HStack(spacing: 10) {
                             Image(systemName: "list.bullet.rectangle").font(.system(size: 14)).foregroundStyle(accent)

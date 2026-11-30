@@ -29,6 +29,14 @@ extension NSAttributedString.Key {
     static let deskCite = NSAttributedString.Key("desk.cite")
     /// 按步分开显示的步名行与它后面的摊开行(规格 §2 I 末):值是第几步(0 起)。分页防孤行、页首判步、旁白改念法靠它。
     static let deskStep = NSAttributedString.Key("desk.step")
+    /// 破绽(伪书读法包 flaws,规格 §5.1 M):值是逗号分隔的 flaws 下标。字下面一道警示色的波浪线由 DeskLayoutManager 画
+    /// (注释是点线、互指是实线、破绽是波浪线,三样分得开);只打属性,不碰排版。
+    static let deskFlaw = NSAttributedString.Key("desk.flaw")
+}
+
+extension UIColor {
+    /// 辨伪的警示色:暗赭红,深色外观提亮一档(伪书的常驻标、破绽波浪线、拆这一卷入口)。
+    static let inkWarn = pair("#9A3B1C", "#E38D62")
 }
 
 /// 给展开的译文画一块带左侧色条的圆角底色(TextKit 自带的背景色只能画直角、贴字)。
@@ -91,6 +99,20 @@ final class DeskLayoutManager: NSLayoutManager {
                 UIBezierPath(rect: CGRect(x: b.minX, y: b.maxY + 0.5, width: b.width, height: 1)).fill()
             }
         }
+        // 破绽的波浪线:在字的下沿之下;同几个字上还有互指的实线,波浪线再往下让开一道
+        ts.enumerateAttribute(.deskFlaw, in: chars) { v, r, _ in
+            guard v != nil else { return }
+            let g = NSIntersectionRange(glyphRange(forCharacterRange: r, actualCharacterRange: nil), glyphsToShow)
+            guard g.length > 0 else { return }
+            var withXref = false
+            ts.enumerateAttribute(.deskXref, in: r) { x, _, stop in if x != nil { withXref = true; stop.pointee = true } }
+            UIColor.inkWarn.setStroke()
+            for b in lineBoxes(ts, glyphs: g, origin: origin) {
+                let wave = Self.wave(from: b.minX, to: b.maxX, y: b.maxY + (withXref ? 4.2 : 2.2), amplitude: 1.3, length: 5)
+                wave.lineWidth = 1.1
+                wave.stroke()
+            }
+        }
         for b in ruleLines(ts, chars: chars, glyphsToShow: glyphsToShow) {
             tint.withAlphaComponent(0.55).setFill()
             UIBezierPath(roundedRect: b.offsetBy(dx: origin.x, dy: origin.y), cornerRadius: b.width / 2).fill()
@@ -102,6 +124,20 @@ final class DeskLayoutManager: NSLayoutManager {
             tint.withAlphaComponent(0.75).setFill()
             UIBezierPath(roundedRect: CGRect(x: box.minX, y: box.minY + 10, width: 3.5, height: max(box.height - 20, 4)), cornerRadius: 2).fill()
         }
+    }
+
+    /// 一道波浪线(破绽):从 x0 到 x1,中线 y,半个波长一段二次曲线。
+    static func wave(from x0: CGFloat, to x1: CGFloat, y: CGFloat, amplitude a: CGFloat, length l: CGFloat) -> UIBezierPath {
+        let p = UIBezierPath()
+        p.move(to: CGPoint(x: x0, y: y))
+        var x = x0, up = true
+        while x < x1 {
+            let nx = min(x + l / 2, x1)
+            p.addQuadCurve(to: CGPoint(x: nx, y: y), controlPoint: CGPoint(x: (x + nx) / 2, y: y + (up ? -a : a) * 2))
+            x = nx; up.toggle()
+        }
+        p.lineCapStyle = .round
+        return p
     }
 
     /// rule 样式的细线(容器坐标,未加 origin):同一节连着的段画成一道,贴栏的左边。
@@ -752,6 +788,13 @@ final class ChapterLayout {
         return (p[0], p.count > 1 && !p[1].isEmpty ? p[1] : nil)
     }
 
+    /// 某个字上的破绽(见 .deskFlaw):flaws 的下标。
+    func flawIndices(atCharacter i: Int) -> [Int]? {
+        guard i >= 0, i < storage.length, let v = storage.attribute(.deskFlaw, at: i, effectiveRange: nil) as? String else { return nil }
+        let t = v.split(separator: ",").compactMap { Int($0) }
+        return t.isEmpty ? nil : t
+    }
+
     /// 某个字上的互指记号(见 .deskXref)。
     func xrefTokens(atCharacter i: Int) -> [String]? {
         guard i >= 0, i < storage.length, let v = storage.attribute(.deskXref, at: i, effectiveRange: nil) as? String else { return nil }
@@ -849,8 +892,27 @@ final class ChapterLayout {
         // 章首段只标了卡、没标段名与层:这一章整篇是哪种文字(周易十翼各篇「传 · 系辞传」、庄子的内外杂篇),章题上方标出,可点出卡
         let headCardKey: String? = marks[0].flatMap { m in m.label == nil && m.layer == nil ? m.card : nil }
         let headCard = headCardKey.flatMap { study?.card($0) }
+        let forgery = study?.isForgery == true
         if let g = ch.gua {
             out.append(NSAttributedString(string: "第 \(Numerals.chinese(ch.no)) 卦 · \(g.lower)下\(g.upper)上\n", attributes: capAttrs))
+        } else if forgery {
+            // 伪书(规格 §5.1 M):章题上方这一行固定是「⚠ 托名 · 疑现代伪作」,警示色,点了出辨伪总卡(cards["forgery"];没有就用章卡)
+            let line = NSMutableAttributedString(string: ch.kind == "text" ? "" : "第 \(Numerals.chinese(ch.no)) \(unit) · ", attributes: capAttrs)
+            line.append(NSAttributedString(string: "⚠ 托名 · 疑现代伪作", attributes: capAttrs.merging([.foregroundColor: UIColor.inkWarn]) { $1 }))
+            let k = study?.card("forgery") != nil ? "forgery" : headCardKey
+            if k != nil {
+                let m = NSMutableAttributedString(string: " ", attributes: capAttrs)
+                let att = NSTextAttachment()
+                att.image = UIImage(systemName: "info.circle", withConfiguration: UIImage.SymbolConfiguration(pointSize: small * 1.05, weight: .medium))?
+                    .withTintColor(UIColor.inkWarn.withAlphaComponent(0.8), renderingMode: .alwaysOriginal)
+                att.bounds = CGRect(x: 0, y: -small * 1.05 * 0.2, width: small * 1.05, height: small * 1.05)
+                m.append(NSAttributedString(attachment: att))
+                line.append(m)
+            }
+            line.append(NSAttributedString(string: "\n", attributes: capAttrs))
+            line.addAttribute(.kern, value: 2, range: NSRange(location: 0, length: line.length))
+            if let k { line.addAttribute(.deskCard, value: k, range: NSRange(location: 0, length: line.length - 1)) }
+            out.append(line)
         } else if let k = headCardKey, let c = headCard, let name = c.name {
             // 层名与卡名相同的(庄子「内篇」)只写一遍
             let layerName = c.layer.flatMap { study?.layers[$0]?.name }
@@ -887,6 +949,36 @@ final class ChapterLayout {
             p.addAttribute(.deskCard, value: StudyEntry.skeleton(ch: ch.no).raw, range: NSRange(location: 0, length: p.length - 1))
             return p
         }
+        // 伪书(规格 §5.1 M「拆这一卷」):骨架的位置换成 dissect 的头一句(超长截到一行半)+ 入口「拆这一卷 ›」
+        let dis = forgery && skel == nil ? study?.dissect(ch: ch.no) : nil
+        let disLine: (CGFloat) -> NSAttributedString = { spacing in
+            guard let d = dis else { return NSAttributedString() }
+            let ps = NSMutableParagraphStyle()
+            ps.paragraphSpacing = spacing
+            ps.lineSpacing = style.fontSize * 0.28
+            let size = max(14, style.fontSize * 0.62)
+            // 一行半:按栏宽能排下的字数估(小字的字宽约等于字号),留一个字给「…」
+            let cap = max(8, Int((style.pageWidth / size) * 1.5) - 1)
+            let first = d.firstSentence
+            let says = first.count > cap ? String(first.prefix(cap - 1)) + "…" : first
+            let p = NSMutableAttributedString(string: says.isEmpty ? "" : says + "\u{2028}", attributes: [.font: UIFont.systemFont(ofSize: size), .foregroundColor: style.soft])
+            let entry = NSMutableAttributedString(string: "拆这一卷 ")
+            let att = NSTextAttachment()
+            let side = max(10, style.fontSize * 0.42)
+            att.image = UIImage(systemName: "chevron.right", withConfiguration: UIImage.SymbolConfiguration(pointSize: side, weight: .medium))?
+                .withTintColor(UIColor.inkWarn.withAlphaComponent(0.8), renderingMode: .alwaysOriginal)
+            let sz = att.image?.size ?? CGSize(width: side, height: side)
+            att.bounds = CGRect(x: 0, y: -side * 0.2, width: side * sz.width / max(sz.height, 1), height: side)
+            entry.append(NSAttributedString(attachment: att))
+            entry.addAttributes([.font: UIFont.systemFont(ofSize: max(13, style.fontSize * 0.58), weight: .semibold), .foregroundColor: UIColor.inkWarn, .kern: 1],
+                                range: NSRange(location: 0, length: entry.length))
+            p.append(entry)
+            p.append(NSAttributedString(string: "\n", attributes: [.font: UIFont.systemFont(ofSize: size), .foregroundColor: style.soft]))
+            p.addAttributes([.paragraphStyle: ps, .deskSeg: -1], range: NSRange(location: 0, length: p.length))
+            p.addAttribute(.deskCard, value: StudyEntry.dissect(ch: ch.no).raw, range: NSRange(location: 0, length: p.length - 1))
+            return p
+        }
+        let below = skel != nil || dis != nil      // 章题下面还接着骨架 / 拆这一卷那两行
         if !ch.title.isEmpty {
             // 卦名下面一行:读音 + 一句提要;传的第一章:篇首一段说明
             let guaSub: String? = ch.gua.flatMap { g in
@@ -895,7 +987,7 @@ final class ChapterLayout {
             }.flatMap { $0.isEmpty ? nil : $0 }
             let intro: String? = textCard?.intro
             let hasSub = study != nil && (guaSub != nil || intro != nil)
-            let ts = NSMutableParagraphStyle(); ts.paragraphSpacing = hasSub || skel != nil ? style.fontSize * 0.4 : style.fontSize * 1.3
+            let ts = NSMutableParagraphStyle(); ts.paragraphSpacing = hasSub || below ? style.fontSize * 0.4 : style.fontSize * 1.3
             let titleFont = style.face.uiBold(style.fontSize * 1.5)
             let line = NSMutableAttributedString()
             if let g = ch.gua {
@@ -911,7 +1003,7 @@ final class ChapterLayout {
             out.append(line)
             if hasSub {
                 let ss = NSMutableParagraphStyle()
-                ss.paragraphSpacing = skel != nil ? style.fontSize * 0.55 : style.fontSize * 1.2     // 下面还接着骨架那两行
+                ss.paragraphSpacing = below ? style.fontSize * 0.55 : style.fontSize * 1.2     // 下面还接着骨架那两行
                 ss.lineSpacing = style.fontSize * 0.28
                 let sub = NSMutableAttributedString(string: (guaSub ?? intro ?? "") + "\n", attributes: [
                     .font: UIFont.systemFont(ofSize: max(14, style.fontSize * 0.62)), .foregroundColor: style.soft, .paragraphStyle: ss, .deskSeg: -1])
@@ -924,8 +1016,11 @@ final class ChapterLayout {
                 out.append(sub)
             }
             if skel != nil { out.append(skelLine(style.fontSize * 1.2)) }
+            else if dis != nil { out.append(disLine(style.fontSize * 1.2)) }
         } else if skel != nil {
             out.append(skelLine(style.fontSize * 1.2))
+        } else if dis != nil {
+            out.append(disLine(style.fontSize * 1.2))
         }
         // 分层版式(读法包 marks;规格 docs/desk-reading-spec.md §2 A):段按所属层的 style 排——flush 顶格 · flush-bold 顶格加重 ·
         // indent 低一格 · quiet 小一号淡一些 · rule 左侧一道细线(DeskLayoutManager 画)。段上方标段名(层名 · label,有卡的带小 i 可点);
@@ -1162,6 +1257,19 @@ final class ChapterLayout {
                 var parts: [(NSRange, String?)] = []
                 para.enumerateAttribute(.deskXref, in: r) { v, rr, _ in parts.append((rr, v as? String)) }
                 for (rr, v) in parts { para.addAttribute(.deskXref, value: v.map { $0 + "," + tok } ?? tok, range: rr) }
+            }
+            // 破绽(伪书):只打属性,波浪线由排版器画;没写 k 的标段首一句
+            if forgery, let st = study {
+                for fi in st.flaws(ch: ch.no, seg: i) {
+                    guard var r = Self.xrefRange(s.o, k: st.flaws[fi].at.k, reverse: true) else { continue }
+                    let end = shift(NSMaxRange(r), true)
+                    r.location = shift(r.location, false)
+                    r.length = end - r.location
+                    r.location += lead
+                    var parts: [(NSRange, String?)] = []
+                    para.enumerateAttribute(.deskFlaw, in: r) { v, rr, _ in parts.append((rr, v as? String)) }
+                    for (rr, v) in parts { para.addAttribute(.deskFlaw, value: v.map { $0 + ",\(fi)" } ?? "\(fi)", range: rr) }
+                }
             }
             // 词的换片处原文是两个全角空格(「愁苦。　　问院落」):断行后它们落在行首、把那一行顶偏,排成近乎零宽(字还在,偏移不变)
             if verse, !breaks.isEmpty {
@@ -1461,6 +1569,7 @@ enum TypesetDump {
             if let v = a[.deskSpeaker] { f.append("speaker=\(v)") }
             if let v = a[.deskCite] { f.append("cite=\(v)") }
             if let v = a[.deskStep] { f.append("step=\(v)") }
+            if let v = a[.deskFlaw] { f.append("flaw=\(v)") }
             if a[.attachment] != nil { f.append("attach") }
             out += f.joined(separator: " ") + " 「\(t.prefix(24))」\n"
         }

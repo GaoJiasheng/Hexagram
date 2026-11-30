@@ -161,8 +161,10 @@ final class ReaderModel {
     /// 页脚那一行:「道德经 · 第八章」「周易 · 乾为天」「周易 · 系辞上 · 第一章」
     func caption(_ no: Int) -> String {
         let c = chapter(no)
-        if c.gua != nil || c.kind == "text" { return "\(book.title) · \(c.title)" }
-        return "\(book.title) · 第 \(Numerals.chinese(no)) \(book.unit)"
+        // 伪书(读法包 kind == forgery):书名前带「⚠」,翻到哪一页都记得自己在读一件标本(规格 §5.1 M)
+        let t = (StudyStore.pack(book.id)?.isForgery == true ? "⚠ " : "") + book.title
+        if c.gua != nil || c.kind == "text" { return "\(t) · \(c.title)" }
+        return "\(t) · 第 \(Numerals.chinese(no)) \(book.unit)"
     }
 
     func layout(_ ch: Int) -> ChapterLayout {
@@ -342,6 +344,11 @@ final class ReaderModel {
         // 点开的略去段换章复原:离开那一章就丢掉它的排版,回来重新收起
         if let u = unfoldCh, u != current.ch { unfoldCh = nil; unfoldSegs = []; layouts[u] = nil }
         ProgressStore.shared.set(book.id, ch: current.ch, seg: anchorSeg)
+        // 结构图有 chain 的书:另记页首在段里的偏移(书首页判「读到哪一环」用,同一段里有几环时靠它分)
+        if pageSize != .zero, !isEndPage(current), StudyStore.pack(book.id)?.outlines.contains(where: { $0.kindValue == .chain }) == true,
+           let fp = layout(current.ch).firstPos(page: current.page) {
+            ReadOffset.set(book.id, ch: current.ch, seg: anchorSeg, off: fp.seg == anchorSeg ? fp.off : 0)
+        }
         if active { clock.start(chapter(current.ch).src); clock.touch(); armDwell(); arm() }
     }
 

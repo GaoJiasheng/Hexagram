@@ -430,6 +430,8 @@ struct ReaderScreen: View {
             else if env["DESK_OPEN"] == "gua" { sheet = .study(.gua(model.current.ch)) }      // 周易:卦画表单(当前卦)
             else if let k = env["DESK_SET"], !k.isEmpty { sheet = .study(.set(k)) }      // 直接打开一组汇读
             else if let k = env["DESK_INDEX"], !k.isEmpty { sheet = .study(.index(k)) }  // 直接打开第二目录
+            else if env["DESK_OPEN"] == "dissect" { sheet = .study(.dissect(model.current.ch)) }      // 拆这一卷(伪书,当前章)
+            else if let f = env["DESK_FLAW"].flatMap(Int.init) { sheet = .study(.flaw(f)) }      // 伪书第 f 条破绽的卡(flaws 下标)
             else if env["DESK_OPEN"] == "skeleton" { sheet = .study(.skeleton(model.current.ch)) }      // 这一篇怎么走(当前章)
             else if let s = env["DESK_SPREAD"].flatMap(Int.init) { sheet = .study(.spread(model.current.ch, s, env["DESK_SPREAD_STEP"].flatMap(Int.init))) }   // 当前章第 s 段的摊开表(DESK_SPREAD_STEP=i 滚到第 i 步的第一组,同步名行下的摊开)
             else if let i = env["DESK_STEP"].flatMap(Int.init), let st = StudyStore.pack(model.book.id)?.skeleton(ch: model.current.ch)?.steps[safe: i] {
@@ -443,8 +445,8 @@ struct ReaderScreen: View {
                 let f = xv != "1" ? xv : study.xrefs.firstIndex { $0.from.ch == ch && $0.from.seg != nil }.map { "f\($0)" }
                     ?? study.xrefs.firstIndex { $0.to.book == nil && $0.to.ch == ch && $0.to.seg != nil }.map { "t\($0)" }
                     ?? study.backrefs.firstIndex { $0.at.ch == ch && $0.at.seg != nil }.map { "b\($0)" }
-                if let f { peek = XrefPeek(tokens: [f]) }
-                if env["DESK_XREF_GO"] == "1", let f, let o = XrefRef(f)?.peer(study)?.other {
+                if let f { peek = XrefPeek(tokens: f.split(separator: ",").map(String.init)) }      // DESK_XREF=f15,f16:同一处几条,预览条可左右切
+                if env["DESK_XREF_GO"] == "1", let f, let o = XrefRef(String(f.split(separator: ",")[0]))?.peer(study)?.other {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { peek = nil; goTo(o) }
                 }
             }

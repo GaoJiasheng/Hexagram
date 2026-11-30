@@ -1,16 +1,99 @@
 import SwiftUI
 
-/// 书首页的「这本书的形」(读法包 outline;规格 docs/desk-reading-spec.md §2 C)。
-/// tree 画成分块的图(一块一组,块里列篇 / 章),grid 方阵(六十四卦),matrix 行 × 列的表,list 带筛选的清单。
-/// 每一格都带这一章的学习小印(ChapterMark),结构图同时就是进度图。点块 / 格进章;带 card 的长按或点「i」出说明卡。
+/// 书首页的「这本书的形」(读法包 outline;规格 docs/desk-reading-spec.md §2 C、§5.1b)。
+/// 一本书可以有几张结构图(outline 是数组):第一张是主图,其余依次排在下面,各带自己的题与交代。
+/// 伪书(kind == forgery)在结构图前面先排「凭什么说它是伪书」「五部同一个模子」两组(ForgeryShapeGroups)。
 struct BookShapeCard: View {
     /// stack:块竖着排(iPad、宽处);carousel:手机上一块一屏、横着滑(规格「手机上是一张可横向滑的卡」)
     enum Style { case stack, carousel }
     let book: BookInfo
     let pack: BookPack
+    let outlines: [StudyPack.Outline]
+    var style: Style = .stack
+    let open: (Int) -> Void
+    /// 跳到一处(chain 的环与「解」、只写了 at 的节点);nil = 按章进(open)。
+    var openAt: ((StudyPack.Loc) -> Void)? = nil
+    let showCard: (String) -> Void
+
+    private var accent: Color { book.theme.accentColor }
+    private var study: StudyPack? { StudyStore.pack(book.id) }
+
+    var body: some View {
+        let shown = outlines.filter { $0.kindValue != nil }
+        VStack(alignment: .leading, spacing: 14) {
+            head(shown.first)
+            if let s = study, s.isForgery { ForgeryShapeGroups(study: s, accent: accent, showCard: showCard).padding(.bottom, 4) }
+            ForEach(Array(shown.enumerated()), id: \.offset) { i, o in
+                if i > 0 || study?.isForgery == true {
+                    // 第二张起(伪书的主图也是:前面隔着证据两组)各带自己的题与交代
+                    Rectangle().fill(accent.opacity(0.15)).frame(height: 1).padding(.top, 6)
+                    OutlineTitle(book: book, outline: o, motto: study?.isForgery == true)
+                }
+                OutlineBody(book: book, pack: pack, outline: o, style: style, open: open, openAt: openAt, showCard: showCard)
+            }
+        }
+        .padding(16)
+        .background(accent.opacity(0.045), in: RoundedRectangle(cornerRadius: 22))
+        .overlay(RoundedRectangle(cornerRadius: 22).stroke(accent.opacity(0.13), lineWidth: 1))
+    }
+
+    // MARK: 头:这本书的形 · 题 · 一句交代
+
+    /// 主图的题与交代排在头里(伪书的主图排在证据两组之后,头里只留「这本书的形」一行)。
+    private func head(_ first: StudyPack.Outline?) -> some View {
+        let n = pack.chapters.count
+        let learned = Stats.shared.learnedCount(book.id)
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text("这本书的形").font(.system(size: 12, weight: .bold)).kerning(2).foregroundStyle(accent)
+                Spacer(minLength: 0)
+                Text("学过 \(learned) / \(n)").font(Fonts.num(12.5, weight: .semibold)).foregroundStyle(Ink.soft)
+            }
+            if let first, study?.isForgery != true { OutlineTitle(book: book, outline: first, motto: false, inHead: true) }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// 一张结构图的题与一句交代。motto:伪书——交代与常驻那一句相同的不再重写一遍。
+private struct OutlineTitle: View {
+    let book: BookInfo
+    let outline: StudyPack.Outline
+    var motto: Bool
+    var inHead = false
+    var body: some View {
+        let same = { (a: String) in a.filter { !"，,。. ".contains($0) } == ForgeryText.motto.filter { !"，,。. ".contains($0) } }
+        let note = outline.note.flatMap { n in n.isEmpty || (motto && same(n)) ? nil : n }
+        let v = VStack(alignment: .leading, spacing: 6) {
+            Text(outline.title ?? "全书怎么组成").font(Fonts.song(21, bold: true)).foregroundStyle(Ink.text)
+                .fixedSize(horizontal: false, vertical: true)
+            // 「通行的一种分法,不是原书所分」这类交代必须看得见:不收、不截
+            if let note {
+                HStack(alignment: .top, spacing: 8) {
+                    RoundedRectangle(cornerRadius: 1.5).fill(book.theme.accent2Color.opacity(0.7)).frame(width: 3)
+                    Text(note).font(.system(size: 13.5)).foregroundStyle(Ink.soft).lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 2)
+            }
+        }
+        if inHead { v } else { v.accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader) }
+    }
+}
+
+/// 一张结构图的身子:tree 分块的图(一块一组,块里列篇 / 章),grid 方阵(六十四卦),matrix 行 × 列的表,list 带筛选的清单,
+/// chain 一条链(手机竖排、iPad 横排)。每一格都带这一章的学习小印(ChapterMark),结构图同时就是进度图。
+/// 点块 / 格进章(只写了 at 的落到那一段);带 card 的长按或点「i」出说明卡。
+private struct OutlineBody: View {
+    typealias Style = BookShapeCard.Style
+    let book: BookInfo
+    let pack: BookPack
     let outline: StudyPack.Outline
     var style: Style = .stack
     let open: (Int) -> Void
+    var openAt: ((StudyPack.Loc) -> Void)?
     let showCard: (String) -> Void
 
     /// 收起的块(默认全开)、已「展开全部」的块,都按顶层下标记
@@ -27,48 +110,23 @@ struct BookShapeCard: View {
     private static let preview = 6
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            head
-            switch outline.kindValue {
-            case .tree: tree
-            case .grid: grid
-            case .matrix: matrix
-            case .list: list
-            case nil: EmptyView()
-            }
+        switch outline.kindValue {
+        case .tree: tree
+        case .grid: grid
+        case .matrix: matrix
+        case .list: list
+        case .chain: ChainView(book: book, pack: pack, outline: outline, horizontal: style == .stack, openAt: openAt ?? { open($0.ch) }, showCard: showCard)
+        case nil: EmptyView()
         }
-        .padding(16)
-        .background(accent.opacity(0.045), in: RoundedRectangle(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(accent.opacity(0.13), lineWidth: 1))
     }
 
-    // MARK: 头:这本书的形 · 题 · 一句交代
-
-    private var head: some View {
-        let n = pack.chapters.count
-        let learned = Stats.shared.learnedCount(book.id)
-        return VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text("这本书的形").font(.system(size: 12, weight: .bold)).kerning(2).foregroundStyle(accent)
-                Spacer(minLength: 0)
-                Text("学过 \(learned) / \(n)").font(Fonts.num(12.5, weight: .semibold)).foregroundStyle(Ink.soft)
-            }
-            Text(outline.title ?? "全书怎么组成").font(Fonts.song(21, bold: true)).foregroundStyle(Ink.text)
-                .fixedSize(horizontal: false, vertical: true)
-            // 「通行的一种分法,不是原书所分」这类交代必须看得见:不收、不截
-            if let note = outline.note, !note.isEmpty {
-                HStack(alignment: .top, spacing: 8) {
-                    RoundedRectangle(cornerRadius: 1.5).fill(book.theme.accent2Color.opacity(0.7)).frame(width: 3)
-                    Text(note).font(.system(size: 13.5)).foregroundStyle(Ink.soft).lineSpacing(3)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 2)
-            }
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+    /// 点一个节点:只写了 at 的(大学、中庸一章到底)落到那一段;其余按章进。
+    private func go(_ n: StudyPack.Node) {
+        if n.from == nil, let at = n.at, let openAt { openAt(at); return }
+        if let t = n.target { open(t) }
     }
+    /// 一章到底的书(大学、中庸):块上的「第一篇」与一章一格的进度带都没有意思,不出。
+    private var single: Bool { pack.chapters.count <= 1 }
 
     // MARK: tree
 
@@ -138,7 +196,7 @@ struct BookShapeCard: View {
         let learned = chs.filter { Stats.shared.learned($0.src) }.count
         return HStack(alignment: .top, spacing: 8) {
             Button {
-                if kids.isEmpty { if let t = n.target { open(t) } }
+                if kids.isEmpty { go(n) }
                 else { withAnimation(.easeInOut(duration: 0.25)) { if closed.contains(i) { closed.remove(i) } else { closed.insert(i) } } }
             } label: {
                 HStack(alignment: .top, spacing: 10) {
@@ -146,13 +204,13 @@ struct BookShapeCard: View {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(n.title).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
                                 .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                            if let span { Text(rangeText(span)).font(.system(size: 12)).foregroundStyle(Ink.faint) }
+                            if let span, !single { Text(rangeText(span)).font(.system(size: 12)).foregroundStyle(Ink.faint) }
                         }
                         if let note = n.note, !note.isEmpty {
                             Text(note).font(.system(size: 13.5)).foregroundStyle(Ink.soft).lineSpacing(2)
                                 .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                         }
-                        if !chs.isEmpty {
+                        if !chs.isEmpty, !single {
                             HStack(spacing: 8) {
                                 band(chs)
                                 Text("\(learned)/\(chs.count)").font(Fonts.num(11.5, weight: .semibold))
@@ -171,7 +229,7 @@ struct BookShapeCard: View {
             .buttonStyle(.plain)
             .contextMenu { cardMenu(n) }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(blockSpoken(n, span: span, learned: learned, total: chs.count))
+            .accessibilityLabel(blockSpoken(n, span: single ? nil : span, learned: learned, total: single ? 0 : chs.count))
             .accessibilityValue(kids.isEmpty ? "" : isOpen ? "已展开" : "已收起")
             .accessibilityHint(kids.isEmpty ? "进这一\(book.unit)" : isOpen ? "点一下收起" : "点一下展开")
             .accessibilityAddTraits(.isButton)
@@ -200,9 +258,9 @@ struct BookShapeCard: View {
         let no = c.target
         let ch = no.flatMap { pack.chapter($0) }
         let sec = ch.map { Stats.shared.sec($0.src) } ?? 0
-        let isCur = no != nil && no == current
+        let isCur = no != nil && no == current && !single      // 一章到底的书,每个节点都在第一章:不标「正在读」
         return HStack(alignment: .top, spacing: 8) {
-            Button { if let no { open(no) } } label: {
+            Button { go(c) } label: {
                 HStack(alignment: .top, spacing: 10) {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(c.title).font(Fonts.song(16, bold: isCur)).foregroundStyle(Ink.text)
@@ -357,8 +415,11 @@ struct BookShapeCard: View {
             .accessibilityLabel("\(r.title) · \(c.title):\(title)" + (cell.n.map { ",\($0) 处" } ?? "") + "," + status(sec))
             .accessibilityAddTraits(.isButton)
         } else {
+            // 空格(原文里没有这一格):一个淡淡的「—」,不可点
             RoundedRectangle(cornerRadius: 10).stroke(Ink.line, style: StrokeStyle(lineWidth: 0.8, dash: [3, 3]))
                 .frame(width: Self.cellW, height: Self.cellH)
+                .overlay { Text("—").font(.system(size: 15)).foregroundStyle(Ink.faint.opacity(0.7)) }
+                .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(r.title) · \(c.title):空")
         }
     }
@@ -421,7 +482,7 @@ struct BookShapeCard: View {
 
     @ViewBuilder private func cardMenu(_ n: StudyPack.Node) -> some View {
         if let c = n.card { Button { showCard(c) } label: { Label("看「\(n.title)」的说明", systemImage: "info.circle") } }
-        if let t = n.target { Button { open(t) } label: { Label("从这里读起", systemImage: "book") } }
+        if n.target != nil { Button { go(n) } label: { Label("从这里读起", systemImage: "book") } }
     }
 
     private func infoButton(_ card: String, name: String) -> some View {
@@ -467,5 +528,168 @@ private struct CardAction: ViewModifier {
     let show: (String) -> Void
     func body(content: Content) -> some View {
         if let card { content.accessibilityAction(named: "说明卡") { show(card) } } else { content }
+    }
+}
+
+// MARK: chain(一条链:大学八条目、中庸诚的梯子……)
+
+/// 一条链:手机上竖排、iPad 横排;每环一个圆点 + 题 + 底下一句原文,环与环之间一条线。点一环跳到经文里说它的那一处,
+/// 有 gloss 的环右边一个小「解」字,点了去后文解它的那一段(可跨书)。读到哪一环亮哪一环(按阅读进度,见 Outline.chainLit)。
+private struct ChainView: View {
+    let book: BookInfo
+    let pack: BookPack
+    let outline: StudyPack.Outline
+    let horizontal: Bool
+    let openAt: (StudyPack.Loc) -> Void
+    let showCard: (String) -> Void
+    private var accent: Color { book.theme.accentColor }
+    private var nodes: [StudyPack.Node] { outline.nodes ?? [] }
+
+    /// 读到哪一环:进度所在的章段 + 页首在段里的偏移(本机记的,见 ReadOffset)。
+    private var lit: Int? {
+        guard let p = ProgressStore.shared.pos[book.id] else { return nil }
+        let off = ReadOffset.get(book.id, ch: p.ch, seg: p.seg)
+        return outline.chainLit(ch: p.ch, seg: p.seg, off: off) { c, s in pack.chapter(c)?.text(seg: s, layer: "o") }
+    }
+
+    var body: some View {
+        let lit = lit
+        if horizontal {
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal) {
+                    HStack(alignment: .top, spacing: 0) {
+                        ForEach(Array(nodes.enumerated()), id: \.offset) { i, n in hRing(i, n, lit: i == lit).id(i) }
+                    }
+                    .padding(.vertical, 4)
+                }
+                .scrollIndicators(.hidden)
+                .onAppear { if let lit, lit > 1 { proxy.scrollTo(lit, anchor: .center) } }     // 亮着的那一环滚进来
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(nodes.enumerated()), id: \.offset) { i, n in vRing(i, n, lit: i == lit) }
+            }
+            .padding(.vertical, 4)
+        }
+    }
+
+    private func dot(_ lit: Bool) -> some View {
+        Circle().fill(lit ? accent : Ink.card)
+            .overlay(Circle().stroke(accent.opacity(lit ? 1 : 0.55), lineWidth: lit ? 0 : 1.6))
+            .frame(width: lit ? 16 : 12, height: lit ? 16 : 12)
+            .shadow(color: lit ? accent.opacity(0.35) : .clear, radius: 5)
+            .frame(width: 18, height: 18)
+    }
+
+    /// 竖排的一环:左边圆点与往下一环的线,右边题、一句原文、「解」。
+    private func vRing(_ i: Int, _ n: StudyPack.Node, lit: Bool) -> some View {
+        let last = i == nodes.count - 1
+        return HStack(alignment: .top, spacing: 12) {
+            VStack(spacing: 0) {
+                Rectangle().fill(i == 0 ? .clear : accent.opacity(0.3)).frame(width: 1.5, height: 12)
+                dot(lit)
+                Rectangle().fill(last ? .clear : accent.opacity(0.3)).frame(width: 1.5).frame(maxHeight: .infinity)
+            }
+            .accessibilityHidden(true)
+            Button { if let at = n.at { openAt(at) } } label: {
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(n.title).font(Fonts.song(18, bold: true)).foregroundStyle(lit ? accent : Ink.text)
+                        if lit { Text("读到这里").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }
+                    }
+                    if let note = n.note, !note.isEmpty {
+                        Text(note).font(Fonts.song(14.5)).foregroundStyle(Ink.soft).lineSpacing(2)
+                            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 9).padding(.bottom, 12)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .modifier(RingA11y(i: i, n: n, lit: lit, openGloss: n.gloss.map { g in { openAt(g) } }, showCard: showCard))
+            if let g = n.gloss { glossButton(g, title: n.title).padding(.top, 6) }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// 横排的一环:上面圆点与左右的线,下面题、一句原文、「解」。
+    private func hRing(_ i: Int, _ n: StudyPack.Node, lit: Bool) -> some View {
+        let last = i == nodes.count - 1
+        return VStack(spacing: 8) {
+            HStack(spacing: 0) {
+                Rectangle().fill(i == 0 ? .clear : accent.opacity(0.3)).frame(height: 1.5)
+                dot(lit)
+                Rectangle().fill(last ? .clear : accent.opacity(0.3)).frame(height: 1.5)
+            }
+            .accessibilityHidden(true)
+            Button { if let at = n.at { openAt(at) } } label: {
+                VStack(spacing: 4) {
+                    Text(n.title).font(Fonts.song(17, bold: true)).foregroundStyle(lit ? accent : Ink.text)
+                        .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    if let note = n.note, !note.isEmpty {
+                        Text(note).font(Fonts.song(13)).foregroundStyle(Ink.soft).lineSpacing(2)
+                            .multilineTextAlignment(.center).lineLimit(5).fixedSize(horizontal: false, vertical: true)
+                    }
+                    if lit { Text("读到这里").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }
+                }
+                .padding(.horizontal, 6)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .modifier(RingA11y(i: i, n: n, lit: lit, openGloss: n.gloss.map { g in { openAt(g) } }, showCard: showCard))
+            if let g = n.gloss { glossButton(g, title: n.title) }
+            Spacer(minLength: 0)
+        }
+        .frame(width: 112)
+    }
+
+    private func glossButton(_ g: StudyPack.Loc, title: String) -> some View {
+        Button { openAt(g) } label: {
+            Text("解").font(Fonts.song(13, bold: true)).foregroundStyle(accent)
+                .frame(width: 26, height: 26).background(accent.opacity(0.1), in: Circle())
+                .frame(width: 40, height: 36).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("「\(title)」后文的解说" + (g.book != nil ? ",在" + CrossBook.bookTitle(g.book!) : ""))
+    }
+}
+
+/// 链上一环的读屏:「第 2 环,致知。欲诚其意者,先致其知。读到这里」;有 gloss 的多一个「后文的解说」动作,有卡的多「说明卡」。
+private struct RingA11y: ViewModifier {
+    let i: Int
+    let n: StudyPack.Node
+    let lit: Bool
+    let openGloss: (() -> Void)?
+    let showCard: (String) -> Void
+    func body(content: Content) -> some View {
+        let label = "第 \(i + 1) 环,\(n.title)" + ((n.note).map { "。" + $0 } ?? "") + (lit ? "。读到这里" : "")
+        let base = content
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(label)
+            .accessibilityHint("跳到经文里说它的那一处")
+            .accessibilityAddTraits(.isButton)
+        if let g = openGloss, let c = n.card {
+            base.accessibilityAction(named: "后文的解说") { g() }.accessibilityAction(named: "说明卡") { showCard(c) }
+        } else if let g = openGloss {
+            base.accessibilityAction(named: "后文的解说") { g() }
+        } else if let c = n.card {
+            base.accessibilityAction(named: "说明卡") { showCard(c) }
+        } else { base }
+    }
+}
+
+/// 页首在段里的偏移(本机记,不同步):结构图 chain 判「读到哪一环」时,同一段里有几环要按它分(大学八环都在首段)。
+/// 只在读法包有 chain 的书上记(ReaderModel.remember)。键 desk.readOff.<书>,值「章:段:偏移」;章段与进度对不上就当 0。
+enum ReadOffset {
+    private static func key(_ book: String) -> String { "desk.readOff.\(book)" }
+    static func set(_ book: String, ch: Int, seg: Int, off: Int) {
+        UserDefaults.standard.set("\(ch):\(seg):\(off)", forKey: key(book))
+    }
+    static func get(_ book: String, ch: Int, seg: Int) -> Int {
+        guard let v = UserDefaults.standard.string(forKey: key(book)) else { return 0 }
+        let p = v.split(separator: ":").compactMap { Int($0) }
+        return p.count == 3 && p[0] == ch && p[1] == seg ? p[2] : 0
     }
 }
