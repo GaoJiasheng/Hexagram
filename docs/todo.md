@@ -117,7 +117,15 @@
    - **12-01 09:00 现场(接上条;上条里「理学在跑、内丹待起、K10 未提交」都已办完)**:
    - **12-01 16:00 现场(owner「继续呀」)**:
    - **12-01 17:00**:✅ 七组小史 + 命理十课已入库(提交见 git log「七组『这门学问的来路』小史」)。主会话**只通读了命理那一组**(很好:年 → 日的主位转移、层累、民国重编、不背书);**其余六组(中医、佛、周易、心学、理学、内丹)的小史还要主会话各通读一遍**——事实对照表拷在 `docs/review/desk-base-history-facts.md`(未入库);代理列的站内材料五处出入(子平真诠篇数、嘉靖六年出征月份、三命通会字数、欧阳修疑十翼、近思录导读一句两版)正文都绕开了,留给以后订正站内导读。引文只取导读自己写的句子(App 给引文标「本站导读」),这一条闸分不出、靠人审。
-   - **12-01 18:00 现场(接着做的人先读这一条)**:
+   - **12-01 19:30 现场(接着做的人先读这一条)**:
+     - ✅ 一书两组(近思录)与「只有典故的组挂不上书」都修了(`74d0e8a6`):概念组得书、典故构建时并入(id 带来源组前缀);`build-study` 现在给组包书单里的每本书都写 `base`(原先只给有 `needs / pillars` 的书写,古文、诗词曲、儒、法、纵横的典故因此出不来)。真数据在模拟器里看过:古文观止 346 条、近思录 423 条。
+     - ✅ 三处零头补齐(`341a0033`):兵组典故只有 2 条(李卫公问对引《孙子》,落点人工给 phrase 后机器定位;第 3 条用处是「所以」太泛,剔了);周易「爻位」、中医「荥穴」两张卡原先出不来是因为条目名不见于原文,在 `table.json` 给条目补了 `also`(并称词)后 Codex 起草 + 核查通过。
+     - ✅ 其余六组小史主会话通读完,对照事实表没发现错;只改了内丹一句(王羲之所书传世帖本是《外景经》)。
+     - ✅ 全量重建(15 组组包 → 读法包 66 本 → 内容包 79 本)与 `check-desk-packs`、`vitest scripts/desk`(297)、`npm test`(998)、`check-data`、`check-links` 全过;`xcodebuild test` 结果见下一条。
+     - 题图不压了(六张共约 3 MB,按组按需下载)。观书 153 本书包试打过(`--no-ledger`):153 本全升版,共 373 MB。
+     - 额度:Claude 周额度 32%(红线 50%);Codex 86%(留 5%)。
+     - **剩下的只有发包**(owner 已放行,清单先给他看一眼):① 观书:`node scripts/desk/books-to-deskbook.mjs --all`(写台账)→ `node scripts/desk/shelf-publish.mjs scripts/.cache/deskbooks`(R2 + D1,管理员书房)→ 提交台账;② 站点 + 书桌内容包:`ALLOW_BUNDLED_CHANGE=1 scripts/desk/notes-release.sh`(周易、鬼谷子核心包改名;书桌 build ≤5 会打不开这两本,build 6 起无碍)→ `npm run baidu-push` → 提交版本号;③ 书桌 App:`apps/desk/ship.sh`(构建号取时间戳,高于 8);④ 观象 App:`./ship-ios.sh`。
+   - **12-01 18:00 现场(已被 19:30 那条接上)**:
      - ✅ 七组典故入库(提交「七组典故入库」):古文 362、唐诗 91、宋词 139、元曲 92、儒 706、法 60、纵横 12。指着材料说话的 167 张由三个 Sonnet 代理逐张改写(改前稿在各组 `cards/out-before-fix/`);弯引号已统一成直角。
      - **未提交、等全套测试结果**:带读界面 + 来路页题图 + 观书封面进导出(代理已交回;`apps/desk` 下 `CourseViews.swift` 等、`scripts/desk/base-art.mjs`、`build-desk-packs.mjs`、`check-desk-packs.mjs`、`gen-art-guanshu.mjs`、`books-to-deskbook.mjs`、`deskbook-schema/book.json`、`deskbook-core.mjs`、`public/desk/standard/*`、`skills/deskbook/*`)。测试任务 id `bw2i6mun7`(输出在会话 tasks 目录);过了就 `git add` 这些并提交。`.gitignore` 已加 `public/desk/v1/*.jpg`。
      - **必须先解决的一处结构问题**:**近思录同时属于两个组包**——`lixue`(概念卡 115)与 `ru`(典故 706,其中很多用处在近思录)。读法包的 `base` 只能指一个组。做法(主会话定):`build-base` 构建 `lixue` 时,把 `ru` 真源里「用处落在 lixue 各书」的典故连同其全部用处拷进 `lixue.base.json` 的 `allusions`;`ru` 组包的 `books` 去掉近思录(书 → 组的对应以此为准);闸与 `build-study` 相应处理,补测试。同理检查别的批次有没有一书两组(`BATCHES` 里 `ru` 与 `lixue`、`dao` 与别组)。
