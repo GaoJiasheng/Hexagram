@@ -65,6 +65,13 @@ describe('清单 base 条目', () => {
     expect(run().join('\n')).toMatch(/不同的组包文件/)
     m([entry('fake', { book: 'fake', v: 1 }, b.base)])
     expect(run().join('\n')).toMatch(/读法包里没有 base 键/)
+    // 同一本书出现在两个组包的 books 里:报错(一书一组)
+    const g2 = JSON.parse(fs.readFileSync(path.join(dir, b.base.file), 'utf8'))
+    const g2buf = JSON.stringify({ ...g2, group: 'h' })
+    const g2file = `h.base.${crypto.createHash('sha1').update(g2buf).digest('hex').slice(0, 10)}.json`
+    fs.writeFileSync(path.join(dir, g2file), g2buf)
+    m([entry('fake', { book: 'fake', v: 1, base: 'g' }, b.base), entry('other', { book: 'other', v: 1, base: 'h' }, { group: 'h', file: g2file, bytes: Buffer.byteLength(g2buf) })])
+    expect(run().join('\n')).toMatch(/同时在组包「g」「h」的 books 里/)
   })
 })
 

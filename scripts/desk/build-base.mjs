@@ -14,13 +14,14 @@
 //                            其余记为泛举。(启发式,难免有误判:见交回说明)
 //                          大运:四柱后面(同段;或四柱收在段末则看下一段开头)紧跟 ≥ 3 个连着的干支(六十甲子顺数或逆数),记进 dayun,
 //                          这串干支不再另算四柱。
+//   一书多组:有概念组的书归概念组(典故组里用处落在这些书上的典故,构建时并进概念组的组包;典故组的 books 去掉这些书)——见 resolveBases。
 //   没有真源的组(命理在概念表审完前就没有):照样出 pillars(--pillars-only 的效果),needs 与 base.json 不出。
 //   这一单只出文件,不并进读法包(build-study.mjs 不动)。
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { findPillars, isValidGanZhi, jiaziIndex, GAN, ZHI, monthGan, hourGan } from '../../src/features/shared/ganzhi/index.js'
-import { checkBase, gatherDaodu, BASE_SRC } from './check-desk-base.mjs'
+import { checkBase, gatherDaodu, BASE_SRC, TOP_KEYS } from './check-desk-base.mjs'
 import { makeBookGetter } from './check-desk-study.mjs'
 import { DESK_BOOKS } from './books.mjs'
 import { BATCHES } from './concepts-lib.mjs'
@@ -93,6 +94,62 @@ export function derivePillars(pack) {
   return items
 }
 
+// —— 一书多组:有概念组的书归概念组(docs/desk-reading-spec.md §6.4b 末) ——
+/** 有概念表的组包 = 概念组;其余(只有 allusions 的)= 典故组。 */
+export const isConceptGroup = (p) => !!p && !!p.concepts && Object.keys(p.concepts).length > 0
+
+/** 读真源目录下全部组包真源 → { 组: 包 }。 */
+export function loadSources(dir = BASE_SRC) {
+  const out = {}
+  if (!fs.existsSync(dir)) return out
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) out[f.replace(/\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
+  return out
+}
+
+/**
+ * 构建层面的组包解析(真源不改):
+ *   · 概念组的书归概念组;两个概念组争同一本书 → 抛错。
+ *   · 概念组 X 构建时,扫所有典故组,凡某条典故的 uses 里有落在 X 的书上的,整条并进 X 的 allusions(id 加来源组前缀 `<组>-<原 id>`)。
+ *   · 典故组的 books 去掉已归概念组的书(其 allusions 的 uses 不动);可以因此为空,仍照常出。
+ * 返回 { packs: { 组: 最终的包 }, merged: { 概念组: [并进来的 id…] }, owner: Map(书 → 概念组) }。
+ */
+export function resolveBases(sources) {
+  const owner = new Map()
+  for (const [g, p] of Object.entries(sources)) {
+    if (!isConceptGroup(p)) continue
+    for (const b of p.books || []) {
+      if (owner.has(b) && owner.get(b) !== g) throw new Error(`书「${b}」同时在两个概念组「${owner.get(b)}」「${g}」里,归属不唯一`)
+      owner.set(b, g)
+    }
+  }
+  const packs = {}, merged = {}
+  for (const [g, p] of Object.entries(sources)) {
+    if (isConceptGroup(p)) {
+      const mine = new Set(p.books || [])
+      const add = {}
+      for (const [y, q] of Object.entries(sources)) {
+        if (y === g || isConceptGroup(q)) continue
+        for (const [id, a] of Object.entries(q.allusions || {})) {
+          if (!(a.uses || []).some((u) => mine.has(u.book))) continue
+          const nid = `${y}-${id}`
+          if (Object.hasOwn(p.allusions || {}, nid) || Object.hasOwn(add, nid)) throw new Error(`${g}:并入的典故 id「${nid}」相撞`)
+          add[nid] = JSON.parse(JSON.stringify(a))
+        }
+      }
+      const ids = Object.keys(add)
+      if (ids.length) {
+        merged[g] = ids
+        const withA = { ...p, allusions: { ...(p.allusions || {}), ...add } }
+        packs[g] = Object.fromEntries(TOP_KEYS.filter((k) => k in withA).map((k) => [k, withA[k]]))
+      } else packs[g] = p
+    } else {
+      const books = (p.books || []).filter((b) => !owner.has(b))
+      packs[g] = books.length === (p.books || []).length ? p : { ...p, books }
+    }
+  }
+  return { packs, merged, owner }
+}
+
 /** 概念 id → 深度(没有前置 0,否则 1 + 前置里最深者);有环的不会走到这里(闸已拦)。 */
 export function depths(concepts) {
   const memo = {}
@@ -130,6 +187,9 @@ export function deriveNeeds(pack, concepts, limit = 6) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const want = process.argv.slice(2).filter((a) => !a.startsWith('--'))
   const have = fs.existsSync(BASE_SRC) ? fs.readdirSync(BASE_SRC).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')) : []
+  const sources = loadSources()
+  let resolved
+  try { resolved = resolveBases(sources) } catch (e) { console.error('✗ ' + e.message); process.exit(1) }
   const groups = want.length ? want : [...new Set([...have, 'mingli'])]
   const books = makeBookGetter()
   fs.mkdirSync(OUT, { recursive: true })
@@ -137,16 +197,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const grp of groups) {
     const src = path.join(BASE_SRC, `${grp}.json`)
     let pack = null
-    if (fs.existsSync(src)) pack = JSON.parse(fs.readFileSync(src, 'utf8'))
+    if (fs.existsSync(src)) pack = resolved.packs[grp]
     else if (grp !== 'mingli') { console.error(`✗ ${grp}:没有真源 ${path.relative(ROOT, src)}`); bad++; continue }
     else console.log(`· ${grp}:还没有真源 ${path.relative(ROOT, src)},只出 pillars`)
+    const mergedIds = new Set(resolved.merged[grp] || [])
     const bookIds = pack?.books || DESK_BOOKS.filter((b) => b.group === grp).map((b) => b.id)
     if (pack) {
-      const { errors } = checkBase(pack, { books, daodu: () => gatherDaodu(BATCHES[pack.group || grp]?.group ?? (pack.group || grp), bookIds) })
+      const { errors } = checkBase(pack, { books, mergedAllusions: mergedIds, allowEmptyBooks: !!sources[grp]?.books?.length, daodu: () => gatherDaodu(BATCHES[pack.group || grp]?.group ?? (pack.group || grp), bookIds) })
       for (const e of errors) console.error('✗ ' + e)
       if (errors.length) { bad += errors.length; console.error(`✗ ${grp}:${errors.length} 处不合,不落盘`); continue }
       fs.writeFileSync(path.join(OUT, `${grp}.base.json`), JSON.stringify(pack) + '\n')
-      console.log(`✓ ${grp}.base.json(概念 ${Object.keys(pack.concepts || {}).length} · 出典 ${Object.keys(pack.allusions || {}).length})`)
+      console.log(`✓ ${grp}.base.json(概念 ${Object.keys(pack.concepts || {}).length} · 出典 ${Object.keys(pack.allusions || {}).length}${mergedIds.size ? `,其中并入 ${mergedIds.size}` : ''} · 书 ${pack.books.length})`)
     }
     for (const id of bookIds) {
       const bp = books(id)

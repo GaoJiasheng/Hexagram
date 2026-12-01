@@ -598,6 +598,8 @@
 - 各书的 `pillars`(四柱落点)、`needs`(每章的前置条)由脚本从组包与原文机算,进各书自己的读法包。
 - **接线**:`build-base.mjs` 出 `scripts/.cache/desk-base/<组>.base.json` 与各书的 `needs / pillars` 产物;`build-study.mjs` 把它们并进读法包的 `base / needs / pillars` 三个根键(格式见 §1 末;属组包而无人写真源的书出只含这三键的读法包,例 `{"book":"sanming","v":1,"base":"mingli","needs":{"1":["yinyang","wuxing"]},"pillars":[{"ch":8,"seg":0,"at":339,"raw":"甲子乙丑、甲午乙未","pillars":["甲子","乙丑","甲午","乙未"],"kind":"generic"}]}`)。`build-desk-packs.mjs` 把组包按内容哈希拷成 `<组>.base.<哈希>.json`,清单里该组每本书的条目带 `base: {"group":"mingli","file":"mingli.base.<哈希>.json","bytes":N}`(同组各书指向同一个文件;`DESK_STUDY=0` 时不带);`check-desk-packs` 核文件在、哈希与文件名一致、字节数对、同组同文件、读法包的 `base` 键与清单一致。
 
+- **一书多组(2026-12-01)**:有的书同时出现在两个组包真源的 `books` 里(现有:近思录在 `lixue` 概念组与 `ru` 典故组)。规则只在构建层面落实、**真源一概不改**:① **有概念组的书归概念组**(读法包的 `base` 指概念组;两个概念组争一本书 = 构建报错);② 构建概念组 X 时(`build-base.mjs` 的 `resolveBases`),扫所有典故组的真源,凡某条典故的 `uses` 里有落在 X 的书上的,整条(连同全部 `uses`、`at`、`story`)并进 `X.base.json` 的 `allusions`,id 加来源组前缀 `<组>-<原 id>`(如 `ru-a12`),并进来的与自有的同过 B08 / B12(落点与 `k` 回查);③ 典故组自己的产物里 `books` 去掉已归概念组的书(它的 `allusions` 里指向这些书的 `uses` 保留,那是「别的书也用了它」的信息),全部书都归了概念组也照常出包(`books` 为空,只供引用);④ `build-study` 的「书 → 组」表建在这套解析之上,一书出现在两个组里**报错**而非取第一个;`check-desk-packs` 另核各组包文件的 `books` 里无同一本书出现两次。
+
 ### 6.5 内容怎么产(Codex)
 
 1. **概念表**(机 + Codex):脚本从九本详注里统计高频词,Codex 把它们并成一百五十个上下的概念(定名、收别称、连前置),主会话审这张表——这一步最要紧,定下来才往下写。

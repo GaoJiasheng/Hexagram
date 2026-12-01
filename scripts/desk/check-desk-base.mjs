@@ -72,6 +72,7 @@ export const LIMITS = { name: 12, brief: 60, body: 160, bodyParas: 5, note: 40, 
 export const HISTORY_KEYS = ['title', 'body', 'quotes']
 export const COURSE_KEYS = ['title', 'note', 'steps']
 export const ID_RE = /^[a-z][a-z0-9]*$/
+export const MERGED_ID_RE = /^[a-z][a-z0-9]*-[a-z][a-z0-9]*$/   // 构建时并进概念组的典故:<来源组>-<原 id>
 
 // 粗筛词表(只筛我方文字;终审靠人)
 export const WORDS = {
@@ -255,7 +256,7 @@ export function checkBase(pack, opts = {}) {
   for (const k of Object.keys(pack)) if (!TOP_KEYS.includes(k)) err('顶层', `不认识的键「${k}」`)
   if (!isStr(pack.group)) err('顶层', '缺 group')
   if (pack.v !== 1) err('顶层', `v 应为 1(现在是 ${pack.v})`)
-  if (!Array.isArray(pack.books) || !pack.books.length) err('顶层', 'books 须是非空数组')
+  if (!Array.isArray(pack.books) || (!pack.books.length && !opts.allowEmptyBooks)) err('顶层', 'books 须是非空数组')
   else for (const b of pack.books) if (!isStr(b) || !getBook(b)) err('books', `书「${b}」不在清单里`)
 
   const concepts = pack.concepts ?? {}
@@ -358,7 +359,7 @@ export function checkBase(pack, opts = {}) {
   if (!isObj(allusions)) err('allusions', '须是对象')
   else for (const [id, a] of Object.entries(allusions)) {
     const w = `allusions.${id}`
-    if (!ID_RE.test(id)) err(w, `id「${id}」须是小写字母加数字`)
+    if (!(opts.mergedAllusions?.has(id) ? MERGED_ID_RE : ID_RE).test(id)) err(w, `id「${id}」须是小写字母加数字${opts.mergedAllusions?.has(id) ? '(并入的为 <来源组>-<原 id>)' : ''}`)
     if (!isObj(a)) { err(w, '须是对象'); continue }
     for (const k of Object.keys(a)) if (!ALLUSION_KEYS.includes(k)) err(w, `不认识的键「${k}」`)
     if (!isStr(a.name)) err(w, '缺 name'); else { cap(w, 'name', a.name, LIMITS.name); scan(`${w}.name`, a.name) }

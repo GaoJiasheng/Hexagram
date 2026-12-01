@@ -113,6 +113,15 @@ export function checkManifest(dir = OUT, { strictList = true } = {}) {
   const byGroup = new Map()
   for (const b of m.books) if (b.base?.group) byGroup.set(b.base.group, new Set([...(byGroup.get(b.base.group) || []), b.base.file]))
   for (const [g, files] of byGroup) if (files.size > 1) bad.push(`组「${g}」的各书指向了不同的组包文件:${[...files].join('、')}`)
+  // 每本书至多一个 base:各组包文件的 books 里,同一本书不许出现在两个组的组包里(一书一组,docs/desk-reading-spec.md §6.4b)
+  const groupBooks = new Map()   // 组 → 该组包文件的 books
+  for (const b of m.books) {
+    if (!b.base?.group || groupBooks.has(b.base.group)) continue
+    try { groupBooks.set(b.base.group, JSON.parse(fs.readFileSync(path.join(dir, b.base.file), 'utf8')).books || []) } catch { /* 文件缺 / 坏另有报错 */ }
+  }
+  const seenIn = new Map()
+  for (const [g, bs] of groupBooks) for (const id of bs) seenIn.set(id, [...(seenIn.get(id) || []), g])
+  for (const [id, gs] of seenIn) if (gs.length > 1) bad.push(`书「${id}」同时在组包「${gs.join('」「')}」的 books 里(一书只能指一个组)`)
   const bundled = m.books.filter((b) => b.bundled).map((b) => b.id)
   if (bundled.join() !== FIRST_SIX.join()) bad.push(`随 App 带的应是首发六本,清单里是 ${bundled.join(' ')}`)
   const want = DESK_BOOKS.map((b) => b.id)

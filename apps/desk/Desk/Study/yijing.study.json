@@ -9099,5 +9099,537 @@
   "64": {
    "summary": "事未成时，慎辨居方"
   }
+ },
+ "base": "yijing",
+ "needs": {
+  "1": [
+   "jixionghuilin",
+   "qianyuan",
+   "dezhong",
+   "yuanhenglizhen",
+   "shiyi",
+   "tiandao"
+  ],
+  "2": [
+   "daoqiong",
+   "hanzhang",
+   "jixionghuilin",
+   "yuanhenglizhen",
+   "shiyi",
+   "zhenci"
+  ],
+  "3": [
+   "yuanhenglizhen",
+   "zhenci",
+   "gangrou",
+   "chengcheng"
+  ],
+  "4": [
+   "dezhong",
+   "yangzheng",
+   "yuanhenglizhen",
+   "gangrou",
+   "liyouyouwang"
+  ],
+  "5": [
+   "jixionghuilin",
+   "dezhong",
+   "youfu",
+   "zhenci",
+   "jiuli",
+   "liyouyouwang"
+  ],
+  "6": [
+   "jixionghuilin",
+   "dezhong",
+   "youfu",
+   "liyouyouwang",
+   "zhenci",
+   "jiuli"
+  ],
+  "7": [
+   "dezhong",
+   "jiuli",
+   "zhenci",
+   "xiangying"
+  ],
+  "8": [
+   "dezhong",
+   "daoqiong",
+   "youfu",
+   "zhenci",
+   "jiuli"
+  ],
+  "9": [
+   "youfu",
+   "dezhong",
+   "zhengji",
+   "jiuli",
+   "zhenci",
+   "xiangying"
+  ],
+  "10": [
+   "jixionghuilin",
+   "dezhong",
+   "zhenci",
+   "jiuli",
+   "dangwei"
+  ],
+  "11": [
+   "dezhong",
+   "jixionghuilin",
+   "zhenci",
+   "zhengji",
+   "jiuli",
+   "junzidaozhang"
+  ],
+  "12": [
+   "zhenci",
+   "jiuli",
+   "dangwei"
+  ],
+  "13": [
+   "dezhong",
+   "jixionghuilin",
+   "liyouyouwang",
+   "jiuli",
+   "zhenci"
+  ],
+  "14": [
+   "yuanhenglizhen",
+   "shiyi",
+   "jiuli",
+   "xiangying"
+  ],
+  "15": [
+   "tiandao",
+   "jixionghuilin",
+   "zhenci"
+  ],
+  "16": [
+   "jixionghuilin",
+   "dezhong",
+   "shiyi",
+   "zhenci",
+   "jiuli",
+   "chengcheng"
+  ],
+  "17": [
+   "dezhong",
+   "youfu",
+   "yuanhenglizhen",
+   "zhenci",
+   "jiuli"
+  ],
+  "18": [
+   "dezhong",
+   "jixionghuilin",
+   "yuanhenglizhen",
+   "tiandao",
+   "jiuli",
+   "liyouyouwang"
+  ],
+  "19": [
+   "yuanhenglizhen",
+   "dezhong",
+   "tiandao",
+   "jiuli",
+   "zhenci",
+   "liyouyouwang"
+  ],
+  "20": [
+   "youfu",
+   "dezhong",
+   "jiuli",
+   "zhenci"
+  ],
+  "21": [
+   "dezhong",
+   "jiuli",
+   "zhenci",
+   "gangrou",
+   "dangwei",
+   "chengcheng"
+  ],
+  "22": [
+   "tianwen",
+   "huachengtianxia",
+   "jixionghuilin",
+   "jiuli",
+   "zhenci",
+   "liyouyouwang"
+  ],
+  "23": [
+   "tiandao",
+   "jiuli",
+   "zhenci",
+   "guanxiang",
+   "liyouyouwang"
+  ],
+  "24": [
+   "jixionghuilin",
+   "dezhong",
+   "tiandao",
+   "jiuli",
+   "liyouyouwang"
+  ],
+  "25": [
+   "yuanhenglizhen",
+   "dezhong",
+   "liyouyouwang",
+   "jiuli",
+   "zhenci",
+   "xiangying"
+  ],
+  "26": [
+   "jixionghuilin",
+   "yuanhenglizhen",
+   "liyouyouwang",
+   "jiuli",
+   "zhenci"
+  ],
+  "27": [
+   "yangzheng",
+   "zhenci",
+   "liyouyouwang",
+   "zhengji",
+   "jiuli"
+  ],
+  "28": [
+   "jiuli",
+   "liyouyouwang"
+  ],
+  "29": [
+   "dezhong",
+   "shiyi",
+   "youfu",
+   "jiuli",
+   "gangrou"
+  ],
+  "30": [
+   "dezhong",
+   "jixionghuilin",
+   "huachengtianxia",
+   "yuanhenglizhen",
+   "jiuli"
+  ],
+  "31": [
+   "jixionghuilin",
+   "yuanhenglizhen",
+   "zhenci"
+  ],
+  "32": [
+   "jixionghuilin",
+   "yuanhenglizhen",
+   "liyouyouwang",
+   "zhenci",
+   "gangrou",
+   "jiuli"
+  ],
+  "33": [
+   "shiyi",
+   "yuanhenglizhen",
+   "zhenci",
+   "dangwei"
+  ],
+  "34": [
+   "jixionghuilin",
+   "yuanhenglizhen",
+   "youfu",
+   "zhenci",
+   "liyouyouwang",
+   "zhengji"
+  ],
+  "35": [
+   "jixionghuilin",
+   "dezhong",
+   "zhenci",
+   "jiuli",
+   "dangwei"
+  ],
+  "36": [
+   "yuanhenglizhen",
+   "zhenci"
+  ],
+  "37": [
+   "jixionghuilin",
+   "youfu",
+   "zhenci",
+   "dangwei"
+  ],
+  "38": [
+   "jixionghuilin",
+   "dezhong",
+   "shiyi",
+   "jiuli",
+   "dangwei"
+  ],
+  "39": [
+   "daoqiong",
+   "dezhong",
+   "shiyi",
+   "liyouyouwang",
+   "zhenci",
+   "jiuli"
+  ],
+  "40": [
+   "dezhong",
+   "shiyi",
+   "youfu",
+   "zhenci",
+   "jiuli",
+   "gangrou"
+  ],
+  "41": [
+   "jixionghuilin",
+   "youfu",
+   "yuanhenglizhen",
+   "shiyi",
+   "jiuli",
+   "liyouyouwang"
+  ],
+  "42": [
+   "youfu",
+   "dezhong",
+   "jixionghuilin",
+   "shiyi",
+   "liyouyouwang",
+   "jiuli"
+  ],
+  "43": [
+   "dezhong",
+   "jixionghuilin",
+   "jiuli",
+   "liyouyouwang",
+   "dangwei"
+  ],
+  "44": [
+   "dezhong",
+   "hanzhang",
+   "shiyi",
+   "jiuli",
+   "zhenci"
+  ],
+  "45": [
+   "dezhong",
+   "jixionghuilin",
+   "youfu",
+   "yuanhenglizhen",
+   "jiuli",
+   "liyouyouwang"
+  ],
+  "46": [
+   "dezhong",
+   "yuanhenglizhen",
+   "jiuli",
+   "zhenci",
+   "zhengji",
+   "xiangying"
+  ],
+  "47": [
+   "dezhong",
+   "jixionghuilin",
+   "jiuli",
+   "zhengji",
+   "dangwei",
+   "chengcheng"
+  ],
+  "48": [
+   "dezhong",
+   "jixionghuilin",
+   "youfu",
+   "jiuli"
+  ],
+  "49": [
+   "youfu",
+   "jixionghuilin",
+   "yuanhenglizhen",
+   "shiyi",
+   "zhenci",
+   "zhengji"
+  ],
+  "50": [
+   "jixionghuilin",
+   "yuanhenglizhen",
+   "dezhong",
+   "jiuli",
+   "gangrou",
+   "dangwei"
+  ],
+  "51": [
+   "jiuli",
+   "zhengji",
+   "chengcheng",
+   "dangwei"
+  ],
+  "52": [
+   "dezhong",
+   "jixionghuilin",
+   "shiyi",
+   "jiuli",
+   "zhenci"
+  ],
+  "53": [
+   "dezhong",
+   "yuanhenglizhen",
+   "jiuli"
+  ],
+  "54": [
+   "liyouyouwang",
+   "zhengji",
+   "chengcheng",
+   "dangwei"
+  ],
+  "55": [
+   "youfu",
+   "jiuli",
+   "dangwei"
+  ],
+  "56": [
+   "dezhong",
+   "shiyi",
+   "zhenci",
+   "jiuli"
+  ],
+  "57": [
+   "dezhong",
+   "jixionghuilin",
+   "liyouyouwang",
+   "zhenci",
+   "jiuli"
+  ],
+  "58": [
+   "yuanhenglizhen",
+   "dezhong",
+   "jixionghuilin",
+   "dangwei"
+  ],
+  "59": [
+   "jixionghuilin",
+   "yuanhenglizhen",
+   "jiuli",
+   "liyouyouwang",
+   "dangwei"
+  ],
+  "60": [
+   "daoqiong",
+   "dezhong",
+   "jixionghuilin",
+   "zhenci",
+   "gangrou",
+   "jiuli"
+  ],
+  "61": [
+   "dezhong",
+   "youfu",
+   "yuanhenglizhen",
+   "jiuli",
+   "liyouyouwang",
+   "zhenci"
+  ],
+  "62": [
+   "dezhong",
+   "shiyi",
+   "yuanhenglizhen",
+   "jiuli",
+   "zhenci",
+   "dangwei"
+  ],
+  "63": [
+   "dezhong",
+   "daoqiong",
+   "yuanhenglizhen",
+   "jiuli",
+   "gangrou"
+  ],
+  "64": [
+   "jixionghuilin",
+   "youfu",
+   "dezhong",
+   "zhenci",
+   "liyouyouwang",
+   "zhengji"
+  ],
+  "65": [
+   "jixionghuilin",
+   "gangrou"
+  ],
+  "66": [
+   "jixionghuilin",
+   "yao",
+   "gangrou",
+   "guanxiang"
+  ],
+  "67": [
+   "jixionghuilin",
+   "jiuli"
+  ],
+  "68": [
+   "tianwen"
+  ],
+  "70": [
+   "biantong"
+  ],
+  "72": [
+   "jixionghuilin",
+   "biantong",
+   "jiuli"
+  ],
+  "75": [
+   "jixionghuilin",
+   "biantong",
+   "tiandao",
+   "yao"
+  ],
+  "76": [
+   "biantong",
+   "jixionghuilin"
+  ],
+  "77": [
+   "jixionghuilin",
+   "biantong",
+   "gangrou"
+  ],
+  "78": [
+   "guanxiang"
+  ],
+  "79": [
+   "jixionghuilin"
+  ],
+  "80": [
+   "jixionghuilin",
+   "jiuli",
+   "zhenci"
+  ],
+  "81": [
+   "gangrou"
+  ],
+  "83": [
+   "jixionghuilin",
+   "yao",
+   "gangrou"
+  ],
+  "84": [
+   "jixionghuilin",
+   "tiandao",
+   "jiuli"
+  ],
+  "85": [
+   "jixionghuilin",
+   "gangrou"
+  ],
+  "86": [
+   "gangrou"
+  ],
+  "87": [
+   "tiandao"
+  ],
+  "98": [
+   "daoqiong"
+  ],
+  "99": [
+   "yangzheng",
+   "junzidaozhang"
+  ]
  }
 }

@@ -1,6 +1,7 @@
 // 组包构建里的两个机算派生(scripts/desk/build-base.mjs):命例四柱 / 章首前置条
 import { describe, it, expect } from 'vitest'
-import { derivePillars, deriveNeeds, depths } from './build-base.mjs'
+import { derivePillars, deriveNeeds, depths, resolveBases, isConceptGroup } from './build-base.mjs'
+import { checkBase } from './check-desk-base.mjs'
 
 const book = (...segs) => ({ chapters: [{ no: 1, segs: segs.map((o) => ({ o })) }] })
 
@@ -37,5 +38,61 @@ describe('deriveNeeds / depths', () => {
     const b = { chapters: [{ no: 3, segs: [{ o: '伤官见官，月令月令，日主弱，伤' }, { o: '十神' }] }, { no: 4, segs: [{ o: '无' }] }] }
     expect(deriveNeeds(b, C)).toEqual({ 3: ['yue', 'shishen', 'rizhu', 'shangguan'], 4: [] })
     expect(deriveNeeds(b, C, 2)[3]).toEqual(['yue', 'shishen'])
+  })
+})
+
+// 一书多组:概念组优先,典故被带进概念组,典故组的 books 去掉它,id 加来源组前缀
+describe('resolveBases · 一书多组', () => {
+  const BOOKS = { jin: { chapters: [{ no: 1, segs: [{ o: '天理人欲' }, { o: '格物致知' }] }] }, xun: { chapters: [{ no: 1, segs: [{ o: '学不可以已' }] }] } }
+  const books = (i) => BOOKS[i] ?? null
+  const allu = (uses) => ({ name: '典', from: '《某》', story: ['故事'], uses })
+  const mk = () => ({
+    lixue: { group: 'lixue', v: 1, books: ['jin'], concepts: { tianli: { name: '天理', tier: 'concept', brief: '一', rules: [{ note: '见', at: { book: 'jin', ch: 1, seg: 0, k: '天理' } }] } } },
+    ru: { group: 'ru', v: 1, books: ['jin', 'xun'], allusions: {
+      a1: allu([{ book: 'jin', ch: 1, seg: 1, k: '格物' }, { book: 'xun', ch: 1, seg: 0 }]),
+      a2: allu([{ book: 'xun', ch: 1, seg: 0 }]),
+    } },
+  })
+  it('概念组优先:典故组 books 去掉已归概念组的书,典故组真源不被改', () => {
+    const src = mk(), before = JSON.stringify(src)
+    const { packs, owner } = resolveBases(src)
+    expect(owner.get('jin')).toBe('lixue')
+    expect(packs.ru.books).toEqual(['xun'])
+    expect(packs.lixue.books).toEqual(['jin'])
+    expect(packs.ru.allusions.a1.uses).toHaveLength(2)      // uses 留着
+    expect(JSON.stringify(src)).toBe(before)
+  })
+  it('用处落在概念组的书上的典故整条并进概念组,id 加来源组前缀;没用到的不带', () => {
+    const { packs, merged } = resolveBases(mk())
+    expect(Object.keys(packs.lixue.allusions)).toEqual(['ru-a1'])
+    expect(packs.lixue.allusions['ru-a1'].uses).toHaveLength(2)
+    expect(packs.lixue.allusions['ru-a1'].story).toEqual(['故事'])
+    expect(merged).toEqual({ lixue: ['ru-a1'] })
+    expect(isConceptGroup(packs.ru)).toBe(false)
+  })
+  it('典故组的书全归了概念组:仍出包,books 为空', () => {
+    const src = mk(); src.ru.books = ['jin']
+    expect(resolveBases(src).packs.ru.books).toEqual([])
+  })
+  it('id 与概念组自己的典故不撞(前缀);撞了抛错;两个概念组争一本书抛错', () => {
+    const src = mk(); src.lixue.allusions = { 'ru-a1': allu([]) }
+    expect(() => resolveBases(src)).toThrow(/相撞/)
+    const s2 = mk(); s2.xin = { ...s2.lixue, group: 'xin' }
+    expect(() => resolveBases(s2)).toThrow(/归属不唯一/)
+  })
+  it('并进来的典故过同一道闸:落点与 k 回查,前缀 id 才合法', () => {
+    const src = mk()
+    const { packs, merged } = resolveBases(src)
+    const opts = { books, daodu: '', mergedAllusions: new Set(merged.lixue) }
+    expect(checkBase(packs.lixue, opts).errors).toEqual([])
+    expect(checkBase(packs.lixue, { books, daodu: '' }).errors.join()).toMatch(/id「ru-a1」须是小写字母加数字/)
+    src.ru.allusions.a1.uses[0].k = '不在原文'
+    const r = resolveBases(src)
+    expect(checkBase(r.packs.lixue, { ...opts, mergedAllusions: new Set(r.merged.lixue) }).errors.join()).toMatch(/k 不是该段原文的子串/)
+    // 空 books 的典故组:显式允许才过
+    const s3 = mk(); s3.ru.books = ['jin']
+    const ru = resolveBases(s3).packs.ru
+    expect(checkBase(ru, { books, daodu: '' }).errors.join()).toMatch(/非空数组/)
+    expect(checkBase(ru, { books, daodu: '', allowEmptyBooks: true }).errors).toEqual([])
   })
 })

@@ -17,6 +17,7 @@ import fs from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadSources, resolveBases, isConceptGroup } from './build-base.mjs'
 import { checkStudy, collectBackrefs, loadBookPack, makeBookGetter, TOP_KEYS, STUDY_CACHE, BASE_CACHE, BASE_AUTHORED, MACHINE_KEYS } from './check-desk-study.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -217,10 +218,18 @@ function assemble(id) {
 // —— 组包接线 ——
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const jsonNames = (dir, re) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => re.test(f)).map((f) => f.replace(re, '')).sort() : [])
-// 书 id → 组:真源的 books 优先,产物(无真源的组)其次
+// 书 id → 组:按构建层面的解析(resolveBases:有概念组的书归概念组、典故组的 books 已去掉这些书);无真源的组看产物。
+// 一书出现在两个组里 = 报错退出,不静默取一个。
+const SOURCES = loadSources()
+let RESOLVED
+try { RESOLVED = resolveBases(SOURCES) } catch (e) { console.error('✗ ' + e.message); process.exit(1) }
 const BOOK_GROUP = new Map()
-for (const g of jsonNames(BASE_CACHE, /\.base\.json$/)) for (const b of readJson(path.join(BASE_CACHE, `${g}.base.json`)).books || []) BOOK_GROUP.set(b, g)
-for (const g of jsonNames(BASE_AUTHORED, /\.json$/)) for (const b of readJson(path.join(BASE_AUTHORED, `${g}.json`)).books || []) BOOK_GROUP.set(b, g)
+const claim = (b, g) => {
+  if (BOOK_GROUP.has(b) && BOOK_GROUP.get(b) !== g) { console.error(`✗ 书「${b}」同时属于组包「${BOOK_GROUP.get(b)}」与「${g}」(一书只能指一个组,见 docs/desk-reading-spec.md §6.4b)`); process.exit(1) }
+  BOOK_GROUP.set(b, g)
+}
+for (const [g, p] of Object.entries(RESOLVED.packs)) for (const b of p.books || []) claim(b, g)
+for (const g of jsonNames(BASE_CACHE, /\.base\.json$/)) if (!SOURCES[g]) for (const b of readJson(path.join(BASE_CACHE, `${g}.base.json`)).books || []) claim(b, g)
 
 // 先决条件:这些书所在的组,产物缺 / 旧了就先跑 build-base
 function ensureBase(bookIds) {
@@ -228,8 +237,10 @@ function ensureBase(bookIds) {
   for (const g of groups) {
     const src = path.join(BASE_AUTHORED, `${g}.json`)
     const out = path.join(BASE_CACHE, `${g}.base.json`)
-    const books = readJson(src).books || []
-    const stale = !fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(src).mtimeMs || books.some((b) => !fs.existsSync(path.join(BASE_CACHE, `${b}.needs.json`)))
+    const books = RESOLVED.packs[g]?.books || []
+    // 概念组的组包还吃别的组(典故组)的真源,任一真源比产物新都要重建
+    const newest = Math.max(...Object.keys(SOURCES).map((x) => fs.statSync(path.join(BASE_AUTHORED, `${x}.json`)).mtimeMs))
+    const stale = !fs.existsSync(out) || fs.statSync(out).mtimeMs < (SOURCES[g] && RESOLVED.packs[g] !== SOURCES[g] ? newest : fs.statSync(src).mtimeMs) || books.some((b) => !fs.existsSync(path.join(BASE_CACHE, `${b}.needs.json`)) && isConceptGroup(SOURCES[g]))
     if (!stale) continue
     console.log(`· 组包「${g}」的产物缺或比真源旧,先跑 build-base.mjs ${g}`)
     try { execFileSync(process.execPath, [path.join(ROOT, 'scripts/desk/build-base.mjs'), g], { stdio: 'inherit' }) } catch { console.error(`✗ build-base ${g} 没过,先把组包真源修好`); process.exit(1) }
@@ -243,7 +254,7 @@ function attachBase(out) {
   const rd = (f) => (fs.existsSync(path.join(BASE_CACHE, f)) ? readJson(path.join(BASE_CACHE, f)) : null)
   const needs = Object.fromEntries(Object.entries(rd(`${out.book}.needs.json`)?.chapters || {}).filter(([, a]) => a.length))
   const pillars = rd(`${out.book}.pillars.json`)?.items || []
-  if (!Object.keys(needs).length && !pillars.length) return out
+  // 没有前置条、没有四柱的书也要挂上组包(只有典故的组:古文、诗词曲、儒、法、纵横——不挂的话 App 里这本书的典故永远出不来)
   return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}) }
 }
 // 属于组包、没有人写真源的书:只含机算键的读法包;全空返回 null
