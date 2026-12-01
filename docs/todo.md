@@ -117,6 +117,12 @@
    - **12-01 09:00 现场(接上条;上条里「理学在跑、内丹待起、K10 未提交」都已办完)**:
    - **12-01 16:00 现场(owner「继续呀」)**:
    - **12-01 17:00**:✅ 七组小史 + 命理十课已入库(提交见 git log「七组『这门学问的来路』小史」)。主会话**只通读了命理那一组**(很好:年 → 日的主位转移、层累、民国重编、不背书);**其余六组(中医、佛、周易、心学、理学、内丹)的小史还要主会话各通读一遍**——事实对照表拷在 `docs/review/desk-base-history-facts.md`(未入库);代理列的站内材料五处出入(子平真诠篇数、嘉靖六年出征月份、三命通会字数、欧阳修疑十翼、近思录导读一句两版)正文都绕开了,留给以后订正站内导读。引文只取导读自己写的句子(App 给引文标「本站导读」),这一条闸分不出、靠人审。
+   - **12-01 18:00 现场(接着做的人先读这一条)**:
+     - ✅ 七组典故入库(提交「七组典故入库」):古文 362、唐诗 91、宋词 139、元曲 92、儒 706、法 60、纵横 12。指着材料说话的 167 张由三个 Sonnet 代理逐张改写(改前稿在各组 `cards/out-before-fix/`);弯引号已统一成直角。
+     - **未提交、等全套测试结果**:带读界面 + 来路页题图 + 观书封面进导出(代理已交回;`apps/desk` 下 `CourseViews.swift` 等、`scripts/desk/base-art.mjs`、`build-desk-packs.mjs`、`check-desk-packs.mjs`、`gen-art-guanshu.mjs`、`books-to-deskbook.mjs`、`deskbook-schema/book.json`、`deskbook-core.mjs`、`public/desk/standard/*`、`skills/deskbook/*`)。测试任务 id `bw2i6mun7`(输出在会话 tasks 目录);过了就 `git add` 这些并提交。`.gitignore` 已加 `public/desk/v1/*.jpg`。
+     - **必须先解决的一处结构问题**:**近思录同时属于两个组包**——`lixue`(概念卡 115)与 `ru`(典故 706,其中很多用处在近思录)。读法包的 `base` 只能指一个组。做法(主会话定):`build-base` 构建 `lixue` 时,把 `ru` 真源里「用处落在 lixue 各书」的典故连同其全部用处拷进 `lixue.base.json` 的 `allusions`;`ru` 组包的 `books` 去掉近思录(书 → 组的对应以此为准);闸与 `build-study` 相应处理,补测试。同理检查别的批次有没有一书两组(`BATCHES` 里 `ru` 与 `lixue`、`dao` 与别组)。
+     - 然后:① 主会话通读其余六组小史(对照 `docs/review/desk-base-history-facts.md`);② 三处零头(兵组典故表、周易「爻位」、中医「荥穴」)——Codex 15:30 起被 429 限流,晚些再试或改由 Claude 写;③ 全量 `build-base`(14 组)→ `build-study.mjs` → `build-desk-packs.mjs` → `check-desk-packs.mjs`(周易是内置书:它的读法包会多 `base / needs`,内置读法包文件会变,属预期);④ `npm test`、`npm run check-data`、`npm run check-links`、`xcodebuild test`;⑤ 题图偏大(每张 450–590 KB),可在 `base-art.mjs` 里把质量降到 70 左右;⑥ 观书 153 本封面换了,发布时 `books-to-deskbook.mjs` 不带 `--no-ledger` 写台账;⑦ 把发包清单给 owner 看一眼 → 发新包(07:20 那条的步骤;已获放行)。
+     - 额度:Claude 周额度约 28%(红线 50%);Codex 约 83%(留 5%,且当前被限流)。
      - 典故卡重写被 Codex 429 限流挡下(15:30 起草 12 张全败,原卡都在);16:15 排了十五分钟后并发 3 重试(`scratchpad/codex-story-fix2.sh`,日志同 `codex-story-fix.log`)。再不行改由 Claude 重写这 163 张(挑出文件名:各组 `cards/out/*.json` 里含「详注」「注里说」「注中说」的)。
      - 在跑:Opus 代理「带读界面 + 来路页题图 + 观书封面进导出」(回来后:看 `scratchpad/rel-*.png`、`xcodegen` → 全套测试 → 提交 `apps/desk` 与它改的脚本)。
      - Codex 07:59 把 `codex-week2d.sh` 的活跑完(当时 83%):七组典故卡 875 张起草 + 核查齐(古文 230、唐诗 72、宋词 129、元曲 81、儒 298、法 52、纵横 13)。**三处零头没出来**:兵组典故表(`scripts/.desk-concepts/bing/table.json` 不存在)、周易「爻位」、中医「荥穴」——要查原因(看各自 `codex-*-failed.json`)。
