@@ -590,9 +590,10 @@
              "story": ["出处不在书桌里的才写:故事两三段(每段 ≤ 160 字)"], "uses": [ {"book": "tangshi300", "ch": 1, "seg": 5, "k": "…"} ] }
   },
   "history": [ { "title": "从年月日到四柱", "body": ["…"], "quotes": ["站内导读原话"] } ],   // 小史、小传
-  "course":  [ { "title": "第一课 干支", "steps": [ {"concept": "tiangan"}, {"at": {"book": "yuanhai", "ch": 1, "seg": 0}} ] } ]
+  "course":  [ { "title": "第一课 干支", "note": "这一课要弄明白什么(可省,≤ 40 字)", "steps": [ {"concept": "tiangan"}, {"at": {"book": "yuanhai", "ch": 1, "seg": 0}} ] } ]
 }
 ```
+- `history` 每节只许 `title`(≤ 20 字)/ `body`(1–5 段,每段 ≤ 160)/ `quotes`(1–3 句,站内导读 · 家级导读 · 人物志的原句子串;周易没有 `sources`,闸另取 `src/data/yijing/daodu/zhouyi.json`);`course` 每课只许 `title`(≤ 20)/ `note`(可省,≤ 40,一句话说这一课要弄明白什么,过粗筛词表)/ `steps`(1–12 步,每步恰为 `{concept}` 或 `{at}`,不带别的键)。
 - 落点一律带 `book`(组包不属于某一本)。闸:落点与 `k` 回查;`needs` 指得到、无环;`aliases` 不与别的概念的名字或别称撞;`origin.quotes / history.quotes` 是站内导读、人物志的子串;`calc` 过引擎;我方文字不许有断语词(命理)、功效用法词(中医)、工法词(内丹)——粗筛,终审靠人。
 - 各书的 `pillars`(四柱落点)、`needs`(每章的前置条)由脚本从组包与原文机算,进各书自己的读法包。
 - **接线**:`build-base.mjs` 出 `scripts/.cache/desk-base/<组>.base.json` 与各书的 `needs / pillars` 产物;`build-study.mjs` 把它们并进读法包的 `base / needs / pillars` 三个根键(格式见 §1 末;属组包而无人写真源的书出只含这三键的读法包,例 `{"book":"sanming","v":1,"base":"mingli","needs":{"1":["yinyang","wuxing"]},"pillars":[{"ch":8,"seg":0,"at":339,"raw":"甲子乙丑、甲午乙未","pillars":["甲子","乙丑","甲午","乙未"],"kind":"generic"}]}`)。`build-desk-packs.mjs` 把组包按内容哈希拷成 `<组>.base.<哈希>.json`,清单里该组每本书的条目带 `base: {"group":"mingli","file":"mingli.base.<哈希>.json","bytes":N}`(同组各书指向同一个文件;`DESK_STUDY=0` 时不带);`check-desk-packs` 核文件在、哈希与文件名一致、字节数对、同组同文件、读法包的 `base` 键与清单一致。

@@ -18,6 +18,8 @@ enum StudyRoute: Hashable, Identifiable {
     /// 出典层(组包 allusions,规格 §6.7,见 AllusionViews.swift):allusion 一张典故卡(here:从哪一处注点进来的,「用到它的地方」标「这里」)·
     /// allusions 这本书用到的典故(可筛)。
     case allusion(String, here: StudyPack.Loc? = nil), allusions
+    /// 带读(组包 course,规格 §6.2 末尾,见 CourseViews.swift):course 课表 · lesson 一课(组包 course 的下标)。
+    case course, lesson(Int)
     /// 一张带小表的概念卡,小表带着初值、一打开滚到表(命例盘「在十神表里看」、调试开关 DESK_WIDGET;见 MingliWidgets.swift)。
     case conceptAt(String, WidgetSeed)
     /// 命例盘(规格 §6.3 第 2 条,见 PillarViews.swift):读法包 pillars 的第几处(全书下标);book:那处在别的书里(从概念卡「排成盘」过去),本书 nil。
@@ -28,6 +30,8 @@ enum StudyRoute: Hashable, Identifiable {
         case .note(let n, let at): return "n:" + n.id + (at.map { ":\($0.ch):\($0.seg ?? -1)" } ?? "")
         case .allusion(let a, let h): return "a:" + a + (h.map { ":\($0.ch):\($0.seg ?? -1)" } ?? "")
         case .allusions: return "as"
+        case .course: return "cs"
+        case .lesson(let i): return "l:\(i)"
         case .concept(let c): return "o:" + c
         case .conceptAt(let c, let w): return "o:" + c + ":" + (w.pick ?? "") + ":" + (w.other ?? "") + ":" + (w.rule.map(String.init) ?? "")
         case .concepts: return "os"
@@ -171,7 +175,8 @@ struct StudyBrowser: View {
     init(book: BookInfo, pack: BookPack?, start: StudyRoute, accent: Color, startDetent: PresentationDetent = .large,
          here: StudyPack.Loc? = nil, hereOff: Int = 0, litHere: Set<Int> = [], onJump: @escaping (StudyPack.Loc, ReaderModel.Trail?) -> Void) {
         self.book = book; self.pack = pack; self.accent = accent; self.here = here; self.hereOff = hereOff; self.litHere = litHere; self.onJump = onJump
-        _stack = State(initialValue: [start])
+        // 直接开在某一课(调试开关 DESK_COURSE):底下垫一层课表,「‹」退回课表
+        if case .lesson = start { _stack = State(initialValue: [.course, start]) } else { _stack = State(initialValue: [start]) }
         // iPad 的表单半档太矮:「这一篇怎么走」与摊开表一打开就给整张
         let skel: Bool = { switch start { case .skeleton, .spread, .dissect: return true; default: return false } }()
         // 卦画表单上下两半(六爻、相连的卦)要一起看:一打开就给整张
@@ -195,6 +200,11 @@ struct StudyBrowser: View {
             stack.append(r)
         }
     }
+    /// 换掉最上面一层(「下一课」:退回仍是课表,不叠成一长串)。
+    private func replaceTop(_ r: StudyRoute) {
+        guard r != top else { return }
+        stack[stack.count - 1] = r
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -203,17 +213,18 @@ struct StudyBrowser: View {
                     Button { withAnimation(.easeOut(duration: 0.2)) { _ = stack.popLast() } } label: {
                         Label(backTitle, systemImage: "chevron.left").font(.system(size: 15, weight: .semibold)).foregroundStyle(accent)
                             .lineLimit(1)
+                            .frame(minHeight: 44).contentShape(Rectangle())      // 点按区够 44 高(读屏审计要求);上下的留白相应收掉
                     }
                     .accessibilityLabel("返回:" + backTitle)
                     Spacer()
                 }
-                .padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 2)
+                .padding(.horizontal, 20).padding(.top, 5).padding(.bottom, -11)
             }
             if let r = conceptRoute(top) {
                 r
             } else if let study {
                 switch top {
-                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions: EmptyView()
+                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson: EmptyView()
                 case .card(let c):
                     StudyCardPage(ref: c, study: study, accent: accent, measured: $measured, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
                                   openSet: { push(.set($0)) })
@@ -289,6 +300,14 @@ struct StudyBrowser: View {
         case .history:
             guard let base else { return AnyView(EmptyView()) }
             return AnyView(BaseHistoryPage(base: base, accent: accent))
+        case .course:
+            guard let base else { return AnyView(EmptyView()) }
+            return AnyView(CourseListPage(base: base, accent: accent, open: { push(.lesson($0)) }))
+        case .lesson(let i):
+            guard let base else { return AnyView(EmptyView()) }
+            return AnyView(CourseLessonPage(book: book, pack: pack, base: base, lesson: i, accent: accent,
+                                            openConcept: { push(.concept($0)) }, jump: jumpTo,
+                                            next: { n in withAnimation(.easeOut(duration: 0.2)) { replaceTop(.lesson(n)) } }))
         case .pillar(let i, let b):
             // 命例盘不要求组包(没有组包只是「看这张卡」不出);读法包在别的书里的,那本书的内容包须在本机
             // 十神表:本书组包里带十神小表的那张卡(没有就不给「在十神表里看」)
@@ -308,12 +327,14 @@ struct StudyBrowser: View {
         case .allusions: return "典故"
         case .concepts: return "全部概念"
         case .history: return "这门学问的来路"
+        case .course: return CourseText.title(BaseStore.shared.pack(for: book.id)?.course.count ?? 10)
+        case .lesson(let i): return BaseStore.shared.pack(for: book.id)?.course[safe: i]?.title ?? "这一课"
         case .pillar: return "命例盘"
         default: break
         }
         guard let study else { return "返回" }
         switch stack[stack.count - 2] {
-        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions: return "返回"
+        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson: return "返回"
         case .card(let c): return study.card(c.key)?.name ?? "说明"
         case .set(let k): return study.set(k)?.name ?? "汇读"
         case .index(let k): return study.index(k)?.title ?? "目录"

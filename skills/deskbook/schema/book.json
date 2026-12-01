@@ -58,6 +58,7 @@
       }
     },
     "cover": { "$ref": "#/$defs/image", "description": "建议竖版 2:3(偏差超 5% 校验器提示),不带文字" },
+    "coverStyle": { "const": "print", "description": "封面的排法(可选,只许 \"print\"):print = 整图满版、书名排在图上方(观书的套色木刻);不写 = 图在上、书名在下的默认排法。须同时有 cover(校验器核)" },
     "banner": { "$ref": "#/$defs/image", "description": "建议横版 3:2(偏差超 5% 校验器提示),不带文字" },
     "parts": {
       "type": "array",

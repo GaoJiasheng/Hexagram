@@ -67,3 +67,41 @@ describe('清单 base 条目', () => {
     expect(run().join('\n')).toMatch(/读法包里没有 base 键/)
   })
 })
+
+// 组包条目上的来路题图(base.art)与组 → 图的对应(scripts/desk/base-art.mjs)
+import { checkBaseArt } from './check-desk-packs.mjs'
+import { artKeyFor, GROUP_ART, ART_KEYS, pickedSources } from './base-art.mjs'
+describe('来路页题图', () => {
+  it('组 → 图:心学借理学、周易内丹共用、只有典故的组用 diangu、别的组没有', () => {
+    expect(artKeyFor('mingli')).toBe('mingli')
+    expect(artKeyFor('xin')).toBe('lixue')
+    expect(artKeyFor('yijing')).toBe('yidan')
+    expect(artKeyFor('dao')).toBe('yidan')
+    expect(artKeyFor('guwen', { allusions: { a1: {} }, concepts: {} })).toBe('diangu')
+    expect(artKeyFor('guwen', { concepts: {} })).toBeNull()
+    expect(artKeyFor('ru', { allusions: { a1: {} }, concepts: { c: {} } })).toBeNull()
+    for (const v of Object.values(GROUP_ART)) expect(ART_KEYS).toContain(v)
+  })
+  it('六张都选了图', () => {
+    expect(Object.keys(pickedSources()).sort()).toEqual([...ART_KEYS].sort())
+  })
+  function mk(group = 'mingli', key = 'mingli') {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'desk-baseart-'))
+    const buf = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3])
+    const file = `base-art.${key}.${crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10)}.jpg`
+    fs.writeFileSync(path.join(dir, file), buf)
+    return { dir, e: { group, file: 'x', art: { file, bytes: buf.length } } }
+  }
+  it('齐全的过', () => { const { dir, e } = mk(); expect(checkBaseArt('fake', e, { concepts: {} }, dir)).toEqual([]) })
+  it('缺文件 / 字节 / 哈希 / 形态 / 不是 JPEG / 图与组对不上都报', () => {
+    const { dir, e } = mk()
+    expect(checkBaseArt('fake', { ...e, art: { ...e.art, file: 'base-art.mingli.0000000000.jpg' } }, {}, dir).join()).toMatch(/缺来路题图/)
+    expect(checkBaseArt('fake', { ...e, art: { ...e.art, bytes: 1 } }, {}, dir).join()).toMatch(/字节数/)
+    expect(checkBaseArt('fake', { ...e, group: 'fo' }, {}, dir).join()).toMatch(/该用的题图是「fo」/)
+    fs.writeFileSync(path.join(dir, 'base-art.mingli.bad.jpg'), 'x')
+    expect(checkBaseArt('fake', { ...e, art: { file: 'base-art.mingli.bad.jpg', bytes: 1 } }, {}, dir).join()).toMatch(/形态不对.*|不是 JPEG/)
+    fs.appendFileSync(path.join(dir, e.art.file), 'z')
+    expect(checkBaseArt('fake', { ...e, art: { ...e.art, bytes: e.art.bytes + 1 } }, {}, dir).join()).toMatch(/哈希/)
+    expect(checkBaseArt('fake', { group: 'mingli', art: {} }, {}, dir).join()).toMatch(/缺 file/)
+  })
+})

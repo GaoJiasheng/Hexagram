@@ -22,6 +22,8 @@
 //   study?          { file, bytes }:读法包(<id>.study.<哈希>.json),有就发布(DESK_STUDY=0 可关;owner 2026-11-30 定打开);格式见 docs/desk-reading-spec.md §1
 //   base?           { group, file, bytes }:组包(<组>.base.<哈希>.json,概念层,一组书共用一份;同组各书指向同一个文件),只在这本书的读法包里带 base 键时才有
 //                   (DESK_STUDY=0 时与读法包一同不带);格式见 docs/desk-reading-spec.md §6.4b
+//                   base.art?  { file, bytes }:这一组「这门学问的来路」页的题图(base-art.<图>.<哈希>.jpg;组 → 图见 scripts/desk/base-art.mjs,
+//                   导出物 scripts/.cache/desk-art/base-export/<图>.jpg 先由 node scripts/desk/base-art.mjs 出;没有图的组不带)
 //   baihua          { file, bytes, chapters, figs, figsDone, essays?, subs? }:essays = 章级白话篇数、subs = 细粒度白话篇数(有细粒度时才写)
 // 核心包 `{ id, verse?, chapters: [{ no, title, src, kind?, gua?, verse?, segs: [{ o, t?, n?, label?, line?, kind? }], yanyi? }], version }`:
 //   seg.kind 'title'  诗题段(texts.json 设 poemTitles 的书里独立成段的《X》),App 排成章内小标题;原文照旧一字不差
@@ -35,6 +37,7 @@ import { checkStudy } from './desk/check-desk-study.mjs'
 import { figKey, checkFig } from './desk/fig-gate.mjs'
 import { DESK_BOOKS, CATEGORIES, COLLISIONS } from './desk/books.mjs'
 import { subChapter, isSubKey } from './lib/sub-chapter.mjs'
+import { artKeyFor, exportPath as baseArtExport } from './desk/base-art.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(ROOT, 'public/desk/v1')
@@ -283,12 +286,30 @@ function buildBase(group) {
   if (baseEntries.has(group)) return baseEntries.get(group)
   const src = path.join(BASE_CACHE, `${group}.base.json`)
   if (!fs.existsSync(src)) { err(`读法包要用组包「${group}」,但没有 ${path.relative(ROOT, src)}(先跑 node scripts/desk/build-base.mjs ${group})`); return null }
-  const json = JSON.stringify(JSON.parse(fs.readFileSync(src, 'utf8')))
+  const pack = JSON.parse(fs.readFileSync(src, 'utf8'))
+  const json = JSON.stringify(pack)
   const file = `${group}.base.${crypto.createHash('sha1').update(json).digest('hex').slice(0, 10)}.json`
   fs.writeFileSync(path.join(OUT, file), json)
   const e = { group, file, bytes: Buffer.byteLength(json) }
+  const art = buildBaseArt(group, pack)
+  if (art) e.art = art
   baseEntries.set(group, e)
   return e
+}
+// 来路页题图:按内容哈希拷成 base-art.<图>.<哈希>.jpg(几组共用一张图的只写一次);导出物不在就不带、提示一句
+const baseArtFiles = new Map()   // 图 → { file, bytes }
+function buildBaseArt(group, pack) {
+  const key = artKeyFor(group, pack)
+  if (!key) return null
+  if (baseArtFiles.has(key)) return { ...baseArtFiles.get(key) }
+  const src = baseArtExport(key)
+  if (!fs.existsSync(src)) { console.warn(`  组「${group}」的来路题图 ${path.relative(ROOT, src)} 不在(先跑 node scripts/desk/base-art.mjs),清单先不带`); return null }
+  const buf = fs.readFileSync(src)
+  const file = `base-art.${key}.${crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10)}.jpg`
+  fs.writeFileSync(path.join(OUT, file), buf)
+  const a = { file, bytes: buf.length }
+  baseArtFiles.set(key, a)
+  return { ...a }
 }
 function buildStudy(spec, body) {
   if (process.env.DESK_STUDY === '0') return null
@@ -509,7 +530,7 @@ function buildYijing(spec) {
 
 // 只清包文件与清单;art/(gen-art.mjs --export 的产物)保留
 fs.mkdirSync(OUT, { recursive: true })
-for (const f of fs.readdirSync(OUT)) if (f.endsWith('.json')) fs.rmSync(path.join(OUT, f))
+for (const f of fs.readdirSync(OUT)) if (f.endsWith('.json') || /^base-art\..+\.jpg$/.test(f)) fs.rmSync(path.join(OUT, f))
 const ids = new Set()
 for (const b of BOOKS) { if (ids.has(b.id)) err(`书 id「${b.id}」重复`); ids.add(b.id) }
 const books = BOOKS.map((b) => (b.build === 'yijing' ? buildYijing(b) : buildBook(b)))

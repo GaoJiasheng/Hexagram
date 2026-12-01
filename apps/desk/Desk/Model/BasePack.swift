@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 
 // 组包(规格 docs/desk-reading-spec.md §6.4、§6.4b):一组书共用的概念层——底座卡、概念卡,以后还有 history(小史)、
 // allusions(出典)、course(带读)。真源 scripts/authored/desk-base/<组>.json,闸 scripts/desk/check-desk-base.mjs,
@@ -17,6 +18,8 @@ struct BasePack: Decodable {
     var history: [HistoryItem]
     /// 出典层(规格 §6.4b、§6.7):典故 id → 典故。诗词曲、古文、儒法诸组才有;没有的组是空表。
     var allusions: [String: Allusion]
+    /// 带读(规格 §6.2「带读」、§6.4b `course`):入门十课,一课是卡与原文落点交替的一串步。没有的组是空表。
+    var course: [Lesson]
 
     /// 落点(一律带 book;用的时候按正读的书归一成本书 / 跨书)。
     typealias Loc = StudyPack.Loc
@@ -117,6 +120,33 @@ struct BasePack: Decodable {
         }
         private enum K: String, CodingKey { case title, body, quotes }
     }
+    /// 带读的一课:题(「第一课 干支」)、一句交代(可缺)、几步。题空的、一步都解不出的课丢掉。
+    struct Lesson: Decodable, Hashable {
+        var title: String
+        var note: String?
+        var steps: [CourseStep]
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            title = ((try? c.decode(String.self, forKey: .title)) ?? "").trimmingCharacters(in: .whitespaces)
+            note = (try? c.decode(String.self, forKey: .note)).flatMap { $0.isEmpty ? nil : $0 }
+            steps = (try? c.decode([StudyPack.Lenient<CourseStep>].self, forKey: .steps))?.compactMap(\.value) ?? []
+            guard !title.isEmpty, !steps.isEmpty else { throw DecodingError.dataCorrupted(.init(codingPath: d.codingPath, debugDescription: "空的一课")) }
+        }
+        init(title: String, note: String? = nil, steps: [CourseStep]) { self.title = title; self.note = note; self.steps = steps }
+        private enum K: String, CodingKey { case title, note, steps }
+    }
+    /// 一步:一张卡(概念 id)或一处原文(落点,须带 book)。两样都写了的按卡算;都没有的、落点没有 book 的丢掉。
+    enum CourseStep: Decodable, Hashable {
+        case concept(String)
+        case at(Loc)
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            if let id = try? c.decode(String.self, forKey: .concept), !id.isEmpty { self = .concept(id); return }
+            if let l = try? c.decode(Loc.self, forKey: .at), let b = l.book, !b.isEmpty, l.ch >= 1 { self = .at(l); return }
+            throw DecodingError.dataCorrupted(.init(codingPath: d.codingPath, debugDescription: "认不出的一步"))
+        }
+        private enum K: String, CodingKey { case concept, at }
+    }
 
     init(from d: Decoder) throws {
         let c = try d.container(keyedBy: K.self)
@@ -126,15 +156,16 @@ struct BasePack: Decodable {
         concepts = (try? c.decode([String: StudyPack.Lenient<Concept>].self, forKey: .concepts))?.compactMapValues(\.value) ?? [:]
         history = (try? c.decode([StudyPack.Lenient<HistoryItem>].self, forKey: .history))?.compactMap(\.value) ?? []
         allusions = (try? c.decode([String: StudyPack.Lenient<Allusion>].self, forKey: .allusions))?.compactMapValues(\.value) ?? [:]
+        course = (try? c.decode([StudyPack.Lenient<Lesson>].self, forKey: .course))?.compactMap(\.value) ?? []
         index = Self.makeIndex(concepts)
         usesIndex = Self.makeUsesIndex(allusions)
     }
-    init(group: String, concepts: [String: Concept], history: [HistoryItem] = [], allusions: [String: Allusion] = [:]) {
-        self.group = group; v = 1; books = []; self.concepts = concepts; self.history = history; self.allusions = allusions
+    init(group: String, concepts: [String: Concept], history: [HistoryItem] = [], allusions: [String: Allusion] = [:], course: [Lesson] = []) {
+        self.group = group; v = 1; books = []; self.concepts = concepts; self.history = history; self.allusions = allusions; self.course = course
         index = Self.makeIndex(concepts)
         usesIndex = Self.makeUsesIndex(allusions)
     }
-    private enum K: String, CodingKey { case group, v, books, concepts, history, allusions }
+    private enum K: String, CodingKey { case group, v, books, concepts, history, allusions, course }
 
     /// 典故用处的反查:书 → 「章:段」→ (典故 id, 那一处的 k)。见 Allusions.swift 的 allusions(book:ch:seg:k:)。
     private(set) var usesIndex: [String: [String: [(id: String, k: String)]]] = [:]
@@ -218,13 +249,20 @@ struct BaseInfo: Codable, Hashable {
     var group: String
     var file: String
     var bytes: Int?
+    /// 「这门学问的来路」页顶的题图(base-art.<键>.<哈希>.jpg);没有图的组不带。写坏了当没有。
+    var art: Art?
+    struct Art: Codable, Hashable {
+        var file: String
+        var bytes: Int?
+    }
     init(from d: Decoder) throws {
         let c = try? d.container(keyedBy: K.self)
         group = (try? c?.decode(String.self, forKey: .group)) ?? ""
         file = (try? c?.decode(String.self, forKey: .file)) ?? ""
         bytes = try? c?.decode(Int.self, forKey: .bytes)
+        art = (try? c?.decode(Art.self, forKey: .art)).flatMap { $0.file.isEmpty ? nil : $0 }
     }
-    private enum K: String, CodingKey { case group, file, bytes }
+    private enum K: String, CodingKey { case group, file, bytes, art }
 }
 
 // MARK: 载入
@@ -289,8 +327,13 @@ final class BaseStore {
         return p
     }
 
-    /// 清单上这本书挂着组包、本机没有(或文件名变了)就下载。下不到不碍读书,下次再试。
+    /// 清单上这本书挂着组包、本机没有(或文件名变了)就下载;组包带题图的,题图随后一起下。下不到不碍读书,下次再试。
     func ensure(_ b: BookInfo) async {
+        await ensurePack(b)
+        await ensureArt(b)
+    }
+
+    private func ensurePack(_ b: BookInfo) async {
         guard !b.isDeskbook, let info = b.base, !info.group.isEmpty, !info.file.isEmpty,
               !loading.contains(info.group), !failed.contains(info.file) else { return }
         let g = info.group
@@ -303,6 +346,100 @@ final class BaseStore {
         UserDefaults.standard.set(info.file, forKey: "desk.base.\(g)")
         cache[g] = p
         version += 1
+    }
+
+    // MARK: 来路页题图
+
+    @ObservationIgnored private var artCache: [String: UIImage] = [:]
+    private static func localArt(_ g: String) -> URL { dir.appendingPathComponent("base-art.\(g).jpg") }
+    private static func localArtName(_ g: String) -> String? { UserDefaults.standard.string(forKey: "desk.base.art.\(g)") }
+
+    /// 这一组「来路」页的题图;没下到(或这一组没有图)nil,页上不占位。
+    func art(_ group: String) -> UIImage? {
+        _ = version
+        if let i = artCache[group] { return i }
+        var url = Self.localArt(group)
+        #if DEBUG
+        // 调试顶替:DESK_BASE_ART=<组>=<本机图片路径>;<组>=<路径>
+        if let v = ProcessInfo.processInfo.environment["DESK_BASE_ART"], let f = Self.debugPath(v, group) { url = URL(fileURLWithPath: f) }
+        #endif
+        guard FileManager.default.fileExists(atPath: url.path), let img = Downsample.image(url, maxPixel: 1600) else { return nil }
+        artCache[group] = img
+        return img
+    }
+
+    /// 清单上这一组带题图、本机没有(或文件名变了)就下载,存在组包旁边。
+    private func ensureArt(_ b: BookInfo) async {
+        guard !b.isDeskbook, let info = b.base, !info.group.isEmpty, let a = info.art,
+              !loading.contains("art:" + info.group), !failed.contains(a.file) else { return }
+        let g = info.group
+        if Self.localArtName(g) == a.file, FileManager.default.fileExists(atPath: Self.localArt(g).path) { return }
+        loading.insert("art:" + g)
+        defer { loading.remove("art:" + g) }
+        guard let (data, resp) = try? await Library.session.data(from: Library.base.appendingPathComponent(a.file)),
+              (resp as? HTTPURLResponse)?.statusCode == 200, UIImage(data: data) != nil else { failed.insert(a.file); return }
+        do { try data.write(to: Self.localArt(g), options: .atomic) } catch { return }
+        UserDefaults.standard.set(a.file, forKey: "desk.base.art.\(g)")
+        artCache[g] = nil
+        version += 1
+    }
+}
+
+// MARK: 带读的进度
+
+/// 带读看过哪几步(本机;键 desk.course.<组>,值是逗号连起来的「课下标.步下标」,下标都是组包里的原下标)。
+/// 概念步「看过」与 ConceptSeen 互通:那张卡在别处打开过也算(见 BasePack.isStepSeen)。
+enum CourseProgress {
+    static func key(_ group: String) -> String { "desk.course.\(group)" }
+    static func token(_ lesson: Int, _ step: Int) -> String { "\(lesson).\(step)" }
+    static func parse(_ raw: String) -> Set<String> {
+        Set(raw.split(separator: ",").map(String.init).filter { t in
+            let p = t.split(separator: ".")
+            return p.count == 2 && p.allSatisfy { Int($0) != nil }
+        })
+    }
+    static func all(_ group: String) -> Set<String> { parse(UserDefaults.standard.string(forKey: key(group)) ?? "") }
+    static func mark(_ group: String, _ lesson: Int, _ step: Int) {
+        var s = all(group)
+        guard s.insert(token(lesson, step)).inserted else { return }
+        UserDefaults.standard.set(s.sorted().joined(separator: ","), forKey: key(group))
+    }
+}
+
+extension BasePack {
+    /// 一课里出得来的步:(组包里的原下标, 步)。概念指不到的丢掉;落点由 ok 判(那本书不在书目里、章段越界的丢掉)。
+    func courseSteps(_ lesson: Int, at ok: (Loc) -> Bool) -> [(index: Int, step: CourseStep)] {
+        guard course.indices.contains(lesson) else { return [] }
+        return course[lesson].steps.enumerated().compactMap { i, s in
+            switch s {
+            case .concept(let id): return concepts[id] == nil ? nil : (i, s)
+            case .at(let l): return ok(l) ? (i, s) : nil
+            }
+        }
+    }
+
+    /// 这一步看过没有:记过「课.步」的,或是一张在别处打开过的卡。
+    func isStepSeen(_ lesson: Int, _ index: Int, _ step: CourseStep, marks: Set<String>, concepts seen: Set<String>) -> Bool {
+        if marks.contains(CourseProgress.token(lesson, index)) { return true }
+        if case .concept(let id) = step { return seen.contains(id) }
+        return false
+    }
+
+    /// 课表:每一课出得来几步、看过几步。一步都出不来的课不列。
+    func courseStatus(marks: Set<String>, concepts seen: Set<String>, at ok: (Loc) -> Bool) -> [(lesson: Int, seen: Int, total: Int)] {
+        course.indices.compactMap { i in
+            let ss = courseSteps(i, at: ok)
+            guard !ss.isEmpty else { return nil }
+            return (i, ss.filter { isStepSeen(i, $0.index, $0.step, marks: marks, concepts: seen) }.count, ss.count)
+        }
+    }
+
+    /// 书首页那一行的小字:一步没看过「共 N 课」· 看了一些「学到第 N 课」(第一个没看完的课)· 全看完「N 课都看过了」。
+    static func courseLine(_ status: [(lesson: Int, seen: Int, total: Int)]) -> String {
+        let n = Numerals.chinese(status.count)
+        if status.allSatisfy({ $0.seen == 0 }) { return "共\(n)课" }
+        guard let cur = status.first(where: { $0.seen < $0.total }) else { return "\(n)课都看过了" }
+        return "学到第\(Numerals.chinese(cur.lesson + 1))课"
     }
 }
 

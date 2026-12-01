@@ -471,31 +471,56 @@ struct ConceptListPage: View {
 
 // MARK: 这门学问的来路
 
-/// 组包的 history:各节题、几段、站内导读的引文。
+/// 组包的 history:页顶一张题图(组包带图、且已下到本机才有;没有不占位)、各节题、几段、站内导读的引文。
+/// 题图宽度撑满表单、高约为宽的 5/12,底部向纸色淡出,标题压在图下方;深色外观下图调淡(同白话题头),不刺眼。
 struct BaseHistoryPage: View {
     let base: BasePack
     let accent: Color
+    @Environment(\.colorScheme) private var scheme
     var body: some View {
+        let art = BaseStore.shared.art(base.group)
         ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("来路").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
-                    Text("这门学问的来路").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
-                }
-                ForEach(Array(base.history.enumerated()), id: \.offset) { _, h in
-                    VStack(alignment: .leading, spacing: 10) {
-                        if !h.title.isEmpty { Text(h.title).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader) }
-                        ForEach(h.body, id: \.self) { p in
-                            Text(p).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+            VStack(spacing: 0) {
+                if let art { header(art) }
+                VStack(alignment: .leading, spacing: 22) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("来路").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        Text("这门学问的来路").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                    }
+                    ForEach(Array(base.history.enumerated()), id: \.offset) { _, h in
+                        VStack(alignment: .leading, spacing: 10) {
+                            if !h.title.isEmpty { Text(h.title).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader) }
+                            ForEach(h.body, id: \.self) { p in
+                                Text(p).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                            }
+                            ForEach(h.quotes, id: \.self) { DaoduQuote(quote: $0, tint: accent) }
                         }
-                        ForEach(h.quotes, id: \.self) { DaoduQuote(quote: $0, tint: accent) }
                     }
                 }
+                .frame(maxWidth: 640, alignment: .leading)
+                .padding(.horizontal, 24).padding(.top, art == nil ? 20 : 4).padding(.bottom, 32)
+                .frame(maxWidth: .infinity)
             }
-            .frame(maxWidth: 640, alignment: .leading)
-            .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 32)
-            .frame(maxWidth: .infinity)
         }
+    }
+
+    /// 题图:12 : 5,居中裁;下半段渐进纸色。纯装饰,读屏略过。
+    private func header(_ img: UIImage) -> some View {
+        Color.clear
+            .aspectRatio(12.0 / 5.0, contentMode: .fit)
+            .frame(maxWidth: .infinity)
+            .overlay {
+                Image(uiImage: img).resizable().scaledToFill()
+                    .opacity(scheme == .dark ? 0.62 : 1)
+            }
+            .overlay(alignment: .bottom) {
+                LinearGradient(stops: [.init(color: Ink.paper.opacity(0), location: 0), .init(color: Ink.paper.opacity(0.4), location: 0.5), .init(color: Ink.paper, location: 1)],
+                               startPoint: .top, endPoint: .bottom)
+                    .frame(maxHeight: .infinity).padding(.top, 40)
+            }
+            .clipped()
+            .background(Ink.paper)
+            .accessibilityHidden(true)
     }
 }
 
@@ -512,10 +537,13 @@ struct BaseShelfSection: View {
     /// 这本书用到的典故条数(出典层,规格 §6.7);0 不出「典故 ›」那一行。
     var allusionCount = 0
     @AppStorage private var seenRaw: String
+    /// 带读看过的步(「入门十课 ›」那一行的进度)
+    @AppStorage private var courseRaw: String
 
     init(base: BasePack, accent: Color, open: @escaping (StudyRoute) -> Void, quiz: (() -> Void)? = nil, allusionCount: Int = 0) {
         self.base = base; self.accent = accent; self.open = open; self.quiz = quiz; self.allusionCount = allusionCount
         _seenRaw = AppStorage(wrappedValue: "", ConceptSeen.key(base.group))
+        _courseRaw = AppStorage(wrappedValue: "", CourseProgress.key(base.group))
     }
 
     var body: some View {
@@ -558,6 +586,14 @@ struct BaseShelfSection: View {
             }
             if allusionCount > 0 {
                 row("典故", sub: "这本书用到 \(allusionCount) 个", icon: "text.quote") { open(.allusions) }
+            }
+            // 带读(规格 §6.2 末尾):组包有 course 才出,排在「考一考」之前;小字是进度(「学到第三课」)
+            if !base.course.isEmpty {
+                let status = base.courseStatus(marks: CourseProgress.parse(courseRaw), concepts: seen, at: CourseResolve.ok)
+                if !status.isEmpty {
+                    row(CourseText.title(status.count), sub: BasePack.courseLine(status), icon: "signpost.right") { open(.course) }
+                        .accessibilityIdentifier("入门课")
+                }
             }
             if let quiz {
                 row("考一考", sub: "题目由规则现算\u{FF0C}只考规则", icon: "checklist", action: quiz)

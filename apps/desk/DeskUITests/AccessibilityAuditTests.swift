@@ -107,6 +107,22 @@ final class AccessibilityAuditTests: XCTestCase {
     func testConceptCard() throws {
         try audit(launch(conceptEnv.merging(["DESK_DEMO": "reader", "DESK_BOOK": "zhenquan", "DESK_CH": "4", "DESK_PATH": "", "DESK_CONCEPT": "shishen2"]) { $1 }), wait: "拨一拨")
     }
+    /// 带读(规格 §6.2 末尾):试验包 Fixtures/mingli.course.base.json(mingli.concepts.base.json 的十三张卡 + 三课夹具 + 两节小史夹具;
+    /// 课里的概念都在卡里、落点取自真源 mingli.json 的判法与例)。课表每行念「第一课 阴阳五行,六步,还没看」。
+    private var courseEnv: [String: String] {
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures")
+        return ["DESK_STUDY": "zhenquan=" + dir.appendingPathComponent("zhenquan.needs.study.json").path,
+                "DESK_BASE": "mingli=" + dir.appendingPathComponent("mingli.course.base.json").path,
+                "DESK_DEMO": "home", "DESK_BOOK": "zhenquan"]
+    }
+    /// 课表:各课一行(课名、一句交代、几步、看过几步),卡底常驻一行。
+    func testCourseList() throws {
+        try audit(launch(courseEnv.merging(["DESK_OPEN": "course"]) { $1 }), wait: "入门三课")
+    }
+    /// 一课:概念步(一张小卡)与原文步(两三行 · 去那里;书不在本机的给「添到书桌」)交替的竖路,底下「下一课」。
+    func testCourseLesson() throws {
+        try audit(launch(courseEnv.merging(["DESK_COURSE": "0"]) { $1 }), wait: "第一课 阴阳五行")
+    }
     /// 命例盘(规格 §6.3 第 2 条):试验包从构建产物裁出——Fixtures/ditiansui.pillar.study.json(滴天髓四、知命带大运的一例)、
     /// Fixtures/zhenquan.pillar.study.json(子平真诠第六篇不带大运的一例);盘按柱读,各柱带「怎么来的」动作,评语里的字是链接。
     /// 前一例开盘即亮「伤官」、出时干的说明(亮起与说明两种状态都过一遍审计)。

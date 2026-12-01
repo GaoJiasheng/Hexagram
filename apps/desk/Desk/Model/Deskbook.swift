@@ -144,7 +144,9 @@ enum DeskbookInstaller {
                             baihua: nil,
                             origin: origin, kind: kind, subtitle: str(root["subtitle"]), authors: authors, category: str(root["category"]).map { String($0.prefix(24)) },
                             tags: (root["tags"]?.array ?? []).compactMap { str($0) }.prefix(8).map { $0 }, disclaimers: dis, revision: rev,
-                            sourceLine: line, about: str(root["description"]), cover: cover, banner: banner)
+                            sourceLine: line, about: str(root["description"]), cover: cover,
+                            // 封面排法:只认 "print"(观书的套色木刻,书名在上);别的值当没有
+                            coverStyle: cover != nil && str(root["coverStyle"]) == "print" ? "print" : nil, banner: banner)
         return (info, refs, str(root["generator"]))
     }
 

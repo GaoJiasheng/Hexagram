@@ -8,7 +8,8 @@
 // 书一级(标准 §11):全书总览(源 overview.json)→ 书包根上的 overview.json;思想脑图 → 根上的 mindmap.json(§10)。
 // 章一级:文章 n 就是第 n 章;chapters[].summary 取文章中心句,超 80 字在句读处截短。脑图 ref.ch = n → ch n。
 // 插画:scripts/.cache/desk-art/books-export/<slug>/ 下有 cover.jpg / banner.jpg / head-0.jpg(总览题头)/ head-<n>.jpg(第 n 章)
-//   就收进 media/,没有就不带(另一条管线在产出这个目录,可空可缺)。
+//   就收进 media/,没有就不带(另一条管线在产出这个目录,可空可缺)。导出目录里有标记文件 cover.print(封面是套色木刻 cover-b,
+//   见 gen-art-guanshu.mjs --export)且收了 cover.jpg 的,book.json 写 coverStyle: "print"(书桌按「整图满版、书名在上」排);没有标记的不写。
 // 版本号:台账 scripts/authored/desk-shelf-revisions.json = { id: { revision, sha256(打出的书包) } };
 //   打出来的字节与台账不同就 revision +1 重打并记账,相同不动。--no-ledger 照算版本号但不写台账。
 // 块的转法照 scripts/build-desk-packs.mjs 的 buildBaihua(站内 type/text → 书包 t/x)。
@@ -57,7 +58,7 @@ const S = {
   badId: [], summaryCut: [], summaryUncut: [], heroDropped: 0, featuredDropped: 0,
   ideaAsLead: 0, emptySkipped: 0, unknown: {}, stepObjItems: 0,
   mmNodes: 0, mmRefs: 0, mmBadRefs: [], mmLabelMoved: 0, mmNoteOver: [], mmFullOver: [], mmTruncated: 0, mmNodesOver: [],
-  art: { complete: [], partial: [], none: [] }, artFiles: 0,
+  art: { complete: [], partial: [], none: [], print: 0 }, artFiles: 0,
   overviews: 0, chSummary: 0, chSummaryCut: 0, chSummaryNone: [],
   rev: { same: 0, bumped: [], fresh: [] },
   figTotal: 0, figEmitted: 0, figWaiting: 0, figWaitingKeys: new Set(), figGateFail: 0, figNoCaption: 0,
@@ -280,7 +281,9 @@ function findArt(slug, entry) {
   const got = want.filter(has)
   ;(got.length === want.length ? S.art.complete : got.length ? S.art.partial : S.art.none).push(slug)
   S.artFiles += got.length
-  return { dir, got: new Set(got) }
+  const print = got.includes('cover.jpg') && has('cover.print')
+  if (print) S.art.print++
+  return { dir, got: new Set(got), print }
 }
 
 // 文字里不许混进 SVG / HTML
@@ -353,6 +356,7 @@ async function buildBook(entry) {
     unit: '章',
     ...(entry.accent ? { theme: { accent: entry.accent } } : {}),
     ...(media('cover.jpg') ? { cover: media('cover.jpg') } : {}),
+    ...(art.print ? { coverStyle: 'print' } : {}),
     ...(media('banner.jpg') ? { banner: media('banner.jpg') } : {}),
     chapters: chapters.map((c, i) => ({ no: c.no, file: chapterFile(c.no), title: c.title, ...(summaries[i] ? { summary: summaries[i] } : {}), ...(heads[i] ? { head: heads[i] } : {}) })),
     ...(overview ? { overview: OVERVIEW_FILE } : {}),
@@ -434,7 +438,7 @@ console.log(`\n图解:共 ${S.figTotal} · 出结构化 fig ${S.figEmitted} · �
 console.log(`\n全书脑图:${results.filter((r) => r.mindmapNodes).length} 本 · 节点共 ${S.mmNodes}(书包里 ${results.reduce((n, r) => n + (r.mindmapNodes || 0), 0)})· 带 ref 的节点 ${S.mmRefs} · 指向不存在文章的 ${S.mmBadRefs.length}${S.mmBadRefs.length ? ':' + S.mmBadRefs.slice(0, 10).join(' ') : ''}`)
 console.log(`  label 超 ${LIMITS.mindmapLabel} 字、整句写进 full 并移进 note ${S.mmLabelMoved} 个(整句超 ${LIMITS.mindmapFull} 字没写 full 的 ${S.mmFullOver.length})· note 超 ${LIMITS.mindmapNote} 字 ${S.mmNoteOver.length}${S.mmNoteOver.length ? ':' + S.mmNoteOver.join(' ') : ''} · 超 ${LIMITS.mindmapDepth} 层截掉 ${S.mmTruncated} · 节点超 ${LIMITS.mindmapNodes} 的书 ${S.mmNodesOver.length}${S.mmNodesOver.length ? ':' + S.mmNodesOver.join(' ') : ''}`)
 console.log(`全书总览 ${S.overviews} 本 · 章简介 ${S.chSummary} 条(其中截短 ${S.chSummaryCut})${S.chSummaryNone.length ? ` · 没给简介的章 ${S.chSummaryNone.length}:${S.chSummaryNone.slice(0, 8).join(' ')}` : ''}`)
-console.log(`插画:齐全 ${S.art.complete.length} 本 · 部分 ${S.art.partial.length} 本 · 没有 ${S.art.none.length} 本(共收 ${S.artFiles} 张${fs.existsSync(ART_DIR) ? '' : ';' + path.relative(ROOT, ART_DIR) + ' 还不存在'})`)
+console.log(`插画:封面套色木刻(coverStyle print)${S.art.print} 本 · 齐全 ${S.art.complete.length} 本 · 部分 ${S.art.partial.length} 本 · 没有 ${S.art.none.length} 本(共收 ${S.artFiles} 张${fs.existsSync(ART_DIR) ? '' : ';' + path.relative(ROOT, ART_DIR) + ' 还不存在'})`)
 console.log(`版本号:未变 ${S.rev.same} · 升版 ${S.rev.bumped.length} · 台账里没有(记为第 1 版)${S.rev.fresh.length}${useLedger ? '' : '(--no-ledger:台账未写)'}`)
 console.log(`表格:共 ${S.tableTotal} · 转 fig table ${S.tableAsFig} · 退成提示框 ${S.tableFallback}`)
 console.log('\n有损 / 改写的步骤:')

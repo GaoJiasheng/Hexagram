@@ -697,7 +697,7 @@ export function checkInline(s) {
 // ───────────────────────────── 校验 ─────────────────────────────
 
 const BOOK_KEYS = new Set(['format', 'version', 'id', 'revision', 'kind', 'title', 'subtitle', 'authors', 'lang', 'summary', 'description', 'category', 'tags',
-  'source', 'disclaimer', 'unit', 'theme', 'cover', 'banner', 'parts', 'chapters', 'mindmap', 'overview', 'generator'])
+  'source', 'disclaimer', 'unit', 'theme', 'cover', 'coverStyle', 'banner', 'parts', 'chapters', 'mindmap', 'overview', 'generator'])
 const CH_ENTRY_KEYS = new Set(['no', 'file', 'title', 'subtitle', 'summary', 'minutes', 'author', 'date', 'head'])
 const CHAPTER_KEYS = new Set(['no', 'title', 'segs', 'yanyi', 'article'])
 const BLOCK_FIELDS = {
@@ -894,6 +894,11 @@ export function validate(files) {
     }
   }
   if (book.cover !== undefined) { ref(book.cover, B, 'cover', 'image'); aspect(book.cover, 2 / 3, '封面', 'cover') }
+  // 封面排法:只许 "print"(观书的套色木刻,书名在上),且须有封面
+  if (book.coverStyle !== undefined) {
+    if (book.coverStyle !== 'print') err(B, 'coverStyle', `只许 "print",现为 ${JSON.stringify(book.coverStyle)}`)
+    else if (book.cover === undefined) err(B, 'coverStyle', '写了封面排法却没有 cover')
+  }
   if (book.banner !== undefined) { ref(book.banner, B, 'banner', 'image'); aspect(book.banner, 3 / 2, '题图', 'banner') }
 
   // chapters

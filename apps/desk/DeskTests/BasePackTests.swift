@@ -165,4 +165,104 @@ final class BasePackTests: XCTestCase {
         XCTAssertEqual(p.history.count, 2)
         XCTAssertEqual(p.concepts.count, 6)
     }
+
+    // MARK: 带读(course)
+
+    func testCourseDecode() throws {
+        let p = try decode("""
+        {"group":"mingli",
+         "concepts":{"tiangan":{"name":"天干"},"dizhi":{"name":"地支"}},
+         "course":[
+           {"title":"第一课 干支","note":"一句","steps":[
+              {"concept":"tiangan"},
+              {"at":{"book":"yuanhai","ch":1,"seg":0}},
+              {"at":{"ch":1,"seg":0}},
+              {"at":{"book":"yuanhai","ch":0}},
+              {"concept":""},
+              "坏",
+              {"what":1},
+              {"concept":"dizhi","at":{"book":"yuanhai","ch":2}}]},
+           {"title":"","steps":[{"concept":"tiangan"}]},
+           {"title":"没有步","steps":[]},
+           {"title":"步全坏","steps":["x",{"at":{"ch":1}}]},
+           {"title":"第二课","steps":[{"concept":"nope"}]},
+           "坏的一课"]}
+        """)
+        XCTAssertEqual(p.course.map(\.title), ["第一课 干支", "第二课"], "题空的、没有步的、步全坏的、不是对象的课丢掉")
+        let l = p.course[0]
+        XCTAssertEqual(l.note, "一句")
+        XCTAssertEqual(l.steps, [.concept("tiangan"), .at(StudyPack.Loc(ch: 1, seg: 0, book: "yuanhai")), .concept("dizhi")],
+                       "没有 book 的落点、章号 0、空 id、认不出的步丢掉;两样都写的按卡算")
+        XCTAssertNil(p.course[1].note)
+        XCTAssertTrue(try decode(#"{"group":"mingli"}"#).course.isEmpty, "缺键当没有")
+        XCTAssertTrue(try decode(#"{"group":"mingli","course":"写坏了"}"#).course.isEmpty)
+    }
+
+    func testCourseStepsResolve() throws {
+        let p = try decode("""
+        {"group":"mingli","concepts":{"tiangan":{"name":"天干"}},
+         "course":[{"title":"一","steps":[{"concept":"tiangan"},{"concept":"nope"},{"at":{"book":"a","ch":1,"seg":0}},{"at":{"book":"gone","ch":1}}]},
+                   {"title":"二","steps":[{"concept":"nope"},{"at":{"book":"gone","ch":3}}]},
+                   {"title":"三","steps":[{"at":{"book":"a","ch":2}}]}]}
+        """)
+        let ok: (StudyPack.Loc) -> Bool = { $0.book == "a" }
+        let ss = p.courseSteps(0, at: ok)
+        XCTAssertEqual(ss.map(\.index), [0, 2], "指不到的概念、指不到的段这一步不出;下标是原下标")
+        XCTAssertTrue(p.courseSteps(1, at: ok).isEmpty)
+        XCTAssertTrue(p.courseSteps(9, at: ok).isEmpty)
+        let st = p.courseStatus(marks: [], concepts: [], at: ok)
+        XCTAssertEqual(st.map(\.lesson), [0, 2], "一步都出不来的课不列")
+        XCTAssertEqual(st.map(\.total), [2, 1])
+    }
+
+    func testCourseProgress() throws {
+        let p = try decode("""
+        {"group":"mingli","concepts":{"tiangan":{"name":"天干"},"dizhi":{"name":"地支"}},
+         "course":[{"title":"一","steps":[{"concept":"tiangan"},{"at":{"book":"a","ch":1,"seg":0}}]},
+                   {"title":"二","steps":[{"concept":"dizhi"},{"at":{"book":"a","ch":2,"seg":0}}]},
+                   {"title":"三","steps":[{"at":{"book":"a","ch":3}}]}]}
+        """)
+        let ok: (StudyPack.Loc) -> Bool = { _ in true }
+        XCTAssertEqual(CourseProgress.parse("0.1,2.0,坏,1,1.x,"), ["0.1", "2.0"], "认不出的记号丢掉")
+        XCTAssertEqual(BasePack.courseLine(p.courseStatus(marks: [], concepts: [], at: ok)), "共三课")
+        // 概念步看过与 ConceptSeen 互通:地支那张卡在别处打开过,第二课第一步算看过
+        XCTAssertTrue(p.isStepSeen(1, 0, .concept("dizhi"), marks: [], concepts: ["dizhi"]))
+        XCTAssertFalse(p.isStepSeen(1, 1, .at(StudyPack.Loc(ch: 2, seg: 0, book: "a")), marks: [], concepts: ["dizhi"]))
+        var st = p.courseStatus(marks: ["0.0", "0.1"], concepts: ["dizhi"], at: ok)
+        XCTAssertEqual(st.map(\.seen), [2, 1, 0])
+        XCTAssertEqual(BasePack.courseLine(st), "学到第二课")
+        st = p.courseStatus(marks: ["0.1", "1.1", "2.0"], concepts: ["tiangan", "dizhi"], at: ok)
+        XCTAssertEqual(BasePack.courseLine(st), "三课都看过了")
+
+        // 记与读(本机 UserDefaults):记过的读得回来,同一步记两次不重复
+        let g = "test-course-\(UUID().uuidString.prefix(6))"
+        defer { UserDefaults.standard.removeObject(forKey: CourseProgress.key(g)) }
+        XCTAssertTrue(CourseProgress.all(g).isEmpty)
+        CourseProgress.mark(g, 1, 0)
+        CourseProgress.mark(g, 0, 1)
+        CourseProgress.mark(g, 1, 0)
+        XCTAssertEqual(CourseProgress.all(g), ["1.0", "0.1"])
+        XCTAssertEqual(UserDefaults.standard.string(forKey: "desk.course.\(g)"), "0.1,1.0")
+    }
+
+    /// 带读的界面夹具(DeskUITests/Fixtures/mingli.course.base.json)解得出:三课,概念步都指得到。
+    func testCourseFixture() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("DeskUITests/Fixtures/mingli.course.base.json")
+        let p = try JSONDecoder().decode(BasePack.self, from: Data(contentsOf: url))
+        XCTAssertEqual(p.course.count, 3)
+        for (i, _) in p.course.enumerated() {
+            XCTAssertEqual(p.courseSteps(i, at: { _ in true }).count, p.course[i].steps.count, "第 \(i + 1) 课有指不到的概念")
+        }
+    }
+
+    func testBaseInfoArt() throws {
+        let a = try JSONDecoder().decode(BaseInfo.self, from: Data(#"{"group":"mingli","file":"mingli.base.0123456789.json","bytes":9,"art":{"file":"base-art.mingli.0123456789.jpg","bytes":5}}"#.utf8))
+        XCTAssertEqual(a.art?.file, "base-art.mingli.0123456789.jpg")
+        XCTAssertEqual(a.art?.bytes, 5)
+        let b = try JSONDecoder().decode(BaseInfo.self, from: Data(#"{"group":"mingli","file":"x.json","art":"坏"}"#.utf8))
+        XCTAssertNil(b.art, "写坏的 art 当没有")
+        let c = try JSONDecoder().decode(BaseInfo.self, from: Data(#"{"group":"mingli","file":"x.json","art":{"file":""}}"#.utf8))
+        XCTAssertNil(c.art)
+    }
 }

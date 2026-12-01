@@ -8,6 +8,7 @@ import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { DESK_BOOKS } from './books.mjs'
 import { checkStudy, makeBookGetter } from './check-desk-study.mjs'
+import { artKeyFor } from './base-art.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'public/desk/v1')
@@ -46,11 +47,33 @@ export function checkBaseEntry(b, dir = OUT) {
   const m = /^([a-z][a-z0-9]*)\.base\.([0-9a-f]{10})\.json$/.exec(e.file)
   if (!m || m[1] !== e.group) bad.push(`${b.id}:组包文件名「${e.file}」形态不对(应为 ${e.group}.base.<哈希>.json)`)
   else if (crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10) !== m[2]) bad.push(`${b.id}:组包文件名里的哈希与内容不符`)
+  let g = null
   try {
-    const g = JSON.parse(buf.toString('utf8'))
+    g = JSON.parse(buf.toString('utf8'))
     if (g.group !== e.group) bad.push(`${b.id}:组包里的 group 是「${g.group}」,清单写「${e.group}」`)
     if (!(g.books || []).includes(b.id)) bad.push(`${b.id}:本书不在组包「${e.group}」的 books 里`)
   } catch { bad.push(`${b.id}:组包不是合法 JSON`) }
+  if (e.art !== undefined) bad.push(...checkBaseArt(b.id, e, g, dir))
+  return bad
+}
+
+// 组包条目上的 art(来路页题图):文件在、字节数对、文件名 base-art.<图>.<哈希>.jpg 的哈希对、是 JPEG、图与组对得上(scripts/desk/base-art.mjs 的对应表)
+export function checkBaseArt(id, e, pack, dir = OUT) {
+  const a = e.art
+  if (!a || typeof a.file !== 'string') return [`${id}:base.art 缺 file`]
+  const f = path.join(dir, a.file)
+  if (!fs.existsSync(f)) return [`${id}:缺来路题图 ${a.file}`]
+  const bad = []
+  const buf = fs.readFileSync(f)
+  if (buf.length !== a.bytes) bad.push(`${id}:来路题图字节数 ${buf.length} 与清单 ${a.bytes} 不符`)
+  if (!(buf[0] === 0xff && buf[1] === 0xd8)) bad.push(`${id}:来路题图 ${a.file} 不是 JPEG`)
+  const m = /^base-art\.([a-z]+)\.([0-9a-f]{10})\.jpg$/.exec(a.file)
+  if (!m) bad.push(`${id}:来路题图文件名「${a.file}」形态不对(应为 base-art.<图>.<哈希>.jpg)`)
+  else {
+    if (crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10) !== m[2]) bad.push(`${id}:来路题图文件名里的哈希与内容不符`)
+    const want = artKeyFor(e.group, pack)
+    if (want !== m[1]) bad.push(`${id}:组「${e.group}」该用的题图是「${want ?? '无'}」,清单挂的是「${m[1]}」`)
+  }
   return bad
 }
 

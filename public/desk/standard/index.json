@@ -77,18 +77,18 @@
   "files": [
     {
       "path": "deskbook-skill.zip",
-      "bytes": 377108,
-      "sha256": "f9781addff2f063434646a7246c4f10dc9ce37b683028367ab5ed76efb70f553"
+      "bytes": 377365,
+      "sha256": "37e60ee42248d5765e8ccaa675ea56f5c7d2cadd03df71e8860270edfa87344f"
     },
     {
       "path": "deskbook.mjs",
-      "bytes": 89930,
-      "sha256": "c6ebc0139ac75983683669ca504eb385bf1a46728cf7c932fefc438ead22e605"
+      "bytes": 90287,
+      "sha256": "85c9f95e673a5ee60c9eee006a90d5997649ff491746c64607f0b12caa0572d4"
     },
     {
       "path": "index.html",
       "bytes": 37654,
-      "sha256": "095232d16e7124a9586f46f2fdc93928bf6f52ba9466dda098799cc7f78243a6"
+      "sha256": "a822314c8e1906cab3583883146f1b62d6b7f4ab7410e9fd51d23ee847f0c332"
     },
     {
       "path": "samples/sample-book.deskbook",
@@ -112,8 +112,8 @@
     },
     {
       "path": "schema/book.json",
-      "bytes": 5257,
-      "sha256": "9c8acd54a32ce5d996ef4f4c34527de43a01fd6140ffa04ece0d79ea2d0cbe82"
+      "bytes": 5508,
+      "sha256": "d9cf6ea1a6cc24e34709eb2bad5276c4b3a55f5b4679320790d703f4b1c97693"
     },
     {
       "path": "schema/chapter.json",

@@ -162,6 +162,8 @@ const BROKEN = [
   ['img 标的尺寸不对', (f) => f.set('media/a.png', PNG(40, 30)) && blocks(f, [{ t: 'img', src: 'media/a.png', alt: '图', w: 30, h: 40 }]), 'chapters/001.json', '实际是 40×30'],
   ['图片长边超 4096', (f) => f.set('media/a.png', PNG(5000, 10)) && blocks(f, [{ t: 'img', src: 'media/a.png', alt: '图', w: 5000, h: 10 }]), 'media/a.png', '长边超过 4096'],
   ['媒体里藏了 zip', (f) => f.set('media/a.png', new Uint8Array([0x50, 0x4b, 3, 4, 0, 0])) && f, 'media/a.png', '嵌套'],
+  ['coverStyle 不认', (f) => edit(f, 'book.json', (b) => { b.coverStyle = 'woodcut' }), 'book.json', '只许 "print"'],
+  ['coverStyle 没有封面', (f) => edit(f, 'book.json', (b) => { b.coverStyle = 'print' }), 'book.json', '没有 cover'],
   ['缺 book.json', (f) => { f.delete('book.json'); return f }, 'book.json', '缺 book.json'],
   ['book.json 不是 JSON', (f) => f.set('book.json', enc.encode('{oops')) && f, 'book.json', 'JSON 解析失败'],
 ]
@@ -389,6 +391,14 @@ describe('JSON Schema 与校验器一致', () => {
       for (const p of f.keys()) if (p.startsWith('chapters/')) expect(bySchema('chapter.json', J(f, p)), p).toEqual([])
     })
   }
+  it('coverStyle:只许 "print"(观书的套色木刻封面),校验器认它、不当未知字段', () => {
+    const f = edit(sample('sample-book'), 'book.json', (b) => { b.coverStyle = 'print' })
+    expect(bySchema('book.json', J(f, 'book.json'))).toEqual([])
+    const r = validate(f)
+    expect(r.errors).toEqual([])
+    expect(r.warnings).toEqual([])
+    expect(bySchema('book.json', { ...J(f, 'book.json'), coverStyle: 'classic' })).not.toEqual([])
+  })
   it('坏样本 schema 也拦得住', () => {
     const ch = (blocks) => ({ no: 1, title: '一', article: { blocks } })
     expect(bySchema('chapter.json', ch([{ t: 'html', x: 'a' }]))).not.toEqual([])

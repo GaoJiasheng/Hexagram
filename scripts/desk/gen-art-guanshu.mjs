@@ -387,20 +387,32 @@ for pg in range((len(items) + per - 1) // per):
 }
 
 // 封面 1024 宽、其余 1536 宽;q80 起,超 220 KB 逐级降到 q60
+// 封面:有 cover-b.png(套色木刻,书名在上的排法)就用它导成 cover.jpg,并在导出目录放一个空的标记文件 cover.print
+// (books-to-deskbook 见它才写 coverStyle: "print");没有 cover-b.png 的照旧用 cover.png,并删掉旧标记。
+export const PRINT_COVER = 'cover-b'
+export const PRINT_MARK = 'cover.print'
 function exportBook(slug) {
   const dir = path.join(CACHE, slug), dest = path.join(EXPORT, slug)
   if (!fs.existsSync(dir)) return '0'
   fs.mkdirSync(dest, { recursive: true })
-  return py(`
+  const print = fs.existsSync(path.join(dir, `${PRINT_COVER}.png`))
+  const mark = path.join(dest, PRINT_MARK)
+  const out = py(`
 import sys, os, glob, re, io
 from PIL import Image
-src, dest = sys.argv[1], sys.argv[2]
+src, dest, print_ = sys.argv[1], sys.argv[2], sys.argv[3] == '1'
 n = 0; big = []
 for f in sorted(glob.glob(os.path.join(src, '*.png'))):
     b = os.path.basename(f)[:-4]
+    if print_ and b == 'cover': continue
+    if b == '${PRINT_COVER}':
+        if not print_: continue
+        b = 'cover'
     if not (b in ('cover', 'banner') or re.fullmatch(r'head-\\d+', b)): continue
     o = os.path.join(dest, b + '.jpg')
-    if os.path.exists(o) and os.path.getmtime(o) >= os.path.getmtime(f): n += 1; continue
+    # 封面换了来源(旧封面 ↔ 套色木刻)时不能只看时间:换法与标记不一致就重导
+    same_kind = b != 'cover' or (os.path.exists(os.path.join(dest, '${PRINT_MARK}')) == print_)
+    if same_kind and os.path.exists(o) and os.path.getmtime(o) >= os.path.getmtime(f): n += 1; continue
     W = 1024 if b == 'cover' else 1536
     im = Image.open(f).convert('RGB')
     if im.width != W: im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
@@ -410,7 +422,10 @@ for f in sorted(glob.glob(os.path.join(src, '*.png'))):
     if buf.tell() > 220 * 1024: big.append(b)
     open(o, 'wb').write(buf.getvalue()); n += 1
 print(n, ('超 220KB:' + ','.join(big)) if big else '')
-`, dir, dest).trim()
+`, dir, dest, print ? '1' : '0').trim()
+  if (print) fs.writeFileSync(mark, '')
+  else fs.rmSync(mark, { force: true })
+  return out + (print ? ' · 封面用套色木刻' : '')
 }
 
 function status() {

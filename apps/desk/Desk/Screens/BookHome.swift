@@ -470,12 +470,14 @@ struct BookHomeScreen: View {
             // DESK_SET=<汇读键> / DESK_INDEX=<第二目录键>:直接打开汇读表单 / 第二目录
             // DESK_OPEN=concepts:打开「全部概念」(配 DESK_CONCEPT_Q=字 筛好)· DESK_OPEN=history:这门学问的来路 · DESK_CONCEPT=<id>:一张概念卡 · DESK_WIDGET=<表名>:带这张小表的卡(滚到表)
             // DESK_OPEN=allusions:这本书用到的典故(配 DESK_ALLUSION_Q=字 筛好、DESK_ALLUSION_SORT=chapter 按篇章排)· DESK_ALLUSION=<典故 id>:一张典故卡
+            // DESK_OPEN=course:带读的课表 · DESK_COURSE=<课下标,0 起>:直接开那一课(底下垫着课表;配 DESK_COURSE_STEP=<步,0 起> 自动点那一步进卡)
             .task {
                 let env = ProcessInfo.processInfo.environment
                 let widgetCard: String? = env["DESK_WIDGET"].flatMap(MingliTables.Kind.init(rawValue:)).flatMap { BaseStore.shared.pack(for: book.id)?.widgetCard($0) }
-                let opened: [String: StudyRoute] = ["concepts": .concepts, "history": .history, "allusions": .allusions]
+                let opened: [String: StudyRoute] = ["concepts": .concepts, "history": .history, "allusions": .allusions, "course": .course]
                 var r: StudyRoute? = env["DESK_SET"].map { .set($0) } ?? env["DESK_INDEX"].map { .index($0) }
                 if r == nil { r = env["DESK_OPEN"].flatMap { opened[$0] } }
+                if r == nil, let i = env["DESK_COURSE"].flatMap(Int.init) { r = .lesson(i) }
                 if r == nil { r = env["DESK_CONCEPT"].map { .concept($0) } }
                 if r == nil, let a = env["DESK_ALLUSION"] { r = .allusion(a) }
                 if r == nil, let widgetCard { r = .concept(widgetCard) }
