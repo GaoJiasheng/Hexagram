@@ -1,0 +1,50 @@
+{
+  "group": "bing",
+  "v": 1,
+  "books": [
+    "wuzi",
+    "simafa",
+    "weiliaozi",
+    "liutao",
+    "sanlue",
+    "weigongwendui"
+  ],
+  "allusions": {
+    "a001": {
+      "name": "多算胜少算",
+      "from": "《孙子》",
+      "at": {
+        "book": "sunzi",
+        "ch": 1,
+        "seg": 3,
+        "k": "多算胜，少算不胜"
+      },
+      "uses": [
+        {
+          "book": "weigongwendui",
+          "ch": 1,
+          "seg": 34,
+          "k": "多筭胜少筭"
+        }
+      ]
+    },
+    "a002": {
+      "name": "度量数称胜",
+      "from": "《孙子 · 形篇》",
+      "at": {
+        "book": "sunzi",
+        "ch": 4,
+        "seg": 4,
+        "k": "地生度，度生量，量生数，数生称，称生胜"
+      },
+      "uses": [
+        {
+          "book": "weigongwendui",
+          "ch": 2,
+          "seg": 20,
+          "k": "地生度，度生量，量生数，数生称，称生胜"
+        }
+      ]
+    }
+  }
+}
