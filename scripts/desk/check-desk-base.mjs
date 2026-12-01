@@ -20,11 +20,13 @@
 //   B08 落点一律带 book(rules / eg / cites / schools / origin.at / allusions[*].at、uses / course 的 at),
 //       回查 ch、seg、k(k 须是该段原文 o 的精确子串);course 的 at 须到段
 //   B09 每条概念至少挂一处落点(rules / cites / eg 之一)——「卡里每个说法都要能指回原文」
-//   B10 origin.quotes、history[].quotes 是 daodu 全文的子串(去 ** 后比);history 每条至少一句 quotes
+//   B10 origin.quotes、history[].quotes 是 daodu 全文的子串(去 ** 后比);history 每条:键只许 title / body / quotes,
+//       body 非空、≤ 5 段、每段 ≤ 160,quotes 1–3 句
 //   B11 calc 每条按下面的小语法解析并用站内引擎(src/features/shared/ganzhi)验
 //   B12 allusions:有 at 回查,没有 at 就必须有 story(出处在站外);story 每段 ≤ 160;uses 每条是落点
-//   B13 course:title 必填;steps 每步恰有 concept(须在 concepts 里)或 at 之一
-//   B14 粗筛词表:只筛我方文字(brief / body / 各 note / origin.text / story / history.body / 标题),原文落点与 quotes 不筛
+//   B13 course:键只许 title / note / steps;title 必填 ≤ 20;note 可省 ≤ 40(一句话说这一课要弄明白什么);
+//       steps 1–12 步,每步恰有 concept(须在 concepts 里)或 at 之一、不许别的键
+//   B14 粗筛词表:只筛我方文字(brief / body / 各 note / origin.text / story / history.body / course.note / 标题),原文落点与 quotes 不筛
 //
 // ── calc 小语法 ──  一条:  函数名(参数,…) = 期望值[|备选值…][ @说]
 //   参数、期望值里的 ( ) , = 全角半角都认;期望值可用 | 列几种都算对。
@@ -66,7 +68,9 @@ export const ALLUSION_KEYS = ['name', 'from', 'at', 'story', 'uses']
 export const TIERS = ['basic', 'concept']
 // 底座卡的小表(新增一种:这里加一个名字,App 那头加一个小表)
 export const WIDGETS = ['shishen', 'shengke', 'yueling', 'changsheng', 'hechong', 'nayin', 'jieqi', 'yaofang', 'liujing', 'yinyu']
-export const LIMITS = { name: 12, brief: 60, body: 160, bodyParas: 5, note: 40, schoolNote: 60, origin: 160, story: 160, title: 20 }
+export const LIMITS = { name: 12, brief: 60, body: 160, bodyParas: 5, note: 40, schoolNote: 60, origin: 160, story: 160, title: 20, historyQuotes: 3, courseSteps: 12 }
+export const HISTORY_KEYS = ['title', 'body', 'quotes']
+export const COURSE_KEYS = ['title', 'note', 'steps']
 export const ID_RE = /^[a-z][a-z0-9]*$/
 
 // 粗筛词表(只筛我方文字;终审靠人)
@@ -176,7 +180,9 @@ export function gatherDaodu(group, bookIds = []) {
   for (const id of bookIds) {
     const b = bookById(id)
     if (!b) continue
-    for (const [corpus, slug] of b.sources || []) {
+    // 周易没有 sources(走 buildYijing),它的书级导读在 src/data/yijing/daodu/zhouyi.json
+    const srcs = b.sources || (b.build === 'yijing' ? [['yijing', 'zhouyi']] : [])
+    for (const [corpus, slug] of srcs) {
       const key = `${corpus}/${slug}`
       if (seen.has(key)) continue
       seen.add(key)
@@ -372,10 +378,15 @@ export function checkBase(pack, opts = {}) {
     else pack.history.forEach((h, i) => {
       const w = `history[${i}]`
       if (!isObj(h)) { err(w, '须是对象'); return }
+      for (const k of Object.keys(h)) if (!HISTORY_KEYS.includes(k)) err(w, `不认识的键「${k}」`)
       if (!isStr(h.title)) err(w, '缺 title'); else { cap(w, 'title', h.title, LIMITS.title); scan(`${w}.title`, h.title) }
-      strArr(w, 'body', h.body, { each: LIMITS.body })
+      strArr(w, 'body', h.body, { each: LIMITS.body, max: LIMITS.bodyParas })
+      if (Array.isArray(h.body) && !h.body.length) err(w, 'body 须至少一段')
       if (!Array.isArray(h.quotes) || !h.quotes.length) err(w, 'quotes 须是非空数组(小史只用站内导读 / 人物志里交代过的话)')
-      else h.quotes.forEach((q, j) => quoteIn(`${w}.quotes[${j}]`, q))
+      else {
+        if (h.quotes.length > LIMITS.historyQuotes) err(w, `quotes ${h.quotes.length} 句,超过 ${LIMITS.historyQuotes}`)
+        h.quotes.forEach((q, j) => quoteIn(`${w}.quotes[${j}]`, q))
+      }
     })
   }
 
@@ -385,11 +396,15 @@ export function checkBase(pack, opts = {}) {
     else pack.course.forEach((cs, i) => {
       const w = `course[${i}]`
       if (!isObj(cs)) { err(w, '须是对象'); return }
+      for (const k of Object.keys(cs)) if (!COURSE_KEYS.includes(k)) err(w, `不认识的键「${k}」`)
       if (!isStr(cs.title)) err(w, '缺 title'); else { cap(w, 'title', cs.title, LIMITS.title); scan(`${w}.title`, cs.title) }
+      if (cs.note != null) { if (!isStr(cs.note)) err(w, 'note 须是非空字符串'); else { cap(w, 'note', cs.note, LIMITS.note); scan(`${w}.note`, cs.note) } }
       if (!Array.isArray(cs.steps) || !cs.steps.length) { err(w, 'steps 须是非空数组'); return }
+      if (cs.steps.length > LIMITS.courseSteps) err(w, `steps ${cs.steps.length} 步,超过 ${LIMITS.courseSteps}`)
       cs.steps.forEach((s, j) => {
         const ww = `${w}.steps[${j}]`
         if (!isObj(s)) { err(ww, '须是对象'); return }
+        for (const k of Object.keys(s)) if (k !== 'concept' && k !== 'at') err(ww, `不认识的键「${k}」`)
         const hasC = s.concept != null, hasA = s.at != null
         if (hasC === hasA) { err(ww, '须恰有 concept 或 at 之一'); return }
         if (hasC) { if (!has(s.concept)) err(ww, `concept「${s.concept}」不在 concepts 里`) }

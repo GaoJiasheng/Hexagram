@@ -1,6 +1,6 @@
 // 组包的闸(scripts/desk/check-desk-base.mjs):内联假书、假包,每条规则一正一反。
 import { describe, it, expect } from 'vitest'
-import { checkBase, verifyCalc, parseCalc, wangxiang } from './check-desk-base.mjs'
+import { checkBase, verifyCalc, parseCalc, wangxiang, gatherDaodu } from './check-desk-base.mjs'
 
 const BOOKS = {
   a: { chapters: [{ no: 1, segs: [{ o: '序' }, { o: '伤官见官，为祸百端。' }] }, { no: 2, segs: [{ o: '甲木参天，脱胎要火。' }] }] },
@@ -80,6 +80,12 @@ describe('组包闸 · 概念卡', () => {
     expect(run(h(['四柱并看'])).errors).toEqual([])
     expect(has(run(h(['编造的话'])), /history\[0\]\.quotes\[0\]/)).toBe(true)
     expect(has(run(h([])), /非空数组/)).toBe(true)
+    const hh = (x) => pack({ history: [{ title: '小史', body: ['从年月日到四柱'], quotes: ['四柱并看'], ...x }] })
+    expect(has(run(hh({ src: 'x' })), /history\[0\].*不认识的键「src」/)).toBe(true)
+    expect(has(run(hh({ body: [] })), /body 须至少一段/)).toBe(true)
+    expect(has(run(hh({ body: Array(6).fill('一段') })), /body 6 段,超过 5/)).toBe(true)
+    expect(has(run(hh({ quotes: Array(4).fill('四柱并看') })), /quotes 4 句,超过 3/)).toBe(true)
+    expect(has(run(hh({ title: '一二三四五六七八九十一二三四五六七八九十一' })), /title 21 字,超过 20/)).toBe(true)
   })
   it('B11 calc 过引擎', () => {
     const c = (...calc) => run(pack({ concepts: { x: card({ calc }) } }))
@@ -148,6 +154,14 @@ describe('组包闸 · 出典 / 带读 / 粗筛', () => {
     expect(has(run(cs([{ concept: 'nope' }])), /concept「nope」不在/)).toBe(true)
     expect(has(run(cs([{ at: { book: 'a', ch: 1 } }])), /须指到段/)).toBe(true)
     expect(has(run(cs([{ concept: 'shangguan', at: { book: 'a', ch: 1, seg: 1 } }])), /恰有 concept 或 at 之一/)).toBe(true)
+    const c2 = (x) => pack({ course: [{ title: '第一课', steps: [{ concept: 'shangguan' }], ...x }] })
+    expect(run(c2({ note: '先弄明白伤官是怎么从日干推出来的' })).errors).toEqual([])
+    expect(has(run(c2({ note: '一'.repeat(41) })), /note 41 字,超过 40/)).toBe(true)
+    expect(has(run(c2({ note: '学会了此命必贵' })), /course\[0\]\.note.*粗筛词「此命」/)).toBe(true)
+    expect(has(run(c2({ level: 1 })), /course\[0\].*不认识的键「level」/)).toBe(true)
+    expect(has(run(c2({ steps: Array(13).fill({ concept: 'shangguan' }) })), /steps 13 步,超过 12/)).toBe(true)
+    expect(has(run(c2({ steps: [{ concept: 'shangguan', why: '先看' }] })), /steps\[0\].*不认识的键「why」/)).toBe(true)
+    expect(has(run(c2({ title: '一'.repeat(21) })), /title 21 字,超过 20/)).toBe(true)
   })
   it('B14 粗筛词表:我方文字筛、原文落点不筛;按组', () => {
     expect(has(run(pack({ concepts: { x: card({ body: ['此命主富贵。'] }) } })), /粗筛词「主富贵」/)).toBe(true)
@@ -164,5 +178,12 @@ describe('组包闸 · 出典 / 带读 / 粗筛', () => {
     expect(has(run(pack({ group: 'dao', concepts: { x: card({ brief: '此处是下手处' }) } })), /「下手处」/)).toBe(true)
     // 显式给词表
     expect(has(run(pack({ concepts: { x: card({ brief: '甲乙丙' }) } }), { words: ['乙丙'] }), /「乙丙」/)).toBe(true)
+  })
+})
+
+describe('gatherDaodu', () => {
+  it('周易没有 sources,也取到 src/data/yijing/daodu/zhouyi.json', () => {
+    const t = gatherDaodu('yijing', ['yijing'])
+    expect(t).toContain('周易》的前世今生')
   })
 })
