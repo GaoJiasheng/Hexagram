@@ -6,6 +6,7 @@ import concepts from '../../data/fo/concepts.json'
 import ringData from '../../data/fo/rings.json'
 import texts from '../../data/fo/texts.json'
 import './FoConceptsPage.css'
+import { BaseCardsLink } from '../base/BaseHomeEntry.jsx'
 
 // 释典 · 名相索引(design-v24 §4)。
 // 十部经用的是同一套名相——五蕴、空、无住、不二——却散在各经各品里,而且各经的用法未必一致
@@ -81,6 +82,7 @@ export default function FoConceptsPage() {
       <div className="page-header">
         <h1 className="page-title">名相索引</h1>
         <p className="page-subtitle">同一个名相,十部经各在哪一章讲、怎么讲。</p>
+        <BaseCardsLink group="fo" />
       </div>
       <p className="foc-intro">
         先看两个环:<strong>点环上任一支</strong>,看它在经里怎么被说到;顺着十二因缘的箭头走一圈——

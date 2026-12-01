@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { corpusTexts } from '../reader/corpus.js'
 import SchoolEntry from '../reader/SchoolEntry.jsx'
+import BaseHomeEntry from '../base/BaseHomeEntry.jsx'
 
 // 观数(命理研习)组首页——**学习路径图,不是书架**。区别于其余读经站直接铺 ScriptureShelf:
 // 这几部书不是平行的,硬啃《三命通会》读不下去,通行的进阶次序本身就是这一页的骨架
@@ -123,6 +124,7 @@ export default function MingliHomePage() {
       </div>
 
       <SchoolEntry corpus="mingli" />
+      <BaseHomeEntry corpus="mingli" />
 
       <div className="mingli-path">
         <div className="mingli-path__level">

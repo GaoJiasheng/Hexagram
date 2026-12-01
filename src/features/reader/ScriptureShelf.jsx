@@ -3,6 +3,7 @@ import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { getReadingProgress } from '../yijing/storage.js'
 import { sizeTier } from './bookSizes.js'
 import SchoolEntry from './SchoolEntry.jsx'
+import BaseHomeEntry from '../base/BaseHomeEntry.jsx'
 import BookOutline from './BookOutline.jsx'
 import ShelfHome, { homePlan, groupRecent, ShelfResume, ShelfDoors } from './ShelfHome.jsx'
 
@@ -39,6 +40,7 @@ export default function ScriptureShelf({ texts, title, subtitle, basePath, brand
       <ShelfResume recent={recent} />
 
       {corpus && <SchoolEntry corpus={corpus} />}
+      {corpus && <BaseHomeEntry corpus={corpus} />}
 
       {expanded && corpus && <ShelfDoors corpus={corpus} texts={texts} basePath={basePath} compact />}
 

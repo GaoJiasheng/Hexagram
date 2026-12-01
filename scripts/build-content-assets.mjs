@@ -29,6 +29,9 @@ const { SITES } = await import(pathToFileURL(path.join(ROOT, 'src/sites/registry
 // 页面标题与前端 document.title 共用一份(推广第一档,2026-10-15)
 const { chapterSeoTitle, hexagramSeoTitle } = await import(pathToFileURL(path.join(ROOT, 'src/features/reader/seoTitle.js')).href)
 const { LEARN_TOPICS } = await import(pathToFileURL(path.join(ROOT, 'src/features/yijing/learnTopics.js')).href)
+// 组包回流(docs/desk-reading-spec.md §7):概念卡页 / 典故页 / 入门十课进搜索、og 索引与 sitemap。
+// 分片本身由 scripts/build-base-assets.mjs 出(public/content/base/),这里只登记页面。
+const { collectBase, basePages } = await import(pathToFileURL(path.join(ROOT, 'scripts/build-base-assets.mjs')).href)
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))
 const exists = (file) => fs.existsSync(file)
@@ -587,6 +590,31 @@ function indexPages(records) {
   }
 }
 
+function indexBasePages(records) {
+  let res
+  try { res = collectBase() } catch (e) { console.warn(`组包新页未登记(解析出错):${e.message}`); return }
+  if (res.errors.length) { console.warn(`组包回查 ${res.errors.length} 处不中,新页暂不登记(先跑 node scripts/build-base-assets.mjs 看是哪几条)`); return }
+  const fileOf = (name) => JSON.parse(res.files.find((f) => f.name === name).json)
+  let n = 0
+  for (const p of basePages(res)) {
+    let text = ''
+    if (p.type === 'cards') text = fileOf(res.groups[p.group].names).cards.map((c) => c[1]).join(' ')
+    else if (p.type === 'diangu') text = fileOf(res.books[`${p.corpus}/${p.slug}`].u).list.map((a) => a[1]).join(' ')
+    else if (p.type === 'course') text = fileOf(res.course).lessons.map((l) => l.title).join(' ')
+    addRecord(records, {
+      id: `base:${p.type}:${p.href}`,
+      kind: '专题',
+      site: p.site,
+      title: p.title,
+      subtitle: p.type === 'cards' ? `${p.n} 张` : p.type === 'diangu' ? `${p.n} 条` : '卡与原文交替的带读',
+      href: p.href,
+      text: compact(`${p.title} ${text}`).slice(0, 4000),
+    })
+    n++
+  }
+  console.log(`base pages: ${n} 页(概念卡 / 典故 / 十课)`)
+}
+
 function indexYijing(records) {
   const hexagrams = readJson(path.join(SRC_DATA, 'yijing/hexagrams.json'))
   for (const h of hexagrams) {
@@ -1137,6 +1165,7 @@ indexPages(records)
 indexYijing(records)
 for (const corpus of CORPORA) indexCorpus(records, corpus)
 indexConceptsAndDebates(records)
+indexBasePages(records)
 buildBaihuaAssets(records, manifest)
 buildDaoduAssets(manifest, records)
 buildSchoolAssets(manifest, records)

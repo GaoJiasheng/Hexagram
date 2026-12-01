@@ -3,7 +3,7 @@ import { analyzePosition, describePosition } from '../engine/positions.js'
 import AnnotatedText from './AnnotatedText.jsx'
 import MarkableBlock from './MarkableBlock.jsx'
 
-export default function LineRow({ line, pos, binary, onHover, isHighlighted, guazhu, xiaoxiangAnchors, lineDetail = null, xiaoxiangDetail = null, onQuote, markKeyFor, markProps }) {
+export default function LineRow({ line, pos, binary, onHover, isHighlighted, guazhu, xiaoxiangAnchors, lineDetail = null, xiaoxiangDetail = null, spotFor = null, onQuote, markKeyFor, markProps }) {
   const { settings } = useSettings()
   const analysis = analyzePosition(pos, binary)
   const { chips, desc } = describePosition(analysis)
@@ -35,7 +35,7 @@ export default function LineRow({ line, pos, binary, onHover, isHighlighted, gua
         sourceLabel={line.title}
         onQuote={onQuote}
       >
-        <p className="line-row__text"><AnnotatedText text={line.original} detail={lineDetail} /></p>
+        <p className="line-row__text"><AnnotatedText text={line.original} detail={lineDetail} spot={spotFor?.(`l${pos}`)} /></p>
       </MarkableBlock>
       {line.xiaoxiang?.original && (
         <MarkableBlock
@@ -49,7 +49,7 @@ export default function LineRow({ line, pos, binary, onHover, isHighlighted, gua
         >
           <p className="line-row__xiaoxiang">
             {xiaoxiangAnchors?.length || xiaoxiangDetail?.length
-              ? <AnnotatedText text={line.xiaoxiang.original} anchors={xiaoxiangAnchors} dict={false} detail={xiaoxiangDetail} />
+              ? <AnnotatedText text={line.xiaoxiang.original} anchors={xiaoxiangAnchors} dict={false} detail={xiaoxiangDetail} spot={spotFor?.(`x${pos}`)} />
               : line.xiaoxiang.original}
           </p>
         </MarkableBlock>

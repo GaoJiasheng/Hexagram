@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import concepts from '../../data/mingli/concepts.json'
+import { BaseCardsLink } from '../base/BaseHomeEntry.jsx'
 
 // 观数 · 概念索引(design-v23 §7 贯通件)。
 // 这几本书讲的是同一套概念,却散在各自的章里,而且**说法未必一致**——
@@ -18,6 +19,7 @@ export default function MingliConceptsPage() {
       <div className="page-header">
         <h1 className="page-title">概念索引</h1>
         <p className="page-subtitle">同一个词,四本书各在哪一章讲。</p>
+        <BaseCardsLink group="mingli" />
       </div>
       <p className="qt-matrix-intro">
         这几本书用的是同一套词——用神、月令、伤官、从格——却散在各自的章节里,而且<strong>说法未必一样</strong>。

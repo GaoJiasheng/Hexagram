@@ -12,6 +12,7 @@ import { useShell } from '../../shell/shell.js'
 import ProsodyRow, { ProsodyLegend } from './ProsodyRow.jsx'
 import { loadProsodyBooks, analyzeParagraphs, getRhymeBook } from './prosody.js'
 import { useXiangzhu } from './xiangzhu.js'
+import { BaseSpot, useBasePrefetch } from '../base/BaseSpot.jsx'
 
 // 本章注疏一览(Tier 1):遍历该章各段 anchors,折叠列出,替逐词悬停。
 function ChapterNotes({ chapter, getAnchors }) {
@@ -111,6 +112,8 @@ export default function ClassicReader({
     return chapters.slice(Math.max(0, at - 1), at + 2).map((c) => c.no)
   })()
   const xz = useXiangzhu(xiangzhu?.corpus, xiangzhu?.slug, xzNos)
+  // 组包(概念卡 / 典故):注释气泡里的「概念 ›」「典故 ›」——坐标沿用详注的 {corpus, slug}
+  useBasePrefetch(xiangzhu?.corpus, xiangzhu?.slug)
   const { shell } = useShell()
   useEffect(() => {
     if (!single) return
@@ -356,7 +359,7 @@ export default function ClassicReader({
   const ParaBody = (no, p, i) => {
     const label = paraLabel(no, i)
     const pLines = prosodyLines(no, i)
-    const text = (
+    const classic = (
       <ClassicText
         original={p.original}
         translation={p.translation}
@@ -366,6 +369,9 @@ export default function ClassicReader({
         afterOriginal={pLines ? <ProsodyRow lines={pLines} tones={prosodyTones} /> : null}
       />
     )
+    const text = xiangzhu
+      ? <BaseSpot value={{ corpus: xiangzhu.corpus, slug: xiangzhu.slug, ch: no, seg: i }}>{classic}</BaseSpot>
+      : classic
     if (!markCtx) {
       return (
         <div key={i} id={single ? `seg-${no}-${i}` : `p${i + 1}`} className={`read-para read-para--markable ${paraClass(no, p, i)}`}>

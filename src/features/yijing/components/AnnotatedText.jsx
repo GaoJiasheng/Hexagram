@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import zhushiData from '../../../data/yijing/zhushi.json'
 import { useSettings } from '../SettingsContext.jsx'
 import { placeAnchors, mergeSpans } from '../../reader/xiangzhu.js'
+import { BaseRows, useBaseSpot } from '../../base/BaseSpot.jsx'
 
 // 按首字索引,同首字内长词优先(v4 §1.3 最长优先扫描)
 const byFirstChar = new Map()
@@ -50,7 +51,9 @@ function toSegs(text, spans) {
   return segs
 }
 
-function ZhuTerm({ entry, quiet = false }) {
+// spot:这一段在站内的坐标(BaseSpot 套在段外,或 AnnotatedText 的 spot prop),text/at:段原文与本词起点——
+// 气泡据此加「概念 ›」「典故 ›」两行(docs/desk-reading-spec.md §7);没有就什么都不加。
+function ZhuTerm({ entry, quiet = false, spot = null, text = '', at = 0 }) {
   const [open, setOpen] = useState(false)
   // 气泡经 portal 渲染到 body——逃出 content-visibility/overflow 容器的绘制裁剪
   // (#144 在 .read-para 上加 content-visibility:auto,其隐含 paint 包含会把溢出本段的气泡裁掉,致 tooltip 不可见)。
@@ -174,6 +177,7 @@ function ZhuTerm({ entry, quiet = false }) {
           {entry.qiao && (
             <Link to={entry.qiao.to} className="zhushi__qiao">{entry.qiao.label}</Link>
           )}
+          {spot && <BaseRows spot={spot} term={entry.term} text={text} start={at} end={at + entry.term.length} onPick={() => { gestureOpenedRef.current = false; setOpen(false) }} />}
         </span>,
         document.body,
       )}
@@ -190,8 +194,10 @@ const VERSE_PUNCT = /[，。；！？]/
  *    不重叠的简注照留,桥(qiao)必留。分片异步到手:先按简注渲染,到了原地升级(键按字位,段落不重挂)。
  *  设置「字词注释」关(settings.showNotes === false)→ 两层一概不标,只出原文。
  *  verse(#143):诗体经(黄庭等)按句读换行——在纯文本段内逢句读插 <br/>,注释词跨行不受影响。 */
-export default function AnnotatedText({ text, anchors, detail = null, dict, verse = false }) {
+export default function AnnotatedText({ text, anchors, detail = null, dict, verse = false, spot: spotProp = null }) {
   const { settings } = useSettings()
+  const ctxSpot = useBaseSpot()
+  const spot = spotProp || ctxSpot
   if (!text) return null
   let segs
   let quiet = false   // 合了详注的段:整段下划线一律放轻(含留下来的简注),同一段里不一深一浅
@@ -207,7 +213,7 @@ export default function AnnotatedText({ text, anchors, detail = null, dict, vers
     return (
       <>
         {segs.map((s) =>
-          s.entry ? <ZhuTerm key={`z${s.at}`} entry={s.entry} quiet={quiet} /> : <span key={`t${s.at}`}>{s.text}</span>
+          s.entry ? <ZhuTerm key={`z${s.at}`} entry={s.entry} quiet={quiet} spot={spot} text={text} at={s.at} /> : <span key={`t${s.at}`}>{s.text}</span>
         )}
       </>
     )
@@ -215,7 +221,7 @@ export default function AnnotatedText({ text, anchors, detail = null, dict, vers
   const out = []
   segs.forEach((s) => {
     const i = s.at
-    if (s.entry) { out.push(<ZhuTerm key={`z${i}`} entry={s.entry} quiet={quiet} />); return }
+    if (s.entry) { out.push(<ZhuTerm key={`z${i}`} entry={s.entry} quiet={quiet} spot={spot} text={text} at={s.at} />); return }
     // 纯文本段:按句读切片,逢句末标点插换行(含段-注释边界处的标点)
     for (const [j, pc] of s.text.split(/(?<=[，。；！？])/).filter(Boolean).entries()) {
       out.push(<span key={`${i}-${j}`}>{pc}</span>)

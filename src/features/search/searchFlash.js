@@ -40,7 +40,15 @@ export function locate(root, needles) {
   return null
 }
 
-function findRange(needles) {
+function findRange(needles, hash) {
+  // 链接带 #锚(概念卡 / 典故卡的「去看」:#p<段号>、#seg-<章>-<段>、卦页 #line3 一类)时先在那一段里找——
+  // 同一句在一章里出现几次也落在对的那一处;找不到再照旧全页找
+  let at = null
+  try { at = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null } catch { at = null }
+  if (at) {
+    const r = locate(at, needles)
+    if (r) return r
+  }
   const main = document.querySelector('.app-main') || document.body
   // 先找原文段(读经页 / 卦页),再退到整个正文区(白话页、导读页)
   for (const el of main.querySelectorAll('.classic-text__original')) {
@@ -51,7 +59,7 @@ function findRange(needles) {
 }
 
 export function useSearchFlash(location) {
-  const { pathname, search } = location
+  const { pathname, search, hash } = location
   useEffect(() => {
     const q = new URLSearchParams(search).get('hl')
     const needles = needlesOf(q)
@@ -89,7 +97,7 @@ export function useSearchFlash(location) {
     }
     const deadline = Date.now() + 5000
     const tick = () => {
-      range = findRange(needles)
+      range = findRange(needles, hash)
       if (!range) { if (Date.now() < deadline) later(tick, 150); return }
       const host = range.startContainer.parentElement
       host?.scrollIntoView({ block: 'center' })
@@ -113,5 +121,5 @@ export function useSearchFlash(location) {
     const onResize = () => place()
     window.addEventListener('resize', onResize)
     return () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t) }); clear(); window.removeEventListener('resize', onResize) }
-  }, [pathname, search])
+  }, [pathname, search, hash])
 }

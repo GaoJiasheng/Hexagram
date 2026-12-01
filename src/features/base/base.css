@@ -1,0 +1,92 @@
+/* 组包回流:概念卡 / 典故卡 / 入门十课(docs/desk-reading-spec.md §7)。只用站内 tokens;抽屉复用 .baihua-overlay / .baihua-drawer。 */
+
+/* ── 抽屉 ── */
+.base-drawer__head { position: relative; z-index: 3; }
+.base-drawer__back { flex-shrink: 0; width: 30px; height: 34px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink-soft); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.base-drawer__back:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+.base-drawer__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 22px clamp(18px, 5vw, 48px) calc(48px + env(safe-area-inset-bottom)); }
+
+/* ── 卡 ── */
+.base-card { font-size: calc(0.95rem * var(--read-scale, 1)); line-height: 1.85; color: var(--ink); }
+.base-card__aliases { margin: 0 0 8px; font-size: 0.82em; color: var(--ink-faint); }
+.base-card__brief { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--cinnabar); background: color-mix(in srgb, var(--cinnabar) 6%, var(--paper-raised)); font-family: var(--font-serif); font-size: 1.04em; border-radius: 0 6px 6px 0; }
+.base-card__p { margin: 0 0 12px; }
+.base-card__disclaimer { margin: 26px 0 0; padding: 8px 12px; border-radius: 6px; background: var(--paper-raised); color: var(--ink-faint); font-size: 0.78em; line-height: 1.7; }
+.base-card__foot { margin: 26px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 0.86em; }
+.base-card__foot a { color: var(--cinnabar); text-decoration: none; }
+.base-card__foot a:hover { text-decoration: underline; }
+.base-card__foot-sep { margin: 0 10px; color: var(--ink-faint); }
+
+.base-sec { margin: 22px 0 0; }
+.base-sec__title { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 0.78em; font-weight: 600; letter-spacing: 0.12em; color: var(--ink-faint); }
+
+.base-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.base-chip { padding: 2px 11px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-raised); color: var(--ink); font-family: var(--font-serif); font-size: 0.9em; cursor: pointer; }
+.base-chip:hover, .base-chip:focus-visible { border-color: var(--cinnabar); color: var(--cinnabar); outline: none; }
+
+.base-quote { margin: 0 0 14px; }
+.base-quote__note { margin: 0 0 4px; color: var(--ink-soft); font-size: 0.92em; }
+.base-quote__text { margin: 0 0 4px; padding: 6px 12px; border-left: 2px solid var(--line); font-family: var(--font-serif); color: var(--ink); background: var(--paper-raised); border-radius: 0 4px 4px 0; }
+.base-quote__text--soft { color: var(--ink-soft); font-size: 0.92em; }
+.base-quote__src { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 0; font-size: 0.8em; color: var(--ink-faint); }
+.base-quote__go { flex-shrink: 0; color: var(--cinnabar); text-decoration: none; }
+.base-quote__go:hover { text-decoration: underline; }
+.base-school { margin: 0 0 6px; }
+.base-school__name { margin: 0 0 2px; font-family: var(--font-serif); font-weight: 600; font-size: 0.94em; }
+
+/* ── 注释气泡里的两行 ── */
+.zhushi__base { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--line); }
+.zhushi__base-row { display: flex; align-items: baseline; gap: 6px; width: 100%; padding: 3px 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 0.8rem; text-align: left; cursor: pointer; }
+.zhushi__base-row:hover .zhushi__base-name, .zhushi__base-row:focus-visible .zhushi__base-name { color: var(--cinnabar); }
+.zhushi__base-row:focus-visible { outline: 1px dotted var(--cinnabar); }
+.zhushi__base-tag { flex-shrink: 0; padding: 0 6px; border: 1px solid color-mix(in srgb, var(--cinnabar) 45%, transparent); border-radius: 3px; color: var(--cinnabar); font-size: 0.72rem; line-height: 1.5; }
+.zhushi__base-name { flex: 1; min-width: 0; font-family: var(--font-serif); }
+.zhushi__base-from { font-family: var(--font-sans, inherit); color: var(--ink-faint); font-size: 0.92em; }
+.zhushi__base-go { flex-shrink: 0; color: var(--cinnabar); }
+
+/* ── 概念卡页 / 典故页 / 十课 ── */
+.base-page { max-width: 820px; margin: 0 auto; }
+.base-page__crumbs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 6px; font-size: 0.82rem; }
+.base-page__crumbs a { color: var(--ink-soft); text-decoration: none; }
+.base-page__crumbs a:hover { color: var(--cinnabar); }
+.base-page__count { margin-left: 8px; font-size: 0.8rem; color: var(--ink-faint); font-family: var(--font-sans, inherit); font-weight: 400; }
+.base-page__links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 10px 0 0; font-size: 0.86rem; }
+.base-page__links a { color: var(--cinnabar); text-decoration: none; }
+.base-page__links a:hover { text-decoration: underline; }
+.base-page__search { display: block; width: 100%; box-sizing: border-box; margin: 18px 0 6px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); color: var(--ink); font: inherit; font-size: 0.95rem; }
+.base-page__search:focus { outline: none; border-color: var(--cinnabar); }
+.base-page__empty { color: var(--ink-faint); font-size: 0.9rem; }
+
+.base-zone { margin: 26px 0 0; }
+.base-zone__title { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; color: var(--ink-faint); }
+.base-zone__title small { margin-left: 8px; font-weight: 400; letter-spacing: 0; }
+.base-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.base-item { display: flex; flex-direction: column; gap: 2px; width: 100%; height: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s; }
+.base-item:hover, .base-item:focus-visible { border-color: var(--cinnabar); outline: none; }
+.base-item__name { font-family: var(--font-serif); font-size: 1.02rem; }
+.base-item__name small { margin-left: 6px; font-family: var(--font-sans, inherit); font-size: 0.72rem; color: var(--ink-faint); }
+.base-item__brief { font-size: 0.8rem; line-height: 1.6; color: var(--ink-soft); }
+.base-item--on { border-color: var(--cinnabar); }
+
+/* 十课 */
+.base-lesson { margin: 30px 0 0; padding: 18px 18px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-raised); scroll-margin-top: 80px; }
+.base-lesson__title { margin: 0; font-family: var(--font-serif); font-size: 1.15rem; color: var(--ink); }
+.base-lesson__note { margin: 4px 0 12px; font-size: 0.88rem; color: var(--ink-soft); }
+.base-steps { margin: 0; padding: 0; list-style: none; counter-reset: base-step; }
+.base-step { position: relative; margin: 0 0 12px; padding-left: 34px; counter-increment: base-step; }
+.base-step::before { content: counter(base-step); position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink-faint); font-size: 0.74rem; line-height: 22px; text-align: center; }
+.base-step .base-item { height: auto; }
+.base-step__kind { font-size: 0.72rem; color: var(--ink-faint); letter-spacing: 0.08em; margin: 0 0 3px; }
+.base-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.base-toc a { display: inline-block; padding: 2px 10px; border: 1px solid var(--line); border-radius: 14px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none; }
+.base-toc a:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+
+/* 书目录页 / 组首页的入口行 */
+.base-entry-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 0; font-size: 0.88rem; }
+.base-entry-row a { color: var(--cinnabar); text-decoration: none; }
+.base-entry-row a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .base-list { grid-template-columns: 1fr; }
+  .base-lesson { padding: 14px 12px 4px; }
+}

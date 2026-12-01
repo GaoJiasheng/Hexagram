@@ -291,7 +291,7 @@ export function extractDocPaths(src) {
 export function makeEntityChecker(ctx) {
   const {
     corpusKeys = new Set(), textMeta = {}, manifest = {}, hexIds, yijingClassics, shiliIds,
-    debateIds, debateArticleIds, ditiansuiCaseIds, mingliLearnKeys, bookChapters,
+    debateIds, debateArticleIds, ditiansuiCaseIds, mingliLearnKeys, bookChapters, dianguBooks,
   } = ctx
   const isInt = (v) => /^\d+$/.test(String(v))
   const bookOf = (c, slug) => textMeta[c]?.find((t) => t.slug === slug && t.status !== 'pending')
@@ -344,6 +344,9 @@ export function makeEntityChecker(ctx) {
           ? null
           : `${c}/${p.slug} 无第 ${p.chapter} 章(共 ${book.sections} 章)`
       case '/:slug/baihua/:chapter': return hasBaihua(c, p.slug, p.chapter) ? null : `${c}/${p.slug} 第 ${p.chapter} 章无白话`
+      case '/:slug/diangu':
+        if (!book) return `${c} 组书目无「${p.slug}」(或尚 pending)`
+        return dianguBooks && !dianguBooks.has(`${c}/${p.slug}`) ? `${c}/${p.slug} 没有典故表` : null
       default: return null
     }
   }
@@ -442,6 +445,15 @@ async function main() {
     '/tangshi/tangshi300/matrix',
   '/rhyme',
   ])
+  // 组包回流(docs/desk-reading-spec.md §7):概念卡页 / 十课是静态路由;典故页 /<组>/<书>/diangu 按 base/index.json 核书有没有典故表。
+  // 分片由 scripts/build-base-assets.mjs 出(已接进 content:build);缺了就是构建没跑全,算错。
+  const { CONCEPT_GROUPS, cardsPath, COURSE_PATH } = await import(pathToFileURL(path.join(ROOT, 'src/features/base/baseSites.js')).href)
+  for (const g of Object.keys(CONCEPT_GROUPS)) STATIC_ROUTES.add(cardsPath(g))
+  STATIC_ROUTES.add(COURSE_PATH)
+  const baseDir = path.join(CONTENT, 'base')
+  const baseIndex = exists(path.join(baseDir, 'index.json')) ? readJson(path.join(baseDir, 'index.json')) : null
+  if (!baseIndex) errors.push('组包分片缺失: public/content/base/index.json(先跑 npm run content:build),典故页与卡内链接无从核对')
+  const dianguBooks = baseIndex ? new Set(Object.entries(baseIndex.books || {}).filter(([, b]) => b.d).map(([k]) => k)) : undefined
   for (const s of SITES) {
     STATIC_ROUTES.add(s.home)
     for (const n of s.nav || []) STATIC_ROUTES.add(n.to)
@@ -527,6 +539,9 @@ async function main() {
     // 直到本次上线前跑 check-links 才暴露,428 个错误全是它)。
     m = href.match(new RegExp(`^/(${CORPUS_ALT})/([^/]+)/baihua/(\\d+(?:-\\d+)?)$`))
     if (m) return hasBaihua(m[1], m[2], m[3])
+
+    m = href.match(new RegExp(`^/(${CORPUS_ALT})/([^/]+)/diangu$`))
+    if (m) return !dianguBooks || dianguBooks.has(`${m[1]}/${m[2]}`)
 
     return false
   }
@@ -623,7 +638,7 @@ async function main() {
 
   const checkEntity = makeEntityChecker({
     corpusKeys: CORPUS_KEYS, textMeta, manifest, hexIds, yijingClassics, shiliIds,
-    debateIds, debateArticleIds, ditiansuiCaseIds, mingliLearnKeys, bookChapters,
+    debateIds, debateArticleIds, ditiansuiCaseIds, mingliLearnKeys, bookChapters, dianguBooks,
   })
   const checkSitePath = makeSitePathChecker({
     ranked, checkEntity, fileExists: (p) => exists(path.join(ROOT, 'public', p)),
@@ -694,6 +709,36 @@ async function main() {
     }
   }
 
+  // ── 组包分片里的链接(2026-12-01,概念卡 / 典故卡的「去看」、十课的原文步)──────────
+  // 每处落点在构建期已逐条回查过原文;这里再核路由 + 实体(章在不在),并核 index.json 指的分片都在。
+  const baseLinks = { files: 0, links: 0, bad: 0 }
+  if (baseIndex) {
+    const files = new Set()
+    for (const G of Object.values(baseIndex.groups || {})) for (const f of [G.names, ...(G.c || []), ...(G.a || [])]) if (f) files.add(f)
+    for (const b of Object.values(baseIndex.books || {})) if (b.u) files.add(b.u)
+    if (baseIndex.course) files.add(baseIndex.course)
+    for (const g of Object.keys(CONCEPT_GROUPS)) if (!baseIndex.groups?.[g]?.path) err(`组包:概念组「${g}」在 index.json 里没有卡页`)
+    const seen = new Set()
+    const walkLinks = (v, where) => {
+      if (Array.isArray(v)) { v.forEach((x) => walkLinks(x, where)); return }
+      if (!v || typeof v !== 'object') return
+      if (typeof v.h === 'string' && !seen.has(v.h)) {
+        seen.add(v.h)
+        baseLinks.links++
+        const why = checkSitePath(splitHref(v.h))
+        if (why) { baseLinks.bad++; err(`组包坏链: ${where} → ${v.h}(${why})`) }
+      }
+      for (const x of Object.values(v)) if (x && typeof x === 'object') walkLinks(x, where)
+    }
+    for (const f of files) {
+      const file = path.join(baseDir, f)
+      if (!exists(file)) { err(`组包分片缺失: base/${f}`); continue }
+      baseLinks.files++
+      walkLinks(readJson(file), `base/${f}`)
+    }
+    for (const [k, b] of Object.entries(baseIndex.books || {})) if (b.d) { const why = checkSitePath(b.d); if (why) err(`组包典故页坏链: ${k} → ${b.d}(${why})`) }
+  }
+
   // ── og 索引(public/content/og/<片号>.json,{ 路径: [标题, 摘要, 正文] })────────
   // 键即分享卡 / SEO 正文所对应的页面路径:同样过路由 + 实体检查,另核片号(见 checkOgShard)。
   const ogDir = path.join(CONTENT, 'og')
@@ -745,6 +790,7 @@ async function main() {
     `navigate() 调用: ${nav.files} 个文件 · ${nav.calls} 处调用 → ${nav.links} 条静态路径(坏 ${nav.bad})· ${nav.dynamic} 处动态未校(扫 ${jsxFiles.length + jsFiles.length} 个 .jsx/.js)`,
     `.js 链接表: ${jsTable.files} 个文件 · ${jsTable.links} 条静态路径(坏 ${jsTable.bad})· ${jsTable.dynamic} 处模板拼接未校(扫 ${jsFiles.length} 个 .js)`,
     `数据里的链接: ${dataLinks.links} 条(texts.json shape.href + 组首页导读出处;坏 ${dataLinks.bad})`,
+    `组包分片: ${baseLinks.files} 个文件 · ${baseLinks.links} 条站内链接(坏 ${baseLinks.bad})`,
     `og 索引: ${og.shards} 片 · ${og.paths} 条路径(坏 ${og.bad})`,
     `文档路径: ${docPaths} 条(示例跳过 ${docSkipped};只 warn)`,
   ]

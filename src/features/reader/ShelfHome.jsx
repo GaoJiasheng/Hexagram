@@ -4,6 +4,7 @@ import { getReadingProgress } from '../yijing/storage.js'
 import { SITE_MAP } from '../../sites/registry.js'
 import { sizeTier } from './bookSizes.js'
 import SchoolEntry from './SchoolEntry.jsx'
+import BaseHomeEntry from '../base/BaseHomeEntry.jsx'
 import { agoLabel, recentBooks } from '../../shell/recent.js'
 import PLANS from '../../data/reading-home.json'
 import './ShelfHome.css'
@@ -143,6 +144,7 @@ export default function ShelfHome({ corpus, texts, title, subtitle, basePath, di
       <ShelfResume recent={recent} />
 
       <SchoolEntry corpus={corpus} />
+      <BaseHomeEntry corpus={corpus} />
 
       {plan.main?.length > 0 && (
         <section className="shelf-sec" aria-label="从哪里读起">

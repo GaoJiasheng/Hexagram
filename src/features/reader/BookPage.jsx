@@ -17,6 +17,7 @@ import VersionStrip from './VersionStrip.jsx'
 import mingju from '../../data/mingju.json'
 import renwuData from '../../data/renwu.json'
 import timelineData from '../../data/timeline.json'
+import { useBaseBook } from '../base/baseData.js'
 
 // 一本书的目录页(2026-10-07 目录页美化,docs/book-page-proposal.md):原 dao/pages/DaoTextPage 与 reader/CorpusTextPage(已删)
 // 逻辑九成相同,合成这一个。题头右侧一幅「书之象」插图(texts.json `art`,单通道 PNG 当遮罩染主题色)、
@@ -93,6 +94,8 @@ export default function BookPage({ corpus }) {
   const { activeSet } = useLens(chapters || [], words || [], lensActive)
   const tierOf = useMemo(() => (chapters ? tierMap(chapters) : () => 2), [chapters])
   const read = useMemo(() => readChapters(corpus, slug), [corpus, slug])
+  // 组包回流(docs/desk-reading-spec.md §7):有概念卡的书、有典故表的书各加一项(index 异步到手,没有就不加)
+  const base = useBaseBook(corpus, slug)
 
   if (text?.singlePage && text.status !== 'pending') {
     return corpus === 'dao'
@@ -130,6 +133,8 @@ export default function BookPage({ corpus }) {
     mine.length > 0 && { href: `/mingju?group=${corpus}&q=${encodeURIComponent(mingjuQ)}`, tag: '名句', label: `${mine.length} 条` },
     ...people.map((p) => ({ href: `/renwu#${p.id}`, tag: '人物志', label: p.name })),
     onTimeline && { href: `/timeline#tl-${corpus}-${slug}`, tag: '时间轴', label: text.era },
+    base.cards && { href: base.cards.href, tag: base.cards.title.split(' ')[0], label: `${base.cards.n} 张 ›`, desc: `${base.cards.title}：一张卡讲清一个词` },
+    base.diangu && { href: base.diangu.href, tag: '典故', label: `这本书用到的典故 ${base.diangu.n} 条 ›` },
   ].filter(Boolean)
 
   const cellClass = (c) => [

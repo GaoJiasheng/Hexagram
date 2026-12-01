@@ -14,6 +14,15 @@ export default function MingliLearnIndexPage() {
           读这些书之前必须会的六件事：干支、节气、五行、排柱、十神、藏干——读完再进书架。
         </p>
       </div>
+      {/* 组包回流(docs/desk-reading-spec.md §7):十课是卡与原文交替的带读,学堂讲怎么算,两边互指 */}
+      <Link to="/mingli/course" className="daodu-entry">
+        <span className="daodu-entry__tag">入门十课</span>
+        <span className="daodu-entry__text">
+          <span className="daodu-entry__title">从阴阳五行走到格局：一张卡、一段原文交替着读</span>
+          <span className="daodu-entry__sub">每课几张概念卡、几段书里讲它的原文；卡点开即看，原文可跳回书里。</span>
+        </span>
+        <span className="daodu-entry__go" aria-hidden="true">›</span>
+      </Link>
       <div className="basics-index-list">
         {LEARN_TOPICS.map((t, i) => (
           <Link key={t.key} to={`/mingli/learn/${t.key}`} className="basics-index-card">

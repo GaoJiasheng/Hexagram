@@ -6,6 +6,7 @@ import { getRecentHexagrams, getDivinations, getReadingProgress, getProgress } f
 import { LEARN_TOPICS } from '../learnTopics.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import SchoolEntry from '../../reader/SchoolEntry.jsx'
+import BaseHomeEntry from '../../base/BaseHomeEntry.jsx'
 import DaoduEntry from '../../reader/DaoduEntry.jsx'
 
 // 易经首页(owner 2026-10-01 review):去掉「今日一卦」与道藏入口,把四个模块直接在首页展开——
@@ -115,6 +116,7 @@ export default function HomePage() {
       <section className="home-section home-guides">
         <SchoolEntry corpus="yijing" />
         <DaoduEntry corpus="yijing" slug="zhouyi" bookTitle="周易" />
+        <BaseHomeEntry corpus="yijing" />
       </section>
 
       {/* ① 原文研读:六十四卦全列 */}

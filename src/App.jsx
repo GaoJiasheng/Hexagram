@@ -13,6 +13,7 @@ import { useTelemetry } from './features/telemetry.js'
 import { ensureSerifFont } from './features/fonts.js'
 import { useReadClock } from './features/reading/readClock.js'
 import { useSearchFlash } from './features/search/searchFlash.js'
+import BaseDrawerHost from './features/base/BaseDrawerHost.jsx'
 import { useBooksSecretTap } from './features/books/booksSecretTap.js'
 import { useShell } from './shell/shell.js'
 import AppTabs from './shell/AppTabs.jsx'
@@ -21,6 +22,10 @@ import './shell/shell.css'
 
 // 全站搜索面板按需加载:搜索页面、经典、正文、白话、注疏、专题。
 const GlobalSearchPalette = lazy(() => import('./features/search/GlobalSearchPalette.jsx'))
+// 组包回流(概念卡 / 典故 / 入门十课,docs/desk-reading-spec.md §7):阅读页气泡开卡的抽屉挂在这里,本体懒加载
+const BaseCardsPage = lazy(() => import('./features/base/BaseCardsPage.jsx'))
+const DianguPage = lazy(() => import('./features/base/DianguPage.jsx'))
+const BaseCoursePage = lazy(() => import('./features/base/CoursePage.jsx'))
 
 // 页面全部按路由懒加载(v11 §2),首包只留壳与搜索
 // Pages — 易经研习模块
@@ -579,6 +584,18 @@ function AppContent() {
           {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli'].map((c) => (
             <Route key={`${c}-baihua`} path={`/${c}/:slug/baihua/:chapter`} element={<BaihuaPage corpus={c} />} />
           ))}
+          {/* 组包回流(docs/desk-reading-spec.md §7):七组概念卡页、各书典故页、命理入门十课。静态段压过 /:slug,顺序无关 */}
+          <Route path="/mingli/cards" element={<BaseCardsPage group="mingli" />} />
+          <Route path="/zhongyi/cards" element={<BaseCardsPage group="zhongyi" />} />
+          <Route path="/fo/cards" element={<BaseCardsPage group="fo" />} />
+          <Route path="/xin/cards" element={<BaseCardsPage group="xin" />} />
+          <Route path="/ru/cards" element={<BaseCardsPage group="lixue" />} />
+          <Route path="/dao/cards" element={<BaseCardsPage group="dao" />} />
+          <Route path="/yijing/cards" element={<BaseCardsPage group="yijing" />} />
+          <Route path="/mingli/course" element={<BaseCoursePage />} />
+          {['guwen', 'tangshi', 'songci', 'yuanqu', 'ru', 'fa', 'zong', 'bing'].map((c) => (
+            <Route key={`${c}-diangu`} path={`/${c}/:slug/diangu`} element={<DianguPage corpus={c} />} />
+          ))}
           {/* 诸学总门户(v15):左上角 logo 全站可达的公开总入口,列全部分组 */}
           {/* 2026-09-30 owner:「/hexagram 直接指向首页即可」——总门户与首页合一;老链接 / 已分享地址仍通 */}
           <Route path={MASTER_PORTAL_PATH} element={<Navigate to="/" replace />} />
@@ -636,6 +653,7 @@ function AppContent() {
         </button>
       </footer>}
       {!isPortal && <MobileNav module={module} canSwitch={canSwitch} otherSite={otherSite} onPortal={openPortal} onSearch={openSearch} />}
+      <BaseDrawerHost />
       {searchOpen && (
         <Suspense fallback={null}>
           <GlobalSearchPalette open onClose={() => setSearchOpen(false)} />

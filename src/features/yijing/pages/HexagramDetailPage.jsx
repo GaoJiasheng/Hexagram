@@ -24,6 +24,7 @@ import {
 } from '../storage.js'
 import { getHexAnchors } from '../zhushiAnchored.js'
 import { useXiangzhu } from '../../reader/xiangzhu.js'
+import { BaseSpot, useBasePrefetch } from '../../base/BaseSpot.jsx'
 import shili from '../../../data/yijing/shili.json'
 import shishi from '../../../data/yijing/shishi.json'
 import BaihuaBlock from '../../reader/BaihuaBlock.jsx'
@@ -189,6 +190,9 @@ export default function HexagramDetailPage() {
   // 先按简注渲染,分片到了原地升级。hook 须在提前 return 之前。
   const xzAll = useXiangzhu('yijing', 'hexagrams', hex ? [hex.id] : [])
   const xzPart = (key) => (hex && xzAll[hex.id]?.[key]) || null
+  // 组包(占辞与爻位概念卡):注释气泡里的「概念 ›」;坐标 = 卦序 + 部位键(与详注同)
+  useBasePrefetch('yijing', 'hexagrams')
+  const sp = (seg) => (hex ? { corpus: 'yijing', slug: 'hexagrams', ch: hex.id, seg } : null)
 
   if (!hex) {
     return (
@@ -375,7 +379,7 @@ export default function HexagramDetailPage() {
             sourceLabel="卦辞"
             onQuote={openQuote}
           >
-            <ClassicText original={hex.judgment.original} translation={hex.judgment.translation} annotate detail={xzPart('judgment')} />
+            <BaseSpot value={sp('judgment')}><ClassicText original={hex.judgment.original} translation={hex.judgment.translation} annotate detail={xzPart('judgment')} /></BaseSpot>
           </MarkableBlock>
         </section>
 
@@ -396,7 +400,7 @@ export default function HexagramDetailPage() {
               sourceLabel="彖传"
               onQuote={openQuote}
             >
-              <ClassicText original={hex.tuan.original} translation={hex.tuan.translation} anchors={getHexAnchors(hex.id, 'tuan')} detail={xzPart('tuan')} />
+              <BaseSpot value={sp('tuan')}><ClassicText original={hex.tuan.original} translation={hex.tuan.translation} anchors={getHexAnchors(hex.id, 'tuan')} detail={xzPart('tuan')} /></BaseSpot>
             </MarkableBlock>
           )}
         </section>
@@ -419,7 +423,7 @@ export default function HexagramDetailPage() {
               sourceLabel="象传"
               onQuote={openQuote}
             >
-              <ClassicText original={hex.daxiang.original} translation={hex.daxiang.translation} anchors={getHexAnchors(hex.id, 'daxiang')} detail={xzPart('daxiang')} />
+              <BaseSpot value={sp('daxiang')}><ClassicText original={hex.daxiang.original} translation={hex.daxiang.translation} anchors={getHexAnchors(hex.id, 'daxiang')} detail={xzPart('daxiang')} /></BaseSpot>
             </MarkableBlock>
           )}
         </section>
@@ -440,6 +444,7 @@ export default function HexagramDetailPage() {
                 xiaoxiangAnchors={getHexAnchors(hex.id, 'xiaoxiang', i + 1)}
                 lineDetail={xzPart(`l${i + 1}`)}
                 xiaoxiangDetail={xzPart(`x${i + 1}`)}
+                spotFor={sp}
                 onQuote={openQuote}
                 markKeyFor={markKeyFor}
                 markProps={markProps}
@@ -460,7 +465,7 @@ export default function HexagramDetailPage() {
                   sourceLabel={hex.extra.use.title}
                   onQuote={openQuote}
                 >
-                  <p className="line-row__text"><AnnotatedText text={hex.extra.use.original} detail={xzPart('use')} /></p>
+                  <p className="line-row__text"><AnnotatedText text={hex.extra.use.original} detail={xzPart('use')} spot={sp('use')} /></p>
                 </MarkableBlock>
                 {hex.extra.use.xiaoxiang?.original && (
                   <MarkableBlock
@@ -474,7 +479,7 @@ export default function HexagramDetailPage() {
                   >
                     <p className="line-row__xiaoxiang">
                       {getHexAnchors(hex.id, 'xiaoxiang', 'use') || xzPart('xuse')
-                        ? <AnnotatedText text={hex.extra.use.xiaoxiang.original} anchors={getHexAnchors(hex.id, 'xiaoxiang', 'use')} dict={false} detail={xzPart('xuse')} />
+                        ? <AnnotatedText text={hex.extra.use.xiaoxiang.original} anchors={getHexAnchors(hex.id, 'xiaoxiang', 'use')} dict={false} detail={xzPart('xuse')} spot={sp('xuse')} />
                         : hex.extra.use.xiaoxiang.original}
                     </p>
                   </MarkableBlock>
@@ -512,7 +517,7 @@ export default function HexagramDetailPage() {
                     sourceLabel="文言传"
                     onQuote={openQuote}
                   >
-                    <ClassicText original={para.original} translation={para.translation} anchors={getHexAnchors(hex.id, 'wenyan', i)} detail={xzPart(`w${i}`)} />
+                    <BaseSpot value={sp(`w${i}`)}><ClassicText original={para.original} translation={para.translation} anchors={getHexAnchors(hex.id, 'wenyan', i)} detail={xzPart(`w${i}`)} /></BaseSpot>
                   </MarkableBlock>
                 ))}
               </div>

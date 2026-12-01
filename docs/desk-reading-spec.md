@@ -645,3 +645,14 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 内容全由 Codex 产,办法相同:先由脚本从这一组的详注里把高频词与「讲出典的注」筛出来备成分片 → Codex 归并成概念表 / 典故表(主会话审)→ Codex 写卡(只许引分片里的原文与站内导读)→ Codex 另核 → 脚本过闸。详注里已经零散写着的知识,是这一层的原料——**不是再写一遍,是把散的收拢成体系**。
 
 次序:命理(样板)→ 心学理学与佛(只有卡,最省)→ 中医 → 周易占辞与内丹 → 出典层(诗词曲、古文、儒法诸书;量最大,放最后)。
+
+## 7 · 回流网站(2026-12-01)
+
+组包的概念卡、典故、命理入门十课接进网站;小史不回流(网站已有家级导读)。卡里的字一个不动,只换坐标、排版。
+
+- **组 → 站**:`src/features/base/baseSites.js` 一张表,前后端共用。概念组 mingli → `/mingli`、zhongyi → `/zhongyi`、fo → `/fo`、xin → `/xin`、dao(内丹三本)→ `/dao`、yijing → `/yijing`、lixue → `/ru`;典故组 guwen / tangshi / songci / yuanqu / ru / fa / zong / bing 各回本站。页名、印章字、气泡小签、红线声明(沿用站内现成措辞)都在这张表里。
+- **构建**:`node scripts/build-base-assets.mjs`(`--check` 只核不写)。真源经 `build-base.mjs` 的 `loadSources + resolveBases`(一书多组同 §6.4b 末),把每个书桌落点 `{book, ch, seg, k}` 解成站内 `{corpus, slug, ch, seg}`:书桌章号按 `scripts/desk/books.mjs` 的书单逐 slug 连编(庄子三篇、周易 64 卦 + 十翼五种);段号——周易按 `hexParts` 次序转部位键(judgment / tuan / daxiang / l1… / x1… / use / xuse / w0…)、十翼按非空段次序,其余书即站内 paragraphs 下标。**逐条回查**章在、段在、`k` 是该段原文精确子串,不中即失败并列出哪一条,不落盘。
+- **产物**(`public/content/base/`,文件名带内容哈希,`index.json` 指路):`index.json`(组:站、卡页、张数 / 条数、各分片名;书:属哪组、有没有概念、典故条数、轻索引名、典故页)· `<组>.names.*.json`(卡目录:id 名字 别称 层级 brief)· `<组>.c<n>.*.json` / `<组>.a<n>.*.json`(卡全文 / 典故全文,按 `chunkOf(id, 片数)` 分片,每片约 90 KB)· `<corpus>.<slug>.uses.*.json`(一本书「哪章哪段哪个词是哪条典故」+ 典故页清单)· `course.*.json`。落点存成 `{h 链接, t 题名, k?}`,无 `k` 的(命例、十课原文步)带站内这一段原文 `x`。链接 `?seg=&hl=#锚`:`seg` 让长章落到那一屏,`#p<段号>` / `#seg-<章>-<段>` / 卦页 `#line3` 定段,`searchFlash` 先在锚指的那一段里找 `hl` 再闪。
+- **页面**:概念卡页 `/<站>/cards`(七组,按 tier 分区、页内筛、抽屉开卡、`?c=` 深链)· 典故页 `/<站>/<书>/diangu`(有典故的 20 本)· `/mingli/course`。阅读页(读经通用阅读器、道藏、易经卦页与经传页)在每段外套 `BaseSpot` 坐标;注释气泡打开时,词头是本组概念名 / 别称 → 多一行「概念 ›」,这一处与某条典故用处的 `k` 区间重叠 → 多一行「典故 ›」,点了开抽屉(`BaseDrawerHost`,不离开阅读页)。只挂在已有气泡上,不加新记号;取不到分片一切照旧。
+- **闸**:构建期回查(上);`scripts/build-base-assets.test.js`(解坐标、部位键、回查失败、分片落位);`check-links` 认 `/<站>/cards`、`/mingli/course`、`/<站>/<书>/diangu`(按 index 核书有典故表),并逐条核分片里所有 `h` 的路由与实体。新页由 `build-content-assets` 登记进搜索 / og 索引 / sitemap。
+- **接线**:`content:build` 需先跑 `node scripts/build-base-assets.mjs`(组包真源或书单变了就要重出)。
