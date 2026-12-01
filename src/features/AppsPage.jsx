@@ -2,9 +2,11 @@ import { Link } from 'react-router-dom'
 import { Capacitor } from '@capacitor/core'
 import { usePageTitle } from './yijing/hooks/usePageTitle.js'
 
-// 两个 App 的介绍页(中立外壳,/apps)。书桌上架前「下载」处只写状态,上架后把 DESK_STORE 填上即可。
-const GUANXIANG_STORE = 'https://apps.apple.com/cn/app/id6782626551'
-const DESK_STORE = ''
+// 两个 App 的介绍页(中立外壳,/apps)。
+// 商店链接不带地区段:苹果按访客所在商店区自动跳转。两个 App 目前都不在中国大陆区(2026-12-01 查:/cn/ 404、lookup 无结果),
+// 写死 /cn/ 会让所有人落到 404。
+const GUANXIANG_STORE = 'https://apps.apple.com/app/id6782626551'
+const DESK_STORE = 'https://apps.apple.com/app/id6837960311'
 // 书包标准、skill、示例只由网站托管(观象 App 的包里不带 /desk/ 那一份),App 里一律指到线上
 const STANDARD_WEB = '/desk/standard/'
 const STANDARD_ORIGIN = 'https://hexa.gavin.pub/desk/standard/'
