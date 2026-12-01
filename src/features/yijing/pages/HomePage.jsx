@@ -6,6 +6,7 @@ import { getRecentHexagrams, getDivinations, getReadingProgress, getProgress } f
 import { LEARN_TOPICS } from '../learnTopics.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import SchoolEntry from '../../reader/SchoolEntry.jsx'
+import StudyHomeEntry from '../../study/StudyHomeEntry.jsx'
 import BaseHomeEntry from '../../base/BaseHomeEntry.jsx'
 import DaoduEntry from '../../reader/DaoduEntry.jsx'
 
@@ -116,6 +117,7 @@ export default function HomePage() {
       <section className="home-section home-guides">
         <SchoolEntry corpus="yijing" />
         <DaoduEntry corpus="yijing" slug="zhouyi" bookTitle="周易" />
+        <StudyHomeEntry corpus="yijing" slug="hexagrams" sub="六十四卦与十翼怎么排、经传互指、一爻的经传各处、大象六十四条。" />
         <BaseHomeEntry corpus="yijing" />
       </section>
 

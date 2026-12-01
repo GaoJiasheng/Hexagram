@@ -291,7 +291,7 @@ export function extractDocPaths(src) {
 export function makeEntityChecker(ctx) {
   const {
     corpusKeys = new Set(), textMeta = {}, manifest = {}, hexIds, yijingClassics, shiliIds,
-    debateIds, debateArticleIds, ditiansuiCaseIds, mingliLearnKeys, bookChapters, dianguBooks,
+    debateIds, debateArticleIds, ditiansuiCaseIds, mingliLearnKeys, bookChapters, dianguBooks, dufaPages,
   } = ctx
   const isInt = (v) => /^\d+$/.test(String(v))
   const bookOf = (c, slug) => textMeta[c]?.find((t) => t.slug === slug && t.status !== 'pending')
@@ -324,6 +324,9 @@ export function makeEntityChecker(ctx) {
       case '/books/:slug':
       case '/books/:slug/overview':
         return bookChapters && !bookChapters.has(p.slug) ? `书房无「${p.slug}」` : null
+      // 读法页:周易是显式路由 /yijing/zhouyi/dufa(静态,只核 index 里有它);其余 /<站>/:slug/dufa 按 study/index.json 核
+      case '/yijing/zhouyi/dufa':
+        return dufaPages && !dufaPages.has('/yijing/zhouyi/dufa') ? '周易没有读法页' : null
       case '/books/:slug/:chapter':
         if (!bookChapters) return null
         if (!bookChapters.has(p.slug)) return `书房无「${p.slug}」`
@@ -347,6 +350,9 @@ export function makeEntityChecker(ctx) {
       case '/:slug/diangu':
         if (!book) return `${c} 组书目无「${p.slug}」(或尚 pending)`
         return dianguBooks && !dianguBooks.has(`${c}/${p.slug}`) ? `${c}/${p.slug} 没有典故表` : null
+      // 读法页的 slug 不一定是站内书(庄子三篇合一页:/dao/zhuangzi/dufa),只按 study/index.json 核
+      case '/:slug/dufa':
+        return dufaPages && !dufaPages.has(`/${c}/${p.slug}/dufa`) ? `${c}/${p.slug} 没有读法页` : null
       default: return null
     }
   }
@@ -454,6 +460,11 @@ async function main() {
   const baseIndex = exists(path.join(baseDir, 'index.json')) ? readJson(path.join(baseDir, 'index.json')) : null
   if (!baseIndex) errors.push('组包分片缺失: public/content/base/index.json(先跑 npm run content:build),典故页与卡内链接无从核对')
   const dianguBooks = baseIndex ? new Set(Object.entries(baseIndex.books || {}).filter(([, b]) => b.d).map(([k]) => k)) : undefined
+  // 读法页(docs/desk-reading-spec.md §7.1):/<站>/<slug>/dufa 按 study/index.json 核这一页在不在;分片由 scripts/build-study-assets.mjs 出
+  const studyDir = path.join(CONTENT, 'study')
+  const studyIndex = exists(path.join(studyDir, 'index.json')) ? readJson(path.join(studyDir, 'index.json')) : null
+  if (!studyIndex) errors.push('读法分片缺失: public/content/study/index.json(先跑 node scripts/build-study-assets.mjs),读法页与分片内链接无从核对')
+  const dufaPages = studyIndex ? new Set(Object.values(studyIndex.books || {}).map((b) => b.p)) : undefined
   for (const s of SITES) {
     STATIC_ROUTES.add(s.home)
     for (const n of s.nav || []) STATIC_ROUTES.add(n.to)
@@ -542,6 +553,9 @@ async function main() {
 
     m = href.match(new RegExp(`^/(${CORPUS_ALT})/([^/]+)/diangu$`))
     if (m) return !dianguBooks || dianguBooks.has(`${m[1]}/${m[2]}`)
+
+    m = href.match(new RegExp(`^/(${CORPUS_ALT}|yijing)/([^/]+)/dufa$`))
+    if (m) return !dufaPages || dufaPages.has(href)
 
     return false
   }
@@ -638,7 +652,7 @@ async function main() {
 
   const checkEntity = makeEntityChecker({
     corpusKeys: CORPUS_KEYS, textMeta, manifest, hexIds, yijingClassics, shiliIds,
-    debateIds, debateArticleIds, ditiansuiCaseIds, mingliLearnKeys, bookChapters, dianguBooks,
+    debateIds, debateArticleIds, ditiansuiCaseIds, mingliLearnKeys, bookChapters, dianguBooks, dufaPages,
   })
   const checkSitePath = makeSitePathChecker({
     ranked, checkEntity, fileExists: (p) => exists(path.join(ROOT, 'public', p)),
@@ -739,6 +753,32 @@ async function main() {
     for (const [k, b] of Object.entries(baseIndex.books || {})) if (b.d) { const why = checkSitePath(b.d); if (why) err(`组包典故页坏链: ${k} → ${b.d}(${why})`) }
   }
 
+  // ── 读法分片里的链接(2026-12-01,读法页的「去看」、结构图的章、互指两头、筛读路径的章……)──────────
+  // 每处落点在构建期已逐条回查过原文;这里再核路由 + 实体,并核 index.json 指的分片都在、页路径都过路由。
+  const studyLinks = { files: 0, links: 0, bad: 0 }
+  if (studyIndex) {
+    const seen = new Set()
+    const walkStudy = (v, where) => {
+      if (Array.isArray(v)) { v.forEach((x) => walkStudy(x, where)); return }
+      if (!v || typeof v !== 'object') return
+      for (const key of ['h', 'p', 'home']) {
+        const h = v[key]
+        if (typeof h !== 'string' || !h.startsWith('/') || seen.has(h)) continue
+        seen.add(h)
+        studyLinks.links++
+        const why = checkSitePath(splitHref(h))
+        if (why) { studyLinks.bad++; err(`读法坏链: ${where} → ${h}(${why})`) }
+      }
+      for (const x of Object.values(v)) if (x && typeof x === 'object') walkStudy(x, where)
+    }
+    for (const [id, b] of Object.entries(studyIndex.books || {})) {
+      const file = path.join(studyDir, b.f)
+      if (!exists(file)) { err(`读法分片缺失: study/${b.f}(${id})`); continue }
+      studyLinks.files++
+      walkStudy(readJson(file), `study/${b.f}`)
+    }
+  }
+
   // ── og 索引(public/content/og/<片号>.json,{ 路径: [标题, 摘要, 正文] })────────
   // 键即分享卡 / SEO 正文所对应的页面路径:同样过路由 + 实体检查,另核片号(见 checkOgShard)。
   const ogDir = path.join(CONTENT, 'og')
@@ -791,6 +831,7 @@ async function main() {
     `.js 链接表: ${jsTable.files} 个文件 · ${jsTable.links} 条静态路径(坏 ${jsTable.bad})· ${jsTable.dynamic} 处模板拼接未校(扫 ${jsFiles.length} 个 .js)`,
     `数据里的链接: ${dataLinks.links} 条(texts.json shape.href + 组首页导读出处;坏 ${dataLinks.bad})`,
     `组包分片: ${baseLinks.files} 个文件 · ${baseLinks.links} 条站内链接(坏 ${baseLinks.bad})`,
+    `读法分片: ${studyLinks.files} 个文件 · ${studyLinks.links} 条站内链接(坏 ${studyLinks.bad})`,
     `og 索引: ${og.shards} 片 · ${og.paths} 条路径(坏 ${og.bad})`,
     `文档路径: ${docPaths} 条(示例跳过 ${docSkipped};只 warn)`,
   ]

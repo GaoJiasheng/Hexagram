@@ -26,6 +26,8 @@ const GlobalSearchPalette = lazy(() => import('./features/search/GlobalSearchPal
 const BaseCardsPage = lazy(() => import('./features/base/BaseCardsPage.jsx'))
 const DianguPage = lazy(() => import('./features/base/DianguPage.jsx'))
 const BaseCoursePage = lazy(() => import('./features/base/CoursePage.jsx'))
+// 读法页(书桌读法包回流,docs/desk-reading-spec.md §7.1):/<站>/<slug>/dufa,周易 /yijing/zhouyi/dufa
+const DufaPage = lazy(() => import('./features/study/DufaPage.jsx'))
 
 // 页面全部按路由懒加载(v11 §2),首包只留壳与搜索
 // Pages — 易经研习模块
@@ -595,6 +597,11 @@ function AppContent() {
           <Route path="/mingli/course" element={<BaseCoursePage />} />
           {['guwen', 'tangshi', 'songci', 'yuanqu', 'ru', 'fa', 'zong', 'bing'].map((c) => (
             <Route key={`${c}-diangu`} path={`/${c}/:slug/diangu`} element={<DianguPage corpus={c} />} />
+          ))}
+          {/* 读法页(docs/desk-reading-spec.md §7.1):有没有这本书的读法由 study/index.json 定,页里取不到就说一句;静态段压过 /:slug/:chapter */}
+          <Route path="/yijing/zhouyi/dufa" element={<DufaPage />} />
+          {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli'].map((c) => (
+            <Route key={`${c}-dufa`} path={`/${c}/:slug/dufa`} element={<DufaPage />} />
           ))}
           {/* 诸学总门户(v15):左上角 logo 全站可达的公开总入口,列全部分组 */}
           {/* 2026-09-30 owner:「/hexagram 直接指向首页即可」——总门户与首页合一;老链接 / 已分享地址仍通 */}

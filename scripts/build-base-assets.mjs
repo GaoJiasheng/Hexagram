@@ -128,9 +128,13 @@ export function resolveAt(at) {
   // 一章多首 / 多条的书:再带上这一首的诗题(诗经《既醉》)或这一条的条名(传习录 pieces)
   const sub = subTitleOf(corpus, slug, ch, chap, s.seg)
   if (sub) t += ` · ${sub}`
+  // 诗题段(poemTitles 的书里独立成段的《X》)在读经页上升格成「诗头」,没有 #p<段号> 那个锚,只有 #seg-<章>-<段>
+  let h = spotHref(corpus, slug, ch, s.seg, at.k)
+  const meta = corpus === 'yijing' ? null : metaOf(corpus, slug)
+  if (meta?.poemTitles && /^《[^》]+》$/.test(String(s.o).trim())) h = h.replace(/#p\d+$/, `#seg-${ch}-${s.seg}`)
   return {
     ok: true,
-    spot: { b: `${corpus}/${slug}`, corpus, slug, ch, seg: s.seg, ...(at.k ? { k: at.k } : {}), h: spotHref(corpus, slug, ch, s.seg, at.k), t, o: s.o },
+    spot: { b: `${corpus}/${slug}`, corpus, slug, ch, seg: s.seg, ...(at.k ? { k: at.k } : {}), h, t, o: s.o },
   }
 }
 

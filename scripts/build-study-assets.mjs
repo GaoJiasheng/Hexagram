@@ -1,0 +1,481 @@
+#!/usr/bin/env node
+// 读法包(书桌给 19 本书写的结构 / 第二目录 / 汇读 / 骨架 / 筛读 / 背诵 / 互指 / 叠章 / 辨伪)→ 网站分片(docs/desk-reading-spec.md §7.1)。
+//   node scripts/build-study-assets.mjs           读真源、解坐标、逐条回查,写 public/content/study/
+//   node scripts/build-study-assets.mjs --check   只解析与回查,不落盘
+//
+// 真源 scripts/authored/desk-study/<id>.json(人写)+ derived/<id>/*.json(派生、人核过;今只有周易),合并法同
+// scripts/desk/build-study.mjs 的 merge(这里只读、不过书桌的闸——那道闸在 build-study 里)。机算的 base / needs / pillars、
+// backrefs 这一单不用;parallel、quiz、marks、speakers 网站不显示。**数据里的字一个不动**,只换坐标、排版。
+//
+// 坐标:读法包的落点 {book?, ch, seg, k?} 是书桌坐标,book 省了就是本书;解法与回查全用单 A 的 resolveAt(build-base-assets.mjs):
+// 章在、段在、k 是该段原文的精确子串,不中即失败并列出是哪一条,不落盘。
+// 页面要显示原文片段的地方,构建时从站内原文切好放进分片:有 k 用 k;没有 k 取该段原文(≤ 48 字照录,长的取前 40 字加「……」)。
+//
+// 产出(文件名带内容哈希,由 index.json 指路;PWA 对 /content/ 是 StaleWhileRevalidate,固定文件名会新旧错配):
+//   study/index.json              { v, books:{<书桌 id>:{p 页路径, t 书名, f 分片, s:[有的节], dub?}}, site:{"corpus/slug": 书桌 id} }
+//   study/<书桌 id>.<哈希>.json    这本书的读法页全部内容(格式见 collectOne 的 out)
+// 落点在分片里存成 {h 链接, t 题名, x? 原文片段, o? 1 = 别的书};只到章的 {h, t}。
+import fs from 'node:fs'
+import path from 'node:path'
+import crypto from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+import { resolveAt, deskChapters, chapterPath, bookTitle } from './build-base-assets.mjs'
+import { loadBook, textsOf } from './lib/xiangzhu.mjs'
+import { dufaPath, RELATED_AT } from '../src/features/study/studySites.js'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+export const OUT = path.join(ROOT, 'public/content/study')
+const AUTHORED = path.join(ROOT, 'scripts/authored/desk-study')
+const SKIP = new Set(['plan.json'])
+export const MAX_BYTES = 400 * 1024
+
+// ── 真源 ───────────────────────────────────────────────────────────
+const MAP_KEYS = ['layers', 'cards', 'sets', 'speakers', 'skeleton', 'stanzas', 'dissect']
+const LIST_KEYS = ['xrefs', 'recite', 'quiz', 'paths', 'indexes', 'parallel', 'flaws']
+/** 真源里有读法包的书(书桌 id,按字母序)。 */
+export function studyIds(dir = AUTHORED) {
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json') && !SKIP.has(f)).map((f) => f.replace(/\.json$/, '')).sort()
+}
+/** 人写的真源 + derived/<id>/ 的派生片段,合并成一份(只读;同键两边都写的,人写的为准——书桌的闸会报,这里不重报)。 */
+export function loadStudy(id, dir = AUTHORED) {
+  const src = JSON.parse(fs.readFileSync(path.join(dir, `${id}.json`), 'utf8'))
+  const out = { ...src }
+  const dDir = path.join(dir, 'derived', id)
+  if (fs.existsSync(dDir)) {
+    for (const f of fs.readdirSync(dDir).filter((f) => f.endsWith('.json')).sort()) {
+      const part = JSON.parse(fs.readFileSync(path.join(dDir, f), 'utf8'))
+      for (const [k, v] of Object.entries(part)) {
+        if (k === 'book' || k === 'v') continue
+        if (MAP_KEYS.includes(k)) out[k] = { ...v, ...(out[k] || {}) }
+        else if (LIST_KEYS.includes(k)) out[k] = [...(out[k] || []), ...v]
+        else if (out[k] === undefined) out[k] = v
+      }
+    }
+  }
+  return out
+}
+
+// ── 工具 ───────────────────────────────────────────────────────────
+const hash = (s) => crypto.createHash('sha1').update(s).digest('hex').slice(0, 10)
+const chars = (s) => [...String(s ?? '')]
+/** 原文片段:有 k 用 k;没有 k 取该段原文(≤ 48 字照录,长的取前 40 字加省略号)。 */
+export function snippet(o, k) {
+  if (k) return k
+  const c = chars(o)
+  return c.length <= 48 ? c.join('') : `${c.slice(0, 40).join('')}……`
+}
+const strip = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && !(Array.isArray(v) && !v.length)))
+
+/** 书桌书的一章 → { h 章链接, t 题名 }(不带段)。没有这一章返回 null。 */
+export function chapterRef(bookId, ch) {
+  const dc = (deskChapters(bookId) || [])[ch - 1]
+  if (!dc) return null
+  const b = loadBook(dc.corpus, dc.slug)
+  const chap = b?.chapters.find((c) => c.no === dc.ch)
+  if (!chap) return null
+  let t = `《${bookTitle(dc.corpus, dc.slug)}》`
+  if (b.chapters.length > 1 || dc.slug === 'hexagrams') t += chap.title ? `· ${chap.title}` : `· 第 ${dc.ch} 章`
+  return { h: chapterPath(dc.corpus, dc.slug, dc.ch), t, ct: chap.title || '' }
+}
+
+/** 一本书的诗题段(texts.json poemTitles):seg → 这一首的题(诗经)。 */
+function poemTitleAt(corpus, slug, ch, seg) {
+  const b = loadBook(corpus, slug)
+  const chap = b?.chapters.find((c) => c.no === ch)
+  if (!chap) return null
+  for (let i = seg; i >= 0; i--) {
+    const x = chap.segs.find((y) => y.seg === i)
+    const m = x && /^《([^》]+)》$/.exec(x.o.trim())
+    if (m) return { i, title: m[1] }
+  }
+  return null
+}
+
+/**
+ * 诗题段(诗经《关雎》那一段)在读经页上升格成「诗头」、不占段号,没有 #p<段号> 那个锚,只有 #seg-<章>-<段>;
+ * 指到诗题的链接换成后者(读法页的诗题目录、叠章索引、筛读路径都指诗题)。别的段照 spotHref 原样。
+ */
+export function titleAnchor(spot) {
+  const meta = spot.corpus === 'yijing' ? null : textsOf(spot.corpus).find((t) => t.slug === spot.slug)
+  if (!meta?.poemTitles || !/^《[^》]+》$/.test(String(spot.o).trim())) return spot.h
+  return spot.h.replace(/#p\d+$/, `#seg-${spot.ch}-${spot.seg}`)
+}
+
+// ── 一本书 ─────────────────────────────────────────────────────────
+/**
+ * 一本书的读法包 → 网站分片内容。返回 { out, errors, stats }。
+ * opts.howto / dubious / title 由 collectStudy 从 texts.json 补(书目元数据,不在读法包里)。
+ */
+export function collectOne(id, pack, opts = {}) {
+  const errors = []
+  const stats = { refs: 0 }
+  const chs = deskChapters(id)
+  if (!chs) return { out: null, errors: [`${id}:书桌书单里没有这本书`], stats }
+  const R = (where, at, extra = {}) => {
+    if (!at || typeof at !== 'object') { errors.push(`${id} ${where}:落点不是对象 —— ${JSON.stringify(at)}`); return null }
+    const full = { ...at, ...extra, book: at.book || id }
+    if (full.seg == null) {
+      // 只到章的落点(筛读路径的章、结构图的章)
+      const c = chapterRef(full.book, full.ch)
+      stats.refs++
+      if (!c) { errors.push(`${id} ${where}:《${full.book}》没有第 ${full.ch} 章 —— ${JSON.stringify(at)}`); return null }
+      return { h: c.h, t: c.t, ...(full.book !== id ? { o: 1 } : {}) }
+    }
+    const r = resolveAt(full)
+    stats.refs++
+    if (!r.ok) { errors.push(`${id} ${where}:${r.why} —— ${JSON.stringify(at)}`); return null }
+    const s = r.spot
+    return { h: titleAnchor(s), t: s.t, x: snippet(s.o, s.k), ...(full.book !== id ? { o: 1 } : {}) }
+  }
+  const CH = (where, ch) => {
+    const c = chapterRef(id, ch)
+    stats.refs++
+    if (!c) { errors.push(`${id} ${where}:没有第 ${ch} 章`); return null }
+    return c
+  }
+
+  const cardsSrc = pack.cards || {}
+  const wantCards = new Set()
+  const want = (k) => { if (typeof k === 'string' && k) wantCards.add(k) }
+  const setsSrc = pack.sets || {}
+  const forgery = pack.kind === 'forgery'
+  const out = { id, t: opts.title || bookTitle(chs[0].corpus, chs[0].slug), p: dufaPath(id, chs[0].corpus, chs[0].slug) }
+  if (opts.home) out.home = opts.home
+  if (opts.homeSingle) out.homeSingle = 1
+  if (opts.howto) out.howto = opts.howto
+  if (opts.related?.length) out.related = opts.related
+  if (forgery) {
+    out.kind = 'forgery'
+    if (pack.source?.daodu) out.daodu = { h: `/${chs[0].corpus}/${pack.source.daodu}/daodu` }
+  } else if (opts.dubious) out.dub = 1
+
+  // —— 页头:分几层
+  const layers = Object.entries(pack.layers || {}).map(([key, l]) => {
+    const own = l.card && cardsSrc[l.card] ? [l.card] : []
+    // 一层底下的说明卡(周易:卦辞、爻辞、彖传、大象……):卡的 layer 是这一层、键里没有「:」(不是故事、事例这类节卡)、不超过 12 张
+    const more = Object.entries(cardsSrc).filter(([k, c]) => c.layer === key && !k.includes(':') && !own.includes(k)).map(([k]) => k)
+    const cards = [...own, ...(more.length <= 12 ? more : [])]
+    cards.forEach(want)
+    return strip({ key, name: l.name, note: l.note || l.toc, cards })
+  })
+  if (layers.length) out.layers = layers
+  if (cardsSrc.howto) { want('howto'); out.howtoCard = 'howto' }
+
+  // —— 全书结构
+  const outlines = (Array.isArray(pack.outline) ? pack.outline : pack.outline ? [pack.outline] : []).map((o, oi) => {
+    const W = `outline[${oi}]`
+    const node = (n, path) => {
+      want(n.card)
+      const x = { title: n.title }
+      if (n.note) x.note = n.note
+      if (n.card) x.card = n.card
+      if (n.at) x.at = R(`${W} 节点「${n.title}」at`, n.at)
+      else if (Number.isInteger(n.from)) {
+        const c = CH(`${W} 节点「${n.title}」`, n.from)
+        if (c) x.at = { h: c.h, t: c.t }
+        if (Number.isInteger(n.to) && n.to !== n.from) x.range = [n.from, n.to]
+      }
+      if (n.gloss) x.gloss = R(`${W} 节点「${n.title}」gloss`, n.gloss)
+      if (n.children?.length) x.children = n.children.map((c, i) => node(c, `${path}.${i}`))
+      return strip(x)
+    }
+    const r = { kind: o.kind, title: o.title, note: o.note }
+    if (o.nodes?.length) r.nodes = o.nodes.map((n, i) => node(n, String(i)))
+    if (o.kind === 'matrix') {
+      r.rows = o.rows.map((x) => ({ key: x.key, title: x.title }))
+      r.cols = o.cols.map((x) => ({ key: x.key, title: x.title }))
+      r.cells = Object.fromEntries(Object.entries(o.cells || {}).map(([k, c]) => [k, strip({ title: c.title, at: c.at ? R(`${W} 格 ${k}`, c.at) : undefined, n: c.n })]))
+    }
+    return strip(r)
+  })
+  if (outlines.length) out.outlines = outlines
+
+  // —— 第二目录(伪书的证据卡 / 手法卡也装在这里)
+  const tagSets = new Set()
+  const indexes = (pack.indexes || []).map((ix) => {
+    want(ix.card)
+    const items = ix.items.map((it, i) => {
+      want(it.card)
+      for (const t of it.tags || []) tagSets.add(t)
+      return strip({
+        title: it.title, note: it.note, card: it.card,
+        at: it.at ? R(`indexes.${ix.key}[${i}]「${it.title}」`, it.at) : undefined,
+        sets: (it.sets || []).filter((s) => { if (!setsSrc[s]) errors.push(`${id} indexes.${ix.key}[${i}]:汇读「${s}」没定义`); return setsSrc[s] }),
+        tags: it.tags,
+      })
+    })
+    const tags = [...new Set(ix.items.flatMap((it) => it.tags || []))].map((t) => {
+      if (!setsSrc[t]) { errors.push(`${id} indexes.${ix.key}:标签「${t}」没有同名汇读`); return null }
+      return [t, setsSrc[t].name]
+    }).filter(Boolean)
+    return strip({ key: ix.key, title: ix.title, note: ix.note, card: ix.card, at: ix.at ? R(`indexes.${ix.key} at`, ix.at) : undefined, tags, items })
+  })
+  if (indexes.length) out.indexes = indexes
+
+  // —— 汇读。只当某个第二目录的筛选标签用、且各处都已列在那个目录里的(颜氏家训正 / 反 / 自述、诗经各国风)不重出,
+  //    筛选钮就是它;别处也用到的(条目的 sets、庄子的母题)照出。
+  const atKey = (a) => `${a.book || id}|${a.ch}|${a.seg}`
+  const indexedAts = new Map()   // 标签 → 带这个标签的目录条目的落点键
+  for (const ix of pack.indexes || []) for (const it of ix.items) for (const t of it.tags || []) if (it.at) (indexedAts.get(t) || indexedAts.set(t, new Set()).get(t)).add(atKey(it.at))
+  const usedSets = new Set((pack.indexes || []).flatMap((ix) => ix.items.flatMap((it) => it.sets || [])))
+  const setsOut = []
+  const skippedSets = []
+  for (const [key, s] of Object.entries(setsSrc)) {
+    const covered = tagSets.has(key) && !usedSets.has(key) && !s.card && s.items.every((it) => indexedAts.get(key)?.has(atKey(it.at)))
+    if (covered) { skippedSets.push(key); continue }
+    want(s.card)
+    const items = s.items.map((it, i) => {
+      const story = it.story && cardsSrc[it.story] ? it.story : undefined
+      want(story)
+      return strip({ at: R(`sets.${key}[${i}]`, it.at), note: it.note, card: story })
+    })
+    setsOut.push(strip({ key, kind: s.kind, name: s.name, aliases: s.aliases, card: s.card, items }))
+  }
+  if (setsOut.length) out.sets = setsOut
+  stats.skippedSets = skippedSets
+
+  // —— 论证骨架
+  const skel = Object.entries(pack.skeleton || {}).sort((a, b) => a[0] - b[0]).map(([ch, sk]) => {
+    const c = CH(`skeleton.${ch}`, Number(ch))
+    return strip({
+      ch: Number(ch), t: c?.ct || c?.t, h: c?.h, thesis: sk.thesis,
+      steps: (sk.steps || []).map((st, i) => strip({
+        title: st.title, gist: st.gist,
+        at: R(`skeleton.${ch}.steps[${i}]「${st.title}」`, { ch: Number(ch), seg: st.from, ...(st.k ? { k: st.k } : {}) }),
+        lists: (st.lists || []).map((l, li) => ({
+          title: l.title,
+          items: l.items.map((x, xi) => strip({ k: x.k, at: x.at ? R(`skeleton.${ch}.steps[${i}].lists[${li}][${xi}]「${x.k}」`, x.at) : undefined })),
+        })),
+      })),
+    })
+  })
+  if (skel.length) out.skeleton = skel
+
+  // —— 筛读路径:有 items 的按章(诗经按首)归拢,列出经过的章与段数
+  const paths = (pack.paths || []).map((p) => {
+    const r = { key: p.key, title: p.title, note: p.note }
+    if (p.rule) r.rule = p.rule
+    if (p.layer) r.layer = p.layer
+    if (p.items?.length) {
+      const groups = []
+      const byKey = new Map()
+      p.items.forEach((it, i) => {
+        const dc = chs[it.ch - 1]
+        let gk = `${it.ch}`, sub = null
+        if (it.seg != null && dc) {
+          const meta = dc.corpus === 'yijing' ? null : textsOf(dc.corpus).find((t) => t.slug === dc.slug)
+          if (meta?.poemTitles) { const pt = poemTitleAt(dc.corpus, dc.slug, dc.ch, it.seg); if (pt) { gk += `|${pt.i}`; sub = pt } }
+        }
+        if (!byKey.has(gk)) {
+          // 一组的链接指它的第一处(诗经指诗题那一段);题名到章(诗经到首)为止
+          const at = R(`paths.${p.key}[${i}]`, it.seg == null ? { ch: it.ch } : sub ? { ch: it.ch, seg: sub.i } : it)
+          const ct = chapterRef(id, it.ch)?.t
+          const g = { at: at && { h: at.h, t: sub ? `${ct} · ${sub.title}` : ct || at.t }, n: 0 }
+          byKey.set(gk, g); groups.push(g)
+        } else if (it.seg != null) {
+          // 同一章 / 同一首后面的段:也回查(不中照报),只计数
+          R(`paths.${p.key}[${i}]`, it)
+        }
+        if (it.seg != null) byKey.get(gk).n++
+      })
+      r.items = groups.filter((g) => g.at).map((g) => strip({ h: g.at.h, t: g.at.t, n: g.n || undefined }))
+    }
+    return strip(r)
+  })
+  if (paths.length) out.paths = paths
+
+  // —— 背诵
+  const recite = (pack.recite || []).map((g, gi) => strip({
+    title: g.title, note: g.note,
+    items: g.items.map((it, i) => strip({ at: R(`recite[${gi}][${i}]`, it), note: it.note })),
+  }))
+  if (recite.length) out.recite = recite
+
+  // —— 互指
+  const xrefs = (pack.xrefs || []).map((x, i) => strip({
+    kind: x.kind, note: x.note,
+    from: R(`xrefs[${i}] from`, x.from),
+    to: R(`xrefs[${i}] to`, x.to),
+  }))
+  if (xrefs.length) out.xrefs = xrefs
+
+  // —— 叠章(诗经):只列重章的诗
+  const stanzas = []
+  for (const [ch, poems] of Object.entries(pack.stanzas || {}).sort((a, b) => a[0] - b[0])) {
+    for (const p of poems) {
+      if (!p.repeat) continue
+      const at = R(`stanzas.${ch} 诗题段 ${p.title}`, { ch: Number(ch), seg: p.title })
+      const per = p.per || 1
+      stanzas.push(strip({ t: at?.x?.replace(/^《|》$/g, ''), g: chapterRef(id, Number(ch))?.ct, h: at?.h, n: Math.round((p.to - p.from + 1) / per), partial: p.partial ? 1 : undefined, swaps: p.swaps }))
+    }
+  }
+  if (stanzas.length) out.stanzas = stanzas
+
+  // —— 辨伪(伪书五部)
+  if (pack.dissect) {
+    out.dissect = Object.entries(pack.dissect).sort((a, b) => a[0] - b[0]).map(([ch, d]) => {
+      const c = CH(`dissect.${ch}`, Number(ch))
+      return strip({
+        ch: Number(ch), t: c?.ct, h: c?.h, says: d.says,
+        leans: (d.leans || []).map((l, i) => strip({ note: l.note, at: l.at ? R(`dissect.${ch}.leans[${i}]`, l.at) : undefined })),
+        swap: d.swap, spot: d.spot,
+      })
+    })
+  }
+  if (pack.flaws?.length) {
+    out.flaws = pack.flaws.map((f, i) => {
+      want(f.trick ? `trick:${f.trick}` : null)
+      return strip({
+        kind: f.kind, note: f.note, trick: f.trick && cardsSrc[`trick:${f.trick}`] ? `trick:${f.trick}` : undefined,
+        at: R(`flaws[${i}]`, f.at),
+        basis: f.basis ? strip({ at: f.basis.at ? R(`flaws[${i}] basis`, f.basis.at) : undefined, quote: f.basis.quote }) : undefined,
+      })
+    })
+  }
+
+  // —— 说明卡:上面用到的,连同它们 see 到的(一路追下去)
+  const queue = [...wantCards]
+  const cards = {}
+  while (queue.length) {
+    const k = queue.shift()
+    if (cards[k]) continue
+    let c = cardsSrc[k]
+    if (!c) { errors.push(`${id}:说明卡「${k}」没定义`); continue }
+    if (c.same) { const s = c.same; c = cardsSrc[s]; if (!c) { errors.push(`${id}:说明卡「${k}」same 指向的「${s}」没定义`); continue } }
+    const W = `卡「${k}」`
+    const card = { name: c.name }
+    for (const f of ['short', 'kicker', 'brief', 'body', 'intro']) if (c[f] != null) card[f] = c[f]
+    if (c.eg) {
+      card.eg = strip({ q: c.eg.q, from: c.eg.from })
+      // 引句是所标那一段原文的子串:链接带上它,落地时闪的就是这一句
+      if (c.eg.at) card.eg.at = R(`${W} eg`, c.eg.at, c.eg.at.k ? {} : { k: c.eg.q })
+    }
+    if (c.chengyu?.length) card.chengyu = c.chengyu.map((y, i) => strip({ text: y.text, from: y.from, later: y.later ? 1 : undefined, note: y.note, at: y.at ? R(`${W} chengyu[${i}]`, y.at) : undefined }))
+    if (c.cites?.length) card.cites = c.cites.map((x) => x.quote)
+    const see = (c.see || []).filter((s) => cardsSrc[s])
+    if (see.length) { card.see = see; queue.push(...see) }
+    cards[k] = card
+  }
+  out.cards = cards
+
+  // 有的节(页内导航用;次序即页面次序,伪书另排)
+  const has = (k) => (Array.isArray(out[k]) ? out[k].length > 0 : !!out[k])
+  const order = forgery
+    ? ['evidence', 'tricks', 'dissect', 'flaws', 'outlines', 'indexes', 'sets', 'xrefs']
+    : ['outlines', 'indexes', 'sets', 'skeleton', 'paths', 'recite', 'xrefs', 'stanzas']
+  out.s = order.filter((k) => {
+    if (k === 'evidence') return (out.indexes || []).some((ix) => ix.key === 'evidence')
+    if (k === 'tricks') return (out.indexes || []).some((ix) => ix.key === 'tricks')
+    if (k === 'indexes' && forgery) return (out.indexes || []).some((ix) => ix.key !== 'evidence' && ix.key !== 'tricks')
+    return has(k)
+  })
+  return { out, errors, stats }
+}
+
+// 网站上已有而相近的专页(不重做,读法页相应的节里给一个链接过去):
+//   · texts.json 的 shape(论语弟子索引、孟子人物索引、诗经十五国风图、庄子寓言索引)→ 挂在 RELATED_AT 指的那一节
+//   · 名句集里这本书的条目(同书目录页「名句」那一项的链接)→ 挂在「背诵」
+const MINGJU = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/mingju.json'), 'utf8'))
+function relatedOf(id, siteBooks) {
+  const out = []
+  const seen = new Set()
+  for (const b of siteBooks) {
+    const [corpus, slug] = b.split('/')
+    if (corpus === 'yijing') continue
+    const meta = textsOf(corpus).find((t) => t.slug === slug)
+    if (meta?.shape?.href && !seen.has(meta.shape.href)) {
+      seen.add(meta.shape.href)
+      out.push({ sec: RELATED_AT[id] || 'outlines', h: meta.shape.href, label: meta.shape.label })
+    }
+  }
+  // 周易各条的 label 是篇名(乾、系辞上……),拼不出一个按书筛的链接,不挂
+  const mine = MINGJU.filter((m) => siteBooks.includes(`${m.corpus}/${m.slug}`))
+  if (mine.length && id !== 'yijing') {
+    const [corpus] = siteBooks[0].split('/')
+    out.push({ sec: 'recite', h: `/mingju?group=${corpus}&q=${encodeURIComponent(mine[0].label.split('·')[0])}`, label: `名句集里这本书的 ${mine.length} 条` })
+  }
+  return out
+}
+
+/** 全部读法包 → { errors, books, site, files:[{name, json, id}], stats } (不落盘)。 */
+export function collectStudy(ids = studyIds()) {
+  const errors = []
+  const files = []
+  const books = {}
+  const site = {}
+  const stats = {}
+  for (const id of ids) {
+    const pack = loadStudy(id)
+    const chs = deskChapters(id)
+    const siteBooks = [...new Set((chs || []).map((c) => `${c.corpus}/${c.slug}`))]
+    const [corpus, slug] = (siteBooks[0] || '/').split('/')
+    const meta = chs && corpus !== 'yijing' ? textsOf(corpus).find((t) => t.slug === slug) : null
+    const title = id === 'zhuangzi' ? '庄子' : id === 'yijing' ? '周易' : meta?.title
+    // 「← 目录」回到哪:周易回易经首页(入口在那里),其余回这本书的目录页(单页长经就是它的阅读页;庄子回内篇)
+    const home = id === 'yijing' ? '/yijing' : chs ? `/${corpus}/${slug}` : null
+    const r = collectOne(id, pack, { title, howto: meta?.howto, dubious: !!meta?.dubious, home, related: relatedOf(id, siteBooks), homeSingle: !!meta?.singlePage })
+    errors.push(...r.errors)
+    stats[id] = r.stats
+    if (!r.out) continue
+    const json = JSON.stringify(webWording(r.out))
+    const name = `${id}.${hash(json)}.json`
+    files.push({ name, json, id })
+    books[id] = { p: r.out.p, t: r.out.t, f: name, s: r.out.s, ...(r.out.kind ? { k: r.out.kind } : {}) }
+    for (const b of siteBooks) site[b] = id
+    const bytes = Buffer.byteLength(json)
+    if (bytes > MAX_BYTES) errors.push(`${id}:分片 ${(bytes / 1024).toFixed(0)} KB,超过 ${MAX_BYTES / 1024} KB`)
+  }
+  return { errors, books, site, files, stats }
+}
+
+/**
+ * 读法包是给书桌 App 写的,我方文字里自称「书桌」(「书桌未收」「书桌不裁断」「本书桌照此呈现」五十来处)。
+ * 搬到网站上改口成「本站」——两边是同一份底本、同一套口径,说法照样成立。只改我方文字:
+ * 原文片段(x)、引句(q / k)、链接(h / p / home)一概不碰;真源不动,只改网站这份产物。
+ */
+const KEEP_KEYS = new Set(['x', 'q', 'k', 'h', 'p', 'home', 'id', 'f'])
+const reword = (t) => t.replace(/本书桌/g, '本站').replace(/书桌(上|里)/g, '本站').replace(/书桌/g, '本站')
+export function webWording(v, key = '') {
+  if (typeof v === 'string') return KEEP_KEYS.has(key) ? v : reword(v)
+  if (Array.isArray(v)) return v.map((x) => webWording(x, key))
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, webWording(x, k)]))
+  return v
+}
+
+/** 给 build-content-assets(og 索引 / sitemap / 搜索)与 check-links 用:新页清单。 */
+export function studyPages(res = collectStudy()) {
+  return Object.entries(res.books).map(([id, b]) => {
+    const [corpus] = Object.entries(res.site).find(([, v]) => v === id)[0].split('/')
+    return { type: 'dufa', id, site: corpus, href: b.p, title: `《${b.t}》的读法`, sections: b.s }
+  })
+}
+
+export function writeStudy(res) {
+  fs.rmSync(OUT, { recursive: true, force: true })
+  fs.mkdirSync(OUT, { recursive: true })
+  for (const f of res.files) fs.writeFileSync(path.join(OUT, f.name), f.json)
+  const index = { v: 1, books: res.books, site: res.site }
+  fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index))
+  return index
+}
+
+// —— 命令行 ——
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const res = collectStudy()
+  if (res.errors.length) {
+    for (const e of res.errors) console.error('✗ ' + e)
+    console.error(`✗ 读法包回查 ${res.errors.length} 处不中,不落盘`)
+    process.exit(1)
+  }
+  const kb = (n) => `${(n / 1024).toFixed(1)} KB`
+  if (!process.argv.includes('--check')) {
+    const index = writeStudy(res)
+    console.log(`study assets: index.json ${kb(Buffer.byteLength(JSON.stringify(index)))}`)
+    for (const f of [...res.files].sort((a, b) => Buffer.byteLength(b.json) - Buffer.byteLength(a.json))) {
+      const st = res.stats[f.id]
+      console.log(`  ${f.id.padEnd(11)} ${kb(Buffer.byteLength(f.json)).padStart(9)} · 落点 ${st.refs} · ${res.books[f.id].s.join(' ')}${st.skippedSets?.length ? ` · 只作筛选钮的汇读 ${st.skippedSets.length} 组` : ''}`)
+    }
+  }
+  const n = Object.values(res.stats).reduce((a, s) => a + s.refs, 0)
+  console.log(`✓ 读法包回查全中:${res.files.length} 本,落点 ${n} 处`)
+}

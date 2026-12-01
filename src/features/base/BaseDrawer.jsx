@@ -10,17 +10,7 @@ import './base.css'
 // onOpen(item):在抽屉里点前置 / 用到它的 → 换一张卡(读页压栈、卡页改 ?c=);onBack 有值时头上出「‹」。
 // 卡里的字一个不动,只排版;calc、小表(widget)网站不渲染。
 export default function BaseDrawer({ item, depth = 1, here = null, onOpen, onBack, onClose }) {
-  useEffect(() => {
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
-  }, [onClose])
-
   const key = item ? `${item.kind}:${item.g}:${item.id}` : null
-  const bodyRef = useRef(null)
-  useEffect(() => { if (bodyRef.current) bodyRef.current.scrollTop = 0 }, [key])
   const cached = item ? peekItem(item.g, item.id, item.kind) : undefined
   const st = useBaseLoad(cached === undefined ? key : null, () => (item.kind === 'allusion' ? loadAllusion(item.g, item.id) : loadConcept(item.g, item.id)))
   const card = cached !== undefined ? cached : st.data
@@ -32,13 +22,38 @@ export default function BaseDrawer({ item, depth = 1, here = null, onOpen, onBac
     ? (card?.from ? `典故 · 出${card.from}` : '典故')
     : `${meta?.title || '概念卡'}${card?.tier === 'basic' ? ' · 底座' : ''}`
 
+  return (
+    <DrawerShell site={meta?.site || 'portal'} seal={seal} brand={brand} chap={chap} scrollKey={key} onBack={onBack && depth > 1 ? onBack : null} onClose={onClose}>
+      {!done && <p className="text-faint">载入中…</p>}
+      {done && !card && <p className="text-faint">这张卡暂时无法载入。</p>}
+      {card && item.kind === 'concept' && <ConceptCard card={card} g={item.g} onOpen={onOpen} onLeave={onClose} />}
+      {card && item.kind === 'allusion' && <AllusionCard card={card} here={here} onLeave={onClose} />}
+    </DrawerShell>
+  )
+}
+
+/**
+ * 抽屉的壳(遮罩、头、关闭、Esc、锁住底下的滚动),概念卡 / 典故卡与读法页的说明卡共用。
+ * site:抽屉的 data-site(主题色)· seal 印章字 · brand 题名 · chap 副题 · scrollKey 变了正文回顶 · onBack 有值时头上出「‹」。
+ */
+export function DrawerShell({ site = 'portal', seal, brand, chap, scrollKey, onBack, onClose, children }) {
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
+  }, [onClose])
+  const bodyRef = useRef(null)
+  useEffect(() => { if (bodyRef.current) bodyRef.current.scrollTop = 0 }, [scrollKey])
+
   return createPortal(
-    <div className="baihua-overlay base-overlay" data-site={meta?.site || 'portal'} role="dialog" aria-modal="true" aria-label={`${brand} · ${chap}`}>
+    <div className="baihua-overlay base-overlay" data-site={site} role="dialog" aria-modal="true" aria-label={`${brand} · ${chap}`}>
       <div className="baihua-overlay__backdrop" onClick={onClose} />
       <aside className="baihua-drawer base-drawer">
         <header className="baihua-drawer__head base-drawer__head">
           <div className="baihua-drawer__titles">
-            {onBack && depth > 1 && (
+            {onBack && (
               <button type="button" className="base-drawer__back" onClick={onBack} aria-label="回到上一张卡" title="回到上一张卡">‹</button>
             )}
             <span className="baihua-drawer__seal">{seal}</span>
@@ -52,10 +67,7 @@ export default function BaseDrawer({ item, depth = 1, here = null, onOpen, onBac
           </div>
         </header>
         <div className="base-drawer__body" ref={bodyRef}>
-          {!done && <p className="text-faint">载入中…</p>}
-          {done && !card && <p className="text-faint">这张卡暂时无法载入。</p>}
-          {card && item.kind === 'concept' && <ConceptCard card={card} g={item.g} onOpen={onOpen} onLeave={onClose} />}
-          {card && item.kind === 'allusion' && <AllusionCard card={card} here={here} onLeave={onClose} />}
+          {children}
         </div>
       </aside>
     </div>,

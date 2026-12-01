@@ -18,6 +18,7 @@ import mingju from '../../data/mingju.json'
 import renwuData from '../../data/renwu.json'
 import timelineData from '../../data/timeline.json'
 import { useBaseBook } from '../base/baseData.js'
+import BookEntryRow from '../study/BookEntryRow.jsx'
 
 // 一本书的目录页(2026-10-07 目录页美化,docs/book-page-proposal.md):原 dao/pages/DaoTextPage 与 reader/CorpusTextPage(已删)
 // 逻辑九成相同,合成这一个。题头右侧一幅「书之象」插图(texts.json `art`,单通道 PNG 当遮罩染主题色)、
@@ -174,6 +175,8 @@ export default function BookPage({ corpus }) {
           <p className="dao-text-meta">{[text.alias, text.era, text.attribution].filter(Boolean).join(' · ')}</p>
           <p className="dao-text-brief">{text.brief}</p>
           {text.howto && <p className="book-howto"><span className="book-howto__tag">读法</span>{text.howto}</p>}
+          {/* 读法页入口(书桌读法包回流);概念卡 / 典故两样已在下面「这本书的形状」里,这里只出读法 */}
+          <BookEntryRow corpus={corpus} slug={slug} show={['dufa']} />
           {text.dubious && <p className="dubious-badge">⚠ 托名·真伪存疑：学界多判为现代伪作。本站作文献批判材料研读，非处世权术教程。</p>}
           {text.caveat && !text.dubious && <p className="caveat-badge">⚠ {text.caveat}——详见撰人小传，本站作文献存疑研读。</p>}
         </div>

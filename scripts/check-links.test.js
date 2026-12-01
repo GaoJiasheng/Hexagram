@@ -85,6 +85,7 @@ const checkEntity = makeEntityChecker({
   hexIds: new Set([1, 2]),
   debateIds: new Set(['renxing']),
   mingliLearnKeys: new Set(['qizhu']),
+  dufaPages: new Set(['/ru/lunyu/dufa', '/dao/zhuangzi/dufa', '/yijing/zhouyi/dufa']),
 })
 const check = makeSitePathChecker({ ranked, checkEntity, fileExists: (p) => p === '/feed.xml' })
 
@@ -93,6 +94,10 @@ describe('实体检查 + 站内路径判定', () => {
     for (const p of ['/ru/lunyu', '/ru/lunyu/20', '/ru/lunyu/daodu', '/ru/lunyu/baihua/1', '/ru/school', '/ru/lunyu/renwu', '/hexagram/2', '/debates/renxing', '/mingli/learn/qizhu', '/feed.xml']) {
       expect(check(p), p).toBeNull()
     }
+  })
+  it('读法页:/<站>/:slug/dufa 压过 /:slug/:chapter,按 study/index.json 核(庄子三篇合一页的 slug 不是站内书也认)', () => {
+    for (const p of ['/ru/lunyu/dufa', '/dao/zhuangzi/dufa', '/yijing/zhouyi/dufa']) expect(check(p), p).toBeNull()
+    expect(check('/ru/mengzi/dufa')).toMatch(/没有读法页.*\/ru\/:slug\/dufa/)
   })
   it('实体不在 → 报坏并说明命中的路由', () => {
     expect(check('/ru/lunyu/21')).toMatch(/无第 21 章.*\/ru\/:slug\/:chapter/)

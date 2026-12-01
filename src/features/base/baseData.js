@@ -8,8 +8,12 @@ import { chunkOf } from './baseSites.js'
 
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
 const DIR = '/content/base/'
+// index.json 文件名固定、分片带哈希。PWA 对 /content/ 是 StaleWhileRevalidate:发版后新包若先拿到缓存里上一版的 index,
+// 会去取服务器上已经没有的旧分片。所以取 index 时带上本次构建号——新包的地址缓存里没有,必走网络,index 与分片同一次构建配对。
+const BUILD = typeof __BUILD_DATE__ === 'string' ? __BUILD_DATE__ : ''
+const urlOf = (file) => `${BASE}${DIR}${file}${file === 'index.json' && BUILD ? `?b=${encodeURIComponent(BUILD)}` : ''}`
 const getJson = (file) =>
-  fetch(`${BASE}${DIR}${file}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  fetch(urlOf(file)).then((r) => (r.ok ? r.json() : null)).catch(() => null)
 
 const promises = new Map()   // 文件名 → Promise
 const data = new Map()       // 文件名 → 已到手的内容(或 null)

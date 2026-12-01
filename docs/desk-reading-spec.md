@@ -656,3 +656,15 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 - **页面**:概念卡页 `/<站>/cards`(七组,按 tier 分区、页内筛、抽屉开卡、`?c=` 深链)· 典故页 `/<站>/<书>/diangu`(有典故的 20 本)· `/mingli/course`。阅读页(读经通用阅读器、道藏、易经卦页与经传页)在每段外套 `BaseSpot` 坐标;注释气泡打开时,词头是本组概念名 / 别称 → 多一行「概念 ›」,这一处与某条典故用处的 `k` 区间重叠 → 多一行「典故 ›」,点了开抽屉(`BaseDrawerHost`,不离开阅读页)。只挂在已有气泡上,不加新记号;取不到分片一切照旧。
 - **闸**:构建期回查(上);`scripts/build-base-assets.test.js`(解坐标、部位键、回查失败、分片落位);`check-links` 认 `/<站>/cards`、`/mingli/course`、`/<站>/<书>/diangu`(按 index 核书有典故表),并逐条核分片里所有 `h` 的路由与实体。新页由 `build-content-assets` 登记进搜索 / og 索引 / sitemap。
 - **接线**:`content:build` 需先跑 `node scripts/build-base-assets.mjs`(组包真源或书单变了就要重出)。
+
+### 7.1 · 读法包回流(2026-12-01,单 B)
+
+书桌给 19 本书写的读法包(§1、§5.1b)接进网站:每本一张「读法」页,把包里能当目录、当索引用的摆出来,每一条点回原文。数据一个字不动,只换坐标、排版;不动阅读器正文。
+
+- **页**:`/<站>/<slug>/dufa`;两处例外——周易 `/yijing/zhouyi/dufa`(64 卦 + 十翼五种,照书级导读的路径)、庄子 `/dao/zhuangzi/dufa`(三篇合一页,照寓言页的路径)。路径约定、各节中文名、汇读 / 互指 / 破绽的组名都在 `src/features/study/studySites.js`,前后端共用。
+- **构建**:`node scripts/build-study-assets.mjs`(`--check` 只核不写)。真源 `scripts/authored/desk-study/<id>.json` + `derived/<id>/*.json`(今只周易)合并;落点 `{book?, ch, seg, k?}` 一律走 §7 的 `resolveAt` 解成站内位置并**逐条回查**,不中即失败、不落盘。诗题段(诗经)在读经页上没有 `#p<段号>`,链接改落 `#seg-<章>-<段>`。原文片段构建时切好:有 `k` 用 `k`,没有取该段(≤ 48 字照录,长的前 40 字加「……」)。只到章的落点(结构图的章、筛读路径的章)存章链接。
+- **产物**(`public/content/study/`,文件名带内容哈希):`index.json`(`books:{书桌 id:{p 页路径, t 书名, f 分片, s 有的节, k?}}`、`site:{"corpus/slug": 书桌 id}`)· `<id>.<哈希>.json`(一本一份,≤ 400 KB;落点存 `{h, t, x?, o?}`,`o:1` = 别的书)。
+- **取舍**:不显示 `marks / speakers / parallel / quiz / backrefs / base / needs / pillars`;只当某个第二目录筛选标签用、且各处都已列在那个目录里的汇读(诗经各国风 30 组)不在「汇读」里重出,筛选钮就是它;说明卡只带页上用到的(连同 `see` 一路追下去);筛读路径有 `items` 的按章(诗经按首)归拢,有 `rule` 或只有 `layer` 的写「在书桌 App 里可以按这条路径读」;叠章只列 `repeat` 的诗、只当索引。
+- **入口**:书目录页(`BookPage`)「读法」一句下面一行「这本书的读法 ›」;单页长经(心经、大学、中庸……)页头一行「概念卡 / 典故 / 读法」有哪样出哪样(同一个组件 `study/BookEntryRow.jsx`);易经首页「两层导读」那一组里一条。
+- **闸**:构建期回查(上);`scripts/build-study-assets.test.js`、`src/features/study/DufaPage.test.jsx`(19 本逐本渲染);`check-links` 认 `/<站>/:slug/dufa` 与 `/yijing/zhouyi/dufa`(按 `study/index.json` 核页在不在),逐条核分片里所有 `h`。新页由 `build-content-assets` 登记进搜索 / og 索引 / sitemap(入链兜底挂上级)。
+- **接线**:`content:build` 需在 `build-content-assets` 之前跑 `node scripts/build-study-assets.mjs`(读法包真源或书单变了就要重出)。

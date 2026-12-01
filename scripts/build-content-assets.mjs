@@ -32,6 +32,9 @@ const { LEARN_TOPICS } = await import(pathToFileURL(path.join(ROOT, 'src/feature
 // 组包回流(docs/desk-reading-spec.md §7):概念卡页 / 典故页 / 入门十课进搜索、og 索引与 sitemap。
 // 分片本身由 scripts/build-base-assets.mjs 出(public/content/base/),这里只登记页面。
 const { collectBase, basePages } = await import(pathToFileURL(path.join(ROOT, 'scripts/build-base-assets.mjs')).href)
+// 读法包回流(docs/desk-reading-spec.md §7.1):19 本书的读法页 /<站>/<slug>/dufa 进搜索、og 索引与 sitemap。
+// 分片由 scripts/build-study-assets.mjs 出(public/content/study/),这里只登记页面。
+const { collectStudy, studyPages } = await import(pathToFileURL(path.join(ROOT, 'scripts/build-study-assets.mjs')).href)
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))
 const exists = (file) => fs.existsSync(file)
@@ -615,6 +618,32 @@ function indexBasePages(records) {
   console.log(`base pages: ${n} 页(概念卡 / 典故 / 十课)`)
 }
 
+function indexStudyPages(records) {
+  let res
+  try { res = collectStudy() } catch (e) { console.warn(`读法页未登记(解析出错):${e.message}`); return }
+  if (res.errors.length) { console.warn(`读法包回查 ${res.errors.length} 处不中,读法页暂不登记(先跑 node scripts/build-study-assets.mjs 看是哪几条)`); return }
+  const NAMES = { outlines: '全书结构', sets: '汇读', skeleton: '论证骨架', paths: '筛读路径', recite: '背诵', xrefs: '书里的互指', stanzas: '叠章', evidence: '辨伪', tricks: '伪书手法', dissect: '拆这一卷', flaws: '破绽' }
+  let n = 0
+  for (const p of studyPages(res)) {
+    const d = JSON.parse(res.files.find((f) => f.id === p.id).json)
+    // 正文:读法一句 + 各节名 + 第二目录与汇读的条目名(一张读法页能当什么索引用,搜索里看得出)
+    const bits = [d.howto, ...(d.layers || []).map((l) => l.name), ...d.s.map((k) => NAMES[k]).filter(Boolean),
+      ...(d.indexes || []).flatMap((ix) => [ix.title, ...ix.items.map((it) => it.title)]),
+      ...(d.sets || []).map((s) => s.name), ...(d.skeleton || []).map((sk) => sk.thesis)]
+    addRecord(records, {
+      id: `study:${p.href}`,
+      kind: '专题',
+      site: p.site,
+      title: p.title,
+      subtitle: d.kind === 'forgery' ? '托名伪书 · 辨伪' : d.s.map((k) => NAMES[k] || (k === 'indexes' ? '第二目录' : '')).filter(Boolean).join(' · '),
+      href: p.href,
+      text: compact(`${p.title} ${bits.filter(Boolean).join(' ')}`).slice(0, 4000),
+    })
+    n++
+  }
+  console.log(`study pages: ${n} 页(读法)`)
+}
+
 function indexYijing(records) {
   const hexagrams = readJson(path.join(SRC_DATA, 'yijing/hexagrams.json'))
   for (const h of hexagrams) {
@@ -1166,6 +1195,7 @@ indexYijing(records)
 for (const corpus of CORPORA) indexCorpus(records, corpus)
 indexConceptsAndDebates(records)
 indexBasePages(records)
+indexStudyPages(records)
 buildBaihuaAssets(records, manifest)
 buildDaoduAssets(manifest, records)
 buildSchoolAssets(manifest, records)

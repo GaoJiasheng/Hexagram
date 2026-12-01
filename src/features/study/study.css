@@ -1,0 +1,215 @@
+/* 读法页 /<站>/<slug>/dufa(docs/desk-reading-spec.md §7.1)。只用站内 tokens;卡、引句、页头沿用 base.css 的 .base-*。 */
+
+.dufa-page { padding-bottom: 48px; }
+.dufa-head .book-howto { margin-top: 10px; }
+.dufa-dubious { display: block; margin: 12px 0 0; padding: 8px 12px; font-size: calc(0.86rem * var(--read-scale)); line-height: 1.7; }
+
+.dufa-howto { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); }
+.dufa-howto__name { margin: 0; font-family: var(--font-serif); font-size: calc(1rem * var(--read-scale)); color: var(--ink); }
+.dufa-howto__brief { margin: 4px 0 6px; font-size: calc(0.88rem * var(--read-scale)); line-height: 1.75; color: var(--ink-soft); }
+
+.dufa-layers { margin: 16px 0 0; }
+.dufa-layers__title { margin: 0 0 6px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; color: var(--ink-faint); }
+.dufa-layers ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.dufa-layers li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-left: 10px; border-left: 2px solid var(--line); font-size: calc(0.86rem * var(--read-scale)); line-height: 1.75; color: var(--ink-soft); }
+.dufa-layers__name { font-family: var(--font-serif); font-weight: 600; color: var(--ink); }
+.dufa-layers__note { flex: 1 1 260px; }
+
+.dufa-nav { margin: 18px 0 0; }
+.dufa-nav .base-toc { margin: 0; }
+
+/* 节 */
+.dufa-sec { margin: 34px 0 0; scroll-margin-top: 84px; content-visibility: auto; contain-intrinsic-size: auto 600px; }
+.dufa-sec__title { margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-family: var(--font-serif); font-size: calc(1.12rem * var(--read-scale)); font-weight: 600; color: var(--ink); }
+.dufa-sec__note { margin: 0 0 12px; font-size: calc(0.84rem * var(--read-scale)); line-height: 1.75; color: var(--ink-soft); }
+.dufa-sub { margin: 18px 0 8px; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-soft); }
+.dufa-sub small { margin-left: 8px; font-weight: 400; letter-spacing: 0; color: var(--ink-faint); }
+.dufa-sub a { color: inherit; text-decoration: none; }
+.dufa-sub a:hover { color: var(--cinnabar); }
+.dufa-group { margin: 0 0 8px; }
+.dufa-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 6px 0 12px; font-size: 0.84rem; }
+.dufa-row a { color: var(--cinnabar); text-decoration: none; }
+.dufa-row a:hover { text-decoration: underline; }
+.dufa-more { margin: 6px 0 10px; padding: 3px 12px; border: 1px dashed var(--line); border-radius: 14px; background: none; color: var(--ink-soft); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.dufa-more:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+
+.dufa-cardchip { display: inline-block; padding: 0 9px; border: 1px solid color-mix(in srgb, var(--cinnabar) 40%, var(--line)); border-radius: 12px; background: none; color: var(--cinnabar); font: inherit; font-size: 0.76rem; line-height: 1.7; cursor: pointer; }
+.dufa-cardchip:hover, .dufa-cardchip:focus-visible { background: var(--cinnabar-bg); outline: none; }
+.dufa-chip--on { border-color: var(--cinnabar); background: var(--cinnabar-bg); color: var(--cinnabar); }
+.dufa-tag { display: inline-block; margin: 0 6px 6px 0; padding: 1px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-raised); color: var(--ink); font-family: var(--font-serif); font-size: 0.86rem; line-height: 1.7; text-decoration: none; }
+a.dufa-tag:hover, a.dufa-tag:focus-visible { border-color: var(--cinnabar); color: var(--cinnabar); outline: none; }
+.dufa-tag small { font-family: var(--font-sans, inherit); color: var(--ink-faint); font-size: 0.74rem; }
+.dufa-other { margin-right: 6px; padding: 0 5px; border: 1px solid var(--line); border-radius: 3px; font-size: 0.7rem; color: var(--ink-soft); }
+
+/* 原文片段 */
+.dufa-spot { margin: 0 0 12px; }
+.dufa-spot__text { display: block; margin: 0 0 3px; padding: 5px 12px; border-left: 2px solid var(--line); border-radius: 0 4px 4px 0; background: var(--paper-raised); color: var(--ink); font-family: var(--font-serif); font-size: calc(0.94rem * var(--read-scale)); line-height: 1.8; text-decoration: none; }
+.dufa-spot__text:hover, .dufa-spot__text:focus-visible { border-left-color: var(--cinnabar); outline: none; }
+.dufa-spot__src { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; font-size: 0.78rem; color: var(--ink-faint); }
+.dufa-spot__note { color: var(--ink-soft); }
+.dufa-spot__title { flex: 1 1 auto; min-width: 0; }
+.dufa-spot--compact { margin-bottom: 8px; }
+
+/* 全书结构:树 */
+.dufa-outline + .dufa-outline { margin-top: 18px; }
+.dufa-tree { margin: 0; padding: 0; list-style: none; }
+.dufa-tree .dufa-tree { margin: 4px 0 8px 10px; padding-left: 12px; border-left: 1px solid var(--line); }
+.dufa-tree li { margin: 0 0 6px; }
+.dufa-tree summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 8px; }
+.dufa-tree summary::-webkit-details-marker { display: none; }
+.dufa-tree summary::before { content: '▸'; flex: none; color: var(--ink-faint); font-size: 0.75rem; transition: transform 0.15s; }
+.dufa-tree details[open] > summary::before { transform: rotate(90deg); }
+.dufa-node { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; }
+.dufa-node__title { font-family: var(--font-serif); font-size: calc(0.98rem * var(--read-scale)); color: var(--ink); text-decoration: none; }
+a.dufa-node__title:hover { color: var(--cinnabar); }
+.dufa-tree--d0 > li > .dufa-node .dufa-node__title, .dufa-tree--d0 > li > details > summary .dufa-node__title { font-weight: 600; }
+.dufa-node__note { font-size: calc(0.82rem * var(--read-scale)); line-height: 1.7; color: var(--ink-soft); }
+.dufa-node__n { margin-left: auto; font-size: 0.72rem; color: var(--ink-faint); }
+
+/* 全书结构:链 */
+.dufa-chain { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 6px 0 0; padding: 0; list-style: none; }
+.dufa-chain__ring { position: relative; display: flex; flex-direction: column; gap: 3px; flex: 0 1 140px; min-width: 110px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); }
+.dufa-chain__ring + .dufa-chain__ring::before { content: '→'; position: absolute; left: -18px; top: 12px; color: var(--ink-faint); }
+.dufa-chain__title { font-family: var(--font-serif); font-size: calc(1.02rem * var(--read-scale)); font-weight: 600; color: var(--ink); }
+.dufa-chain__title button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-bottom: 1px dotted var(--cinnabar); }
+.dufa-chain__title button:hover { color: var(--cinnabar); }
+.dufa-chain__note { font-family: var(--font-serif); font-size: 0.82rem; line-height: 1.6; color: var(--ink-soft); }
+.dufa-chain__go { display: flex; gap: 10px; font-size: 0.76rem; }
+.dufa-chain__go a { color: var(--cinnabar); text-decoration: none; }
+
+/* 全书结构:表 */
+.dufa-matrix-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.dufa-matrix { border-collapse: collapse; min-width: 520px; font-size: 0.86rem; }
+.dufa-matrix th, .dufa-matrix td { padding: 8px 10px; border: 1px solid var(--line); vertical-align: top; text-align: left; line-height: 1.7; }
+.dufa-matrix thead th { background: var(--paper-raised); font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.dufa-matrix tbody th { font-family: var(--font-serif); white-space: nowrap; color: var(--ink); }
+.dufa-matrix td a { color: var(--ink); font-family: var(--font-serif); text-decoration: none; }
+.dufa-matrix td a:hover { color: var(--cinnabar); }
+
+/* 全书结构:方阵(周易) */
+.dufa-grid__group { margin: 0 0 14px; }
+.dufa-grid__group > .dufa-node { margin-bottom: 6px; }
+.dufa-grid__cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
+.dufa-grid__cell { padding: 5px 2px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper-raised); color: var(--ink); font-family: var(--font-serif); font-size: 0.9rem; text-align: center; text-decoration: none; }
+a.dufa-grid__cell:hover, a.dufa-grid__cell:focus-visible { border-color: var(--cinnabar); color: var(--cinnabar); outline: none; }
+
+/* 第二目录 */
+.dufa-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.dufa-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.dufa-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); }
+.dufa-item__title { justify-self: start; }
+.dufa-item__note, .dufa-item__sets { grid-column: 1 / -1; }
+.dufa-item__title { padding: 0; border: 0; background: none; color: var(--ink); font-family: var(--font-serif); font-size: calc(0.98rem * var(--read-scale)); text-align: left; text-decoration: none; cursor: pointer; }
+.dufa-item__title:hover, .dufa-item__title:focus-visible { color: var(--cinnabar); outline: none; }
+button.dufa-item__title { border-bottom: 1px dotted color-mix(in srgb, var(--cinnabar) 50%, transparent); }
+.dufa-item__note { font-size: 0.78rem; line-height: 1.6; color: var(--ink-soft); }
+.dufa-item__sets { margin-top: 2px; }
+.dufa-item__go { font-size: 0.76rem; color: var(--cinnabar); text-decoration: none; }
+.dufa-item__go:hover { text-decoration: underline; }
+
+/* 汇读 */
+.dufa-set { border-bottom: 1px dashed var(--line); scroll-margin-top: 84px; }
+.dufa-set > summary { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; cursor: pointer; list-style: none; }
+.dufa-set > summary::-webkit-details-marker { display: none; }
+.dufa-set > summary::before { content: '▸'; color: var(--ink-faint); font-size: 0.75rem; transition: transform 0.15s; }
+.dufa-set[open] > summary::before { transform: rotate(90deg); }
+.dufa-set__name { font-family: var(--font-serif); font-size: calc(1rem * var(--read-scale)); color: var(--ink); }
+.dufa-set__alias { font-size: 0.76rem; color: var(--ink-faint); }
+.dufa-set__n { margin-left: auto; font-size: 0.76rem; color: var(--ink-faint); white-space: nowrap; }
+.dufa-set > summary:hover .dufa-set__name { color: var(--cinnabar); }
+.dufa-set__body { padding: 4px 0 10px 16px; }
+.dufa-set__card { margin: 0 0 12px; }
+.dufa-set__card .base-card__brief { margin-bottom: 6px; font-size: 0.92rem; }
+.dufa-set__item .dufa-cardchip { margin: -4px 0 10px; }
+
+/* 论证骨架 */
+.dufa-skel { margin: 0 0 4px; border-bottom: 1px dashed var(--line); }
+.dufa-skel > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 9px 0; cursor: pointer; list-style: none; }
+.dufa-skel > summary::-webkit-details-marker { display: none; }
+.dufa-skel__ch { font-family: var(--font-serif); font-weight: 600; color: var(--ink); }
+.dufa-skel__thesis { flex: 1 1 300px; font-size: calc(0.86rem * var(--read-scale)); line-height: 1.7; color: var(--ink-soft); }
+.dufa-skel > summary:hover .dufa-skel__ch { color: var(--cinnabar); }
+.dufa-steps { margin: 2px 0 8px; padding-left: 1.6em; }
+.dufa-step { margin: 0 0 10px; }
+.dufa-step::marker { color: var(--ink-faint); font-size: 0.8rem; }
+.dufa-step__title { font-family: var(--font-serif); color: var(--ink); text-decoration: none; }
+a.dufa-step__title:hover { color: var(--cinnabar); }
+.dufa-step__gist { margin-left: 10px; font-size: 0.84rem; color: var(--ink-soft); }
+.dufa-step__list { margin: 5px 0 0; font-size: 0.84rem; }
+.dufa-step__lname { margin-right: 8px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-faint); }
+
+/* 筛读路径 */
+.dufa-path { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.dufa-path__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 6px; }
+.dufa-path__title { font-family: var(--font-serif); font-weight: 600; color: var(--ink); }
+.dufa-path__note { font-size: 0.82rem; color: var(--ink-soft); }
+.dufa-path__items { margin: 0; }
+.dufa-path__app { margin: 2px 0 0; font-size: 0.78rem; color: var(--ink-faint); }
+
+/* 背诵 */
+.dufa-recite { margin: 0; padding-left: 1.8em; }
+.dufa-recite li { margin: 0 0 9px; }
+.dufa-recite li::marker { color: var(--ink-faint); font-size: 0.78rem; }
+.dufa-recite__text { color: var(--ink); font-family: var(--font-serif); font-size: calc(1rem * var(--read-scale)); line-height: 1.85; text-decoration: none; }
+.dufa-recite__text:hover { color: var(--cinnabar); }
+.dufa-recite__src { display: block; font-size: 0.74rem; color: var(--ink-faint); }
+
+/* 互指 */
+.dufa-xgroup { margin: 0 0 6px; }
+.dufa-xgroup > summary { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; cursor: pointer; list-style: none; }
+.dufa-xgroup > summary::-webkit-details-marker { display: none; }
+.dufa-xgroup > summary::before { content: '▸'; color: var(--ink-faint); font-size: 0.75rem; transition: transform 0.15s; }
+.dufa-xgroup[open] > summary::before { transform: rotate(90deg); }
+.dufa-xgroup > summary .dufa-sub { margin: 0; }
+.dufa-xgroup > summary small { font-size: 0.76rem; color: var(--ink-faint); }
+.dufa-xref { margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px dashed var(--line); }
+.dufa-xref__note { margin: 0 0 6px; font-size: 0.84rem; color: var(--ink-soft); }
+.dufa-xref__ends { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.dufa-xref__end { min-width: 0; }
+.dufa-xref__role { display: block; margin: 0 0 3px; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-faint); }
+
+/* 叠章 */
+.dufa-stanzas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
+.dufa-stanzas li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.dufa-stanzas__t { font-family: var(--font-serif); color: var(--ink); text-decoration: none; }
+.dufa-stanzas__t:hover { color: var(--cinnabar); }
+.dufa-stanzas__n { font-size: 0.76rem; color: var(--ink-faint); }
+.dufa-stanzas__swaps { flex-basis: 100%; font-family: var(--font-serif); font-size: 0.86rem; color: var(--ink-soft); letter-spacing: 0.08em; }
+
+/* 伪书:证据卡 / 手法卡(整张摊开,不编号)、拆这一卷、破绽 */
+.dufa-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.dufa-cards__one { padding: 12px 14px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); }
+.dufa-cards__name { margin: 0 0 6px; font-family: var(--font-serif); font-size: calc(1rem * var(--read-scale)); font-weight: 600; color: var(--ink); }
+.dufa-cards__one .base-card { font-size: calc(0.88rem * var(--read-scale)); }
+.dufa-cards__one .base-card__brief { background: var(--paper); }
+.dufa-dissect { margin: 0 0 18px; padding: 0 0 12px; border-bottom: 1px dashed var(--line); }
+.dufa-dissect .dufa-sub { font-family: var(--font-serif); font-size: 0.98rem; letter-spacing: 0; color: var(--ink); }
+.dufa-dl { display: grid; grid-template-columns: 7em 1fr; gap: 6px 12px; margin: 0; font-size: calc(0.88rem * var(--read-scale)); line-height: 1.8; }
+.dufa-dl dt { color: var(--ink-faint); font-size: 0.86em; }
+.dufa-dl dd { margin: 0; color: var(--ink); }
+.dufa-leans { margin: 0; padding: 0; list-style: none; }
+.dufa-leans li { margin: 0 0 2px; }
+.dufa-leans__go { font-size: 0.86em; color: var(--cinnabar); text-decoration: none; }
+.dufa-flaw { margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px dashed var(--line); }
+.dufa-flaw__note { margin: 0 0 8px; font-size: calc(0.88rem * var(--read-scale)); line-height: 1.75; }
+.dufa-flaw__basis { margin: 0 0 8px; padding-left: 12px; }
+
+/* 抽屉里的卡 */
+.dufa-chengyu { margin: 0 0 2px; display: flex; align-items: baseline; gap: 8px; }
+.dufa-chengyu__text { font-family: var(--font-serif); font-size: 1.05em; font-weight: 600; }
+.dufa-chengyu__later { padding: 0 5px; border: 1px solid var(--line); border-radius: 3px; font-size: 0.72em; color: var(--ink-faint); }
+.dufa-eg { margin-top: 16px; }
+
+@media (max-width: 600px) {
+  .dufa-items, .dufa-stanzas, .dufa-cards { grid-template-columns: 1fr; }
+  .dufa-xref__ends { grid-template-columns: 1fr; }
+  .dufa-chain { flex-direction: column; gap: 18px; }
+  .dufa-chain__ring { flex-basis: auto; }
+  .dufa-chain__ring + .dufa-chain__ring::before { content: '↓'; left: 14px; top: -18px; }
+  .dufa-dl { grid-template-columns: 1fr; gap: 2px; }
+  .dufa-dl dd { margin-bottom: 8px; }
+}
+
+/* 分层说明下的一行:分层版式做在书桌 App 里 */
+.dufa-layers__app { margin: var(--space-2, 8px) 0 0; font-size: 0.82rem; color: var(--ink-faint, var(--ink-soft)); line-height: 1.7; }
+.dufa-layers__app a { margin-left: 0.4em; white-space: nowrap; }
