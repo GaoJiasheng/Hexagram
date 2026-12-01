@@ -115,6 +115,11 @@
    - **12-01 07:20 owner 定(以此为准)**:「Claude 还是按照 50% 红线来排,CodeX 这边你帮我留 5% 吧,剩下的就让 Claude 接手。把这些都跑完之后打一个新包」。
    - **12-01 08:10 现场**:
    - **12-01 09:00 现场(接上条;上条里「理学在跑、内丹待起、K10 未提交」都已办完)**:
+   - **12-01 16:00 现场(owner「继续呀」)**:
+     - Codex 07:59 把 `codex-week2d.sh` 的活跑完(当时 83%):七组典故卡 875 张起草 + 核查齐(古文 230、唐诗 72、宋词 129、元曲 81、儒 298、法 52、纵横 13)。**三处零头没出来**:兵组典故表(`scripts/.desk-concepts/bing/table.json` 不存在)、周易「爻位」、中医「荥穴」——要查原因(看各自 `codex-*-failed.json`)。
+     - 典故表三条机器订正已加进 `scripts/desk/concepts-review-allusions.mjs` 并对七组重跑(书名归一、剔太泛的用处、补落点的 k)。**典故卡里 163 张写了「详注指出」之类指着材料说话的话**:校验 `storyCheck` 已加这一条,`scratchpad/codex-story-fix.sh` 在让 Codex 重写 + 重核这 163 张(日志 `scratchpad/codex-story-fix.log`;到 95% 停)。**它跑完后**:七组各 `node scripts/desk/concepts-apply.mjs <组>` → `check-desk-base.mjs <组>` → `build-base.mjs <组>` → 提交 `scripts/authored/desk-base/<组>.json`(这七组的组包从这里起步,只有 `allusions`)。
+     - **在跑的 Claude 代理(两个 Opus)**:① 七组「来路」小史(`history`)+ 命理「入门十课」(`course`),写进 `scripts/authored/desk-base/*.json`,可能给闸加 `course[].note`;② 带读界面 + 来路页题图(`scripts/desk/base-art.mjs`、清单 `base.art`)+ 观书新封面进导出(`coverStyle: "print"`)。两个回来后:看截图、读小史(每组通读,核事实对照表)→ 全套测试 → 提交。
+     - **然后**:全量 `build-base`(各组)→ `build-study.mjs` → `build-desk-packs.mjs` → `check-desk-packs.mjs` → `npm test`、`check-data`、`check-links`、`xcodebuild test` → 把发包清单给 owner 看一眼 → 发新包(步骤见 07:20 那条;发包已获放行)。
      - ✅ **七组概念卡齐**:命理 207、中医 145、佛 181、周易 25、心学 98、理学 115(`29df57ca`)、内丹 86(`74edb2a2`)。理学、内丹由 Claude 工作流做(各 231 / 173 个代理、2260 万 / 1700 万 token,但周额度各只动约 2 个点;09:00 时 Claude 周额度约 27%)。**Claude 代理写的卡半角标点多**:collect 之后先跑 `node scripts/desk/concepts-fullwidth.mjs <组>` 再 apply。
      - ✅ K10 出典层界面(`ee32e55b`,全套测试过)。
      - Codex(`codex-week2d.sh`,GUARD=95,09:00 约 65%):古文、唐诗典故卡已核完,宋词起草中,后面元曲 → 儒 → 法 → 纵横 → 兵 → 周易补「爻位」→ 中医补「荥穴」。

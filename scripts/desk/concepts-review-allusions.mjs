@@ -49,6 +49,24 @@ function locate(book, phrase) {
   return null
 }
 
+// —— 另三条机器订正(出典层界面那一单走查数据后补,2026-12-01)——
+// ① 出处书名归一:同一部书的几种叫法并成一种,列表里才不会分成两节
+const WORK = { '易': '周易', '易传': '周易', '易经': '周易', '诗': '诗经', '书': '尚书', '老子': '道德经' }
+// ② 用处的 k 太泛的剔掉:单个字、只是书名号里的一个书名(「《诗》」「《风》」)——否则一条很普通的注也会挂上典故
+const tooGeneric = (k) => { const h = han(k); return [...h].length < 2 || /^《[^》]{1,3}》$/.test(String(k).trim()) }
+let renamed = 0, dropUses = 0, dropAll = 0, kFilled = 0
+for (const a of table.allusions) {
+  if (WORK[a.work]) { a.from = String(a.from || '').replace('《' + a.work, '《' + WORK[a.work]); a.work = WORK[a.work]; renamed++ }
+  const before = (a.uses || []).length
+  a.uses = (a.uses || []).filter((u) => !tooGeneric(u.k))
+  dropUses += before - a.uses.length
+  // ③ 落点有了却没带 k:phrase 在那一段里找得到就补上(界面靠它加重那几个字)
+  if (a.at && !a.at.k && a.phrase) { const got = locate(a.at.book, a.phrase); if (got && got.ch === a.at.ch && got.seg === a.at.seg) { a.at.k = got.k; kFilled++ } }
+}
+const kept = table.allusions.filter((a) => (a.uses || []).length > 0)
+dropAll = table.allusions.length - kept.length
+table.allusions = kept
+console.log(`${group}:书名归一 ${renamed} · 剔掉太泛的用处 ${dropUses} 处(因此整条去掉 ${dropAll} 条)· 补落点的 k ${kFilled}`)
 let fixed = 0, still = 0, already = 0
 const samples = []
 for (const a of table.allusions) {

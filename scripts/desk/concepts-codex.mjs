@@ -573,7 +573,10 @@ const walkOne = (n) => { for (const s of walkSegs(n.book)) if (s.ch === n.ch && 
 const storyCheck = (j) => {
   if (!Array.isArray(j?.story) || !j.story.length) return '没有 story 数组'
   const bad = j.story.find((s) => typeof s !== 'string' || !s || len(s) > LIMITS.story)
-  return bad !== undefined ? `story 里有空的或超 ${LIMITS.story} 字的段` : null
+  if (bad !== undefined) return `story 里有空的或超 ${LIMITS.story} 字的段`
+  // 故事是写给读者看的:不许指着材料说话(「详注指出」「详注所释的文章」「注里说」)——要说哪篇文章怎么用它,直接说篇名或「后来的诗文」
+  const meta = j.story.map((s) => /详注|所引各注|注里说|注中说|in\.json/.exec(s)).find(Boolean)
+  return meta ? `story 里有指着材料说话的词「${meta[0]}」:改成直接对读者说(哪篇文章就说篇名,或说「后来的诗文」)` : null
 }
 async function verifyStory(id, a, inFile, outFile, failed) {
   const draftFile = path.join(cardsDir, 'out', `${id}.draft.json`)
