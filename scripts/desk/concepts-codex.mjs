@@ -21,7 +21,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { checkBase, gatherDaodu, CALC_HELP, WIDGETS, LIMITS, ID_RE, WORDS, WORDS_OF_GROUP } from './check-desk-base.mjs'
-import { ROOT, workDir, batchOf, chronological, titleOf, walkSegs, getBook, runCodex, len, LIMIT_RE, sanitizeTable } from './concepts-lib.mjs'
+import { ROOT, workDir, batchOf, chronological, titleOf, walkSegs, getBook, runCodex, len, LIMIT_RE, sanitizeTable, redOf, COMMON } from './concepts-lib.mjs'
 export { sanitizeTable }
 import { DESK_BOOKS } from './books.mjs'
 
@@ -42,15 +42,11 @@ let RED = '', BASE_PREAMBLE = '', TABLE_TEXT = '', MERGE_TEXT = '', ATABLE_TEXT 
 export let CARD_TEXT = '', VERIFY_TEXT = ''
 let cardsDir = '', vstateFile = '', vstate = {}
 const STOP_AFTER = 3
+// 各组的红线(RED_OF_BATCH / redOf)抽到 concepts-lib.mjs,extras-codex.mjs 共用
 export const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 export const writeJson = (f, j) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(j, null, 2) + '\n') }
 // ───────────────────────── 指令 ─────────────────────────
-const COMMON = `
-通则:
-- 只读当前目录下的 in.json、只写 out.json;不要联网,不要读当前目录之外的任何文件,不要改 in.json。
-- 全部一次写完整,不要只写一部分就停;最后一句话只说明写了多少条。
-- 简体中文、全角标点、平实;字数照各字段的上限(写完数一下)。
-- 写完自查一遍(可以用一小段脚本):out.json 是否合法 JSON、各字段字数是否合规。`
+// 通则 COMMON 抽到 concepts-lib.mjs(extras-codex.mjs 共用)
 export function setBatch(k, work) {   // work:可选,改用别的工作目录(单测用)
   key = k
   batch = batchOf(key)
@@ -64,11 +60,7 @@ export function setBatch(k, work) {   // work:可选,改用别的工作目录(�
   cardsDir = path.join(WORK, 'cards')
   vstateFile = path.join(cardsDir, 'verify-state.json')
   vstate = fs.existsSync(vstateFile) ? readJson(vstateFile) : {}
-RED = batch.group === 'mingli'
-  ? '命理只讲书里怎么说、为什么这么说,不说吉凶应验、不替命主下断语。'
-  : batch.group === 'zhongyi' ? '中医只讲字义、医史与原书结构,不述功效、用法、用量,不下疗效断语。'
-  : batch.key === 'dao' ? '内丹只列出处与隐语所指,不演工法。'
-  : batch.group === 'fo' ? '佛名相各经分歧并陈不裁断,不劝信。' : '各家不一处并陈不裁断。'
+RED = redOf(batch)
 BASE_PREAMBLE = `你在给古籍学习 App 整理《${bookList.map((b) => b.title).join('》《')}》这一组书的概念卡。读者是成年的自学者,读原文时卡在不懂的术语上。`
 
 TABLE_TEXT = `${BASE_PREAMBLE}现在是第一步:把一批高频词并成「概念表」。
@@ -165,7 +157,8 @@ async function runAll(ids, fn) {
   const failed = []
   const queue = [...ids]
   let streak = 0
-  await Promise.all(Array.from({ length: Math.max(1, CONC) }, async () => {
+  await Promise.all(Array.from({ length: Math.max(1, CONC) }, async (_, wi) => {
+    if (wi) await new Promise((r) => setTimeout(r, wi * 5000))   // 各路错开 5 秒起,一齐起会撞 429(2026-12-02)
     while (queue.length && !stats.stopped) {
       const id = queue.shift()
       const good = await fn(id, failed)

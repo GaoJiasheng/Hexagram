@@ -36,7 +36,54 @@ export const BATCHES = {
   fa: { kind: 'allusion', group: 'fa', books: inGroup('fa') },
   bing: { kind: 'allusion', group: 'bing', books: inGroup('bing') },
   zong: { kind: 'allusion', group: 'zong', books: inGroup('zong') },
+  // 2026-12-02 推到其余几组(owner 12-01「推」):概念批次另起键(与同站的出典批次、已有概念批次不撞),group 仍是站内那一组(取导读用)
+  laozhuang: { kind: 'concept', group: 'dao', books: ['daodejing', 'zhuangzi', 'liezi', 'wenzi'] },
+  rujia: { kind: 'concept', group: 'ru', books: ['lunyu', 'mengzi', 'daxue', 'zhongyong', 'xunzi'] },
+  fajia: { kind: 'concept', group: 'fa', books: inGroup('fa') },
+  bingjia: { kind: 'concept', group: 'bing', books: ['sunzi', ...inGroup('bing')] },
+  mojia: { kind: 'concept', group: 'mo', books: inGroup('mo') },
+  zongheng: { kind: 'concept', group: 'zong', books: ['guiguzi', ...inGroup('zong')] },
+  chushi: { kind: 'concept', group: 'moulue', books: ['changduanjing', 'caigentan', 'weiluyehua', 'xiaochuangyouji'] },
+  shici: { kind: 'concept', group: 'tangshi', books: ['shijing', ...inGroup('tangshi'), ...inGroup('songci'), ...inGroup('yuanqu')] },
+  wenti: { kind: 'concept', group: 'guwen', books: inGroup('guwen') },
+  // 其余几组的出典批次(键带 dg,不与概念批次相撞;用处落在概念组的书上的,构建时并进那一组——resolveBases)。谋略只取真书四部
+  daodg: { kind: 'allusion', group: 'dao', books: ['daodejing', 'zhuangzi', ...inGroup('dao')] },
+  fodg: { kind: 'allusion', group: 'fo', books: inGroup('fo') },
+  modg: { kind: 'allusion', group: 'mo', books: inGroup('mo') },
+  mouluedg: { kind: 'allusion', group: 'moulue', books: ['changduanjing', 'caigentan', 'weiluyehua', 'xiaochuangyouji'] },
+  xindg: { kind: 'allusion', group: 'xin', books: inGroup('xin') },
+  zhongyidg: { kind: 'allusion', group: 'zhongyi', books: inGroup('zhongyi') },
+  minglidg: { kind: 'allusion', group: 'mingli', books: inGroup('mingli') },
 }
+// 2026-12-02 推到其余几组:各组的红线(站内各组既定口径,CLAUDE.md「必守的规矩」)
+export const RED_OF_BATCH = {
+  laozhuang: '道家只讲思想、寓言与源流,不作信仰宣化,不下吉凶、福报、成仙断语;《列子》《文子》的真伪如实存疑。',
+  rujia: '儒家取思想史视角,如实讲书里的说法,不作成功学、道德训诫与现代借用。',
+  fajia: '法家如实呈现其严刻与驭下之说,取思想史视角:不作权术教程,不作现代政治影射,不教人套用。',
+  bingjia: '兵书取思想史与治军治国之说的视角,不作兵法实操,不教人套用。',
+  mojia: '墨家取思想史视角,如实讲书里的说法,不作现代借用。',
+  zongheng: '纵横家只作乱世的思想史标本:讲清它说了什么、怎么说,看穿而不教用,不作处世信条与话术教程。',
+  chushi: '取思想史与处世研习的视角:不作成功学、心灵鸡汤,不教权术,不作人生启示。',
+  shici: '取文学史与文体的视角,只讲体裁、格律、名目与用法,不作鸡汤与人生启示;《毛诗序》与今人读法并陈不裁断。',
+  wenti: '取文章学与文献研习的视角,只讲文体、制度与名目,不作励志格言与人生启示,不作现代政治影射。',
+}
+/** 各阶段指令末尾的通则(concepts-codex 与 extras-codex 共用)。 */
+export const COMMON = `
+通则:
+- 只读当前目录下的 in.json、只写 out.json;不要联网,不要读当前目录之外的任何文件,不要改 in.json。
+- 全部一次写完整,不要只写一部分就停;最后一句话只说明写了多少条。
+- 简体中文、全角标点、平实;字数照各字段的上限(写完数一下)。
+- 写完自查一遍(可以用一小段脚本):out.json 是否合法 JSON、各字段字数是否合规。`
+/** 一个批次的红线(写进各阶段指令;concepts-codex 与 extras-codex 共用)。batch = { key, group, … }。 */
+export function redOf(batch) {
+  return batch.group === 'mingli'
+    ? '命理只讲书里怎么说、为什么这么说,不说吉凶应验、不替命主下断语。'
+    : batch.group === 'zhongyi' ? '中医只讲字义、医史与原书结构,不述功效、用法、用量,不下疗效断语。'
+    : batch.key === 'dao' ? '内丹只列出处与隐语所指,不演工法。'
+    : batch.group === 'fo' ? '佛名相各经分歧并陈不裁断,不劝信。'
+    : (RED_OF_BATCH[batch.key] || '') + '各家不一处并陈不裁断。'
+}
+
 /** 批次键 → 批次;不认的键报错退出。 */
 export function batchOf(key) {
   const b = BATCHES[key]
