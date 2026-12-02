@@ -23,6 +23,8 @@
   - 九个新概念批次的表已出、主会话已审(规则在 `scripts/desk/concepts-review/<批次>.mjs`):laozhuang 100 · rujia 79 · fajia 60 · bingjia 43 · mojia 34 · chushi 44 · zongheng 15 · shici 46 · wenti 33,**共 454 张**;队列依次写卡 → 核卡。
   - 之后:6 张封面重画(`cover <书>`,旧图备份在 `scripts/.cache/desk-art/<书>/cover.old.png`,只出候选不导出)→ 六组十课提纲(`outline`,出来主会话审)→ 七组典故表(`allusions *dg`;只到表,故事等算过账再起:七组讲出典的注 5936 条,长短经 2556、命理 1455、心学 1032)。
   - 小史与十课的 Codex 跑法已有:`extras-codex.mjs <批次> history|course-outline|course`、`extras-apply.mjs`。新组的小史要等卡入库后跑。
+  - **12-02 18:40 owner 定:「codex 的你先都跑起来,把额度用到 90% 停。claude 的这些,先不动。」** → 队列改成全自动、分两段:第一段 `cq-dyn.sh`(九组写卡 → 核卡 → 封面 → 六组十课提纲 → 六组典故表),收工后第二段 `cq2.sh`(活在 `cq2.todo`)自动接手:九组卡入**暂存**(`DESK_BASE_SRC=scripts/.desk-concepts/_staged`,不碰 authored)→ 九组小史 → 原六组十课 → 新六组(老庄、儒、法、兵、墨、谋略真书)提纲与十课 → 七组典故故事(心学 → 道 → 墨 → 中医 → 佛 → 命理 → 长短经等),到 90% 守卫停。提纲、典故表这一轮不逐项人审(Claude 先不动),**一切留在暂存目录,人读之后才并进真源**。
+  - Claude 这边 owner 说先不动:卡的抽读、接新组的界面、读法批次、站内订正与「六月土旺」(要主会话备料)都等他开口。主会话只在队列停下时醒一次(上下文已 40 万 token,每醒一次都贵)。
   - **新组的卡先不入真源**:网站一个站只认一个概念组(儒家撞理学、老庄撞内丹),`scripts/authored/desk-base/` 里多出不认识的组会让 `content:build` 报错。卡留在 `scripts/.desk-concepts/<批次>/cards/out`,用 `concepts-apply <批次> --dry` 过闸;等网站与书桌把新组接上(Claude 的界面活,约 1.5–2 点,owner 未定何时做)再入库。
 - **发版口径**:详注每批入库后三处上线是长期授权;12-01 晚 owner 另放行了两件——`/apps` 下载钮(已发)、回流做完后观象 App 打包送审(待做)。别的发版、送审仍等 owner 开口。
 - 每周一 9:00 定时任务「观象 · 每周流量周报」照常;谷歌那块要等 C3 接入后才有数。

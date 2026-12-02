@@ -60,7 +60,8 @@ import { bookById } from './books.mjs'
 import { BATCHES } from './concepts-lib.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-export const BASE_SRC = path.join(ROOT, 'scripts/authored/desk-base')
+// DESK_BASE_SRC:把「真源」指到别处(概念层新组的卡在人读、网站接好之前先入暂存目录 scripts/.desk-concepts/_staged,不进 authored)
+export const BASE_SRC = process.env.DESK_BASE_SRC ? path.resolve(ROOT, process.env.DESK_BASE_SRC) : path.join(ROOT, 'scripts/authored/desk-base')
 
 export const TOP_KEYS = ['group', 'v', 'books', 'concepts', 'allusions', 'history', 'course']
 export const CONCEPT_KEYS = ['name', 'aliases', 'tier', 'brief', 'body', 'needs', 'rules', 'eg', 'cites', 'schools', 'origin', 'calc', 'widget']
