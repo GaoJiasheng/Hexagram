@@ -789,6 +789,14 @@ async function main() {
       // 夹注剔掉后还会留下「、。」「，。」一类双标点(底本把注放在顿号之后、句号之前:「今天下三分、{{*|蜀吴魏}}。益州」),并成句末那一个
       for (const c of chapters) for (const p of c.paragraphs) p.original = p.original.replace(re, '').replace(/[、，]([。！？；])/g, '$1')
     }
+    // stripIndentSpaces(权谋术 / 韬晦术):源页把原书的段首缩进(半角空格 + 两个全角空格,或单个半角空格)
+    // 留在了段内句与句之间,不承载文义。只删中文字符 / 标点之间的这类空白——不动字、不拆段,
+    // 译文 / 注疏 / 白话的段坐标不变。他书不设此项则零影响。
+    if (book.stripIndentSpaces) {
+      const CJK = '[\\u3400-\\u9fff\\u{20000}-\\u{2ffff}\\u3001-\\u303f\\uff00-\\uffef\\u2018-\\u201f「」『』!?:;,.()]'
+      const re = new RegExp(`(?<=${CJK})[ \\u3000]+(?=${CJK})`, 'gu')
+      for (const c of chapters) for (const p of c.paragraphs) p.original = p.original.replace(re, '')
+    }
     // splitLongParas(N):底本把一整篇排成一段(报任安书 2800 余字一段),译文/白话/收藏都按段索引,一段太长就没法读。
     // 按句末标点(。！？及其后紧随的」』)切成句子,再贪心攒成 ≤N 字的段;单句超 N 不硬拆。**只分段不动字**,
     // 与断句层同理:段界是本站的编辑层,底本文字一个不改。他书不设此项则零影响。
