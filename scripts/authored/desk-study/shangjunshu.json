@@ -1253,6 +1253,40 @@
     }
   ],
   "sets": {
+    "person:qinxiaogong": {
+      "kind": "person",
+      "name": "秦孝公",
+      "aliases": [
+        "孝公"
+      ],
+      "card": "p-qinxiaogong",
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 1,
+            "k": "君曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 3,
+            "k": "孝公曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 8,
+            "k": "孝公曰"
+          },
+          "note": "言"
+        }
+      ]
+    },
     "person:shangyang": {
       "kind": "person",
       "name": "商鞅",
@@ -1589,6 +1623,7 @@
     "qinxiaogong": {
       "name": "秦孝公",
       "short": "孝公",
+      "set": "person:qinxiaogong",
       "card": "p-qinxiaogong"
     },
     "shangyang": {
