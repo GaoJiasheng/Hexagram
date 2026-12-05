@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { collectStudy, collectOne, studyIds, loadStudy, snippet, chapterRef, studyPages, MAX_BYTES } from './build-study-assets.mjs'
+import { collectStudy, collectOne, studyIds, loadStudy, snippet, around, chapterRef, studyPages, compactHref, MAX_BYTES } from './build-study-assets.mjs'
 import { dufaPath } from '../src/features/study/studySites.js'
 
 describe('读法包回流:书桌读法包 → 网站分片', () => {
@@ -60,6 +60,38 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
         }
       })
     }
+  })
+
+  it('链接里的引句最小转义:汉字照写,URL 里有含义的字符照转;解回来与原句相同', () => {
+    const k = '学而时习之，不亦说乎？a+b&c#d 50%'
+    const q = new URLSearchParams({ seg: '3', hl: k })
+    const h = compactHref(`/ru/lunyu/1?${q}#p4`)
+    expect(h.startsWith('/ru/lunyu/1?seg=3&hl=学而时习之，不亦说乎？a%2Bb%26c%23d%2050%25#p4')).toBe(true)
+    expect(new URLSearchParams(h.slice(h.indexOf('?') + 1, h.indexOf('#'))).get('hl')).toBe(k)
+    expect(compactHref('/ru/lunyu/1?seg=3#p4')).toBe('/ru/lunyu/1?seg=3#p4')
+    expect(compactHref('/ru/lunyu/1')).toBe('/ru/lunyu/1')
+  })
+
+  it('方的各处:片段给方名所在的那一句,句子太长取前后一截', () => {
+    expect(around('太阳中风，阳浮而阴弱。鼻鸣干呕者，桂枝汤主之。', '桂枝汤')).toBe('鼻鸣干呕者，桂枝汤主之。')
+    expect(around('桂枝汤方', '桂枝汤')).toBe('桂枝汤方')
+    const long = `${'一'.repeat(30)}桂枝汤${'二'.repeat(40)}。`
+    expect(around(long, '桂枝汤')).toBe(`……${'一'.repeat(16)}桂枝汤${'二'.repeat(24)}……`)
+  })
+
+  it('骨架的步没写 gist 的回落到起头那一段的段旨(孙子);只挂汇读的结构节点带 set(围炉夜话)', () => {
+    const res = collectStudy(['sunzi', 'weiluyehua'])
+    expect(res.errors).toEqual([])
+    const sunzi = JSON.parse(res.files.find((f) => f.id === 'sunzi').json)
+    const src = loadStudy('sunzi')
+    const st = src.skeleton['1'].steps.find((x) => !x.gist && src.marks?.['1']?.[x.from]?.gist)
+    expect(st).toBeTruthy()
+    expect(sunzi.skeleton[0].steps.find((x) => x.title === st.title).gist).toBe(src.marks['1'][st.from].gist)
+    const wl = JSON.parse(res.files.find((f) => f.id === 'weiluyehua').json)
+    const walk = (ns) => (ns || []).flatMap((n) => [n, ...walk(n.children)])
+    const nodes = wl.outlines.flatMap((o) => walk(o.nodes)).filter((n) => n.set)
+    expect(nodes.length).toBeGreaterThan(0)
+    for (const n of nodes) expect(wl.sets.some((x) => x.key === n.set), n.set).toBe(true)
   })
 
   it('伪书:只出辨伪的节,不出背诵 / 筛读;证据卡带导读原话', () => {

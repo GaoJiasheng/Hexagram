@@ -14,7 +14,7 @@ const seen = new Set()
 const TARGET = 12        // 详注密度目标:每百字 12 条以上
 const errs = []
 let out = `# 观象 · 书桌:典籍全量工程 · 逐本跟踪表\n\n> 由 \`node scripts/desk/reading-tracker.mjs\` 生成,勿手改。分类与「读法」一栏的进度改 \`scripts/authored/desk-study/plan.json\`。\n> 方案见 \`desk-reading-design.md\`,待办见 \`todo.md\`「一 · 书桌典籍全量工程」。\n\n`
-const total = { books: 0, chars: 0, xzOk: 0, xzLow: 0, xzNone: 0, study: 0 }
+const total = { books: 0, chars: 0, xzOk: 0, xzLow: 0, xzNone: 0, study: 0, studyPending: 0 }
 const rowsAll = []
 for (const c of plan.classes) {
   const rows = []
@@ -31,7 +31,8 @@ for (const c of plan.classes) {
     const study = plan.status[id] || '—'
     total.books++; total.chars += b.chars
     if (x === 0) total.xzNone++; else if (dens < TARGET - 2) total.xzLow++; else total.xzOk++
-    if (plan.status[id]) total.study++
+    // 第二轮还没起草的(status 以「第二轮待」起头)不算读法已成
+    if (plan.status[id] && !/^第二轮待/.test(plan.status[id])) total.study++; else if (plan.status[id]) total.studyPending++
     rows.push(`| ${b.title}${b.bundled ? ' ◆' : ''}${id === c.sample ? ' ★' : ''} | ${b.chapters} | ${(b.chars / 10000).toFixed(1)} | ${xz} | ${b.baihua ? '有' : '**无**'} | ${b.art ? '有' : '**无**'} | ${study} |`)
     rowsAll.push(id)
   }
@@ -39,6 +40,6 @@ for (const c of plan.classes) {
 }
 for (const b of man.books) if (!seen.has(b.id)) errs.push(`${b.id}(${b.title})还没分类`)
 if (errs.length) { console.error(errs.map((e) => '✗ ' + e).join('\n')); process.exit(1) }
-out = out.replace('\n\n## A', `\n\n**合计** ${total.books} 本、${(total.chars / 10000).toFixed(1)} 万字,全部已在书桌上(原文、译文、注)。详注:${total.xzOk} 本够密、${total.xzLow} 本待补、${total.xzNone} 本没有。读法:${total.study} 本动过工。\n◆ 随 App 内置的六本 · ★ 这一类的样板书 · 详注密度目标每百字 ${TARGET} 条以上。\n\n## A`)
+out = out.replace('\n\n## A', `\n\n**合计** ${total.books} 本、${(total.chars / 10000).toFixed(1)} 万字,全部已在书桌上(原文、译文、注)。详注:${total.xzOk} 本够密、${total.xzLow} 本待补、${total.xzNone} 本没有。读法:${total.study} 本已成${total.studyPending ? `、${total.studyPending} 本待起草` : ''}。\n◆ 随 App 内置的六本 · ★ 这一类的样板书 · 详注密度目标每百字 ${TARGET} 条以上。\n\n## A`)
 fs.writeFileSync(path.join(ROOT, 'docs/desk-reading-tracker.md'), out)
-console.log(`✓ docs/desk-reading-tracker.md · ${total.books} 本 · 详注 够密 ${total.xzOk} / 待补 ${total.xzLow} / 没有 ${total.xzNone} · 读法动工 ${total.study}`)
+console.log(`✓ docs/desk-reading-tracker.md · ${total.books} 本 · 详注 够密 ${total.xzOk} / 待补 ${total.xzLow} / 没有 ${total.xzNone} · 读法已成 ${total.study} / 待起草 ${total.studyPending}`)

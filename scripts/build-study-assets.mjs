@@ -28,12 +28,18 @@ export const OUT = path.join(ROOT, 'public/content/study')
 const AUTHORED = path.join(ROOT, 'scripts/authored/desk-study')
 const SKIP = new Set(['plan.json'])
 export const MAX_BYTES = 400 * 1024
+// 过了这条线构建照出,只提醒一句(韩非子 2026-12-05 量过 395 KB,压缩链接里的引句后约 320 KB)
+export const WARN_BYTES = 360 * 1024
+// 第二轮书的机算预览包(scripts/desk/study/preview-machine.mjs 出,gitignore)。**只给本地看页面用**:`--preview` 才读,
+// 产物与正式分片同目录,下一次不带 --preview 的 content:build(npm run build / dev 都会先跑)整目录重写、预览随之清掉。
+export const PREVIEW = path.join(ROOT, 'scripts/.desk-study/_preview')
 
 // ── 真源 ───────────────────────────────────────────────────────────
 const MAP_KEYS = ['layers', 'cards', 'sets', 'speakers', 'skeleton', 'stanzas', 'dissect']
 const LIST_KEYS = ['xrefs', 'recite', 'quiz', 'paths', 'indexes', 'parallel', 'flaws']
 /** 真源里有读法包的书(书桌 id,按字母序)。 */
 export function studyIds(dir = AUTHORED) {
+  if (!fs.existsSync(dir)) return []
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json') && !SKIP.has(f)).map((f) => f.replace(/\.json$/, '')).sort()
 }
 /** 人写的真源 + derived/<id>/ 的派生片段,合并成一份(只读;同键两边都写的,人写的为准——书桌的闸会报,这里不重报)。 */
@@ -63,6 +69,39 @@ export function snippet(o, k) {
   if (k) return k
   const c = chars(o)
   return c.length <= 48 ? c.join('') : `${c.slice(0, 40).join('')}……`
+}
+/**
+ * 带上下文的原文片段:k 所在的那一句(按 。！？；切;≤ 48 字照录),句子太长取 k 前后各一截加省略号。
+ * 方的汇读(伤寒「桂枝汤」三十七处)k 只是方名,光列方名看不出各处说的是什么,这里给出它所在的那句原文。
+ */
+export function around(o, k) {
+  const c = chars(o)
+  const t = c.join('')
+  const at = k ? t.indexOf(k) : -1
+  if (at < 0) return snippet(o, k)
+  const i0 = chars(t.slice(0, at)).length, kl = chars(k).length
+  const stop = /[\u3002\uff01\uff1f\uff1b]/u
+  let a = i0, b = i0 + kl
+  while (a > 0 && !stop.test(c[a - 1])) a--
+  while (b < c.length && !stop.test(c[b - 1] ?? '')) b++
+  if (b - a <= 48) return c.slice(a, b).join('')
+  const L = Math.max(a, i0 - 16), R = Math.min(b, i0 + kl + 24)
+  return `${L > a ? '……' : ''}${c.slice(L, R).join('')}${R < b ? '……' : ''}`
+}
+
+/**
+ * 链接里 ?hl= 的引句改成最小转义:汉字与全角标点照写,只转 URL 里有含义的字符(% & # + = ? 空白 引号 尖括号……)。
+ * URLSearchParams 的写法一个汉字九个字节,分片里落点上千处(韩非子 1391 处)光这一项就上百 KB;浏览器取 search 时照样解得回来
+ * (searchFlash 用 URLSearchParams 读),落地闪的还是那一句。只动 hl,路径、seg、#锚不动。
+ */
+export function compactHref(h) {
+  const m = /^([^?#]*)\?([^#]*)(#.*)?$/.exec(h)
+  if (!m) return h
+  const hl = new URLSearchParams(m[2]).get('hl')
+  if (hl == null) return h
+  const soft = hl.replace(/[\s%&#+=?"'<>\\^`{|}\u0000-\u001f\u007f\u2028\u2029]/gu, (c) => encodeURIComponent(c))
+  const q = m[2].split('&').map((p) => (p.startsWith('hl=') ? `hl=${soft}` : p)).join('&')
+  return `${m[1]}?${q}${m[3] || ''}`
 }
 const strip = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && !(Array.isArray(v) && !v.length)))
 
@@ -111,7 +150,7 @@ export function collectOne(id, pack, opts = {}) {
   const stats = { refs: 0 }
   const chs = deskChapters(id)
   if (!chs) return { out: null, errors: [`${id}:书桌书单里没有这本书`], stats }
-  const R = (where, at, extra = {}) => {
+  const R = (where, at, extra = {}, { ctx = false } = {}) => {
     if (!at || typeof at !== 'object') { errors.push(`${id} ${where}:落点不是对象 —— ${JSON.stringify(at)}`); return null }
     const full = { ...at, ...extra, book: at.book || id }
     if (full.seg == null) {
@@ -125,7 +164,7 @@ export function collectOne(id, pack, opts = {}) {
     stats.refs++
     if (!r.ok) { errors.push(`${id} ${where}:${r.why} —— ${JSON.stringify(at)}`); return null }
     const s = r.spot
-    return { h: titleAnchor(s), t: s.t, x: snippet(s.o, s.k), ...(full.book !== id ? { o: 1 } : {}) }
+    return { h: compactHref(titleAnchor(s)), t: s.t, x: ctx ? around(s.o, s.k) : snippet(s.o, s.k), ...(full.book !== id ? { o: 1 } : {}) }
   }
   const CH = (where, ch) => {
     const c = chapterRef(id, ch)
@@ -144,6 +183,8 @@ export function collectOne(id, pack, opts = {}) {
   if (opts.homeSingle) out.homeSingle = 1
   if (opts.howto) out.howto = opts.howto
   if (opts.related?.length) out.related = opts.related
+  // 中医组的书:读法页常驻「⚠ 非医疗建议」(研习不诊疗;方名目录与方的各处只列出处与原文)
+  if (chs[0].corpus === 'zhongyi') out.med = 1
   if (forgery) {
     out.kind = 'forgery'
     if (pack.source?.daodu) out.daodu = { h: `/${chs[0].corpus}/${pack.source.daodu}/daodu` }
@@ -176,6 +217,8 @@ export function collectOne(id, pack, opts = {}) {
         if (Number.isInteger(n.to) && n.to !== n.from) x.range = [n.from, n.to]
       }
       if (n.gloss) x.gloss = R(`${W} 节点「${n.title}」gloss`, n.gloss)
+      // 只挂汇读的节点(围炉夜话的类目):页面上点了开那一组汇读,同第二目录条目的 sets
+      if (n.set) { if (setsSrc[n.set]) x.set = n.set; else errors.push(`${id} ${W} 节点「${n.title}」:汇读「${n.set}」没定义`) }
       if (n.children?.length) x.children = n.children.map((c, i) => node(c, `${path}.${i}`))
       return strip(x)
     }
@@ -218,6 +261,8 @@ export function collectOne(id, pack, opts = {}) {
   const indexedAts = new Map()   // 标签 → 带这个标签的目录条目的落点键
   for (const ix of pack.indexes || []) for (const it of ix.items) for (const t of it.tags || []) if (it.at) (indexedAts.get(t) || indexedAts.set(t, new Set()).get(t)).add(atKey(it.at))
   const usedSets = new Set((pack.indexes || []).flatMap((ix) => ix.items.flatMap((it) => it.sets || [])))
+  const nodeSets = (ns) => (ns || []).flatMap((n) => [...(n.set ? [n.set] : []), ...nodeSets(n.children)])
+  for (const o of [pack.outline ?? []].flat()) for (const k of nodeSets(o.nodes)) usedSets.add(k)
   const setsOut = []
   const skippedSets = []
   for (const [key, s] of Object.entries(setsSrc)) {
@@ -227,7 +272,8 @@ export function collectOne(id, pack, opts = {}) {
     const items = s.items.map((it, i) => {
       const story = it.story && cardsSrc[it.story] ? it.story : undefined
       want(story)
-      return strip({ at: R(`sets.${key}[${i}]`, it.at), note: it.note, card: story })
+      // 方的各处:片段给方名所在的那一句(只列出处与原文)
+      return strip({ at: R(`sets.${key}[${i}]`, it.at, {}, { ctx: s.kind === 'formula' }), note: it.note, card: story })
     })
     setsOut.push(strip({ key, kind: s.kind, name: s.name, aliases: s.aliases, card: s.card, items }))
   }
@@ -240,7 +286,8 @@ export function collectOne(id, pack, opts = {}) {
     return strip({
       ch: Number(ch), t: c?.ct || c?.t, h: c?.h, thesis: sk.thesis,
       steps: (sk.steps || []).map((st, i) => strip({
-        title: st.title, gist: st.gist,
+        // 步上没写 gist 的(孙子五十来步):回落到它起头那一段的段旨(marks[章][段].gist);两样都没有就不出
+        title: st.title, gist: st.gist || pack.marks?.[ch]?.[st.from]?.gist,
         at: R(`skeleton.${ch}.steps[${i}]「${st.title}」`, { ch: Number(ch), seg: st.from, ...(st.k ? { k: st.k } : {}) }),
         lists: (st.lists || []).map((l, li) => ({
           title: l.title,
@@ -397,15 +444,21 @@ function relatedOf(id, siteBooks) {
   return out
 }
 
-/** 全部读法包 → { errors, books, site, files:[{name, json, id}], stats } (不落盘)。 */
-export function collectStudy(ids = studyIds()) {
+/**
+ * 全部读法包 → { errors, books, site, files:[{name, json, id}], stats, warnings } (不落盘)。
+ * opts.preview:再读 PREVIEW 目录里真源还没有的书(第二轮机算预览,本地看页面用;见 PREVIEW 的注)。
+ */
+export function collectStudy(ids = studyIds(), { preview = false } = {}) {
+  const dirOf = new Map(ids.map((id) => [id, AUTHORED]))
+  if (preview) for (const id of studyIds(PREVIEW)) if (!dirOf.has(id)) { dirOf.set(id, PREVIEW); ids = [...ids, id] }
+  const warnings = []
   const errors = []
   const files = []
   const books = {}
   const site = {}
   const stats = {}
   for (const id of ids) {
-    const pack = loadStudy(id)
+    const pack = loadStudy(id, dirOf.get(id) || AUTHORED)
     const chs = deskChapters(id)
     const siteBooks = [...new Set((chs || []).map((c) => `${c.corpus}/${c.slug}`))]
     const [corpus, slug] = (siteBooks[0] || '/').split('/')
@@ -423,9 +476,10 @@ export function collectStudy(ids = studyIds()) {
     books[id] = { p: r.out.p, t: r.out.t, f: name, s: r.out.s, ...(r.out.kind ? { k: r.out.kind } : {}) }
     for (const b of siteBooks) site[b] = id
     const bytes = Buffer.byteLength(json)
-    if (bytes > MAX_BYTES) errors.push(`${id}:分片 ${(bytes / 1024).toFixed(0)} KB,超过 ${MAX_BYTES / 1024} KB`)
+    if (bytes > MAX_BYTES) errors.push(`${id}:分片 ${(bytes / 1024).toFixed(0)} KB,超过上限 ${MAX_BYTES / 1024} KB(网站读法页一本一片;砍目录 / 汇读的条数或拆片,别砍原文回查)`)
+    else if (bytes > WARN_BYTES) warnings.push(`${id}:分片 ${(bytes / 1024).toFixed(0)} KB,离上限 ${MAX_BYTES / 1024} KB 不远了`)
   }
-  return { errors, books, site, files, stats }
+  return { errors, books, site, files, stats, warnings }
 }
 
 /**
@@ -461,7 +515,9 @@ export function writeStudy(res) {
 
 // —— 命令行 ——
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const res = collectStudy()
+  const preview = process.argv.includes('--preview')
+  const res = collectStudy(studyIds(), { preview })
+  for (const w of res.warnings) console.warn('⚠ ' + w)
   if (res.errors.length) {
     for (const e of res.errors) console.error('✗ ' + e)
     console.error(`✗ 读法包回查 ${res.errors.length} 处不中,不落盘`)
@@ -478,4 +534,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   const n = Object.values(res.stats).reduce((a, s) => a + s.refs, 0)
   console.log(`✓ 读法包回查全中:${res.files.length} 本,落点 ${n} 处`)
+  if (preview) console.warn('⚠ --preview:public/content/study/ 里混着第二轮的机算预览,只供本地看页面;用完跑 node scripts/build-study-assets.mjs(或 npm run content:build)复原,千万别拿这份发布')
 }

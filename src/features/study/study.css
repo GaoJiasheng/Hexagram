@@ -86,12 +86,36 @@ a.dufa-node__title:hover { color: var(--cinnabar); }
 .dufa-matrix td a { color: var(--ink); font-family: var(--font-serif); text-decoration: none; }
 .dufa-matrix td a:hover { color: var(--cinnabar); }
 
+.dufa-matrix__n { color: var(--ink-faint); font-size: 0.76rem; }
+/* 表按行列出(大表一律;小表在窄屏)。一行:行名 + 一串格签,签折行不横滚 */
+.dufa-matrix--list { display: none; }
+.dufa-mrows { margin: 0; padding: 0; list-style: none; }
+.dufa-mrow { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 2px 10px; padding: 6px 0 0; border-bottom: 1px dashed var(--line); }
+.dufa-mrow__head { padding-top: 2px; font-family: var(--font-serif); font-weight: 600; color: var(--ink); }
+.dufa-mrow__cells { min-width: 0; }
+.dufa-mrow__cells .dufa-tag { white-space: normal; }
+.dufa-mpart { margin: 0 0 4px; }
+.dufa-mpart > summary { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; cursor: pointer; list-style: none; }
+.dufa-mpart > summary::-webkit-details-marker { display: none; }
+.dufa-mpart > summary::before { content: '▸'; color: var(--ink-faint); font-size: 0.75rem; transition: transform 0.15s; }
+.dufa-mpart[open] > summary::before { transform: rotate(90deg); }
+.dufa-mpart__range { font-family: var(--font-serif); color: var(--ink); }
+.dufa-mpart > summary small { font-size: 0.76rem; color: var(--ink-faint); }
+
 /* 全书结构:方阵(周易) */
 .dufa-grid__group { margin: 0 0 14px; }
 .dufa-grid__group > .dufa-node { margin-bottom: 6px; }
 .dufa-grid__cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
 .dufa-grid__cell { padding: 5px 2px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper-raised); color: var(--ink); font-family: var(--font-serif); font-size: 0.9rem; text-align: center; text-decoration: none; }
 a.dufa-grid__cell:hover, a.dufa-grid__cell:focus-visible { border-color: var(--cinnabar); color: var(--cinnabar); outline: none; }
+
+/* 只挂汇读的结构节点:点了开那一组 */
+button.dufa-node__set { padding: 0; border: 0; border-bottom: 1px dotted color-mix(in srgb, var(--cinnabar) 50%, transparent); background: none; font: inherit; font-family: var(--font-serif); font-size: calc(0.98rem * var(--read-scale)); cursor: pointer; }
+button.dufa-node__set:hover, button.dufa-node__set:focus-visible { color: var(--cinnabar); outline: none; }
+
+/* 凡例(目录的 note)与中医常驻的「非医疗建议」 */
+.dufa-fanli__tag { display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px solid var(--line); border-radius: 3px; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--ink-faint); }
+.dufa-med { margin: 10px 0 12px; padding: 7px 12px; border-left: 3px solid var(--cinnabar); border-radius: 0 4px 4px 0; background: var(--cinnabar-bg); font-size: calc(0.84rem * var(--read-scale)); line-height: 1.7; color: var(--ink); }
 
 /* 第二目录 */
 .dufa-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
@@ -153,6 +177,10 @@ a.dufa-step__title:hover { color: var(--cinnabar); }
 .dufa-recite__text { color: var(--ink); font-family: var(--font-serif); font-size: calc(1rem * var(--read-scale)); line-height: 1.85; text-decoration: none; }
 .dufa-recite__text:hover { color: var(--cinnabar); }
 .dufa-recite__src { display: block; font-size: 0.74rem; color: var(--ink-faint); }
+/* 背诵组是整篇(课本背诵):列篇名,两栏排 */
+.dufa-recite--titles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 18px; }
+.dufa-recite__title { color: var(--ink); font-family: var(--font-serif); font-size: calc(1rem * var(--read-scale)); line-height: 1.8; text-decoration: none; }
+.dufa-recite__title:hover { color: var(--cinnabar); }
 
 /* 互指 */
 .dufa-xgroup { margin: 0 0 6px; }
@@ -208,6 +236,9 @@ a.dufa-step__title:hover { color: var(--cinnabar); }
   .dufa-chain__ring + .dufa-chain__ring::before { content: '↓'; left: 14px; top: -18px; }
   .dufa-dl { grid-template-columns: 1fr; gap: 2px; }
   .dufa-dl dd { margin-bottom: 8px; }
+  .dufa-matrix--table { display: none; }
+  .dufa-matrix--list { display: block; }
+  .dufa-recite--titles { grid-template-columns: 1fr; }
 }
 
 /* 分层说明下的一行:分层版式做在书桌 App 里 */

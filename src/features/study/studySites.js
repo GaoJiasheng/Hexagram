@@ -20,7 +20,7 @@ export const SECTION_NAMES = {
   dissect: '拆这一卷', flaws: '破绽',
 }
 /** 汇读的 kind → 组名。 */
-export const SET_KINDS = { person: '人物', concept: '概念', motif: '母题', topic: '话题', line: '爻', pair: '对举' }
+export const SET_KINDS = { person: '人物', concept: '概念', motif: '母题', topic: '话题', line: '爻', pair: '对举', poet: '作者', form: '词牌 · 曲牌', formula: '方' }
 /** 互指的 kind → 组名与两头的说法。 */
 export const XREF_KINDS = {
   quote: { name: '引用', from: '引', to: '所引' },

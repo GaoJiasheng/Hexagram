@@ -14,6 +14,9 @@ import './study.css'
 // 不做的:自测(题型在 App 里)、道德经的分行读、叠章并排对照、按规则逐段筛读(这几样是书桌阅读器里的件)。
 
 const LONG = 24   // 一组超过这么多条,先显这么多,余下「再显示」
+const MED_NOTE = '⚠ 非医疗建议：本站研习古籍，方药只列出处与原文，不述功效、用法、用量；身体不适请就医。'
+/** 中医书的方:常驻一行(读法页页头、方名目录、方的汇读各一处)。 */
+const MedNote = () => <p className="dufa-med" role="note">{MED_NOTE}</p>
 const strip = (t) => String(t || '').replace(/^《[^》]+》·?\s*/, '')   // 题名去掉书名(同一本书里不必每条都写)
 
 /** 原文片段 + 出处 + 去看。at = {h, t, x?, o?} */
@@ -91,13 +94,15 @@ function jumpTo(id) {
 }
 
 // ── 全书结构 ──
-function TreeNodes({ nodes, cards, onCard, depth = 0 }) {
+function TreeNodes({ nodes, cards, onCard, onSet, depth = 0 }) {
   return (
     <ul className={`dufa-tree dufa-tree--d${depth}`}>
       {nodes.map((n, i) => {
         const head = (
           <span className="dufa-node">
-            {n.at ? <Link to={n.at.h} className="dufa-node__title">{n.title}</Link> : <span className="dufa-node__title">{n.title}</span>}
+            {n.at ? <Link to={n.at.h} className="dufa-node__title">{n.title}</Link>
+              : n.set && onSet ? <button type="button" className="dufa-node__title dufa-node__set" onClick={() => onSet(n.set)}>{n.title}</button>
+              : <span className="dufa-node__title">{n.title}</span>}
             {n.note && <span className="dufa-node__note">{n.note}</span>}
             <CardChip k={n.card} cards={cards} onCard={onCard} label="说明" />
           </span>
@@ -107,7 +112,7 @@ function TreeNodes({ nodes, cards, onCard, depth = 0 }) {
             {n.children?.length ? (
               <details open={depth === 0 && n.children.length <= 24}>
                 <summary>{head}<span className="dufa-node__n">{n.children.length}</span></summary>
-                <TreeNodes nodes={n.children} cards={cards} onCard={onCard} depth={depth + 1} />
+                <TreeNodes nodes={n.children} cards={cards} onCard={onCard} onSet={onSet} depth={depth + 1} />
               </details>
             ) : head}
           </li>
@@ -117,7 +122,40 @@ function TreeNodes({ nodes, cards, onCard, depth = 0 }) {
   )
 }
 
-function Outline({ o, cards, onCard }) {
+/** 表的一格在「按行列」时的写法:格名已含列名(「甲子日子时」含「子时」)就只写列名,否则「列 · 格」。 */
+const cellLabel = (c, cell) => (cell.title.includes(c.title) || cell.title.includes(c.key) ? c.title : `${c.title} · ${cell.title}`)
+const MATRIX_ROWS = 12   // 大表按行分段,一段这么多行
+
+/** 表按行列出:一行一条,行名在前,各格成一串可点的签。手机上不横向滚动;大表(三命通会六十日)按行分段、段可收起。 */
+function MatrixRows({ o }) {
+  const rows = o.rows.map((r) => ({ r, cells: o.cols.map((c) => [c, o.cells?.[`${r.key}|${c.key}`]]).filter(([, cell]) => cell) }))
+  const one = (x) => (
+    <li key={x.r.key} className="dufa-mrow">
+      <span className="dufa-mrow__head">{x.r.title}</span>
+      <span className="dufa-mrow__cells">
+        {x.cells.length ? x.cells.map(([c, cell]) => (cell.at
+          ? <Link key={c.key} to={cell.at.h} className="dufa-tag" title={cell.at.x || cell.title}>{cellLabel(c, cell)}{cell.n != null ? <small> · {cell.n}</small> : null}</Link>
+          : <span key={c.key} className="dufa-tag">{cellLabel(c, cell)}{cell.n != null ? <small> · {cell.n}</small> : null}</span>))
+          : <span className="text-faint">原文没有</span>}
+      </span>
+    </li>
+  )
+  if (rows.length <= MATRIX_ROWS) return <ul className="dufa-mrows">{rows.map(one)}</ul>
+  const parts = []
+  for (let i = 0; i < rows.length; i += MATRIX_ROWS) parts.push(rows.slice(i, i + MATRIX_ROWS))
+  return (
+    <div className="dufa-mparts">
+      {parts.map((part, i) => (
+        <details key={i} className="dufa-mpart" open={i === 0}>
+          <summary><span className="dufa-mpart__range">{part[0].r.title} — {part[part.length - 1].r.title}</span><small>{part.length} 行</small></summary>
+          <ul className="dufa-mrows">{part.map(one)}</ul>
+        </details>
+      ))}
+    </div>
+  )
+}
+
+function Outline({ o, cards, onCard, onSet }) {
   if (o.kind === 'chain') {
     return (
       <ol className="dufa-chain">
@@ -135,8 +173,12 @@ function Outline({ o, cards, onCard }) {
     )
   }
   if (o.kind === 'matrix') {
+    // 小表(≤ 6 列、≤ 36 格)宽屏照表格排,窄屏换成按行列出;大表(穷通十干 × 十二月、三命六十日 × 十二时)一律按行列出
+    const small = o.cols.length <= 6 && o.rows.length * o.cols.length <= 36
+    if (!small) return <MatrixRows o={o} />
     return (
-      <div className="dufa-matrix-wrap">
+      <>
+      <div className="dufa-matrix-wrap dufa-matrix--table">
         <table className="dufa-matrix">
           <thead><tr><th scope="col" aria-label="行" />{o.cols.map((c) => <th key={c.key} scope="col">{c.title}</th>)}</tr></thead>
           <tbody>
@@ -145,13 +187,15 @@ function Outline({ o, cards, onCard }) {
                 <th scope="row">{r.title}</th>
                 {o.cols.map((c) => {
                   const cell = o.cells?.[`${r.key}|${c.key}`]
-                  return <td key={c.key}>{cell ? (cell.at ? <Link to={cell.at.h}>{cell.title}</Link> : cell.title) : <span className="text-faint" aria-label="原文没有">—</span>}</td>
+                  return <td key={c.key}>{cell ? <>{cell.at ? <Link to={cell.at.h}>{cell.title}</Link> : cell.title}{cell.n != null ? <small className="dufa-matrix__n"> {cell.n}</small> : null}</> : <span className="text-faint" aria-label="原文没有">—</span>}</td>
                 })}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <div className="dufa-matrix--list"><MatrixRows o={o} /></div>
+      </>
     )
   }
   if (o.kind === 'grid') {
@@ -173,7 +217,7 @@ function Outline({ o, cards, onCard }) {
       </div>
     )
   }
-  return <TreeNodes nodes={o.nodes || []} cards={cards} onCard={onCard} />
+  return <TreeNodes nodes={o.nodes || []} cards={cards} onCard={onCard} onSet={onSet} />
 }
 
 // ── 第二目录 ──
@@ -320,13 +364,16 @@ export function DufaView({ d, site = 'portal', hash = '' }) {
           <div key={i} className="dufa-outline">
             {(d.outlines.length > 1 || o.title) && <h3 className="dufa-sub">{o.title}</h3>}
             {o.note && <p className="dufa-sec__note">{o.note}</p>}
-            <Outline o={o} cards={cards} onCard={onCard} />
+            <Outline o={o} cards={cards} onCard={onCard} onSet={onSet} />
           </div>
         ))}
       </Sec>
     ),
     indexes: () => plainIndexes.map((ix, i) => (
-      <Sec key={`ix-${ix.key}`} id={`dufa-ix-${ix.key}`} title={ix.title} note={ix.note}>
+      <Sec key={`ix-${ix.key}`} id={`dufa-ix-${ix.key}`} title={ix.title}>
+        {/* 目录的 note 是凡例(战国策按年代「只据篇中人物在位推定」、词牌「题目里机取」),单起一行标明 */}
+        {ix.note && <p className="dufa-sec__note dufa-fanli"><span className="dufa-fanli__tag">凡例</span>{ix.note}</p>}
+        {d.med && ix.items.some((it) => it.sets?.some((k) => k.startsWith('formula:'))) && <MedNote />}
         {i === 0 && rel('indexes')}
         <Index ix={ix} cards={cards} sets={d.sets} onCard={onCard} onSet={onSet} />
       </Sec>
@@ -337,6 +384,7 @@ export function DufaView({ d, site = 'portal', hash = '' }) {
         {setGroups.map(([kind, list]) => (
           <div key={kind} className="dufa-group">
             <h3 className="dufa-sub">{SET_KINDS[kind] || kind}<small>{list.length}</small></h3>
+            {kind === 'formula' && <MedNote />}
             {list.map((s) => <SetRow key={s.key} s={s} open={openSets.has(s.key)} onToggle={toggleSet} cards={cards} onCard={onCard} />)}
           </div>
         ))}
@@ -391,12 +439,20 @@ export function DufaView({ d, site = 'portal', hash = '' }) {
           <div key={gi} className="dufa-group">
             <h3 className="dufa-sub">{g.title}<small>{g.items.length} 条</small></h3>
             {g.note && <p className="dufa-sec__note">{g.note}</p>}
-            <ol className="dufa-recite">
+            <ol className={`dufa-recite ${g.items.every((it) => it.at && !it.at.x) ? 'dufa-recite--titles' : ''}`}>
               <More items={g.items} limit={40} render={(it, i) => it.at && (
-                <li key={i}>
-                  <Link to={it.at.h} className="dufa-recite__text">{it.at.x}</Link>
-                  <span className="dufa-recite__src">{it.note || strip(it.at.t) || it.at.t}</span>
-                </li>
+                // 一条是一整篇(课本背诵,items 只有 ch):列篇名、点了去那一篇;一条是一句的照旧引原文
+                it.at.x ? (
+                  <li key={i}>
+                    <Link to={it.at.h} className="dufa-recite__text">{it.at.x}</Link>
+                    <span className="dufa-recite__src">{it.note || strip(it.at.t) || it.at.t}</span>
+                  </li>
+                ) : (
+                  <li key={i} className="dufa-recite__whole">
+                    <Link to={it.at.h} className="dufa-recite__title">{strip(it.at.t) || it.at.t}</Link>
+                    <span className="dufa-recite__src">{it.note ? `${it.note} · 整篇` : '整篇'}</span>
+                  </li>
+                )
               )} />
             </ol>
           </div>
@@ -507,6 +563,7 @@ export function DufaView({ d, site = 'portal', hash = '' }) {
       <header className="page-header dufa-head">
         <h1 className="page-title">《{d.t}》· 读法</h1>
         {d.howto && <p className="book-howto"><span className="book-howto__tag">读法</span>{d.howto}</p>}
+        {d.med && <MedNote />}
         {(forgery || d.dub) && <p className="dubious-badge dufa-dubious">⚠ 托名·真伪存疑：学界多判为现代伪作。本站作文献批判材料研读，非处世权术教程。</p>}
         {howto && (
           <div className="dufa-howto">

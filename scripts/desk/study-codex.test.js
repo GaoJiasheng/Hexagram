@@ -377,6 +377,20 @@ describe('跑法与入暂存', () => {
     const c = assemblePack('wuzi', { shape: { ...shape, assemble: { noSet: ['wenhou'] } }, merged, book }).pack
     expect(c.sets?.['person:wenhou']).toBeUndefined()
   })
+
+  it('assemblePack:设辞 kind role 不成组;段里没写名字的开口凭标记收入(一组至少一条写出名字),strictNames 退回旧做法', () => {
+    const marks = { 1: { 0: { says: [{ k: '文侯曰', who: 'wenhou' }] }, 1: { says: [{ k: '又曰', who: 'wenhou' }] }, 2: { says: [{ k: '或曰', who: 'huo' }] }, 3: { says: [{ k: '或曰', who: 'huo' }] } } }
+    const book = { chapters: [{ no: 1, title: '一', segs: [{ o: '文侯曰：可。' }, { o: '又曰：善。' }, { o: '或曰：不然。' }, { o: '或曰：亦然。' }] }] }
+    const shape = { speakers: { wenhou: { name: '文侯' }, huo: { name: '或曰', kind: 'role' } }, pack: {} }
+    const merged = { marks, skeleton: {}, topics: [], recite: [], parallel: [], newSpeakers: {} }
+    const r = assemblePack('wuzi', { shape, merged, book })
+    expect(r.pack.sets['person:wenhou'].items.map((x) => x.at.seg)).toEqual([0, 1])
+    expect(r.pack.sets['person:huo']).toBeUndefined()
+    expect(r.pack.speakers.huo).toEqual({ name: '或曰', kind: 'role' })
+    expect(r.notes.join(' ')).toMatch(/1 处段里没写出名字,凭开口标记收入/)
+    const s = assemblePack('wuzi', { shape: { ...shape, assemble: { strictNames: true } }, merged, book }).pack
+    expect(s.sets['person:wenhou'].items.map((x) => x.at.seg)).toEqual([0])
+  })
 })
 
 // ───────────────────────── 第二轮:D / A / F / G / I / H(规格 §8) ─────────────────────────

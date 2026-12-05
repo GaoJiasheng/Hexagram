@@ -292,6 +292,38 @@ describe('读法包闸 · S2 增补', () => {
     expect(marks).toBeTruthy()
   })
 
+  it('F 设辞说话人 kind: "role":不进「这是谁说的」、不当问者、不挂 person 组、不出「只看一个人」、不带 book', () => {
+    expect(r(bk({ speakers: { huo: { name: '或曰', kind: 'role' } } })).errors).toEqual([])
+    expect(bad(r(bk({ speakers: { huo: { name: '或曰', kind: 'role', book: 'other' } } })), /book 只给 kind/)).toBe(true)
+    const only = bk({ speakers: { huo: { name: '或曰', kind: 'role' } }, marks: { 1: { 2: { says: [{ k: '有子曰', who: 'huo' }] } } }, quiz: [{ kind: 'who-said', title: '谁说的' }] })
+    expect(bad(r(only), /没有说话人/)).toBe(true)
+    const set = bk({ speakers: { huo: { name: '有子', kind: 'role', set: 'person:huo' } }, sets: { 'person:huo': { kind: 'person', name: '有子', items: [{ at: { ch: 1, seg: 2 } }] } } })
+    expect(bad(r(set), /引书 \/ 设辞.*不成按人汇读/)).toBe(true)
+    const path = bk({ speakers: { huo: { name: '或曰', kind: 'role' } }, paths: [{ key: 'p', title: '只看', speaker: 'huo' }] })
+    expect(bad(r(path), /设辞 \/ 泛称.*不出「只看一个人」/)).toBe(true)
+  })
+
+  it('E 按人汇读的宽限:段里没写出名字,但 k 正是本段开口标记归给这一组的说话人的那一处,也算;一组至少一条写出名字', () => {
+    // 第 1 章第 1 段「子曰：……」归给有子(名字不在这一段),第 2 段「有子曰」写出了名字
+    const pack = (items, extra = {}) => bk({
+      speakers: { youzi: { name: '有子', set: 'person:youzi' } },
+      marks: { 1: { 1: { says: [{ k: '子曰', who: 'youzi' }] }, 2: { says: [{ k: '有子曰', who: 'youzi' }] } } },
+      sets: { 'person:youzi': { kind: 'person', name: '有子', items } },
+      ...extra,
+    })
+    const named = { at: { ch: 1, seg: 2, k: '有子曰' } }
+    const said = { at: { ch: 1, seg: 1, k: '子曰' } }
+    expect(r(pack([named, said])).errors).toEqual([])
+    // 只凭开口标记、一条名字都没有 → 整组报
+    expect(bad(r(pack([said])), /都只凭开口标记/)).toBe(true)
+    // k 不是开口标记的 k、或标记归给了别人 → 照旧报人名不在
+    expect(bad(r(pack([named, { at: { ch: 1, seg: 1, k: '学而时习之' } }])), /人名「有子」不在该段原文里/)).toBe(true)
+    const other = pack([named, said], { speakers: { youzi: { name: '有子', set: 'person:youzi' }, kongzi: { name: '孔子' } }, marks: { 1: { 1: { says: [{ k: '子曰', who: 'kongzi' }] }, 2: { says: [{ k: '有子曰', who: 'youzi' }] } } } })
+    expect(bad(r(other), /人名「有子」不在该段原文里/)).toBe(true)
+    // formula 不放宽
+    expect(bad(r(bk({ sets: { 'formula:f': { kind: 'formula', name: '桂枝汤', items: [{ at: { ch: 1, seg: 1 } }] } } })), /名字「桂枝汤」不在该段原文里/)).toBe(true)
+  })
+
   it('C chain 与多图:outline 可以是数组;chain 节点 title 必填、at / gloss 是落点、note ≤ 40', () => {
     const chain = { kind: 'chain', title: '链', nodes: [{ title: '格物', note: '一句', at: { ch: 1, seg: 1, k: '学而' }, gloss: far() }, { title: '致知' }] }
     expect(r(bk({ outline: chain })).errors).toEqual([])

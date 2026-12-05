@@ -22,7 +22,7 @@
 //         长章拆单元后整章的论点(thesis)——才起一次 Codex。book/in.json → book/out.json。没有这两样就不起。
 import fs from 'node:fs'
 import path from 'node:path'
-import { checkStudy, quizShortfall, clauses, TOP_KEYS, LIMITS, XREF_KINDS, OUTLINE_KINDS, LAYER_STYLES } from './check-desk-study.mjs'
+import { checkStudy, quizShortfall, clauses, TOP_KEYS, LIMITS, XREF_KINDS, OUTLINE_KINDS, LAYER_STYLES, SPEAKER_KINDS } from './check-desk-study.mjs'
 import { ROOT, getBook as defaultGetBook, titleOf, runCodex as defaultRunCodex, len, LIMIT_RE, redOf, RED_OF_BATCH, COMMON } from './concepts-lib.mjs'
 import { docParas, loadDaoduDoc, siteSources, readJson, writeJson, sizeOf } from './extras-codex.mjs'
 import { bookById } from './books.mjs'
@@ -440,7 +440,8 @@ export function sanitizeShape(raw, id, book) {
     const aliases = (Array.isArray(s.aliases) ? s.aliases : []).filter((a) => isStr(a) && len(a) <= 8 && a !== s.name)
     const found = [s.name, ...aliases].some((n) => text.includes(n))
     if (!found) { drop(`speakers.${k}`, `名字与别称在原文里一处也没有`); continue }
-    speakers[k] = { name: s.name, ...(isStr(s.short) ? { short: s.short } : {}), aliases, ...(isStr(s.card) ? { card: s.card } : {}) }
+    // kind:book 引书(诗、书……)· role 设辞 / 泛称(「执无鬼者」「或曰」「问者」,不是一个人);都不成按人汇读、不进「这是谁说的」
+    speakers[k] = { name: s.name, ...(isStr(s.short) ? { short: s.short } : {}), aliases, ...(SPEAKER_KINDS.includes(s.kind) ? { kind: s.kind } : {}), ...(isStr(s.card) ? { card: s.card } : {}) }
   }
   // 题(B)、概念(C、E)
   out.topics = []
@@ -643,7 +644,7 @@ export function sanitizeUnit(raw, id, unit, { book, shape = null }) {
   for (const [k, s] of Object.entries(raw.newSpeakers || {})) {
     if (roster[k]) continue
     if (!ID_RE.test(k) || !isStr(s?.name) || len(s.name) > 10) { drop(`newSpeakers.${k}`, 'id 或 name 不合'); continue }
-    newSpeakers[k] = { name: s.name }
+    newSpeakers[k] = { name: s.name, ...(SPEAKER_KINDS.includes(s?.kind) ? { kind: s.kind } : {}) }
   }
   const who = (w) => !!(roster[w] || newSpeakers[w])
   const topicKeys = new Set((shape?.topics || []).map((t) => t.key))
@@ -801,7 +802,7 @@ export function sanitizeUnit(raw, id, unit, { book, shape = null }) {
     if (Object.keys(r).length) out[String(ch)] = r
   }
   // 拼临时包过闸(说话人名单 + 本单元的段标记与骨架)
-  const sp = Object.fromEntries(Object.entries({ ...roster, ...newSpeakers }).map(([k, s]) => [k, { name: s.name }]))
+  const sp = Object.fromEntries(Object.entries({ ...roster, ...newSpeakers }).map(([k, s]) => [k, { name: s.name, ...(SPEAKER_KINDS.includes(s.kind) ? { kind: s.kind } : {}) }]))
   const tmp = { book: id, v: 1, ...(Object.keys(sp).length ? { speakers: sp } : {}), marks: {}, skeleton: {} }
   for (const [ch, r] of Object.entries(out)) {
     if (r.marks) tmp.marks[ch] = r.marks
@@ -989,19 +990,31 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
     if (!arr.some((x) => x.ch === Number(ch) && x.seg === Number(seg))) arr.push({ ch: Number(ch), seg: Number(seg), k: sy.k, note: /问/.test(sy.k) ? '问' : i > 0 ? '答' : (m.says.length > 1 ? '问' : '言') })
     spoke.set(sy.who, arr)
   }
-  let droppedName = 0
+  let droppedName = 0, bySays = 0
   const marked = Object.values(merged.marks).reduce((a, s) => a + Object.values(s).filter((m) => m.says?.length).length, 0)
   // shape.assemble(人审时加,可无):personMin 按人汇读至少几条才成组(默认 1)· noPath 不出「只看某人」的说话人 id(引来的古人等)
-  // · noSet 不成按人汇读的说话人 id(设辞里的「执无鬼者」、泛称「儒者」这类不是一个人的)
+  // · noSet 不成按人汇读的说话人 id(设辞里的「执无鬼者」、泛称「儒者」这类不是一个人的;新跑的书直接标 kind:"role")
+  // · strictNames 按人汇读只收段里写出名字 / 别称的(2026-12-05 以前的做法)
+  // 收条的规矩(闸 check-desk-study 同一条):段里写出了这人的名字或别称;或者没写出,但这一条就是本段开口标记里归给他的那一处
+  // (k 与 says 的 k 相同)——金刚经「「不也，世尊！」」的须菩提、传习录「又曰」的先生,名字在上文。后一种要这一组里至少有一条
+  // 是写出了名字的(名字一处都对不上的「说话人」多是设辞、泛称,照旧不成组)
   const asm = shape.assemble || {}
   for (const [w, arr] of spoke) {
     const s = roster[w]
-    if (!s || s.kind === 'book' || (asm.noSet || []).includes(w)) continue
+    if (!s || SPEAKER_KINDS.includes(s.kind) || (asm.noSet || []).includes(w)) continue
     const names = [s.name, ...(s.aliases || [])]
-    const items = arr.filter((x) => { const ok = names.some((n) => chs.get(x.ch)[x.seg].includes(n)); if (!ok) droppedName++; return ok }).map((x) => ({ at: { ch: x.ch, seg: x.seg, k: x.k }, note: x.note }))
+    const named = arr.map((x) => names.some((n) => chs.get(x.ch)[x.seg].includes(n)))
+    const relax = !asm.strictNames && named.some(Boolean)
+    const items = arr.filter((x, i) => {
+      if (named[i]) return true
+      if (relax) { bySays++; return true }
+      droppedName++
+      return false
+    }).map((x) => ({ at: { ch: x.ch, seg: x.seg, k: x.k }, note: x.note }))
     if (!items.length || items.length < (asm.personMin || 1)) continue
     sets[`person:${w}`] = { kind: 'person', name: s.name, ...((s.aliases || []).length ? { aliases: s.aliases } : {}), ...(s.card && p.cards[s.card] ? { card: s.card } : {}), items }
   }
+  if (bySays) notes.push(`按人汇读:${bySays} 处段里没写出名字,凭开口标记收入(名字在上文;闸核 k 是本段归给他的那一处)`)
   if (droppedName) notes.push(`按人汇读:${droppedName} 处开口的段里找不到这人的名字或别称,没进汇读(人名与别称补全 shape 的 aliases 可收回)`)
   for (const t of shape.topics || []) {
     const items = merged.topics.filter((x) => x.key === t.key).filter((x, i, a) => a.findIndex((y) => y.ch === x.ch && y.seg === x.seg && y.k === x.k) === i).map((x) => ({ at: { ch: x.ch, seg: x.seg, k: x.k }, ...(x.note ? { note: x.note } : {}) }))
@@ -1163,6 +1176,7 @@ export function texts(id) {
    - cards:书级的读法卡 1–3 张(这本书怎么成书、怎么读、与同类书的关系;只写 daodu 里写到的与书里明摆着的),另按需要写人物卡(p-<说话人 id>)、题卡(t-<题键>)、概念卡(c-<概念 id>)、层卡;**卡不写 eg**;
    - outline:这本书的形(tree / list / chain 三选一,规则见 keys;分组是今人的读法就在 note 里说明)。**machine.outline 里已有的就不写**;
    - speakers:开了 says 才写;id 用小写拼音,aliases 收原文里称呼他的别的字样(如「吴子」「起」「文侯」),下一步靠它认人;
+     引来的书(诗、书、传……)写 "kind":"book";设辞与泛称(「执无鬼者」「或曰」「问者」「儒者」这类不是一个人的)写 "kind":"role";
    - topics:开了 topics 才写(4–10 个题,每题给 hint 说明哪些段算);
    - concepts:开了 concepts 才写(3–10 个反复出现、意思要讲清的词;terms 是原文里的写法);
    - motifs:开了 stories 才写(3–10 个母题:同一个意思换着故事讲的那几样,如「技进乎道」「无用之用」;下一步每则故事挂上去);
@@ -1187,7 +1201,7 @@ out.json:{"answers":{"ceng":"…","gujia":"…","lianjie":"…","xuehui":"…"},
 规则:
 1. 坐标:ch 用章号,seg 用 segs 里给的段号(章内下标,不是从本单元起数);只许指 segs 里给了的段。
 2. 凡是 k(引子、名目、落点、名句),必须是那一段 o 的**精确子串**——一个字、一个标点都不改,不跨段拼接;写完逐条在原文里查一遍。
-3. says:每处有人开口都标,k 取引出说话的那几个字(「文侯曰」「起对曰」「武侯问曰」),who 用 shape.speakers 的 id;名单里没有的人,在 newSpeakers 里补 {"<id>":{"name":"…"}} 再用。只有「曰」而没有人名的,按对话轮换判断是谁;判不了就不标。同一个 k 在段里出现几次,按出现先后各写一条。
+3. says:每处有人开口都标,k 取引出说话的那几个字(「文侯曰」「起对曰」「武侯问曰」),who 用 shape.speakers 的 id;名单里没有的人,在 newSpeakers 里补 {"<id>":{"name":"…"}} 再用(设辞、泛称的「或曰」「问者」补 {"<id>":{"name":"…","kind":"role"}})。只有「曰」而没有人名的,按对话轮换判断是谁;判不了就不标。同一个 k 在段里出现几次,按出现先后各写一条。
 4. gist:原文 ${GIST_MIN_SEG} 字以上的段每段一句(短段不写——段旨会变成把原文译一遍),≤ ${LIMITS.gist} 字,照原文概括这一段讲什么,不加评价、不发挥;
    **不要套话头**(不写「本段……」「书里……」「经文……」「作者指出……」),直接说内容。诗词曲(F)写的是「诗旨」:一首一句,只写在 shape.poems 给的那一首的 from 段上(其余段不写)。
 5. skeleton:每章一份(这一单元若只是长章的一部分,只写这一部分的 steps,thesis 写一句这一部分在证什么,整章论点以后另补);steps 依次往后、段范围不重叠;步名 ≤ ${LIMITS.label} 字;列举段(几事几计、一曰二曰)写 lists,名目 k 与落点 at.k 都是原文子串、at.ch 是本章。

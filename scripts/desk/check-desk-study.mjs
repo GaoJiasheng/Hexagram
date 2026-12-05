@@ -36,8 +36,13 @@ export const USE_WORDS = ['可以用来', '学会这一招', '活学活用', '�
 export const XREF_KINDS = ['quote', 'echo', 'gloss', 'sequel', 'rebut']   // rebut 驳论:这一处在驳对方那句话(荀子驳孟、墨、庄、慎)
 // poet 诗人(唐诗、宋词按人)· form 体式(词牌、曲牌)· formula 方(伤寒、金匮的方在全书各处;名字须在那一段里,同 person)——2026-12-05 加
 export const SET_KINDS = ['person', 'concept', 'line', 'motif', 'topic', 'pair', 'poet', 'form', 'formula']
-// 名字须出现在所指那一段原文里的汇读种类
+// 名字须出现在所指那一段原文里的汇读种类。person 另有一条宽限(2026-12-05,见 checkStudy 的 E 汇读):
+// 段里没写出名字、但这一条正是本段开口标记(marks[].says)归给这个人的那一处,也算;一组里至少要有一条写出了名字
 export const NAMED_SET_KINDS = ['person', 'formula']
+// 说话人的 kind:book 引书(诗、书、易……)· role 设辞 / 泛称(「执无鬼者」「或曰」「问者」,不是一个人)。
+// 两种都不进「这是谁说的」、不成按人汇读(不许挂 person 组)、不出「只看一个人」;开口标记照旧(可着色)
+export const SPEAKER_KINDS = ['book', 'role']
+const notPerson = (sp) => SPEAKER_KINDS.includes(sp?.kind)
 // 我方文字的红线粗筛(按书所在的组;同 check-desk-base 的 WORDS,在这里另存一份免得两个闸互相 import)。只筛我方写的字段,原文引例不筛;终审靠人
 export const RED_WORDS = {
   mingli: ['主富贵', '必凶', '必贵', '大吉', '大凶', '此命', '你的命', '必发', '必败', '主贫', '主夭', '命好', '命不好', '注定', '百发百中', '一定应验'],
@@ -191,8 +196,8 @@ export function quizShortfall(q, pack, book) {
       return lowers.size >= 4 ? null : `背诵组「${g.title}」里切得开上下句、下文互不相同的只有 ${lowers.size} 条,凑不齐四个选项`
     }
     case 'who-said': {
-      const isBook = (w) => pack.speakers?.[w]?.kind === 'book'   // 引书(诗、书、易……)不是「人」,不进「这是谁说的」
-      if (!Object.entries(pack.speakers || {}).some(([, sp]) => sp.kind !== 'book')) return '没有说话人(speakers)'
+      const isBook = (w) => notPerson(pack.speakers?.[w])   // 引书(诗、书、易……)与设辞(或曰、问者……)不是「人」,不进「这是谁说的」
+      if (!Object.entries(pack.speakers || {}).some(([, sp]) => !notPerson(sp))) return '没有说话人(speakers)'
       const who = new Set()
       let n = 0
       for (const segs of Object.values(pack.marks || {})) for (const m of Object.values(segs || {})) {
@@ -238,7 +243,7 @@ export function whomGood(q, pack, chs) {
     const t = chs.get(it.ch)?.[it.seg]
     if (typeof t !== 'string' || !t.includes(it.k)) continue
     const sp = pack.speakers?.[it.who]
-    if (!sp?.name || sp.kind === 'book') continue
+    if (!sp?.name || notPerson(sp)) continue
     if (seen.has(it.k)) continue
     seen.add(it.k)
     out.push(it)
@@ -538,20 +543,30 @@ export function checkStudy(pack, book, opts = {}) {
     if (s.card != null && !hasCard(s.card)) err(w, `card「${s.card}」没定义`)
     if (!Array.isArray(s.items) || !s.items.length) { err(w, 'items 至少要有一条'); continue }
     const names = [s.name, ...(s.aliases || [])].filter(Boolean)
+    // person 的宽限:这一条的 k 正是本段开口标记归给「挂着这一组的说话人」的那一处(金刚经的「「不也，世尊！」」、传习录的「又曰」)
+    const saidHere = (at) => s.kind === 'person' && at && at.book == null && typeof at.k === 'string'
+      && (pack.marks?.[at.ch]?.[at.seg]?.says || []).some((sy) => sy.k === at.k && speakers[sy.who]?.set === k && !notPerson(speakers[sy.who]))
+    let namedN = 0
+    const unnamed = []
     for (const [i, it] of s.items.entries()) {
       const iw = `${w}.items[${i}]`
       const t = loc(iw, it.at, { needSeg: true })
       cap(iw, 'note', it.note, LIMITS.note)
       if (it.story != null && !seen.has(it.story)) err(iw, `story「${it.story}」不是 marks 里开过的节`)
-      if (t != null && NAMED_SET_KINDS.includes(s.kind) && !names.some((n) => t.includes(n))) err(iw, `${s.kind === 'person' ? '人名' : '名字'}「${names.join(' / ')}」不在该段原文里`)
+      if (t == null || !NAMED_SET_KINDS.includes(s.kind)) continue
+      if (names.some((n) => t.includes(n))) namedN++
+      else if (saidHere(it.at)) unnamed.push(iw)
+      else err(iw, `${s.kind === 'person' ? '人名' : '名字'}「${names.join(' / ')}」不在该段原文里${s.kind === 'person' ? ',也不是本段开口标记归给这个人的那一处' : ''}`)
     }
+    if (unnamed.length && !namedN) err(w, `${unnamed.length} 条都只凭开口标记、没有一条写出了「${names.join(' / ')}」(设辞、泛称标 kind: "role",不成按人汇读)`)
+    if (s.kind === 'person' && Object.values(speakers).some((sp) => sp.set === k && notPerson(sp))) err(w, '挂这一组的说话人是引书 / 设辞(kind book / role),不成按人汇读')
   }
 
   // —— F 说话人 ——
   for (const [k, sp] of Object.entries(speakers)) {
     const w = `speakers.${k}`
     need(w, 'name', sp.name)
-    if (sp.kind != null && sp.kind !== 'book') err(w, `kind「${sp.kind}」只认 "book"(或不写)`)
+    if (sp.kind != null && !SPEAKER_KINDS.includes(sp.kind)) err(w, `kind「${sp.kind}」只认 ${SPEAKER_KINDS.map((x) => `"${x}"`).join(' / ')}(或不写)`)
     if (sp.book != null) {
       if (sp.kind !== 'book') err(w, 'book 只给 kind: "book" 的说话人用')
       else if (typeof sp.book !== 'string' || sp.book === id) err(w, `book「${sp.book}」不能是本书自己`)
@@ -602,7 +617,7 @@ export function checkStudy(pack, book, opts = {}) {
         }
         const sp = speakers[it.who]
         if (!sp) err(wj, `who「${it.who ?? ''}」不在 speakers 里`)
-        else if (sp.kind === 'book') err(wj, `who「${it.who}」是引书,不是问者`)
+        else if (notPerson(sp)) err(wj, `who「${it.who}」是${sp.kind === 'book' ? '引书' : '设辞 / 泛称'},不是问者`)
       }
     }
     const why = quizShortfall(q, pack, book)
@@ -618,6 +633,7 @@ export function checkStudy(pack, book, opts = {}) {
     cap(w, 'note', p.note, LIMITS.note)
     if (p.layer != null && !hasLayer(p.layer)) err(w, `layer「${p.layer}」没定义`)
     if (p.speaker != null && !hasSpeaker(p.speaker)) err(w, `speaker「${p.speaker}」没定义`)
+    else if (p.speaker != null && speakers[p.speaker].kind === 'role') err(w, `speaker「${p.speaker}」是设辞 / 泛称(kind: "role"),不出「只看一个人」`)
     if (p.set != null && !hasSet(p.set)) err(w, `set「${p.set}」没定义`)
     if (p.rule != null && !PATH_RULES.includes(p.rule)) err(w, `rule「${p.rule}」不在 ${PATH_RULES.join(' / ')} 里`)
     if (p.rule == null && p.layer == null && p.speaker == null && p.set == null && !(p.items || []).length) err(w, '没说走哪些段(rule / layer / speaker / set / items 至少一样)')
