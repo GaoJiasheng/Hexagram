@@ -104,4 +104,20 @@ describe('组包回流:书桌坐标 → 站内位置', () => {
       expect(hit?.path, site).toMatch(/\/course$/)
     }
   })
+  it('章首前置条(§7.2):有概念组的书一本一份,站内章号 → 至多六个本组概念;庄子三篇各自一份,周易卦页不出', () => {
+    const res = collectBase()
+    const file = (f) => JSON.parse(res.files.find((x) => x.name === f).json)
+    const lu = res.books['ru/lunyu']
+    expect(lu.nd).toMatch(/^ru\.lunyu\.needs\.[0-9a-f]{10}\.json$/)
+    const d = file(lu.nd)
+    expect(d.g).toBe(lu.g)
+    const names = new Set(file(res.groups[lu.g].names).cards.map((c) => c[0]))
+    for (const [ch, ids] of Object.entries(d.ch)) {
+      expect(ids.length, ch).toBeGreaterThan(0)
+      expect(ids.length, ch).toBeLessThanOrEqual(6)
+      for (const id of ids) expect(names.has(id), `${ch} ${id}`).toBe(true)
+    }
+    expect(res.books['yijing/hexagrams']?.nd).toBeUndefined()
+    for (const [b, e] of Object.entries(res.books)) if (e.nd) expect(e.c, b).toBe(1)
+  })
 })

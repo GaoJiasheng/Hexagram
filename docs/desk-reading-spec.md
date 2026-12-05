@@ -686,6 +686,18 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 - **闸**:构建期回查(上);`scripts/build-study-assets.test.js`、`src/features/study/DufaPage.test.jsx`(19 本逐本渲染);`check-links` 认 `/<站>/:slug/dufa` 与 `/yijing/zhouyi/dufa`(按 `study/index.json` 核页在不在),逐条核分片里所有 `h`。新页由 `build-content-assets` 登记进搜索 / og 索引 / sitemap(入链兜底挂上级)。
 - **接线**:`content:build` 需在 `build-content-assets` 之前跑 `node scripts/build-study-assets.mjs`(读法包真源或书单变了就要重出)。
 
+### 7.2 · 读法进阅读页(2026-12-06)
+
+§7.1 只把读法包当目录与索引摆在读法页上;这一步把能叠在正文上的几样接进网站的章节阅读页(通用阅读器 `ClassicReader`,paged / single 两种;读经通用页、道藏、易经十翼都走它),外加章首前置条与诗经叠章对照。**只是结构标注**:字一律取自读法包与组包里已人审的数据(节名、节旨、步名、步旨、段旨、概念名),不另写讲解;没有包的书、取不到分片、开关关着,页面与原来逐字相同。
+
+- **叠什么**:① **说话人**(`marks[].says`):引出说话的那几个字(`k` 的第 `n` 次)着主题色;说话人在读法页上有汇读的(`speakers[].set` 且读法页出了那一组)成链接,去 `/<站>/<slug>/dufa#set-<键>`(读法页按 `#set-` 展开那一组并滚过去);`kind: "book"`(引书「诗云」)淡一档的色、不成链接;`kind: "role"`(设辞)只着色。名字正好是注释词的(「有子」曰)注释优先,气泡里多一行「说话人 · 有子 ›」。② **节**(`marks` 的 `open / close` 按阅读次序配对):节首一道细线 + 「线头 · 节名」(线头 = 层名;层写了 `head: "kicker"` 的取节卡 kicker,颜氏家训「例 · 正」),有节旨(节卡 `brief`)的带一个「节旨」钮点开;`rule` 层(庄子故事、颜氏事例)段左侧一道细线;节卡 `eg.at.k` 不在段首的,在原文 k 处插一行节头(只分显示,段号不动);长章拆屏后屏首在节中间的,出一行虚线「接上 · 节名」。段名(`marks[].label`)照 §2 A 写「层名 · 段名」。③ **论证骨架**:章题下一行「这一篇 · 论点 · 怎么走 ›」(去读法页 `#dufa-skeleton`);各步在起段前一行「第 N 步 · 步名 · 步旨」(步旨没写的回落段旨,同读法页);带 `k` 的步(鬼谷子一篇一段)插在原文 k 处。④ **段旨**(`marks[].gist`):段前一行小字,可选层。⑤ **叠章对照**(诗经 `stanzas` 的 `repeat` 诗):诗头下一行「叠章 · 对照 N 章换了哪几个字」,点开一章一行,与最相近的一章(行数相同、相同的字过半)比,换了的字标主题色;不与别章相叠的章字色淡、不标(关雎首章)。
+- **开关**(设置浮层「读法层」,`.switch`;`DEFAULT_SETTINGS` + `getSettings` 白名单):`readSpeakers` 说话人 **开** · `readSections` 分节与论证步骤(含节、段名、骨架、叠章)**开** · `readGist` 段旨 **关**(一段一句,长短经 / 小窗幽记一章几十条,开着正文就成了一串标签;与步旨、节旨同句的不重出)· `readNeeds` 章首前置条 **开**。
+- **数据**(`scripts/build-study-assets.mjs` 的 `collectRead` / `chunkRead`,随 `content:build`):一本**站内书**按章分片 `study/r.<corpus>.<slug>.<哈希>.json`(一片约 48 KB,按章号升序切),`study/index.json` 多一个 `r:{"corpus/slug":[[首章, 文件]…]}`;阅读页只取当前章(单页长经取全书)所在那一片。坐标换成站内章号 / 段下标(周易十翼:书桌段 = 非空段次序;周易卦页不走通用阅读器,不出);`says / 节 / 步` 的 k 逐条回查是该段原文子串、节配对不齐即失败、不落盘。格式见那个函数上的注。2026-12-06 实测:57 本站内书、67 片、共约 1.1 MB,最大一片 56 KB(长短经)。读法页分片(`files`)与读法层分片(`readFiles`)分开,别的脚本只认前者。
+- **章首前置条**:`scripts/build-base-assets.mjs` 用书桌同一个 `deriveNeeds`(这一章正文里出现了哪些本组概念的名字 / 两字以上的别称,按前置图由浅到深取至多六个)按站内章号算好,一本书一份 `base/<corpus>.<slug>.needs.<哈希>.json`(`{b, g, ch:{章:[概念 id…]}}`),`base/index.json` 书条目多 `nd`。章题下一行「这一章要用到 · 甲 · 乙」,点了开概念卡抽屉(`BaseDrawerHost`,卡里「前置 · 先懂这几张」照旧可点下去)。72 本有前置条,最大一份 23 KB(三命通会)。
+- **件**:`src/features/study/readLayer.js`(`useReadLayer` 取片 + `planPara` 一段怎么叠的纯函数 + `stanzaDiff`)、`ReadLayer.jsx`(节头 / 步名 / 段名 / 段旨 / 论点 / 叠章)、`readLayer.css`;`base/ChapterNeeds.jsx`;正文里的着色与插行走 `ClassicText` → `AnnotatedText` 的 `marks / inserts`(只切纯文本段;落在注释词上的 mark 给词加类,不拆词)。节旨展开、叠章、说话人都是按钮 / 链接,不挂 hover;节头放在段外(不进段的 content-visibility)。
+- **闸**:构建期回查(上);`scripts/build-study-assets.test.js`(坐标、回查不中即报、分片)、`scripts/build-base-assets.test.js`(前置条)、`src/features/study/readLayer.test.jsx`(论语说话人、孟子节与接上、庄子故事线、颜氏段中起节、韩非子 / 鬼谷子骨架、段旨开关、叠章、设置浮层四个开关、无包时输出不变);`check-links` 核 `index.r` 指的分片都在、说话人链接过路由。
+- **没做的**:周易卦页(另一套页面,经传分层本来就有);道德经的分行读、筛读、背诵、自测(书桌阅读器的件);论证骨架的「摊开」列举表;节在段中间起时细线从段首画起(书桌在 k 处断开,网站只插节头)。
+
 ## 8 · 第二轮:D 寓言史事 / A 经传叠层 / F 诗词曲 / G 条文与表 / I 古文 / H 命理(2026-12-05,主会话设计)
 
 > 第一轮(B 语录 / C 论证 / E 短章)三十八本已转正。这一节是余下六类二十二本的读法:各类的形、谁写哪一份数据、哪些机算。

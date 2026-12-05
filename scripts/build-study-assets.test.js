@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { collectStudy, collectOne, studyIds, loadStudy, snippet, around, chapterRef, studyPages, compactHref, MAX_BYTES } from './build-study-assets.mjs'
+import { collectStudy, collectOne, collectRead, chunkRead, studyIds, loadStudy, snippet, around, chapterRef, studyPages, compactHref, MAX_BYTES } from './build-study-assets.mjs'
 import { dufaPath } from '../src/features/study/studySites.js'
 
 describe('读法包回流:书桌读法包 → 网站分片', () => {
@@ -105,5 +105,30 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
       for (const it of ev.items) expect(d.cards[it.card].cites?.length, `${id} ${it.card}`).toBeGreaterThan(0)
       expect(d.daodu.h).toBe(`/moulue/${id}/daodu`)
     }
+  })
+  it('阅读页读法层(§7.2):坐标换成站内章段,说话人 / 节 / 步的引句回查不中即报;节开而未关、关而未开都报', () => {
+    const ok = collectRead('lunyu', {
+      speakers: { kongzi: { name: '孔子' }, zigong: { name: '子贡', set: 'person:zigong' }, shi: { name: '诗', kind: 'book' } },
+      marks: { 1: { 9: { says: [{ k: '子贡曰', who: 'zigong', n: 2 }], gist: '一句' } } },
+    }, { setKeys: new Set(['person:zigong']), dufa: '/ru/lunyu/dufa' })
+    expect(ok.errors).toEqual([])
+    const B = ok.books['ru/lunyu']
+    expect(B.ch[1]).toEqual({ s: { 9: [['子贡曰', 2, 'zigong']] }, g: { 9: '一句' } })
+    expect(B.sp).toEqual({ zigong: { n: '子贡', h: '/ru/lunyu/dufa#set-person:zigong' } })
+    const bad = collectRead('lunyu', {
+      speakers: { zigong: { name: '子贡' } },
+      cards: { 'story:a': { name: '甲' } },
+      marks: { 1: { 0: { says: [{ k: '子贡曰', who: 'zigong', n: 3 }], open: 'story:a' }, 1: { close: 'story:b' } } },
+      skeleton: { 1: { steps: [{ title: '一', from: 0, to: 0, k: '没有这句' }] } },
+    })
+    expect(bad.errors.join('\n')).toMatch(/说话人「子贡曰」第 3 次不在原文里/)
+    expect(bad.errors.join('\n')).toMatch(/节「story:b」关而未开/)
+    expect(bad.errors.join('\n')).toMatch(/节「story:a」开而未关/)
+    expect(bad.errors.join('\n')).toMatch(/「没有这句」不是起段原文的子串/)
+    // 分片:按章号升序,一片带它用到的说话人
+    const parts = chunkRead('ru/lunyu', B)
+    expect(parts).toHaveLength(1)
+    expect(parts[0].name).toMatch(/^r\.ru\.lunyu\.[0-9a-f]{10}\.json$/)
+    expect(JSON.parse(parts[0].json)).toMatchObject({ b: 'ru/lunyu', p: '/ru/lunyu/dufa', sp: { zigong: { n: '子贡' } } })
   })
 })

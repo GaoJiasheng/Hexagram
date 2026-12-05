@@ -1,0 +1,95 @@
+/* 阅读页读法层(docs/desk-reading-spec.md §7.2)。克制:小一号、主题色(随 [data-site])、不加底色块,
+   正文照旧是主角。字号一律 rem,插进原文 <p> 里的行不跟着正文放大。 */
+
+/* 说话人:引出说话的那几个字着主题色;能点的(读法页上有这人的汇读)是链接,不加下划线,悬停 / 聚焦才出一道细线 */
+.read-say { color: var(--cinnabar); text-decoration: none; }
+a.read-say { border-bottom: 1px solid transparent; transition: border-color .15s; }
+a.read-say:hover, a.read-say:focus-visible { border-bottom-color: color-mix(in srgb, var(--cinnabar) 60%, transparent); outline: none; }
+a.read-say:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--cinnabar) 25%, transparent); border-radius: 2px; }
+.read-say--cite { color: color-mix(in srgb, var(--cinnabar) 50%, var(--ink-soft)); }
+
+/* 节头:一道细线 + 「线头 · 节名」,节旨点开才出 */
+.read-sec {
+  display: block; margin: 1.7rem 0 .55rem; padding-top: .45rem;
+  border-top: 1px solid color-mix(in srgb, var(--cinnabar) 28%, transparent);
+  font-family: var(--font-sans); font-size: .78rem; line-height: 1.6; color: var(--cinnabar); letter-spacing: .1em;
+}
+.read-sec__line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .9rem; }
+.read-sec__name { font-weight: 600; }
+.read-sec__more {
+  background: none; border: 0; padding: 2px 0; font: inherit; font-size: .72rem; letter-spacing: .06em;
+  color: var(--ink-faint); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px;
+}
+.read-sec__more:hover, .read-sec__more:focus-visible { color: var(--ink-soft); }
+.read-sec__brief { display: block; margin-top: .3rem; font-size: .84rem; letter-spacing: .02em; line-height: 1.75; color: var(--ink-soft); }
+.read-sec--cont { border-top-style: dashed; margin-top: .6rem; opacity: .75; }
+.read-sec--inline { margin: 1.1rem 0 .4rem; }
+
+/* 故事 / 事例(rule 层):段左侧一道细线,节头接着这道线 */
+.read-para--rule { box-shadow: inset 2px 0 0 color-mix(in srgb, var(--cinnabar) 32%, transparent); padding-left: 12px; }
+.read-sec--rule { padding-left: 12px; box-shadow: inset 2px 0 0 color-mix(in srgb, var(--cinnabar) 32%, transparent); border-top-color: transparent; padding-top: 0; }
+.read-para--rule .read-sec--rule { padding-left: 0; box-shadow: none; }
+
+/* 论证骨架的步 */
+.read-step {
+  display: block; margin: 1.2rem 0 .35rem;
+  font-family: var(--font-sans); font-size: .76rem; line-height: 1.6; color: var(--cinnabar); letter-spacing: .08em;
+}
+.read-step__n { font-weight: 600; }
+.read-step__t { font-weight: 600; margin-left: .55em; }
+.read-step__g { margin-left: .8em; color: var(--ink-soft); letter-spacing: .02em; font-size: .8rem; }
+.read-step--inline { margin: 1rem 0 .35rem; }
+@media (max-width: 640px) { .read-step__g { display: block; margin-left: 0; } }
+
+/* 段名(层名 · 段名) */
+.read-label {
+  display: block; margin: 1.1rem 0 .3rem;
+  font-family: var(--font-sans); font-size: .76rem; font-weight: 600; color: var(--cinnabar); letter-spacing: .12em;
+}
+
+/* 段旨(可选层,默认关) */
+.read-gist { display: block; margin: .25rem 0 .35rem; font-family: var(--font-sans); font-size: .8rem; line-height: 1.7; color: var(--ink-soft); }
+.read-gist__tag {
+  display: inline-block; margin-right: .55em; padding: 0 .4em; border: 1px solid var(--line); border-radius: 3px;
+  font-size: .68rem; color: var(--ink-faint); letter-spacing: .08em; vertical-align: 1px;
+}
+
+/* 段前那几行的包:不参与段的 content-visibility(浮出的节旨不被裁) */
+.read-layer-heads { display: block; }
+
+/* 章题下:论点一行 */
+.read-thesis { margin: -6px 0 14px; font-size: .85rem; line-height: 1.75; color: var(--ink-soft); }
+.read-thesis__tag { margin-right: .6em; font-family: var(--font-sans); font-size: .72rem; color: var(--cinnabar); letter-spacing: .1em; font-weight: 600; }
+.read-thesis__go { margin-left: .6em; color: var(--cinnabar); text-decoration: none; white-space: nowrap; font-size: .8rem; }
+.read-thesis__go:hover { text-decoration: underline; }
+
+/* 章首前置条:这一章要用到 · 概念卡 */
+.read-needs { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin: -4px 0 16px; font-size: .82rem; line-height: 1.7; color: var(--ink-soft); }
+.read-needs__lead { font-family: var(--font-sans); font-size: .72rem; color: var(--ink-faint); letter-spacing: .1em; }
+.read-needs__list { display: inline-flex; flex-wrap: wrap; align-items: baseline; }
+.read-needs__sep { margin: 0 .45em; color: var(--ink-faint); }
+.read-needs__btn {
+  background: none; border: 0; padding: 2px 1px; font: inherit; color: var(--cinnabar); cursor: pointer;
+  text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--cinnabar) 50%, transparent);
+}
+.read-needs__btn:hover, .read-needs__btn:focus-visible { text-decoration-style: solid; }
+
+/* 叠章对照(诗经) */
+.read-stanza { margin: -4px 0 14px; }
+.read-stanza__toggle {
+  background: none; border: 0; padding: 2px 0; font-family: var(--font-sans); font-size: .74rem; letter-spacing: .06em;
+  color: var(--ink-soft); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px;
+}
+.read-stanza__toggle:hover, .read-stanza__toggle:focus-visible { color: var(--cinnabar); }
+.read-stanza__rows { list-style: none; margin: .6rem 0 .3rem; padding: 0; }
+.read-stanza__row { display: flex; gap: .8rem; padding: .35rem 0; border-bottom: 1px dashed var(--line); font-family: var(--font-serif); font-size: .98rem; line-height: 1.9; color: var(--ink); }
+.read-stanza__row:last-child { border-bottom: 0; }
+.read-stanza__row--solo { color: var(--ink-faint); }
+.read-stanza__no { flex: 0 0 1.4em; text-align: right; font-family: var(--font-sans); font-size: .7rem; color: var(--ink-faint); padding-top: .35em; }
+.read-stanza__text { flex: 1 1 auto; min-width: 0; }
+.read-stanza__line { display: inline-block; margin-right: .9em; white-space: nowrap; }
+.read-stanza__d { background: color-mix(in srgb, var(--cinnabar) 16%, transparent); color: var(--cinnabar); font-weight: 700; border-radius: 2px; padding: 0 1px; }
+.read-stanza__note { margin: .2rem 0 0; font-size: .72rem; color: var(--ink-faint); }
+
+/* 注释气泡里「说话人 ›」那一行是链接(同 BaseRows 的行,只去掉链接下划线) */
+a.zhushi__base-row { text-decoration: none; }

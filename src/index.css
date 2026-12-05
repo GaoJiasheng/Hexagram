@@ -4878,6 +4878,13 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 .settings-account__share strong { color: var(--ink-soft); font-size: 0.8rem; font-weight: 600; }
 .settings-account__share small { color: var(--ink-faint); font-size: 0.72rem; line-height: 1.6; }
 .settings-account__share .switch { flex: none; }
+/* 读法层四个开关(docs/desk-reading-spec.md §7.2):一行一个,名字 + 一句说明,开关靠右 */
+.settings-dufa .settings-privacy { margin: 0 0 10px; }
+.settings-dufa__row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px dashed var(--line); cursor: pointer; }
+.settings-dufa__row > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.settings-dufa__row strong { color: var(--ink-soft); font-size: 0.82rem; font-weight: 600; }
+.settings-dufa__row small { color: var(--ink-faint); font-size: 0.72rem; line-height: 1.6; }
+.settings-dufa__row .switch { flex: none; }
 
 /* 滑动开关(role=switch):拨到右、朱砂底 = 开;关时灰轨白钮。状态只靠位置与颜色,不写字。
    开态绑 --cinnabar-pure:设置浮层也在门户(--cinnabar 被 muted 成灰褐)上开,「开」必须一眼是红。 */

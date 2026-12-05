@@ -13,20 +13,21 @@
 //
 // 产出(文件名带内容哈希,由 index.json 指路;PWA 对 /content/ 是 StaleWhileRevalidate,固定文件名会新旧错配):
 //   base/index.json                    { v, groups:{组:{kind, site, path?, title?, n, na, names?, c:[文件], a:[文件], k?, kp?, kt?, kn?}},
-//                                         books:{"corpus/slug":{g, t, c?, a?, u?, d?}} }
+//                                         books:{"corpus/slug":{g, t, c?, a?, u?, d?, nd?}} }
 //                                       k / kp / kt / kn:这一组的带读(组包有 course 才有):文件、页路径、题名、课数
 //   base/<组>.names.<哈希>.json         概念卡目录 { g, cards:[[id, name, aliases, tier, brief]] }(卡页列表 + 阅读页认词)
 //   base/<组>.c<片>.<哈希>.json         概念卡全文 { g, cards:{id: 卡} }(按 chunkOf(id, 片数) 分片)
 //   base/<组>.a<片>.<哈希>.json         典故卡全文 { g, items:{id: 典故} }(同上)
 //   base/<corpus>.<slug>.uses.<哈希>.json  一本书的典故用处轻索引 { b, g, at:{章:{段:[[k, id]]}}, list:[[id, name, from, n]] }
 //   base/<组>.course.<哈希>.json         一组的带读 { g, path, title, lessons }
+//   base/<corpus>.<slug>.needs.<哈希>.json 一本书的章首前置条 { b, g, ch:{站内章号:[概念 id…]} }(§7.2;只出有前置条的章)
 // 一书多组:典故组的书若全归了概念组(books 为空),它的典故已整条并进概念组,这里只回查、不另出分片(没有页会取它)。
 // 一站几个概念组时,各组名字 / 别称在同站的重名列进 res.collisions(只报不拦:气泡只认书所归的那一组,卡页各组各筛)。
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { loadSources, resolveBases } from './desk/build-base.mjs'
+import { loadSources, resolveBases, deriveNeeds } from './desk/build-base.mjs'
 import { DESK_BOOKS } from './desk/books.mjs'
 import { loadBook, textsOf, YIJING_TEXTS } from './lib/xiangzhu.mjs'
 import { CONCEPT_GROUPS, ALLUSION_GROUPS, cardsPath, coursePath, courseTitle, hubPath, conceptSites, conceptGroupsOfSite, dianguPath, chunkOf } from '../src/features/base/baseSites.js'
@@ -184,7 +185,7 @@ export function collectBase() {
   const emit = (name, data) => { const json = JSON.stringify(data); const file = name.replace('{h}', hash(json)); files.push({ name: file, json }); return file }
   const groups = {}
   const books = {}
-  const stats = { concepts: 0, allusions: 0, refs: 0, uses: 0, usesOutside: 0 }
+  const stats = { concepts: 0, allusions: 0, refs: 0, uses: 0, usesOutside: 0, needs: 0 }
   const bookEntry = (b, g) => {
     if (!books[b]) { const [corpus, slug] = b.split('/'); books[b] = { g, t: bookTitle(corpus, slug) } }
     return books[b]
@@ -246,6 +247,26 @@ export function collectBase() {
       G.c = chunked(g, 'c', cards, emit, (part) => ({ g, cards: part }))
       G.n = ids.length
       stats.concepts += ids.length
+
+      // —— 章首前置条(§7.2):这一章正文里出现了哪些概念(名字 / 别称两字以上),按前置图由浅到深取至多六个。
+      //    同书桌 build-base 的 deriveNeeds 一套算法,只是书桌章号换成站内章号;周易卦页不走通用阅读器,不出。
+      for (const deskId of myDesk) {
+        const dcs = deskChapters(deskId)
+        if (!dcs) continue
+        const chapters = dcs.map((dc) => ({ no: dc.no, segs: loadBook(dc.corpus, dc.slug)?.chapters.find((c) => c.no === dc.ch)?.segs || [] }))
+        const per = deriveNeeds({ chapters }, concepts)
+        const bySite = {}
+        for (const dc of dcs) {
+          if (dc.corpus === 'yijing' && dc.slug === 'hexagrams') continue
+          const list = per[dc.no] || []
+          if (list.length) (bySite[`${dc.corpus}/${dc.slug}`] ||= {})[dc.ch] = list
+        }
+        for (const [b, ch] of Object.entries(bySite)) {
+          const [corpus, slug] = b.split('/')
+          bookEntry(b, g).nd = emit(`${corpus}.${slug}.needs.{h}.json`, { b, g, ch })
+          stats.needs += Object.keys(ch).length
+        }
+      }
     }
 
     // —— 典故
@@ -409,5 +430,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (const [site, cs] of Object.entries(bySite)) console.log(`    ${site}:${cs.length} 处,如 ${cs.slice(0, 8).map((c) => `${c.word}(${c.groups.join('/')})`).join(' ')}`)
   }
   const s = res.stats
-  console.log(`✓ 组包回查全中:概念 ${s.concepts} 张、典故 ${s.allusions} 条;落点 ${s.refs} 处 + 用处 ${s.uses} 处(其中落在别组书上的 ${s.usesOutside} 处只留在典故卡里)`)
+  console.log(`✓ 组包回查全中:概念 ${s.concepts} 张、典故 ${s.allusions} 条、前置条 ${s.needs} 章;落点 ${s.refs} 处 + 用处 ${s.uses} 处(其中落在别组书上的 ${s.usesOutside} 处只留在典故卡里)`)
 }

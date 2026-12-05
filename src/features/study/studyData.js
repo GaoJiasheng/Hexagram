@@ -20,6 +20,8 @@ function load(file) {
 }
 
 export const loadStudyIndex = () => load('index.json')
+/** 取 study/ 下一个带哈希的分片(阅读页读法层用,readLayer.js)。 */
+export const loadStudyFile = (file) => load(file)
 
 /** 按页路径(/ru/lunyu/dufa)取这本书的读法分片;没有返回 null。 */
 export async function loadStudyByPath(pathname) {

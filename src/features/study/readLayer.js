@@ -1,0 +1,144 @@
+// 阅读页的读法层(docs/desk-reading-spec.md §7.2):书桌读法包里能叠在正文上的几样——说话人、节的起止、段名、
+// 论证骨架的步、段旨、叠章——按站内书、按章出的轻量分片(scripts/build-study-assets.mjs 的 collectRead / chunkRead)。
+// 只在进了阅读页、本书有读法层、设置里开着时才取;取当前章所在那一片,内存缓存,**一律软失败**(取不到就什么都不叠)。
+import { useEffect, useSyncExternalStore } from 'react'
+import { loadStudyIndex, loadStudyFile } from './studyData.js'
+
+let index          // undefined = 还没取;null = 取不到
+const got = new Map()   // 文件 → 分片(或 null)
+let version = 0
+const listeners = new Set()
+const bump = () => { version += 1; listeners.forEach((f) => f()) }
+const subscribe = (f) => { listeners.add(f); return () => listeners.delete(f) }
+
+/** index.r 里一本书的片表 [[首章, 文件]…](按章升序)→ 第 ch 章在哪一片;没有返回 null。 */
+export function fileForChapter(list, ch) {
+  if (!list?.length) return null
+  let f = null
+  for (const [from, file] of list) { if (Number(ch) >= from) f = file; else break }
+  return f
+}
+
+/**
+ * 钩子:{corpus, slug} 这本书 nos 这几章的读法层。返回 null(没开 / 没有 / 还没到手)或
+ *   { at(no) → { C 这一章的数据, sp 说话人表, p 读法页路径 } | null }
+ * Hook 照常在组件顶上调(不在任何提前 return 之后);enabled 为假时不取、返回 null。
+ */
+export function useReadLayer(corpus, slug, nos, enabled) {
+  useSyncExternalStore(subscribe, () => version, () => 0)
+  const b = corpus && slug ? `${corpus}/${slug}` : null
+  const key = (nos || []).join(',')
+  useEffect(() => {
+    if (!enabled || !b) return
+    loadStudyIndex().then((idx) => {
+      const first = index === undefined
+      index = idx || null
+      const files = [...new Set((nos || []).map((n) => fileForChapter(index?.r?.[b], n)).filter((f) => f && !got.has(f)))]
+      if (!files.length) { if (first) bump(); return }
+      return Promise.all(files.map((f) => loadStudyFile(f).then((d) => { got.set(f, d && typeof d === 'object' ? d : null) }))).then(bump)
+    }).catch(() => {})
+  }, [enabled, b, key]) // eslint-disable-line react-hooks/exhaustive-deps
+  if (!enabled || !b || !index?.r?.[b]) return null
+  const list = index.r[b]
+  return {
+    at(no) {
+      const d = got.get(fileForChapter(list, no))
+      const C = d?.ch?.[String(no)]
+      return C ? { C, sp: d.sp || {}, p: d.p } : null
+    },
+  }
+}
+
+/** k 在 s 里第 n 次(1 起)出现的位置;没有 -1(与构建期同一条)。 */
+export function nthIndex(s, k, n = 1) {
+  let at = -1
+  for (let i = 0; i < n; i++) { at = s.indexOf(k, at + 1); if (at < 0) return -1 }
+  return at
+}
+
+/**
+ * 一段的读法层怎么叠(纯函数,渲染与单测共用)。
+ *   L = useReadLayer().at(no);i 段下标;text 该段原文;first = 这一段是不是这一屏的第一段(续节头只在屏首出)
+ *   opt = { says, sections, gist }(三个开关)
+ * 返回 { heads:[{type:'sec', x, cont?} | {type:'step', n, t, g}], label, gist, rule, marks:[…], inserts:[{at, key, type, …}] }
+ */
+export function planPara(L, i, text, first, opt) {
+  const out = { heads: [], label: null, gist: null, rule: false, marks: [], inserts: [] }
+  if (!L) return out
+  const { C, sp } = L
+  const t = String(text || '')
+  if (opt.sections) {
+    for (const x of C.x || []) {
+      const starts = x.s && x.f === i
+      if (starts && x.hd) {
+        const at = x.k ? t.indexOf(x.k) : 0
+        if (at > 0) out.inserts.push({ at, key: `sec-${x.n}-${at}`, type: 'sec', x })
+        else out.heads.push({ type: 'sec', x })
+      } else if (first && x.hd && x.f <= i && i <= x.t && !starts) {
+        out.heads.unshift({ type: 'sec', x, cont: true })
+      }
+      if (x.r && x.f <= i && i <= x.t) out.rule = true
+    }
+    if (C.lr?.includes(i)) out.rule = true
+    ;(C.st || []).forEach(([seg, title, g, k], j) => {
+      if (seg !== i) return
+      const at = k ? t.indexOf(k) : 0
+      const step = { type: 'step', n: j + 1, t: title, g: g || '' }
+      if (at > 0) out.inserts.push({ at, key: `step-${j}`, ...step })
+      else out.heads.push(step)
+    })
+    if (C.l?.[i]) out.label = C.l[i]
+  }
+  if (opt.gist && C.g?.[i]) {
+    // 步旨回落自段旨的(步上没写 gist),同一句不在步名行与段旨行各出一遍
+    const dup = [...out.heads, ...out.inserts].some((h) => h.type === 'step' && h.g === C.g[i])
+    if (!dup) out.gist = C.g[i]
+    // 节旨就是这一段的段旨(孟子各章):段旨行已经写出来了,节头不再给「节旨」钮
+    if (!dup) for (const h of out.heads) if (h.type === 'sec' && !h.cont && h.x.b === C.g[i]) h.hideBrief = true
+  }
+  if (opt.says) {
+    for (const [k, n, who] of C.s?.[i] || []) {
+      const at = nthIndex(t, k, n || 1)
+      if (at < 0) continue
+      const s = sp[who] || {}
+      const cls = `read-say${s.k === 'b' ? ' read-say--cite' : ''}`
+      const title = s.k === 'b' ? `引书：${s.n || who}` : s.h ? `${s.n || who} · 看这个人在全书说的话` : s.n || undefined
+      out.marks.push({ start: at, end: at + k.length, cls, ...(s.n ? { name: s.n } : {}), ...(s.h ? { href: s.h } : {}), ...(title ? { title } : {}) })
+    }
+  }
+  return out
+}
+
+/**
+ * 叠章对照(诗经):各章 → 行 → 字,标出这一章与「最像它的那一章」不同的字。stanzas = [[原文…](一章的几段)…]。
+ * 候选 = 行数相同的章;一行两章字数相同的逐字比,不同的按最长公共子序列比。相同的字占不到一半的不算叠(关雎首章),整章不标。
+ * 返回 [{ lines:[[{c, d:换了?}…]…], solo:没有可对照的章 }]。
+ */
+export function stanzaDiff(stanzas) {
+  const split = (s) => s.split(/(?<=[，。；！？：、])/).map((x) => x.trim()).filter(Boolean)
+  const rows = stanzas.map((paras) => paras.flatMap((p) => split(p)).map((l) => [...l]))
+  const isPunct = (c) => /[，。；！？：、]/.test(c)
+  const lcsKeep = (a, b) => {
+    const n = a.length, m = b.length
+    const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0))
+    for (let x = n - 1; x >= 0; x--) for (let y = m - 1; y >= 0; y--) dp[x][y] = a[x] === b[y] ? dp[x + 1][y + 1] + 1 : Math.max(dp[x + 1][y], dp[x][y + 1])
+    const keep = new Array(n).fill(false)
+    let x = 0, y = 0
+    while (x < n && y < m) { if (a[x] === b[y]) { keep[x] = true; x++; y++ } else if (dp[x + 1][y] >= dp[x][y + 1]) x++; else y++ }
+    return keep
+  }
+  // 一章对另一章:每行每字「对得上吗」
+  const keepVs = (a, b) => a.map((line, li) => (line.length === b[li].length ? line.map((c, ci) => c === b[li][ci]) : lcsKeep(line, b[li])))
+  return rows.map((r, i) => {
+    let best = null, score = 0
+    const total = r.reduce((n, l) => n + l.filter((c) => !isPunct(c)).length, 0) || 1
+    rows.forEach((o, j) => {
+      if (j === i || o.length !== r.length) return
+      const k = keepVs(r, o)
+      const same = r.reduce((n, l, li) => n + l.filter((c, ci) => !isPunct(c) && k[li][ci]).length, 0) / total
+      if (same > score) { score = same; best = k }
+    })
+    const solo = !best || score < 0.5
+    return { lines: r.map((l, li) => l.map((c, ci) => ({ c, d: !solo && !isPunct(c) && !best[li][ci] }))), solo }
+  })
+}

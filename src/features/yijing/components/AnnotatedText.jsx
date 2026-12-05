@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useLayoutEffect } from 'react'
+import { Fragment, useState, useRef, useEffect, useLayoutEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import zhushiData from '../../../data/yijing/zhushi.json'
@@ -53,7 +53,7 @@ function toSegs(text, spans) {
 
 // spot:这一段在站内的坐标(BaseSpot 套在段外,或 AnnotatedText 的 spot prop),text/at:段原文与本词起点——
 // 气泡据此加「概念 ›」「典故 ›」两行(docs/desk-reading-spec.md §7);没有就什么都不加。
-function ZhuTerm({ entry, quiet = false, spot = null, text = '', at = 0 }) {
+function ZhuTerm({ entry, quiet = false, spot = null, text = '', at = 0, sayCls = '', say = null }) {
   const [open, setOpen] = useState(false)
   // 气泡经 portal 渲染到 body——逃出 content-visibility/overflow 容器的绘制裁剪
   // (#144 在 .read-para 上加 content-visibility:auto,其隐含 paint 包含会把溢出本段的气泡裁掉,致 tooltip 不可见)。
@@ -126,7 +126,7 @@ function ZhuTerm({ entry, quiet = false, spot = null, text = '', at = 0 }) {
   return (
     <span className="zhushi" ref={ref}>
       <span
-        className={`zhushi__trigger ${quiet ? 'zhushi__trigger--xz' : ''}`}
+        className={`zhushi__trigger ${quiet ? 'zhushi__trigger--xz' : ''}${sayCls ? ` ${sayCls}` : ''}`}
         tabIndex={0}
         role="button"
         aria-expanded={open}
@@ -178,6 +178,16 @@ function ZhuTerm({ entry, quiet = false, spot = null, text = '', at = 0 }) {
             <Link to={entry.qiao.to} className="zhushi__qiao">{entry.qiao.label}</Link>
           )}
           {spot && <BaseRows spot={spot} term={entry.term} text={text} start={at} end={at + entry.term.length} onPick={() => { gestureOpenedRef.current = false; setOpen(false) }} />}
+          {/* 读法层:注释词正落在说话人的名字上(「有子」曰)——名字点开先出注,注里多一行去读法页看这个人的汇读 */}
+          {say?.href && (
+            <span className="zhushi__base">
+              <Link to={say.href} className="zhushi__base-row" onClick={() => { gestureOpenedRef.current = false; setOpen(false) }}>
+                <span className="zhushi__base-tag">说话人</span>
+                <span className="zhushi__base-name">{say.name || entry.term}<span className="zhushi__base-from"> · 读法页里这个人说的话</span></span>
+                <span className="zhushi__base-go" aria-hidden="true">›</span>
+              </Link>
+            </span>
+          )}
         </span>,
         document.body,
       )}
@@ -187,14 +197,58 @@ function ZhuTerm({ entry, quiet = false, spot = null, text = '', at = 0 }) {
 
 const VERSE_PUNCT = /[，。；！？]/
 
+/**
+ * 读法层(docs/desk-reading-spec.md §7.2)的两样叠加,只在有读法包的书上传进来:
+ *   marks   [{start, end, cls, href?, title?}]  —— 说话人(引出说话的那几个字)着色,能点的成链接;
+ *   inserts [{at, key, node}]                   —— 从段中间起的节 / 步,在原文第 at 个字前插一行(块级 span)。
+ * 只切纯文本段;落在注释词上的 mark 改给注释词加 cls(不拆词),insert 落在词中间的挪到词前。都没有时输出与旧版逐字相同。
+ */
+function decorate(segs, text, marks, inserts) {
+  if (!marks?.length && !inserts?.length) return segs
+  const ms = marks || []
+  const ins = [...(inserts || [])].sort((a, b) => a.at - b.at)
+  const used = new Set()
+  const out = []
+  for (const s of segs) {
+    const len = s.entry ? s.entry.term.length : s.text.length
+    const a0 = s.at, a1 = s.at + len
+    if (s.entry) {
+      for (const x of ins) if (!used.has(x) && x.at >= a0 && x.at < a1) { used.add(x); out.push({ insert: x }) }
+      const m = ms.find((m) => m.start < a1 && a0 < m.end)
+      out.push(m ? { ...s, sayCls: m.cls, say: m.href ? m : null } : s)
+      continue
+    }
+    const cuts = new Set([a0, a1])
+    for (const m of ms) { if (m.start > a0 && m.start < a1) cuts.add(m.start); if (m.end > a0 && m.end < a1) cuts.add(m.end) }
+    for (const x of ins) if (!used.has(x) && x.at > a0 && x.at < a1) cuts.add(x.at)
+    const pts = [...cuts].sort((a, b) => a - b)
+    for (let j = 0; j < pts.length - 1; j++) {
+      const a = pts[j], b = pts[j + 1]
+      for (const x of ins) if (!used.has(x) && x.at >= a && x.at < b && x.at === a) { used.add(x); out.push({ insert: x }) }
+      const m = ms.find((m) => m.start <= a && m.end >= b)
+      out.push({ text: text.slice(a, b), at: a, ...(m ? { mark: m } : {}) })
+    }
+  }
+  // 没落进任何一段的(at 越界)放到末尾,不丢
+  for (const x of ins) if (!used.has(x)) out.push({ insert: x })
+  return out
+}
+
+function markNode(m, key, children) {
+  return m.href
+    ? <Link key={key} to={m.href} className={m.cls} title={m.title}>{children}</Link>
+    : <span key={key} className={m.cls} title={m.title}>{children}</span>
+}
+
 /** 经文字词注释。词典模式(v4 §1):对全文做最长优先匹配,用于卦辞与爻辞原文。
  *  锚定模式(v5 §3):传入 anchors 时只标注指定位置,用于传文逐段注疏。
  *  dict:无 anchors 时是否走词典模式(默认走;阅读器里「本段无简注、只有详注」的段传 false)。
  *  detail:该处的详注原始条目 [{k,d,x,r?}](docs/xiangzhu-spec.md),与简注按 mergeSpans 合并——详注优先,
  *    不重叠的简注照留,桥(qiao)必留。分片异步到手:先按简注渲染,到了原地升级(键按字位,段落不重挂)。
  *  设置「字词注释」关(settings.showNotes === false)→ 两层一概不标,只出原文。
- *  verse(#143):诗体经(黄庭等)按句读换行——在纯文本段内逢句读插 <br/>,注释词跨行不受影响。 */
-export default function AnnotatedText({ text, anchors, detail = null, dict, verse = false, spot: spotProp = null }) {
+ *  verse(#143):诗体经(黄庭等)按句读换行——在纯文本段内逢句读插 <br/>,注释词跨行不受影响。
+ *  marks / inserts:读法层(见 decorate)。 */
+export default function AnnotatedText({ text, anchors, detail = null, dict, verse = false, spot: spotProp = null, marks = null, inserts = null }) {
   const { settings } = useSettings()
   const ctxSpot = useBaseSpot()
   const spot = spotProp || ctxSpot
@@ -209,11 +263,16 @@ export default function AnnotatedText({ text, anchors, detail = null, dict, vers
     if (detail?.length && settings.showXiangzhu !== false) { spans = mergeSpans(text, spans, detail); quiet = true }
     segs = toSegs(text, spans)
   }
+  segs = decorate(segs, text, marks, inserts)
+  const term = (s) => <ZhuTerm key={`z${s.at}`} entry={s.entry} quiet={quiet} spot={spot} text={text} at={s.at} sayCls={s.sayCls} say={s.say} />
   if (!verse) {
     return (
       <>
         {segs.map((s) =>
-          s.entry ? <ZhuTerm key={`z${s.at}`} entry={s.entry} quiet={quiet} spot={spot} text={text} at={s.at} /> : <span key={`t${s.at}`}>{s.text}</span>
+          s.insert ? <Fragment key={`i${s.insert.key}`}>{s.insert.node}</Fragment>
+            : s.entry ? term(s)
+            : s.mark ? markNode(s.mark, `t${s.at}`, s.text)
+            : <span key={`t${s.at}`}>{s.text}</span>
         )}
       </>
     )
@@ -221,10 +280,11 @@ export default function AnnotatedText({ text, anchors, detail = null, dict, vers
   const out = []
   segs.forEach((s) => {
     const i = s.at
-    if (s.entry) { out.push(<ZhuTerm key={`z${i}`} entry={s.entry} quiet={quiet} spot={spot} text={text} at={s.at} />); return }
+    if (s.insert) { out.push(<Fragment key={`i${s.insert.key}`}>{s.insert.node}</Fragment>); return }
+    if (s.entry) { out.push(term(s)); return }
     // 纯文本段:按句读切片,逢句末标点插换行(含段-注释边界处的标点)
     for (const [j, pc] of s.text.split(/(?<=[，。；！？])/).filter(Boolean).entries()) {
-      out.push(<span key={`${i}-${j}`}>{pc}</span>)
+      out.push(s.mark ? markNode(s.mark, `${i}-${j}`, pc) : <span key={`${i}-${j}`}>{pc}</span>)
       if (VERSE_PUNCT.test(pc[pc.length - 1])) out.push(<br key={`${i}-${j}-br`} />)
     }
   })

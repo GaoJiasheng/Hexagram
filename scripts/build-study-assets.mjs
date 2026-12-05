@@ -12,8 +12,10 @@
 // 页面要显示原文片段的地方,构建时从站内原文切好放进分片:有 k 用 k;没有 k 取该段原文(≤ 48 字照录,长的取前 40 字加「……」)。
 //
 // 产出(文件名带内容哈希,由 index.json 指路;PWA 对 /content/ 是 StaleWhileRevalidate,固定文件名会新旧错配):
-//   study/index.json              { v, books:{<书桌 id>:{p 页路径, t 书名, f 分片, s:[有的节], dub?}}, site:{"corpus/slug": 书桌 id} }
+//   study/index.json              { v, books:{<书桌 id>:{p 页路径, t 书名, f 分片, s:[有的节], dub?}}, site:{"corpus/slug": 书桌 id},
+//                                   r:{"corpus/slug":[[首章, 文件]…]} 阅读页读法层(§7.2,见 collectRead) }
 //   study/<书桌 id>.<哈希>.json    这本书的读法页全部内容(格式见 collectOne 的 out)
+//   study/r.<corpus>.<slug>.<哈希>.json  阅读页读法层,一本站内书按章分成几片(格式见 collectRead 上的注)
 // 落点在分片里存成 {h 链接, t 题名, x? 原文片段, o? 1 = 别的书};只到章的 {h, t}。
 import fs from 'node:fs'
 import path from 'node:path'
@@ -419,6 +421,236 @@ export function collectOne(id, pack, opts = {}) {
   return { out, errors, stats }
 }
 
+// ── 阅读页的读法层(docs/desk-reading-spec.md §7.2)───────────────────
+// 读法包里能叠在正文上的几样,按**站内书、按章**出轻量分片,阅读页只取当前章所在的那一片:
+//   说话人(marks[].says)· 节的起止(marks open / close 配对,节名取节卡)· 段名(marks[].label)· 论证骨架的步 · 段旨(gist)· 叠章(诗经 stanzas)。
+// 坐标一律换成站内的章号 / 段下标(周易十翼:书桌段 = 非空段次序);引句(says / 步 / 节的 k)逐条回查是该段原文子串,不中即失败。
+// 字一个不动(节名、节旨、步名、段旨都是包里人审过的),只换坐标;我方文字同读法页一样把「书桌」改口「本站」。
+// 分片格式(r.<corpus>.<slug>.<哈希>.json):
+//   { b:"corpus/slug", p:读法页路径, sp:{说话人键:{n 名, k?:'b' 引书 | 'r' 设辞, h? 读法页上这人的汇读}},
+//     ch:{ 站内章号:{ s?:{段:[[k, 第几次, 说话人键]]}, g?:{段:段旨}, l?:{段:段名行}, lr?:[段…](rule 层而不在节里的段),
+//                    x?:[{n 节名, l? 线头, b? 节旨, k? 节从段中间起处, f 起段, t 止段, s? 1=起在本章, r? 1=左侧细线, hd? 1=起节头}],
+//                    th? 论点, st?:[[起段, 步名, 步旨?, k?]], z?:{诗题段:[起段, 止段, 一章几段]} } } }
+// index.json 的 r:{"corpus/slug":[[这一片第一章, 文件名]…]}(按章号升序;取章 = 首章 ≤ 它的最后一片)。
+export const READ_CHUNK = 48 * 1024
+const arr = (v) => (v == null ? [] : Array.isArray(v) ? v : [v])
+/** k 在 s 里第 n 次(1 起)出现的位置;没有返回 -1。 */
+export function nthIndex(s, k, n = 1) {
+  let at = -1
+  for (let i = 0; i < n; i++) { at = s.indexOf(k, at + 1); if (at < 0) return -1 }
+  return at
+}
+
+/**
+ * 一本书的读法包 → 阅读页读法层(按站内书分好,未分片)。返回 { books:{"corpus/slug":{p, sp, ch}}, errors, stats }。
+ * opts.setKeys:读法页上出了的汇读键(说话人能点去哪一组);opts.dufa:读法页路径。
+ */
+export function collectRead(id, pack, { setKeys = new Set(), dufa = '' } = {}) {
+  const errors = []
+  const stats = { says: 0, gists: 0, secs: 0, steps: 0, labels: 0, stanzas: 0 }
+  const chs = deskChapters(id)
+  if (!chs) return { books: {}, errors: [`${id}:书桌书单里没有这本书`], stats }
+  const marks = pack.marks || {}
+  const cards = pack.cards || {}
+  const layers = pack.layers || {}
+  const speakers = pack.speakers || {}
+  const W = (t) => webWording(t)
+
+  // 书桌坐标 → 站内:{ b, corpus, slug, ch, seg, o };周易卦页(hexagrams)不走通用阅读器,不出
+  const segCache = new Map()
+  const at = (dch, dseg) => {
+    const dc = chs[Number(dch) - 1]
+    if (!dc || (dc.corpus === 'yijing' && dc.slug === 'hexagrams')) return null
+    const key = `${dch}|${dseg}`
+    if (segCache.has(key)) return segCache.get(key)
+    const chap = loadBook(dc.corpus, dc.slug)?.chapters.find((c) => c.no === dc.ch)
+    const s = !chap ? null : id === 'yijing' ? chap.segs[Number(dseg)] : chap.segs.find((x) => x.seg === Number(dseg))
+    const r = s ? { b: `${dc.corpus}/${dc.slug}`, ch: dc.ch, seg: s.seg, o: s.o } : null
+    segCache.set(key, r)
+    return r
+  }
+  const skipCh = (dch) => { const dc = chs[Number(dch) - 1]; return !dc || (dc.corpus === 'yijing' && dc.slug === 'hexagrams') }
+  const books = {}
+  const chOut = (b, ch) => { const B = (books[b] ||= { p: dufa, sp: {}, ch: {} }); return (B.ch[ch] ||= {}) }
+  const num = (o) => Object.keys(o).map(Number).sort((a, x) => a - x)
+
+  // —— 节:open / close 按阅读次序配对(同一段先开后关);节的卡与节键同名,找不到再去掉末尾「:…」
+  const cardKey = (k) => (cards[k] ? k : k.includes(':') && cards[k.slice(0, k.lastIndexOf(':'))] ? k.slice(0, k.lastIndexOf(':')) : null)
+  const opened = new Map()
+  const secs = []
+  for (const ch of num(marks)) for (const seg of num(marks[ch])) {
+    const m = marks[ch][seg]
+    for (const k of arr(m.open)) opened.set(k, { ch, seg })
+    for (const k of arr(m.close)) {
+      if (!opened.has(k)) { errors.push(`${id} marks ${ch}.${seg}:节「${k}」关而未开`); continue }
+      secs.push({ key: k, from: opened.get(k), to: { ch, seg } })
+      opened.delete(k)
+    }
+  }
+  for (const [k, f] of opened) errors.push(`${id} marks ${f.ch}.${f.seg}:节「${k}」开而未关`)
+  const before = (a, b) => a.ch < b.ch || (a.ch === b.ch && a.seg <= b.seg)
+  secs.sort((a, b) => a.from.ch - b.from.ch || a.from.seg - b.from.seg)
+  const secsAt = (ch, seg) => secs.filter((s) => before(s.from, { ch, seg }) && before({ ch, seg }, s.to))
+  const layerOf = (ch, seg) => {
+    const own = marks[ch]?.[seg]?.layer
+    if (own) return own
+    for (const s of secsAt(ch, seg).reverse()) {
+      const l = marks[s.from.ch]?.[s.from.seg]?.layer
+      if (l) return l
+      const ck = cardKey(s.key)
+      if (ck && cards[ck].layer && layers[cards[ck].layer]) return cards[ck].layer
+    }
+    return null
+  }
+  const headed = (s) => { const ck = cardKey(s.key); const m = marks[s.from.ch]?.[s.from.seg]; return !!ck && !(m?.label && m?.card === ck) }
+
+  for (const s of secs) {
+    const ck = cardKey(s.key)
+    const c = ck ? cards[ck] : null
+    const lk = layerOf(s.from.ch, s.from.seg)
+    const L = lk ? layers[lk] : null
+    const rule = L?.style === 'rule'
+    const hd = headed(s)
+    if (!hd && !rule) continue
+    const name = c?.name || marks[s.from.ch]?.[s.from.seg]?.label
+    let lead = L?.head === 'kicker' && c?.kicker ? c.kicker : L?.name
+    if (lead === name) lead = undefined
+    // 节从段中间起(节卡 eg.at 落在开节那一段、带 k):阅读页在 k 处另起节头
+    const eg = c?.eg?.at
+    const k = eg && !eg.book && eg.ch === s.from.ch && eg.seg === s.from.seg && eg.k ? eg.k : undefined
+    // 一节可以跨章(少见):在它经过的每一章各记一段,f / t 截到本章
+    for (let dch = s.from.ch; dch <= s.to.ch; dch++) {
+      if (skipCh(dch)) continue
+      const dc = chs[dch - 1]
+      const chap = loadBook(dc.corpus, dc.slug)?.chapters.find((x) => x.no === dc.ch)
+      if (!chap?.segs.length) continue
+      const f0 = dch === s.from.ch ? at(dch, s.from.seg) : { seg: chap.segs[0].seg }
+      const t0 = dch === s.to.ch ? at(dch, s.to.seg) : { seg: chap.segs[chap.segs.length - 1].seg }
+      if (!f0 || !t0) { errors.push(`${id} 节「${s.key}」:第 ${dch} 章的段不在站内原文里`); continue }
+      if (k && dch === s.from.ch && !f0.o.includes(k)) { errors.push(`${id} 节「${s.key}」:「${k}」不是起段原文的子串`); continue }
+      const x = { n: W(name || s.key), f: f0.seg, t: t0.seg }
+      if (lead) x.l = W(lead)
+      if (c?.brief) x.b = W(c.brief)
+      if (k && dch === s.from.ch) x.k = k
+      if (dch === s.from.ch) x.s = 1
+      if (rule) x.r = 1
+      if (hd) x.hd = 1
+      ;(chOut(`${dc.corpus}/${dc.slug}`, dc.ch).x ||= []).push(x)
+      stats.secs++
+    }
+  }
+
+  // —— 逐段:说话人、段旨、段名、rule 层而不在节里的段
+  for (const ch of num(marks)) {
+    if (skipCh(ch)) continue
+    for (const seg of num(marks[ch])) {
+      const m = marks[ch][seg]
+      const s = at(ch, seg)
+      if (!s) { errors.push(`${id} marks ${ch}.${seg}:站内没有这一段`); continue }
+      const C = chOut(s.b, s.ch)
+      if (m.says?.length) {
+        const list = []
+        for (const say of m.says) {
+          const n = say.n || 1
+          if (nthIndex(s.o, say.k, n) < 0) { errors.push(`${id} marks ${ch}.${seg}:说话人「${say.k}」第 ${n} 次不在原文里`); continue }
+          if (!speakers[say.who]) { errors.push(`${id} marks ${ch}.${seg}:说话人「${say.who}」没定义`); continue }
+          list.push(n > 1 ? [say.k, n, say.who] : [say.k, 1, say.who])
+          stats.says++
+        }
+        if (list.length) (C.s ||= {})[s.seg] = list
+      }
+      if (m.gist) { (C.g ||= {})[s.seg] = W(m.gist); stats.gists++ }
+      if (m.label) {
+        const L = m.layer ? layers[m.layer] : layers[layerOf(ch, seg)]
+        const inHeaded = secsAt(ch, seg).some(headed)
+        const text = inHeaded ? m.label : [L?.name && L.name !== m.label ? L.name : null, m.label].filter(Boolean).join(' · ')
+        ;(C.l ||= {})[s.seg] = W(text)
+        stats.labels++
+      }
+      const lk = m.layer
+      if (lk && layers[lk]?.style === 'rule' && !secsAt(ch, seg).length) (C.lr ||= []).push(s.seg)
+    }
+  }
+
+  // —— 论证骨架:论点 + 各步(步旨没写的回落到起头那一段的段旨,同读法页)
+  for (const [ch, sk] of Object.entries(pack.skeleton || {})) {
+    if (skipCh(ch)) continue
+    const steps = []
+    let b = null, sch = null
+    for (const [i, st] of (sk.steps || []).entries()) {
+      const s = at(ch, st.from)
+      if (!s) { errors.push(`${id} skeleton.${ch}.steps[${i}]:站内没有第 ${st.from} 段`); continue }
+      if (st.k && !s.o.includes(st.k)) { errors.push(`${id} skeleton.${ch}.steps[${i}]:「${st.k}」不是起段原文的子串`); continue }
+      b = s.b; sch = s.ch
+      const gist = st.gist || marks[ch]?.[st.from]?.gist
+      const row = [s.seg, W(st.title), gist ? W(gist) : '']
+      if (st.k) row.push(st.k)
+      steps.push(row)
+      stats.steps++
+    }
+    if (!b) continue
+    const C = chOut(b, sch)
+    if (sk.thesis) C.th = W(sk.thesis)
+    if (steps.length) C.st = steps
+  }
+
+  // —— 叠章(诗经):重章的诗,诗题段 → [起段, 止段, 一章几段]
+  for (const [ch, poems] of Object.entries(pack.stanzas || {})) {
+    if (skipCh(ch)) continue
+    for (const p of poems) {
+      if (!p.repeat) continue
+      const t = at(ch, p.title), f = at(ch, p.from), e = at(ch, p.to)
+      if (!t || !f || !e) { errors.push(`${id} stanzas.${ch} 诗题段 ${p.title}:段不在站内原文里`); continue }
+      ;(chOut(t.b, t.ch).z ||= {})[t.seg] = [f.seg, e.seg, p.per || 1]
+      stats.stanzas++
+    }
+  }
+
+  // —— 说话人表:各书只带用到的人;能点的(有读法页上出了的那一组汇读)给链接
+  for (const [b, B] of Object.entries(books)) {
+    const mine = new Set()
+    for (const C of Object.values(B.ch)) for (const list of Object.values(C.s || {})) for (const x of list) mine.add(x[2])
+    for (const who of mine) {
+      const sp = speakers[who]
+      const o = { n: W(sp.name) }
+      if (sp.kind === 'book') o.k = 'b'
+      else if (sp.kind === 'role') o.k = 'r'
+      else if (sp.set && setKeys.has(sp.set) && dufa) o.h = `${dufa}#set-${sp.set}`
+      B.sp[who] = o
+    }
+    if (!Object.keys(B.sp).length) delete B.sp
+    // 一章什么都没有的不出
+    for (const [ch, C] of Object.entries(B.ch)) if (!Object.keys(C).length) delete B.ch[ch]
+    if (!Object.keys(B.ch).length) delete books[b]
+  }
+  return { books, errors, stats }
+}
+
+/** 一本站内书的读法层 → 分片(按章号升序,一片约 READ_CHUNK 字节)。返回 [{ from 首章, name, json }]。 */
+export function chunkRead(b, R) {
+  const [corpus, slug] = b.split('/')
+  const nos = Object.keys(R.ch).map(Number).sort((a, x) => a - x)
+  const parts = []
+  let cur = null
+  const flush = () => { if (cur) parts.push(cur); cur = null }
+  for (const no of nos) {
+    const C = R.ch[no]
+    const size = Buffer.byteLength(JSON.stringify(C))
+    if (cur && cur.size + size > READ_CHUNK) flush()
+    if (!cur) cur = { from: no, ch: {}, size: 0 }
+    cur.ch[no] = C
+    cur.size += size
+  }
+  flush()
+  return parts.map((pt) => {
+    const who = new Set()
+    for (const C of Object.values(pt.ch)) for (const list of Object.values(C.s || {})) for (const x of list) who.add(x[2])
+    const sp = Object.fromEntries([...who].filter((w) => R.sp?.[w]).map((w) => [w, R.sp[w]]))
+    const json = JSON.stringify({ b, p: R.p, ...(Object.keys(sp).length ? { sp } : {}), ch: pt.ch })
+    return { from: pt.from, name: `r.${corpus}.${slug}.${hash(json)}.json`, json }
+  })
+}
+
 // 网站上已有而相近的专页(不重做,读法页相应的节里给一个链接过去):
 //   · texts.json 的 shape(论语弟子索引、孟子人物索引、诗经十五国风图、庄子寓言索引)→ 挂在 RELATED_AT 指的那一节
 //   · 名句集里这本书的条目(同书目录页「名句」那一项的链接)→ 挂在「背诵」
@@ -454,8 +686,10 @@ export function collectStudy(ids = studyIds(), { preview = false } = {}) {
   const warnings = []
   const errors = []
   const files = []
+  const readFiles = []   // 阅读页读法层的分片(§7.2;与读法页分片分开,别的脚本只认 files)
   const books = {}
   const site = {}
+  const read = {}
   const stats = {}
   for (const id of ids) {
     const pack = loadStudy(id, dirOf.get(id) || AUTHORED)
@@ -478,8 +712,21 @@ export function collectStudy(ids = studyIds(), { preview = false } = {}) {
     const bytes = Buffer.byteLength(json)
     if (bytes > MAX_BYTES) errors.push(`${id}:分片 ${(bytes / 1024).toFixed(0)} KB,超过上限 ${MAX_BYTES / 1024} KB(网站读法页一本一片;砍目录 / 汇读的条数或拆片,别砍原文回查)`)
     else if (bytes > WARN_BYTES) warnings.push(`${id}:分片 ${(bytes / 1024).toFixed(0)} KB,离上限 ${MAX_BYTES / 1024} KB 不远了`)
+    // 阅读页的读法层(§7.2):按站内书、按章分片
+    const rd = collectRead(id, pack, { setKeys: new Set((r.out.sets || []).map((s) => s.key)), dufa: r.out.p })
+    errors.push(...rd.errors)
+    stats[id].read = rd.stats
+    for (const [b, R] of Object.entries(rd.books)) {
+      const parts = chunkRead(b, R)
+      read[b] = parts.map((pt) => [pt.from, pt.name])
+      for (const pt of parts) {
+        readFiles.push({ name: pt.name, json: pt.json, id, read: b })
+        const n = Buffer.byteLength(pt.json)
+        if (n > MAX_BYTES) errors.push(`${b}:读法层分片 ${(n / 1024).toFixed(0)} KB,超过上限`)
+      }
+    }
   }
-  return { errors, books, site, files, stats, warnings }
+  return { errors, books, site, read, files, readFiles, stats, warnings }
 }
 
 /**
@@ -507,8 +754,8 @@ export function studyPages(res = collectStudy()) {
 export function writeStudy(res) {
   fs.rmSync(OUT, { recursive: true, force: true })
   fs.mkdirSync(OUT, { recursive: true })
-  for (const f of res.files) fs.writeFileSync(path.join(OUT, f.name), f.json)
-  const index = { v: 1, books: res.books, site: res.site }
+  for (const f of [...res.files, ...(res.readFiles || [])]) fs.writeFileSync(path.join(OUT, f.name), f.json)
+  const index = { v: 1, books: res.books, site: res.site, ...(res.read && Object.keys(res.read).length ? { r: res.read } : {}) }
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index))
   return index
 }
@@ -527,6 +774,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!process.argv.includes('--check')) {
     const index = writeStudy(res)
     console.log(`study assets: index.json ${kb(Buffer.byteLength(JSON.stringify(index)))}`)
+    const readFiles = res.readFiles || []
+    if (readFiles.length) {
+      const big = [...readFiles].sort((a, b) => Buffer.byteLength(b.json) - Buffer.byteLength(a.json))
+      const total = readFiles.reduce((s, f) => s + Buffer.byteLength(f.json), 0)
+      console.log(`  阅读页读法层:${Object.keys(res.read).length} 本站内书 · ${readFiles.length} 片 · 共 ${kb(total)} · 最大 ${big.slice(0, 4).map((f) => `${f.read} ${kb(Buffer.byteLength(f.json))}`).join(' · ')}`)
+    }
     for (const f of [...res.files].sort((a, b) => Buffer.byteLength(b.json) - Buffer.byteLength(a.json))) {
       const st = res.stats[f.id]
       console.log(`  ${f.id.padEnd(11)} ${kb(Buffer.byteLength(f.json)).padStart(9)} · 落点 ${st.refs} · ${res.books[f.id].s.join(' ')}${st.skippedSets?.length ? ` · 只作筛选钮的汇读 ${st.skippedSets.length} 组` : ''}`)

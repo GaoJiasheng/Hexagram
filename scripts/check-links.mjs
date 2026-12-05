@@ -780,6 +780,15 @@ async function main() {
       studyLinks.files++
       walkStudy(readJson(file), `study/${b.f}`)
     }
+    // 阅读页读法层(§7.2):index.r 指的分片都在;说话人能点去的读法页汇读(sp[].h)照样过路由
+    for (const [b, list] of Object.entries(studyIndex.r || {})) {
+      for (const [, f] of list) {
+        const file = path.join(studyDir, f)
+        if (!exists(file)) { err(`读法层分片缺失: study/${f}(${b})`); continue }
+        studyLinks.files++
+        walkStudy(readJson(file), `study/${f}`)
+      }
+    }
   }
 
   // ── og 索引(public/content/og/<片号>.json,{ 路径: [标题, 摘要, 正文] })────────

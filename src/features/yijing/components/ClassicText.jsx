@@ -20,13 +20,14 @@ function plainVerse(text) {
 // verse: 诗体经按句读换行(黄庭等,#143)
 // afterOriginal: 挂在原文之下、译文之上的附加件(诗词曲格律层 ProsodyRow,design-v24 §7.3);
 //   有它时原文与附加件包一层 .classic-text__orig-col,左右对照的网格仍是两列。无则 DOM 与旧版全同。
-export default function ClassicText({ original, translation, emphasis = false, annotate = false, anchors = null, detail = null, verse = false, className = '', afterOriginal = null }) {
+// marks / inserts:读法层(说话人着色、从段中间起的节 / 步),见 AnnotatedText 的 decorate;有它们时一律走 AnnotatedText。
+export default function ClassicText({ original, translation, emphasis = false, annotate = false, anchors = null, detail = null, verse = false, className = '', afterOriginal = null, marks = null, inserts = null }) {
   const { settings } = useSettings()
   const side = settings.showTranslation && settings.transLayout === 'side' && !!translation
   const orig = (
     <p className={`classic-text__original ${verse ? 'classic-text__original--verse' : ''}`}>
-      {anchors?.length || annotate || detail?.length
-        ? <AnnotatedText text={original} anchors={anchors} dict={annotate && !anchors?.length} detail={detail} verse={verse} />
+      {anchors?.length || annotate || detail?.length || marks?.length || inserts?.length
+        ? <AnnotatedText text={original} anchors={anchors} dict={annotate && !anchors?.length} detail={detail} verse={verse} marks={marks} inserts={inserts} />
         : verse ? plainVerse(original) : original}
     </p>
   )

@@ -86,6 +86,13 @@ export const DEFAULT_SETTINGS = {
   showNotes: true,
   // 详注层(docs/xiangzhu-spec.md,每百字 12–14 条)单独可关:关了只留简注。默认开;总开关关时它不起作用
   showXiangzhu: true,
+  // 读法层(docs/desk-reading-spec.md §7.2):有读法包的书,阅读页上叠一层结构标注(字都取自人审过的读法包,不另讲解)。
+  // 说话人与分节 / 论证步骤默认开(是原文本身的结构);段旨默认关(一段一句,密的书近千条,开着会把正文压成一串标签);
+  // 章首前置条默认开(一行,点了才出卡)
+  readSpeakers: true,
+  readSections: true,
+  readGist: false,
+  readNeeds: true,
 }
 const VALID_THEMES = ['light', 'paper-white', 'dark', 'system']
 const VALID_FONT_SCALES = FONT_SCALE_STEPS.map(([value]) => value)
@@ -123,6 +130,10 @@ export function getSettings() {
   s.prosody = !!s.prosody
   s.showNotes = s.showNotes !== false
   s.showXiangzhu = s.showXiangzhu !== false
+  s.readSpeakers = s.readSpeakers !== false
+  s.readSections = s.readSections !== false
+  s.readGist = s.readGist === true
+  s.readNeeds = s.readNeeds !== false
   delete s.fontScaleTier
   return s
 }

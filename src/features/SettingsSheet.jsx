@@ -444,6 +444,34 @@ export default function SettingsSheet({ open, onClose }) {
           </button>
         </div>
 
+        <div className="settings-section settings-dufa">
+          <h3 className="settings-section__title">读法层</h3>
+          <p className="settings-privacy">有读法包的书，阅读页上叠一层结构标注：谁在说话、一节从哪起、论证走到第几步。只标不讲，字都取自读法页。</p>
+          {[
+            ['readSpeakers', '说话人', '「子贡曰」一类引出说话的字着色，点人名去读法页看这个人的汇读', true],
+            ['readSections', '分节与论证步骤', '节首一道细线与节名（节旨可展开）、论证的第几步、诗经叠章对照', true],
+            ['readGist', '段旨', '每段一句段旨，排在段前；密的书一章几十条，默认不开', false],
+            ['readNeeds', '章首前置条', '章题下一行「这一章要用到」的概念，点了开概念卡', true],
+          ].map(([key, label, hint, def]) => {
+            const on = def ? settings[key] !== false : settings[key] === true
+            return (
+              <label key={key} className="settings-dufa__row">
+                <span><strong>{label}</strong><small>{hint}</small></span>
+                <button
+                  type="button"
+                  role="switch"
+                  className={`switch ${on ? 'switch--on' : ''}`}
+                  aria-checked={on}
+                  aria-label={label}
+                  onClick={() => setSettings({ [key]: !on })}
+                >
+                  <span className="switch__knob" aria-hidden="true" />
+                </button>
+              </label>
+            )
+          })}
+        </div>
+
         <div className="settings-section">
           <h3 className="settings-section__title">正文字体</h3>
           <FontFamilyControl />

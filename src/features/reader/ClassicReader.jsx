@@ -13,6 +13,9 @@ import ProsodyRow, { ProsodyLegend } from './ProsodyRow.jsx'
 import { loadProsodyBooks, analyzeParagraphs, getRhymeBook } from './prosody.js'
 import { useXiangzhu } from './xiangzhu.js'
 import { BaseSpot, useBasePrefetch } from '../base/BaseSpot.jsx'
+import ChapterNeeds from '../base/ChapterNeeds.jsx'
+import { useReadLayer, planPara } from '../study/readLayer.js'
+import { SectionHead, StepHead, LabelLine, GistLine, ThesisLine, StanzaCompare } from '../study/ReadLayer.jsx'
 
 // 本章注疏一览(Tier 1):遍历该章各段 anchors,折叠列出,替逐词悬停。
 function ChapterNotes({ chapter, getAnchors }) {
@@ -114,6 +117,20 @@ export default function ClassicReader({
   const xz = useXiangzhu(xiangzhu?.corpus, xiangzhu?.slug, xzNos)
   // 组包(概念卡 / 典故):注释气泡里的「概念 ›」「典故 ›」——坐标沿用详注的 {corpus, slug}
   useBasePrefetch(xiangzhu?.corpus, xiangzhu?.slug)
+  // 读法层(docs/desk-reading-spec.md §7.2):本书有读法包、设置开着才取当前章所在那一片;坐标同详注的 {corpus, slug}
+  const rlOpt = { says: settings.readSpeakers !== false, sections: settings.readSections !== false, gist: settings.readGist === true }
+  const rl = useReadLayer(xiangzhu?.corpus, xiangzhu?.slug, single ? chapters.map((c) => c.no) : [chapter], rlOpt.says || rlOpt.sections || rlOpt.gist)
+  const showNeeds = !!xiangzhu && settings.readNeeds !== false
+  // 章题下:论点一行(论证骨架)+ 前置条(组包)
+  const chapterTop = (no) => {
+    const L = rlOpt.sections ? rl?.at(no) : null
+    return (
+      <>
+        {L?.C.th && <ThesisLine text={L.C.th} href={L.p ? `${L.p}#dufa-skeleton` : ''} />}
+        {showNeeds && <ChapterNeeds corpus={xiangzhu.corpus} slug={xiangzhu.slug} ch={no} />}
+      </>
+    )
+  }
   const { shell } = useShell()
   useEffect(() => {
     if (!single) return
@@ -336,29 +353,52 @@ export default function ClassicReader({
     return () => window.removeEventListener('scroll', onScroll)
   }, [posCtx?.slug, chapter, single])
 
-  const Para = (no, p, i) => {
+  const Para = (no, p, i, first = false) => {
+    const L = rl?.at(no) || null
     // 诗题段(诗经《关雎》一类)升格为「诗头」:不占段号、自带白话入口。返回 null 则走普通段落。
     const head = renderPoemHead(no, i, p)
-    if (head) return <div key={i} id={`seg-${no}-${i}`} className="poem-head">{head}</div>
+    if (head) {
+      const poem = <div key={i} id={`seg-${no}-${i}`} className="poem-head">{head}</div>
+      // 读法层:重章的诗,诗头下一行「叠章 · 对照」
+      const z = rlOpt.sections ? L?.C.z?.[i] : null
+      if (!z) return poem
+      const ch = chapters.find((c) => c.no === no)
+      return <Fragment key={`ph${i}`}>{poem}<StanzaCompare spec={z} paras={ch?.paragraphs || []} /></Fragment>
+    }
+    // 读法层:段前的节头 / 步名 / 段名 / 段旨,段内的说话人与从段中间起的节 / 步
+    const plan = L ? planPara(L, i, p.original, first, rlOpt) : null
+    const rlHeads = plan && (plan.heads.length || plan.label || plan.gist) ? (
+      <div key={`rl${i}`} className="read-layer-heads">
+        {plan.heads.map((h, k) => (h.type === 'sec'
+          ? <SectionHead key={k} x={h.x} cont={!!h.cont} hideBrief={!!h.hideBrief} />
+          : <StepHead key={k} n={h.n} t={h.t} g={h.g} />))}
+        {plan.label && <LabelLine text={plan.label} />}
+        {plan.gist && <GistLine text={plan.gist} />}
+      </div>
+    ) : null
     // 上次读到这里(段级续读标记),与条头同处插在段前
     const resumeMark = resumeSeg === i
       ? <div key={`rm${i}`} className="read-resume"><span>上次读到这里</span></div>
       : null
     // 条头(传习录一类):原文无标题段,故在该条首段「之前」插一个头,段落本身照常渲染。
     const pieceHead = renderPieceHead(no, i)
-    if (pieceHead || resumeMark) return (
+    if (pieceHead || resumeMark || rlHeads) return (
       <Fragment key={`pc${i}`}>
         {resumeMark}
         {pieceHead && <div id={`piece-${no}-${i}`} className="piece-head">{pieceHead}</div>}
-        {ParaBody(no, p, i)}
+        {rlHeads}
+        {ParaBody(no, p, i, plan)}
       </Fragment>
     )
-    return ParaBody(no, p, i)
+    return ParaBody(no, p, i, plan)
   }
 
-  const ParaBody = (no, p, i) => {
+  const ParaBody = (no, p, i, plan = null) => {
     const label = paraLabel(no, i)
     const pLines = prosodyLines(no, i)
+    const rlInserts = plan?.inserts.length
+      ? plan.inserts.map((x) => ({ at: x.at, key: x.key, node: x.type === 'sec' ? <SectionHead x={x.x} inline /> : <StepHead n={x.n} t={x.t} g={x.g} inline /> }))
+      : null
     const classic = (
       <ClassicText
         original={p.original}
@@ -367,14 +407,17 @@ export default function ClassicReader({
         detail={xz[no]?.[i] || null}
         verse={verse}
         afterOriginal={pLines ? <ProsodyRow lines={pLines} tones={prosodyTones} /> : null}
+        marks={plan?.marks.length ? plan.marks : null}
+        inserts={rlInserts}
       />
     )
+    const rlCls = plan?.rule ? ' read-para--rule' : ''
     const text = xiangzhu
       ? <BaseSpot value={{ corpus: xiangzhu.corpus, slug: xiangzhu.slug, ch: no, seg: i }}>{classic}</BaseSpot>
       : classic
     if (!markCtx) {
       return (
-        <div key={i} id={single ? `seg-${no}-${i}` : `p${i + 1}`} className={`read-para read-para--markable ${paraClass(no, p, i)}`}>
+        <div key={i} id={single ? `seg-${no}-${i}` : `p${i + 1}`} className={`read-para read-para--markable ${paraClass(no, p, i)}${rlCls}`}>
           {!single && <span id={`seg-${no}-${i}`} className="read-para__legacy-anchor" aria-hidden="true" />}
           {label && <span className="read-para__num">{label}</span>}
           <div className="read-para__body">{text}{renderParaExtra(no, p, i)}</div>
@@ -403,7 +446,7 @@ export default function ClassicReader({
     const isEditing = editing === key
     const copied = copiedSeg === `${no}-${i}`
     return (
-      <div key={i} id={single ? `seg-${no}-${i}` : `p${i + 1}`} className={`read-para read-para--markable ${marked ? 'read-para--marked' : ''} ${paraClass(no, p, i)}`}>
+      <div key={i} id={single ? `seg-${no}-${i}` : `p${i + 1}`} className={`read-para read-para--markable ${marked ? 'read-para--marked' : ''} ${paraClass(no, p, i)}${rlCls}`}>
         {!single && <span id={`seg-${no}-${i}`} className="read-para__legacy-anchor" aria-hidden="true" />}
         {label && <span className="read-para__num">{label}</span>}
         <div className="read-para__body">
@@ -567,7 +610,8 @@ export default function ClassicReader({
             <section key={c.no} id={anchorId(c.no)} data-no={c.no} className="dao-single__chapter">
               {multi && <h2 className="read-chapter-title">{chapterLabel(c)}</h2>}
               {multi && chapterSub?.(c) && <p className="read-chapter-sub">{chapterSub(c)}</p>}
-              {c.paragraphs.map((p, i) => Para(c.no, p, i))}
+              {chapterTop(c.no)}
+              {c.paragraphs.map((p, i) => Para(c.no, p, i, i === 0))}
               <ChapterNotes chapter={c} getAnchors={getAnchors} />
               {renderYanyi(c.no)}
               {renderBaihua(c.no)}
@@ -625,6 +669,7 @@ export default function ClassicReader({
             <>
               <h2 className="read-chapter-title">{chapterLabel(cur)}</h2>
               {chapterSub?.(cur) && <p className="read-chapter-sub">{chapterSub(cur)}</p>}
+              {chapterTop(cur.no)}
               {parts && (
                 <div className="read-parts">
                   <span className="read-parts__label">
@@ -643,7 +688,7 @@ export default function ClassicReader({
                   </div>
                 </div>
               )}
-              {slice.map(([p, i]) => Para(cur.no, p, i))}
+              {slice.map(([p, i], k) => Para(cur.no, p, i, k === 0))}
               {/* 分层档位把这一屏的段全藏了(滴天髓有两屏整屏是任氏命例、没有纲领)→ 给一句话,别留白屏 */}
               {hiddenHint && slice.length > 0 && slice.every(([p, i]) => /--hidden\b/.test(paraClass(cur.no, p, i))) && (
                 <p className="read-hidden-hint">{hiddenHint}</p>

@@ -113,6 +113,29 @@ export function allusionsAt(corpus, slug, ch, seg, text, start, end) {
   return out
 }
 
+/** 一本书的章首前置条 { b, g, ch:{章号:[概念 id…]} } 或 null(§7.2;有概念组的书才有)。 */
+export async function loadNeeds(corpus, slug) {
+  const idx = await loadIndex()
+  const b = idx?.books?.[`${corpus}/${slug}`]
+  if (!b?.nd) return null
+  const G = idx.groups?.[b.g]
+  const [d] = await Promise.all([load(b.nd), G?.names ? load(G.names) : null])
+  return d
+}
+/** 同步:某章的前置条 [{ id, name, brief }](分片与目录都到手才有;否则 null)。 */
+export function peekNeeds(corpus, slug, ch) {
+  const b = bookInfo(corpus, slug)
+  if (!b?.nd) return null
+  const d = peek(b.nd)
+  const ids = d?.ch?.[String(ch)]
+  if (!ids?.length) return null
+  const names = namesOf(b.g)
+  if (!names) return null
+  const byId = new Map(names.list.map((c) => [c.id, c]))
+  const out = ids.map((id) => byId.get(id)).filter(Boolean).map((c) => ({ id: c.id, name: c.name, brief: c.brief }))
+  return out.length ? { g: b.g, list: out } : null
+}
+
 /** 一本书的典故轻索引(典故页用):{ b, g, at, list } 或 null。 */
 export async function loadUses(corpus, slug) {
   const idx = await loadIndex()

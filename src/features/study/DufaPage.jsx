@@ -11,7 +11,8 @@ import './study.css'
 // 「读法」页 /<站>/<slug>/dufa(docs/desk-reading-spec.md §7.1):书桌给这本书写的读法包,
 // 把能当目录、当索引用的东西摆出来——全书结构、第二目录、汇读、论证骨架、筛读路径、背诵、互指、叠章;伪书五部换成辨伪。
 // 有什么显什么,没有的节不出;每一条都能点回原文(链接带 ?seg=&hl=,落地闪那一句)。数据里的字一个不动,只排版。
-// 不做的:自测(题型在 App 里)、道德经的分行读、叠章并排对照、按规则逐段筛读(这几样是书桌阅读器里的件)。
+// 不做的:自测(题型在 App 里)、道德经的分行读、按规则逐段筛读(这几样是书桌阅读器里的件)。
+// 说话人、节、论证步骤、段旨、叠章对照叠在阅读页上(读法层,§7.2;study/readLayer.js),这一页只当目录与索引。
 
 const LONG = 24   // 一组超过这么多条,先显这么多,余下「再显示」
 const INDEX_LIMIT = 60   // 第二目录(药名、诗目)先显这么多条
@@ -486,7 +487,7 @@ export function DufaView({ d, site = 'portal', hash = '' }) {
       const byGroup = new Map()
       for (const s of d.stanzas) { if (!byGroup.has(s.g)) byGroup.set(s.g, []); byGroup.get(s.g).push(s) }
       return (
-        <Sec key="stanzas" id="dufa-stanzas" title={SECTION_NAMES.stanzas} note={`${d.stanzas.length} 首诗章与章只换几个字。这里只当索引；各章并排对照在书桌 App 的阅读器里。`}>
+        <Sec key="stanzas" id="dufa-stanzas" title={SECTION_NAMES.stanzas} note={`${d.stanzas.length} 首诗章与章只换几个字。这里只当索引；读诗页上诗题下点「叠章 · 对照」，可看各章换了哪几个字。`}>
           {[...byGroup.entries()].map(([g, list]) => (
             <div key={g} className="dufa-group">
               <h3 className="dufa-sub">{g}<small>{list.length} 首</small></h3>
@@ -586,7 +587,7 @@ export function DufaView({ d, site = 'portal', hash = '' }) {
                 </li>
               ))}
             </ul>
-            <p className="dufa-layers__app">分层的版式（细线、着色、缩进）做在「观象 · 书桌」App 的阅读器里，网站的阅读页不分层显示。<Link to="/apps">两个 App ›</Link></p>
+            <p className="dufa-layers__app">说话人、分节、论证步骤与段旨也叠在网站的阅读页上（设置 › 读法层 可开关）；整套分层版式（缩进、筛读）在「观象 · 书桌」App 的阅读器里。<Link to="/apps">两个 App ›</Link></p>
           </div>
         )}
       </header>
