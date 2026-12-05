@@ -24,7 +24,7 @@ struct PathSheet: View {
                     Text("读法").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                     Text("同一本书的另一条读法").font(Fonts.song(26, bold: true)).foregroundStyle(Ink.text)
                         .accessibilityAddTraits(.isHeader)
-                    Text("选了以后,阅读页只排这条路径上的章与段;别的段收成一行,可以点开。进度仍记在原处。")
+                    Text("选了以后，阅读页只排这条路径上的章与段；别的段收成一行，可以点开。进度仍记在原处。")
                         .font(.system(size: 14)).lineSpacing(4).foregroundStyle(Ink.soft)
                         .fixedSize(horizontal: false, vertical: true)
                 }

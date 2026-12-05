@@ -75,7 +75,7 @@ struct FinishScreen: View {
                 .offset(y: stage >= 4 || reduceMotion ? 0 : 20)
 
                 if stats.sample {
-                    Text("示例数字(这本书还没有学习记录)").font(.system(size: 11 * k)).foregroundStyle(Ink.faint).padding(.top, 8).opacity(stage >= 4 ? 1 : 0)
+                    Text("示例数字（这本书还没有学习记录）").font(.system(size: 11 * k)).foregroundStyle(Ink.faint).padding(.top, 8).opacity(stage >= 4 ? 1 : 0)
                 }
 
                 Spacer(minLength: 28)

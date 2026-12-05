@@ -112,7 +112,7 @@ struct StudySkeletonPage: View {
                                 .background(accent.opacity(0.08), in: Capsule())
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel("摊开成表:\(l.title),\(l.items.count) 项")
+                            .accessibilityLabel("摊开成表：\(l.title)，\(l.items.count) 项")
                         }
                     }
                 }

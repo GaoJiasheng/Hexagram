@@ -23,7 +23,7 @@ struct AccountButton: View {
                     .background(Ink.cinnabar.opacity(0.1), in: Capsule())
             }
         }
-        .accessibilityLabel(account.user == nil ? "登录" : "账号:\(account.user!.displayName)")
+        .accessibilityLabel(account.user == nil ? "登录" : "账号：\(account.user!.displayName)")
     }
 }
 
@@ -88,13 +88,13 @@ struct AccountSwitchSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Text(intro).font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
 
-                choice("并入现在这个账号", "本机的划线、批注、学习时长、进度并进「\(who(pending.user))」,以后跟着这个账号走。", icon: "arrow.triangle.merge", primary: true) {
+                choice("并入现在这个账号", "本机的划线、批注、学习时长、进度并进「\(who(pending.user))」，以后跟着这个账号走。", icon: "arrow.triangle.merge", primary: true) {
                     Task { working = true; await account.resolveSwitch(.merge); working = false }
                 }
-                choice("不并入", "本机改用这个账号云端的记录;本机现在这一份会被丢弃。", icon: "icloud.and.arrow.down") {
+                choice("不并入", "本机改用这个账号云端的记录；本机现在这一份会被丢弃。", icon: "icloud.and.arrow.down") {
                     confirmDiscard = true
                 }
-                choice("取消登录", "退回未登录,本机的记录原样不动。", icon: "xmark.circle") {
+                choice("取消登录", "退回未登录，本机的记录原样不动。", icon: "xmark.circle") {
                     Task { working = true; await account.resolveSwitch(.cancel); working = false }
                 }
             }
@@ -106,19 +106,19 @@ struct AccountSwitchSheet: View {
         .disabled(working)
         .interactiveDismissDisabled(true)
         .presentationDetents([.large])
-        .confirmationDialog("丢弃本机这一份记录?", isPresented: $confirmDiscard, titleVisibility: .visible) {
-            Button("丢弃本机记录,用云端的", role: .destructive) {
+        .confirmationDialog("丢弃本机这一份记录？", isPresented: $confirmDiscard, titleVisibility: .visible) {
+            Button("丢弃本机记录，用云端的", role: .destructive) {
                 Task { working = true; await account.resolveSwitch(.discard); working = false }
             }
             Button("再想想", role: .cancel) {}
         } message: {
-            Text("本机的划线、批注、学习时长、学完记录与各书进度会全部删掉,不能恢复。上一个账号云端的那份不受影响。")
+            Text("本机的划线、批注、学习时长、学完记录与各书进度会全部删掉，不能恢复。上一个账号云端的那份不受影响。")
         }
     }
 
     private var intro: String {
         let prev = pending.previousName.map { "「\($0)」" } ?? "上一个账号"
-        return "这台设备上的记录上次是跟\(prev)同步的,这次登录的是「\(who(pending.user))」。选好之前,什么都不会上传。"
+        return "这台设备上的记录上次是跟\(prev)同步的，这次登录的是「\(who(pending.user))」。选好之前，什么都不会上传。"
     }
 
     private func who(_ u: DeskUser) -> String { u.email ?? u.displayName }
@@ -185,7 +185,7 @@ private struct SignInView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("不登录也能用,登录后进度与划线会跟着账号走。和观象网站是同一个账号。")
+            Text("不登录也能用，登录后进度与划线会跟着账号走。和观象网站是同一个账号。")
                 .font(.system(size: 14)).foregroundStyle(Ink.soft).lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -202,7 +202,7 @@ private struct SignInView: View {
                     Spacer()
                 }
                 Text("找回密码").font(Fonts.song(20, bold: true)).foregroundStyle(Ink.text)
-                Text("先发验证码到注册邮箱,再设新密码。").font(.system(size: 13)).foregroundStyle(Ink.soft)
+                Text("先发验证码到注册邮箱，再设新密码。").font(.system(size: 13)).foregroundStyle(Ink.soft)
             }
 
             VStack(spacing: 12) {
@@ -211,12 +211,12 @@ private struct SignInView: View {
                 case .login:
                     field("密码", text: $password, kind: .password)
                 case .register:
-                    field("密码(8 位以上)", text: $password, kind: .newPassword)
+                    field("密码（8 位以上）", text: $password, kind: .newPassword)
                     field("再输一遍密码", text: $password2, kind: .newPassword)
                 case .forgot:
                     if codeSent {
                         field("邮件里的 6 位验证码", text: $code, kind: .code)
-                        field("新密码(8 位以上)", text: $password, kind: .newPassword)
+                        field("新密码（8 位以上）", text: $password, kind: .newPassword)
                         field("再输一遍新密码", text: $password2, kind: .newPassword)
                     }
                 }
@@ -237,7 +237,7 @@ private struct SignInView: View {
             .disabled(account.busy)
 
             if mode == .login {
-                Button("忘记密码?") { mode = .forgot; error = nil; info = nil; codeSent = false; password = ""; password2 = "" }
+                Button("忘记密码？") { mode = .forgot; error = nil; info = nil; codeSent = false; password = ""; password2 = "" }
                     .font(.system(size: 14)).foregroundStyle(Ink.soft)
                     .frame(maxWidth: .infinity)
             }
@@ -321,7 +321,7 @@ private struct SignInView: View {
         do {
             try await account.sendResetCode(email: email.trimmingCharacters(in: .whitespaces))
             codeSent = true
-            info = "如果这个邮箱注册过观象,验证码已经发过去了(10 分钟内有效)。"
+            info = "如果这个邮箱注册过观象，验证码已经发过去了（10 分钟内有效）。"
         } catch { show(error) }
     }
 
@@ -334,7 +334,7 @@ private struct SignInView: View {
             appleNonce = nil
         case .failure(let e):
             if (e as? ASAuthorizationError)?.code == .canceled { return }
-            error = "Apple 登录没成功:\(e.localizedDescription)"
+            error = "Apple 登录没成功：\(e.localizedDescription)"
         }
     }
 
@@ -421,7 +421,7 @@ private struct SignedInView: View {
                                 Text(sync.syncing && !sync.failing ? "正在同步…" : sync.statusText(now: ctx.date))
                                     .font(.system(size: 16, weight: .semibold)).foregroundStyle(Ink.text)
                             }
-                            Text("进度、划线与批注、学习时长、学完的书跟着账号走;书桌上摆哪几本只存这台设备。")
+                            Text("进度、划线与批注、学习时长、学完的书跟着账号走；书桌上摆哪几本只存这台设备。")
                                 .font(.system(size: 12)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: 0)
@@ -441,7 +441,7 @@ private struct SignedInView: View {
                         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Ink.line, lineWidth: 1))
                         .foregroundStyle(Ink.text)
                 }
-                Text("登出后,这台设备上的进度与划线照样留着。").font(.system(size: 12)).foregroundStyle(Ink.faint).frame(maxWidth: .infinity)
+                Text("登出后，这台设备上的进度与划线照样留着。").font(.system(size: 12)).foregroundStyle(Ink.faint).frame(maxWidth: .infinity)
 
                 Button { askDelete = true } label: {
                     Text("注销账号").font(.system(size: 14)).foregroundStyle(Ink.cinnabar).frame(maxWidth: .infinity)
@@ -454,7 +454,7 @@ private struct SignedInView: View {
 
     private func verifyBox(_ u: DeskUser) -> some View {
         card {
-            Text(PendingVerify.shared.justRegistered ? "注册好了。验证码已发到邮箱,填在这里完成验证:" : "邮箱还没验证。验证码发到邮箱,填在这里:")
+            Text(PendingVerify.shared.justRegistered ? "注册好了。验证码已发到邮箱，填在这里完成验证：" : "邮箱还没验证。验证码发到邮箱，填在这里：")
                 .font(.system(size: 14)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 10) {
                 TextField("6 位验证码", text: $code).keyboardType(.numberPad).textContentType(.oneTimeCode)
@@ -476,7 +476,7 @@ private struct SignedInView: View {
                 Button("重发验证码") {
                     Task {
                         error = nil; info = nil
-                        do { try await account.resendVerify(); info = "已重发,看一下邮箱。" }
+                        do { try await account.resendVerify(); info = "已重发，看一下邮箱。" }
                         catch { self.error = (error as? API.Failure)?.message ?? error.localizedDescription }
                     }
                 }
@@ -510,9 +510,9 @@ struct DeleteAccountSheet: View {
         let want = u.email ?? "注销账号"
         NavigationStack {
             VStack(alignment: .leading, spacing: 16) {
-                Text("注销后,这个账号和云端的进度、划线、批注、学习时长都会删掉,网站上也登不进来了,不能恢复。这台设备上的数据还留着。")
+                Text("注销后，这个账号和云端的进度、划线、批注、学习时长都会删掉，网站上也登不进来了，不能恢复。这台设备上的数据还留着。")
                     .font(.system(size: 15)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
-                Text(u.email != nil ? "确认的话,把本账号的邮箱抄一遍:" : "确认的话,输入「注销账号」四个字:")
+                Text(u.email != nil ? "确认的话，把本账号的邮箱抄一遍：" : "确认的话，输入「注销账号」四个字：")
                     .font(.system(size: 14)).foregroundStyle(Ink.soft)
                 Text(want).font(.system(size: 15, weight: .semibold)).foregroundStyle(Ink.text).textSelection(.disabled)
                 TextField(want, text: $confirmText)

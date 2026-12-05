@@ -65,7 +65,7 @@ struct AskCard<Answer: View>: View {
                         Text("收起答案").font(.system(size: 12.5, weight: .medium)).foregroundStyle(Ink.faint)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityHint("收起来,再自己想一遍")
+                    .accessibilityHint("收起来，再自己想一遍")
                 }
             }
             .foregroundStyle(tint)
@@ -82,7 +82,7 @@ struct AskCard<Answer: View>: View {
             } else {
                 Button { toggle(true) } label: {
                     HStack(spacing: 6) {
-                        Text("想好了,看看书里怎么说").font(.system(size: 14, weight: .semibold))
+                        Text("想好了，看看书里怎么说").font(.system(size: 14, weight: .semibold))
                         Image(systemName: "chevron.down").font(.system(size: 11, weight: .bold))
                     }
                     .foregroundStyle(tint)

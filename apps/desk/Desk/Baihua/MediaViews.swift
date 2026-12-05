@@ -385,7 +385,7 @@ private struct OutlineNodeView: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(hasKids ? .isButton : [])
-        .accessibilityValue(hasKids ? (isOpen ? "已展开" : "已收起,\(node.children.count) 项") : "")
+        .accessibilityValue(hasKids ? (isOpen ? "已展开" : "已收起，\(node.children.count) 项") : "")
 
         VStack(alignment: .leading, spacing: level == 0 ? 10 : 8) {
             row
@@ -455,7 +455,7 @@ struct BHCodeBlock: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Ink.line.opacity(0.32), in: RoundedRectangle(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ink.line, lineWidth: 1))
-        .accessibilityLabel("代码:\(x)")
+        .accessibilityLabel("代码：\(x)")
     }
 }
 
@@ -490,7 +490,7 @@ struct DisclaimerBanner: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Ink.line.opacity(0.4), in: RoundedRectangle(cornerRadius: 10))
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("提示:" + lines.joined(separator: "。"))
+            .accessibilityLabel("提示：" + lines.joined(separator: "。"))
         }
     }
 }

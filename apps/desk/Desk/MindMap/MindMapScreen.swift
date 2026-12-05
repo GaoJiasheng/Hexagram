@@ -463,7 +463,7 @@ struct MindNodeCard: View {
                     .background(accent, in: RoundedRectangle(cornerRadius: 14))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("读这一章:\(c.title)")
+                .accessibilityLabel("读这一章：\(c.title)")
             }
             if model.walking { walkBar } else { siblingBar(n) }
         }

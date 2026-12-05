@@ -187,7 +187,7 @@ struct BaihuaScreen: View {
                         } else if BaihuaStore.shared.failed.contains(book.id) {
                             Image(systemName: "wifi.exclamationmark").font(.system(size: 28)).foregroundStyle(Ink.faint).accessibilityHidden(true)
                             Text("白话深读没取到").font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
-                            Text("检查一下网络,或者稍后再试。原文不受影响。").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                            Text("检查一下网络，或者稍后再试。原文不受影响。").font(.system(size: 14)).foregroundStyle(Ink.soft)
                             Button("重试") { Task { await BaihuaStore.shared.retry(book) } }
                                 .font(.system(size: 15, weight: .semibold)).foregroundStyle(theme.accentColor)
                                 .padding(.horizontal, 20).padding(.vertical, 9).background(theme.accentColor.opacity(0.1), in: Capsule())
@@ -213,7 +213,7 @@ struct BaihuaScreen: View {
         }
         .onDisappear { clock.stop() }
         .environment(\.openURL, OpenURLAction { url in askLink(url); return .handled })
-        .alert("用浏览器打开这个链接?", isPresented: Binding(get: { pendingLink != nil }, set: { if !$0 { pendingLink = nil } }), presenting: pendingLink) { u in
+        .alert("用浏览器打开这个链接？", isPresented: Binding(get: { pendingLink != nil }, set: { if !$0 { pendingLink = nil } }), presenting: pendingLink) { u in
             Button("打开") { UIApplication.shared.open(u) }
             Button("拷贝链接") { UIPasteboard.general.string = u.absoluteString }
             Button("取消", role: .cancel) {}
@@ -695,11 +695,11 @@ struct BaihuaScreen: View {
             HStack {
                 if let p = pack.chapters[safe: no - 2] {
                     Button { nav?.go(p.no, nil, nil) } label: {
-                        Label(book.isCollection ? "上一篇:\(p.title)" : "上一\(book.unit):\(p.title)", systemImage: "arrow.left").lineLimit(1)
+                        Label(book.isCollection ? "上一篇：\(p.title)" : "上一\(book.unit):\(p.title)", systemImage: "arrow.left").lineLimit(1)
                     }
                     .font(.system(size: 14, weight: .medium)).foregroundStyle(theme.accentColor)
                 } else if no == 1, let o = pack.overview {
-                    Button { nav?.go(0, nil, nil) } label: { Label("回到总览:\(o.title)", systemImage: "arrow.left").lineLimit(1) }
+                    Button { nav?.go(0, nil, nil) } label: { Label("回到总览：\(o.title)", systemImage: "arrow.left").lineLimit(1) }
                         .font(.system(size: 14, weight: .medium)).foregroundStyle(theme.accentColor)
                 }
                 Spacer()
@@ -720,7 +720,7 @@ struct BaihuaScreen: View {
                 Text("读完总览").font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
                 Spacer()
             }
-            Text(MindMapStore.tree(book) == nil ? "全书的来龙去脉有了,接下来一章一章读。" : "全书的来龙去脉有了。可以先在脑图上把骨架走一遍,再一章一章读。")
+            Text(MindMapStore.tree(book) == nil ? "全书的来龙去脉有了，接下来一章一章读。" : "全书的来龙去脉有了。可以先在脑图上把骨架走一遍，再一章一章读。")
                 .font(.system(size: 14)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
             if let first = pack.chapters.first {
                 Button { nav?.go(first.no, BaihuaPos.get(book.id, first.no) ?? 0, nil) } label: {
@@ -805,7 +805,7 @@ struct BaihuaScreen: View {
                     .padding(.horizontal, 22)
                 }
                 if let p = subs[safe: i - 1] {
-                    Button { go(p.key) } label: { Label("上一篇:\(p.name)", systemImage: "arrow.left").lineLimit(1) }
+                    Button { go(p.key) } label: { Label("上一篇：\(p.name)", systemImage: "arrow.left").lineLimit(1) }
                         .font(.system(size: 14, weight: .medium)).foregroundStyle(theme.accentColor)
                 }
             }

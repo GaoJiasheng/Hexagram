@@ -117,7 +117,7 @@ struct XrefPeekBar: View {
                                 .background(accent, in: Capsule())
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel("去那里:" + (foreign ? CrossBook.line(other) : StudyPlace.name(book, pack, ch: other.ch)))
+                            .accessibilityLabel("去那里：" + (foreign ? CrossBook.line(other) : StudyPlace.name(book, pack, ch: other.ch)))
                         } else if let id = other.book, let b = CrossBook.info(id) {
                             addButton(b)
                         }
@@ -158,7 +158,7 @@ struct XrefPeekBar: View {
         }
         .buttonStyle(.plain)
         .disabled(busy)
-        .accessibilityLabel(busy ? "正在添《\(b.title)》" : failed ? "《\(b.title)》没下下来,重试" : "把《\(b.title)》添到书桌")
+        .accessibilityLabel(busy ? "正在添《\(b.title)》" : failed ? "《\(b.title)》没下下来，重试" : "把《\(b.title)》添到书桌")
     }
 
     private func step(_ d: Int, _ n: Int) {

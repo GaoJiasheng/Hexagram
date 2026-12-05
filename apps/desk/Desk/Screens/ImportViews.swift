@@ -65,7 +65,7 @@ final class ImportCenter {
         do {
             try FileManager.default.copyItem(at: url, to: to)
         } catch {
-            show(.failed("文件读不了:\(error.localizedDescription)"))
+            show(.failed("文件读不了：\(error.localizedDescription)"))
             return
         }
         // 系统放进 Documents/Inbox 的那份用完就删
@@ -80,14 +80,14 @@ final class ImportCenter {
         Task {
             do {
                 let (tmp, resp) = try await Library.session.download(from: link)
-                guard let code = (resp as? HTTPURLResponse)?.statusCode, code == 200 else { throw DeskbookError("下载没成功(\((resp as? HTTPURLResponse)?.statusCode ?? 0))") }
+                guard let code = (resp as? HTTPURLResponse)?.statusCode, code == 200 else { throw DeskbookError("下载没成功（\((resp as? HTTPURLResponse)?.statusCode ?? 0)）") }
                 let size = (try? FileManager.default.attributesOfItem(atPath: tmp.path)[.size] as? Int) ?? 0
                 if size > DBRules.totalBytes { throw DeskbookError("书包超过 300 MB") }
                 let to = inbox.appendingPathComponent("\(UUID().uuidString).deskbook")
                 try FileManager.default.moveItem(at: tmp, to: to)
                 read(to, name: link.lastPathComponent)
             } catch {
-                show(.failed((error as? LocalizedError)?.errorDescription ?? "下载没成功,检查一下链接与网络"))
+                show(.failed((error as? LocalizedError)?.errorDescription ?? "下载没成功，检查一下链接与网络"))
             }
         }
     }
@@ -106,7 +106,7 @@ final class ImportCenter {
         Task {
             do {
                 let p = try await Task.detached(priority: .userInitiated) { try DeskbookInstaller.inspect(f) }.value
-                if Library.shared.isOfficial(p.book.id) { throw DeskbookError("这本书包的 id「\(p.book.id)」与官方典籍重名,书桌不收。请换一个 id(自己做的书以 u- 开头)。") }
+                if Library.shared.isOfficial(p.book.id) { throw DeskbookError("这本书包的 id「\(p.book.id)」与官方典籍重名，书桌不收。请换一个 id（自己做的书以 u- 开头）。") }
                 let rel: Relation
                 if let old = DeskbookStore.shared.info(p.book.id) {
                     let o = old.revision ?? 0, n = p.book.revision ?? 0
@@ -225,7 +225,7 @@ struct ImportCard: View {
             Text("这个书包导不进来").font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text)
             Text(m).font(.system(size: 15)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
-            Text("书包的格式见「我的 → 自定义导入」里的标准;用校验器 deskbook.mjs validate 查一遍,会指出是哪个文件、哪一块。")
+            Text("书包的格式见「我的 → 自定义导入」里的标准；用校验器 deskbook.mjs validate 查一遍，会指出是哪个文件、哪一块。")
                 .font(.system(size: 13)).foregroundStyle(Ink.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             Button("好") { center.close() }.buttonStyle(.borderedProminent).padding(.top, 6)
         }
@@ -235,7 +235,7 @@ struct ImportCard: View {
         VStack(alignment: .leading, spacing: 14) {
             Image(systemName: "checkmark.seal.fill").font(.system(size: 30)).foregroundStyle(b.theme.accentColor)
             Text(updated ? "已更新到第 \(b.revision ?? 1) 版" : "《\(b.title)》已放上书桌").font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text)
-            Text(updated ? "阅读进度、时长、划线与批注都照旧。" : "书只存在这台设备上。换一台设备要再导入一次;进度与划线登录后跟着账号走。")
+            Text(updated ? "阅读进度、时长、划线与批注都照旧。" : "书只存在这台设备上。换一台设备要再导入一次；进度与划线登录后跟着账号走。")
                 .font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 12) {
                 Button { center.close(read: true) } label: {
@@ -279,11 +279,11 @@ struct ImportCard: View {
                 row("版本", "第 \(b.revision ?? 1) 版" + (p.generator.map { " · \($0)" } ?? ""))
                 row("标识", b.id)
                 row("指纹", "SHA-256 " + String(p.sha256.prefix(16)) + "…")
-                if !p.ignored.isEmpty { row("略过", "\(p.ignored.count) 个书桌不认的文件(不解开)") }
+                if !p.ignored.isEmpty { row("略过", "\(p.ignored.count) 个书桌不认的文件（不解开）") }
             }
             .padding(14)
             .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
-            Label("只存在这台设备上,不上传。", systemImage: "lock.iphone").font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
+            Label("只存在这台设备上，不上传。", systemImage: "lock.iphone").font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
             if let rel {
                 switch rel {
                 case .new: primary("放上书桌", accent)
@@ -291,10 +291,10 @@ struct ImportCard: View {
                     Text("书桌上已有第 \(from) 版。更新后阅读进度、划线与批注照旧。").font(.system(size: 14)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                     primary("更新到第 \(b.revision ?? 1) 版", accent)
                 case .same(let r):
-                    Text("书桌上已经有这本(第 \(r) 版),不用再导入。").font(.system(size: 14)).foregroundStyle(Ink.text)
+                    Text("书桌上已经有这本（第 \(r) 版），不用再导入。").font(.system(size: 14)).foregroundStyle(Ink.text)
                     Button("好") { center.close() }.buttonStyle(.bordered)
                 case .older(let r):
-                    Text("书桌上已有更新的第 \(r) 版,这一份是旧版,不导入。").font(.system(size: 14)).foregroundStyle(Ink.text)
+                    Text("书桌上已有更新的第 \(r) 版，这一份是旧版，不导入。").font(.system(size: 14)).foregroundStyle(Ink.text)
                     Button("好") { center.close() }.buttonStyle(.bordered)
                 }
             } else {
@@ -331,42 +331,42 @@ struct CustomImportScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("自己做一本书,放上书桌").font(Fonts.song(24, bold: true)).foregroundStyle(Ink.text)
-                    Text("书桌读的每一本书都是一个「书包」:一个 .deskbook 文件。格式是公开的,谁都可以照着它做一本——读书笔记、讲义、科普文集、带动图的健身书——导进自己的书桌,和典籍一样划线、记时长、学完。")
+                    Text("自己做一本书，放上书桌").font(Fonts.song(24, bold: true)).foregroundStyle(Ink.text)
+                    Text("书桌读的每一本书都是一个「书包」：一个 .deskbook 文件。格式是公开的，谁都可以照着它做一本——读书笔记、讲义、科普文集、带动图的健身书——导进自己的书桌，和典籍一样划线、记时长、学完。")
                         .font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
                 }
                 importButtons
                 section("书包是什么") {
-                    Text("一个 zip:里面一份 book.json(书名、作者、门类、目录),每章一个 json 文件,另有图片与短视频。三种体裁:")
+                    Text("一个 zip：里面一份 book.json（书名、作者、门类、目录），每章一个 json 文件，另有图片与短视频。三种体裁：")
                         .font(.system(size: 14)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
-                    kindRow("典籍", "原文分段、译文、字词注,章末一篇深读;像这里的典籍那样翻页读")
-                    kindRow("现代书", "一章一篇文章,纵向长文;可带图解、图片与循环播放的动图")
-                    kindRow("文集", "若干独立文章,各有作者与日期;目录是文章列表")
+                    kindRow("典籍", "原文分段、译文、字词注，章末一篇深读；像这里的典籍那样翻页读")
+                    kindRow("现代书", "一章一篇文章，纵向长文；可带图解、图片与循环播放的动图")
+                    kindRow("文集", "若干独立文章，各有作者与日期；目录是文章列表")
                 }
                 section("让 AI 助手帮你做") {
-                    Text("做书在电脑上做。把做书用的 skill 装进 AI 助手,它会照书包标准把你的讲义、笔记、文章做成一本书。")
+                    Text("做书在电脑上做。把做书用的 skill 装进 AI 助手，它会照书包标准把你的讲义、笔记、文章做成一本书。")
                         .font(.system(size: 14)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
-                    step(1, "装上 skill", "在电脑上下载 deskbook-skill.zip,解压得到 deskbook 文件夹。用 Claude Code 的,把它放进 ~/.claude/skills/;别的助手,按它装 skill 的办法装,或直接把文件夹里的 SKILL.md 与 standard.md 交给它。")
-                    step(2, "说一句「做成书包」", "把材料给它,说「把这份讲义做成书包」。它先列提纲等你点头,再一章一章写,每章写完自己校验,最后打包,交给你一个 .deskbook 文件。")
-                    step(3, "传到这台设备", "隔空投送过来,或存进「文件」后点上面的「从文件导入」,或在分享菜单里选「用书桌打开」。放在网上的,点「粘贴链接」。")
+                    step(1, "装上 skill", "在电脑上下载 deskbook-skill.zip，解压得到 deskbook 文件夹。用 Claude Code 的，把它放进 ~/.claude/skills/；别的助手，按它装 skill 的办法装，或直接把文件夹里的 SKILL.md 与 standard.md 交给它。")
+                    step(2, "说一句「做成书包」", "把材料给它，说「把这份讲义做成书包」。它先列提纲等你点头，再一章一章写，每章写完自己校验，最后打包，交给你一个 .deskbook 文件。")
+                    step(3, "传到这台设备", "隔空投送过来，或存进「文件」后点上面的「从文件导入」，或在分享菜单里选「用书桌打开」。放在网上的，点「粘贴链接」。")
                     Divider().overlay(Ink.line)
                     ShareLink(item: DeskStandard.guide) { linkRow("把这份指引发到电脑上", "hexa.gavin.pub/apps · 带 skill 与工具的下载", icon: "laptopcomputer", chevron: "square.and.arrow.up") }
                         .buttonStyle(.plain)
                 }
                 section("自己动手做") {
-                    step(1, "照标准写", "写 book.json 与每章的文件,照着示例书包改最快。")
-                    step(2, "校验、打包", "node deskbook.mjs validate 目录 —— 指出哪个文件、哪一块不合;通过后 node deskbook.mjs pack 目录 打成 .deskbook。")
-                    step(3, "传到这台设备", "同上:隔空投送、「文件」、分享菜单,或一条 https 链接。")
+                    step(1, "照标准写", "写 book.json 与每章的文件，照着示例书包改最快。")
+                    step(2, "校验、打包", "node deskbook.mjs validate 目录 —— 指出哪个文件、哪一块不合；通过后 node deskbook.mjs pack 目录 打成 .deskbook。")
+                    step(3, "传到这台设备", "同上：隔空投送、「文件」、分享菜单，或一条 https 链接。")
                 }
                 section("标准与工具") {
                     Link(destination: DeskStandard.base) { linkRow("书包格式标准 v\(DeskStandard.version)", "全文、结构定义、红线与声明", icon: "doc.text") }
                     Divider().overlay(Ink.line)
-                    Link(destination: DeskStandard.tool) { linkRow("校验器 deskbook.mjs", "单文件,Node 18+,无依赖", icon: "checkmark.shield") }
+                    Link(destination: DeskStandard.tool) { linkRow("校验器 deskbook.mjs", "单文件，Node 18+，无依赖", icon: "checkmark.shield") }
                     Divider().overlay(Ink.line)
-                    Link(destination: DeskStandard.skill) { linkRow("做书用的 skill", "deskbook-skill.zip,交给 AI 助手照标准起草", icon: "wand.and.stars") }
+                    Link(destination: DeskStandard.skill) { linkRow("做书用的 skill", "deskbook-skill.zip，交给 AI 助手照标准起草", icon: "wand.and.stars") }
                 }
                 section("示例书包") {
-                    Text("点一本直接导入看看(四本加起来不到 0.5 MB)。").font(.system(size: 13)).foregroundStyle(Ink.soft)
+                    Text("点一本直接导入看看（四本加起来不到 0.5 MB）。").font(.system(size: 13)).foregroundStyle(Ink.soft)
                     ForEach(DeskStandard.samples, id: \.file) { s in
                         Button { ImportCenter.shared.fetch(DeskStandard.sample(s.file)) } label: { linkRow(s.title, s.kind, icon: "shippingbox", chevron: "arrow.down.circle") }
                             .buttonStyle(.plain)
@@ -382,8 +382,8 @@ struct CustomImportScreen: View {
                     }
                 }
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("导入的书只存在这台设备上,不上传。", systemImage: "lock.iphone").font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
-                    Text("书桌读书包格式 v\(DeskStandard.version)。遇到更新版本的书包,会提示升级 App。").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                    Label("导入的书只存在这台设备上，不上传。", systemImage: "lock.iphone").font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
+                    Text("书桌读书包格式 v\(DeskStandard.version)。遇到更新版本的书包，会提示升级 App。").font(.system(size: 12)).foregroundStyle(Ink.faint)
                 }
             }
             .frame(maxWidth: 560, alignment: .leading)

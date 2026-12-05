@@ -177,7 +177,7 @@ private struct OutlineBody: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(showAll ? "收起,只看前 \(Self.preview) \(book.unit)" : "展开全部 \(kids.count) \(book.unit)")
+                        .accessibilityLabel(showAll ? "收起，只看前 \(Self.preview) \(book.unit)" : "展开全部 \(kids.count) \(book.unit)")
                     }
                 }
                 .padding(.horizontal, 14)
@@ -343,7 +343,7 @@ private struct OutlineBody: View {
         .buttonStyle(.plain)
         .contextMenu { cardMenu(n) }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(childSpoken(n, sec: sec, current: isCur, prefix: gua.map { _ in no.map { "第\(Numerals.chinese($0))卦," } ?? "" } ?? ""))
+        .accessibilityLabel(childSpoken(n, sec: sec, current: isCur, prefix: gua.map { _ in no.map { "第\(Numerals.chinese($0))卦，" } ?? "" } ?? ""))
         .accessibilityAddTraits(.isButton)
         .modifier(CardAction(card: n.card, show: showCard))
     }
@@ -411,7 +411,7 @@ private struct OutlineBody: View {
                 ForEach(Array(pages.enumerated()), id: \.offset) { i, r in
                     let label = MatrixPaging.label(rows.map(\.title), r)
                     chip(label, on: i == page) { withAnimation(.easeOut(duration: 0.2)) { matrixPage = i } }
-                        .accessibilityLabel("第 \(i + 1) 屏,\(label)")
+                        .accessibilityLabel("第 \(i + 1) 屏，\(label)")
                 }
             }
         }
@@ -456,7 +456,7 @@ private struct OutlineBody: View {
                 .frame(width: m.cellW, height: m.cellH)
                 .overlay { Text("—").font(.system(size: 15)).foregroundStyle(Ink.faint.opacity(0.7)) }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(r.title) · \(c.title):空")
+                .accessibilityLabel("\(r.title) · \(c.title)：空")
         }
     }
 
@@ -706,7 +706,7 @@ private struct RingA11y: ViewModifier {
     let openGloss: (() -> Void)?
     let showCard: (String) -> Void
     func body(content: Content) -> some View {
-        let label = "第 \(i + 1) 环,\(n.title)" + ((n.note).map { "。" + $0 } ?? "") + (lit ? "。读到这里" : "")
+        let label = "第 \(i + 1) 环，\(n.title)" + ((n.note).map { "。" + $0 } ?? "") + (lit ? "。读到这里" : "")
         let base = content
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(label)

@@ -48,9 +48,9 @@ enum API {
         catch let e as URLError where e.code == .networkConnectionLost {
             // 复用的长连接被对端关了(本机后端常见):换条连接重发一次
             do { (data, resp) = try await session.data(for: req) }
-            catch { throw Failure(status: 0, message: "连不上服务器,检查一下网络") }
+            catch { throw Failure(status: 0, message: "连不上服务器，检查一下网络") }
         }
-        catch { lastNetError = (error as? URLError).map { "URLError \($0.code.rawValue)" } ?? "\(error)"; throw Failure(status: 0, message: "连不上服务器,检查一下网络") }
+        catch { lastNetError = (error as? URLError).map { "URLError \($0.code.rawValue)" } ?? "\(error)"; throw Failure(status: 0, message: "连不上服务器，检查一下网络") }
         let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
         let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
         guard (200..<300).contains(status) else {
@@ -60,16 +60,16 @@ enum API {
     }
 
     private static func humanize(_ s: String?, status: Int) -> String {
-        guard let s, !s.isEmpty else { return status >= 500 ? "服务暂时不可用,稍后再试" : "请求没成功(\(status))" }
+        guard let s, !s.isEmpty else { return status >= 500 ? "服务暂时不可用，稍后再试" : "请求没成功（\(status)）" }
         // 有中文的直接用
         if s.unicodeScalars.contains(where: { (0x4E00...0x9FFF).contains($0.value) }) { return s }
         switch s {
-        case "login required": return "登录已失效,请重新登录"
-        case "service unavailable": return "服务暂时不可用,稍后再试"
-        case "request body too large": return "内容太大,传不上去"
+        case "login required": return "登录已失效，请重新登录"
+        case "service unavailable": return "服务暂时不可用，稍后再试"
+        case "request body too large": return "内容太大，传不上去"
         case "invalid JSON body": return "请求格式不对"
-        case "invalid verifier", "invalid code_challenge": return "登录校验没通过,请重试"
-        default: return status >= 500 ? "服务暂时不可用,稍后再试" : "请求没成功:\(s)"
+        case "invalid verifier", "invalid code_challenge": return "登录校验没通过，请重试"
+        default: return status >= 500 ? "服务暂时不可用，稍后再试" : "请求没成功：\(s)"
         }
     }
 

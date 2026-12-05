@@ -279,7 +279,7 @@ struct PillarChartPage: View {
                             .background(accent.opacity(0.1), in: Capsule())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("看这张卡:" + name)
+                        .accessibilityLabel("看这张卡：" + name)
                     }
                 }
             }
@@ -328,7 +328,7 @@ struct PillarChartPage: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("大运,原书所列\u{FF1A}" + pc.dayun.map { $0.ganzhi + FW.comma + $0.shishen }.joined(separator: FW.semi))
+        .accessibilityLabel("大运，原书所列\u{FF1A}" + pc.dayun.map { $0.ganzhi + FW.comma + $0.shishen }.joined(separator: FW.semi))
     }
 
     // MARK: 书里的话
@@ -370,7 +370,7 @@ struct PillarChartPage: View {
                 .background(accent.opacity(0.1), in: Capsule())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("去那里:" + line)
+            .accessibilityLabel("去那里：" + line)
         }
     }
 
@@ -397,7 +397,7 @@ struct PillarChartPage: View {
                 .background(accent.opacity(0.1), in: Capsule())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("去那里:" + (qi == 0 ? "四柱所在的一段" : "接着的评语"))
+            .accessibilityLabel("去那里：" + (qi == 0 ? "四柱所在的一段" : "接着的评语"))
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)

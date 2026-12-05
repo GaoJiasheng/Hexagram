@@ -101,7 +101,7 @@ struct MedNoteLine: View {
         .background(Ink.card, in: RoundedRectangle(cornerRadius: 10))
         .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ink.line, lineWidth: 1))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("注意," + MedNoteLine.text)
+        .accessibilityLabel("注意，" + MedNoteLine.text)
     }
     static let text = "非医疗建议\u{FF1A}这里只列出处与原文\u{FF0C}不述功效、用法、用量\u{3002}"
 }
@@ -268,7 +268,7 @@ struct StudyBrowser: View {
                             .lineLimit(1)
                             .frame(minHeight: 44).contentShape(Rectangle())      // 点按区够 44 高(读屏审计要求);上下的留白相应收掉
                     }
-                    .accessibilityLabel("返回:" + backTitle)
+                    .accessibilityLabel("返回：" + backTitle)
                     Spacer()
                 }
                 .padding(.horizontal, 20).padding(.top, 5).padding(.bottom, -11)
@@ -515,7 +515,7 @@ struct StudyCardPage: View {
                                     .background(accent.opacity(0.08), in: Capsule())
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel("相关的卡:" + (study.card(k)?.name ?? k))
+                                .accessibilityLabel("相关的卡：" + (study.card(k)?.name ?? k))
                             }
                         }
                     }
@@ -680,7 +680,7 @@ struct StudySetPage: View {
                     .background(accent.opacity(0.1), in: Capsule())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("看说明:" + (card?.name ?? ""))
+                .accessibilityLabel("看说明：" + (card?.name ?? ""))
             }
         }
     }
@@ -711,7 +711,7 @@ struct StudySetPage: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("第 \(i + 1) 首," + title + "," + String(first.prefix(40)))
+        .accessibilityLabel("第 \(i + 1) 首，" + title + "," + String(first.prefix(40)))
         .accessibilityHint("跳到这一首")
         .accessibilityAddTraits(.isButton)
     }
@@ -997,7 +997,7 @@ struct StudyIndexPage: View {
                     Button { openCard(card) } label: {
                         Image(systemName: "info.circle").font(.system(size: 17)).foregroundStyle(accent).frame(width: 36, height: 36)
                     }
-                    .accessibilityLabel("看说明:" + it.title)
+                    .accessibilityLabel("看说明：" + it.title)
                 }
             }
             // 一条下挂几组汇读(四科「德行」四个人):逐个列出,点了进那一组
@@ -1007,7 +1007,7 @@ struct StudyIndexPage: View {
                         if let s = study.set(k) {
                             Button { openSet(k) } label: { SetChip(name: s.name, count: s.items.count, accent: accent) }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel("\(s.name),\(s.items.count) 处")
+                                .accessibilityLabel("\(s.name)，\(s.items.count) 处")
                         }
                     }
                 }
@@ -1119,7 +1119,7 @@ struct StudySetsEntry: View {
                         .contentShape(RoundedRectangle(cornerRadius: 10))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("\(ix.title),\(ix.items.count) 条")
+                    .accessibilityLabel("\(ix.title)，\(ix.items.count) 条")
                 }
                 ForEach(kinds, id: \.self) { kind in
                     let all = ordered(s, kind).filter { !(StudyKind.catalog.contains(kind) && listed.contains($0.key)) }
@@ -1131,7 +1131,7 @@ struct StudySetsEntry: View {
                             ForEach(open1 ? all : Array(all.prefix(Self.fold)), id: \.key) { e in
                                 Button { open(.set(e.key)) } label: { SetChip(name: e.set.name, count: e.set.items.count, accent: accent) }
                                     .buttonStyle(.plain)
-                                    .accessibilityLabel("\(e.set.name),\(e.set.items.count) 处")
+                                    .accessibilityLabel("\(e.set.name)，\(e.set.items.count) 处")
                             }
                             if !open1 {
                                 Button { withAnimation(.easeOut(duration: 0.2)) { _ = expanded.insert(kind) } } label: {

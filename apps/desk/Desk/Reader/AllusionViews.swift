@@ -162,7 +162,7 @@ struct AllusionCardPage: View {
         }
         .padding(.top, 10).padding(.bottom, 2)
         .accessibilityElement(children: local ? .ignore : .contain)
-        .accessibilityLabel("\(title),\(count) 处")
+        .accessibilityLabel("\(title)，\(count) 处")
         .accessibilityAddTraits(.isHeader)
     }
 
@@ -242,7 +242,7 @@ struct AddBookButton: View {
         }
         .buttonStyle(.plain)
         .disabled(busy)
-        .accessibilityLabel(busy ? "正在添《\(book.title)》" : failed ? "《\(book.title)》没下下来,重试" : "把《\(book.title)》添到书桌")
+        .accessibilityLabel(busy ? "正在添《\(book.title)》" : failed ? "《\(book.title)》没下下来，重试" : "把《\(book.title)》添到书桌")
     }
 }
 
@@ -296,7 +296,7 @@ struct AllusionListPage: View {
                         .background(Ink.paper)
                         .overlay(alignment: .bottom) { Rectangle().fill(Ink.line).frame(height: 0.5) }
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(sec.title),\(sec.ids.count) 条")
+                        .accessibilityLabel("\(sec.title)，\(sec.ids.count) 条")
                         .accessibilityAddTraits(.isHeader)
                     }
                 }
@@ -396,7 +396,7 @@ struct AllusionShelfRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("典故,这本书用到 \(count) 个")
+        .accessibilityLabel("典故，这本书用到 \(count) 个")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("典故")
     }

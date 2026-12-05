@@ -132,7 +132,7 @@ struct QuizScreen: View {
             Spacer()
             if item != nil {
                 Text("第 \(index + 1) / \(round.count) 题").font(Fonts.num(13.5, weight: .semibold)).foregroundStyle(Ink.soft)
-                    .accessibilityLabel("第 \(index + 1) 题,这一轮共 \(round.count) 题")
+                    .accessibilityLabel("第 \(index + 1) 题，这一轮共 \(round.count) 题")
             }
         }
         .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 6)

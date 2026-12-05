@@ -35,7 +35,7 @@ struct MindMapCard: View {
                 HStack(spacing: 10) {
                     Button(action: walk) { pill("走读", icon: "figure.walk", filled: true) }
                         .buttonStyle(.plain)
-                        .accessibilityHint("从书名起,一个节点一个节点走一遍")
+                        .accessibilityHint("从书名起，一个节点一个节点走一遍")
                     Button(action: open) { pill("自己看", icon: "arrow.up.left.and.arrow.down.right", filled: false) }
                         .buttonStyle(.plain)
                     Spacer(minLength: 0)
@@ -51,7 +51,7 @@ struct MindMapCard: View {
         .contentShape(RoundedRectangle(cornerRadius: 18))
         .onTapGesture(perform: open)
         .accessibilityElement(children: walk == nil ? .ignore : .contain)
-        .accessibilityLabel("思想脑图,\(tree.branches) 条主线,\(tree.count) 个节点")
+        .accessibilityLabel("思想脑图，\(tree.branches) 条主线，\(tree.count) 个节点")
         .accessibilityAddTraits(walk == nil ? .isButton : [])
         .accessibilityAction(named: "全屏打开", open)
     }

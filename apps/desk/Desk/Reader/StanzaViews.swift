@@ -163,7 +163,7 @@ struct StudyStanzaPage: View {
         .frame(maxWidth: columns ? nil : .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Self.spoken(s))
-        .accessibilityHint("回正文,落到这一章")
+        .accessibilityHint("回正文，落到这一章")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { jump(StudyPack.Loc(ch: ch, seg: s.segs.lowerBound)) }
     }

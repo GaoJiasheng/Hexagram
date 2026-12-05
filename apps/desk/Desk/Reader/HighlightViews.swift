@@ -179,7 +179,7 @@ struct HighlightsSheet: View {
                 }
                 if all.isEmpty {
                     Section {
-                        Text("在正文里长按选字,选「划线」或「批注」。").font(.system(size: 15)).foregroundStyle(Ink.soft)
+                        Text("在正文里长按选字，选「划线」或「批注」。").font(.system(size: 15)).foregroundStyle(Ink.soft)
                     }
                 } else if shown.isEmpty {
                     Section { Text("没有符合条件的记录").font(.system(size: 15)).foregroundStyle(Ink.soft) }

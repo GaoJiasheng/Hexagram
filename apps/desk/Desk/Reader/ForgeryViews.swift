@@ -70,7 +70,7 @@ struct LocExcerpt: View {
                     .background(accent.opacity(0.1), in: Capsule())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("去那里:" + place)
+                .accessibilityLabel("去那里：" + place)
             }
         }
         .padding(12)
@@ -224,7 +224,7 @@ struct StudyFlawPage: View {
                             .background(Color.inkWarn.opacity(0.09), in: Capsule())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("手法:" + (c.name ?? tk))
+                        .accessibilityLabel("手法：" + (c.name ?? tk))
                         .padding(.top, 2)
                     }
                 }

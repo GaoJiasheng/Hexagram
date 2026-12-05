@@ -239,7 +239,7 @@ struct DeskHome: View {
             .contentShape(RoundedRectangle(cornerRadius: 22))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("本周目标,已学 \(Fmt.dur(done)),目标 \(Fmt.dur(goal)),打开统计")
+        .accessibilityLabel("本周目标，已学 \(Fmt.dur(done))，目标 \(Fmt.dur(goal))，打开统计")
     }
 
     private func weekFact(_ v: String, _ label: String) -> some View {
@@ -410,7 +410,7 @@ struct DeskHome: View {
             .padding(14).background(Ink.card, in: RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(t),\(n) 本")
+        .accessibilityLabel("\(t)，\(n) 本")
     }
 
     private var emptyDesk: some View {
@@ -511,7 +511,7 @@ struct PackMissingView: View {
         VStack(spacing: 18) {
             Image(systemName: "book.closed").font(.system(size: 34, weight: .light)).foregroundStyle(Ink.faint).accessibilityHidden(true)
             Text("《\(book.title)》的内容没取到").font(Fonts.song(20, bold: true)).foregroundStyle(Ink.text)
-            Text(library.failed.contains(book.id) ? "下载没成功。检查一下网络,再试一次。" : "这本书的内容包不在这台设备上,需要重新下载。")
+            Text(library.failed.contains(book.id) ? "下载没成功。检查一下网络，再试一次。" : "这本书的内容包不在这台设备上，需要重新下载。")
                 .font(.system(size: 15)).foregroundStyle(Ink.soft).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             Button { Task { await library.add(book) } } label: {
                 HStack(spacing: 8) {
@@ -533,7 +533,7 @@ struct PackMissingView: View {
 struct OfflineCard: View {
     let message: String
     var busy = false
-    var note: String? = "已经放上书桌的书,没网也照样能读。"
+    var note: String? = "已经放上书桌的书，没网也照样能读。"
     let retry: () -> Void
     var body: some View {
         HStack(alignment: .top, spacing: 14) {

@@ -45,7 +45,7 @@ extension MindCanvasView {
             e.accessibilityLabel = (n.full ?? n.label).replacingOccurrences(of: "**", with: "")
             var v: [String] = []
             if id == 0 { v.append("全书的中心") }
-            if !n.children.isEmpty && id != 0 { v.append(open.contains(id) ? "已展开" : "已收起,\(n.children.count) 项") }
+            if !n.children.isEmpty && id != 0 { v.append(open.contains(id) ? "已展开" : "已收起，\(n.children.count) 项") }
             if look.learned { v.append("学过") }
             if look.reading { v.append("正在读") }
             if look.match { v.append("命中") }

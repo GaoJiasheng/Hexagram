@@ -576,7 +576,7 @@ struct GuaGlyph: View {
         Image(uiImage: Hexagram.image(binary: binary, size: CGSize(width: width, height: h), color: .black).withRenderingMode(.alwaysTemplate))
             .resizable().frame(width: width, height: h)
             .accessibilityLabel(n == 1 ? (binary == "1" ? "阳爻" : "阴爻")
-                                : "卦画,自下而上:" + binary.map { $0 == "1" ? "阳" : "阴" }.joined(separator: " "))
+                                : "卦画，自下而上：" + binary.map { $0 == "1" ? "阳" : "阴" }.joined(separator: " "))
     }
 }
 

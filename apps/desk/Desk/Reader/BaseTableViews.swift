@@ -25,7 +25,7 @@ struct BaseTableWarn: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Ink.card, in: RoundedRectangle(cornerRadius: 10))
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ink.line, lineWidth: 1))
-            .accessibilityLabel(text.hasPrefix("\u{26A0}") ? "注意," + text.dropFirst().trimmingCharacters(in: .whitespaces) : text)
+            .accessibilityLabel(text.hasPrefix("\u{26A0}") ? "注意，" + text.dropFirst().trimmingCharacters(in: .whitespaces) : text)
     }
 }
 
@@ -263,7 +263,7 @@ struct BaseTableGrid: View {
                 .frame(width: w, height: rowH)
                 .overlay { Text("—").font(.system(size: 14)).foregroundStyle(Ink.faint.opacity(0.7)) }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(r.title) · \(c.title):无")
+                .accessibilityLabel("\(r.title) · \(c.title)：无")
         }
     }
 }
@@ -316,7 +316,7 @@ struct BaseTableCellPage: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("概念:" + cc.name)
+                        .accessibilityLabel("概念：" + cc.name)
                         .accessibilityHint("看这张卡")
                         .accessibilityAddTraits(.isButton)
                     }
@@ -361,7 +361,7 @@ struct BaseTableCellPage: View {
         }
         .padding(.top, 10).padding(.bottom, 2)
         .accessibilityElement(children: local ? .ignore : .contain)
-        .accessibilityLabel("\(title),\(count) 处")
+        .accessibilityLabel("\(title)，\(count) 处")
         .accessibilityAddTraits(.isHeader)
     }
 

@@ -32,7 +32,7 @@ struct CatalogSheet: View {
                             ProgressView()
                             Text("正在取书目…").font(.system(size: 14)).foregroundStyle(Ink.soft)
                         } else {
-                            OfflineCard(message: library.loadError ?? "书目取不到", busy: false, note: library.shelf.isEmpty ? nil : "已经放上书桌的书,没网也照样能读。") { Task { await library.refresh() } }
+                            OfflineCard(message: library.loadError ?? "书目取不到", busy: false, note: library.shelf.isEmpty ? nil : "已经放上书桌的书，没网也照样能读。") { Task { await library.refresh() } }
                         }
                     }
                     .padding(24)
@@ -116,10 +116,10 @@ struct CatalogSheet: View {
                 if og.count == 1 {
                     Section {
                         ForEach(off) { officialRow($0) }
-                    } header: { bigHeader("典籍", off.count, sub: "观象的研读底本,所有人都有") }
+                    } header: { bigHeader("典籍", off.count, sub: "观象的研读底本，所有人都有") }
                     .id("official")
                 } else if !og.isEmpty {
-                    Section { anchor("official", "观象的研读底本,所有人都有。按门类分栏,点栏头收放。") } header: { bigHeader("典籍", off.count, sub: nil) }
+                    Section { anchor("official", "观象的研读底本，所有人都有。按门类分栏，点栏头收放。") } header: { bigHeader("典籍", off.count, sub: nil) }
                     ForEach(og, id: \.0) { cat, books in
                         Section {
                             if isOpen("o|" + cat) { ForEach(books) { officialRow($0) } }
@@ -128,7 +128,7 @@ struct CatalogSheet: View {
                 }
                 let sg = shelfGroups
                 if !sg.isEmpty {
-                    Section { anchor("shelf", "只有你的管理员账号看得到。按门类分栏,点栏头收放。") } header: { bigHeader("书房", sg.reduce(0) { $0 + $1.1.count }, sub: nil) }
+                    Section { anchor("shelf", "只有你的管理员账号看得到。按门类分栏，点栏头收放。") } header: { bigHeader("书房", sg.reduce(0) { $0 + $1.1.count }, sub: nil) }
                     ForEach(sg, id: \.0) { cat, items in
                         Section {
                             if isOpen("s|" + cat) { ForEach(items) { shelfRow($0) } }
@@ -137,7 +137,7 @@ struct CatalogSheet: View {
                 }
                 let mg = mineGroups
                 if !mg.isEmpty {
-                    Section { anchor("imported", "只存在这台设备上,不上传。") } header: { bigHeader("我的导入", mg.reduce(0) { $0 + $1.1.count }, sub: nil) }
+                    Section { anchor("imported", "只存在这台设备上，不上传。") } header: { bigHeader("我的导入", mg.reduce(0) { $0 + $1.1.count }, sub: nil) }
                     ForEach(mg, id: \.0) { cat, books in
                         Section {
                             if isOpen("m|" + cat) { ForEach(books) { mineRow($0) } }
@@ -203,7 +203,7 @@ struct CatalogSheet: View {
         .buttonStyle(.plain)
         .textCase(nil)
         .disabled(!q.isEmpty)
-        .accessibilityLabel("\(cat),\(n) 本," + (onDesk > 0 ? "\(onDesk) 本在书桌上," : "") + (isOpen(key) ? "已展开" : "已收起"))
+        .accessibilityLabel("\(cat)，\(n) 本，" + (onDesk > 0 ? "\(onDesk) 本在书桌上，" : "") + (isOpen(key) ? "已展开" : "已收起"))
     }
 
     // MARK: 行
@@ -290,11 +290,11 @@ struct CatalogSheet: View {
                     ProgressView(value: p).progressViewStyle(.circular).tint(accent)
                     if p > 0 { Text("\(Int(p * 100))").font(Fonts.num(9, weight: .bold)).foregroundStyle(Ink.soft) }
                 }
-                .accessibilityLabel("正在下载,\(Int(p * 100))%")
+                .accessibilityLabel("正在下载，\(Int(p * 100))%")
             } else if let local, shelf.updateAvailable(it.id) {
                 VStack(alignment: .trailing, spacing: 3) {
                     Button("更新") { shelf.download(it) }.buttonStyle(.borderedProminent).tint(accent).controlSize(.small)
-                    Text("有第 \(it.revision) 版(本机第 \(local.revision ?? 0) 版)").font(.system(size: 10.5)).foregroundStyle(Ink.faint)
+                    Text("有第 \(it.revision) 版（本机第 \(local.revision ?? 0) 版）").font(.system(size: 10.5)).foregroundStyle(Ink.faint)
                 }
             } else if local != nil, library.shelf.contains(it.id) {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(accent).font(.system(size: 22)).accessibilityLabel("已在书桌上")

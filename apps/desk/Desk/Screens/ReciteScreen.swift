@@ -291,7 +291,7 @@ struct ReciteEntry: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("背诵," + rows.map { "\($0.0),会了 \($0.1.known) 条,共 \($0.1.total) 条" }.joined(separator: ";"))
+                .accessibilityLabel("背诵，" + rows.map { "\($0.0)，会了 \($0.1.known) 条，共 \($0.1.total) 条" }.joined(separator: ";"))
                 .accessibilityAddTraits(.isButton)
             }
         }
@@ -313,7 +313,7 @@ struct ReciteEntry: View {
             ForEach(Array(rows.enumerated()), id: \.offset) { i, r in
                 Rectangle().fill(Ink.line).frame(height: 0.5)
                 row(title: r.0, sub: "会了 \(r.1.known) / \(r.1.total)", icon: nil, value: r.1.total > 0 ? Double(r.1.known) / Double(r.1.total) : 0) { open(i) }
-                    .accessibilityLabel("背诵 · \(r.0),会了 \(r.1.known) 条,共 \(r.1.total) 条")
+                    .accessibilityLabel("背诵 · \(r.0)，会了 \(r.1.known) 条，共 \(r.1.total) 条")
             }
             Text("自测").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)
                 .padding(.top, rows.isEmpty ? 4 : 16).padding(.bottom, 6)
@@ -468,7 +468,7 @@ struct ReciteScreen: View {
                         .padding(.horizontal, 12).frame(height: 38)
                         .foregroundStyle(Ink.text).background(.ultraThinMaterial, in: Capsule())
                 }
-                .accessibilityLabel("遮法:\(mode.label)")
+                .accessibilityLabel("遮法：\(mode.label)")
                 .accessibilityHint("可换成\(mode == .first ? ReciteMode.prev.label : ReciteMode.first.label)")
             }
         }
@@ -499,7 +499,7 @@ struct ReciteScreen: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(g.title),会了 \(p.known) 条,共 \(p.total) 条")
+                    .accessibilityLabel("\(g.title)，会了 \(p.known) 条，共 \(p.total) 条")
                     .accessibilityAddTraits(.isButton)
                 }
                 Text("记录只存在这台设备上。").font(.system(size: 12)).foregroundStyle(Ink.faint).padding(.top, 4)
@@ -549,7 +549,7 @@ struct ReciteScreen: View {
                                     .lineSpacing(5).fixedSize(horizontal: false, vertical: true)
                             }
                             .accessibilityElement(children: .combine)
-                            .accessibilityLabel("译文:" + t)
+                            .accessibilityLabel("译文：" + t)
                         }
                     }
                     .padding(.vertical, 8)
@@ -605,7 +605,7 @@ struct ReciteScreen: View {
     private func spoken(_ cl: [String]) -> String {
         cl.enumerated().map { i, s in
             if i < revealed { return s }
-            if mode == .first, let f = s.first(where: { !ReciteDeck.isMark($0) }) { return "\(f)……,已遮住" }
+            if mode == .first, let f = s.first(where: { !ReciteDeck.isMark($0) }) { return "\(f)……，已遮住" }
             return "已遮住"
         }.joined(separator: " ")
     }
@@ -626,7 +626,7 @@ struct ReciteScreen: View {
                 // 整篇一条:这一屏显完了,接着背下一屏
                 if pg < c.pages.count - 1 {
                     Button { turn(to: pg + 1) } label: { chip("下一屏", icon: "chevron.right") }
-                        .accessibilityLabel("下一屏,第 \(pg + 2) 屏,共 \(c.pages.count) 屏")
+                        .accessibilityLabel("下一屏，第 \(pg + 2) 屏，共 \(c.pages.count) 屏")
                 }
             } else {
                 Button { revealNext(count, card: c) } label: { chip("显出下一句", icon: "eye") }
@@ -694,7 +694,7 @@ struct ReciteScreen: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("再来一遍")
-            .accessibilityHint("这一条放到这一轮后面再背;也可以左滑")
+            .accessibilityHint("这一条放到这一轮后面再背；也可以左滑")
             Button { answer(known: true) } label: {
                 Label("会了", systemImage: "checkmark").font(Fonts.song(17, bold: true))
                     .frame(maxWidth: .infinity).padding(.vertical, 14)
@@ -703,7 +703,7 @@ struct ReciteScreen: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("会了")
-            .accessibilityHint("记下这一条,换下一条;也可以右滑")
+            .accessibilityHint("记下这一条，换下一条；也可以右滑")
         }
     }
 
@@ -717,7 +717,7 @@ struct ReciteScreen: View {
             Image(systemName: "checkmark.seal").font(.system(size: 40, weight: .light)).foregroundStyle(theme.accentColor).accessibilityHidden(true)
             Text(cards.isEmpty ? "这一组没有能背的条目" : "这一轮过完了").font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text)
             if !cards.isEmpty {
-                Text("「\(g.title)」会了 \(p.known) 条,共 \(p.total) 条").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                Text("「\(g.title)」会了 \(p.known) 条，共 \(p.total) 条").font(.system(size: 14)).foregroundStyle(Ink.soft)
                 Button { begin() } label: {
                     Text("再过一遍").font(Fonts.song(17, bold: true)).padding(.horizontal, 28).padding(.vertical, 12)
                         .foregroundStyle(.white).background(theme.accentColor, in: Capsule())

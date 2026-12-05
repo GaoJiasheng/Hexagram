@@ -232,6 +232,6 @@ struct TextSizeMenu<Label: View>: View {
             }
             .pickerStyle(.inline)
         } label: { label() }
-        .accessibilityLabel("字号:\(TextSize.of(raw).label)")
+        .accessibilityLabel("字号：\(TextSize.of(raw).label)")
     }
 }

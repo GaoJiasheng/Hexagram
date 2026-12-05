@@ -215,7 +215,7 @@ enum QuizMaker {
                                   choices: ch.choices, answer: ch.answer, source: e.full, at: e.at))
         }
         var why: String?
-        if single > 0 { why = "「\(g.title)」里 \(single) 条只有一句,切不出上下句,不出题" }
+        if single > 0 { why = "「\(g.title)」里 \(single) 条只有一句，切不出上下句，不出题" }
         if items.isEmpty { why = "「\(g.title)」里凑不出四个互不相同的下文" }
         return Bank(items: items, why: why)
     }
@@ -295,7 +295,7 @@ enum QuizMaker {
                                       choices: chs.choices, answer: chs.answer, source: o, at: StudyPack.Loc(ch: ch, seg: seg), cap: who))
             }
         }
-        return Bank(items: items, why: items.isEmpty ? "没有只有一人开口的段" : dropped > 0 ? "\(dropped) 段遮不干净,不出题" : nil)
+        return Bank(items: items, why: items.isEmpty ? "没有只有一人开口的段" : dropped > 0 ? "\(dropped) 段遮不干净，不出题" : nil)
     }
 
     // MARK: 列举接答
@@ -326,7 +326,7 @@ enum QuizMaker {
                                       list: es, source: "", at: StudyPack.Loc(ch: first.at.ch, seg: first.at.seg)))
             } }
         }
-        return Bank(items: items, why: items.isEmpty ? "没有 3–12 项的列举" : skipped > 0 ? "\(skipped) 组列举不在 3–12 项之间,不出题" : nil)
+        return Bank(items: items, why: items.isEmpty ? "没有 3–12 项的列举" : skipped > 0 ? "\(skipped) 组列举不在 3–12 项之间，不出题" : nil)
     }
 
     // MARK: 成语出处

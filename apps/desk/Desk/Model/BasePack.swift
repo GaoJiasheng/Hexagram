@@ -568,8 +568,8 @@ enum ConceptCalc {
     /// 一条 calc 的核对结果:nil = 过;否则是给人看的原因(单测逐条报)。
     static func verify(_ src: String) -> String? {
         guard let p = parse(src) else { return "读不懂" }
-        guard let got = evaluate(p) else { return "引擎算不出(\(p.fn))" }
-        return p.expect.contains(got) ? nil : "引擎算出「\(got)」,卡上写的是「\(p.expect.joined(separator: "|"))」"
+        guard let got = evaluate(p) else { return "引擎算不出（\(p.fn)）" }
+        return p.expect.contains(got) ? nil : "引擎算出「\(got)」，卡上写的是「\(p.expect.joined(separator: "|"))」"
     }
 
     /// 能显示的一行;算不出、对不上的 nil。

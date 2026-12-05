@@ -89,7 +89,7 @@ extension TextPageController {
                 e.accessibilityLabel = say
                 e.accessibilityTraits = .staticText
                 e.makeActions = { [weak self] in
-                    chips.map { c in UIAccessibilityCustomAction(name: "概念:" + c.name) { [weak self] _ in self?.onCard?(c.key); return true } }
+                    chips.map { c in UIAccessibilityCustomAction(name: "概念：" + c.name) { [weak self] _ in self?.onCard?(c.key); return true } }
                     + [UIAccessibilityCustomAction(name: "下一页") { [weak self] _ in self?.onTurn?(true) ?? false },
                        UIAccessibilityCustomAction(name: "上一页") { [weak self] _ in self?.onTurn?(false) ?? false }]
                 }
@@ -124,7 +124,7 @@ extension TextPageController {
                 return
             }
             let frame = pendingStart.map { NSRange(location: $0, length: NSMaxRange(r) - $0) } ?? r
-            let label = (pendingText + [isTrans ? "译文,\(text)" : text]).joined(separator: "。")
+            let label = (pendingText + [isTrans ? "译文，\(text)" : text]).joined(separator: "。")
             // 正文段里的爻题也带说明卡;篇首那段说明(不属于任何段)不另给动作,动作在章题上
             // 章题下骨架那两行(论点 + 这一篇怎么走)不属于任何段,也给动作
             let entryHere = cardHere.flatMap(StudyEntry.init) != nil
@@ -178,43 +178,43 @@ extension TextPageController {
             for k in pillarKeys {
                 guard case .pillar(let i)? = StudyEntry(k) else { continue }
                 let raw = study?.pillars[safe: i]?.raw ?? ""
-                out.append(UIAccessibilityCustomAction(name: pillarKeys.count > 1 && !raw.isEmpty ? "命例盘:" + raw : "命例盘") { [weak self] _ in self?.onCard?(k); return true })
+                out.append(UIAccessibilityCustomAction(name: pillarKeys.count > 1 && !raw.isEmpty ? "命例盘：" + raw : "命例盘") { [weak self] _ in self?.onCard?(k); return true })
             }
             tv.textStorage.enumerateAttributes(in: scan) { attrs, r, _ in
                 if let k = attrs[.deskNote] as? String, !seenNotes.contains(k), let n = layout.note(atCharacter: r.location + tv.offset) {
                     seenNotes.insert(k)
-                    out.append(UIAccessibilityCustomAction(name: "注:\(n.k)") { [weak self] _ in self?.onNote?(n, Int(k.split(separator: ":").first ?? "")); return true })
+                    out.append(UIAccessibilityCustomAction(name: "注：\(n.k)") { [weak self] _ in self?.onNote?(n, Int(k.split(separator: ":").first ?? "")); return true })
                 }
                 // 破绽(伪书):「破绽:引文对不上」
                 if let v = attrs[.deskFlaw] as? String {
                     for f in v.split(separator: ",").compactMap({ Int($0) }) where !seenX.contains("flaw:\(f)") {
                         seenX.insert("flaw:\(f)")
                         guard let fl = study?.flaws[safe: f] else { continue }
-                        out.append(UIAccessibilityCustomAction(name: "破绽:" + fl.kindName) { [weak self] _ in self?.onCard?(StudyEntry.flaw(f).raw); return true })
+                        out.append(UIAccessibilityCustomAction(name: "破绽：" + fl.kindName) { [weak self] _ in self?.onCard?(StudyEntry.flaw(f).raw); return true })
                     }
                 }
                 if let v = attrs[.deskXref] as? String {
                     for x in v.split(separator: ",").map(String.init) where !seenX.contains(x) {
                         seenX.insert(x)
                         guard let name = xrefName?(x) else { continue }
-                        out.append(UIAccessibilityCustomAction(name: "又见:\(name)") { [weak self] _ in self?.onXref?([x]); return true })
+                        out.append(UIAccessibilityCustomAction(name: "又见：\(name)") { [weak self] _ in self?.onXref?([x]); return true })
                     }
                 }
                 // 引书:有同一处跨书互指的「引《诗》:看出处」,没有的不给动作
                 if let v = attrs[.deskCite] as? String, let c = layout.cite(atCharacter: r.location + tv.offset), let t = c.token, !seenX.contains("cite:" + v) {
                     seenX.insert("cite:" + v)
                     let name = study?.speaker(c.who)?.name ?? c.who
-                    out.append(UIAccessibilityCustomAction(name: "引《\(name)》:看出处") { [weak self] _ in self?.onCite?(t); return true })
+                    out.append(UIAccessibilityCustomAction(name: "引《\(name)》：看出处") { [weak self] _ in self?.onCite?(t); return true })
                 }
                 // 说话人:有汇读的「某某的话:汇读」,只有人物卡的「某某:人物卡」(同 P7 入口的命名)
                 if let w = attrs[.deskSpeaker] as? String, !seenWho.contains(w), let sp = study?.speaker(w) {
                     seenWho.insert(w)
-                    out.append(UIAccessibilityCustomAction(name: sp.set != nil ? "\(sp.name)的话:汇读" : "\(sp.name):人物卡") { [weak self] _ in self?.onSpeaker?(w); return true })
+                    out.append(UIAccessibilityCustomAction(name: sp.set != nil ? "\(sp.name)的话：汇读" : "\(sp.name)：人物卡") { [weak self] _ in self?.onSpeaker?(w); return true })
                 }
                 if let id = attrs[.deskHL] as? String, !seenHL.contains(id) {
                     seenHL.insert(id)
                     let t = (tv.textStorage.string as NSString).substring(with: r)
-                    out.append(UIAccessibilityCustomAction(name: "看划线:\(t.prefix(12))") { [weak self] _ in self?.onHighlight?(id); return true })
+                    out.append(UIAccessibilityCustomAction(name: "看划线：\(t.prefix(12))") { [weak self] _ in self?.onHighlight?(id); return true })
                 }
             }
         }

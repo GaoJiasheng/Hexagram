@@ -149,20 +149,20 @@ final class AccountStore {
             let s = ASWebAuthenticationSession(url: start, callbackURLScheme: "guanxiangdesk") { url, err in
                 if let url { cont.resume(returning: url); return }
                 if let e = err as? ASWebAuthenticationSessionError, e.code == .canceledLogin { cont.resume(throwing: API.Failure(status: -1, message: "")); return }
-                cont.resume(throwing: API.Failure(status: 0, message: "Google 登录没打开,稍后再试"))
+                cont.resume(throwing: API.Failure(status: 0, message: "Google 登录没打开，稍后再试"))
             }
             s.presentationContextProvider = anchor
             s.prefersEphemeralWebBrowserSession = true
             webSession = s
-            if !s.start() { cont.resume(throwing: API.Failure(status: 0, message: "Google 登录没打开,稍后再试")) }
+            if !s.start() { cont.resume(throwing: API.Failure(status: 0, message: "Google 登录没打开，稍后再试")) }
         }
         webSession = nil
         let q = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []
         if let err = q.first(where: { $0.name == "error" })?.value {
             if err == "cancelled" { throw API.Failure(status: -1, message: "") }
-            throw API.Failure(status: 400, message: err == "unavailable" ? "登录服务暂时不可用,稍后再试" : "Google 登录没成功,请重试")
+            throw API.Failure(status: 400, message: err == "unavailable" ? "登录服务暂时不可用，稍后再试" : "Google 登录没成功，请重试")
         }
-        guard let code = q.first(where: { $0.name == "code" })?.value else { throw API.Failure(status: 400, message: "Google 登录没成功,请重试") }
+        guard let code = q.first(where: { $0.name == "code" })?.value else { throw API.Failure(status: 400, message: "Google 登录没成功，请重试") }
         let r = try await API.call("POST", "auth/native/exchange", body: ["code": code, "verifier": verifier])
         try finish(r)
     }
@@ -185,7 +185,7 @@ final class AccountStore {
     // MARK: 内部
 
     private func need() throws -> String {
-        guard let t = token else { throw API.Failure(status: 401, message: "登录已失效,请重新登录") }
+        guard let t = token else { throw API.Failure(status: 401, message: "登录已失效，请重新登录") }
         return t
     }
 

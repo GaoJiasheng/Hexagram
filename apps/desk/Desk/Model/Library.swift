@@ -77,7 +77,7 @@ final class Library {
             loadError = nil
             staleFor.removeAll()      // 顶着用的旧包:书目刚取到,下次要包时再试一次补下新包
         } catch {
-            if manifest == nil { loadError = "书目取不到。检查一下网络,或者稍后再试。" }
+            if manifest == nil { loadError = "书目取不到。检查一下网络，或者稍后再试。" }
         }
     }
 

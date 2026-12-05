@@ -60,10 +60,10 @@ struct NoteConceptPage: View {
                 if concept != nil || !allusions.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         if let (id, name) = concept {
-                            entry("概念", name, hint: "看这个词本身:前置、书里怎么判、书证") { open(id) }
+                            entry("概念", name, hint: "看这个词本身：前置、书里怎么判、书证") { open(id) }
                         }
                         ForEach(allusions, id: \.0) { a in
-                            entry("典故", a.1, hint: "看这个典故:出处、原话或故事、还有哪里用到它") { openAllusion(a.0) }
+                            entry("典故", a.1, hint: "看这个典故：出处、原话或故事、还有哪里用到它") { openAllusion(a.0) }
                         }
                     }
                 }
@@ -93,7 +93,7 @@ struct NoteConceptPage: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(kind == "概念" ? "概念:" + name : kind + "\u{FF0C}" + name)
+        .accessibilityLabel(kind == "概念" ? "概念：" + name : kind + "\u{FF0C}" + name)
         .accessibilityHint(hint)
         .accessibilityAddTraits(.isButton)
     }
@@ -446,7 +446,7 @@ struct ConceptListPage: View {
                         .background(Ink.paper)
                         .overlay(alignment: .bottom) { Rectangle().fill(Ink.line).frame(height: 0.5) }
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(g.0),\(g.1.count) 张")
+                        .accessibilityLabel("\(g.0)，\(g.1.count) 张")
                         .accessibilityAddTraits(.isHeader)
                     }
                 }
@@ -632,7 +632,7 @@ struct BaseShelfSection: View {
             // 机算小表(规格 §6.7):一张一行
             ForEach(base.tables) { t in
                 row(t.title, sub: t.summary, icon: "tablecells") { open(.table(t.key)) }
-                    .accessibilityIdentifier("表:" + t.title)
+                    .accessibilityIdentifier("表：" + t.title)
             }
             if let quiz {
                 row("考一考", sub: "题目由规则现算\u{FF0C}只考规则", icon: "checklist", action: quiz)

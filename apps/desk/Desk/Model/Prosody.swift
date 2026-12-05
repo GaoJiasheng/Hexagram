@@ -76,7 +76,7 @@ struct StudyProsody: Decodable, Hashable {
         }
         /// 念法 / 说明。
         var word: String {
-            switch self { case .ping: return "平"; case .ze: return "仄"; case .ru: return "仄(入声)"; case .duo: return "两读"; case .none: return "韵书未收" }
+            switch self { case .ping: return "平"; case .ze: return "仄"; case .ru: return "仄（入声）"; case .duo: return "两读"; case .none: return "韵书未收" }
         }
         /// 排版里 .deskTone 的值。
         var code: String {

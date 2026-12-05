@@ -402,7 +402,7 @@ struct PagedReader: UIViewControllerRepresentable {
             guard let to = forward ? m.after(r) : m.before(r) else { return false }
             m.landed(on: to)
             let n = m.pageCount(to.ch)
-            let say = m.isEndPage(to) ? "本章完" : "第 \(to.page + 1) 页,共 \(n - 1) 页"
+            let say = m.isEndPage(to) ? "本章完" : "第 \(to.page + 1) 页，共 \(n - 1) 页"
             UIAccessibility.post(notification: .pageScrolled, argument: say)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { UIAccessibility.post(notification: .layoutChanged, argument: nil) }
             return true

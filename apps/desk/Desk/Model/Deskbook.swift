@@ -64,25 +64,25 @@ enum DeskbookInstaller {
         guard let root = try? JSONDecoder().decode(JSONValue.self, from: data), case .object = root else {
             throw DeskbookError("book.json 不是合法的 JSON")
         }
-        guard str(root["format"]) == "deskbook" else { throw DeskbookError("不是书包:book.json 的 format 不是 deskbook") }
+        guard str(root["format"]) == "deskbook" else { throw DeskbookError("不是书包：book.json 的 format 不是 deskbook") }
         guard let ver = int(root["version"]), ver >= 1 else { throw DeskbookError("book.json 缺少格式版本 version") }
         if ver > DBRules.formatVersion {
-            throw DeskbookError("这本书包用的是更新的格式(第 \(ver) 版),这个版本的书桌读不了。请升级 App 再导入。")
+            throw DeskbookError("这本书包用的是更新的格式（第 \(ver) 版），这个版本的书桌读不了。请升级 App 再导入。")
         }
         guard let id = str(root["id"]), id.range(of: "^[a-z0-9][a-z0-9-]{2,63}$", options: .regularExpression) != nil else {
-            throw DeskbookError("book.json 的 id 不合规(只许小写字母、数字、-,3–64 个字符)")
+            throw DeskbookError("book.json 的 id 不合规（只许小写字母、数字、-,3–64 个字符）")
         }
         guard let rev = int(root["revision"]), rev >= 1 else { throw DeskbookError("book.json 的 revision 应为正整数") }
         guard let kind = str(root["kind"]), ["classic", "book", "collection"].contains(kind) else {
             throw DeskbookError("book.json 的 kind 应为 classic / book / collection")
         }
         guard let title = str(root["title"]) else { throw DeskbookError("book.json 缺少书名 title") }
-        guard let list = root["chapters"]?.array, !list.isEmpty else { throw DeskbookError("book.json 里没有章(chapters)") }
+        guard let list = root["chapters"]?.array, !list.isEmpty else { throw DeskbookError("book.json 里没有章（chapters）") }
         if list.count > DBRules.chapters { throw DeskbookError("章数超过 \(DBRules.chapters)") }
         var refs: [ChapterRef] = []
         for (i, c) in list.enumerated() {
             guard case .object = c else { throw DeskbookError("chapters 第 \(i + 1) 项不是对象") }
-            guard int(c["no"]) == i + 1 else { throw DeskbookError("chapters 的 no 要从 1 起连续(第 \(i + 1) 项不对)") }
+            guard int(c["no"]) == i + 1 else { throw DeskbookError("chapters 的 no 要从 1 起连续（第 \(i + 1) 项不对）") }
             guard let f = str(c["file"]), DBRules.classify(f) == .chapter, zip.entries[f] != nil else {
                 throw DeskbookError("第 \(i + 1) 章的文件「\(str(c["file"]) ?? "")」不在书包里")
             }
@@ -129,7 +129,7 @@ enum DeskbookInstaller {
         case "original": line = "原创"
         case "digest": line = ofLabel.map { "对\($0)的消化讲解" } ?? "对别人的书的消化讲解"
         case "public-domain": line = "公版原文"
-        case "licensed": line = ofLabel.map { "已获授权:\($0)" } ?? "已获授权"
+        case "licensed": line = ofLabel.map { "已获授权：\($0)" } ?? "已获授权"
         default: line = nil
         }
         if let n = str(src?["note"]) { line = (line.map { $0 + " · " } ?? "") + n }
@@ -162,7 +162,7 @@ enum DeskbookInstaller {
     /// 导入前看一眼:只读中央目录、book.json 与封面,另算指纹。
     static func inspect(_ url: URL, origin: BookOrigin = .imported) throws -> DeskbookPreview {
         let zip = try ZipReader(url: url)
-        guard zip.entries["book.json"] != nil else { throw DeskbookError("不是书包:里面没有 book.json") }
+        guard zip.entries["book.json"] != nil else { throw DeskbookError("不是书包：里面没有 book.json") }
         let (info, _, gen) = try parseBook(try zip.data("book.json"), zip: zip, origin: origin)
         let cover = info.cover.flatMap { try? zip.data($0) }
         return DeskbookPreview(book: info, fileBytes: Int(zip.fileSize), unpackedBytes: Int(zip.unpackedBytes),
@@ -199,7 +199,7 @@ enum DeskbookInstaller {
     static func unpack(_ url: URL, into dir: URL, origin: BookOrigin) throws -> (BookInfo, BookPack, articles: Int) {
         let fm = FileManager.default
         let zip = try ZipReader(url: url)
-        guard zip.entries["book.json"] != nil else { throw DeskbookError("不是书包:里面没有 book.json") }
+        guard zip.entries["book.json"] != nil else { throw DeskbookError("不是书包：里面没有 book.json") }
         let bookData = try zip.data("book.json")
         var (info, refs, _) = try parseBook(bookData, zip: zip, origin: origin)
         try fm.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -214,14 +214,14 @@ enum DeskbookInstaller {
         var chapters: [Chapter] = []
         var segTotal = 0, charTotal = 0, articles = 0
         for r in refs {
-            let where_ = "第 \(r.no) 章(\(r.file))"
+            let where_ = "第 \(r.no) 章（\(r.file)）"
             guard let d = try? Data(contentsOf: dir.appendingPathComponent(r.file)),
                   let v = try? JSONDecoder().decode(JSONValue.self, from: d), case .object = v else {
                 throw DeskbookError("\(where_)不是合法的 JSON")
             }
             var segs: [Seg] = []
             if info.kind == "classic" {
-                guard let arr = v["segs"]?.array, !arr.isEmpty else { throw DeskbookError("\(where_):典籍的章要有原文分段 segs") }
+                guard let arr = v["segs"]?.array, !arr.isEmpty else { throw DeskbookError("\(where_)：典籍的章要有原文分段 segs") }
                 for (k, s) in arr.enumerated() {
                     guard let o = s["o"]?.string, !o.isEmpty else { throw DeskbookError("\(where_)第 \(k + 1) 段没有原文 o") }
                     let notes: [Note] = (s["n"]?.array ?? []).compactMap { n in
@@ -233,7 +233,7 @@ enum DeskbookInstaller {
             }
             let a = v["article"]
             let hasArticle = BHChapter.article(no: r.no, chapterTitle: r.title, chapterSubtitle: r.subtitle, a, base: dir) != nil
-            if info.isArticleBook && !hasArticle { throw DeskbookError("\(where_):没有可读的文章(article.blocks)") }
+            if info.isArticleBook && !hasArticle { throw DeskbookError("\(where_)：没有可读的文章（article.blocks）") }
             if hasArticle { articles += 1 }
             let chars = info.kind == "classic" ? segs.reduce(0) { $0 + textChars($1.o) } : articleChars(a)
             segTotal += segs.count
@@ -407,7 +407,7 @@ final class DeskbookStore {
                 if keepPackage { try FileManager.default.copyItem(at: pkg, to: tmp.appendingPathComponent("package.deskbook")) }
                 return (r.0, r.1, r.articles, sha)
             }.value
-            if Library.shared.isOfficial(info.id) { throw DeskbookError("这本书包的 id「\(info.id)」与官方典籍重名,书桌不收。请换一个 id(自己做的书以 u- 开头)。") }
+            if Library.shared.isOfficial(info.id) { throw DeskbookError("这本书包的 id「\(info.id)」与官方典籍重名，书桌不收。请换一个 id（自己做的书以 u- 开头）。") }
             let size = (try? fm.attributesOfItem(atPath: pkg.path)[.size] as? Int) ?? info.bytes
             let rec = Installed(info: info, sha256: sha, fileBytes: size, installedAt: Date(), hasPackage: keepPackage, articles: articles)
             let enc = JSONEncoder(); enc.dateEncodingStrategy = .iso8601

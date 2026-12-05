@@ -1755,7 +1755,7 @@ extension ChapterLayout {
         ps.lineSpacing = size * 0.55
         ps.paragraphSpacing = spacing
         ps.firstLineHeadIndent = lead; ps.headIndent = lead
-        let spoken = "格律," + lines.enumerated().map { j, l in pr.spoken(l, chars: chars?[j]) }.joined(separator: "；")
+        let spoken = "格律，" + lines.enumerated().map { j, l in pr.spoken(l, chars: chars?[j]) }.joined(separator: "；")
         out.addAttributes([.paragraphStyle: ps, .deskSeg: seg, .deskProsody: spoken, .deskCard: StudyEntry.prosody(ch: ch, seg: seg).raw],
                           range: NSRange(location: 0, length: out.length))
         return out
@@ -1783,8 +1783,8 @@ extension ChapterLayout {
         ps.alignment = center ? .center : .natural
         ps.lineSpacing = size * 0.35
         ps.paragraphSpacing = style.fontSize * 1.0
-        let spoken = "格律,依" + StudyProsody.schemeName(cfg.scheme) + (cfg.tones ? "标平仄:空心圈平,实心圈仄,入声字也是实心,半实两读,虚线圈韵书未收。" : "只标韵脚。")
-            + "句末同色为同部。依韵书所记,不判合律与否。"
+        let spoken = "格律，依" + StudyProsody.schemeName(cfg.scheme) + (cfg.tones ? "标平仄：空心圈平，实心圈仄，入声字也是实心，半实两读，虚线圈韵书未收。" : "只标韵脚。")
+            + "句末同色为同部。依韵书所记，不判合律与否。"
         out.addAttributes([.paragraphStyle: ps, .deskSeg: -1, .deskProsody: spoken], range: NSRange(location: 0, length: out.length))
         return out
     }

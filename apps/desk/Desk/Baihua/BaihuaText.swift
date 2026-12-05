@@ -140,14 +140,14 @@ struct BHMarkableText: UIViewRepresentable {
             }
             for m in parent.marks {
                 guard let t = text.chars(m.start, m.end) else { continue }
-                out.append(UIAccessibilityCustomAction(name: "看划线:\(t.prefix(12))") { [weak self] _ in self?.parent.onHighlight(m.id); return true })
+                out.append(UIAccessibilityCustomAction(name: "看划线：\(t.prefix(12))") { [weak self] _ in self?.parent.onHighlight(m.id); return true })
             }
             // 正文里的链接(书包文章才有):整段成了一个元素,链接也给成动作
             let st = tv.textStorage
             st.enumerateAttribute(.link, in: NSRange(location: 0, length: st.length)) { v, r, _ in
                 guard let u = v as? URL else { return }
                 let t = (st.string as NSString).substring(with: r)
-                out.append(UIAccessibilityCustomAction(name: "打开链接:\(t.prefix(12))") { [weak self] _ in self?.parent.onLink(u); return true })
+                out.append(UIAccessibilityCustomAction(name: "打开链接：\(t.prefix(12))") { [weak self] _ in self?.parent.onLink(u); return true })
             }
             return out
         }

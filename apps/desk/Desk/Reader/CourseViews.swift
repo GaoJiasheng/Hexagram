@@ -84,7 +84,7 @@ struct CourseListPage: View {
     private func row(_ s: (lesson: Int, seen: Int, total: Int)) -> some View {
         let l = base.course[s.lesson]
         let done = s.seen == s.total
-        let spoken = "\(l.title),\(CourseText.spoken(s.total))步," + (done ? "都看过" : s.seen == 0 ? "还没看" : "看过\(CourseText.spoken(s.seen))步")
+        let spoken = "\(l.title)，\(CourseText.spoken(s.total))步，" + (done ? "都看过" : s.seen == 0 ? "还没看" : "看过\(CourseText.spoken(s.seen))步")
         return Button { open(s.lesson) } label: {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 5) {
@@ -312,7 +312,7 @@ struct CourseLessonPage: View {
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ink.line, lineWidth: 0.5))
             .opacity(seen ? 0.85 : 1)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(stepName(n)),原文,\(place)" + (seen ? ",看过" : "") + "。" + String(text.prefix(48)))
+            .accessibilityLabel("\(stepName(n))，原文，\(place)" + (seen ? ",看过" : "") + "。" + String(text.prefix(48)))
             .accessibilityHint("去那里")
             .accessibilityAddTraits(.isButton)
             .accessibilityAction(.default, go)
@@ -327,7 +327,7 @@ struct CourseLessonPage: View {
             .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ink.line, lineWidth: 0.5))
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(stepName(n)),原文,\(CrossBook.bookTitle(id)),这本书还不在书桌上")
+            .accessibilityLabel("\(stepName(n))，原文，\(CrossBook.bookTitle(id))，这本书还不在书桌上")
             .accessibilityHint("添到书桌")
             .accessibilityAddTraits(.isButton)
             .accessibilityAction(.default) { Task { await Library.shared.add(b) } }

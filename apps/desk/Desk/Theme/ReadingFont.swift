@@ -143,7 +143,7 @@ final class FontStore {
             indexError = nil
             registerCached()
         } catch {
-            if entries.isEmpty { indexError = "字体清单取不到,联网后再试。" }
+            if entries.isEmpty { indexError = "字体清单取不到，联网后再试。" }
         }
     }
 
@@ -254,7 +254,7 @@ struct ReadingSettingsPanel: View {
                     }
                     .pickerStyle(.segmented)
                     if reduceMotion && turn == PageTurn.curl.rawValue {
-                        Text("已开「减弱动态效果」,按滑动翻页。").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                        Text("已开「减弱动态效果」，按滑动翻页。").font(.system(size: 12)).foregroundStyle(Ink.faint)
                     }
                 }
             }

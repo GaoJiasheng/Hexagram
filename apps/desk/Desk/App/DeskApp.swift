@@ -85,7 +85,7 @@ private struct Root: View {
             }
             else if demo == "covers" {
                 // 默认封面样张:书名一到十个字,看题签放不放得下
-                let titles = ["易", "论语", "道德经", "宋词三百首", "唐诗三百首", "黄帝内经·素问", "战国策(选)", "古文观止七十篇", "颜氏家训与近思录", "一部十个字的很长的书名"]
+                let titles = ["易", "论语", "道德经", "宋词三百首", "唐诗三百首", "黄帝内经·素问", "战国策（选）", "古文观止七十篇", "颜氏家训与近思录", "一部十个字的很长的书名"]
                 let themes = [BookTheme(accent: "#3F6E8C", accent2: "#C7673F", paper: "#F7F5EE"), BookTheme(accent: "#7B3276", accent2: "#C7673F", paper: "#F7F5EE"),
                               BookTheme(accent: "#2E6B4F", accent2: "#B98A2E", paper: "#F7F5EE")]
                 ScrollView {
@@ -199,11 +199,11 @@ private struct Root: View {
                                                        layer: layer, seg: seg, start: a, end: a + s.count, text: s, color: color, note: note, at: Date()))
         }
         let last = c.segs.count - 1
-        make(0, seg: 0, layer: "o", 5, 5, color: 0, note: "水的三样:利、不争、处下。下一句「故几于道」就落在这里。")
+        make(0, seg: 0, layer: "o", 5, 5, color: 0, note: "水的三样：利、不争、处下。下一句「故几于道」就落在这里。")
         make(1, seg: 0, layer: "t", 0, 8, color: 3)
         make(2, seg: last, layer: "o", 0, 3, color: 1)
         make(3, seg: last, layer: "o", 12, 3, color: 2)
-        make(4, seg: last, layer: "o", 28, 4, color: 3, note: "不争,所以无过失。")
+        make(4, seg: last, layer: "o", 28, 4, color: 3, note: "不争，所以无过失。")
         // 白话深读里一条(第一段正文的前 12 个字,带批注)
         if let bh = BaihuaStore.shared.chapter(b, no), let i = bh.blocks.firstIndex(where: { if case .p = $0 { return true } else { return false } }),
            let t = bh.blocks[i].markable, let s = t.chars(4, min(16, t.count)) {

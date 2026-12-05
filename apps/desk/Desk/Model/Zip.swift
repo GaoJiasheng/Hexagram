@@ -102,7 +102,7 @@ final class ZipReader {
         let size = (try? h.seekToEnd()) ?? 0
         fileSize = size
         if size > UInt64(DBRules.totalBytes) { throw DeskbookError("书包超过 300 MB") }
-        if size < 22 { throw DeskbookError("不是书包:文件太短") }
+        if size < 22 { throw DeskbookError("不是书包：文件太短") }
         try parseDirectory()
     }
 
@@ -129,7 +129,7 @@ final class ZipReader {
             if Self.u32(tail, i) == 0x06054b50, base + UInt64(i) + 22 + UInt64(Self.u16(tail, i + 20)) == fileSize { eocd = i; break }
             i -= 1
         }
-        guard eocd >= 0 else { throw DeskbookError("不是书包:不是 zip 文件") }
+        guard eocd >= 0 else { throw DeskbookError("不是书包：不是 zip 文件") }
         if Self.u16(tail, eocd + 4) != 0 || Self.u16(tail, eocd + 6) != 0 { throw DeskbookError("不支持分卷 zip") }
         var count = UInt64(Self.u16(tail, eocd + 10))
         var cdSize = UInt64(Self.u32(tail, eocd + 12))
@@ -173,18 +173,18 @@ final class ZipReader {
                 x += 4 + sz
             }
             p = xEnd + cLen
-            if flags & 0x0001 != 0 || flags & 0x0040 != 0 { throw DeskbookError("「\(name)」是加密条目,书包不许加密") }
+            if flags & 0x0001 != 0 || flags & 0x0040 != 0 { throw DeskbookError("「\(name)」是加密条目，书包不许加密") }
             if disk != 0 { throw DeskbookError("不支持分卷 zip") }
-            if (ext >> 16) & 0xf000 == 0xa000 { throw DeskbookError("「\(name)」是符号链接,不收") }
-            if let e = DBRules.checkPath(name) { throw DeskbookError("「\(name)」路径不合规:\(e)") }
+            if (ext >> 16) & 0xf000 == 0xa000 { throw DeskbookError("「\(name)」是符号链接，不收") }
+            if let e = DBRules.checkPath(name) { throw DeskbookError("「\(name)」路径不合规：\(e)") }
             if name.hasSuffix("/") { continue }
             if entries[name] != nil { throw DeskbookError("「\(name)」在书包里出现了两次") }
             let lower = name.lowercased()
             if ["zip", "deskbook", "jar", "apk", "ipa", "epub", "docx", "xlsx", "pptx", "7z", "rar", "gz", "tgz"].contains((lower as NSString).pathExtension) {
-                throw DeskbookError("「\(name)」是压缩包,书包里不许嵌套压缩包")
+                throw DeskbookError("「\(name)」是压缩包，书包里不许嵌套压缩包")
             }
             guard let kind = DBRules.classify(name) else { ignored.append(name); continue }
-            if method != 0 && method != 8 { throw DeskbookError("「\(name)」的压缩方式不支持(只认存储与 deflate)") }
+            if method != 0 && method != 8 { throw DeskbookError("「\(name)」的压缩方式不支持（只认存储与 deflate）") }
             if usize > UInt64(DBRules.limit(kind)) { throw DeskbookError("「\(name)」解开后超过上限 \(DBRules.limit(kind) / DBRules.MB) MB") }
             if method == 0 && csize != usize { throw DeskbookError("「\(name)」存储条目的大小前后不一") }
             if off + 30 + csize > cdOff { throw DeskbookError("「\(name)」的数据越界") }
@@ -267,12 +267,12 @@ final class ZipReader {
                 case COMPRESSION_STATUS_END: done = true
                 case COMPRESSION_STATUS_OK:
                     if left == 0 && sp.pointee.src_size == 0 && got == 0 { done = true }
-                default: throw DeskbookError("「\(e.name)」解压失败(数据损坏)")
+                default: throw DeskbookError("「\(e.name)」解压失败（数据损坏）")
                 }
             }
         }
         if produced != e.usize { throw DeskbookError("「\(e.name)」解开后的大小不对") }
-        if crc.value != e.crc { throw DeskbookError("「\(e.name)」校验和不对(数据损坏)") }
+        if crc.value != e.crc { throw DeskbookError("「\(e.name)」校验和不对（数据损坏）") }
     }
 }
 

@@ -213,7 +213,7 @@ struct YaoCardPage: View {
                         ForEach(words) { r in
                             if let cid = r.concept, let cc = base.concepts[cid] {
                                 ConceptChip(name: r.title, accent: accent) { openConcept(cid) }
-                                    .accessibilityLabel(r.title + "\u{FF0C}概念卡:" + cc.name)
+                                    .accessibilityLabel(r.title + "\u{FF0C}概念卡：" + cc.name)
                             } else {
                                 Text(r.title).font(Fonts.song(15)).foregroundStyle(Ink.soft)
                                     .padding(.horizontal, 11).padding(.vertical, 7)

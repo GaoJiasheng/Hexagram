@@ -617,7 +617,7 @@ struct ReaderScreen: View {
                 translateButton
                 settingsButton
                 if let t = reciteT { float("text.quote", label: "背这一章") { model.touch(); recite = t } }
-                if hasPaths { float("line.3.horizontal.decrease", label: model.pathKey != nil ? "读法,已生效" : "读法", on: model.pathKey != nil) { model.touch(); sheet = .paths } }
+                if hasPaths { float("line.3.horizontal.decrease", label: model.pathKey != nil ? "读法，已生效" : "读法", on: model.pathKey != nil) { model.touch(); sheet = .paths } }
                 float("highlighter", label: "划线与批注") { sheet = .marks }
                 tocButton
             } else {
@@ -672,7 +672,7 @@ struct ReaderScreen: View {
         }
         .accessibilityLabel("格律")
         .accessibilityValue(model.showProsody ? "已显示平仄与韵脚" : "未显示")
-        .accessibilityHint(model.showProsody ? "收起平仄与韵脚" : "在韵文段下排出平仄与韵脚;依韵书所记,不判合律与否")
+        .accessibilityHint(model.showProsody ? "收起平仄与韵脚" : "在韵文段下排出平仄与韵脚；依韵书所记，不判合律与否")
         .accessibilityAddTraits(model.showProsody ? .isSelected : [])
     }
 
@@ -809,7 +809,7 @@ struct ReaderScreen: View {
             Image(systemName: "square.stack.3d.up").font(.system(size: 11, weight: .semibold)).foregroundStyle(theme.accentColor)
             Text("\(t.name) · \(t.index + 1) / \(t.locs.count)").font(.system(size: 12, weight: .semibold)).foregroundStyle(theme.accentColor)
                 .lineLimit(1).minimumScaleFactor(0.8)
-                .accessibilityLabel("顺着读,\(t.name),第 \(t.index + 1) 处,共 \(t.locs.count) 处")
+                .accessibilityLabel("顺着读，\(t.name)，第 \(t.index + 1) 处，共 \(t.locs.count) 处")
             Spacer(minLength: 6)
             trailButton("上一处", enabled: !first) { model.trailStep(-1) }
             trailButton("下一处", enabled: !last) { model.trailStep(1) }
@@ -840,7 +840,7 @@ struct ReaderScreen: View {
                 .padding(.vertical, 15).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("读法生效中,\(p.title)")
+            .accessibilityLabel("读法生效中，\(p.title)")
             .accessibilityHint("换一条读法或退出")
             Spacer(minLength: 6)
             Button { withAnimation(.easeOut(duration: 0.2)) { model.setPath(nil) } } label: {
@@ -849,7 +849,7 @@ struct ReaderScreen: View {
                     .padding(.vertical, 11).padding(.horizontal, 11).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("退出读法,通读全书")
+            .accessibilityLabel("退出读法，通读全书")
         }
         .transition(.opacity)
     }

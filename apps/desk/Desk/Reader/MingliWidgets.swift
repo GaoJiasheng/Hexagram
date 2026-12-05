@@ -134,7 +134,7 @@ struct CalcFold: View {
                 .frame(minHeight: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("卡上的算例,\(lines.count) 条")
+            .accessibilityLabel("卡上的算例，\(lines.count) 条")
             .accessibilityValue(open ? "已展开" : "已收起")
             if open { ConceptCalcView(lines: lines, accent: accent) }
         }

@@ -184,13 +184,13 @@ final class ShelfStore {
         tasks[it.id] = Task {
             defer { tasks[it.id] = nil; progress[it.id] = nil }
             do {
-                guard let t = AccountStore.shared.token else { throw DeskbookError("登录已失效,请重新登录") }
+                guard let t = AccountStore.shared.token else { throw DeskbookError("登录已失效，请重新登录") }
                 let dl = RangeDownloader(url: u, token: t, file: part, etag: it.sha256.map { "\"\($0)\"" })
                 try await dl.run { p in Task { @MainActor in if self.progress[it.id] != nil { self.progress[it.id] = p } } }
                 let sha = try await Task.detached { try DeskbookInstaller.sha256(part) }.value
                 if let want = it.sha256, want.lowercased() != sha {
                     try? FileManager.default.removeItem(at: part)
-                    throw DeskbookError("下载下来的书包校验没通过,已删掉。请重试。")
+                    throw DeskbookError("下载下来的书包校验没通过，已删掉。请重试。")
                 }
                 let info = try await DeskbookStore.shared.install(part, origin: .shelf, sha256: sha, keepPackage: false)
                 try? FileManager.default.removeItem(at: part)
@@ -263,10 +263,10 @@ final class RangeDownloader: NSObject, URLSessionDataDelegate, @unchecked Sendab
             finish(nil)
             return
         case 401, 404:
-            failure = DeskbookError(r?.statusCode == 401 ? "登录已失效,请重新登录" : "书房里已经没有这本书了")
+            failure = DeskbookError(r?.statusCode == 401 ? "登录已失效，请重新登录" : "书房里已经没有这本书了")
             completionHandler(.cancel); finish(failure); return
         default:
-            failure = DeskbookError("下载没成功(\(r?.statusCode ?? 0))")
+            failure = DeskbookError("下载没成功（\(r?.statusCode ?? 0)）")
             completionHandler(.cancel); finish(failure); return
         }
         handle = try? FileHandle(forWritingTo: file)
@@ -280,7 +280,7 @@ final class RangeDownloader: NSObject, URLSessionDataDelegate, @unchecked Sendab
     }
 
     func urlSession(_ s: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
-        do { try handle?.write(contentsOf: data) } catch { failure = DeskbookError("写不进本机存储(空间不够?)"); dataTask.cancel(); return }
+        do { try handle?.write(contentsOf: data) } catch { failure = DeskbookError("写不进本机存储（空间不够？）"); dataTask.cancel(); return }
         have += Int64(data.count)
         if total > 0 { onProgress?(min(1, Double(have) / Double(total))) }
         if have > Int64(DBRules.totalBytes) { failure = DeskbookError("书包超过 300 MB"); dataTask.cancel() }
@@ -290,7 +290,7 @@ final class RangeDownloader: NSObject, URLSessionDataDelegate, @unchecked Sendab
         try? handle?.close(); handle = nil
         if let failure { finish(failure); return }
         if let e = error as? URLError, e.code == .cancelled { finish(CancellationError()); return }
-        if error != nil { finish(DeskbookError("网络断了,下次接着下")); return }
+        if error != nil { finish(DeskbookError("网络断了，下次接着下")); return }
         finish(nil)
     }
 

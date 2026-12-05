@@ -157,7 +157,7 @@ struct TOCSheet: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("按篇找:\(ix.title),\(ix.items.count) 条")
+                .accessibilityLabel("按篇找：\(ix.title)，\(ix.items.count) 条")
                 .accessibilityAddTraits(.isButton)
             }
             if let p = model.plan {
@@ -339,7 +339,7 @@ struct TOCSheet: View {
     }
 
     private func accessibility(_ c: Chapter, title: String, _ m: Marks, current: Bool) -> String {
-        var s = c.kind == "text" ? title : "第\(Numerals.chinese(c.no))\(book.unit),\(title)"
+        var s = c.kind == "text" ? title : "第\(Numerals.chinese(c.no))\(book.unit)，\(title)"
         if current { s += ",正在读" }
         if m.sec >= Stats.learnedSec { s += ",学过" }
         if m.hl > 0 { s += ",\(m.hl) 条划线" }
@@ -384,7 +384,7 @@ struct TOCSheet: View {
         }
         .buttonStyle(.plain)
         .id(c.no)
-        .accessibilityLabel("第\(Numerals.chinese(c.no))卦,\(g.fullName)" + (current ? ",正在读" : "") + (learned ? ",学过" : "") + (m.hl > 0 ? ",有划线" : "") + (off ? ",不在读法上" : ""))
+        .accessibilityLabel("第\(Numerals.chinese(c.no))卦，\(g.fullName)" + (current ? ",正在读" : "") + (learned ? ",学过" : "") + (m.hl > 0 ? ",有划线" : "") + (off ? ",不在读法上" : ""))
     }
 
     // MARK: 数据

@@ -54,7 +54,7 @@ struct AboutScreen: View {
         let i = Bundle.main.infoDictionary ?? [:]
         let v = i["CFBundleShortVersionString"] as? String ?? "—"
         let b = i["CFBundleVersion"] as? String ?? "—"
-        return "版本 \(v)(\(b))"
+        return "版本 \(v)（\(b)）"
     }
 
     var body: some View {
@@ -65,33 +65,33 @@ struct AboutScreen: View {
                     Text(version).font(Fonts.num(13, weight: .medium)).foregroundStyle(Ink.soft)
                 }
                 section {
-                    Text("内容来自观象 hexa.gavin.pub:原文取通行本,逐段译注、详注与白话深读都出自观象的研读底本。")
+                    Text("内容来自观象 hexa.gavin.pub：原文取通行本，逐段译注、详注与白话深读都出自观象的研读底本。")
                         .font(.system(size: 15)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                     Link(destination: Self.siteURL) { row("观象网站", "hexa.gavin.pub", icon: "globe") }
                 }
                 section {
-                    Link(destination: Self.privacyURL) { row("隐私政策", "不追踪;登录后才同步", icon: "hand.raised") }
+                    Link(destination: Self.privacyURL) { row("隐私政策", "不追踪；登录后才同步", icon: "hand.raised") }
                     Divider().overlay(Ink.line)
                     Link(destination: URL(string: "mailto:\(Self.contact)")!) { row("联系我们", Self.contact, icon: "envelope") }
                 }
                 section {
                     Text("账号").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
                     if let u = account.user {
-                        Button { askDelete = true } label: { row("注销账号", "删除账号与云端记录,不可恢复", icon: "person.crop.circle.badge.xmark", tint: Ink.cinnabar) }
+                        Button { askDelete = true } label: { row("注销账号", "删除账号与云端记录，不可恢复", icon: "person.crop.circle.badge.xmark", tint: Ink.cinnabar) }
                             .buttonStyle(.plain)
                             .sheet(isPresented: $askDelete) { DeleteAccountSheet(user: u) }
                     } else {
-                        Text("登录后,可以在「我的账号」底部或这里注销账号。不登录时,所有记录只存在这台设备上,删掉 App 即全部清除。")
+                        Text("登录后，可以在「我的账号」底部或这里注销账号。不登录时，所有记录只存在这台设备上，删掉 App 即全部清除。")
                             .font(.system(size: 14)).foregroundStyle(Ink.soft).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 section {
                     Text("字体").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
-                    Text("正文与标题用思源宋体(Noto Serif SC),依 SIL Open Font License 1.1 随 App 分发(按本 App 用到的字做了子集)。")
+                    Text("正文与标题用思源宋体（Noto Serif SC），依 SIL Open Font License 1.1 随 App 分发（按本 App 用到的字做了子集）。")
                         .font(.system(size: 14)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
-                    Text("思源宋体里没有的两百来个生僻字(多在扩展 B 区以后,如《庄子》的「𩐈」)取自字咪(Jigmo,CC0 1.0 公有领域),只取用到的字,随 App 分发。")
+                    Text("思源宋体里没有的两百来个生僻字（多在扩展 B 区以后，如《庄子》的「𩐈」）取自字咪（Jigmo,CC0 1.0 公有领域），只取用到的字，随 App 分发。")
                         .font(.system(size: 14)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
-                    Text("「阅读设置」里另可选:黑体用系统自带的苹方;楷体、仿宋、手写三款按需下载(只在选用时下载,不随 App 安装),都依 SIL Open Font License 1.1 分发,按本 App 用到的字做了子集并依许可改名。")
+                    Text("「阅读设置」里另可选：黑体用系统自带的苹方；楷体、仿宋、手写三款按需下载（只在选用时下载，不随 App 安装），都依 SIL Open Font License 1.1 分发，按本 App 用到的字做了子集并依许可改名。")
                         .font(.system(size: 14)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                     ForEach(Self.extraFonts, id: \.name) { f in
                         Link(destination: f.url) { row("\(f.label) · \(f.name)", f.credit, icon: "textformat") }

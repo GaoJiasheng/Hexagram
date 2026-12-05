@@ -215,7 +215,7 @@ struct ArticleTOCSheet: View {
                         .listRowBackground(Color.clear)
                         .id("c0")
                     } header: {
-                        TOCHeader(title: "总纲", note: "全书这一层,不是哪一\(book.unit)")
+                        TOCHeader(title: "总纲", note: "全书这一层，不是哪一\(book.unit)")
                     }
                 } else if q.isEmpty, let openMap, let t = MindMapStore.tree(book) {
                     Section {
@@ -498,14 +498,14 @@ struct BookHomeScreen: View {
                 try? await Task.sleep(nanoseconds: 900_000_000); studyRoute = r
             }
             #endif
-            .confirmationDialog("从这台设备上删掉《\(book.title)》?", isPresented: $askRemove, titleVisibility: .visible) {
-                Button("删掉书,留着阅读记录") { DeskbookStore.shared.remove(book.id, records: false); dismiss() }
+            .confirmationDialog("从这台设备上删掉《\(book.title)》？", isPresented: $askRemove, titleVisibility: .visible) {
+                Button("删掉书，留着阅读记录") { DeskbookStore.shared.remove(book.id, records: false); dismiss() }
                 Button("连阅读记录一起删", role: .destructive) { DeskbookStore.shared.remove(book.id, records: true); dismiss() }
                 Button("取消", role: .cancel) {}
             } message: {
                 Text(book.origin == .shelf
-                     ? "书的文件从这台设备上删掉,书房里那份不动,随时可以再加。阅读记录(进度、时长、划线与批注)可以留着,再加回来时接上。"
-                     : "书的文件从这台设备上删掉,要再读得重新导入。阅读记录(进度、时长、划线与批注)可以留着,再导入同一本时接上;连记录一起删的,划线会同时从账号里删掉。")
+                     ? "书的文件从这台设备上删掉，书房里那份不动，随时可以再加。阅读记录（进度、时长、划线与批注）可以留着，再加回来时接上。"
+                     : "书的文件从这台设备上删掉，要再读得重新导入。阅读记录（进度、时长、划线与批注）可以留着，再导入同一本时接上；连记录一起删的，划线会同时从账号里删掉。")
             }
         }
     }
@@ -648,7 +648,7 @@ struct BookHomeScreen: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.vertical, 2)
-                .accessibilityLabel("一句话:\(book.brief)")
+                .accessibilityLabel("一句话：\(book.brief)")
             }
             if let o = pack.overview { overviewCard(o) }
             if let tree {
@@ -683,7 +683,7 @@ struct BookHomeScreen: View {
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("读法:" + steps.map { $0.0 + ($0.1 ? ",已读" : "") }.joined(separator: ",然后"))
+        .accessibilityLabel("读法：" + steps.map { $0.0 + ($0.1 ? ",已读" : "") }.joined(separator: ",然后"))
     }
 
     /// 全书总览一张卡:题名、一句话、分钟、读到哪了。
@@ -809,7 +809,7 @@ struct BookHomeScreen: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("学过 \(Stats.shared.learnedCount(book.id)) \(book.unit),共 \(pack.chapters.count) \(book.unit)")
+        .accessibilityLabel("学过 \(Stats.shared.learnedCount(book.id)) \(book.unit)，共 \(pack.chapters.count) \(book.unit)")
     }
 
     /// 这本书的账:划线与批注(点开看全部)、用时、学完。
@@ -885,9 +885,9 @@ struct BookHomeScreen: View {
         VStack(alignment: .leading, spacing: 6) {
             let chars = book.chars
             Text("\(book.chapters) \(book.unit) · \(chars >= 10000 ? Fmt.charsText(chars) : "\(chars) 字")" + (rec.map { " · \(ByteCountFormatter.string(fromByteCount: Int64($0.fileBytes), countStyle: .file))" } ?? ""))
-            if let s = book.sourceLine { Text("来源:\(s)") }
+            if let s = book.sourceLine { Text("来源：\(s)") }
             if let r = book.revision { Text("第 \(r) 版" + (rec.map { " · \(Fmt.ymd($0.installedAt))加入" } ?? "")) }
-            if book.origin == .imported { Label("自己导入:只存在这台设备上,不上传", systemImage: "lock.iphone").labelStyle(.titleAndIcon) }
+            if book.origin == .imported { Label("自己导入：只存在这台设备上，不上传", systemImage: "lock.iphone").labelStyle(.titleAndIcon) }
         }
         .font(.system(size: 12.5)).foregroundStyle(Ink.faint)
     }
@@ -915,7 +915,7 @@ struct BookHomeScreen: View {
                 .contentShape(RoundedRectangle(cornerRadius: 14))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("全部篇目,\(pack.chapters.count) \(book.unit),已收起")
+            .accessibilityLabel("全部篇目，\(pack.chapters.count) \(book.unit)，已收起")
             .accessibilityHint("展开目录")
         }
     }
@@ -949,10 +949,10 @@ struct BookHomeScreen: View {
     private var actions: some View {
         VStack(spacing: 0) {
             if DeskbookStore.shared.packageURL(book.id) != nil {
-                actionRow("分享书包", "原样的 .deskbook,别人导进自己的书桌", icon: "square.and.arrow.up") { Share.package(book) }
+                actionRow("分享书包", "原样的 .deskbook，别人导进自己的书桌", icon: "square.and.arrow.up") { Share.package(book) }
                 Divider().overlay(Ink.line)
             }
-            actionRow("导出划线与批注", "Markdown,原文、译文、文章三层都在", icon: "doc.plaintext") { Share.markdown(book) }
+            actionRow("导出划线与批注", "Markdown，原文、译文、文章三层都在", icon: "doc.plaintext") { Share.markdown(book) }
             Divider().overlay(Ink.line)
             actionRow("从这台设备上删掉", book.origin == .shelf ? "书房里那份不动" : "要再读得重新导入", icon: "trash", tint: Ink.cinnabar) { askRemove = true }
         }

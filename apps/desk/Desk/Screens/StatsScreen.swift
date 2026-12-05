@@ -55,7 +55,7 @@ struct StatsScreen: View {
     /// 调试:本进程内存与本机下过几本书(量统计的内存开销用;DESK_PACKS_ALL=1 时照改之前的做法把每本书整本读进内存)。
     private var memoryNote: some View {
         let downloaded = library.allBooks.filter { PackSummaries.shared.of($0) != nil }.count
-        return Text("调试 · 内存 \(MemoryFootprint.bytes() / 1_048_576) MB · 本机内容包 \(downloaded) 本" + (ProcessInfo.processInfo.environment["DESK_PACKS_ALL"] == "1" ? " · 整本全读(改之前的做法)" : " · 只读摘要"))
+        return Text("调试 · 内存 \(MemoryFootprint.bytes() / 1_048_576) MB · 本机内容包 \(downloaded) 本" + (ProcessInfo.processInfo.environment["DESK_PACKS_ALL"] == "1" ? " · 整本全读（改之前的做法）" : " · 只读摘要"))
             .font(.system(size: 12, design: .monospaced)).foregroundStyle(Ink.faint)
     }
     #endif
@@ -94,7 +94,7 @@ struct StatsScreen: View {
                 Image(systemName: "leaf").font(.system(size: 26, weight: .medium)).foregroundStyle(Ink.cinnabar.opacity(0.7))
                 VStack(alignment: .leading, spacing: 4) {
                     Text(emptyTitle).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
-                    Text("翻开一章,读满 3 分钟就算学过;这里的数字会跟着长。").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                    Text("翻开一章，读满 3 分钟就算学过；这里的数字会跟着长。").font(.system(size: 14)).foregroundStyle(Ink.soft)
                 }
                 Spacer(minLength: 0)
             }
@@ -298,7 +298,7 @@ struct StatsScreen: View {
                 Image(systemName: "book.pages").font(.system(size: 36, weight: .regular)).foregroundStyle(Ink.cinnabar)
             }
             Text("这里会记下你读过的每一章").font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text)
-            Text("读了多久、多少字、划了几处、哪几天翻过书,一年下来铺成一张图。从书桌上挑一本,读满 3 分钟,这一章就算学过。")
+            Text("读了多久、多少字、划了几处、哪几天翻过书，一年下来铺成一张图。从书桌上挑一本，读满 3 分钟，这一章就算学过。")
                 .font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
         }
         .padding(24)
@@ -386,9 +386,9 @@ struct HeatMap: View {
         }
         // 旁白:整张图一个元素;上下轻扫在有学习记录的日子之间挪,读出那一天的时长(代替点格子)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("这一年的学习热力图,共 \(stats.totalDays) 天有学习记录")
-        .accessibilityValue(picked.flatMap { p in Stats.date(p).map { "\(Fmt.md($0)),\(stats.perDay[p].map { $0.sec > 0 ? Fmt.dur($0.sec) : "没有读" } ?? "没有读")" } } ?? "")
-        .accessibilityHint("上下轻扫,逐日查看有学习记录的日子")
+        .accessibilityLabel("这一年的学习热力图，共 \(stats.totalDays) 天有学习记录")
+        .accessibilityValue(picked.flatMap { p in Stats.date(p).map { "\(Fmt.md($0))，\(stats.perDay[p].map { $0.sec > 0 ? Fmt.dur($0.sec) : "没有读" } ?? "没有读")" } } ?? "")
+        .accessibilityHint("上下轻扫，逐日查看有学习记录的日子")
         .accessibilityAdjustableAction { dir in
             let from = Stats.dayString(start)
             let days = stats.perDay.filter { $0.key >= from && $0.value.sec > 0 }.map(\.key).sorted()
@@ -460,7 +460,7 @@ struct GoalSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 24) {
-                Text("按时长算,周一到周日累计。不设每日目标,也不提醒。")
+                Text("按时长算，周一到周日累计。不设每日目标，也不提醒。")
                     .font(.system(size: 14)).foregroundStyle(Ink.soft).multilineTextAlignment(.center)
                 HStack(spacing: 22) {
                     step("minus", enabled: m > 30) { m = max(30, m - 30) }

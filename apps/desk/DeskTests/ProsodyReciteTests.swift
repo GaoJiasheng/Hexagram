@@ -54,7 +54,7 @@ final class ProsodyReciteTests: XCTestCase {
         XCTAssertEqual(ls[1].color, 0, "色号只认 0–6")
         XCTAssertEqual(ls[2].marks, [.ping, .none])
         XCTAssertEqual(StudyProsody.Tone.ru.glyph, "●", "入声仍画实心")
-        XCTAssertEqual(StudyProsody.Tone.ru.word, "仄(入声)")
+        XCTAssertEqual(StudyProsody.Tone.ru.word, "仄（入声）")
         XCTAssertEqual(StudyProsody.Tone.duo.glyph, "◐")
     }
 
@@ -102,7 +102,7 @@ final class ProsodyReciteTests: XCTestCase {
         let pr = try JSONDecoder().decode(StudyProsody.self, from: Data(#"{"parts":{"ps:上平九佳":"九佳"},"chapters":{}}"#.utf8))
         let s = try XCTUnwrap(p.segs["1"])
         let cs = try XCTUnwrap(StudyProsody.pair(s.lines, text: s.o))
-        XCTAssertEqual(pr.spoken(s.lines[1], chars: cs[1]), "嫁仄 与两读 黔平 娄平 百仄(入声) 事仄 乖平,「乖」押九佳")
+        XCTAssertEqual(pr.spoken(s.lines[1], chars: cs[1]), "嫁仄 与两读 黔平 娄平 百仄（入声） 事仄 乖平,「乖」押九佳")
         XCTAssertEqual(pr.spoken(s.lines[0], chars: cs[0]).hasSuffix("「女」不与别句同部"), true)
     }
 
@@ -123,7 +123,7 @@ final class ProsodyReciteTests: XCTestCase {
         XCTAssertEqual(rhymes, 1, "出句不与别句同部,不出签")
         XCTAssertEqual(b.attribute(.deskSeg, at: 0, effectiveRange: nil) as? Int, 1)
         XCTAssertEqual(b.attribute(.deskCard, at: 0, effectiveRange: nil) as? String, "@prosody:5:1")
-        XCTAssertTrue((b.attribute(.deskProsody, at: 0, effectiveRange: nil) as? String)?.hasPrefix("格律,") == true)
+        XCTAssertTrue((b.attribute(.deskProsody, at: 0, effectiveRange: nil) as? String)?.hasPrefix("格律，") == true)
         XCTAssertNil(b.attribute(.deskLayer, at: 0, effectiveRange: nil), "格律行不进正文层")
         XCTAssertEqual(StudyEntry("@prosody:5:1")?.raw, "@prosody:5:1")
     }
