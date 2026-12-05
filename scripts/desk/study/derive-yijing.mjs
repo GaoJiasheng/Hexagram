@@ -285,9 +285,9 @@ const outline = {
   title: '六十四卦与十翼',
   note: '上下经之分与「十翼」之名是后世的称法',
   nodes: [
-    { title: '上经', note: '乾至离,三十卦', from: 1, to: 30, children: gua(1, 30) },
-    { title: '下经', note: '咸至未济,三十四卦', from: 31, to: 64, children: gua(31, 64) },
-    { title: '十翼', note: '彖、象、文言散在各卦之下;这里只列单独成篇的五种', from: 65, to: 99,
+    { title: '上经', note: '乾至离，三十卦', from: 1, to: 30, children: gua(1, 30) },
+    { title: '下经', note: '咸至未济，三十四卦', from: 31, to: 64, children: gua(31, 64) },
+    { title: '十翼', note: '彖、象、文言散在各卦之下；这里只列单独成篇的五种', from: 65, to: 99,
       children: shiyi.map(([title, from, to, note, card]) => ({ title, from, to, note, card })) },
   ],
 }

@@ -124,7 +124,7 @@ function extrasF(id, book, notes) {
     const g = groupIndex({ key: 'poets', title: '诗人', note: '按入选首数排', kind: 'poet', prefix: 'poet', groups: new Map([...groups].sort((a, b) => b[1].length - a[1].length)) })
     Object.assign(x.sets, g.sets)
     const setOf = Object.fromEntries(Object.entries(g.sets).map(([k, s]) => [s.name, k]))
-    x.indexes.push({ key: 'poems', title: '诗目', note: '三百二十首,按体裁', items: poems.map((p) => ({ title: cut(p.title, 40), at: { ch: p.ch, seg: p.from }, ...(setOf[poetOf.get(`${p.ch}|${p.from}`)] ? { tags: [setOf[poetOf.get(`${p.ch}|${p.from}`)]] } : {}) })) })
+    x.indexes.push({ key: 'poems', title: '诗目', note: '三百二十首，按体裁', items: poems.map((p) => ({ title: cut(p.title, 40), at: { ch: p.ch, seg: p.from }, ...(setOf[poetOf.get(`${p.ch}|${p.from}`)] ? { tags: [setOf[poetOf.get(`${p.ch}|${p.from}`)]] } : {}) })) })
     if (g.index) x.indexes.push(g.index)
     const n = (ch) => poems.filter((p) => p.ch === ch).length
     const node = (c) => ({ title: c.title, note: `${n(c.no)} 首`, from: c.no, to: c.no })
@@ -145,7 +145,7 @@ function extrasF(id, book, notes) {
       if (id === 'yuanqu') for (const [i, s] of c.segs.entries()) { const m = /^【([^】]+)】/.exec(s.o || ''); if (m) { push(modes, m[1], { at: { ch: c.no, seg: i, k: m[0] }, note: cut(t, 40) }); break } }
     }
     const byN = (m) => new Map([...m].sort((a, b) => b[1].length - a[1].length))
-    const f = groupIndex({ key: id === 'yuanqu' ? 'qupai' : 'cipai', title: id === 'yuanqu' ? '曲牌' : '词牌', note: '题目里机取,按首数排', kind: 'form', prefix: 'form', groups: byN(forms) })
+    const f = groupIndex({ key: id === 'yuanqu' ? 'qupai' : 'cipai', title: id === 'yuanqu' ? '曲牌' : '词牌', note: '题目里机取，按首数排', kind: 'form', prefix: 'form', groups: byN(forms) })
     Object.assign(x.sets, f.sets); if (f.index) x.indexes.push(f.index)
     if (id === 'songci300') { const p = groupIndex({ key: 'poets', title: '词人', note: '题目括注里机取', kind: 'poet', prefix: 'poet', groups: byN(poets) }); Object.assign(x.sets, p.sets); if (p.index) x.indexes.push(p.index) }
     if (id === 'yuanqu') {
@@ -197,7 +197,7 @@ function extrasG(id, book, notes) {
       const use = (uses.get(n) || []).map((u) => ({ at: { ...u, k: n } })).sort(byAt)
       groups.set(n, [...def, ...use].slice(0, 60))
     }
-    const g = groupIndex({ key: 'formulas', title: '方名', note: '按方首见先后;只列出处与原文', kind: 'formula', prefix: 'formula', groups })
+    const g = groupIndex({ key: 'formulas', title: '方名', note: '按方首见先后；只列出处与原文', kind: 'formula', prefix: 'formula', groups })
     Object.assign(x.sets, g.sets)
     if (g.index) { for (const it of g.index.items) { const d = defs.get(it.title)[0]; it.at = { ...d, k: it.title } } x.indexes.push(g.index) }
     notes.push(`方名 ${names.length} 个(定义段「X汤方」机取)`)
@@ -210,7 +210,7 @@ function extrasG(id, book, notes) {
       const grp = (k) => lj.groups.find((g) => g.key === k)
       const six = lj.channels.map((c) => ({ title: c.label, note: cut(c.quote, 40), ...span(c.chapters) }))
       const kids = (chs) => chs.map((n) => ({ title: chT(n), from: n, to: n }))
-      x.outline = { kind: 'tree', title: '六经与篇次', note: '篇次照原书;归经照站内六经目录', nodes: [
+      x.outline = { kind: 'tree', title: '六经与篇次', note: '篇次照原书；归经照站内六经目录', nodes: [
         { title: grp('qian').label, ...span(grp('qian').chapters), children: kids(grp('qian').chapters) },
         { title: '六经', note: '受病次第见《伤寒例》', ...span(lj.channels.flatMap((c) => c.chapters)), children: six },
         { title: grp('hou').label, ...span(grp('hou').chapters), children: kids(grp('hou').chapters) },
@@ -227,10 +227,10 @@ function extrasG(id, book, notes) {
       if (!cols.includes(m[1])) cols.push(m[1])
       cells[`${m[2]}|${m[1]}`] = { title: c.title, at: { ch: c.no }, n: c.segs.length }
     }
-    x.outline = { kind: 'matrix', title: '三品 × 六部', note: '照原书篇目排;格内是这一篇收的药数', rows: rows.map((r) => ({ key: r, title: `${r}品` })), cols: cols.map((c) => ({ key: c, title: c })), cells }
+    x.outline = { kind: 'matrix', title: '三品 × 六部', note: '照原书篇目排；格内是这一篇收的药数', rows: rows.map((r) => ({ key: r, title: `${r}品` })), cols: cols.map((c) => ({ key: c, title: c })), cells }
     const items = []
     for (const c of book.chapters) c.segs.forEach((s, i) => { const name = /^([^　\s，。]{1,8})　/.exec(s.o || '')?.[1]; if (name) items.push({ title: name, at: { ch: c.no, seg: i, k: name }, note: c.title }) })
-    x.indexes.push({ key: 'herbs', title: '药名', note: '按原书次序;只列出处', items })
+    x.indexes.push({ key: 'herbs', title: '药名', note: '按原书次序；只列出处', items })
   }
   return x
 }
@@ -244,9 +244,9 @@ function extrasI(id, book, notes) {
   const tb = tryJson('scripts/sources/guwen/textbook.json')?.[id] || {}
   const inBook = Object.entries(tb).map(([ch, v]) => ({ ch: Number(ch), v })).filter((e) => book.chapters.some((c) => c.no === e.ch)).sort((a, b) => a.ch - b.ch)
   const jr = inBook.filter((e) => isJunior(e.v.volume)), sr = inBook.filter((e) => !isJunior(e.v.volume))
-  const pathOf = (key, title, arr) => (arr.length ? { key, title, note: `统编版${title.slice(2)}所收,${arr.length} 篇`, items: arr.map((e) => ({ ch: e.ch })) } : null)
+  const pathOf = (key, title, arr) => (arr.length ? { key, title, note: `统编版${title.slice(2)}所收，${arr.length} 篇`, items: arr.map((e) => ({ ch: e.ch })) } : null)
   for (const p of [pathOf('kebe-chuzhong', '课本初中', jr), pathOf('kebe-gaozhong', '课本高中', sr)]) if (p) x.paths.push(p)
-  for (const [t, arr] of [['课本 · 初中', jr], ['课本 · 高中', sr]]) if (arr.length) x.recite.push({ title: t, note: '整篇背诵;正文依课本', items: arr.map((e) => ({ ch: e.ch, note: GRADE[e.v.volume] || e.v.volume })) })
+  for (const [t, arr] of [['课本 · 初中', jr], ['课本 · 高中', sr]]) if (arr.length) x.recite.push({ title: t, note: '整篇背诵；正文依课本', items: arr.map((e) => ({ ch: e.ch, note: GRADE[e.v.volume] || e.v.volume })) })
   if (inBook.length) x.indexes.push({ key: 'kebe', title: '课本篇目', note: '统编版初高中语文课本', items: inBook.map((e) => ({ title: book.chapters.find((c) => c.no === e.ch).title, at: { ch: e.ch }, note: GRADE[e.v.volume] || e.v.volume })) })
   // 出处 / 作者:古文观止取站内 meta 的 source;课本补编取课本出处注里的第一个书名
   const src = new Map()
@@ -267,7 +267,7 @@ function extrasI(id, book, notes) {
     }
     const nos = book.chapters.map((c) => c.no)
     const blocks = runs.map((r, i) => ({ title: r.title, from: r.chs[0], to: i === runs.length - 1 ? nos.at(-1) : runs[i + 1].chs[0] - 1, n: r.chs.length, extra: r.extra }))
-    if (new Set(blocks.map((b) => b.title)).size === blocks.length) x.outline = { kind: 'tree', title: '学段', note: '照统编版课本的学段', nodes: blocks.map(({ extra, n, ...b }) => ({ ...b, note: `${n} 篇${extra ? `(含课本之外 ${extra} 篇)` : ''}` })) }
+    if (new Set(blocks.map((b) => b.title)).size === blocks.length) x.outline = { kind: 'tree', title: '学段', note: '照统编版课本的学段', nodes: blocks.map(({ extra, n, ...b }) => ({ ...b, note: `${n} 篇${extra ? `（含课本之外 ${extra} 篇）` : ''}` })) }
     else notes.push('课本补编的学段排不成连续的块,不出结构图')
   }
   const s = groupIndex({ key: 'source', title: '出处与作者', kind: 'topic', prefix: 'topic', groups: new Map([...src].sort((a, b) => b[1].length - a[1].length)) })
@@ -277,7 +277,7 @@ function extrasI(id, book, notes) {
   // 文体:题目末字机取(取不到的不归);只是检索方便,不是文体学的分类
   const gen = new Map()
   for (const c of book.chapters) { const g = GENRES.find(([, re]) => re.test(c.title || ''))?.[0]; if (g) push(gen, g, { at: { ch: c.no, seg: 0 }, note: cut(c.title, 40) }) }
-  const g = groupIndex({ key: 'genre', title: '按题目末字', note: '表、书、序、记……从题目机取,只为检索', kind: 'topic', prefix: 'genre', groups: new Map([...gen].sort((a, b) => b[1].length - a[1].length)), min: 2 })
+  const g = groupIndex({ key: 'genre', title: '按题目末字', note: '表、书、序、记……从题目机取，只为检索', kind: 'topic', prefix: 'genre', groups: new Map([...gen].sort((a, b) => b[1].length - a[1].length)), min: 2 })
   if (g.index) for (const it of g.index.items) it.note = it.note.replace('首', '篇')
   Object.assign(x.sets, g.sets); if (g.index) x.indexes.push(g.index)
   return x
@@ -310,7 +310,7 @@ function extrasH(id, book, notes, spread) {
     const cand = []
     for (const c of book.chapters) c.segs.forEach((s, i) => { if (isGejue(s.o)) cand.push({ ch: c.no, seg: i }) })
     const pick = spread(cand, 60)
-    if (pick.length >= 8) x.recite.push({ title: '歌诀', note: `句式整齐的韵语,全书 ${cand.length} 条里摊开取`, items: pick })
+    if (pick.length >= 8) x.recite.push({ title: '歌诀', note: `句式整齐的韵语，全书 ${cand.length} 条里摊开取`, items: pick })
     else notes.push(`歌诀形状的段只有 ${cand.length} 条,不出背诵组`)
   }
   if (id === 'qiongtong') {
@@ -327,7 +327,7 @@ function extrasH(id, book, notes, spread) {
       cells[`${c.gan}|${c.month}`] = { title: (c.yong || []).join(''), at: { ch, seg: c.quotePara ?? c.para, k: c.quote } }
     }
     if (bad) notes.push(`调候表 ${bad} 格的引文在书桌段落里对不上,没收`)
-    if (Object.keys(cells).length) x.outline = { kind: 'matrix', title: '调候 · 十干 × 十二月', note: '格内是书里所取之神;只排原书,不断命', rows: GAN.filter((g) => chOf[g]).map((g) => ({ key: g, title: `${g}日` })), cols: months.map((mm) => ({ key: mm, title: mm })), cells }
+    if (Object.keys(cells).length) x.outline = { kind: 'matrix', title: '调候 · 十干 × 十二月', note: '格内是书里所取之神；只排原书，不断命', rows: GAN.filter((g) => chOf[g]).map((g) => ({ key: g, title: `${g}日` })), cols: months.map((mm) => ({ key: mm, title: mm })), cells }
   }
   if (id === 'sanming') {
     const m = tryJson('src/data/mingli/matrix/sanming-rishi.json')
@@ -336,7 +336,7 @@ function extrasH(id, book, notes, spread) {
     for (const c of m?.cells || []) { if (segsOf(book, c.ch)[c.para] == null) { bad++; continue } cells[`${c.day}|${c.hour}`] = { title: `${c.day}日${c.hour}时`, at: { ch: c.ch, seg: c.para } } }
     if (bad) notes.push(`六十日时表 ${bad} 格对不上段,没收`)
     const days = [...new Set((m?.cells || []).map((c) => c.day))], hours = [...new Set((m?.cells || []).map((c) => c.hour))]
-    if (Object.keys(cells).length) x.outline = { kind: 'matrix', title: '六十日 × 十二时', note: '卷八、卷九的日时断语当目录用;只排原书', rows: days.map((d) => ({ key: d, title: d })), cols: hours.map((h) => ({ key: h, title: `${h}时` })), cells }
+    if (Object.keys(cells).length) x.outline = { kind: 'matrix', title: '六十日 × 十二时', note: '卷八、卷九的日时断语当目录用；只排原书', rows: days.map((d) => ({ key: d, title: d })), cols: hours.map((h) => ({ key: h, title: `${h}时` })), cells }
   }
   return x
 }
@@ -347,7 +347,7 @@ function extrasD(id, book, notes) {
   if (id === 'zhanguoce') {
     const m = tryJson('src/data/zong/zhanguoce-map.json')
     const ps = (m?.pieces || []).filter((p) => book.chapters.some((c) => c.no === p.ch)).sort((a, b) => a.from - b.from || a.ch - b.ch)
-    if (ps.length) x.indexes.push({ key: 'era', title: '按年代', note: '只据篇中人物在位推定;存疑的放宽区间', items: ps.map((p) => ({ title: p.title, at: { ch: p.ch }, note: cut(p.label, 40) })) })
+    if (ps.length) x.indexes.push({ key: 'era', title: '按年代', note: '只据篇中人物在位推定；存疑的放宽区间', items: ps.map((p) => ({ title: p.title, at: { ch: p.ch }, note: cut(p.label, 40) })) })
     else notes.push('战国策年代表取不到')
   }
   return x
