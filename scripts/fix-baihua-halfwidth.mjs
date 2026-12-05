@@ -1,4 +1,4 @@
-// 白话正文半角标点 → 全角(中文语境)。只动散文字段,不动 quote/figure.svg/widget/refs 以外的结构。
+// 白话正文半角标点 → 全角(中文语境)。只动散文字段,不动 quote.original/figure.svg/widget.props/refs 以外的结构;quote.translation 与 widget.caption 亦转。
 // 规则同 b62d6f0d(译文真源那次):, ; : ? ! ( ) 与成对的直引号 "…"→「」、'…'→『』;
 // 数字/拉丁字母/网址/代码旁的不动(1,000 / 3:2 / A.D. / http://)。
 // 用法:node scripts/fix-baihua-halfwidth.mjs --dry [组…]   出统计与样例;不带 --dry 落盘。
@@ -116,7 +116,8 @@ function walkChapter(ch, g) {
   for (const k of ['title', 'subtitle', 'centralIdea']) f(ch, k, k)
   if (ch.hero) for (const k of ['badge', 'headline', 'tagline']) f(ch.hero, k, 'hero.' + k)
   for (const b of ch.blocks || []) {
-    if (b.type === 'quote' || b.type === 'widget') continue
+    if (b.type === 'quote') { f(b, 'translation', 'quote.translation'); continue }
+    if (b.type === 'widget') { f(b, 'caption', 'widget.caption'); continue }
     if (b.type === 'figure') { f(b, 'caption', 'figure.caption'); continue }
     f(b, 'text', b.type + '.text')
     f(b, 'label', b.type + '.label')
