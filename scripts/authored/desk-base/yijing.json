@@ -1746,5 +1746,391 @@
         "三路都在，谁也没有把谁彻底赶走。"
       ]
     }
+  ],
+  "course": [
+    {
+      "title": "第一课 认清卦爻",
+      "note": "认识爻的刚柔性质，弄清六个爻位自下而上的排列。",
+      "steps": [
+        {
+          "concept": "yao"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 66,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "gangrou"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 86,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "yaowei"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 87,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    {
+      "title": "第二课 看位置与呼应",
+      "note": "分清当位、得中与相应，理解爻的性质和位置怎样配合。",
+      "steps": [
+        {
+          "concept": "dangwei"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 63,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "dezhong"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 21,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "xiangying"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 7,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "第三课 读懂占断用语",
+      "note": "并看元亨利贞的不同读法，分清吉凶悔吝、咎与厉。",
+      "steps": [
+        {
+          "concept": "yuanhenglizhen"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 3,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "jixionghuilin"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 67,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 10,
+            "seg": 9
+          }
+        },
+        {
+          "concept": "jiuli"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 1,
+            "seg": 7
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 10,
+            "seg": 11
+          }
+        }
+      ]
+    },
+    {
+      "title": "第四课 辨贞与征",
+      "note": "并看占问与守正两种释贞法，对读征吉与征凶。",
+      "steps": [
+        {
+          "concept": "zhenci"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 46,
+            "seg": 11
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 3,
+            "seg": 11
+          }
+        },
+        {
+          "concept": "zhengji"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 46,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 54,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    {
+      "title": "第五课 有孚而有所往",
+      "note": "认识有孚的含义，理解有所前往为何还须看具体条件。",
+      "steps": [
+        {
+          "concept": "youfu"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 61,
+            "seg": 11
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 61,
+            "seg": 12
+          }
+        },
+        {
+          "concept": "liyouyouwang"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 32,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 32,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "第六课 含章与养正",
+      "note": "理解含章如何待时而发，养正如何落实于育德与养育。",
+      "steps": [
+        {
+          "concept": "hanzhang"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 2,
+            "seg": 7
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 2,
+            "seg": 8
+          }
+        },
+        {
+          "concept": "yangzheng"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 4,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 27,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "第七课 察时势而进退",
+      "note": "认识君子之道的消长，理解进退各有合宜的时势。",
+      "steps": [
+        {
+          "concept": "junzidaozhang"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 11,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "shiyi"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 33,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "第八课 从观象到教化",
+      "note": "从观象认识自然条理，再读贲、离两卦如何谈教化天下。",
+      "steps": [
+        {
+          "concept": "guanxiang"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 66,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 78,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "tianwen"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 68,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "huachengtianxia"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 22,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 30,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "第九课 道穷须变通",
+      "note": "理解办法何以走到尽头，以及随条件变化而调整的道理。",
+      "steps": [
+        {
+          "concept": "daoqiong"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 60,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "biantong"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 76,
+            "seg": 2
+          }
+        }
+      ]
+    },
+    {
+      "title": "第十课 乾元与天道",
+      "note": "从乾元的创始读到天行刚健，再看阴阳变化与生生。",
+      "steps": [
+        {
+          "concept": "qianyuan"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 1,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 1,
+            "seg": 38
+          }
+        },
+        {
+          "concept": "tiandao"
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 1,
+            "seg": 2
+          }
+        },
+        {
+          "at": {
+            "book": "yijing",
+            "ch": 69,
+            "seg": 0
+          }
+        }
+      ]
+    }
   ]
 }

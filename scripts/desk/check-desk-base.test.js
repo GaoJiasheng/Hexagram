@@ -178,6 +178,14 @@ describe('组包闸 · 出典 / 带读 / 粗筛', () => {
     expect(has(run(pack({ group: 'dao', concepts: { x: card({ brief: '此处是下手处' }) } })), /「下手处」/)).toBe(true)
     // 显式给词表
     expect(has(run(pack({ concepts: { x: card({ brief: '甲乙丙' }) } }), { words: ['乙丙'] }), /「乙丙」/)).toBe(true)
+    // 出典批次(*dg)用本组的词表(典故构建时并进本组)
+    const dg = (x) => run({ group: 'minglidg', v: 1, books: ['a'], allusions: { a1: { name: '某典', from: '《某书》', story: ['故事'], ...x } } })
+    expect(has(dg({ story: ['此命主富贵。'] }), /粗筛词「主富贵」/)).toBe(true)
+    // 典故点名书里用的那几个字(用处的 k,原典照录)不算我方文字;别处再说仍筛
+    const B3 = { a: { chapters: [{ no: 1, segs: [{ o: '百发百中，此其验也' }] }] } }
+    const own = (story) => checkBase({ group: 'minglidg', v: 1, books: ['a'], allusions: { a1: { name: '养由基善射', from: '《战国策》', story, uses: [{ book: 'a', ch: 1, seg: 0, k: '百发百中' }] } } }, { books: (i) => B3[i] ?? null, daodu: '' })
+    expect(own(['书里借百发百中形容推算灵验。']).errors).toEqual([])
+    expect(has(own(['书里说此命主富贵。']), /粗筛词「主富贵」/)).toBe(true)
   })
 })
 

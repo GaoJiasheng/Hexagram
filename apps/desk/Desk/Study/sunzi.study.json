@@ -4421,5 +4421,74 @@
    "kind": "echo",
    "note": "化用《孙子·谋攻》"
   }
- ]
+ ],
+ "base": "bingjia",
+ "needs": {
+  "1": [
+   "dixing",
+   "miaosuan",
+   "guidao"
+  ],
+  "3": [
+   "sanjun",
+   "zhibizhiji",
+   "buzhanerqurenzhibing"
+  ],
+  "4": [
+   "bukeshengzaiji",
+   "jiudi"
+  ],
+  "5": [
+   "xing",
+   "shi",
+   "xushi",
+   "qizheng",
+   "sanjun"
+  ],
+  "6": [
+   "xing",
+   "zhiren"
+  ],
+  "7": [
+   "dixing",
+   "zhili",
+   "junmingyousuobushou",
+   "junzheng",
+   "sanjun",
+   "fenhe"
+  ],
+  "8": [
+   "dixing",
+   "jiubian",
+   "jiudi",
+   "junmingyousuobushou",
+   "jiaozhan"
+  ],
+  "9": [
+   "dixing",
+   "jiaozhan",
+   "liaodi"
+  ],
+  "10": [
+   "dixing",
+   "xing",
+   "liaodi",
+   "zhibizhiji"
+  ],
+  "11": [
+   "dixing",
+   "jiudi",
+   "zhuke",
+   "heyulierdong",
+   "sanjun"
+  ],
+  "12": [
+   "heyulierdong"
+  ],
+  "13": [
+   "renyi",
+   "sanjun",
+   "yongjian"
+  ]
+ }
 }

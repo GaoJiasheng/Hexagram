@@ -13133,5 +13133,122 @@
    "kind": "echo",
    "note": "《论语·子张》有同文，那里是子张的话"
   }
- ]
+ ],
+ "base": "rujia",
+ "needs": {
+  "1": [
+   "xiaoti",
+   "xue",
+   "zhongxin",
+   "junzi",
+   "shijun",
+   "xianwang"
+  ],
+  "2": [
+   "weizheng",
+   "zhitian",
+   "junzi",
+   "tianming"
+  ],
+  "3": [
+   "junzi",
+   "shijun"
+  ],
+  "4": [
+   "ren",
+   "zhi",
+   "zhongshu",
+   "junzi",
+   "shijun"
+  ],
+  "5": [
+   "xue",
+   "zhongxin",
+   "junzi"
+  ],
+  "6": [
+   "ren",
+   "xue",
+   "zhi",
+   "junzi",
+   "zhongyong"
+  ],
+  "7": [
+   "junzi",
+   "shengren"
+  ],
+  "8": [
+   "xue",
+   "junzi"
+  ],
+  "9": [
+   "ren",
+   "zhi",
+   "zhongxin",
+   "junzi"
+  ],
+  "10": [
+   "junzi"
+  ],
+  "11": [
+   "xue",
+   "junzi",
+   "shijun"
+  ],
+  "12": [
+   "ren",
+   "kejifuli",
+   "weizheng",
+   "zhongxin",
+   "junzi"
+  ],
+  "13": [
+   "weizheng",
+   "zhengming",
+   "junzi",
+   "wangdao"
+  ],
+  "14": [
+   "ren",
+   "zhi",
+   "junzi",
+   "shijun"
+  ],
+  "15": [
+   "ren",
+   "zhi",
+   "zhongxin",
+   "junzi",
+   "shijun"
+  ],
+  "16": [
+   "zhitian",
+   "junzi",
+   "daren",
+   "shengren",
+   "tianming",
+   "xianwang"
+  ],
+  "17": [
+   "xue",
+   "zhi",
+   "sannianzhisang",
+   "junzi",
+   "shijun",
+   "xiangyuan"
+  ],
+  "18": [
+   "junzi"
+  ],
+  "19": [
+   "xue",
+   "junzi",
+   "shengren"
+  ],
+  "20": [
+   "ren",
+   "junzi",
+   "tianming"
+  ]
+ }
 }

@@ -7305,5 +7305,446 @@
         "所以心学的结局既不是断绝，也不是苟延：它交出了讲学的位置，换来了另一门学问的起点。"
       ]
     }
+  ],
+  "course": [
+    {
+      "title": "第一课 本心与本性",
+      "note": "认识本心、性与本体，对读至善与无善无恶的说法。",
+      "steps": [
+        {
+          "concept": "benxin"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 10
+          }
+        },
+        {
+          "concept": "xing"
+        },
+        {
+          "at": {
+            "book": "daxuewen",
+            "ch": 1,
+            "seg": 5
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 3,
+            "seg": 315
+          }
+        },
+        {
+          "concept": "benti"
+        },
+        {
+          "at": {
+            "book": "daxuewen",
+            "ch": 1,
+            "seg": 11
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 129
+          }
+        }
+      ]
+    },
+    {
+      "title": "第二课 心中的道理",
+      "note": "从日常人伦理解心即理与天理，辨认私欲并看省察工夫。",
+      "steps": [
+        {
+          "concept": "xinjili"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 10
+          }
+        },
+        {
+          "concept": "tianli"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 129
+          }
+        },
+        {
+          "concept": "siyu"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 118
+          }
+        }
+      ]
+    },
+    {
+      "title": "第三课 学以成圣",
+      "note": "认识成圣的目标与修养工夫，理解知与行为什么相连。",
+      "steps": [
+        {
+          "concept": "shengren"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 16
+          }
+        },
+        {
+          "concept": "gongfu"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 10
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 85
+          }
+        },
+        {
+          "concept": "zhixingheyi"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 20
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 22
+          }
+        }
+      ]
+    },
+    {
+      "title": "第四课 格物与诚意",
+      "note": "并看朱熹与阳明对格物致知的解释，理解诚意如何用功。",
+      "steps": [
+        {
+          "concept": "gewu"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 30
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 31
+          }
+        },
+        {
+          "concept": "zhizhi"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 32
+          }
+        },
+        {
+          "at": {
+            "book": "daxuewen",
+            "ch": 1,
+            "seg": 11
+          }
+        },
+        {
+          "concept": "chengyi"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 381
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 382
+          }
+        }
+      ]
+    },
+    {
+      "title": "第五课 从良知到致良知",
+      "note": "分清本有的是非判断与落实这种判断的工夫。",
+      "steps": [
+        {
+          "concept": "liangzhi"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 32
+          }
+        },
+        {
+          "at": {
+            "book": "daxuewen",
+            "ch": 1,
+            "seg": 5
+          }
+        },
+        {
+          "concept": "zhiliangzhi"
+        },
+        {
+          "at": {
+            "book": "daxuewen",
+            "ch": 1,
+            "seg": 11
+          }
+        },
+        {
+          "at": {
+            "book": "daxuewen",
+            "ch": 1,
+            "seg": 12
+          }
+        }
+      ]
+    },
+    {
+      "title": "第六课 在事上用功",
+      "note": "理解真知为何包含实行，学会在日常事情中省察私欲。",
+      "steps": [
+        {
+          "concept": "zhenzhi"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 20
+          }
+        },
+        {
+          "concept": "shishangmo"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 85
+          }
+        },
+        {
+          "concept": "xingchakezhi"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 118
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 3,
+            "seg": 78
+          }
+        }
+      ]
+    },
+    {
+      "title": "第七课 明德与亲民",
+      "note": "并看朱熹与阳明的说法，读明明德、亲民与至善的关系。",
+      "steps": [
+        {
+          "concept": "mingmingde"
+        },
+        {
+          "at": {
+            "book": "daxuewen",
+            "ch": 1,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "qinmin"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 3
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 4
+          }
+        },
+        {
+          "concept": "zhishan"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 6
+          }
+        },
+        {
+          "at": {
+            "book": "daxuewen",
+            "ch": 1,
+            "seg": 5
+          }
+        }
+      ]
+    },
+    {
+      "title": "第八课 从心到事",
+      "note": "理解心怎样发动并关切事物，弄清心外无物的含义。",
+      "steps": [
+        {
+          "concept": "fayong"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 2,
+            "seg": 125
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 2,
+            "seg": 123
+          }
+        },
+        {
+          "concept": "xinwaiwuwu"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 1,
+            "seg": 30
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 3,
+            "seg": 204
+          }
+        }
+      ]
+    },
+    {
+      "title": "第九课 读懂四句教",
+      "note": "从是非之心入手，并看王畿与钱德洪对四句教的理解。",
+      "steps": [
+        {
+          "concept": "shifeizhixin"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 3,
+            "seg": 235
+          }
+        },
+        {
+          "concept": "sijujiao"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 3,
+            "seg": 317
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 3,
+            "seg": 318
+          }
+        }
+      ]
+    },
+    {
+      "title": "第十课 推己及万物",
+      "note": "从一体之仁读到亲民与分工相助，体会心学反求于己、在良知上用功。",
+      "steps": [
+        {
+          "concept": "wanwuyitizhiren"
+        },
+        {
+          "at": {
+            "book": "daxuewen",
+            "ch": 1,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "daxuewen",
+            "ch": 1,
+            "seg": 3
+          }
+        },
+        {
+          "concept": "xinxue"
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 2,
+            "seg": 61
+          }
+        },
+        {
+          "at": {
+            "book": "chuanxilu",
+            "ch": 2,
+            "seg": 121
+          }
+        }
+      ]
+    }
   ]
 }

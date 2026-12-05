@@ -17078,5 +17078,594 @@
         "一个人留下的最持久的东西，未必是他最看重的那一件。"
       ]
     }
+  ],
+  "course": [
+    {
+      "title": "第一课 佛、法与众生",
+      "note": "分清佛、法、众生与菩萨各指什么，认出经中的说话者与对象。",
+      "steps": [
+        {
+          "concept": "fo"
+        },
+        {
+          "at": {
+            "book": "jingangjing",
+            "ch": 2,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "jingangjing",
+            "ch": 2,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "fa"
+        },
+        {
+          "at": {
+            "book": "yijiaojing",
+            "ch": 1,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "jingangjing",
+            "ch": 4,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "zhongsheng"
+        },
+        {
+          "at": {
+            "book": "badaren",
+            "ch": 1,
+            "seg": 8
+          }
+        },
+        {
+          "concept": "pusa"
+        },
+        {
+          "at": {
+            "book": "badaren",
+            "ch": 1,
+            "seg": 5
+          }
+        }
+      ]
+    },
+    {
+      "title": "第二课 诸法、因缘与相",
+      "note": "从诸法的称名，读到因缘所生，再辨身相与诸相。",
+      "steps": [
+        {
+          "concept": "zhufa"
+        },
+        {
+          "at": {
+            "book": "jingangjing",
+            "ch": 17,
+            "seg": 17
+          }
+        },
+        {
+          "concept": "yinyuan"
+        },
+        {
+          "at": {
+            "book": "weimojie",
+            "ch": 1,
+            "seg": 11
+          }
+        },
+        {
+          "at": {
+            "book": "weimojie",
+            "ch": 2,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "xiang"
+        },
+        {
+          "at": {
+            "book": "jingangjing",
+            "ch": 5,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "jingangjing",
+            "ch": 5,
+            "seg": 2
+          }
+        }
+      ]
+    },
+    {
+      "title": "第三课 从身心认识空",
+      "note": "辨认色与五蕴，结合两经原文理解无我与空。",
+      "steps": [
+        {
+          "concept": "se"
+        },
+        {
+          "at": {
+            "book": "xinjing",
+            "ch": 1,
+            "seg": 2
+          }
+        },
+        {
+          "concept": "wuyun"
+        },
+        {
+          "at": {
+            "book": "xinjing",
+            "ch": 1,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "wuwo"
+        },
+        {
+          "at": {
+            "book": "badaren",
+            "ch": 1,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "kong"
+        },
+        {
+          "at": {
+            "book": "xinjing",
+            "ch": 1,
+            "seg": 3
+          }
+        }
+      ]
+    },
+    {
+      "title": "第四课 智慧与觉悟",
+      "note": "从烦恼与智慧入手，对读般若、菩提在经文中的不同表述。",
+      "steps": [
+        {
+          "concept": "fannao"
+        },
+        {
+          "at": {
+            "book": "yijiaojing",
+            "ch": 1,
+            "seg": 5
+          }
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 2,
+            "seg": 8
+          }
+        },
+        {
+          "concept": "zhihui"
+        },
+        {
+          "at": {
+            "book": "yijiaojing",
+            "ch": 1,
+            "seg": 14
+          }
+        },
+        {
+          "concept": "bore"
+        },
+        {
+          "at": {
+            "book": "xinjing",
+            "ch": 1,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "puti"
+        },
+        {
+          "at": {
+            "book": "xinjing",
+            "ch": 1,
+            "seg": 4
+          }
+        },
+        {
+          "at": {
+            "book": "jingangjing",
+            "ch": 17,
+            "seg": 10
+          }
+        }
+      ]
+    },
+    {
+      "title": "第五课 行为与心念",
+      "note": "对读持戒与禅定的不同说法，辨析执著与念的含义。",
+      "steps": [
+        {
+          "concept": "chijie"
+        },
+        {
+          "at": {
+            "book": "yijiaojing",
+            "ch": 1,
+            "seg": 2
+          }
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 3,
+            "seg": 17
+          }
+        },
+        {
+          "concept": "chanding"
+        },
+        {
+          "at": {
+            "book": "yijiaojing",
+            "ch": 1,
+            "seg": 13
+          }
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 5,
+            "seg": 2
+          }
+        },
+        {
+          "concept": "zhizhuo"
+        },
+        {
+          "at": {
+            "book": "jingangjing",
+            "ch": 28,
+            "seg": 4
+          }
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 2,
+            "seg": 16
+          }
+        },
+        {
+          "concept": "nian"
+        },
+        {
+          "at": {
+            "book": "sishierzhang",
+            "ch": 1,
+            "seg": 20
+          }
+        },
+        {
+          "at": {
+            "book": "xinxinming",
+            "ch": 1,
+            "seg": 11
+          }
+        }
+      ]
+    },
+    {
+      "title": "第六课 佛土与清净",
+      "note": "并读国土庄严、心净土净与念佛的说法，比较各书侧重。",
+      "steps": [
+        {
+          "concept": "fotu"
+        },
+        {
+          "at": {
+            "book": "amituojing",
+            "ch": 1,
+            "seg": 3
+          }
+        },
+        {
+          "concept": "jingtu"
+        },
+        {
+          "at": {
+            "book": "amituojing",
+            "ch": 1,
+            "seg": 4
+          }
+        },
+        {
+          "at": {
+            "book": "weimojie",
+            "ch": 1,
+            "seg": 40
+          }
+        },
+        {
+          "concept": "qingjing"
+        },
+        {
+          "at": {
+            "book": "weimojie",
+            "ch": 1,
+            "seg": 41
+          }
+        },
+        {
+          "concept": "nianfo"
+        },
+        {
+          "at": {
+            "book": "amituojing",
+            "ch": 1,
+            "seg": 6
+          }
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 3,
+            "seg": 8
+          }
+        }
+      ]
+    },
+    {
+      "title": "第七课 念起而不住",
+      "note": "从境界与分别读起，看念头的生灭，再对读两经所说的无住。",
+      "steps": [
+        {
+          "concept": "jingjie2"
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 5,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "fenbie"
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 4,
+            "seg": 10
+          }
+        },
+        {
+          "concept": "shengmie"
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 2,
+            "seg": 6
+          }
+        },
+        {
+          "concept": "wuzhu"
+        },
+        {
+          "at": {
+            "book": "jingangjing",
+            "ch": 4,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 4,
+            "seg": 5
+          }
+        }
+      ]
+    },
+    {
+      "title": "第八课 从两端看不二",
+      "note": "对读不二法门与不取不舍，留意两端不住，也不固守一个「一」。",
+      "steps": [
+        {
+          "concept": "famen"
+        },
+        {
+          "at": {
+            "book": "weimojie",
+            "ch": 9,
+            "seg": 3
+          }
+        },
+        {
+          "concept": "buerfamen"
+        },
+        {
+          "at": {
+            "book": "weimojie",
+            "ch": 9,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "weimojie",
+            "ch": 9,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "erxiang"
+        },
+        {
+          "at": {
+            "book": "weimojie",
+            "ch": 9,
+            "seg": 5
+          }
+        },
+        {
+          "at": {
+            "book": "xinxinming",
+            "ch": 1,
+            "seg": 7
+          }
+        },
+        {
+          "concept": "buqubushe"
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 2,
+            "seg": 3
+          }
+        },
+        {
+          "at": {
+            "book": "xinxinming",
+            "ch": 1,
+            "seg": 2
+          }
+        }
+      ]
+    },
+    {
+      "title": "第九课 自性与见性",
+      "note": "对读诸法无自性与本性清净的说法，比较佛性与见性的用法。",
+      "steps": [
+        {
+          "concept": "zixing"
+        },
+        {
+          "at": {
+            "book": "weimojie",
+            "ch": 3,
+            "seg": 2
+          }
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 1,
+            "seg": 52
+          }
+        },
+        {
+          "concept": "foxing"
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 2,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "zhengdaoge",
+            "ch": 1,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "jianxing"
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 2,
+            "seg": 12
+          }
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 3,
+            "seg": 6
+          }
+        }
+      ]
+    },
+    {
+      "title": "第十课 不执著而行",
+      "note": "辨明无念、无相与无所得的语境，再看一行三昧如何贯穿日常。",
+      "steps": [
+        {
+          "concept": "wunian"
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 4,
+            "seg": 7
+          }
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 4,
+            "seg": 10
+          }
+        },
+        {
+          "concept": "wuxiang"
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 4,
+            "seg": 5
+          }
+        },
+        {
+          "concept": "wusuode"
+        },
+        {
+          "at": {
+            "book": "xinjing",
+            "ch": 1,
+            "seg": 3
+          }
+        },
+        {
+          "at": {
+            "book": "yijiaojing",
+            "ch": 1,
+            "seg": 5
+          }
+        },
+        {
+          "concept": "yixingsanmei"
+        },
+        {
+          "at": {
+            "book": "tanjing",
+            "ch": 4,
+            "seg": 2
+          }
+        }
+      ]
+    }
   ]
 }

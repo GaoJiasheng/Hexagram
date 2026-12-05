@@ -3705,5 +3705,72 @@
     }
    ]
   }
+ },
+ "base": "zongheng",
+ "needs": {
+  "1": [
+   "yinyang",
+   "shengren",
+   "baihe",
+   "chuai",
+   "mou"
+  ],
+  "2": [
+   "shengren",
+   "fanting"
+  ],
+  "3": [
+   "shengren",
+   "yinyang",
+   "neijian",
+   "mou"
+  ],
+  "4": [
+   "shengren",
+   "dixi",
+   "baihe",
+   "mou"
+  ],
+  "5": [
+   "dixi",
+   "chuai",
+   "feiqian"
+  ],
+  "6": [
+   "shengren",
+   "wuhe",
+   "feiqian",
+   "mou"
+  ],
+  "7": [
+   "chuai"
+  ],
+  "8": [
+   "shengren"
+  ],
+  "9": [
+   "shengren"
+  ],
+  "10": [
+   "shengren",
+   "chuai",
+   "mou"
+  ],
+  "11": [
+   "shengren"
+  ],
+  "12": [
+   "shengren"
+  ],
+  "13": [
+   "shengren",
+   "yinyang",
+   "yangzhi",
+   "fanting",
+   "mou"
+  ],
+  "15": [
+   "shengren"
+  ]
  }
 }

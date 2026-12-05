@@ -81,7 +81,8 @@ export const WORDS = {
   zhongyi: ['可治', '主治', '服用', '剂量', '疗效', '治疗', '功效', '用量', '煎服', '对症', '祛病', '自行服', '可以治'],
   neidan: ['行功', '运气法', '下手处', '周天功法', '依此修炼', '可修炼', '修炼之法', '炼己筑基之法', '采药之法', '火候口诀'],
 }
-export const WORDS_OF_GROUP = { mingli: 'mingli', zhongyi: 'zhongyi', dao: 'neidan' }
+// *dg 是这几组的出典批次:典故构建时并进本组(build-base 的 resolveBases),所以用本组的词表,真源阶段就拦住
+export const WORDS_OF_GROUP = { mingli: 'mingli', zhongyi: 'zhongyi', dao: 'neidan', minglidg: 'mingli', zhongyidg: 'zhongyi', daodg: 'neidan' }
 
 const len = (s) => [...String(s ?? '')].length
 const isStr = (s) => typeof s === 'string' && s.length > 0
@@ -234,7 +235,12 @@ export function checkBase(pack, opts = {}) {
     if (l.k != null && (!l.k || !text.includes(l.k))) { err(where, `落点 ${f}:k 不是该段原文的子串(该段:「${text.slice(0, 40)}…」)`); return null }
     return text
   }
-  const scan = (where, t) => { if (typeof t === 'string') for (const w of words) if (t.includes(w)) err(where, `我方文字里出现粗筛词「${w}」`) }
+  // mask:典故卡点名书里用的那几个字(用处的 k,原典照录,例「百发百中」),扫之前先抹掉,不算我方文字
+  const scan = (where, t, mask = []) => {
+    if (typeof t !== 'string') return
+    for (const m of mask) if (m) t = t.split(m).join('\u3000')
+    for (const w of words) if (t.includes(w)) err(where, `我方文字里出现粗筛词「${w}」`)
+  }
   const quoteIn = (where, q) => {
     if (!isStr(q)) { err(where, 'quote 须是非空字符串'); return }
     if (q.includes('**')) { err(where, 'quote 里不许带 ** 记号'); return }
@@ -242,11 +248,11 @@ export function checkBase(pack, opts = {}) {
     if (!t) { err(where, '没有导读全文可回查(opts.daodu 为空)'); return }
     if (!t.includes(q)) err(where, `quote「${q.slice(0, 24)}…」不是站内导读 / 家级导读 / 人物志全文的子串`)
   }
-  const strArr = (where, field, a, { each, max } = {}) => {
+  const strArr = (where, field, a, { each, max, mask } = {}) => {
     if (!Array.isArray(a)) { err(where, `${field} 须是数组`); return [] }
     a.forEach((s, i) => {
       if (!isStr(s)) err(where, `${field}[${i}] 须是非空字符串`)
-      else { if (each) cap(where, `${field}[${i}]`, s, each); scan(`${where}.${field}[${i}]`, s) }
+      else { if (each) cap(where, `${field}[${i}]`, s, each); scan(`${where}.${field}[${i}]`, s, mask) }
     })
     if (max && a.length > max) err(where, `${field} ${a.length} 段,超过 ${max}`)
     return a
@@ -363,10 +369,11 @@ export function checkBase(pack, opts = {}) {
     if (!(opts.mergedAllusions?.has(id) ? MERGED_ID_RE : ID_RE).test(id)) err(w, `id「${id}」须是小写字母加数字${opts.mergedAllusions?.has(id) ? '(并入的为 <来源组>-<原 id>)' : ''}`)
     if (!isObj(a)) { err(w, '须是对象'); continue }
     for (const k of Object.keys(a)) if (!ALLUSION_KEYS.includes(k)) err(w, `不认识的键「${k}」`)
-    if (!isStr(a.name)) err(w, '缺 name'); else { cap(w, 'name', a.name, LIMITS.name); scan(`${w}.name`, a.name) }
+    const own = [a.at?.k, ...(Array.isArray(a.uses) ? a.uses.map((u) => u?.k) : [])].filter(isStr)
+    if (!isStr(a.name)) err(w, '缺 name'); else { cap(w, 'name', a.name, LIMITS.name); scan(`${w}.name`, a.name, own) }
     if (!isStr(a.from)) err(w, '缺 from(出处书名篇名)')
     if (a.at != null) loc(`${w}.at`, a.at)
-    if (a.story != null) strArr(w, 'story', a.story, { each: LIMITS.story })
+    if (a.story != null) strArr(w, 'story', a.story, { each: LIMITS.story, mask: own })
     if (a.at == null && !(Array.isArray(a.story) && a.story.length)) err(w, '出处不在书桌里的须有 story;在的须有 at')
     if (a.uses != null) {
       if (!Array.isArray(a.uses)) err(w, 'uses 须是数组')

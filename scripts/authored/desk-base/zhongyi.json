@@ -13097,5 +13097,404 @@
         "书能活下来的理由，往往和它写了什么关系不大，和它落在什么制度里关系很大。"
       ]
     }
+  ],
+  "course": [
+    {
+      "title": "第一课 阴阳、五行与四时",
+      "note": "从《素问》的原文认识阴阳、五行与四时的联系。",
+      "steps": [
+        {
+          "concept": "yinyang"
+        },
+        {
+          "at": {
+            "book": "suwen",
+            "ch": 4,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "suwen",
+            "ch": 4,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "wuxing"
+        },
+        {
+          "at": {
+            "book": "suwen",
+            "ch": 4,
+            "seg": 10
+          }
+        },
+        {
+          "concept": "sishi"
+        },
+        {
+          "at": {
+            "book": "suwen",
+            "ch": 2,
+            "seg": 10
+          }
+        }
+      ]
+    },
+    {
+      "title": "第二课 五脏与六腑",
+      "note": "辨认五藏、六府的古书用字，读三焦及上、中、下焦的分述。",
+      "steps": [
+        {
+          "concept": "wuzang"
+        },
+        {
+          "at": {
+            "book": "suwen",
+            "ch": 6,
+            "seg": 3
+          }
+        },
+        {
+          "concept": "liufu"
+        },
+        {
+          "at": {
+            "book": "suwen",
+            "ch": 6,
+            "seg": 2
+          }
+        },
+        {
+          "concept": "sanjiao"
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 31,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "lingshu",
+            "ch": 3,
+            "seg": 18
+          }
+        }
+      ]
+    },
+    {
+      "title": "第三课 水谷与津液",
+      "note": "认清水谷和津液的字义，看原书怎样叙述饮食与身体水液的关系。",
+      "steps": [
+        {
+          "concept": "shuigu"
+        },
+        {
+          "at": {
+            "book": "lingshu",
+            "ch": 7,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "jinye"
+        },
+        {
+          "at": {
+            "book": "lingshu",
+            "ch": 3,
+            "seg": 11
+          }
+        }
+      ]
+    },
+    {
+      "title": "第四课 血气与经脉",
+      "note": "读《灵枢》，辨认血气、经脉与营卫的含义及相互关系。",
+      "steps": [
+        {
+          "concept": "xueqi"
+        },
+        {
+          "at": {
+            "book": "lingshu",
+            "ch": 4,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "jingmai"
+        },
+        {
+          "at": {
+            "book": "lingshu",
+            "ch": 4,
+            "seg": 22
+          }
+        },
+        {
+          "concept": "yingwei"
+        },
+        {
+          "at": {
+            "book": "lingshu",
+            "ch": 3,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "第五课 寸口与脉象",
+      "note": "分清寸口这一部位名与浮沉等脉象词，读《难经》的设问与回答。",
+      "steps": [
+        {
+          "concept": "cunkou"
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 1,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 1,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "maixiang"
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 4,
+            "seg": 8
+          }
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 4,
+            "seg": 9
+          }
+        }
+      ]
+    },
+    {
+      "title": "第六课 病的分类名目",
+      "note": "分清邪气、表里与虚实的所指，辨认六经名称在不同语境中的含义。",
+      "steps": [
+        {
+          "concept": "xieqi"
+        },
+        {
+          "at": {
+            "book": "suwen",
+            "ch": 11,
+            "seg": 3
+          }
+        },
+        {
+          "concept": "biaoli"
+        },
+        {
+          "at": {
+            "book": "suwen",
+            "ch": 4,
+            "seg": 13
+          }
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 25,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "xushi"
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 48,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 48,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "liujing"
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 7,
+            "seg": 3
+          }
+        },
+        {
+          "at": {
+            "book": "shanghanlun",
+            "ch": 3,
+            "seg": 12
+          }
+        }
+      ]
+    },
+    {
+      "title": "第七课 五味与方名",
+      "note": "从味名读到方名，分清本草药物条目与方书药物组合的记载体例。",
+      "steps": [
+        {
+          "concept": "wuwei"
+        },
+        {
+          "at": {
+            "book": "lingshu",
+            "ch": 7,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "bencaojing",
+            "ch": 5,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "fangji"
+        },
+        {
+          "at": {
+            "book": "jinkui",
+            "ch": 9,
+            "seg": 9
+          }
+        }
+      ]
+    },
+    {
+      "title": "第八课：命门与原气",
+      "note": "从命门的命名，读到原气与肾、三焦的联系。",
+      "steps": [
+        {
+          "concept": "mingmen"
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 36,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "yuanqi"
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 66,
+            "seg": 3
+          }
+        }
+      ]
+    },
+    {
+      "title": "第九课 伤寒古义与六经配时",
+      "note": "从伤寒、温病的古义入手，对读少阳、太阴篇的欲解时条文。",
+      "steps": [
+        {
+          "concept": "shanghan"
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 58,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "wenbing"
+        },
+        {
+          "at": {
+            "book": "shanghanlun",
+            "ch": 3,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "yujieshi"
+        },
+        {
+          "at": {
+            "book": "shanghanlun",
+            "ch": 9,
+            "seg": 9
+          }
+        },
+        {
+          "at": {
+            "book": "shanghanlun",
+            "ch": 10,
+            "seg": 2
+          }
+        }
+      ]
+    },
+    {
+      "title": "第十课 脏腑先后与积聚",
+      "note": "对读《金匮》《难经》的上工之说，再看积与聚的字义和分类。",
+      "steps": [
+        {
+          "concept": "shangong"
+        },
+        {
+          "at": {
+            "book": "jinkui",
+            "ch": 1,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 77,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "jiju"
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 55,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "nanjing",
+            "ch": 55,
+            "seg": 1
+          }
+        }
+      ]
+    }
   ]
 }

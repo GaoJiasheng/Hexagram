@@ -4454,5 +4454,239 @@
    "kind": "echo",
    "note": "「知止」的来源之一：止指节制"
   }
- ]
+ ],
+ "base": "laozhuang",
+ "needs": {
+  "1": [
+   "dao",
+   "ming2",
+   "wuming"
+  ],
+  "2": [
+   "youwu",
+   "wuwei",
+   "buyanzhijiao",
+   "shengren"
+  ],
+  "3": [
+   "buzheng",
+   "wuwei",
+   "shengren"
+  ],
+  "4": [
+   "zhi"
+  ],
+  "5": [
+   "buren",
+   "shengren"
+  ],
+  "6": [
+   "gushen"
+  ],
+  "7": [
+   "shengren"
+  ],
+  "8": [
+   "buzheng"
+  ],
+  "10": [
+   "wuwei",
+   "yinger",
+   "xuande",
+   "zhiyi"
+  ],
+  "12": [
+   "shengren"
+  ],
+  "16": [
+   "zhi",
+   "guigen"
+  ],
+  "17": [
+   "ziran"
+  ],
+  "18": [
+   "dao",
+   "renyi"
+  ],
+  "19": [
+   "youwu"
+  ],
+  "20": [
+   "yinger"
+  ],
+  "22": [
+   "buzheng",
+   "shengren",
+   "zhiyi"
+  ],
+  "23": [
+   "ziran"
+  ],
+  "24": [
+   "dedao"
+  ],
+  "25": [
+   "dao",
+   "zhi",
+   "ziran"
+  ],
+  "26": [
+   "shengren"
+  ],
+  "27": [
+   "shengren"
+  ],
+  "28": [
+   "yinger",
+   "shengren"
+  ],
+  "29": [
+   "budeyi",
+   "shengren"
+  ],
+  "30": [
+   "budeyi"
+  ],
+  "31": [
+   "dedao",
+   "budeyi"
+  ],
+  "32": [
+   "zhizu",
+   "wuming"
+  ],
+  "33": [
+   "zhizu",
+   "zisheng"
+  ],
+  "34": [
+   "dao"
+  ],
+  "36": [
+   "rouruo"
+  ],
+  "37": [
+   "wuming",
+   "wuwei",
+   "zihua"
+  ],
+  "38": [
+   "de",
+   "wuwei"
+  ],
+  "41": [
+   "wuxing",
+   "de",
+   "wuming"
+  ],
+  "43": [
+   "youwu",
+   "wuwei",
+   "buyanzhijiao"
+  ],
+  "44": [
+   "zhizu"
+  ],
+  "45": [
+   "qingjing"
+  ],
+  "46": [
+   "zhi",
+   "zhizu",
+   "dedao"
+  ],
+  "47": [
+   "tiandao",
+   "shengren"
+  ],
+  "48": [
+   "wuwei"
+  ],
+  "49": [
+   "shengren"
+  ],
+  "51": [
+   "ziran",
+   "xuande"
+  ],
+  "52": [
+   "dao"
+  ],
+  "53": [
+   "dao"
+  ],
+  "55": [
+   "yinger"
+  ],
+  "56": [
+   "zhi",
+   "xuantong"
+  ],
+  "57": [
+   "wuwei",
+   "zihua",
+   "shengren"
+  ],
+  "58": [
+   "shengren"
+  ],
+  "60": [
+   "shengren"
+  ],
+  "63": [
+   "wuwei",
+   "shengren"
+  ],
+  "64": [
+   "ziran",
+   "wuwei",
+   "shengren"
+  ],
+  "65": [
+   "xuande"
+  ],
+  "66": [
+   "buzheng",
+   "shengren"
+  ],
+  "68": [
+   "buzheng"
+  ],
+  "70": [
+   "shengren"
+  ],
+  "71": [
+   "zhi",
+   "shengren"
+  ],
+  "72": [
+   "shengren"
+  ],
+  "73": [
+   "buzheng",
+   "shengren"
+  ],
+  "76": [
+   "rouruo"
+  ],
+  "77": [
+   "dedao",
+   "shengren"
+  ],
+  "78": [
+   "rouruo",
+   "zhi",
+   "shengren"
+  ],
+  "79": [
+   "tiandao",
+   "shengren"
+  ],
+  "81": [
+   "buzheng",
+   "zhi",
+   "shengren"
+  ]
+ }
 }

@@ -7329,5 +7329,461 @@
         "东汉的《参同契》立下了以易理说丹的框架，东晋的《黄庭经》代表了存思一路的高峰，北宋的《悟真篇》把这一切收束进内丹的系统。"
       ]
     }
+  ],
+  "course": [
+    {
+      "title": "第一课 阴阳与生成",
+      "note": "认识阴阳、五行与气，读懂原文中的生成变化之说。",
+      "steps": [
+        {
+          "concept": "yinyang"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 16,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "wuxing"
+        },
+        {
+          "at": {
+            "book": "huangting",
+            "ch": 25,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "qi"
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 3,
+            "seg": 22
+          }
+        }
+      ]
+    },
+    {
+      "title": "第二课 卦象与器象",
+      "note": "从乾坤、坎离读到鼎器，辨认丹书的取象与隐语。",
+      "steps": [
+        {
+          "concept": "qiankun"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 1,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "kanli"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 2,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "dingqi"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 33,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 3,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    {
+      "title": "第三课 丹书的成对隐语",
+      "note": "辨认铅汞与龙虎的配对，理解金丹与火候的隐语。",
+      "steps": [
+        {
+          "concept": "qiangong"
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 3,
+            "seg": 10
+          }
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 9,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "longhu"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 24,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 32,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "jindan"
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 2,
+            "seg": 60
+          }
+        },
+        {
+          "concept": "huohou"
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 3,
+            "seg": 52
+          }
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 3,
+            "seg": 5
+          }
+        }
+      ]
+    },
+    {
+      "title": "第四课：身内的宫府与神灵",
+      "note": "从五形与万神，读到丹田及泥丸的宫府与神号。",
+      "steps": [
+        {
+          "concept": "wuxing2"
+        },
+        {
+          "at": {
+            "book": "huangting",
+            "ch": 1,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "dantian"
+        },
+        {
+          "at": {
+            "book": "huangting",
+            "ch": 2,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "niwan"
+        },
+        {
+          "at": {
+            "book": "huangting",
+            "ch": 7,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    {
+      "title": "第五课 天地与人身相应",
+      "note": "从三才到三关，再看中宫、戊己与脾的对应。",
+      "steps": [
+        {
+          "concept": "sancai"
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 3,
+            "seg": 112
+          }
+        },
+        {
+          "concept": "sanguan"
+        },
+        {
+          "at": {
+            "book": "huangting",
+            "ch": 18,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "zhonggong"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 2,
+            "seg": 1
+          }
+        },
+        {
+          "at": {
+            "book": "huangting",
+            "ch": 13,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    {
+      "title": "第六课 两端为何能够相合",
+      "note": "认识二物与牝牡的取象，读懂同类相合的理由。",
+      "steps": [
+        {
+          "concept": "erwu"
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 2,
+            "seg": 9
+          }
+        },
+        {
+          "concept": "pinmu"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 30,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 27,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "tonglei"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 12,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    {
+      "title": "第七课 从两端走向合一",
+      "note": "从戊己居中、三物含受，读懂三五配数与归一的隐语。",
+      "steps": [
+        {
+          "concept": "wuji"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 2,
+            "seg": 1
+          }
+        },
+        {
+          "concept": "sanwu2"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 14,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 28,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "sanwuyi"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 11,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "huangting",
+            "ch": 25,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    {
+      "title": "第八课 以天象说时机",
+      "note": "理解消息、晦朔与天符怎样为火候提供时序比喻。",
+      "steps": [
+        {
+          "concept": "xiaoxi"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 3,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "huishuo"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 18,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "tianfu"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 4,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    {
+      "title": "第九课：隐语指向何处",
+      "note": "从大道、玄牝到天机，辨明词义与隐语所指。",
+      "steps": [
+        {
+          "concept": "dadao"
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 2,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "huangting",
+            "ch": 1,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "xuanpin"
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 3,
+            "seg": 78
+          }
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 4,
+            "seg": 11
+          }
+        },
+        {
+          "concept": "tianji"
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 1,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "wuzhenpian",
+            "ch": 2,
+            "seg": 62
+          }
+        }
+      ]
+    },
+    {
+      "title": "第十课 会通与返本",
+      "note": "从黄老与三相类看三道会通，再读还丹返本之义。",
+      "steps": [
+        {
+          "concept": "huanglao"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 34,
+            "seg": 4
+          }
+        },
+        {
+          "concept": "sanxianglei"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 34,
+            "seg": 0
+          }
+        },
+        {
+          "concept": "huandan"
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 10,
+            "seg": 0
+          }
+        },
+        {
+          "at": {
+            "book": "cantongqi",
+            "ch": 15,
+            "seg": 0
+          }
+        }
+      ]
+    }
   ]
 }
