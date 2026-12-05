@@ -17,6 +17,43 @@ enum BHWidgetDebug {
 }
 
 /// 一个交互件块:卡片(小题 + 件 + 一行规则性的脚注)+ 卡下的图注(同图解块的图注)。
+/// 白话交互件里「讲这一格的是本书第三十二章《论正官》」「原文见本书第…章」:点了去那一章的原文(白话深读页给;没给就是纯文字)。
+/// 参数:书 id(nil = 白话所属的这本书)、章号(书内序号)。
+private struct BHOpenOriginalKey: EnvironmentKey { static let defaultValue: ((String?, Int) -> Void)? = nil }
+extension EnvironmentValues {
+    var bhOpenOriginal: ((String?, Int) -> Void)? {
+        get { self[BHOpenOriginalKey.self] }
+        set { self[BHOpenOriginalKey.self] = newValue }
+    }
+}
+
+/// 交互件里指向原文某一章的那一行:有去处就是带 › 的链接,没有就是一行小字。
+struct BHOriginLine: View {
+    let text: String
+    var book: String? = nil
+    let ch: Int?
+    let accent: Color
+    @Environment(\.bhOpenOriginal) private var open
+    var body: some View {
+        if let open, let ch {
+            Button { UIImpactFeedbackGenerator(style: .light).impactOccurred(); open(book, ch) } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    Text(text).font(.system(size: 12.5, weight: .medium)).foregroundStyle(accent)
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(accent)
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: 32, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("去读这一章的原文")
+        } else {
+            Text(text).font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+        }
+    }
+}
+
 struct BHWidgetBlock: View {
     let w: BHWidget
     let accent: Color

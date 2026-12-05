@@ -64,7 +64,9 @@ enum CrossBook {
 struct CrossOrigin: Equatable {
     var book: String
     var title: String
-    var label: String { "回到《\(title)》" }
+    /// 页脚那颗钮的字另给(从白话深读跳来看原文:「回到白话」)。
+    var custom: String? = nil
+    var label: String { custom ?? "回到《\(title)》" }
 }
 
 extension UIColor {

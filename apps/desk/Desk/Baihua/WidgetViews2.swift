@@ -393,7 +393,7 @@ struct MatrixBoard: View {
                     }
                 }
                 if let s = Self.seeLine(x) {
-                    Text(s).font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                    BHOriginLine(text: s, ch: x.seeNo, accent: accent)
                 }
             }
             .padding(.horizontal, 12).padding(.vertical, 10)
@@ -519,8 +519,11 @@ struct GejuBoard: View {
         return s
     }
 
+    /// 取格流程讲的是《子平真诠》的格局(MingliGeju 的章号是这本书的)。
+    static let book = "zhenquan"
+
     private func chapterTitle(_ ch: Int) -> String {
-        let t = CrossBook.pack("zhenquan")?.chapter(ch)?.title
+        let t = CrossBook.pack(Self.book)?.chapter(ch)?.title
         return "第" + Numerals.chinese(ch) + "章" + (t.map { "《" + $0 + "》" } ?? "")
     }
 
@@ -553,7 +556,7 @@ struct GejuBoard: View {
                 .overlay(alignment: .leading) { RoundedRectangle(cornerRadius: 1.5).fill(accent.opacity(0.6)).frame(width: 3) }
                 .accessibilityElement(children: .combine)
             }
-            Text("讲这一格的是本书" + chapterTitle(r.ge.ch) + "。").font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+            BHOriginLine(text: "讲这一格的是本书" + chapterTitle(r.ge.ch), book: Self.book, ch: r.ge.ch, accent: accent)
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)

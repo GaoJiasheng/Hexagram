@@ -8,6 +8,15 @@ enum ArtKind: Hashable {
     case banner         // 横版题图(书桌大卡片、学完页)
     case head(Int)      // 某章题头图(阅读页底部)
 
+    /// 不指明显示尺寸时解到多大(长边像素)。原图封面 1024×1536、题图与章题头 1536×1024;
+    /// 封面最大也就显示到三百来点高,解到 900 足够(一张从 6.3 MB 降到 2.2 MB),题图与章题头铺满屏宽,照原尺寸。
+    var defaultMaxPixel: CGFloat {
+        switch self {
+        case .cover: 900
+        case .banner, .head: 1600
+        }
+    }
+
     var fileName: String {
         switch self {
         case .cover: "cover.jpg"
@@ -38,7 +47,18 @@ final class ArtStore {
         return d
     }()
 
-    init() { memory.countLimit = 24 }
+    /// 走查 P-9:此前按原尺寸解码、只按张数限 24 张(书目一滚 219 MB 不回落)。现在按显示尺寸降采样解码,内存缓存按字节封顶。
+    static let memoryBytes = 64 * 1024 * 1024
+
+    init() {
+        memory.countLimit = 120
+        memory.totalCostLimit = Self.memoryBytes
+    }
+
+    private func keep(_ img: UIImage, _ key: NSString) {
+        let cost = img.cgImage.map { $0.bytesPerRow * $0.height } ?? 0
+        memory.setObject(img, forKey: key, cost: cost)
+    }
 
     /// 清单里有没有这张图(不管下没下到本机)。
     func has(_ book: BookInfo, _ kind: ArtKind) -> Bool {
@@ -50,24 +70,26 @@ final class ArtStore {
         }
     }
 
-    func image(_ book: BookInfo, _ kind: ArtKind) -> UIImage? {
+    /// maxPixel:显示处要的长边像素(书目小缩略图给 240 之类);不给按 kind 的默认。
+    func image(_ book: BookInfo, _ kind: ArtKind, maxPixel: CGFloat? = nil) -> UIImage? {
         _ = version   // 让调用方的视图观察到 version
         guard has(book, kind), let art = book.art else { return nil }
-        if book.isDeskbook { return local(book, kind) }
+        let px = min(maxPixel ?? kind.defaultMaxPixel, kind.defaultMaxPixel)
+        if book.isDeskbook { return local(book, kind, maxPixel: px) }
         let dir = bookDir(book.id, v: art.v)
-        let key = "\(book.id)/\(art.v)/\(kind.fileName)" as NSString
+        let key = "\(book.id)/\(art.v)/\(kind.fileName)@\(Int(px))" as NSString
         if let img = memory.object(forKey: key) { return img }
         let file = dir.appendingPathComponent(kind.fileName)
-        if let d = try? Data(contentsOf: file), let img = UIImage(data: d) {
-            memory.setObject(img, forKey: key)
+        if FileManager.default.fileExists(atPath: file.path), let img = Downsample.image(file, maxPixel: px) {
+            keep(img, key)
             return img
         }
-        fetch(book.id, v: art.v, kind: kind, to: file)
+        fetch(book.id, v: art.v, kind: kind, to: file)      // 没下过、或本机那张解不开:(重新)下
         return nil
     }
 
     /// 书包的图在本机包里:封面 / 题图 / 章题头图按包内路径取,缩到 1600 像素以内再进内存(包里的图长边可到 4096)。
-    private func local(_ book: BookInfo, _ kind: ArtKind) -> UIImage? {
+    private func local(_ book: BookInfo, _ kind: ArtKind, maxPixel px: CGFloat) -> UIImage? {
         let path: String?
         switch kind {
         case .cover: path = book.cover ?? book.banner
@@ -75,10 +97,10 @@ final class ArtStore {
         case .head(let n): path = DeskbookStore.shared.pack(book.id)?.chapter(n)?.meta?.head
         }
         guard let url = DeskbookStore.shared.media(book.id, path) else { return nil }
-        let key = "db/\(book.id)/\(book.version)/\(kind.fileName)" as NSString
+        let key = "db/\(book.id)/\(book.version)/\(kind.fileName)@\(Int(px))" as NSString
         if let img = memory.object(forKey: key) { return img }
-        guard let img = Downsample.image(url, maxPixel: 1600) else { return nil }
-        memory.setObject(img, forKey: key)
+        guard let img = Downsample.image(url, maxPixel: px) else { return nil }
+        keep(img, key)
         return img
     }
 

@@ -342,6 +342,12 @@ func ringPoint(_ i: Int, _ n: Int, center c: CGPoint, r: CGFloat) -> CGPoint {
     let a = -Double.pi / 2 + Double(i) * 2 * .pi / Double(n)
     return CGPoint(x: c.x + r * cos(a), y: c.y + r * sin(a))
 }
+/// 十二地支盘上第 i 支(子 = 0)的位置:子在正下方(北)、卯在左(东)、午在上(南)、酉在右(西)——
+/// 与白话十二支盘(DizhiBoard)、网站同一个朝向(概念卡的合冲刑害环此前子在上,两处朝向相反)。
+func zhiPoint(_ i: Int, center c: CGPoint, r: CGFloat) -> CGPoint {
+    let a = (90.0 + Double(i) * 30) * .pi / 180
+    return CGPoint(x: c.x + r * cos(a), y: c.y + r * sin(a))
+}
 /// 箭头:落在 p,从 q 方向来。
 func arrowHead(_ p: CGPoint, from q: CGPoint, len: CGFloat = 8) -> Path {
     let ang = atan2(p.y - q.y, p.x - q.x)
@@ -775,7 +781,7 @@ private struct HechongTable: View {
                     Canvas { ctx, _ in if let rel { draw(ctx, rel, c: c, r: r) } }
                         .accessibilityHidden(true)
                     ForEach(Array(GanzhiRules.zhi.enumerated()), id: \.offset) { i, z in
-                        node(z, rel).position(ringPoint(i, 12, center: c, r: r))
+                        node(z, rel).position(zhiPoint(i, center: c, r: r))
                             .accessibilitySortPriority(Double(12 - i))
                     }
                 }
@@ -862,7 +868,7 @@ private struct HechongTable: View {
     private func draw(_ ctx: GraphicsContext, _ rel: MingliTables.ZhiRelations, c: CGPoint, r: CGFloat) {
         let idx = Dictionary(uniqueKeysWithValues: GanzhiRules.zhi.enumerated().map { ($0.element, $0.offset) })
         guard let i0 = idx[rel.zhi] else { return }
-        let p0 = ringPoint(i0, 12, center: c, r: r)
+        let p0 = zhiPoint(i0, center: c, r: r)
         // 连线:六合、三合实线;冲双线;刑点线;害虚线。同一对上有两种关系的,各自往旁边让一点
         var links: [(String, LineStyle)] = []
         if let l = rel.liuhe { links.append((l.partner, .solid)) }
@@ -875,7 +881,7 @@ private struct HechongTable: View {
             guard let j = idx[link.0] else { continue }
             let same = links.enumerated().filter { $0.element.0 == link.0 }.map(\.offset)
             let shift = CGFloat((same.firstIndex(of: k) ?? 0)) * 6 - CGFloat(same.count - 1) * 3
-            let (a, b) = trimmed(p0, ringPoint(j, 12, center: c, r: r), 24)
+            let (a, b) = trimmed(p0, zhiPoint(j, center: c, r: r), 24)
             let dx = b.x - a.x, dy = b.y - a.y, l = max(hypot(dx, dy), 0.001)
             let nx = -dy / l, ny = dx / l
             for dd in (link.1 == .double ? [-2.2, 2.2] : [0.0]) {
@@ -889,7 +895,7 @@ private struct HechongTable: View {
         // 三会:圈出同方另两支;自刑:选中的那支外面一圈点线
         for o in rel.sanhui?.others ?? [] {
             guard let j = idx[o] else { continue }
-            let p = ringPoint(j, 12, center: c, r: r)
+            let p = zhiPoint(j, center: c, r: r)
             ctx.stroke(Path(ellipseIn: CGRect(x: p.x - 27, y: p.y - 27, width: 54, height: 54)), with: .color(accent.opacity(0.7)), lineWidth: 1.2)
         }
         if rel.xing?.isSelf == true {

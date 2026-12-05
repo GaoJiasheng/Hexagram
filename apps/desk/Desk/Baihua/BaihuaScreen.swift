@@ -109,6 +109,8 @@ struct BaihuaScreen: View {
     @State private var lastTouch = Date.distantPast
     /// 打开着的脑图(聚焦哪一章;0 = 不聚焦)
     @State private var mapFocus: MapFocus?
+    /// 从交互件跳去看原文(「讲这一格的是本书第三十二章」):盖在白话上的阅读页,收起就回到白话原处
+    @State private var original: OtherReader?
     @Environment(\.mindMapReturn) private var mindMapReturn
 
     private var book: BookInfo { target.book }
@@ -184,6 +186,22 @@ struct BaihuaScreen: View {
                     VStack(spacing: 12) {
                         if !BaihuaStore.shared.offered(book) {
                             Text("这一\(book.unit)还没有\(book.deepLabel)").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                        } else if chapterHasNone {
+                            // 包已在手、这一章就是没有(书包里只有部分章带文章;典籍白话没铺到的章):给空状态,不一直转圈(走查 U-6)
+                            Image(systemName: "doc.text").font(.system(size: 28)).foregroundStyle(Ink.faint).accessibilityHidden(true)
+                            Text("这一\(book.unit)没有\(book.deepLabel)").font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
+                            Text(target.chapter.numberedLabel(unit: book.unit)).font(.system(size: 14)).foregroundStyle(Ink.soft).multilineTextAlignment(.center)
+                            if bookMode, let n = neighborArticle(after: true) {
+                                Button("下一篇 · \(n.title)") { nav?.go(n.no, nil, nil) }
+                                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(theme.accentColor)
+                                    .lineLimit(1)
+                                    .padding(.horizontal, 20).padding(.vertical, 9).background(theme.accentColor.opacity(0.1), in: Capsule())
+                                    .padding(.top, 4)
+                            }
+                            if bookMode, let p = neighborArticle(after: false) {
+                                Button("上一篇 · \(p.title)") { nav?.go(p.no, nil, nil) }
+                                    .font(.system(size: 14)).foregroundStyle(Ink.soft).lineLimit(1)
+                            }
                         } else if BaihuaStore.shared.failed.contains(book.id) {
                             Image(systemName: "wifi.exclamationmark").font(.system(size: 28)).foregroundStyle(Ink.faint).accessibilityHidden(true)
                             Text("白话深读没取到").font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
@@ -203,6 +221,7 @@ struct BaihuaScreen: View {
                 }
             }
             .overlay(alignment: .top) { chrome(sideTOC: sideTOC) }
+            .highlightUndoBar(enabled: sheet == nil)
         }
         .onAppear {
             #if DEBUG
@@ -223,6 +242,8 @@ struct BaihuaScreen: View {
                          onDone: finishReplay ? nil : { showFinish = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { dismiss() } })
         }
         .onChange(of: phase) { _, p in if p == .active && mapFocus == nil { clock.start(target.chapter.src) } else { clock.settle() } }
+        .fullScreenCover(item: $original, onDismiss: { clock.start(target.chapter.src) }) { o in ReaderScreen(model: o.model) }
+        .environment(\.bhOpenOriginal, bookMode ? nil : { id, ch in openOriginal(id, ch) })
         .fullScreenCover(item: $mapFocus, onDismiss: { clock.start(target.chapter.src) }) { f in
             MindMapScreen(book: book, focusChapter: f.ch) { ch in
                 mapFocus = nil
@@ -238,6 +259,31 @@ struct BaihuaScreen: View {
         }
         .onChange(of: sheet?.id) { _, _ in touch() }
         .statusBarHidden(false)
+    }
+
+    /// 交互件里的「本书第几章」:盖一层阅读页读那一章的原文(页脚「回到白话」或左上角收起,白话还在原处)。
+    /// 白话所属的这本书、或别的已下载的书(取格流程讲的是《子平真诠》)。
+    private func openOriginal(_ id: String?, _ ch: Int) {
+        let bid = id ?? book.id
+        guard let b = bid == book.id ? book : Library.shared.book(bid), Library.shared.isDownloaded(b) || bid == book.id,
+              let p = Library.shared.pack(b), p.chapters.indices.contains(ch - 1) else { return }
+        clock.settle()
+        let m = ReaderModel(book: b, pack: p, start: ReadPos(ch: ch, seg: 0, at: Date()))
+        m.crossOrigin = CrossOrigin(book: book.id, title: book.title, custom: "回到白话")
+        original = OtherReader(model: m)
+    }
+
+    /// 内容已在手、这一章确实没有文章:书包的文章在本机包里现读,读不到就是没有;典籍的白话包已载入、这一章不在里面。
+    private var chapterHasNone: Bool {
+        if book.isDeskbook { return true }
+        return BaihuaStore.shared.file(book) != nil && BaihuaStore.shared.subs(book, no).isEmpty
+    }
+
+    /// 前后最近一篇有文章的章(书 / 文集的空章页上给「下一篇」)。
+    private func neighborArticle(after: Bool) -> Chapter? {
+        guard let p = pack else { return nil }
+        let has = { (c: Chapter) in c.meta?.article == true && c.no > 0 }
+        return after ? p.chapters.first { $0.no > no && has($0) } : p.chapters.last { $0.no < no && has($0) }
     }
 
     /// 链接只认 https;先问再用系统浏览器开。

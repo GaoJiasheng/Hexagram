@@ -208,6 +208,9 @@ struct CatalogSheet: View {
 
     // MARK: 行
 
+    /// 书目缩略图 48×72 点:按三倍屏解到 240 像素长边就够(走查 P-9)。
+    static let thumbPixel: CGFloat = 240
+
     private func thumb(_ img: UIImage?, title: String, theme: BookTheme) -> some View {
         CoverView(title: title, image: img, theme: theme)
             .frame(width: 48, height: 72).clipShape(RoundedRectangle(cornerRadius: 4))
@@ -216,7 +219,7 @@ struct CatalogSheet: View {
 
     private func officialRow(_ b: BookInfo) -> some View {
         HStack(spacing: 14) {
-            thumb(ArtStore.shared.image(b, .cover), title: b.title, theme: b.theme)
+            thumb(ArtStore.shared.image(b, .cover, maxPixel: Self.thumbPixel), title: b.title, theme: b.theme)
             VStack(alignment: .leading, spacing: 4) {
                 Text(b.title).font(Fonts.song(18, bold: true)).lineLimit(2)
                 Text("\(b.sizeLabel) · \(b.chars >= 10000 ? Fmt.charsText(b.chars) : "\(b.chars) 字") · \(ByteCountFormatter.string(fromByteCount: Int64(b.totalBytes), countStyle: .file))")
@@ -312,7 +315,7 @@ struct CatalogSheet: View {
 
     private func mineRow(_ b: BookInfo) -> some View {
         HStack(spacing: 14) {
-            thumb(ArtStore.shared.image(b, .cover), title: b.title, theme: b.theme)
+            thumb(ArtStore.shared.image(b, .cover, maxPixel: Self.thumbPixel), title: b.title, theme: b.theme)
             VStack(alignment: .leading, spacing: 4) {
                 Text(b.title).font(Fonts.song(17, bold: true)).lineLimit(2)
                 Text(meta(b.kindLabel, b.chapters, b.unit, DeskbookStore.shared.record(b.id)?.fileBytes) + " · 第 \(b.revision ?? 1) 版").font(.system(size: 12)).foregroundStyle(Ink.soft)

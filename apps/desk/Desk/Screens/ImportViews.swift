@@ -50,6 +50,9 @@ final class ImportCenter {
     var openRequest: OpenRequest?
     @ObservationIgnored private var file: URL?
     @ObservationIgnored private weak var host: UIViewController?
+    /// 每收起一次卡片加一:还在跑的下载 / 读包回来时对一下,不是这一轮的就丢掉,不再把卡片弹出来(走查 U-5)。
+    @ObservationIgnored private var round = 0
+    @ObservationIgnored private var fetchTask: Task<Void, Never>?
 
     private let inbox: URL = {
         let d = FileManager.default.temporaryDirectory.appendingPathComponent("import", isDirectory: true)
@@ -77,9 +80,12 @@ final class ImportCenter {
     func fetch(_ link: URL) {
         guard Self.allowed(link) else { show(.failed("只认 https 开头的链接")); return }
         show(.reading("正在下载书包…"))
-        Task {
+        let r = round
+        fetchTask = Task {
             do {
                 let (tmp, resp) = try await Library.session.download(from: link)
+                // 下载期间点了「取消」:丢掉下好的文件,什么都不弹
+                guard r == round else { try? FileManager.default.removeItem(at: tmp); return }
                 guard let code = (resp as? HTTPURLResponse)?.statusCode, code == 200 else { throw DeskbookError("下载没成功（\((resp as? HTTPURLResponse)?.statusCode ?? 0)）") }
                 let size = (try? FileManager.default.attributesOfItem(atPath: tmp.path)[.size] as? Int) ?? 0
                 if size > DBRules.totalBytes { throw DeskbookError("书包超过 300 MB") }
@@ -87,6 +93,7 @@ final class ImportCenter {
                 try FileManager.default.moveItem(at: tmp, to: to)
                 read(to, name: link.lastPathComponent)
             } catch {
+                guard r == round else { return }          // 取消引起的报错(或取消之后才报的错):不弹
                 show(.failed((error as? LocalizedError)?.errorDescription ?? "下载没成功，检查一下链接与网络"))
             }
         }
@@ -103,9 +110,11 @@ final class ImportCenter {
     private func read(_ f: URL, name: String) {
         file = f
         show(.reading("正在读书包…"))
+        let r = round
         Task {
             do {
                 let p = try await Task.detached(priority: .userInitiated) { try DeskbookInstaller.inspect(f) }.value
+                guard r == round else { try? FileManager.default.removeItem(at: f); return }     // 读包期间取消了
                 if Library.shared.isOfficial(p.book.id) { throw DeskbookError("这本书包的 id「\(p.book.id)」与官方典籍重名，书桌不收。请换一个 id（自己做的书以 u- 开头）。") }
                 let rel: Relation
                 if let old = DeskbookStore.shared.info(p.book.id) {
@@ -114,6 +123,7 @@ final class ImportCenter {
                 } else { rel = .new }
                 state = .ready(p, rel)
             } catch {
+                guard r == round else { try? FileManager.default.removeItem(at: f); return }
                 discard()
                 state = .failed((error as? LocalizedError)?.errorDescription ?? "书包读不开")
             }
@@ -139,6 +149,8 @@ final class ImportCenter {
 
     func close(read: Bool = false) {
         if read, case .done(let b, _) = state { openRequest = OpenRequest(id: b.id, ch: nil, home: true) }
+        round += 1
+        fetchTask?.cancel(); fetchTask = nil
         discard()
         state = nil
         host?.dismiss(animated: true)
@@ -225,8 +237,12 @@ struct ImportCard: View {
             Text("这个书包导不进来").font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text)
             Text(m).font(.system(size: 15)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
-            Text("书包的格式见「我的 → 自定义导入」里的标准；用校验器 deskbook.mjs validate 查一遍，会指出是哪个文件、哪一块。")
+            // 走查 U-14:此前写「我的 → 自定义导入」,App 里没有叫「我的」的入口。改指真实入口,并直接给一条能点的
+            Text("书包的格式见「添书 → 导入 → 怎么做一本书包」（账号面板里的「自定义导入」是同一页）；用校验器 deskbook.mjs validate 查一遍，会指出是哪个文件、哪一块。")
                 .font(.system(size: 13)).foregroundStyle(Ink.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+            NavigationLink { CustomImportScreen() } label: {
+                Label("怎么做一本书包", systemImage: "questionmark.circle").font(.system(size: 14, weight: .medium))
+            }
             Button("好") { center.close() }.buttonStyle(.borderedProminent).padding(.top, 6)
         }
     }

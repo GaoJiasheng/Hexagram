@@ -215,9 +215,9 @@ struct YaoCardPage: View {
                                 ConceptChip(name: r.title, accent: accent) { openConcept(cid) }
                                     .accessibilityLabel(r.title + "\u{FF0C}概念卡：" + cc.name)
                             } else {
+                                // 还没有卡的占辞:纯文字,不描边、不带 ›,一看就不可点(此前描了边,像签却点不动);补了卡自动走上面那支
                                 Text(r.title).font(Fonts.song(15)).foregroundStyle(Ink.soft)
-                                    .padding(.horizontal, 11).padding(.vertical, 7)
-                                    .overlay(Capsule().stroke(Ink.line, lineWidth: 1))
+                                    .padding(.horizontal, 4).padding(.vertical, 7)
                                     .accessibilityLabel(r.title + "\u{FF0C}还没有卡")
                             }
                         }

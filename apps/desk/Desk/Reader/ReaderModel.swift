@@ -221,13 +221,29 @@ final class ReaderModel {
     }
 
     /// 轻点一段:展开 / 收起这一段的译文。留在这一段所在的页。
+    /// 这一段若从前一页起头(点的是它在这一页的后半),展开 / 收起后仍留在这一页,不跳回段首那页(走查 U-2)。
     func toggle(seg: Int, inChapter ch: Int) {
         guard !showTranslation, !(chapter(ch).segs[seg].t ?? "").isEmpty else { return }
+        // 改之前:这一段从第几页起头、现在在它的第几页
+        let onPage: Int? = current.ch == ch ? current.page : nil
+        let oldStart: Int? = layouts[ch]?.page(forSeg: seg)
         var s = revealed[ch] ?? []
         if s.contains(seg) { s.remove(seg) } else { s.insert(seg) }
         revealed[ch] = s
         anchorSeg = seg
         rebuild()
+        guard let onPage, let oldStart, onPage > oldStart, current.ch == ch else { return }
+        // 译文排在这一段原文之后,段首之后的几页原文版面不变:照原来隔了几页落回去,
+        // 但不越过这一段的末页(收起时译文那几页没了)
+        let l = layout(ch)
+        let start = l.page(forSeg: seg)
+        let segCount = chapter(ch).segs.count
+        let last = seg + 1 < segCount ? l.page(forSeg: seg + 1) : l.pageCount - 1
+        let want = min(start + (onPage - oldStart), max(start, min(last, l.pageCount - 1)))
+        guard want != current.page else { return }
+        current = PageRef(ch: ch, page: want)
+        layoutVersion += 1
+        remember()
     }
 
     /// 读法包换了(刚下好):按新包重排,留在原来那一段。

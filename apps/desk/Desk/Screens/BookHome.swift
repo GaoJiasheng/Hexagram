@@ -578,17 +578,24 @@ struct BookHomeScreen: View {
                 .background(book.theme.solidColor, in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(.white)     // 深色外观压深一档,白字看得清
             }
             .buttonStyle(.plain)
-            Button {
-                if on { library.remove(book.id) } else { library.putOnShelf(book.id) }
-            } label: {
-                Label(on ? "在书桌上" : "放上书桌", systemImage: on ? "checkmark" : "plus")
-                    .font(.system(size: 15, weight: .semibold))
-                    .padding(.horizontal, 16).padding(.vertical, 15)
-                    .background(accent.opacity(0.1), in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(accent)
+            // 已在书桌上:点一下先出菜单,再点「从书桌收起」才收(走查 U-15:此前一点就收,误触就没了)
+            if on {
+                Menu {
+                    Button("从书桌收起", systemImage: "tray.and.arrow.up", role: .destructive) { library.remove(book.id) }
+                } label: { shelfLabel(on: true) }
+                .accessibilityHint("打开菜单，可从书桌收起")
+            } else {
+                Button { library.putOnShelf(book.id) } label: { shelfLabel(on: false) }
+                    .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
-            .accessibilityHint(on ? "点一下从书桌收起" : "")
         }
+    }
+
+    private func shelfLabel(on: Bool) -> some View {
+        Label(on ? "在书桌上" : "放上书桌", systemImage: on ? "checkmark" : "plus")
+            .font(.system(size: 15, weight: .semibold))
+            .padding(.horizontal, 16).padding(.vertical, 15)
+            .background(accent.opacity(0.1), in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(accent)
     }
 
     // MARK: 观书式的书:总纲 / 分章

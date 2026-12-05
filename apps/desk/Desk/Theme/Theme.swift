@@ -8,7 +8,9 @@ enum Ink {
     static let card = Color(UIColor.pair("#FFFFFF", "#24211E"))
     static let text = Color(UIColor.inkText)
     static let soft = Color(UIColor.inkSoft)
-    static let faint = Color(UIColor.pair("#A79F94", "#756E65"))
+    /// 淡字(声明、提示、注脚)。走查 U-10:原来浅色 #A79F94 在纸色上只有 2.5:1;现取在全部书的纸色上都 ≥ 4.5:1 的一档
+    /// (浅色最差 #F4EEE9 上 4.6:1;深色在纸 / 卡片上 5.5 / 4.8:1)。
+    static let faint = Color(UIColor.inkFaint)
     static let line = Color(UIColor.pair("#E9E2D6", "#34302B"))
     static let cinnabar = Color(UIColor.pair("#C8472F", "#E0654A"))
 }
@@ -33,7 +35,7 @@ extension UIColor {
     }
     static let inkText = pair("#2A2623", "#EAE3D7")
     static let inkSoft = pair("#6F675E", "#A9A195")
-    static let inkFaint = pair("#A79F94", "#756E65")
+    static let inkFaint = pair("#736A5F", "#948C80")
 
     /// 相对亮度(WCAG)。
     var luminance: CGFloat {

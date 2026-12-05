@@ -143,6 +143,7 @@ struct ReaderScreen: View {
             }
         }
         .overlay { highlightCard }
+        .highlightUndoBar(enabled: sheet == nil)
         .overlay { tocSidePanel }
         .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height && $0.size.width >= 900 } action: { wide = $0; if !$0 { tocPanel = false } }
         .sheet(item: $sheet) { s in sheetView(s) }
@@ -768,19 +769,43 @@ struct ReaderScreen: View {
                     footerCaption
                 }
             }
-            // 翻页点:这一章有几页、现在在第几页
-            HStack(spacing: 5) {
-                ForEach(0..<min(n, 12), id: \.self) { i in
-                    Capsule().fill(i == min(model.current.page, 11) ? theme.accentColor : theme.accentColor.opacity(0.22))
-                        .frame(width: i == min(model.current.page, 11) ? 16 : 6, height: 6)
+            // 翻页点:这一章有几页、现在在第几页。超过 12 页改写「12 / 37」(走查 U-3:此前点只有 12 个,第 12 页往后高亮停在最后一点)
+            if n > Self.maxDots {
+                pageCounter(page: model.current.page, of: n)
+            } else {
+                HStack(spacing: 5) {
+                    ForEach(0..<n, id: \.self) { i in
+                        Capsule().fill(i == model.current.page ? theme.accentColor : theme.accentColor.opacity(0.22))
+                            .frame(width: i == model.current.page ? 16 : 6, height: 6)
+                    }
                 }
+                .animation(.spring(duration: 0.3), value: model.current.page)
             }
-            .animation(.spring(duration: 0.3), value: model.current.page)
         }
         .animation(.spring(duration: 0.45, bounce: 0.4), value: model.learnedFlash)
         .frame(height: 20)      // 定高:「轻点一段看译文」只在首页出现,页脚高度一变正文区就变,会触发重排把页面弹回去
         .padding(.horizontal, 28)
         .padding(.vertical, 12)
+    }
+
+    static let maxDots = 12
+
+    /// 长章的页码:细进度条 + 「12 / 37」。
+    private func pageCounter(page: Int, of n: Int) -> some View {
+        let p = min(max(page, 0), n - 1)
+        return HStack(spacing: 7) {
+            Capsule().fill(theme.accentColor.opacity(0.22)).frame(width: 44, height: 4)
+                .overlay(alignment: .leading) {
+                    Capsule().fill(theme.accentColor).frame(width: max(6, 44 * CGFloat(p + 1) / CGFloat(n)), height: 4)
+                }
+            Text("\(p + 1) / \(n)")
+                .font(.system(size: 12, weight: .medium).monospacedDigit())
+                .foregroundStyle(theme.accentColor)
+                .lineLimit(1).fixedSize()
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("第 \(p + 1) 页，共 \(n) 页")
+        .animation(.easeOut(duration: 0.2), value: page)
     }
 
     /// 「↩ 回到《大学》」:收起这本书,回到原书原处(原书那一页一直叠在下面,没动过)。

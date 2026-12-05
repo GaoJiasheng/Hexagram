@@ -54,7 +54,7 @@ struct HighlightPanel: View {
                         Label(h.hasNote ? "改批注" : "写批注", systemImage: "square.and.pencil")
                     }
                     .buttonStyle(.bordered)
-                    Button(role: .destructive) { store.delete(id); shut() } label: {
+                    Button(role: .destructive) { store.deleteUndoably(id); shut() } label: {
                         Image(systemName: "trash")
                     }
                     .buttonStyle(.bordered)
@@ -71,6 +71,51 @@ struct HighlightPanel: View {
             Color.clear.frame(height: 1).onAppear { shut() }
         }
     }
+}
+
+/// 「已删除 · 撤销」:删了一条划线后在页面底部停几秒,点「撤销」原样复活(走查 U-4)。
+struct HighlightUndoBar: ViewModifier {
+    static let seconds: Double = 6
+    /// 上面盖着表单时不出(iPad 的表单不遮满屏,两处各出一条就重了);表单收起后还在时限内,照出。
+    var enabled = true
+    func body(content: Content) -> some View {
+        let store = HighlightStore.shared
+        content.overlay(alignment: .bottom) {
+            if enabled, let h = store.lastDeleted {
+                HStack(spacing: 14) {
+                    Image(systemName: "trash").font(.system(size: 14)).foregroundStyle(Ink.soft).accessibilityHidden(true)
+                    Text(h.hasNote ? "已删除划线和批注" : "已删除划线").font(.system(size: 15)).foregroundStyle(Ink.text)
+                    Spacer(minLength: 8)
+                    Button {
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        store.undoDelete()
+                    } label: {
+                        Text("撤销").font(.system(size: 15, weight: .semibold)).foregroundStyle(Ink.cinnabar)
+                            .padding(.horizontal, 6).frame(minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.leading, 18).padding(.trailing, 10)
+                .frame(maxWidth: 460)
+                .background(Ink.card, in: Capsule())
+                .overlay(Capsule().stroke(Ink.line, lineWidth: 1))
+                .shadow(color: .black.opacity(0.14), radius: 14, y: 4)
+                .padding(.horizontal, 20).padding(.bottom, 28)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .task(id: h.id) {
+                    try? await Task.sleep(nanoseconds: UInt64(Self.seconds * 1_000_000_000))
+                    if !Task.isCancelled { withAnimation(.easeOut(duration: 0.2)) { store.dismissUndo(h.id) } }
+                }
+                .accessibilityElement(children: .contain)
+            }
+        }
+        .animation(.spring(duration: 0.3), value: store.lastDeleted?.id)
+    }
+}
+
+extension View {
+    /// 删划线后的「撤销」条。
+    func highlightUndoBar(enabled: Bool = true) -> some View { modifier(HighlightUndoBar(enabled: enabled)) }
 }
 
 /// 表单按内容定高(量到高度之前先给一个估值,免得第一帧弹得过高)。
@@ -190,7 +235,7 @@ struct HighlightsSheet: View {
                         ForEach(rows) { h in
                             Button { pick(h) } label: { row(h) }
                                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                    Button(role: .destructive) { store.delete(h.id) } label: { Label("删除", systemImage: "trash") }
+                                    Button(role: .destructive) { store.deleteUndoably(h.id) } label: { Label("删除", systemImage: "trash") }
                                 }
                         }
                     } header: {
@@ -202,6 +247,7 @@ struct HighlightsSheet: View {
                 .id("\(onlyNotes)|\(layer)|\(store.version)")
             }
             .listStyle(.insetGrouped)
+            .highlightUndoBar()
             .navigationTitle("划线与批注").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("关闭") { dismiss() } }
