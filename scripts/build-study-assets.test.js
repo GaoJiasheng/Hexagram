@@ -36,8 +36,9 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
     expect(r.errors.join('\n')).toMatch(/nosuchbook/)
   })
 
-  it('真源 19 本全部回查全中;每片 ≤ 400 KB;周易并进 derived 的派生片段', () => {
-    expect(studyIds()).toHaveLength(19)
+  it('真源各本(手写 19 本起,Codex 起草人审转正的陆续加入)全部回查全中;每片 ≤ 400 KB;周易并进 derived 的派生片段', () => {
+    expect(studyIds().length).toBeGreaterThanOrEqual(19)
+    expect(studyIds()).toEqual(expect.arrayContaining(['mengzi', 'xunzi', 'luozhijing', 'yijing']))
     expect(loadStudy('yijing').xrefs?.length).toBeGreaterThan(100)
     const res = collectStudy()
     expect(res.errors).toEqual([])

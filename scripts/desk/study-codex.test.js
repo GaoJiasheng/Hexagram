@@ -6,6 +6,7 @@ import path from 'node:path'
 import {
   CLASS_OF, planUnits, buildUnitInput, sanitizeUnit, buildShapeInput, sanitizeShape, parseErr, pruneOnce, echoCandidates, clauseWith,
   mergeUnits, assemblePack, buildBookInput, sanitizeBook, createRunner, texts, trimDeep, redFor, META_RE, keysFor,
+  spreadPick, pickConcept,
 } from './study-codex.mjs'
 import { applyStudy, writeStaged, groupErrors } from './study-apply.mjs'
 import { checkStudy, TOP_KEYS } from './check-desk-study.mjs'
@@ -340,5 +341,40 @@ describe('跑法与入暂存', () => {
   it('META_RE 认得指着产品说话的词', () => {
     expect(META_RE.test('书桌里收的')).toBe(true)
     expect(META_RE.test('吴起论兵')).toBe(false)
+  })
+
+  it('spreadPick:候选多于上限时按章摊开,不只取前几章', () => {
+    const items = []
+    for (let ch = 1; ch <= 10; ch++) for (let seg = 0; seg < 3; seg++) items.push({ ch, seg, k: `${ch}-${seg}` })
+    const got = spreadPick(items, 12)
+    expect(got).toHaveLength(12)
+    expect(new Set(got.map((x) => x.ch)).size).toBe(10)
+    expect(got.map((x) => x.ch)).toEqual([...got.map((x) => x.ch)].sort((a, b) => a - b))
+    expect(spreadPick(items.slice(0, 5), 12)).toHaveLength(5)
+  })
+
+  it('pickConcept:只收段旨点到这个词的段,每章先一处,带段旨作 note', () => {
+    const chs = new Map([[1, ['法者，编著之图籍。', '以法治国。', '其法甚明。']], [2, ['法不阿贵。', '术者，藏之于胸中。']], [3, ['法莫如显。']]])
+    const marks = { 1: { 0: { gist: '界说法为公布的图籍。' }, 1: { gist: '以法治国。' }, 2: { gist: '说某事甚明。' } }, 2: { 0: { gist: '主张法不避权贵。' } }, 3: { 0: { gist: '法要公开。' } } }
+    const got = pickConcept({ name: '法', terms: ['法'] }, chs, marks, 3)
+    expect(got.map((x) => `${x.at.ch}.${x.at.seg}`)).toEqual(['1.0', '2.0', '3.0'])
+    expect(pickConcept({ name: '法', terms: ['法'] }, chs, marks, 12).map((x) => `${x.at.ch}.${x.at.seg}`)).not.toContain('1.2')
+    expect(got[0].note).toBe('界说法为公布的图籍。')
+    expect(got[0].at.k).toContain('法')
+  })
+
+  it('assemblePack 认 shape.assemble:personMin / noSet / noPath,说话人带 kind', () => {
+    const marks = { 1: { 0: { says: [{ k: '文侯曰', who: 'wenhou' }] }, 1: { says: [{ k: '文侯曰', who: 'wenhou' }] }, 2: { says: [{ k: '诗云', who: 'shi' }] } } }
+    const book = { chapters: [{ no: 1, title: '一', segs: [{ o: '文侯曰：可。' }, { o: '文侯曰：善。' }, { o: '诗云：如切。' }] }] }
+    const shape = { speakers: { wenhou: { name: '文侯' }, shi: { name: '诗', kind: 'book' } }, pack: {} }
+    const merged = { marks, skeleton: {}, topics: [], recite: [], parallel: [], newSpeakers: {} }
+    const a = assemblePack('wuzi', { shape, merged, book }).pack
+    expect(a.sets['person:wenhou'].items).toHaveLength(2)
+    expect(a.speakers.shi.kind).toBe('book')
+    expect(a.sets['person:shi']).toBeUndefined()
+    const b = assemblePack('wuzi', { shape: { ...shape, assemble: { personMin: 3 } }, merged, book }).pack
+    expect(b.sets?.['person:wenhou']).toBeUndefined()
+    const c = assemblePack('wuzi', { shape: { ...shape, assemble: { noSet: ['wenhou'] } }, merged, book }).pack
+    expect(c.sets?.['person:wenhou']).toBeUndefined()
   })
 })

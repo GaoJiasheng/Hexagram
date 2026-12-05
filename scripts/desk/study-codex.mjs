@@ -741,6 +741,53 @@ export function mergeUnits(outs) {
   return res
 }
 
+/** 候选多于 max 时按章摊开挑(各章按候选数分得名额、至少一条,章内等距取),免得只取到前几章;不多于 max 原样返回。items 须按章段排好。 */
+export function spreadPick(items, max) {
+  if (items.length <= max) return items
+  const byCh = new Map()
+  for (const x of items) { if (!byCh.has(x.ch)) byCh.set(x.ch, []); byCh.get(x.ch).push(x) }
+  const quota = new Map([...byCh].map(([ch, a]) => [ch, Math.max(1, Math.floor((max * a.length) / items.length))]))
+  let total = [...quota.values()].reduce((a, b) => a + b, 0)
+  // 名额多了从候选最多的章减,少了往候选最多、还有余的章加
+  const bySize = [...byCh.keys()].sort((a, b) => byCh.get(b).length - byCh.get(a).length || a - b)
+  for (let i = 0; total > max && i < bySize.length * 4; i++) { const ch = bySize[i % bySize.length]; if (quota.get(ch) > 1) { quota.set(ch, quota.get(ch) - 1); total-- } }
+  for (let i = 0; total < max && i < bySize.length * 4; i++) { const ch = bySize[i % bySize.length]; if (quota.get(ch) < byCh.get(ch).length) { quota.set(ch, quota.get(ch) + 1); total++ } }
+  const out = []
+  for (const [ch, a] of byCh) { const q = quota.get(ch); for (let j = 0; j < q; j++) out.push(a[Math.floor((j * a.length) / q)]) }
+  return out.slice(0, max).sort((a, b) => a.ch - b.ch || a.seg - b.seg)
+}
+
+/**
+ * 概念汇读挑点(人审时在 shape.assemble 里加 conceptMax 才用;不加仍是全书 grep 前 80 处)。
+ * 只收段旨点到这个概念(词名拆开的字样或 terms)的段——讲到它的段,而不是碰巧带这个字的段;段旨点到的不足 3 处才退回全部命中段。
+ * 每章至多先取一处(命中次数多的优先),章数多于 max 时取得分高的那几章,有余再轮第二处;按章段排序,条目带段旨作 note。
+ */
+export function pickConcept(c, chs, marks, max) {
+  const names = [...new Set([...c.name.split(/[与和及、\/\s]+/).filter((x) => x.length > 0), ...c.terms])]
+  const cand = []
+  for (const [ch, segs] of chs) segs.forEach((o, seg) => {
+    const hits = c.terms.reduce((a, t) => a + (o.split(t).length - 1), 0)
+    if (!hits) return
+    const gist = marks?.[ch]?.[seg]?.gist || ''
+    cand.push({ ch, seg, o, hits, gist, named: names.some((t) => gist.includes(t)) ? 1 : 0 })
+  })
+  let pool = cand.filter((x) => x.named)
+  if (pool.length < 3) pool = cand
+  const byCh = new Map()
+  for (const x of [...pool].sort((a, b) => b.named - a.named || b.hits - a.hits || a.ch - b.ch || a.seg - b.seg)) { if (!byCh.has(x.ch)) byCh.set(x.ch, []); byCh.get(x.ch).push(x) }
+  const order = [...byCh.keys()].sort((a, b) => byCh.get(b)[0].hits - byCh.get(a)[0].hits || a - b)
+  const out = []
+  for (let r = 0; out.length < max; r++) {
+    const row = order.map((ch) => byCh.get(ch)[r]).filter(Boolean)
+    if (!row.length) break
+    out.push(...row.slice(0, max - out.length))
+  }
+  return out.sort((a, b) => a.ch - b.ch || a.seg - b.seg).map((x) => {
+    const t = [...c.terms].sort((a, b) => b.length - a.length).find((y) => x.o.includes(y))
+    return { at: { ch: x.ch, seg: x.seg, k: clauseWith(x.o, t) }, ...(x.gist ? { note: x.gist } : {}) }
+  })
+}
+
 /**
  * 拼整包(不含 base / needs / pillars / backrefs 这几样机算接线——那是 build-study 的事)。
  * shape:shape.json;merged:mergeUnits 的结果;bookOut:book/out.json(可无)。返回 { pack, notes:[…] }。
@@ -766,12 +813,15 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
   }
   let droppedName = 0
   const marked = Object.values(merged.marks).reduce((a, s) => a + Object.values(s).filter((m) => m.says?.length).length, 0)
+  // shape.assemble(人审时加,可无):personMin 按人汇读至少几条才成组(默认 1)· noPath 不出「只看某人」的说话人 id(引来的古人等)
+  // · noSet 不成按人汇读的说话人 id(设辞里的「执无鬼者」、泛称「儒者」这类不是一个人的)
+  const asm = shape.assemble || {}
   for (const [w, arr] of spoke) {
     const s = roster[w]
-    if (!s) continue
+    if (!s || s.kind === 'book' || (asm.noSet || []).includes(w)) continue
     const names = [s.name, ...(s.aliases || [])]
     const items = arr.filter((x) => { const ok = names.some((n) => chs.get(x.ch)[x.seg].includes(n)); if (!ok) droppedName++; return ok }).map((x) => ({ at: { ch: x.ch, seg: x.seg, k: x.k }, note: x.note }))
-    if (!items.length) continue
+    if (!items.length || items.length < (asm.personMin || 1)) continue
     sets[`person:${w}`] = { kind: 'person', name: s.name, ...((s.aliases || []).length ? { aliases: s.aliases } : {}), ...(s.card && p.cards[s.card] ? { card: s.card } : {}), items }
   }
   if (droppedName) notes.push(`按人汇读:${droppedName} 处开口的段里找不到这人的名字或别称,没进汇读(人名与别称补全 shape 的 aliases 可收回)`)
@@ -781,8 +831,8 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
     sets[`topic:${t.key}`] = { kind: 'topic', name: t.name, ...(t.card && p.cards[t.card] ? { card: t.card } : {}), items }
   }
   for (const c of shape.concepts || []) {
-    const items = []
-    for (const [ch, segs] of chs) segs.forEach((o, seg) => { const t = c.terms.find((x) => o.includes(x)); if (t && items.length < 80) items.push({ at: { ch, seg, k: clauseWith(o, t) } }) })
+    const items = asm.conceptMax ? pickConcept(c, chs, merged.marks, asm.conceptMax) : []
+    if (!asm.conceptMax) for (const [ch, segs] of chs) segs.forEach((o, seg) => { const t = c.terms.find((x) => o.includes(x)); if (t && items.length < 80) items.push({ at: { ch, seg, k: clauseWith(o, t) } }) })
     if (!items.length) continue
     sets[`concept:${c.id}`] = { kind: 'concept', name: c.name, ...(c.card && p.cards[c.card] ? { card: c.card } : {}), items }
     const card = c.card && p.cards[c.card]
@@ -799,12 +849,12 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
   for (const w of spoke.keys()) {
     const s = roster[w]
     if (!s) continue
-    speakers[w] = { name: s.name, ...(s.short ? { short: s.short } : {}), ...(sets[`person:${w}`] ? { set: `person:${w}` } : {}), ...(s.card && p.cards?.[s.card] ? { card: s.card } : {}) }
+    speakers[w] = { name: s.name, ...(s.short ? { short: s.short } : {}), ...(s.kind ? { kind: s.kind } : {}), ...(s.book ? { book: s.book } : {}), ...(sets[`person:${w}`] ? { set: `person:${w}` } : {}), ...(s.card && p.cards?.[s.card] ? { card: s.card } : {}) }
   }
   if (Object.keys(speakers).length) p.speakers = speakers
   // 背诵
   const recite = []
-  const famous = merged.recite.filter((x, i, a) => a.findIndex((y) => y.k === x.k) === i).slice(0, 60)
+  const famous = spreadPick(merged.recite.filter((x, i, a) => a.findIndex((y) => y.k === x.k) === i), 60)
   if (famous.length) recite.push({ title: '名句', items: famous.map(({ ch, seg, k }) => ({ ch, seg, k })) })
   if (cls === 'E') {
     const n = book.chapters.length, total = book.chapters.reduce((a, c) => a + chapterChars(c), 0)
@@ -828,7 +878,7 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
   if (cls === 'B') {
     for (const [w, arr] of [...spoke].sort((a, b) => b[1].length - a[1].length)) {
       if (paths.length >= 8) break
-      if (!sets[`person:${w}`] || sets[`person:${w}`].items.length < 5 || arr.length > marked / 2) continue
+      if (!sets[`person:${w}`] || sets[`person:${w}`].items.length < 5 || arr.length > marked / 2 || (asm.noPath || []).includes(w)) continue
       paths.push({ key: `p-${w}`, title: `只看${roster[w].name}`, note: `${roster[w].name}开口的各条`, set: `person:${w}` })
     }
   }
