@@ -1,6 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { resolveAt, deskChapters, spotHref, collectBase, basePages } from './build-base-assets.mjs'
-import { chunkOf, CONCEPT_GROUPS, cardsPath } from '../src/features/base/baseSites.js'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { chunkOf, CONCEPT_GROUPS, cardsPath, conceptSites, numeral } from '../src/features/base/baseSites.js'
+import { parseAppRoutes, rankRoutes, matchRoutes } from './check-links.mjs'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 describe('组包回流:书桌坐标 → 站内位置', () => {
   it('普通书:书桌段 = 站内 paragraphs 下标,k 回查原文', () => {
@@ -47,6 +53,10 @@ describe('组包回流:书桌坐标 → 站内位置', () => {
     expect(spotHref('yijing', 'hexagrams', 1, 'w3', null)).toBe('/hexagram/1?seg=w3#wenyan3')
   })
 
+  it('汉字课数', () => {
+    expect([1, 8, 10, 12, 20, 35].map(numeral)).toEqual(['一', '八', '十', '十二', '二十', '三十五'])
+  })
+
   it('回查不中即报', () => {
     expect(resolveAt({ book: 'zhenquan', ch: 9, seg: 3, k: '这句不在原文里' }).ok).toBe(false)
     expect(resolveAt({ book: 'zhenquan', ch: 999, seg: 0 }).ok).toBe(false)
@@ -70,6 +80,28 @@ describe('组包回流:书桌坐标 → 站内位置', () => {
     const pages = basePages(res)
     expect(pages.filter((p) => p.type === 'cards').length).toBe(Object.keys(CONCEPT_GROUPS).length)
     expect(pages.some((p) => p.href === '/ru/jinsilu/diangu')).toBe(true)
-    expect(pages.some((p) => p.href === '/mingli/course')).toBe(true)
+    expect(pages.some((p) => p.href === '/mingli/course' && p.title === '命理入门十课')).toBe(true)
+    // 一站几组:老路径成汇总页,各组挂 /<站>/cards/<slug>
+    expect(pages.filter((p) => p.type === 'hub').map((p) => p.href).sort()).toEqual(['/dao/cards', '/ru/cards'])
+    expect(res.groups.dao.path).toBe('/dao/cards/neidan')
+    expect(res.groups.lixue.path).toBe('/ru/cards/lixue')
+    expect(res.groups.zongheng.kt).toBe('纵横带读八课')
+    // 书全归了概念组的典故组不出分片(典故已并进概念组)
+    expect(res.groups.guwen.a).toBeUndefined()
+    expect(res.books['guwen/guwenguanzhi'].g).toBe('wenti')
+  })
+
+  it('每一页都过 App.jsx 的字面量路由(一站从一组变几组时,App.jsx 得补路由)', () => {
+    const src = fs.readFileSync(path.join(ROOT, 'src/App.jsx'), 'utf8')
+    const ranked = rankRoutes(parseAppRoutes(src).routes)
+    const pages = basePages(collectBase())
+    for (const p of pages) {
+      const hit = matchRoutes(ranked, p.href)[0]
+      expect(hit?.path, p.href).toMatch(/\/(cards|course|diangu)(\/|$)/)
+    }
+    for (const site of conceptSites()) {
+      const hit = matchRoutes(ranked, `/${site}/course`)[0]
+      expect(hit?.path, site).toMatch(/\/course$/)
+    }
   })
 })

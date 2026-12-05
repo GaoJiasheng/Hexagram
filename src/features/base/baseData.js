@@ -140,9 +140,11 @@ export function peekItem(g, id, kind) {
   return (tag === 'c' ? d?.cards : d?.items)?.[id] || null
 }
 
-export async function loadCourse() {
+/** 一组的带读十课 { g, path, title, lessons };没有返回 null。 */
+export async function loadCourse(g) {
   const idx = await loadIndex()
-  return idx?.course ? load(idx.course) : null
+  const file = idx?.groups?.[g]?.k
+  return file ? load(file) : null
 }
 
 /** 钩子:取一样东西(loader 返回 Promise),返回 { data, done }。key 变了重取。 */

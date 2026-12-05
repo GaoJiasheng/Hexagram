@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import SchoolEntry from './SchoolEntry.jsx'
 import BookOutline from './BookOutline.jsx'
+import BaseHomeEntry from '../base/BaseHomeEntry.jsx'
 import { groupRecent, ShelfResume, ShelfDoors } from './ShelfHome.jsx'
 
 // 「一组就是一本书」的首页(owner 2026-10-01:唐诗只有《唐诗三百首》,不会再扩,
@@ -28,6 +29,7 @@ export default function SingleBookHome({ corpus, slug, title, subtitle, basePath
       <ShelfResume recent={recent} />
 
       <SchoolEntry corpus={corpus} />
+      <BaseHomeEntry corpus={corpus} />
 
       <ShelfDoors corpus={corpus} texts={texts || []} basePath={basePath} compact />
 

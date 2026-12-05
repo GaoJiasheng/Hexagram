@@ -2,12 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { SITES } from '../../sites/registry.js'
-import { CONCEPT_GROUPS, COURSE_PATH, siteHome } from './baseSites.js'
+import { CONCEPT_GROUPS, conceptGroupsOfSite, siteHome } from './baseSites.js'
 import { loadIndex, loadNames, useBaseLoad } from './baseData.js'
 import BaseDrawer from './BaseDrawer.jsx'
+import BaseHub from './BaseHub.jsx'
 import './base.css'
 
-// 概念卡页 /<站>/cards(docs/desk-reading-spec.md §7):七个概念组各一页。
+// 概念卡页(docs/desk-reading-spec.md §7):一组一页,路径见 baseSites.js(一站一组 /<站>/cards,一站几组 /<站>/cards/<slug>)。
 // 按 tier 分区(底座在前)· 名字 + brief · 页内按名字与别称筛 · 点开是卡(抽屉),深链 ?c=<id>,关掉回列表原位。
 // 抽屉的开关只改地址栏(history.replaceState),不走路由——App 外壳在路由变化时会回顶,关掉就回不到原位了。
 const OLD_INDEX = {
@@ -24,7 +25,14 @@ function setCParam(id) {
   } catch { /* 地址栏改不了就只在页面里开关 */ }
 }
 
-export default function BaseCardsPage({ group }) {
+/** group:直接指组;site:一站一组时即那一组,一站几组时出汇总页(BaseHub)。 */
+export default function BaseCardsPage({ group, site }) {
+  const gs = site ? conceptGroupsOfSite(site) : []
+  if (!group && gs.length > 1) return <BaseHub site={site} />
+  return <CardsPage group={group || gs[0]} />
+}
+
+function CardsPage({ group }) {
   const meta = CONCEPT_GROUPS[group]
   const site = SITES.find((s) => s.key === meta?.site)
   usePageTitle(meta?.title || '概念卡', site?.brand || '观象')
@@ -54,6 +62,8 @@ export default function BaseCardsPage({ group }) {
   const G = idx.data?.groups?.[group]
   const home = siteHome(meta?.site || '')
   const old = OLD_INDEX[group]
+  // 同一站的另几组(一站几组时)
+  const siblings = conceptGroupsOfSite(meta?.site || '').filter((g) => g !== group && idx.data?.groups?.[g]?.n)
   return (
     <div className="base-page">
       <div className="base-page__crumbs">
@@ -65,11 +75,12 @@ export default function BaseCardsPage({ group }) {
           {G?.n ? <span className="base-page__count">{G.n} 张</span> : null}
         </h1>
         <p className="page-subtitle">{meta?.desc}</p>
-        {(old || group === 'mingli') && (
+        {(old || G?.kp || siblings.length > 0) && (
           <p className="base-page__links">
-            {group === 'mingli' && <Link to={COURSE_PATH}>入门十课 ›</Link>}
+            {G?.kp && <Link to={G.kp}>{G.kt} ›</Link>}
             {group === 'mingli' && <Link to="/mingli/learn">学堂 ›</Link>}
             {old && <Link to={old.to}>{old.label}</Link>}
+            {siblings.map((g) => <Link key={g} to={idx.data.groups[g].path}>{idx.data.groups[g].title} ›</Link>)}
           </p>
         )}
       </div>

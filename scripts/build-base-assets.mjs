@@ -12,13 +12,16 @@
 // 卡里的字一个不动,只换坐标、补 href / 题名,无 k 的落点(命例、十课的原文步)附上站内这一段原文。
 //
 // 产出(文件名带内容哈希,由 index.json 指路;PWA 对 /content/ 是 StaleWhileRevalidate,固定文件名会新旧错配):
-//   base/index.json                    { v, groups:{组:{kind, site, path, title, n, na, names?, c:[文件], a:[文件]}},
-//                                         books:{"corpus/slug":{g, t, c?, a?, u?, d?}}, course? }
+//   base/index.json                    { v, groups:{组:{kind, site, path?, title?, n, na, names?, c:[文件], a:[文件], k?, kp?, kt?, kn?}},
+//                                         books:{"corpus/slug":{g, t, c?, a?, u?, d?}} }
+//                                       k / kp / kt / kn:这一组的带读(组包有 course 才有):文件、页路径、题名、课数
 //   base/<组>.names.<哈希>.json         概念卡目录 { g, cards:[[id, name, aliases, tier, brief]] }(卡页列表 + 阅读页认词)
 //   base/<组>.c<片>.<哈希>.json         概念卡全文 { g, cards:{id: 卡} }(按 chunkOf(id, 片数) 分片)
 //   base/<组>.a<片>.<哈希>.json         典故卡全文 { g, items:{id: 典故} }(同上)
 //   base/<corpus>.<slug>.uses.<哈希>.json  一本书的典故用处轻索引 { b, g, at:{章:{段:[[k, id]]}}, list:[[id, name, from, n]] }
-//   base/course.<哈希>.json             命理入门十课
+//   base/<组>.course.<哈希>.json         一组的带读 { g, path, title, lessons }
+// 一书多组:典故组的书若全归了概念组(books 为空),它的典故已整条并进概念组,这里只回查、不另出分片(没有页会取它)。
+// 一站几个概念组时,各组名字 / 别称在同站的重名列进 res.collisions(只报不拦:气泡只认书所归的那一组,卡页各组各筛)。
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -26,7 +29,7 @@ import { fileURLToPath } from 'node:url'
 import { loadSources, resolveBases } from './desk/build-base.mjs'
 import { DESK_BOOKS } from './desk/books.mjs'
 import { loadBook, textsOf, YIJING_TEXTS } from './lib/xiangzhu.mjs'
-import { CONCEPT_GROUPS, ALLUSION_GROUPS, cardsPath, dianguPath, COURSE_PATH, chunkOf } from '../src/features/base/baseSites.js'
+import { CONCEPT_GROUPS, ALLUSION_GROUPS, cardsPath, coursePath, courseTitle, hubPath, conceptSites, conceptGroupsOfSite, dianguPath, chunkOf } from '../src/features/base/baseSites.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export const OUT = path.join(ROOT, 'public/content/base')
@@ -166,7 +169,7 @@ function refOf(spot, withText) {
 
 /**
  * 读真源、解坐标、回查,组出全部分片的内容(不落盘)。
- * 返回 { errors, groups, books, files:[{name, json}], course, stats }。
+ * 返回 { errors, groups, books, files:[{name, json}], stats, collisions:[{site, word, groups:[组…]}] }。
  */
 export function collectBase() {
   const errors = []
@@ -192,6 +195,7 @@ export function collectBase() {
   for (const [g, pack] of Object.entries(packs)) {
     const isConcept = !!CONCEPT_GROUPS[g]
     if (!isConcept && !ALLUSION_GROUPS[g]) { errors.push(`组「${g}」不在 src/features/base/baseSites.js 的组 → 站表里`); continue }
+    if (isConcept !== !!Object.keys(pack.concepts || {}).length) { errors.push(`组「${g}」在 baseSites.js 里是${isConcept ? '概念组' : '典故组'},真源${isConcept ? '却没有' : '却有'} concepts`); continue }
     const site = isConcept ? CONCEPT_GROUPS[g].site : ALLUSION_GROUPS[g].site
     const G = { kind: isConcept ? 'concept' : 'allusion', site, n: 0, na: 0 }
     if (isConcept) { G.path = cardsPath(g); G.title = CONCEPT_GROUPS[g].title }
@@ -272,8 +276,11 @@ export function collectBase() {
         item.uses = uses
         items[id] = item
       }
-      G.a = chunked(g, 'a', items, emit, (part) => ({ g, items: part }))
-      G.na = aids.length
+      // 书全归了概念组的典故组:典故已整条并进概念组(resolveBases),这份没有页会取,只回查不出分片
+      if (mySite.size) {
+        G.a = chunked(g, 'a', items, emit, (part) => ({ g, items: part }))
+        G.na = aids.length
+      }
       stats.allusions += aids.length
       for (const [b, P] of Object.entries(perBook)) {
         const [corpus, slug] = b.split('/')
@@ -288,26 +295,46 @@ export function collectBase() {
   // 一书多组的归属与 build-base 一致(owner 里的书归概念组);核一遍站内书的 g 没有被典故组覆盖
   for (const [deskId, g] of owner) for (const b of siteBooksOf(deskId)) if (books[b] && books[b].g !== g) errors.push(`书 ${b}:归属应为概念组「${g}」,实为「${books[b].g}」`)
 
-  // —— 入门十课(只命理有)
-  let course = null
-  const mp = packs.mingli
-  if (mp?.course?.length) {
-    const lessons = mp.course.map((l, li) => ({
+  // —— 带读十课(组包有 course 的概念组各一份)
+  for (const [g, pack] of Object.entries(packs)) {
+    if (!CONCEPT_GROUPS[g] || !groups[g] || !pack.course?.length) continue
+    const lessons = pack.course.map((l, li) => ({
       title: l.title,
       ...(l.note ? { note: l.note } : {}),
       steps: l.steps.map((st, si) => {
         if (st.concept) {
-          const c = mp.concepts?.[st.concept]
-          if (!c) { errors.push(`十课 第 ${li + 1} 课第 ${si + 1} 步:概念「${st.concept}」不在命理组`); return null }
+          const c = pack.concepts?.[st.concept]
+          if (!c) { errors.push(`${g} 十课 第 ${li + 1} 课第 ${si + 1} 步:概念「${st.concept}」不在本组`); return null }
           return { c: st.concept, name: c.name, brief: c.brief }
         }
-        const s = R(`十课 第 ${li + 1} 课第 ${si + 1} 步`, st.at)
+        const s = R(`${g} 十课 第 ${li + 1} 课第 ${si + 1} 步`, st.at)
         return s && { at: refOf(s, true) }
       }).filter(Boolean),
     }))
-    course = emit('course.{h}.json', { g: 'mingli', path: COURSE_PATH, lessons })
+    const G = groups[g]
+    G.kp = coursePath(g)
+    G.kt = courseTitle(g, lessons.length)
+    G.kn = lessons.length
+    G.k = emit(`${g}.course.{h}.json`, { g, path: G.kp, title: G.kt, lessons })
   }
-  return { errors, groups, books, files, course, stats }
+
+  // —— 同站几个概念组:名字 / 别称、卡 id 的重名(只报不拦,取舍见文件头)
+  const collisions = []
+  const groupsOnSite = new Map()   // 站 → 概念组(卡页所在的站,加上书在这一站的组)
+  for (const g of Object.keys(groups)) if (groups[g].kind === 'concept') {
+    const sites = new Set([groups[g].site, ...Object.entries(books).filter(([, e]) => e.g === g).map(([b]) => b.split('/')[0])])
+    for (const s of sites) groupsOnSite.set(s, [...(groupsOnSite.get(s) || []), g])
+  }
+  for (const [site, gs] of groupsOnSite) {
+    if (gs.length < 2) continue
+    const owners = new Map()
+    for (const g of gs) for (const [id, c] of Object.entries(packs[g].concepts || {})) {
+      for (const w of new Set([c.name, ...(c.aliases || [])])) owners.set(w, [...(owners.get(w) || []), g])
+      owners.set(`#${id}`, [...(owners.get(`#${id}`) || []), g])
+    }
+    for (const [word, gg] of owners) if (new Set(gg).size > 1) collisions.push({ site, word, groups: [...new Set(gg)] })
+  }
+  return { errors, groups, books, files, stats, collisions }
 
   function chunked(g, tag, all, emitFn, wrap) {
     const total = Buffer.byteLength(JSON.stringify(all))
@@ -329,7 +356,15 @@ export function basePages(res = collectBase()) {
     const [corpus, slug] = b.split('/')
     pages.push({ type: 'diangu', group: e.g, site: corpus, corpus, slug, href: e.d, title: `《${e.t}》用到的典故`, n: e.a })
   }
-  if (res.course) pages.push({ type: 'course', group: 'mingli', site: 'mingli', href: COURSE_PATH, title: '命理入门十课', n: 10 })
+  for (const [g, G] of Object.entries(res.groups)) {
+    if (G.k) pages.push({ type: 'course', group: g, site: G.site, href: G.kp, title: G.kt, n: G.kn })
+  }
+  // 一站几个概念组的汇总页(`/<站>/cards`;`/<站>/course` 同一页,不另登记)
+  for (const site of conceptSites()) {
+    const href = hubPath(site)
+    const gs = conceptGroupsOfSite(site).filter((g) => res.groups[g]?.n)
+    if (href && gs.length) pages.push({ type: 'hub', site, href, title: '概念卡', groups: gs, n: gs.reduce((s, g) => s + res.groups[g].n, 0) })
+  }
   return pages
 }
 
@@ -337,7 +372,7 @@ export function writeBase(res) {
   fs.rmSync(OUT, { recursive: true, force: true })
   fs.mkdirSync(OUT, { recursive: true })
   for (const f of res.files) fs.writeFileSync(path.join(OUT, f.name), f.json)
-  const index = { v: 1, groups: res.groups, books: res.books, ...(res.course ? { course: res.course } : {}) }
+  const index = { v: 1, groups: res.groups, books: res.books }
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index))
   return index
 }
@@ -360,11 +395,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       if (G.names) bits.push(`目录 ${kb(sizeOf(G.names))}`)
       if (G.c) bits.push(`概念 ${G.n} 张 / ${G.c.length} 片 ${G.c.map((f) => kb(sizeOf(f))).join(' ')}`)
       if (G.a) bits.push(`典故 ${G.na} 条 / ${G.a.length} 片 ${G.a.map((f) => kb(sizeOf(f))).join(' ')}`)
+      if (G.k) bits.push(`${G.kt} ${G.kp} ${kb(sizeOf(G.k))}`)
+      if (!bits.length) bits.push('书都归了概念组,典故已并进去,不出分片')
       console.log(`  ${g} → ${G.site}${G.path ? ` ${G.path}` : ''}:${bits.join(' · ')}`)
     }
     const uses = Object.entries(res.books).filter(([, e]) => e.u).map(([b, e]) => [b, sizeOf(e.u)]).sort((a, b) => b[1] - a[1])
     console.log(`  典故轻索引 ${uses.length} 本:最大 ${uses.slice(0, 4).map(([b, n]) => `${b} ${kb(n)}`).join(' · ')}`)
-    if (res.course) console.log(`  十课 ${kb(sizeOf(res.course))}`)
+  }
+  if (res.collisions.length) {
+    const bySite = {}
+    for (const c of res.collisions) (bySite[c.site] ||= []).push(c)
+    console.log(`  同站几个概念组的重名 ${res.collisions.length} 处(气泡只认书所归的组、卡页各组各筛,不相干;汇总页的老链接 ?c= 按 baseSites 次序取第一组):`)
+    for (const [site, cs] of Object.entries(bySite)) console.log(`    ${site}:${cs.length} 处,如 ${cs.slice(0, 8).map((c) => `${c.word}(${c.groups.join('/')})`).join(' ')}`)
   }
   const s = res.stats
   console.log(`✓ 组包回查全中:概念 ${s.concepts} 张、典故 ${s.allusions} 条;落点 ${s.refs} 处 + 用处 ${s.uses} 处(其中落在别组书上的 ${s.usesOutside} 处只留在典故卡里)`)

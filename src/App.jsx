@@ -586,16 +586,23 @@ function AppContent() {
           {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli'].map((c) => (
             <Route key={`${c}-baihua`} path={`/${c}/:slug/baihua/:chapter`} element={<BaihuaPage corpus={c} />} />
           ))}
-          {/* 组包回流(docs/desk-reading-spec.md §7):七组概念卡页、各书典故页、命理入门十课。静态段压过 /:slug,顺序无关 */}
-          <Route path="/mingli/cards" element={<BaseCardsPage group="mingli" />} />
-          <Route path="/zhongyi/cards" element={<BaseCardsPage group="zhongyi" />} />
-          <Route path="/fo/cards" element={<BaseCardsPage group="fo" />} />
-          <Route path="/xin/cards" element={<BaseCardsPage group="xin" />} />
-          <Route path="/ru/cards" element={<BaseCardsPage group="lixue" />} />
-          <Route path="/dao/cards" element={<BaseCardsPage group="dao" />} />
-          <Route path="/yijing/cards" element={<BaseCardsPage group="yijing" />} />
-          <Route path="/mingli/course" element={<BaseCoursePage />} />
-          {['guwen', 'tangshi', 'songci', 'yuanqu', 'ru', 'fa', 'zong', 'bing'].map((c) => (
+          {/* 组包回流(docs/desk-reading-spec.md §7):概念卡页、带读十课、各书典故页。静态段压过 /:slug,顺序无关。
+              路径规则在 base/baseSites.js:一站一组 /<站>/cards、/<站>/course;一站几组时这两条是汇总页,各组在 /<站>/cards/<slug>、/<站>/course/<slug> */}
+          {['mingli', 'zhongyi', 'fo', 'xin', 'ru', 'dao', 'yijing', 'fa', 'bing', 'mo', 'zong', 'moulue', 'tangshi', 'guwen'].map((c) => (
+            <Route key={`${c}-cards`} path={`/${c}/cards`} element={<BaseCardsPage site={c} />} />
+          ))}
+          {['mingli', 'zhongyi', 'fo', 'xin', 'ru', 'dao', 'yijing', 'fa', 'bing', 'mo', 'zong', 'moulue', 'tangshi', 'guwen'].map((c) => (
+            <Route key={`${c}-course`} path={`/${c}/course`} element={<BaseCoursePage site={c} />} />
+          ))}
+          <Route path="/ru/cards/lixue" element={<BaseCardsPage group="lixue" />} />
+          <Route path="/ru/cards/rujia" element={<BaseCardsPage group="rujia" />} />
+          <Route path="/dao/cards/neidan" element={<BaseCardsPage group="dao" />} />
+          <Route path="/dao/cards/laozhuang" element={<BaseCardsPage group="laozhuang" />} />
+          <Route path="/ru/course/lixue" element={<BaseCoursePage group="lixue" />} />
+          <Route path="/ru/course/rujia" element={<BaseCoursePage group="rujia" />} />
+          <Route path="/dao/course/neidan" element={<BaseCoursePage group="dao" />} />
+          <Route path="/dao/course/laozhuang" element={<BaseCoursePage group="laozhuang" />} />
+          {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli'].map((c) => (
             <Route key={`${c}-diangu`} path={`/${c}/:slug/diangu`} element={<DianguPage corpus={c} />} />
           ))}
           {/* 读法页(docs/desk-reading-spec.md §7.1):有没有这本书的读法由 study/index.json 定,页里取不到就说一句;静态段压过 /:slug/:chapter */}

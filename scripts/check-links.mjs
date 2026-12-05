@@ -451,11 +451,11 @@ async function main() {
     '/tangshi/tangshi300/matrix',
   '/rhyme',
   ])
-  // 组包回流(docs/desk-reading-spec.md §7):概念卡页 / 十课是静态路由;典故页 /<组>/<书>/diangu 按 base/index.json 核书有没有典故表。
+  // 组包回流(docs/desk-reading-spec.md §7):概念卡页 / 带读 / 一站几组的汇总页是静态路由;典故页 /<组>/<书>/diangu 按 base/index.json 核书有没有典故表。
   // 分片由 scripts/build-base-assets.mjs 出(已接进 content:build);缺了就是构建没跑全,算错。
-  const { CONCEPT_GROUPS, cardsPath, COURSE_PATH } = await import(pathToFileURL(path.join(ROOT, 'src/features/base/baseSites.js')).href)
-  for (const g of Object.keys(CONCEPT_GROUPS)) STATIC_ROUTES.add(cardsPath(g))
-  STATIC_ROUTES.add(COURSE_PATH)
+  const { CONCEPT_GROUPS, cardsPath, coursePath, hubPath, conceptSites } = await import(pathToFileURL(path.join(ROOT, 'src/features/base/baseSites.js')).href)
+  for (const g of Object.keys(CONCEPT_GROUPS)) { STATIC_ROUTES.add(cardsPath(g)); STATIC_ROUTES.add(coursePath(g)) }
+  for (const s of conceptSites()) if (hubPath(s)) { STATIC_ROUTES.add(hubPath(s)); STATIC_ROUTES.add(`/${s}/course`) }
   const baseDir = path.join(CONTENT, 'base')
   const baseIndex = exists(path.join(baseDir, 'index.json')) ? readJson(path.join(baseDir, 'index.json')) : null
   if (!baseIndex) errors.push('组包分片缺失: public/content/base/index.json(先跑 npm run content:build),典故页与卡内链接无从核对')
@@ -730,8 +730,11 @@ async function main() {
     const files = new Set()
     for (const G of Object.values(baseIndex.groups || {})) for (const f of [G.names, ...(G.c || []), ...(G.a || [])]) if (f) files.add(f)
     for (const b of Object.values(baseIndex.books || {})) if (b.u) files.add(b.u)
-    if (baseIndex.course) files.add(baseIndex.course)
+    for (const G of Object.values(baseIndex.groups || {})) if (G.k) files.add(G.k)
     for (const g of Object.keys(CONCEPT_GROUPS)) if (!baseIndex.groups?.[g]?.path) err(`组包:概念组「${g}」在 index.json 里没有卡页`)
+    // 卡页 / 带读 / 汇总页的路径也要过 App 路由(一站从一个组变成几个组时,App.jsx 得补字面量路由)
+    for (const [g, G] of Object.entries(baseIndex.groups || {})) for (const h of [G.path, G.kp]) if (h) { const why = checkSitePath(h); if (why) err(`组包页坏链: ${g} → ${h}(${why})`) }
+    for (const s of conceptSites()) if (hubPath(s)) for (const h of [hubPath(s), `/${s}/course`]) { const why = checkSitePath(h); if (why) err(`组包汇总页坏链: ${h}(${why})`) }
     const seen = new Set()
     const walkLinks = (v, where) => {
       if (Array.isArray(v)) { v.forEach((x) => walkLinks(x, where)); return }

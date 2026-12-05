@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
-import { CONCEPT_GROUPS, COURSE_PATH } from './baseSites.js'
-import { loadConcept, loadAllusion, loadNames, peekItem, peekNames, useBaseLoad, useBaseVersion } from './baseData.js'
+import { CONCEPT_GROUPS } from './baseSites.js'
+import { loadConcept, loadAllusion, loadNames, peekIndex, peekItem, peekNames, useBaseLoad, useBaseVersion } from './baseData.js'
 import './base.css'
 
 // 概念卡 / 典故卡的抽屉(桌面右侧、手机整屏),样子照 reader/ArticleDrawer(同一套 .baihua-overlay / .baihua-drawer)。
@@ -115,6 +115,7 @@ function Sec({ title, children }) {
 }
 
 export function ConceptCard({ card, g, onOpen, onLeave }) {
+  const G = peekIndex()?.groups?.[g]
   return (
     <article className="base-card">
       {card.aliases?.length > 0 && <p className="base-card__aliases">又称：{card.aliases.join('、')}</p>}
@@ -147,11 +148,11 @@ export function ConceptCard({ card, g, onOpen, onLeave }) {
         </Sec>
       )}
       {CONCEPT_GROUPS[g]?.disclaimer && <p className="base-card__disclaimer">⚠ {CONCEPT_GROUPS[g].disclaimer}</p>}
-      {g === 'mingli' && (
+      {(g === 'mingli' || G?.kp) && (
         <p className="base-card__foot">
-          <Link to="/mingli/learn" onClick={onLeave}>动手推：学堂 ›</Link>
-          <span className="base-card__foot-sep" aria-hidden="true">·</span>
-          <Link to={COURSE_PATH} onClick={onLeave}>入门十课 ›</Link>
+          {g === 'mingli' && <Link to="/mingli/learn" onClick={onLeave}>动手推：学堂 ›</Link>}
+          {g === 'mingli' && G?.kp && <span className="base-card__foot-sep" aria-hidden="true">·</span>}
+          {G?.kp && <Link to={G.kp} onClick={onLeave}>{G.kt} ›</Link>}
         </p>
       )}
     </article>

@@ -90,3 +90,11 @@
   .base-list { grid-template-columns: 1fr; }
   .base-lesson { padding: 14px 12px 4px; }
 }
+
+/* 一站几组的汇总页 /<站>/cards(BaseHub) */
+.base-hub { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.base-hub__item { padding: 16px 18px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-raised); }
+.base-hub__title { display: flex; align-items: baseline; gap: 10px; margin: 0; font-family: var(--font-serif); font-size: 1.15rem; color: var(--ink); }
+.base-hub__seal { flex-shrink: 0; width: 26px; height: 26px; border-radius: 5px; background: var(--cinnabar); color: var(--paper); font-size: 0.95rem; line-height: 26px; text-align: center; align-self: center; }
+.base-hub__title .base-page__count { margin-left: 0; }
+.base-hub__desc { margin: 6px 0 0; font-size: 0.88rem; line-height: 1.7; color: var(--ink-soft); }

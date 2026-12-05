@@ -603,19 +603,20 @@ function indexBasePages(records) {
     let text = ''
     if (p.type === 'cards') text = fileOf(res.groups[p.group].names).cards.map((c) => c[1]).join(' ')
     else if (p.type === 'diangu') text = fileOf(res.books[`${p.corpus}/${p.slug}`].u).list.map((a) => a[1]).join(' ')
-    else if (p.type === 'course') text = fileOf(res.course).lessons.map((l) => l.title).join(' ')
+    else if (p.type === 'course') text = fileOf(res.groups[p.group].k).lessons.map((l) => l.title).join(' ')
+    else if (p.type === 'hub') text = p.groups.map((g) => res.groups[g].title).join(' ')
     addRecord(records, {
       id: `base:${p.type}:${p.href}`,
       kind: '专题',
       site: p.site,
       title: p.title,
-      subtitle: p.type === 'cards' ? `${p.n} 张` : p.type === 'diangu' ? `${p.n} 条` : '卡与原文交替的带读',
+      subtitle: p.type === 'cards' || p.type === 'hub' ? `${p.n} 张` : p.type === 'diangu' ? `${p.n} 条` : '卡与原文交替的带读',
       href: p.href,
       text: compact(`${p.title} ${text}`).slice(0, 4000),
     })
     n++
   }
-  console.log(`base pages: ${n} 页(概念卡 / 典故 / 十课)`)
+  console.log(`base pages: ${n} 页(概念卡 / 汇总 / 典故 / 十课)`)
 }
 
 function indexStudyPages(records) {
