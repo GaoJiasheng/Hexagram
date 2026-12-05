@@ -346,7 +346,8 @@ async function buildBook(entry) {
     format: 'deskbook', version: 1, id, revision: 1, kind: 'book',
     title: entry.title,
     ...(entry.subtitle ? { subtitle: entry.subtitle } : {}),
-    authors: [],
+    // 署名照书目原样一条(含「/」「&」「(译者)」等写法,不拆分、不改写);书目无作者才留空
+    authors: typeof entry.author === 'string' && entry.author.trim() ? [entry.author.trim()] : [],
     lang: 'zh-Hans',
     summary: cutSummary(entry.oneLine || entry.title, slug),
     ...(category ? { category } : {}),
