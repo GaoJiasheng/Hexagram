@@ -76,6 +76,7 @@ final class Library {
             UserDefaults.standard.set(Date(), forKey: "desk.manifest.at")
             loadError = nil
             staleFor.removeAll()      // 顶着用的旧包:书目刚取到,下次要包时再试一次补下新包
+            pruneAllOldPacks()
         } catch {
             if manifest == nil { loadError = "书目取不到。检查一下网络，或者稍后再试。" }
         }
@@ -100,15 +101,60 @@ final class Library {
         return u
     }
 
+    /// 文件名是不是这本书的一版核心包:「<id>.<十六进制哈希>.json」(白话包 <id>.baihua.…、读法包 <id>.study.… 都不算)。
+    nonisolated static func isCorePack(_ name: String, of id: String) -> Bool {
+        let pre = "\(id).", suf = ".json"
+        guard name.hasPrefix(pre), name.hasSuffix(suf), name.count > pre.count + suf.count else { return false }
+        let mid = name.dropFirst(pre.count).dropLast(suf.count)
+        return mid.count >= 6 && mid.allSatisfy(\.isHexDigit)
+    }
+
+    /// 这本书在某个目录里的各版核心包。
+    nonisolated static func corePacks(of id: String, in d: URL) -> [URL] {
+        ((try? FileManager.default.contentsOfDirectory(atPath: d.path)) ?? [])
+            .filter { isCorePack($0, of: id) }
+            .map { d.appendingPathComponent($0) }
+    }
+
     /// 这本书在某个目录里的任意一版核心包(文件名「<id>.<哈希>.json」,不含白话包、读法包)。
     private func anyPack(_ b: BookInfo, in d: URL?) -> URL? {
         guard let d else { return nil }
         // 有几份就取最近写下的那份(文件名里是内容哈希,字典序和新旧无关)
         let mtime = { (u: URL) in (try? u.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast }
-        return ((try? FileManager.default.contentsOfDirectory(atPath: d.path)) ?? [])
-            .filter { $0.hasPrefix("\(b.id).") && !$0.hasPrefix("\(b.id).baihua.") && !$0.hasPrefix("\(b.id).study.") && $0.hasSuffix(".json") }
-            .map { d.appendingPathComponent($0) }
-            .max { mtime($0) < mtime($1) }
+        return Self.corePacks(of: b.id, in: d).max { mtime($0) < mtime($1) }
+    }
+
+    /// 清掉这本书的旧版核心包(走查 U-11:此前从不删,换一次包就多留一份)。
+    /// 只在清单上那份已经在本机时才删别的;那份还没下好时,留最近写下的一份「顶着用」(见 readPack),其余删掉。
+    /// 只动下载目录;随 App 带的六本在 App 包里,不动。已经读进内存的包(阅读页正拿着的)不受影响。
+    /// 返回删了几份。
+    @discardableResult
+    nonisolated static func pruneOldPacks(id: String, keep: String, in d: URL) -> Int {
+        let all = corePacks(of: id, in: d)
+        let want = d.appendingPathComponent(keep)
+        var keepURL: URL? = nil
+        if FileManager.default.fileExists(atPath: want.path) { keepURL = want }
+        else {
+            let mtime = { (u: URL) in (try? u.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast }
+            keepURL = all.max { mtime($0) < mtime($1) }
+        }
+        var n = 0
+        for u in all where u.lastPathComponent != keepURL?.lastPathComponent {
+            if (try? FileManager.default.removeItem(at: u)) != nil { n += 1 }
+        }
+        return n
+    }
+
+    /// 书目里各书都清一遍旧包(拉到新书目后顺手做,清掉此前积下的)。
+    func pruneAllOldPacks() {
+        guard let books = manifest?.books else { return }
+        let d = dir
+        let list = books.map { ($0.id, $0.file) }
+        Task.detached(priority: .utility) {
+            var n = 0
+            for (id, file) in list { n += Self.pruneOldPacks(id: id, keep: file, in: d) }
+            if n > 0 { NSLog("DESKPACKS 清掉旧版内容包 %d 份", n) }
+        }
     }
 
     /// 内存里那份是「上一版」(书目已换新包、新包还没下好)时,记下它是替哪个版本顶着的——免得每次要包都把旧包重读一遍。
@@ -133,6 +179,7 @@ final class Library {
                 guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
                 _ = try JSONDecoder().decode(BookPack.self, from: data)   // 坏包不落盘
                 try data.write(to: dir.appendingPathComponent(b.file), options: .atomic)
+                Self.pruneOldPacks(id: b.id, keep: b.file, in: dir)
             } catch { failed.insert(b.id); return }
         }
         if !shelf.contains(b.id) { shelf.append(b.id); UserDefaults.standard.set(shelf, forKey: "desk.shelf") }
@@ -208,7 +255,8 @@ final class Library {
         defer { downloading.remove(b.id) }
         guard let (data, resp) = try? await Self.session.data(from: Self.base.appendingPathComponent(b.file)),
               (resp as? HTTPURLResponse)?.statusCode == 200, (try? JSONDecoder().decode(BookPack.self, from: data)) != nil else { return }
-        try? data.write(to: dir.appendingPathComponent(b.file), options: .atomic)
+        guard (try? data.write(to: dir.appendingPathComponent(b.file), options: .atomic)) != nil else { return }
+        Self.pruneOldPacks(id: b.id, keep: b.file, in: dir)
         staleFor[b.id] = nil
         packs[b.id] = nil
     }

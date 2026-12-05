@@ -35,7 +35,10 @@ struct DeskApp: App {
         }
         .onChange(of: phase) { _, p in
             switch p {
-            case .active: SyncEngine.shared.appActive()
+            case .active:
+                // 记录文件此前一时读不出(设备锁着之类):回到前台再读一次
+                HighlightStore.shared.retryHeld(); ReadDaysStore.shared.retryHeld()
+                SyncEngine.shared.appActive()
             case .background: SyncEngine.shared.appBackground()
             default: break
             }
@@ -148,6 +151,7 @@ private struct Root: View {
                 ImportCenter.shared.open(URL(fileURLWithPath: p))
             }
             if env("DESK_QUIZ_SELFTEST", "") == "1" { QuizSelfTest.run() }
+            if env("DESK_PERF", "") == "1" { ReadDaysStore.shared.debugBenchWrite(); Stats.shared.debugBenchFull() }
             if env("DESK_STATS", "") == "1" { await StatsSeed.run() }
             if env("DESK_SEEDMIG", "") == "1" { seedMigration() }
             // DESK_ADD_N=15:把书目里前 15 本官方典籍下到本机(量内存用);DESK_PACKS_ALL=1:照改之前的统计把下过的书整本读进内存

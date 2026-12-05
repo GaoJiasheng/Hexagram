@@ -10,7 +10,8 @@ struct ReadDay: Codable, Equatable {
 }
 
 /// 学习时长日聚合。键与网站一致:`YYYY-MM-DD|corpus|slug|ch|dev`(日期按本地时区)。别的设备的记录也存着(统计用,M4)。
-/// Application Support/readDays.json,每次改动立即落盘。
+/// Application Support/readDays.json。改动先记在内存里,约 2 秒内的几次合成一次写盘(走查 P-7);退到后台、同步前立即写。
+/// 读盘护栏见 RecordFile(走查 U-8)。
 @MainActor
 @Observable
 final class ReadDaysStore {
@@ -21,30 +22,111 @@ final class ReadDaysStore {
     @ObservationIgnored private var counted: [String: Set<String>] = [:]
     /// 本机设备号:16 位十六进制,第一次用时生成,存着不变。
     let dev: String
+    /// 文件在、却一时读不出(见 RecordFile):先不写盘、不参与同步。此时 days 里只有读不出以后新记的(从零记起),读出来后加到盘上那份上。
+    @ObservationIgnored private(set) var held = false
+
+    /// 改动流水(统计按它增量更新,走查 P-7):每改一个键记一笔「改前 · 改后」。没人取、或一次改得太多就作废,统计那边整体重算。
+    struct Change { var key: String; var old: ReadDay?; var new: ReadDay? }
+    @ObservationIgnored private var journal: [Change] = []
+    @ObservationIgnored private var journalValid = true
+    /// 每改一次加一(统计看它,不看整张 days)。
+    private(set) var rev = 0
 
     private static let keepDays = 400
     private static let maxKeys = 2500
+    private static let journalCap = 4000
+    /// 几次改动合成一次写盘的等待(秒)。
+    static let writeDelay: TimeInterval = 2
 
-    private let file: URL = {
+    private let file: URL
+    nonisolated static var defaultFile: URL {
         let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         return d.appendingPathComponent("readDays.json")
-    }()
+    }
     private struct FileV1: Codable { var v = 1; var days: [String: ReadDay]; var dirty: DirtySet; var counted: [String: Set<String>] }
-    private static let encoder: JSONEncoder = { let e = JSONEncoder(); e.dateEncodingStrategy = .iso8601; e.outputFormatting = [.sortedKeys, .prettyPrinted]; return e }()
+    private struct LooseV1: Decodable { var days: [String: Lossy<ReadDay>]?; var dirty: DirtySet?; var counted: [String: Set<String>]? }
+    // 不再 prettyPrinted(省一半体积与编码时间);读的一方照旧认带缩进的老文件
+    private static let encoder: JSONEncoder = { let e = JSONEncoder(); e.dateEncodingStrategy = .iso8601; e.outputFormatting = [.sortedKeys]; return e }()
     private static let decoder: JSONDecoder = { let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601; return d }()
 
-    init() {
-        if let d = UserDefaults.standard.string(forKey: "desk.dev"), d.count == 16 { dev = d }
+    /// 待写盘(合并写的那一次还没到)。
+    @ObservationIgnored private(set) var pendingWrite = false
+    @ObservationIgnored private var writeTask: Task<Void, Never>?
+    /// 写过几次盘(调试与单测看合并写有没有起作用)。
+    @ObservationIgnored private(set) var writes = 0
+
+    init(file: URL = ReadDaysStore.defaultFile, dev fixedDev: String? = nil) {
+        self.file = file
+        if let fixedDev { dev = fixedDev }
+        else if let d = UserDefaults.standard.string(forKey: "desk.dev"), d.count == 16 { dev = d }
         else {
             var bytes = [UInt8](repeating: 0, count: 8)
             _ = SecRandomCopyBytes(kSecRandomDefault, 8, &bytes)
             dev = bytes.map { String(format: "%02x", $0) }.joined()
             UserDefaults.standard.set(dev, forKey: "desk.dev")
         }
-        if let d = try? Data(contentsOf: file), let f = try? Self.decoder.decode(FileV1.self, from: d) {
-            days = f.days; dirty = f.dirty; counted = f.counted
+        switch RecordFile.read(file) {
+        case .missing: break
+        case .data(let d): adopt(d, merging: false)
+        case .failed: held = true
         }
+    }
+
+    /// 吃进盘上的一份。解不开:改名留底,逐条救回,马上写一份好的。
+    /// merging:内存里是「读不出期间」从零记起的增量,逐键加到盘上那份上(同步在此期间不并云端,所以内存里只有本机新记的)。
+    private func adopt(_ d: Data, merging: Bool) {
+        var disk: [String: ReadDay] = [:]
+        var dDirty = DirtySet()
+        var dCounted: [String: Set<String>] = [:]
+        var repaired = false
+        if let f = try? Self.decoder.decode(FileV1.self, from: d) { disk = f.days; dDirty = f.dirty; dCounted = f.counted }
+        else {
+            RecordFile.quarantine(file)
+            if let f = try? Self.decoder.decode(LooseV1.self, from: d) {
+                disk = (f.days ?? [:]).compactMapValues(\.value); dDirty = f.dirty ?? DirtySet(); dCounted = f.counted ?? [:]
+            }
+            repaired = true
+        }
+        if merging {
+            for (k, v) in days {
+                guard var e = disk[k] else { disk[k] = v; continue }
+                e.sec += v.sec; e.n += v.n; e.c += v.c; e.at = max(e.at, v.at)
+                disk[k] = e
+            }
+            for k in dirty.keys { dDirty.mark(k) }
+            for (day, set) in counted { dCounted[day, default: []].formUnion(set) }
+            journalValid = false
+        }
+        days = disk; dirty = dDirty; counted = dCounted
+        if merging { rev += 1 }
+        if repaired || merging { flush() }
+    }
+
+    /// 读不出过:再读一次,读到了就并进来。
+    func retryHeld() {
+        guard held else { return }
+        switch RecordFile.read(file) {
+        case .failed: return
+        case .missing: held = false
+        case .data(let d): held = false; adopt(d, merging: true)
+        }
+    }
+
+    /// 改一个键,记进流水。
+    private func put(_ k: String, _ v: ReadDay?) {
+        let old = days[k]
+        days[k] = v
+        if journalValid {
+            if journal.count >= Self.journalCap { journal = []; journalValid = false }
+            else { journal.append(Change(key: k, old: old, new: v)) }
+        }
+    }
+
+    /// 统计取走流水;nil = 流水作废过(统计整体重算一次)。取走后重新开始记。
+    func drainJournal() -> [Change]? {
+        defer { journal = []; journalValid = true }
+        return journalValid ? journal : nil
     }
 
     static func day(_ d: Date) -> String {
@@ -70,46 +152,84 @@ final class ReadDaysStore {
         e.sec += max(0, sec)
         if final { e.n += 1 }
         e.at = Date()
-        days[k] = e
+        put(k, e)
         changed(k)
     }
 
     /// 一页显示满 3 秒:把这页各段的原文字数计入(当天已计过的段跳过)。
-    func addChars(_ src: Src, segs: [(seg: Int, chars: Int)]) {
-        let today = Self.day(Date())
+    /// 这页的段当天都计过了:什么都不改、不写盘(走查 P-7:此前照样整份重写)。
+    func addChars(_ src: Src, segs: [(seg: Int, chars: Int)], now: Date = Date()) {
+        let today = Self.day(now)
         var seen = counted[today] ?? []
+        let dayChanged = counted.count != 1 || counted[today] == nil
         var add = 0
+        var inserted = false
         for s in segs {
             let id = "\(src.slug)|\(src.ch)|\(s.seg)"
-            if seen.insert(id).inserted { add += s.chars }
+            if seen.insert(id).inserted { add += s.chars; inserted = true }
         }
+        guard inserted || dayChanged else { return }
         counted = [today: seen]
-        guard add > 0 else { write(); return }
-        let k = key(src)
+        guard add > 0 else { scheduleWrite(); return }
+        let k = key(src, at: now)
         var e = days[k] ?? ReadDay()
         e.c += add
         e.at = Date()
-        days[k] = e
+        put(k, e)
         changed(k)
     }
 
     private func changed(_ k: String) {
         dirty.mark(k)
         prune()
-        write()
+        bump()
+        scheduleWrite()
         SyncEngine.shared.noteChange()
     }
 
+    private func bump() { rev += 1 }
+
+    /// 只在越界时才扫(此前每一笔都把全部键扫一遍)。
+    @ObservationIgnored private var pruneFloor = ""
     private func prune() {
         let floor = Self.day(Date().addingTimeInterval(-Double(Self.keepDays) * 86400))
-        for k in days.keys where k.prefix(10) < floor { days[k] = nil }
+        if floor != pruneFloor {
+            pruneFloor = floor
+            for k in days.keys where k.prefix(10) < floor { put(k, nil) }
+        }
         if days.count > Self.maxKeys {
-            for k in days.keys.sorted().prefix(days.count - Self.maxKeys) { days[k] = nil }
+            for k in days.keys.sorted().prefix(days.count - Self.maxKeys) { put(k, nil) }
         }
     }
 
-    private func write() {
-        if let d = try? Self.encoder.encode(FileV1(days: days, dirty: dirty, counted: counted)) { try? d.write(to: file, options: .atomic) }
+    /// 合并写:约 writeDelay 秒内的改动写一次。
+    private func scheduleWrite() {
+        pendingWrite = true
+        guard writeTask == nil else { return }
+        writeTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(Self.writeDelay * 1_000_000_000))
+            guard let self, !Task.isCancelled else { return }
+            self.writeTask = nil
+            self.flush()
+        }
+    }
+
+    /// 立即写盘(退到后台、同步前、合并写到点)。
+    func flush() {
+        writeTask?.cancel(); writeTask = nil
+        retryHeld()
+        guard !held else { return }
+        pendingWrite = false
+        #if DEBUG
+        let t0 = Date()
+        #endif
+        if let d = try? Self.encoder.encode(FileV1(days: days, dirty: dirty, counted: counted)) {
+            try? d.write(to: file, options: .atomic)
+            writes += 1
+            #if DEBUG
+            if Stats.perf { NSLog("DESKPERF readDays 写盘 %.2f ms (%d 条, %d 字节, 第 %d 次)", Date().timeIntervalSince(t0) * 1000, days.count, d.count, writes) }
+            #endif
+        }
     }
 
     // MARK: 云同步
@@ -118,18 +238,19 @@ final class ReadDaysStore {
         guard let e = days[k] else { return nil }
         return ["sec": e.sec, "n": e.n, "at": API.iso(e.at), "c": e.c]
     }
-    func markAllDirty() { for k in days.keys { dirty.mark(k) }; write() }
-    func clearDirty(_ snap: [String: Int]) { dirty.clear(snap); write() }
+    func markAllDirty() { for k in days.keys { dirty.mark(k) }; flush() }
+    func clearDirty(_ snap: [String: Int]) { dirty.clear(snap); scheduleWrite() }
 
     /// 删书时连记录一起删:这本书各章的时长与字数清零(不删键:云端按并集合并,删键会被拉回来;清零的记录推上去,别的设备也跟着清零)。
     func zero(corpus: String, slug: String) {
+        retryHeld()
         let needle = "|\(corpus)|\(slug)|"
         var any = false
         for (k, e) in days where k.dropFirst(10).hasPrefix(needle) && (e.sec > 0 || e.c > 0 || e.n > 0) {
-            days[k] = ReadDay(sec: 0, n: 0, at: Date(), c: 0)
+            put(k, ReadDay(sec: 0, n: 0, at: Date(), c: 0))
             dirty.mark(k); any = true
         }
-        if any { write(); SyncEngine.shared.noteChange() }
+        if any { bump(); flush(); SyncEngine.shared.noteChange() }
     }
     /// 书包换了版式(章号整体挪位):本机这台设备记下的这本书的时长与字数搬到新章号上,旧键清零(清零的推上云,别处跟着清)。
     /// 只搬本机设备号的键——别的设备的键由那台设备装上新版时自己搬,免得同一笔被搬两次。
@@ -148,32 +269,59 @@ final class ReadDaysStore {
             moved[nk] = m
         }
         guard !olds.isEmpty else { return }
-        for k in olds where moved[k] == nil { days[k] = ReadDay(sec: 0, n: 0, at: now, c: 0); dirty.mark(k) }
-        for (k, v) in moved { days[k] = v; dirty.mark(k) }
-        write()
+        for k in olds where moved[k] == nil { put(k, ReadDay(sec: 0, n: 0, at: now, c: 0)); dirty.mark(k) }
+        for (k, v) in moved { put(k, v); dirty.mark(k) }
+        bump()
+        flush()
         SyncEngine.shared.noteChange()
     }
 
     /// 换账号时选了「不并入」:本机的时长记录全部清掉(设备号不变)。
-    func resetAll() { days = [:]; dirty.removeAll(); counted = [:]; write() }
+    func resetAll() {
+        held = false                      // 用户要清空:盘上那份不再并回来
+        days = [:]; dirty.removeAll(); counted = [:]
+        journal = []; journalValid = false
+        bump(); flush()
+    }
 
     #if DEBUG
+    /// 调试(DESK_PERF=1):同一份数据,照改前的写法(带缩进)与现在的写法各编码写盘 7 次,记中位数(走查 P-7 的前后对比)。
+    func debugBenchWrite() {
+        let old = JSONEncoder(); old.dateEncodingStrategy = .iso8601; old.outputFormatting = [.sortedKeys, .prettyPrinted]
+        let f = FileV1(days: days, dirty: dirty, counted: counted)
+        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("readDays-bench.json")
+        func med(_ e: JSONEncoder) -> (Double, Int) {
+            var ts: [Double] = []; var n = 0
+            for _ in 0..<7 {
+                let t0 = Date()
+                if let d = try? e.encode(f) { try? d.write(to: tmp, options: .atomic); n = d.count }
+                ts.append(Date().timeIntervalSince(t0) * 1000)
+            }
+            return (ts.sorted()[3], n)
+        }
+        let a = med(old), b = med(Self.encoder)
+        NSLog("DESKPERF bench 写盘 改前(带缩进) %.2f ms / %d 字节 · 改后 %.2f ms / %d 字节(%d 条)", a.0, a.1, b.0, b.1, days.count)
+        try? FileManager.default.removeItem(at: tmp)
+    }
+
     /// 调试入口用:整批写入(键已带日期与设备号),只写本机、不标脏(不推上云)。
     func seedDemo(_ map: [String: ReadDay]) {
-        for (k, v) in map { days[k] = v }
-        write()
+        for (k, v) in map { put(k, v) }
+        bump(); flush()
     }
     #endif
 
     func applyRemote(_ map: [String: Any]) {
+        retryHeld()
+        guard !held else { return }       // 本机那份还没读出来:云端的先不并(下一轮同步还会带回来)
         var changed = false
         for (k, raw) in map {
             guard let r = raw as? [String: Any], r["deleted"] as? Bool != true, let at = API.date(r["at"]) else { continue }
             if let cur = days[k], cur.at >= at { continue }
-            days[k] = ReadDay(sec: (r["sec"] as? NSNumber)?.intValue ?? 0, n: (r["n"] as? NSNumber)?.intValue ?? 0, at: at, c: (r["c"] as? NSNumber)?.intValue ?? 0)
+            put(k, ReadDay(sec: (r["sec"] as? NSNumber)?.intValue ?? 0, n: (r["n"] as? NSNumber)?.intValue ?? 0, at: at, c: (r["c"] as? NSNumber)?.intValue ?? 0))
             changed = true
         }
-        if changed { prune(); write() }
+        if changed { pruneFloor = ""; prune(); bump(); scheduleWrite() }     // 云端来的可能有过期的键:整张扫一遍
     }
 }
 

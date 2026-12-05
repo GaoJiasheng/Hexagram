@@ -48,11 +48,12 @@ final class HighlightStore {
     /// 每改一次加一;阅读页据此把划线重新画到已排好的章上。
     private(set) var version = 0
 
-    private let file: URL = {
+    private let file: URL
+    nonisolated static var defaultFile: URL {
         let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         return d.appendingPathComponent("highlights.json")
-    }()
+    }
 
     private static let encoder: JSONEncoder = {
         let e = JSONEncoder(); e.dateEncodingStrategy = .iso8601; e.outputFormatting = [.sortedKeys]; return e
@@ -62,11 +63,57 @@ final class HighlightStore {
     /// 本机改过、还没推上云的记录 id(见 SyncEngine)。
     @ObservationIgnored private(set) var dirty = DirtySet()
 
-    init() {
-        if let d = try? Data(contentsOf: file), let f = try? Self.decoder.decode(FileV1.self, from: d) { items = f.items; dirty = f.dirty ?? DirtySet() }
+    /// 文件在、却一时读不出(见 RecordFile):先不写盘、不参与同步,等读得出再把这段时间的改动并进去。
+    @ObservationIgnored private(set) var held = false
+
+    init(file: URL = HighlightStore.defaultFile) {
+        self.file = file
+        switch RecordFile.read(file) {
+        case .missing: break
+        case .data(let d): adopt(d, merging: false)
+        case .failed: held = true
+        }
     }
 
     private struct FileV1: Codable { var v = 1; var items: [Highlight]; var dirty: DirtySet? }
+    /// 救坏文件用:逐条解。
+    private struct LooseV1: Decodable { var items: [Lossy<Highlight>]?; var dirty: DirtySet? }
+
+    /// 吃进盘上的一份。解不开:改名留底,逐条救回能救的,马上写一份好的。
+    /// merging = 内存里已有「读不出期间」记下的改动:按 id 并,同一条取 at 新的。
+    private func adopt(_ d: Data, merging: Bool) {
+        var disk: [Highlight] = []
+        var diskDirty = DirtySet()
+        var repaired = false
+        if let f = try? Self.decoder.decode(FileV1.self, from: d) { disk = f.items; diskDirty = f.dirty ?? DirtySet() }
+        else {
+            RecordFile.quarantine(file)
+            if let f = try? Self.decoder.decode(LooseV1.self, from: d) { disk = (f.items ?? []).compactMap(\.value); diskDirty = f.dirty ?? DirtySet() }
+            repaired = true
+        }
+        if merging {
+            var byId: [String: Int] = [:]
+            for (i, h) in disk.enumerated() { byId[h.id] = i }
+            for h in items {
+                if let i = byId[h.id] { if h.at >= disk[i].at { disk[i] = h } }
+                else { disk.append(h); byId[h.id] = disk.count - 1 }
+            }
+            for k in dirty.keys { diskDirty.mark(k) }
+        }
+        items = disk
+        dirty = diskDirty
+        if repaired || merging { write() }
+    }
+
+    /// 读不出过:再读一次,读到了就并进来。每次要写盘、要同步前调。
+    func retryHeld() {
+        guard held else { return }
+        switch RecordFile.read(file) {
+        case .failed: return
+        case .missing: held = false
+        case .data(let d): held = false; adopt(d, merging: true); version += 1
+        }
+    }
 
     private func save(changed ids: [String] = []) {
         version += 1
@@ -76,6 +123,8 @@ final class HighlightStore {
     }
 
     private func write() {
+        retryHeld()
+        guard !held else { return }
         if let d = try? Self.encoder.encode(FileV1(items: items, dirty: dirty)) { try? d.write(to: file, options: .atomic) }
     }
 
@@ -96,6 +145,8 @@ final class HighlightStore {
 
     /// 吃进云端来的整张表:逐条比 at,云端新的覆盖本机(含墓碑);本机没有的活记录加进来。改了就重绘。
     func applyRemote(_ map: [String: Any]) {
+        retryHeld()
+        guard !held else { return }       // 本机那份还没读出来:云端的先不并(下一轮同步还会带回来)
         var changed = false
         var index: [String: Int] = [:]
         for (i, h) in items.enumerated() { index[h.id] = i }
@@ -154,6 +205,23 @@ final class HighlightStore {
         edit(id) { $0.note = (t ?? "").isEmpty ? nil : t }
     }
     func delete(_ id: String) { edit(id) { $0.deleted = true; $0.note = nil } }
+
+    /// 刚删掉、还能撤销的那一条(删之前的样子)。走查 U-4:划线连同批注一滑就删,此前不能撤销。
+    private(set) var lastDeleted: Highlight?
+    /// 用户手删一条(记录页左滑、划线面板的删除钮):删,并留几秒「撤销」。
+    func deleteUndoably(_ id: String) {
+        guard let h = get(id) else { return }
+        delete(id)
+        lastDeleted = h
+    }
+    /// 撤销刚才那次删除:原样复活(批注、颜色都回来),记新时间——同步时比墓碑新,别的设备也跟着复活。
+    func undoDelete() {
+        guard let h = lastDeleted else { return }
+        lastDeleted = nil
+        edit(h.id) { $0.deleted = false; $0.note = h.note; $0.color = h.color }
+    }
+    /// 撤销条到时收起(只收自己那一条,期间又删了别的不受影响)。
+    func dismissUndo(_ id: String) { if lastDeleted?.id == id { lastDeleted = nil } }
     /// 书包换了版式、章号挪位:划线搬到新章号(记新时间,同步时新者胜)。
     func relocate(_ id: String, ch: Int, no: Int) { edit(id) { $0.ch = ch; $0.no = no } }
 
@@ -166,6 +234,7 @@ final class HighlightStore {
 
     /// 换账号时选了「不并入」:本机的划线连同墓碑全部清掉(不推云,另一个账号的云端不受影响)。
     func resetAll() {
+        held = false                      // 用户要清空:盘上那份不再并回来
         items = []
         dirty.removeAll()
         version += 1

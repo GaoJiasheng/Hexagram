@@ -75,6 +75,7 @@ final class SyncEngine {
     /// 退到后台:先让时钟结清,立即推一次(向系统要一点后台时间)。
     func appBackground() {
         ReadClock.active?.settle()
+        ReadDaysStore.shared.flush()          // 时长是合并写的:退到后台前落盘
         guard token != nil else { return }
         var bg = UIBackgroundTaskIdentifier.invalid
         bg = UIApplication.shared.beginBackgroundTask(withName: "desk.sync") { UIApplication.shared.endBackgroundTask(bg) }
@@ -167,7 +168,9 @@ final class SyncEngine {
     private func cycle(_ t: String) async throws {
         // ① 逐条合并的键:只推改过的那几条;响应里是云端合并后的全部键,顺带就是一次拉取
         let hs = HighlightStore.shared, rd = ReadDaysStore.shared, fin = FinishedStore.shared
-        let hSnap = hs.dirty.stamps, rSnap = rd.dirty.stamps, fSnap = fin.dirty.stamps
+        hs.retryHeld(); rd.retryHeld()
+        // 本机记录文件一时读不出(held):这一份先不推(内存里只有读不出以后新记的,推上去会盖掉云端)
+        let hSnap = hs.held ? [:] : hs.dirty.stamps, rSnap = rd.held ? [:] : rd.dirty.stamps, fSnap = fin.dirty.stamps
         var data: [String: Any] = [:]
         func pack(_ snap: [String: Int], _ wire: (String) -> [String: Any]?) -> [String: Any]? {
             var m: [String: Any] = [:]

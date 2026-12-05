@@ -41,8 +41,58 @@ struct FinishStats: Equatable {
                                     from: Calendar.current.date(byAdding: .day, value: -40, to: Date()), to: Date(), sample: true)
 }
 
+/// 日聚合按章、按天、按书按天的合计。整体算(full)与逐笔增量(add)结果逐字相同(DeskTests 对拍):合计为零的条目一律不留。
+struct DayTotals: Equatable {
+    var bySrc: [Src: Int] = [:]
+    var perDay: [String: Stats.Agg] = [:]
+    var perBookDay: [String: [String: Stats.Agg]] = [:]
+
+    /// 键 `YYYY-MM-DD|corpus|slug|ch|dev` → (日, 章)。
+    static func parse(_ k: String) -> (day: String, src: Src)? {
+        let parts = k.split(separator: "|", omittingEmptySubsequences: false)
+        guard parts.count >= 4, let ch = Int(parts[3]) else { return nil }
+        return (String(parts[0]), Src(corpus: String(parts[1]), slug: String(parts[2]), ch: ch))
+    }
+
+    /// 一条记录计入(sign = 1)或撤出(sign = -1)。bookOf:章 → 书桌的书(归不上的进 "_other")。
+    mutating func add(_ k: String, _ e: ReadDay, sign: Int, bookOf: [Src: String]) {
+        guard let (d, src) = Self.parse(k) else { return }
+        let sec = sign * e.sec, chars = sign * e.c
+        if sec != 0 {
+            let v = bySrc[src, default: 0] + sec
+            bySrc[src] = v == 0 ? nil : v
+        }
+        func bump(_ a: inout Stats.Agg?) {
+            var x = a ?? Stats.Agg()
+            x.sec += sec; x.chars += chars
+            a = (x.sec == 0 && x.chars == 0) ? nil : x
+        }
+        bump(&perDay[d])
+        let b = bookOf[src] ?? "_other"
+        var inner = perBookDay[b] ?? [:]
+        bump(&inner[d])
+        perBookDay[b] = inner.isEmpty ? nil : inner
+    }
+
+    static func full(_ days: [String: ReadDay], bookOf: [Src: String]) -> DayTotals {
+        var t = DayTotals()
+        for (k, e) in days { t.add(k, e, sign: 1, bookOf: bookOf) }
+        return t
+    }
+
+    /// 按改动流水增量更新。
+    mutating func apply(_ changes: [ReadDaysStore.Change], bookOf: [Src: String]) {
+        for c in changes {
+            if let o = c.old { add(c.key, o, sign: -1, bookOf: bookOf) }
+            if let n = c.new { add(c.key, n, sign: 1, bookOf: bookOf) }
+        }
+    }
+}
+
 /// 统计的计算层。数据源:日聚合(ReadDaysStore)、划线(HighlightStore)、学完(FinishedStore)、书目与内容包(Library)。
-/// 源数据一变(自动观察)就在下一拍整体重算一次、存成快照;界面只读快照,不在 body 里扫原始数据。
+/// 源数据一变(自动观察)就在下一拍更新、存成快照;界面只读快照,不在 body 里扫原始数据。
+/// 走查 P-7:分三路——书目变了整体重算;划线变了只重扫划线;时长变了按 ReadDaysStore 的改动流水增量加减(此前每看满一页都整体重算,
+/// 2500 条时长约 40 ms)。
 /// 口径:
 /// - 学过:某一章(按站内坐标 Src)累计活跃秒数 ≥ 180,跨天、跨设备合计。
 /// - 书:日聚合的 corpus/slug/ch 用本机已下载内容包里各章的 `Chapter.src` 归到书桌的书与章;归不上的(网站上读的别的书)只进总数和「其他」一行。
@@ -56,54 +106,92 @@ final class Stats {
     struct Agg: Equatable { var sec = 0; var chars = 0 }
     private struct BookIndex { var srcNo: [Src: Int]; var chapterChars: [Int] }
 
+    @ObservationIgnored private var totals = DayTotals()
+    @ObservationIgnored private var bookOf: [Src: String] = [:]
     /// 每章累计秒数(全部天、全部设备)。
-    private(set) var secBySrc: [Src: Int] = [:]
+    var secBySrc: [Src: Int] { _ = rev; return totals.bySrc }
     /// 每天合计。键 YYYY-MM-DD。
-    private(set) var perDay: [String: Agg] = [:]
+    var perDay: [String: Agg] { _ = rev; return totals.perDay }
     /// 每本书每天。书 id → 日 → 合计;"_other" 是归不上书的。
-    private(set) var perBookDay: [String: [String: Agg]] = [:]
+    var perBookDay: [String: [String: Agg]] { _ = rev; return totals.perBookDay }
     /// 划线:(日, 书, 有无批注)。只算活的。
     @ObservationIgnored private var marks: [(day: String, book: String, note: Bool)] = []
     @ObservationIgnored private var books: [String: BookIndex] = [:]
     @ObservationIgnored private var windowCache: [StatsWindow: WindowStats] = [:]
     @ObservationIgnored private var pending = false
-    /// 每重算一次加一。
+    @ObservationIgnored private var need: Set<Need> = []
+    private enum Need { case all, marks, days, touch }
+    /// 每更新一次加一。
     private(set) var rev = 0
 
     init() {
         recompute()
-        observe()
-    }
-
-    private func observe() {
-        withObservationTracking {
-            _ = ReadDaysStore.shared.days
-            _ = HighlightStore.shared.version
-            _ = FinishedStore.shared.recs
+        track(.all) {
             _ = Library.shared.manifest
             _ = Library.shared.shelf
             _ = DeskbookStore.shared.version
             _ = ShelfStore.shared.adminID
+        }
+        track(.marks) { _ = HighlightStore.shared.version }
+        track(.days) { _ = ReadDaysStore.shared.rev }
+        track(.touch) {
+            _ = FinishedStore.shared.recs
             _ = DeskSettings.shared.deskGoal
-        } onChange: { [weak self] in
-            Task { @MainActor in self?.schedule() }
         }
     }
 
-    private func schedule() {
-        observe()
+    private func track(_ what: Need, _ read: @escaping @MainActor () -> Void) {
+        withObservationTracking { read() } onChange: { [weak self] in
+            Task { @MainActor in
+                guard let self else { return }
+                self.track(what, read)
+                self.schedule(what)
+            }
+        }
+    }
+
+    private func schedule(_ what: Need) {
+        need.insert(what)
         guard !pending else { return }
         pending = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
             guard let self else { return }
             self.pending = false
-            self.recompute()
+            let n = self.need
+            self.need = []
+            if n.contains(.all) { self.recompute(); return }
+            #if DEBUG
+            let t0 = Date()
+            #endif
+            if n.contains(.days) {
+                if let j = ReadDaysStore.shared.drainJournal() { self.totals.apply(j, bookOf: self.bookOf) }
+                else { self.totals = .full(ReadDaysStore.shared.days, bookOf: self.bookOf) }
+            }
+            if n.contains(.marks) { self.rebuildMarks() }
+            self.windowCache = [:]
+            self.rev += 1
+            #if DEBUG
+            if Self.perf { NSLog("DESKPERF stats 增量 %.2f ms (%@)", Date().timeIntervalSince(t0) * 1000, String(describing: n)) }
+            #endif
         }
     }
+
+    #if DEBUG
+    static let perf = ProcessInfo.processInfo.environment["DESK_PERF"] == "1"
+    /// 调试(DESK_PERF=1):整体重算 7 次取中位数——改前每看满一页都要走这一遍。
+    func debugBenchFull() {
+        var ts: [Double] = []
+        for _ in 0..<7 { let t0 = Date(); recompute(); ts.append(Date().timeIntervalSince(t0) * 1000) }
+        NSLog("DESKPERF bench 统计整体重算 中位 %.2f ms(%d 条时长、%d 条划线)", ts.sorted()[3], ReadDaysStore.shared.days.count, HighlightStore.shared.items.count)
+    }
+    #endif
 
     // MARK: 重算
 
     func recompute() {
+        #if DEBUG
+        let t0 = Date()
+        #endif
         // 书的索引:本机已下载的内容包
         var idx: [String: BookIndex] = [:]
         var bookOf: [Src: String] = [:]
@@ -120,28 +208,19 @@ final class Stats {
             idx[b.id] = BookIndex(srcNo: m, chapterChars: p.chars)
         }
         books = idx
-
-        var bySrc: [Src: Int] = [:]
-        var day: [String: Agg] = [:]
-        var bookDay: [String: [String: Agg]] = [:]
-        for (k, e) in ReadDaysStore.shared.days {
-            let parts = k.split(separator: "|", omittingEmptySubsequences: false)
-            guard parts.count >= 4, let ch = Int(parts[3]) else { continue }
-            let d = String(parts[0])
-            let src = Src(corpus: String(parts[1]), slug: String(parts[2]), ch: ch)
-            bySrc[src, default: 0] += e.sec
-            day[d, default: Agg()].sec += e.sec
-            day[d, default: Agg()].chars += e.c
-            let b = bookOf[src] ?? "_other"
-            bookDay[b, default: [:]][d, default: Agg()].sec += e.sec
-            bookDay[b, default: [:]][d, default: Agg()].chars += e.c
-        }
-        secBySrc = bySrc
-        perDay = day.filter { $0.value.sec > 0 || $0.value.chars > 0 }
-        perBookDay = bookDay
-        marks = HighlightStore.shared.items.filter { !$0.deleted }.map { (ReadDaysStore.day($0.at), $0.book, $0.hasNote) }
+        self.bookOf = bookOf
+        _ = ReadDaysStore.shared.drainJournal()           // 整体算,此前的流水作废
+        totals = .full(ReadDaysStore.shared.days, bookOf: bookOf)
+        rebuildMarks()
         windowCache = [:]
         rev += 1
+        #if DEBUG
+        if Self.perf { NSLog("DESKPERF stats 整体重算 %.2f ms (%d 条时长)", Date().timeIntervalSince(t0) * 1000, ReadDaysStore.shared.days.count) }
+        #endif
+    }
+
+    private func rebuildMarks() {
+        marks = HighlightStore.shared.items.filter { !$0.deleted }.map { (ReadDaysStore.day($0.at), $0.book, $0.hasNote) }
     }
 
     // MARK: 日期
