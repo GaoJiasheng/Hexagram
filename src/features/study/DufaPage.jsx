@@ -14,6 +14,7 @@ import './study.css'
 // 不做的:自测(题型在 App 里)、道德经的分行读、叠章并排对照、按规则逐段筛读(这几样是书桌阅读器里的件)。
 
 const LONG = 24   // 一组超过这么多条,先显这么多,余下「再显示」
+const INDEX_LIMIT = 60   // 第二目录(药名、诗目)先显这么多条
 const MED_NOTE = '⚠ 非医疗建议：本站研习古籍，方药只列出处与原文，不述功效、用法、用量；身体不适请就医。'
 /** 中医书的方:常驻一行(读法页页头、方名目录、方的汇读各一处)。 */
 const MedNote = () => <p className="dufa-med" role="note">{MED_NOTE}</p>
@@ -244,7 +245,8 @@ function Index({ ix, cards, sets, onCard, onSet }) {
         </div>
       )}
       <ul className="dufa-items">
-        {items.map((it, i) => (
+        {/* 长目录(本草药名 358、唐诗诗目 320)先列前 60 条,其余「再显示 N 条」 */}
+        <More key={tag || ''} items={items} limit={INDEX_LIMIT} render={(it, i) => (
           <li key={`${tag || ''}${i}`} className="dufa-item">
             {it.card && cards[it.card]
               ? <button type="button" className="dufa-item__title" onClick={() => onCard(it.card)}>{it.title}</button>
@@ -261,7 +263,7 @@ function Index({ ix, cards, sets, onCard, onSet }) {
               </span>
             )}
           </li>
-        ))}
+        )} />
       </ul>
     </>
   )

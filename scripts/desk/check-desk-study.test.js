@@ -174,12 +174,18 @@ describe('读法包闸 · 自测', () => {
   const bad = (r, re) => r.errors.some((e) => re.test(e))
 
   it('splitLine:按句读切上句与下文,冒号引子并进上句;只有一句的切不开', async () => {
-    const { splitLine } = await import('./check-desk-study.mjs')
+    const { splitLine, clauses: clausesOf } = await import('./check-desk-study.mjs')
     expect(splitLine('道可道，非常道')).toEqual({ upper: '道可道，', lower: '非常道' })
     expect(splitLine('象曰：天行健，君子以自强不息。')).toEqual({ upper: '象曰：天行健，', lower: '君子以自强不息。' })
     expect(splitLine('象曰：山上有泽，咸；君子以虚受人。')).toEqual({ upper: '象曰：山上有泽，咸；', lower: '君子以虚受人。' })
     expect(splitLine('学而时习之，不亦说乎？有朋自远方来，不亦乐乎？')).toEqual({ upper: '学而时习之，不亦说乎？', lower: '有朋自远方来，不亦乐乎？' })
     expect(splitLine('上善若水')).toBe(null)
+    // 信心铭:空白隔开的四字句,四句一条从中间切;菜根谭后集:顿号当逗号,对仗两半从中间切
+    expect(splitLine('至道无难  唯嫌拣择  但莫憎爱  洞然明白')).toEqual({ upper: '至道无难  唯嫌拣择', lower: '但莫憎爱  洞然明白' })
+    expect(splitLine('毫厘有差  天地悬隔')).toEqual({ upper: '毫厘有差', lower: '天地悬隔' })
+    expect(splitLine('听静夜之钟声、唤醒梦中之梦、观澄潭之月影、窥见身外之身。')).toEqual({ upper: '听静夜之钟声、唤醒梦中之梦、', lower: '观澄潭之月影、窥见身外之身。' })
+    expect(clausesOf('先明四轻、二重、一信。')).toEqual(['先明四轻、二重、一信。'])
+    expect(splitLine('宠辱不惊、闲看庭前花开花落。去留无意、漫随天外云巻云舒。')).toEqual({ upper: '宠辱不惊、闲看庭前花开花落。', lower: '去留无意、漫随天外云巻云舒。' })
     expect(splitLine('子曰：「学而时习之。」')).toBe(null)
   })
 

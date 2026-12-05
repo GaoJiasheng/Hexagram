@@ -87,6 +87,8 @@ describe('G 方名', () => {
     const key = Object.keys(x.sets)[0]
     expect(x.sets[key]).toMatchObject({ kind: 'formula', name: '葛根汤' })
     expect(x.indexes[0].key).toBe('formulas')
+    // 汇读里第一条是定义段(「方」),其余照书的次序(定义段在第二段,用处有在它前面的)
+    expect(x.sets[key].items.map((i) => [i.at.seg, i.note || ''])).toEqual([[1, '方'], [0, ''], [4, '']])
     expect(checkStudy({ book: 'shanghanlun', v: 1, sets: x.sets, indexes: x.indexes }, book).errors).toEqual([])
   })
   it('本草:三品 × 部的矩阵与药名目录', () => {

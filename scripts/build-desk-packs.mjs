@@ -114,8 +114,11 @@ function buildBook(spec) {
         const seg = { o }
         if (p.translation) seg.t = p.translation
         if (isTitle(o)) { seg.kind = 'title'; R.titles++ }
-        const ns = cn[String(i)]   // 注释按「章 → 段下标(0 起)」挂
-        if (Array.isArray(ns) && ns.length) {
+        // 注释按「章 → 段下标(0 起)」挂。只有 hex、没有释义的(参同契 / 阴符经的卦名桥点)是网站阅读页的跳卦标记,
+        // 书桌走读法包的跨书互指(xrefs to.book = yijing),不进内容包——App 的注释 d 是必有字段,缺了整本书解不开、加不上书桌
+        const raw = cn[String(i)]
+        const ns = Array.isArray(raw) ? raw.filter((x) => typeof x.note === 'string' && x.note.trim()) : []
+        if (ns.length) {
           seg.n = ns.map((x) => {
             if (!o.includes(x.term)) err(`${corpus}/${slug} 第 ${c.no} 章第 ${i + 1} 段:注释「${x.term}」不是该段原文子串`)
             const n = { k: x.term, d: x.note }

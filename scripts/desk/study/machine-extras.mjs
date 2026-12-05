@@ -191,9 +191,11 @@ function extrasG(id, book, notes) {
     const { defs, uses, names } = formulasOf(book)
     const groups = new Map()
     for (const n of names) {
-      const items = [...defs.get(n).map((d) => ({ at: { ...d, k: n }, note: '方' })), ...(uses.get(n) || []).map((u) => ({ at: { ...u, k: n } }))]
-      items.sort((a, b) => a.at.ch - b.at.ch || a.at.seg - b.at.seg)
-      groups.set(n, items.slice(0, 60))
+      // 第一条是方的定义段(note「方」;规格 §8.8 W3),其余是用到它的条文,按书的次序
+      const byAt = (a, b) => a.at.ch - b.at.ch || a.at.seg - b.at.seg
+      const def = defs.get(n).map((d) => ({ at: { ...d, k: n }, note: '方' })).sort(byAt)
+      const use = (uses.get(n) || []).map((u) => ({ at: { ...u, k: n } })).sort(byAt)
+      groups.set(n, [...def, ...use].slice(0, 60))
     }
     const g = groupIndex({ key: 'formulas', title: '方名', note: '按方首见先后;只列出处与原文', kind: 'formula', prefix: 'formula', groups })
     Object.assign(x.sets, g.sets)

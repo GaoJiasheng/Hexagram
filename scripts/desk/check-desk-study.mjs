@@ -149,13 +149,29 @@ export function loadBookPack(id, dir = PACKS) {
 const STOPS = new Set(['\uFF0C', '\u3002', '\uFF1B', '\uFF1A', '\uFF1F', '\uFF01', ',', '.', ';', ':', '?', '!', '\n'])
 const CLOSERS = new Set(['\u300D', '\u300F', '\u201D', '\u2019', '\uFF09', ')', '\u3011'])
 /** 按句读切句(同背诵 ReciteDeck.clauses)。 */
+// 另认:空白隔开的韵文句(信心铭)一段空白算一处停顿、随上一句;全条没有逗号、有句末标点时顿号当逗号(菜根谭后集)
+const WS = /\s/u
+// 顿号两边的一截都要不短于四个字(「先明四轻、二重、一信」这类连举不算)
+const isMark = (c) => /[\p{P}\p{S}\s]/u.test(c)
+const dunAsComma = (s) => {
+  if (/[\uFF0C,]/.test(s) || !s.includes('\u3001') || !/[\u3002\uFF1F\uFF01\uFF1B]/.test(s)) return false
+  const pieces = []
+  let n = 0
+  for (const c of s) {
+    if (isMark(c)) { if (n > 0 || c === '\u3001') pieces.push([n, c === '\u3001']); n = 0 } else n++
+  }
+  if (n > 0) pieces.push([n, false])
+  return pieces.every(([len, dun], i) => !dun || (len >= 4 && i + 1 < pieces.length && pieces[i + 1][0] >= 4))
+}
 export function clauses(s) {
+  s = String(s)
+  const dun = dunAsComma(s)
   const out = []
   let cur = '', cut = false
-  for (const ch of String(s)) {
-    if (cut && !CLOSERS.has(ch)) { if (cur) out.push(cur); cur = ''; cut = false }
+  for (const ch of s) {
+    if (cut && !CLOSERS.has(ch) && !WS.test(ch)) { if (cur) out.push(cur); cur = ''; cut = false }
     cur += ch
-    if (STOPS.has(ch)) cut = true
+    if (STOPS.has(ch) || (dun && ch === '\u3001') || (WS.test(ch) && /\S/u.test(cur))) cut = true
   }
   if (cur.trim()) out.push(cur)
   return out
@@ -169,6 +185,14 @@ export function splitLine(text) {
   while (u < cl.length - 1 && /[\uFF1A:]$/.test(endOf(cl[u]))) u++
   const m = cl.findIndex((c, i) => i >= u && MAJOR.test(endOf(c)))
   if (m >= 0 && m < cl.length - 1) u = m
+  else {
+    // 中间没有句末停顿、前后两半对仗(句数成双、逐句字数一样)的从中间切
+    const n = cl.length - u
+    if (n >= 4 && n % 2 === 0) {
+      const len = cl.slice(u).map((c) => c.replace(/[\p{P}\p{S}\s]/gu, '').length)
+      if (len.slice(0, n / 2).join() === len.slice(n / 2).join()) u += n / 2 - 1
+    }
+  }
   if (u + 1 >= cl.length) return null
   const lower = cl.slice(u + 1).join('').trim()
   if (!lower) return null
