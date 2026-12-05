@@ -17,14 +17,17 @@
 //   一书多组:有概念组的书归概念组(典故组里用处落在这些书上的典故,构建时并进概念组的组包;典故组的 books 去掉这些书)——见 resolveBases。
 //   没有真源的组(命理在概念表审完前就没有):照样出 pillars(--pillars-only 的效果),needs 与 base.json 不出。
 //   这一单只出文件,不并进读法包(build-study.mjs 不动)。
+//   机算小表(base-tables.mjs,§6.7「小表按组加」):中医「六经与藏象」「药方索引」、内丹「隐语表」、周易「占辞」——过完真源的闸之后
+//   算出来写进 <组>.base.json 的 tables(真源里没有这个键,也不许有;网站回流只读真源,不带它),再过 checkTables(落点回查)。
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { findPillars, isValidGanZhi, jiaziIndex, GAN, ZHI, monthGan, hourGan } from '../../src/features/shared/ganzhi/index.js'
-import { checkBase, gatherDaodu, BASE_SRC, TOP_KEYS } from './check-desk-base.mjs'
+import { checkBase, gatherDaodu, BASE_SRC, TOP_KEYS, WORDS, WORDS_OF_GROUP } from './check-desk-base.mjs'
 import { makeBookGetter } from './check-desk-study.mjs'
 import { DESK_BOOKS } from './books.mjs'
 import { BATCHES } from './concepts-lib.mjs'
+import { deriveTables, checkTables } from './base-tables.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'scripts/.cache/desk-base')
@@ -206,8 +209,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const { errors } = checkBase(pack, { books, mergedAllusions: mergedIds, allowEmptyBooks: !!sources[grp]?.books?.length, daodu: () => gatherDaodu(BATCHES[pack.group || grp]?.group ?? (pack.group || grp), bookIds) })
       for (const e of errors) console.error('✗ ' + e)
       if (errors.length) { bad += errors.length; console.error(`✗ ${grp}:${errors.length} 处不合,不落盘`); continue }
+      const tnotes = []
+      const tables = deriveTables(grp, pack, books, tnotes)
+      if (tables.length) {
+        const terr = checkTables(tables, { books, concepts: pack.concepts || {}, words: WORDS[WORDS_OF_GROUP[grp]] || [] })
+        for (const e of terr) console.error('✗ ' + e)
+        if (terr.length) { bad += terr.length; console.error(`✗ ${grp}:小表 ${terr.length} 处不合,不落盘`); continue }
+        pack = { ...pack, tables }
+      }
       fs.writeFileSync(path.join(OUT, `${grp}.base.json`), JSON.stringify(pack) + '\n')
-      console.log(`✓ ${grp}.base.json(概念 ${Object.keys(pack.concepts || {}).length} · 出典 ${Object.keys(pack.allusions || {}).length}${mergedIds.size ? `,其中并入 ${mergedIds.size}` : ''} · 书 ${pack.books.length})`)
+      console.log(`✓ ${grp}.base.json(概念 ${Object.keys(pack.concepts || {}).length} · 出典 ${Object.keys(pack.allusions || {}).length}${mergedIds.size ? `,其中并入 ${mergedIds.size}` : ''} · 书 ${pack.books.length}${tables.length ? ` · 小表 ${tables.map((t) => t.title).join('、')}` : ''})`)
+      for (const n of tnotes) console.log('  · ' + n)
     }
     for (const id of bookIds) {
       const bp = books(id)

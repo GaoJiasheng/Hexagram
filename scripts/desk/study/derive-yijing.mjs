@@ -216,6 +216,37 @@ for (const h of hexes) {
   const g = gloss.find((x) => x.from.ch === 99 && x.id === h.id)
   if (!byNo.get(99).segs[g.from.seg].o.includes(h.zagua.replace(/[。]$/, '').slice(0, 4))) notes.push(`杂卦:第 ${h.id} 卦 ${h.name} 的站内 zagua「${h.zagua}」与归段 ${g.from.seg} 对不上`)
 }
+// ═══ 1d 系辞下第二章「盖取诸 X」、「三陈九卦」那一章(本底本九章分法的第六章)→ 整章(2026-12-06 补:传文里点名的卦都可点)═══
+// 只认这两章里明点卦名的句式;说卦讲的是八经卦(三画),不连到六十四卦;系辞上「乾坤其易之缊邪」一类泛说也不连。
+{
+  const chOf = (t) => book.chapters.find((c) => c.title === t)?.no
+  const c2 = chOf('系辞下 · 第二章')
+  const c7 = book.chapters.find((c) => c.title.startsWith('系辞下') && c.segs.some((s) => s.o.includes('履，德之基也')))?.no
+  if (!c2 || !c7) throw new Error('系辞下第二章 / 「三陈九卦」那一章找不到')
+  const t7 = byNo.get(c7).title.replace(' · ', '')
+  let n2 = 0, n7 = 0
+  byNo.get(c2).segs.forEach((s, seg) => {
+    for (const m of s.o.matchAll(/盖取诸([^。，；]+)/g)) {
+      // 「乾坤」两卦并说:拆开各连一条(同一个 k)
+      const ids = []
+      for (let i = 0; i < m[1].length;) {
+        const n = byLen.find((nm) => m[1].startsWith(nm, i))
+        if (!n) throw new Error(`系辞下第二章「${m[0]}」认不出卦名`)
+        ids.push(hexes.find((x) => x.name === n).id); i += n.length
+      }
+      for (const id of ids) { gloss.push({ from: { ch: c2, seg, k: m[0] }, id, note: `系辞下第二章「${m[0]}」` }); n2++ }
+    }
+  })
+  byNo.get(c7).segs.forEach((s, seg) => {
+    for (const sent of s.o.split('。')) {
+      const n = byLen.find((nm) => sent.startsWith(nm + '，'))
+      if (!n) continue
+      if (!s.o.includes(sent)) throw new Error(`${t7} k 不是子串:${sent}`)
+      gloss.push({ from: { ch: c7, seg, k: sent }, id: hexes.find((x) => x.name === n).id, note: `${t7}说「${n}」` }); n7++
+    }
+  })
+  if (n2 !== 13 || n7 !== 27) throw new Error(`系辞下:第二章应 13 处、${t7}应 27 处,实得 ${n2} / ${n7}`)
+}
 for (const g of gloss) xrefs.push({ from: g.from, to: { ch: g.id }, kind: 'gloss', note: g.note || '序卦首句,「天地」指乾坤' })
 {
   // 卦名与正文用字不一的(杂卦「亲寡旅」「离上而坎下」等非卦名处)——人眼核一遍的清单
@@ -325,7 +356,7 @@ const pack = { book: 'yijing', v: 1, layers: src.layers, marks: {}, cards, ...de
 const r = checkStudy(pack, book)
 
 // ═══ 报告 ═══
-console.log(`互指 ${xrefs.length} 条:系辞引爻 ${xrefs.filter((x) => x.kind === 'quote').length}、文言归爻 ${xrefs.filter((x) => x.from.ch <= 2).length}、序卦 ${xrefs.filter((x) => x.from.ch === 97 || x.from.ch === 98).length}、杂卦 ${xrefs.filter((x) => x.from.ch === 99).length}`)
+console.log(`互指 ${xrefs.length} 条:系辞引爻 ${xrefs.filter((x) => x.kind === "quote").length}、文言归爻 ${xrefs.filter((x) => x.from.ch <= 2).length}、序卦 ${xrefs.filter((x) => x.from.ch === 97 || x.from.ch === 98).length}、杂卦 ${xrefs.filter((x) => x.from.ch === 99).length}、系辞下点卦名 ${xrefs.filter((x) => x.kind === "gloss" && x.from.ch >= 77 && x.from.ch <= 85).length}`)
 console.log(`一爻一汇 ${Object.keys(sets).length} 组 · 结构目录 3 块 · 夹具 ${fx.hexagrams.length} 卦 ${fx.lines.length} 爻`)
 console.log('\n—— 系辞引爻 ——'); for (const x of xrefs.filter((y) => y.kind === 'quote')) console.log(`  ${byNo.get(x.from.ch).title} 第${x.from.seg}段「${x.from.k}」 → ${byNo.get(x.to.ch).title} 爻辞段 ${x.to.seg}`)
 console.log('\n—— 文言归爻 ——'); for (const x of xrefs.filter((y) => y.from.ch <= 2)) console.log(`  ${byNo.get(x.from.ch).title}文言 第${x.from.seg}段「${x.from.k}」 → ${byNo.get(x.to.ch).title} 爻辞段 ${x.to.seg}(${x.note})`)

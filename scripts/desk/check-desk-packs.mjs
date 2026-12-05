@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { DESK_BOOKS } from './books.mjs'
 import { checkStudy, makeBookGetter } from './check-desk-study.mjs'
 import { artKeyFor } from './base-art.mjs'
+import { checkTables } from './base-tables.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'public/desk/v1')
@@ -54,8 +55,14 @@ export function checkBaseEntry(b, dir = OUT) {
     if (!(g.books || []).includes(b.id)) bad.push(`${b.id}:本书不在组包「${e.group}」的 books 里`)
   } catch { bad.push(`${b.id}:组包不是合法 JSON`) }
   if (e.art !== undefined) bad.push(...checkBaseArt(b.id, e, g, dir))
+  // 机算小表(build-base 出的 tables):落点对着刚出的核心包再回查一遍;同一个组包文件只查一次
+  if (g?.tables && !tablesChecked.has(e.file)) {
+    tablesChecked.add(e.file)
+    bad.push(...checkTables(g.tables, { books: makeBookGetter(dir), concepts: g.concepts || {} }).map((x) => `${e.group}:${x}`))
+  }
   return bad
 }
+const tablesChecked = new Set()
 
 // 组包条目上的 art(来路页题图):文件在、字节数对、文件名 base-art.<图>.<哈希>.jpg 的哈希对、是 JPEG、图与组对得上(scripts/desk/base-art.mjs 的对应表)
 export function checkBaseArt(id, e, pack, dir = OUT) {
