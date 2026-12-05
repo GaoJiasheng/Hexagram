@@ -759,7 +759,7 @@ async function main() {
         // 单页按标题切多章(金刚经 32 分)
         for (const c of parsePageChapters(wikitext, warnings, page, book)) {
           const prefix = book.titlePrefix?.[pi]
-          chapters.push({ no: chapters.length + 1, title: prefix ? `${prefix} · ${c.title}` : c.title, paragraphs: c.paragraphs })
+          chapters.push({ no: chapters.length + 1, title: (prefix ? `${prefix} · ${c.title}` : c.title).replaceAll('\u3479', '会'), paragraphs: c.paragraphs })  // 章题里的四库写本异体 㑹(U+3479)→会;正文照录不动
         }
         continue
       }
