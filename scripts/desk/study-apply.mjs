@@ -11,7 +11,7 @@ import path from 'node:path'
 import { checkStudy, makeBookGetter } from './check-desk-study.mjs'
 import { ROOT } from './concepts-lib.mjs'
 import { readJson, writeJson } from './extras-codex.mjs'
-import { CLASS_OF, STAGED, workDir, planUnits, unitNo, mergeUnits, assemblePack } from './study-codex.mjs'
+import { CLASS_OF, STAGED, workDir, planUnits, unitNo, unitOpts, hasDataStage, mergeUnits, assemblePack } from './study-codex.mjs'
 
 const AUTHORED = path.join(ROOT, 'scripts/authored')
 
@@ -23,13 +23,13 @@ export function collectStudy(work, book) {
   const shape = readJson(sf)
   // 单元以 data 步落下的 data/units.json 为准(切法若改过,以当时跑的那份为准);没有才现切
   const uf = path.join(work, 'data/units.json')
-  const units = fs.existsSync(uf) ? readJson(uf) : planUnits(book)
+  const units = fs.existsSync(uf) ? readJson(uf) : hasDataStage(shape.book || book.id, shape.plan) ? planUnits(book, unitOpts(shape.book || book.id, book)) : []
   const outs = [], missing = []
   for (const u of units) {
     const f = path.join(work, 'data/out', `${unitNo(u.no)}.json`)
     if (fs.existsSync(f)) outs.push(readJson(f)); else missing.push(u.no)
   }
-  notes.push(`逐章数据 ${outs.length}/${units.length} 个单元${missing.length ? `(缺 ${missing.join('、')})` : ''}`)
+  notes.push(units.length ? `逐章数据 ${outs.length}/${units.length} 个单元${missing.length ? `(缺 ${missing.join('、')})` : ''}` : '逐章数据:这一类没有要 Codex 写的件(全是机算)')
   const bf = path.join(work, 'book/out.json')
   const bookOut = fs.existsSync(bf) ? readJson(bf) : null
   notes.push(bookOut ? `通观全书:互指 ${(bookOut.xrefs || []).length} 条、补论点 ${Object.keys(bookOut.thesis || {}).length} 章${bookOut.codex === false ? '(没起 Codex)' : ''}` : '通观全书:还没跑 book 步(不收互指)')
@@ -71,10 +71,11 @@ export function writeStaged(id, pack, dir = STAGED) {
 export function summarize(pack) {
   const n = (k) => (Array.isArray(pack[k]) ? pack[k].length : Object.keys(pack[k] || {}).length)
   const says = Object.values(pack.marks || {}).reduce((a, s) => a + Object.values(s).reduce((x, m) => x + (m.says || []).length, 0), 0)
+  const stories = Object.values(pack.marks || {}).reduce((a, s) => a + Object.values(s).reduce((x, m) => x + [m.open ?? []].flat().length, 0), 0)
   const gists = Object.values(pack.marks || {}).reduce((a, s) => a + Object.values(s).filter((m) => m.gist).length, 0)
   const steps = Object.values(pack.skeleton || {}).reduce((a, s) => a + s.steps.length, 0)
   const lists = Object.values(pack.skeleton || {}).reduce((a, s) => a + s.steps.reduce((x, st) => x + (st.lists || []).length, 0), 0)
-  return `卡 ${n('cards')} · 说话人 ${n('speakers')}(开口 ${says} 处)· 段旨 ${gists} · 骨架 ${n('skeleton')} 章 ${steps} 步 ${lists} 组列举 · 汇读 ${n('sets')} 组 · 互指 ${n('xrefs')} · 背诵 ${n('recite')} 组 · 自测 ${n('quiz')} · 筛读 ${n('paths')} · 分行 ${n('parallel')} · 结构图 ${pack.outline ? '有' : '无'} · 层 ${n('layers')}`
+  return `卡 ${n('cards')} · 说话人 ${n('speakers')}(开口 ${says} 处)· 段旨 ${gists} · 骨架 ${n('skeleton')} 章 ${steps} 步 ${lists} 组列举 · 汇读 ${n('sets')} 组 · 互指 ${n('xrefs')} · 背诵 ${n('recite')} 组 · 自测 ${n('quiz')} · 筛读 ${n('paths')} · 分行 ${n('parallel')} · 结构图 ${pack.outline ? (Array.isArray(pack.outline) ? pack.outline.length + ' 张' : '有') : '无'} · 层 ${n('layers')} · 第二目录 ${n('indexes')}${stories ? ` · 节 ${stories}` : ''}${pack.prosody ? ` · 格律 ${Object.keys(pack.prosody.chapters).length} 章` : ''}`
 }
 
 const IS_MAIN = !!process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)

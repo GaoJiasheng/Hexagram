@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 读法包(docs/desk-reading-spec.md §1–§5)· 本机 Codex CLI 起草 —— 只进暂存,人审之后才进真源。
-// 范围:B 语录对话、C 论证篇章、E 短章诵读三类里界面件已现成、还没有读法包的书(CLASS_OF)。F/G/H/I 要新界面件,不在此列。
+// 范围:B 语录对话、C 论证篇章、E 短章诵读(2026-12 第一轮 38 本),D 寓言史事、A 经传叠层、F 诗词曲、G 条文与表、I 古文、H 命理(第二轮,
+// 规格 §8;机算部分在 study/machine-extras.mjs,F/G/I/H 的新界面件另有界面单)。
 // 做法照 extras-codex.mjs:`codex exec` 子进程(concepts-lib 的 runCodex)、stdin 关掉、已有输出跳过、连续 3 个单元失败即停、
 // 日志里有限流字样先等 3 分钟再试(至多 3 次)、退出码 0 全成 / 1 有零星失败 / 3 额度或限流停下。
 // 工作目录 scripts/.desk-study/<书id>/;暂存成品 scripts/.desk-study/_staged/<书id>.json(由 study-apply.mjs 写)。**绝不写 scripts/authored/**。**
@@ -25,6 +26,7 @@ import { checkStudy, quizShortfall, clauses, TOP_KEYS, LIMITS, XREF_KINDS, OUTLI
 import { ROOT, getBook as defaultGetBook, titleOf, runCodex as defaultRunCodex, len, LIMIT_RE, redOf, RED_OF_BATCH, COMMON } from './concepts-lib.mjs'
 import { docParas, loadDaoduDoc, siteSources, readJson, writeJson, sizeOf } from './extras-codex.mjs'
 import { bookById } from './books.mjs'
+import { machineExtras, poemsOf } from './study/machine-extras.mjs'
 
 export const WORK_ROOT = path.join(ROOT, 'scripts/.desk-study')
 export const STAGED = path.join(WORK_ROOT, '_staged')
@@ -33,11 +35,19 @@ export const workDir = (id) => path.join(WORK_ROOT, id)
 // ───────────────────────── 范围与分类 ─────────────────────────
 // 照委托时给的三份书单;与 plan.json(跟踪表)分类不同的几本另记在 CLASS_NOTE,prep 时打印。
 const B = ['chuanxilu', 'daxuewen', 'tanjing', 'jingangjing', 'weimojie', 'suwen', 'lingshu', 'nanjing', 'wuzi', 'liutao', 'weigongwendui', 'wenzi']
-const C = ['hanfeizi', 'shangjunshu', 'shenzi', 'yinwenzi', 'simafa', 'weiliaozi', 'sanlue', 'zhanguoce', 'mozi', 'changduanjing', 'liezi', 'zuowanglun', 'tianyinzi']
-const E = ['xinjing', 'sishierzhang', 'yijiaojing', 'badaren', 'amituojing', 'xinxinming', 'zhengdaoge', 'huangting', 'wuzhenpian', 'cantongqi',
+const C = ['hanfeizi', 'shangjunshu', 'shenzi', 'yinwenzi', 'simafa', 'weiliaozi', 'sanlue', 'mozi', 'changduanjing', 'zuowanglun', 'tianyinzi']
+const E = ['xinjing', 'sishierzhang', 'yijiaojing', 'badaren', 'amituojing', 'xinxinming', 'zhengdaoge', 'huangting',
   'qingjingjing', 'ganyingpian', 'yinfujing', 'dingguanjing', 'caigentan', 'weiluyehua', 'xiaochuangyouji']
-export const CLASS_OF = Object.fromEntries([...B.map((b) => [b, 'B']), ...C.map((b) => [b, 'C']), ...E.map((b) => [b, 'E'])])
-export const CLASS_NAME = { B: '语录对话', C: '论证篇章', E: '短章诵读' }
+// 第二轮(2026-12-05 定,规格 §8):与 plan.json 的分类一致
+const D = ['zhanguoce', 'liezi']
+const A = ['cantongqi']
+const F = ['tangshi300', 'songci300', 'songci-buyi', 'yuanqu', 'wuzhenpian']
+const G = ['shanghanlun', 'jinkui', 'bencaojing']
+const I = ['kewen', 'guwenguanzhi']
+const H = ['zhenquan', 'qiongtong', 'ditiansui', 'yuanhai', 'sanming', 'wuxingdayi', 'lixuzhong', 'luoluzi', 'yuzhao']
+export const CLASSES = { B, C, E, D, A, F, G, I, H }
+export const CLASS_OF = Object.fromEntries(Object.entries(CLASSES).flatMap(([k, ids]) => ids.map((b) => [b, k])))
+export const CLASS_NAME = { B: '语录对话', C: '论证篇章', E: '短章诵读', D: '寓言史事', A: '经传叠层', F: '诗词曲', G: '条文与表', I: '古文', H: '命理' }
 /** 与 plan.json 不一致之处(以委托书单为准跑,差异留给人定)。 */
 export function classNote(id, planFile = path.join(ROOT, 'scripts/authored/desk-study/plan.json')) {
   try {
@@ -47,40 +57,64 @@ export function classNote(id, planFile = path.join(ROOT, 'scripts/authored/desk-
   } catch { return '' }
 }
 // 各类的样板包(只学形状):主样板 + 补一份看某个件的写法
-export const SAMPLE_OF = { B: ['lunyu', 'mengzi'], C: ['sunzi', 'guiguzi'], E: ['daodejing', 'xiaojing'] }
+export const SAMPLE_OF = { B: ['lunyu', 'mengzi'], C: ['sunzi', 'guiguzi'], E: ['daodejing', 'xiaojing'], D: ['zhuangzi'], A: ['daodejing', 'zhongyong'],
+  F: ['shijing'], G: ['suwen', 'nanjing'], I: ['xunzi', 'sunzi'], H: ['xiaojing'] }
 // 各类的可选特性(shape 的 plan 逐个定 use;data 只做 use 为 true 的)
 export const FEATURES = {
   B: ['says', 'gist', 'topics', 'recite', 'skeleton'],
   C: ['skeleton', 'gist', 'says', 'recite', 'concepts'],
   E: ['gist', 'recite', 'parallel', 'concepts', 'says'],
+  D: ['stories', 'says', 'gist', 'recite', 'concepts'],
+  A: ['gist', 'recite', 'concepts', 'skeleton'],
+  F: ['gist', 'recite', 'concepts'],          // F 的 gist 是「诗旨」:一首一句,挂在这一首的首段(唐诗是诗题段)
+  G: ['gist', 'recite', 'concepts'],
+  I: ['skeleton', 'recite', 'gist'],
+  H: [],                                        // 命理只跑 shape(书级卡与结构);逐章的件全是机算或组包已有
 }
 // 逐章(data 步)要写的特性;concepts 只在 shape 定词、出处由机器找
-export const DATA_FEATURES = ['says', 'gist', 'topics', 'recite', 'skeleton', 'parallel']
-export const DEFAULT_ON = { B: ['says', 'gist', 'topics', 'recite'], C: ['skeleton', 'gist', 'recite', 'concepts'], E: ['gist', 'recite', 'parallel', 'concepts'] }
+export const DATA_FEATURES = ['says', 'gist', 'topics', 'recite', 'skeleton', 'parallel', 'stories']
+export const DEFAULT_ON = { B: ['says', 'gist', 'topics', 'recite'], C: ['skeleton', 'gist', 'recite', 'concepts'], E: ['gist', 'recite', 'parallel', 'concepts'],
+  D: ['stories', 'gist', 'recite'], A: ['gist', 'recite', 'concepts'], F: ['gist', 'recite'], G: ['gist', 'recite'], I: ['skeleton', 'recite'], H: [] }
+// 某本书无论 shape 怎么定都不开的特性(本草经:一段一药,段旨只能复述主治;名句无从谈起)
+export const FORCE_OFF = { bencaojing: ['gist', 'recite', 'concepts'] }
+// 通观全书时找重出句候选的类(诗词曲、条文与表、命理的「重出」多是套语、方药行与歌诀,另有机算的目录,不找)
+export const ECHO_CLASSES = ['B', 'C', 'E', 'D', 'A', 'I']
+// 第二轮的书汇读默认收紧(第一轮人审时逐本加的 shape.assemble,这里一开始就带上)
+export const ASSEMBLE_DEFAULT = { D: { personMin: 3, conceptMax: 12 }, A: { conceptMax: 12 }, F: { conceptMax: 12 }, G: { conceptMax: 12 }, I: { personMin: 3 } }
+/** 一本书这一特性开不开:FORCE_OFF 优先,其次 shape.plan,再其次这一类的默认。 */
+export const featureOn = (id, f, plan) => !(FORCE_OFF[id] || []).includes(f) && (FEATURES[CLASS_OF[id]] || []).includes(f) && (plan?.[f]?.use ?? DEFAULT_ON[CLASS_OF[id]].includes(f))
 
 /** 这一类能用的键(给 Codex 看,也是报告里那张表的来源)。stage:shape 本步写 · data 逐章写 · machine 脚本算 · book 通观全书时写。 */
 export const KEYS = [
-  { key: 'cards', cls: 'BCE', stage: 'shape', what: '说明卡。书级读法卡(键 how / chengshu 一类)、人物卡 p-<说话人 id>、题卡 t-<题键>、概念卡 c-<概念 id>、层卡 l-<层键>', fmt: '{"<卡键>":{"name":"卡名","short":"窄处用的短名(可省)","kicker":"读法 · 成书(小标,可省)","brief":"≤ 60 字","body":["每段 ≤ 160 字,1–4 段"],"see":["相关的卡键"],"layer":"层键(可省)"}};卡键只用小写字母、数字、连字符;本步不写 eg(原文引例由机器挂)' },
-  { key: 'outline', cls: 'BCE', stage: 'shape', what: '这本书的形(书首页的结构图)。tree:章分组(from/to 是章号,同级连续、不重叠、不断档,子块在父块范围内);list:清单(每条 at 指到章或段);chain:一条链(每环 at 必须指到段,title 一个词)', fmt: '{"kind":"tree","title":"全书怎么组成","note":"≤ 40 字,如「这是通行的一种分法,不是原书所分」","nodes":[{"title":"…","note":"≤ 40 字","from":1,"to":3,"card":"卡键(可省)","children":[{"title":"…","note":"…","from":1,"to":1}]}]};只有一章的书用 list 或 chain,节点写 at:{"ch":1,"seg":段号}' },
-  { key: 'layers', cls: 'BCE', stage: 'shape', what: '书里确有几层文字或几部分时才写(经 / 说、前集 / 后集、本经 / 附篇)。chapters 是整章的层(各层不重叠)', fmt: '{"<层键>":{"name":"层名","style":"flush / flush-bold / indent / rule / quiet","note":"≤ 160 字","toc":"目录里一句 ≤ 60 字","chapters":{"from":1,"to":12},"card":"卡键(可省)"}}' },
-  { key: 'paths', cls: 'BCE', stage: 'shape', what: '筛读路径:先读几章(按章)。按人的路径由机器从说话人汇读算', fmt: '[{"key":"first3","title":"先读三篇","note":"≤ 40 字","items":[{"ch":1},{"ch":3}]}]' },
-  { key: 'speakers', cls: 'B(C、E 书里有对话才写)', stage: 'shape', what: '说话人名单。id 小写拼音;name 全名;short 窄处用的短名;aliases 原文里称呼他的别的字样(机器靠它把「某曰」归到这个人,也用来核汇读:人名须在那一段原文里出现);card 人物卡键', fmt: '{"wuqi":{"name":"吴起","short":"吴子","aliases":["吴子","起"],"card":"p-wuqi"}}' },
+  { key: 'cards', cls: 'BCEDAFGIH', stage: 'shape', what: '说明卡。书级读法卡(键 how / chengshu 一类)、人物卡 p-<说话人 id>、题卡 t-<题键>、概念卡 c-<概念 id>、层卡 l-<层键>', fmt: '{"<卡键>":{"name":"卡名","short":"窄处用的短名(可省)","kicker":"读法 · 成书(小标,可省)","brief":"≤ 60 字","body":["每段 ≤ 160 字,1–4 段"],"see":["相关的卡键"],"layer":"层键(可省)"}};卡键只用小写字母、数字、连字符;本步不写 eg(原文引例由机器挂)' },
+  { key: 'outline', cls: 'BCEDAFGIH', stage: 'shape', what: '这本书的形(书首页的结构图)。tree:章分组(from/to 是章号,同级连续、不重叠、不断档,子块在父块范围内);list:清单(每条 at 指到章或段);chain:一条链(每环 at 必须指到段,title 一个词)', fmt: '{"kind":"tree","title":"全书怎么组成","note":"≤ 40 字,如「这是通行的一种分法,不是原书所分」","nodes":[{"title":"…","note":"≤ 40 字","from":1,"to":3,"card":"卡键(可省)","children":[{"title":"…","note":"…","from":1,"to":1}]}]};只有一章的书用 list 或 chain,节点写 at:{"ch":1,"seg":段号}' },
+  { key: 'layers', cls: 'BCEDAFGIH', stage: 'shape', what: '书里确有几层文字或几部分时才写(经 / 说、前集 / 后集、本经 / 附篇)。chapters 是整章的层(各层不重叠)', fmt: '{"<层键>":{"name":"层名","style":"flush / flush-bold / indent / rule / quiet","note":"≤ 160 字","toc":"目录里一句 ≤ 60 字","chapters":{"from":1,"to":12},"card":"卡键(可省)"}}' },
+  { key: 'paths', cls: 'BCEDAFGIH', stage: 'shape', what: '筛读路径:先读几章(按章)。按人的路径由机器从说话人汇读算', fmt: '[{"key":"first3","title":"先读三篇","note":"≤ 40 字","items":[{"ch":1},{"ch":3}]}]' },
+  { key: 'speakers', cls: 'B(C、E、D 书里有对话才写)', stage: 'shape', what: '说话人名单。id 小写拼音;name 全名;short 窄处用的短名;aliases 原文里称呼他的别的字样(机器靠它把「某曰」归到这个人,也用来核汇读:人名须在那一段原文里出现);card 人物卡键', fmt: '{"wuqi":{"name":"吴起","short":"吴子","aliases":["吴子","起"],"card":"p-wuqi"}}' },
   { key: 'topics', cls: 'B', stage: 'shape', what: '同题并看的题目(问政、问将、问兵……):下一步逐章把属于这个题的段标出来,机器汇成 sets["topic:<键>"]', fmt: '[{"key":"wenjiang","name":"论将","hint":"哪些段算这个题(≤ 60 字)","card":"t-wenjiang"}]' },
-  { key: 'concepts', cls: 'CE', stage: 'shape', what: '这本书反复讲的核心词(3–10 个):机器在全书原文里找出处,汇成 sets["concept:<id>"](每处取含这个词的那一小句)', fmt: '[{"id":"jing","name":"静","terms":["静","清静"],"card":"c-jing"}]' },
-  { key: 'marks.<章>.<段>.says', feature: 'says', cls: 'B(C、E 可选)', stage: 'data', what: '这一段里谁开口:k 是引出他说话的那几个字(该段原文精确子串,如「文侯曰」「起对曰」),who 是说话人 id;同一个 k 在段里出现几次的按出现先后各写一条(机器补 n)', fmt: '"says":[{"k":"武侯问曰","who":"wuhou"},{"k":"起对曰","who":"wuqi"}]' },
-  { key: 'marks.<章>.<段>.gist', feature: 'gist', cls: 'BCE', stage: 'data', what: '段旨:一句话说这一段讲什么(≤ 30 字),照原文概括、不加评价', fmt: '"gist":"…"' },
-  { key: 'skeleton.<章>', feature: 'skeleton', cls: 'C(B 长篇可选)', stage: 'data', what: '这一篇怎么走:thesis 论点(≤ 60 字),steps 几步(title 步名 ≤ 12 字、gist ≤ 30 字、from/to 是本章段号,依次往后、不重叠;一段太长、一步从段中间起的写 k:那一段里这一步开头的 2–12 个字,可与前一步同段);列举段(五事七计那种)写 lists:[{title, items:[{k 名目, at:{ch,seg,k 原文里说它的那一句}}]}]', fmt: '{"thesis":"…","steps":[{"title":"…","gist":"…","from":0,"to":1,"lists":[{"title":"五事","items":[{"k":"道","at":{"ch":1,"seg":1,"k":"道者，令民与上同意"}}]}]}]}' },
+  { key: 'concepts', cls: 'CEDAFG', stage: 'shape', what: '这本书反复讲的核心词(3–10 个;内丹书是隐语,只列出处、不演工法):机器在全书原文里找出处,汇成 sets["concept:<id>"](每处取含这个词的那一小句)', fmt: '[{"id":"jing","name":"静","terms":["静","清静"],"card":"c-jing"}]' },
+  { key: 'marks.<章>.<段>.says', feature: 'says', cls: 'B(C、E、D 可选)', stage: 'data', what: '这一段里谁开口:k 是引出他说话的那几个字(该段原文精确子串,如「文侯曰」「起对曰」),who 是说话人 id;同一个 k 在段里出现几次的按出现先后各写一条(机器补 n)', fmt: '"says":[{"k":"武侯问曰","who":"wuhou"},{"k":"起对曰","who":"wuqi"}]' },
+  { key: 'marks.<章>.<段>.gist', feature: 'gist', cls: 'BCEDAFGI', stage: 'data', what: '段旨:一句话说这一段讲什么(≤ 30 字),照原文概括、不加评价;原文 ≤ 20 字的段不写。F 诗词曲是「诗旨」:一首一句,只写在 poems 给的每首首段 from 上(唐诗是诗题段)', fmt: '"gist":"…"' },
+  { key: 'skeleton.<章>', feature: 'skeleton', cls: 'C(B 长篇可选)、A、I(一篇文章怎么起承转合)', stage: 'data', what: '这一篇怎么走:thesis 论点(≤ 60 字),steps 几步(title 步名 ≤ 12 字、gist ≤ 30 字、from/to 是本章段号,依次往后、不重叠;一段太长、一步从段中间起的写 k:那一段里这一步开头的 2–12 个字,可与前一步同段);列举段(五事七计那种)写 lists:[{title, items:[{k 名目, at:{ch,seg,k 原文里说它的那一句}}]}]', fmt: '{"thesis":"…","steps":[{"title":"…","gist":"…","from":0,"to":1,"lists":[{"title":"五事","items":[{"k":"道","at":{"ch":1,"seg":1,"k":"道者，令民与上同意"}}]}]}]}' },
   { key: 'topics(逐章标)', feature: 'topics', cls: 'B', stage: 'data', what: '这一段属于 shape 定下的哪个题', fmt: '"topics":[{"key":"wenjiang","seg":3,"k":"原文里点题的几个字","note":"≤ 40 字(可省)"}]' },
-  { key: 'recite(候选)', feature: 'recite', cls: 'BCE', stage: 'data', what: '每章挑 0–3 句值得背的名句(原文精确子串,一句或两三句,8–60 字)', fmt: '"recite":[{"seg":2,"k":"…"}]' },
+  { key: 'recite(候选)', feature: 'recite', cls: 'BCEDAFGI', stage: 'data', what: '每章挑 0–3 句值得背的名句(原文精确子串,一句或两三句,8–60 字)', fmt: '"recite":[{"seg":2,"k":"…"}]' },
   { key: 'parallel(候选)', feature: 'parallel', cls: 'E', stage: 'data', what: '这一章对句、排比多,适合分行读', fmt: '"parallel":true' },
-  { key: 'sets', cls: 'BCE', stage: 'machine', what: 'person:<id>(从 says 归并,人名须在那段原文里)· topic:<键>(逐章标的题)· concept:<id>(全书 grep 概念词)' },
-  { key: 'speakers(包里的)', cls: 'BCE', stage: 'machine', what: '开过口的人,连上 set 与 card' },
-  { key: 'recite', cls: 'BCE', stage: 'machine', what: '「名句」一组(逐章候选汇总);E 类另加「逐章」(多章且章短)或「全文」(单章且 ≤ 3500 字)' },
-  { key: 'quiz', cls: 'BCE', stage: 'machine', what: '只点名题型:next-line(接下句)/ who-said(这是谁说的)/ list-recall(列举接答);逐个用闸的 quizShortfall 判出不出得来' },
+  { key: 'motifs', cls: 'D', stage: 'shape', what: '母题(3–10 个,同一个意思换着故事讲的那几样):下一步逐个故事挂上,机器汇成 sets["motif:<id>"] 并作寓言目录的筛选标签', fmt: '[{"id":"ji","name":"技进乎道","hint":"哪些故事算(≤ 60 字)"}]' },
+  { key: 'stories', feature: 'stories', cls: 'D', stage: 'data', what: '故事(寓言、史事、说辞里的譬喻):一则一条。from/to 是本章段号(一段里起的写 k:那一段里故事开头的 2–12 个字);brief 梗概 ≤ 60 字照原文说、不评;chengyu 由它来的成语(from 是原文出处句,原文没有这几个字的写 later:true);motifs 挂 shape 的母题。故事之间不交叉(可以一则套在另一则里)', fmt: '"stories":[{"key":"yugong","name":"愚公移山","short":"愚公","from":3,"to":3,"k":"太形、王屋二山","brief":"…","chengyu":[{"text":"愚公移山","from":"…原文…","later":true}],"motifs":["zhi"]}]' },
+  { key: 'sets', cls: 'BCEDAFGI', stage: 'machine', what: 'person:<id>(从 says 归并,人名须在那段原文里)· topic:<键>(逐章标的题)· concept:<id>(全书 grep 概念词)' },
+  { key: 'speakers(包里的)', cls: 'BCED', stage: 'machine', what: '开过口的人,连上 set 与 card' },
+  { key: 'recite', cls: 'BCEDAFGIH', stage: 'machine', what: '「名句」一组(逐章候选汇总);E 类另加「逐章」(多章且章短)或「全文」(单章且 ≤ 3500 字)' },
+  { key: 'quiz', cls: 'BCEDAFGIH', stage: 'machine', what: '只点名题型:next-line(接下句)/ who-said(这是谁说的)/ list-recall(列举接答);逐个用闸的 quizShortfall 判出不出得来' },
   { key: 'paths(按人)', cls: 'B', stage: 'machine', what: '「只看某人」:汇读 ≥ 5 条、又不占全书一半以上的说话人' },
   { key: 'parallel', cls: 'E', stage: 'machine', what: '逐章候选里标了 true 的章' },
-  { key: 'xrefs', cls: 'BCE', stage: 'book', what: '书内重出句:机器找跨段 ≥ 8 个汉字相同的候选,通观全书时挑真有意义的并写 note(≤ 40 字)' },
-  { key: 'skeleton.<章>.thesis(长章)', cls: 'C', stage: 'book', what: '长章拆成几个单元起草的,整章的论点在 book 步对着各步补写' },
+  { key: 'F 机算', cls: 'F', stage: 'machine', what: '每首的起止(poems)、格律 prosody(平仄与韵脚,韵书所记)、诗目 / 诗人 / 词牌 / 曲牌 / 宫调目录、体裁结构图——都不用写' },
+  { key: 'G 机算', cls: 'G', stage: 'machine', what: '方名目录与「这个方在全书各处」(伤寒、金匮)、六经与篇次结构图(伤寒)、三品 × 部的表与药名目录(本草)——都不用写' },
+  { key: 'I 机算', cls: 'I', stage: 'machine', what: '卷目或学段结构图、课本筛读(初中 / 高中)、课本整篇背诵、课本篇目 / 出处与作者 / 按题目末字的目录——都不用写' },
+  { key: 'H 机算', cls: 'H', stage: 'machine', what: '歌诀背诵、调候表与六十日时表当目录、滴天髓原文 / 原注 / 任氏三层;概念卡、命例盘、前置条在组包里——都不用写' },
+  { key: 'D 机算', cls: 'D', stage: 'machine', what: '故事的起止标记、故事卡、寓言目录(按母题筛)、母题汇读、「只读故事」筛读、成语自测;战国策另有按年代的目录' },
+  { key: 'A 机算', cls: 'A', stage: 'machine', what: '参同契里的卦名到《周易》那一卦的跨书互指(站内四十五处桥点)' },
+  { key: 'xrefs', cls: 'BCEDAI', stage: 'book', what: '书内重出句:机器找跨段 ≥ 8 个汉字相同的候选,通观全书时挑真有意义的并写 note(≤ 40 字)' },
+  { key: 'skeleton.<章>.thesis(长章)', cls: 'CAI', stage: 'book', what: '长章拆成几个单元起草的,整章的论点在 book 步对着各步补写' },
 ]
 export const keysFor = (cls) => KEYS.filter((k) => k.cls.includes(cls))
 
@@ -89,13 +123,15 @@ const NEIDAN = new Set(['cantongqi', 'wuzhenpian', 'huangting'])
 /** 一本书的红线(站内各组口径;concepts-lib 的 redOf / RED_OF_BATCH 为底)。 */
 export function redFor(bookId) {
   const g = bookById(bookId)?.group
-  const byKey = { ru: 'rujia', fa: 'fajia', bing: 'bingjia', mo: 'mojia', zong: 'zongheng', moulue: 'chushi', dao: 'laozhuang' }
+  const byKey = { ru: 'rujia', fa: 'fajia', bing: 'bingjia', mo: 'mojia', zong: 'zongheng', moulue: 'chushi', dao: 'laozhuang', tangshi: 'shici', songci: 'shici', yuanqu: 'shici', guwen: 'wenti' }
   let red = ''
   if (g === 'mingli' || g === 'zhongyi' || g === 'fo') red = redOf({ key: g, group: g })
   else if (g === 'xin') red = '心学取思想史视角,如实讲书里的说法,不作成功学、心灵鸡汤与现代借用。各家不一处并陈不裁断。'
   else if (byKey[g]) red = redOf({ key: byKey[g], group: g })
-  if (g === 'zhongyi') red += '研习不诊疗:原典的方药与主治照原文,我方文字不述功效、用法、用量,不教自疗。'
-  if (NEIDAN.has(bookId)) red = redOf({ key: 'dao', group: 'dao' }) + RED_OF_BATCH.laozhuang
+  if (g === 'zhongyi') red += '研习不诊疗:原典的方药与主治照原文,我方文字不述功效、用法、用量,不教自疗;不写「可治」「主治」「服用」「剂量」「疗效」「治疗」「功效」这类字眼(机器粗筛会剔)。'
+  if (g === 'mingli') red += '研习不断命:原典断语照录,我方文字只讲书里怎么说、为什么这么说,不为之背书,不教人套用;不写「主富贵」「必凶」「此命」「注定」这类字眼(机器粗筛会剔)。各家说法不一处并陈不裁断。'
+  if (g === 'guwen') red += '凡统编版课本收录的篇目,正文依课本;底本异文不在这里讨论。史传文不作现代政治影射,论说文不替古人站队。'
+  if (NEIDAN.has(bookId)) red = redOf({ key: 'dao', group: 'dao' }) + RED_OF_BATCH.laozhuang + '隐语只说各书怎么用这个词、指向哪一组象,不写「行功」「下手处」「修炼之法」「火候口诀」这类字眼(机器粗筛会剔)。'
   if (g === 'dao' && !NEIDAN.has(bookId)) red += '道经、善书只讲书里说了什么、怎么说,不劝人修持,不下福报、果报、成仙断语。'
   return red || '取思想史视角,如实讲书里的说法,不作现代借用。各家不一处并陈不裁断。'
 }
@@ -124,8 +160,10 @@ export function specFor(cls, md = fs.readFileSync(path.join(ROOT, 'docs/desk-rea
     return lines.slice(i, j).join('\n').trim()
   }
   const device = (letter) => grab(new RegExp(`^\\*\\*${letter} `), /^\*\*[A-Z] |^## /)
-  const card = { B: ['### 3.3'], C: ['### 3.4', '### 3.5'], E: ['### 3.2'] }[cls]
-  const devs = { B: ['B', 'C', 'E', 'F', 'G', 'H'], C: ['B', 'C', 'E', 'G', 'H', 'I'], E: ['A', 'B', 'C', 'D', 'E', 'G', 'H'] }[cls]
+  const card = { B: ['### 3.3'], C: ['### 3.4', '### 3.5'], E: ['### 3.2'], D: ['### 8.1', '### 3.6', '### 8.2'], A: ['### 8.1', '### 8.3'], F: ['### 8.1', '### 8.4'],
+    G: ['### 8.1', '### 8.5'], I: ['### 8.1', '### 8.6'], H: ['### 8.1', '### 8.7'] }[cls]
+  const devs = { B: ['B', 'C', 'E', 'F', 'G', 'H'], C: ['B', 'C', 'E', 'G', 'H', 'I'], E: ['A', 'B', 'C', 'D', 'E', 'G', 'H'], D: ['A', 'B', 'C', 'E', 'F', 'G', 'H'],
+    A: ['A', 'B', 'C', 'D', 'E', 'G', 'H'], F: ['B', 'C', 'E', 'G', 'H'], G: ['B', 'C', 'E', 'G', 'H'], I: ['B', 'C', 'E', 'G', 'H', 'I'], H: ['A', 'B', 'C', 'G', 'H'] }[cls]
   return {
     rules: grab(/^## 0 /, /^## 1 /),
     limits: lines.filter((l) => /^- 字数:/.test(l)).join('\n'),
@@ -309,9 +347,27 @@ export function pruneUntilClean(pack, book, { passes = 6, opts = {} } = {}) {
 const metaHit = (x) => { const m = META_RE.exec(JSON.stringify(x ?? '')); return m ? m[0] : null }
 
 // ───────────────────────── shape:装配与核 ─────────────────────────
+/** 机算件的概要(给 shape 看:这些不用它写,结构图机器出了就不要再写)。 */
+export function machineSummary(id, book) {
+  const cls = CLASS_OF[id]
+  const { notes, ...x } = machineExtras(id, book, { cls, spread: spreadPick })
+  const outlines = x.outline ? [x.outline].flat().map((o) => ({ kind: o.kind, title: o.title })) : []
+  return {
+    outline: outlines,
+    indexes: (x.indexes || []).map((ix) => ({ key: ix.key, title: ix.title, n: ix.items.length })),
+    recite: (x.recite || []).map((r) => ({ title: r.title, n: (r.items || []).length })),
+    paths: (x.paths || []).map((p) => ({ key: p.key, title: p.title })),
+    layers: Object.entries(x.layers || {}).map(([k, l]) => ({ key: k, name: l.name })),
+    ...(x.prosody ? { prosody: `${Object.keys(x.prosody.chapters).length} 章标了韵脚${Object.values(x.prosody.chapters).some((c) => c.tones) ? '与平仄' : ''}` } : {}),
+    ...(x.xrefs ? { xrefs: x.xrefs.length } : {}),
+    ...(cls === 'F' ? { poems: poemsOf(id, book).length } : {}),
+    notes,
+  }
+}
+
 export function buildShapeInput(id, { getBook = defaultGetBook, daodu = null, sample = null, spec = null } = {}) {
   const cls = CLASS_OF[id]
-  if (!cls) throw new Error(`《${id}》不在这条跑法的范围里(B / C / E 三类的书单)`)
+  if (!cls) throw new Error(`《${id}》不在这条跑法的范围里(见 study-codex.mjs 的 CLASSES)`)
   const book = getBook(id)
   if (!book) throw new Error(`清单里没有 ${id} 的内容包(public/desk/v1/manifest.json)`)
   const me = manifestEntry(id) || {}
@@ -322,9 +378,10 @@ export function buildShapeInput(id, { getBook = defaultGetBook, daodu = null, sa
     book: { id, title: titleOf(id), cls, className: CLASS_NAME[cls], era: me.era || '', attribution: me.attribution || '', brief: me.brief || '', howto: me.howto || '', unit: me.unit || '章' },
     chapters: (book.chapters || []).map((c) => ({ ch: c.no, title: c.title || '', segs: (c.segs || []).length, chars: chapterChars(c) })),
     daodu: doc,
-    hints: { speakers: speakerHints(book) },
+    hints: { speakers: ['B', 'C', 'D'].includes(cls) ? speakerHints(book) : [] },
+    machine: machineSummary(id, book),
     spec: spec || specFor(cls),
-    features: FEATURES[cls],
+    features: FEATURES[cls].filter((f) => !(FORCE_OFF[id] || []).includes(f)),
     keys: keysFor(cls).map(({ key, stage, what, fmt }) => ({ key, stage, what, ...(fmt ? { fmt } : {}) })),
     sample: { note: '只学形状,不学内容;它有的件这本书未必用得上,不要照搬它的键与说法', books: samples.map((s) => ({ id: s.id, pack: trimDeep(s.pack, 3) })) },
     limits: { answer: 120, special: 60, how: 60, brief: LIMITS.brief, body: LIMITS.body, note: LIMITS.note, layerNote: LIMITS.layerNote, toc: LIMITS.toc, label: LIMITS.label },
@@ -355,10 +412,12 @@ export function sanitizeShape(raw, id, book) {
   out.plan = {}
   for (const f of FEATURES[cls]) {
     const p = r.plan?.[f]
+    if ((FORCE_OFF[id] || []).includes(f)) { out.plan[f] = { use: false, how: '' }; continue }
     const use = typeof p?.use === 'boolean' ? p.use : DEFAULT_ON[cls].includes(f)
     if (typeof p?.use !== 'boolean') drop(`plan.${f}`, `没写 use,按默认 ${use}`)
     out.plan[f] = { use, how: isStr(p?.how) ? curly(p.how).slice(0, 120) : '' }
   }
+  if (ASSEMBLE_DEFAULT[cls]) out.assemble = { ...ASSEMBLE_DEFAULT[cls] }
   for (const k of Object.keys(r.plan || {})) if (!FEATURES[cls].includes(k)) drop(`plan.${k}`, '不是这一类的特性(剔)')
   // 卡
   const CARD_FIELDS = ['name', 'short', 'kicker', 'brief', 'body', 'see', 'layer']
@@ -390,6 +449,13 @@ export function sanitizeShape(raw, id, book) {
     if (out.topics.some((x) => x.key === t.key)) { drop(`topics.${t.key}`, 'key 重复'); continue }
     out.topics.push({ key: t.key, name: t.name, hint: isStr(t.hint) ? curly(t.hint).slice(0, 80) : '', ...(isStr(t.card) ? { card: t.card } : {}) })
   }
+  // 母题(D)
+  out.motifs = []
+  if (cls === 'D') for (const t of Array.isArray(r.motifs) ? r.motifs : []) {
+    if (!ID_RE.test(t?.id || '') || !isStr(t.name) || len(t.name) > 12) { drop(`motifs.${t?.id}`, 'id 或 name 不合'); continue }
+    if (out.motifs.some((x) => x.id === t.id)) { drop(`motifs.${t.id}`, 'id 重复'); continue }
+    out.motifs.push({ id: t.id, name: curly(t.name), hint: isStr(t.hint) ? curly(t.hint).slice(0, 80) : '' })
+  }
   out.concepts = []
   for (const c of Array.isArray(r.concepts) ? r.concepts : []) {
     if (!ID_RE.test(c?.id || '') || !isStr(c.name) || len(c.name) > 12) { drop(`concepts.${c?.id}`, 'id 或 name 不合'); continue }
@@ -410,7 +476,9 @@ export function sanitizeShape(raw, id, book) {
   const tmp = { book: id, v: 1 }
   if (r.layers && typeof r.layers === 'object' && !Array.isArray(r.layers) && Object.keys(r.layers).length) tmp.layers = JSON.parse(JSON.stringify(r.layers))
   if (Object.keys(cards).length) tmp.cards = cards
-  if (r.outline && typeof r.outline === 'object') {
+  const machineOutline = !!machineExtras(id, book, { cls, spread: spreadPick }).outline
+  if (r.outline && typeof r.outline === 'object' && machineOutline && (!Array.isArray(r.outline) || r.outline.length)) drop('outline', '这本书的结构图由机器出(见 in.json 的 machine),剔')
+  else if (r.outline && typeof r.outline === 'object') {
     const o = JSON.parse(JSON.stringify(r.outline))
     const one = (x) => { if (x && typeof x === 'object') for (const f of Object.keys(x)) if (!['kind', 'title', 'note', 'nodes', 'rows', 'cols', 'cells'].includes(f)) { delete x[f]; drop('outline', `去掉不认的键 ${f}`) } }
     ;(Array.isArray(o) ? o : [o]).forEach(one)
@@ -441,7 +509,7 @@ export function sanitizeShape(raw, id, book) {
 // ───────────────────────── data:切单元、装配、核 ─────────────────────────
 export const UNIT_CHARS = 3500
 /** 按章成单元:小章合包到 ≤ max 字;长章按段切成大致等长的几份(一段不拆,一段超 max 的单成一个单元)。单元 = { no, slices:[{ch, from, to, part?:[i,n]}], chars }。 */
-export function planUnits(book, { max = UNIT_CHARS } = {}) {
+export function planUnits(book, { max = UNIT_CHARS, canCut = () => true } = {}) {
   const units = []
   let cur = null
   const flush = () => { if (cur && cur.slices.length) units.push(cur); cur = null }
@@ -462,7 +530,7 @@ export function planUnits(book, { max = UNIT_CHARS } = {}) {
     let p = { from: 0, to: -1, chars: 0 }
     c.segs.forEach((s, i) => {
       const l = len(s.o || '')
-      if (p.to >= p.from && (p.chars + l > max || p.chars >= target)) { parts.push(p); p = { from: i, to: i - 1, chars: 0 } }
+      if (p.to >= p.from && (p.chars + l > max || p.chars >= target) && canCut(c.no, i)) { parts.push(p); p = { from: i, to: i - 1, chars: 0 } }
       p.to = i; p.chars += l
     })
     parts.push(p)
@@ -472,6 +540,12 @@ export function planUnits(book, { max = UNIT_CHARS } = {}) {
   return units.map((u, i) => ({ no: i + 1, ...u }))
 }
 export const unitNo = (n) => String(n).padStart(2, '0')
+/** 这本书切单元的规矩:诗词曲只在一首的开头切(一首不拆进两个单元)。 */
+export function unitOpts(id, book) {
+  if (CLASS_OF[id] !== 'F') return {}
+  const starts = new Set(poemsOf(id, book).map((p) => `${p.ch}|${p.from}`))
+  return { canCut: (ch, i) => starts.has(`${ch}|${i}`) }
+}
 
 /** 逐章各键的格式与样例(从样板包里现取;取不到的给手写的一条)。 */
 export function formatSamples(cls, load = loadSample) {
@@ -484,6 +558,22 @@ export function formatSamples(cls, load = loadSample) {
   const kStep = Object.values(guiguzi?.skeleton || {}).find((s) => (s.steps || []).some((st) => st.k))
   if (kStep) out.skeletonWithK = { note: '一段太长、一步从段中间起时写 k(只学写法)', steps: kStep.steps.slice(0, 3).map(({ lists: _l, ...st }) => st) }
   out.topics = [{ key: 'wenxiao', seg: 4, k: '孟懿子问孝', note: '孟懿子问' }, { key: 'wenxiao', seg: 6, k: '子游问孝', note: '子游问' }]
+  // 故事:取庄子那本已成的两则(卡与起止合成一条,只学写法)
+  const zz = load('zhuangzi')
+  if (zz?.marks?.['1'] && zz.cards) {
+    // 从庄子第一篇的起止标记与故事卡合成两条(只学写法)
+    const open = [], close = {}
+    for (const [seg, m] of Object.entries(zz.marks['1'])) {
+      for (const k of [m.open ?? []].flat()) open.push({ key: k, from: Number(seg) })
+      for (const k of [m.close ?? []].flat()) close[k] = Number(seg)
+    }
+    out.stories = open.slice(0, 2).map(({ key, from }) => {
+      const c = zz.cards[key] || {}
+      return { key: key.replace(/^story:/, ''), name: c.name, ...(c.short ? { short: c.short } : {}), from, to: close[key] ?? from, brief: c.brief,
+        ...(c.chengyu ? { chengyu: c.chengyu.slice(0, 2).map(({ text, from: f, later }) => ({ text, from: f, ...(later ? { later: true } : {}) })) } : {}) }
+    }).filter((x) => x.name && x.brief)
+    if (!out.stories.length) delete out.stories
+  }
   const rc = (ddj || lunyu)?.recite?.find((r) => r.title === '名句')
   if (rc) out.recite = rc.items.slice(0, 2).map(({ seg, k }) => ({ seg, k }))
   out.note = '样例取自别的书,只学写法,不学内容'
@@ -495,7 +585,8 @@ export function buildUnitInput(id, unit, { getBook = defaultGetBook, shape = nul
   const cls = CLASS_OF[id]
   const book = getBook(id)
   const plan = shape?.plan || Object.fromEntries(FEATURES[cls].map((f) => [f, { use: DEFAULT_ON[cls].includes(f), how: '' }]))
-  const on = FEATURES[cls].filter((f) => DATA_FEATURES.includes(f) && plan[f]?.use)
+  const on = FEATURES[cls].filter((f) => DATA_FEATURES.includes(f) && featureOn(id, f, plan))
+  const inUnit = (ch, seg) => unit.slices.some((sl) => sl.ch === ch && seg >= sl.from && seg <= sl.to)
   const chapters = unit.slices.map((sl) => {
     const c = book.chapters.find((x) => x.no === sl.ch)
     const whole = sl.from === 0 && sl.to === c.segs.length - 1
@@ -517,11 +608,22 @@ export function buildUnitInput(id, unit, { getBook = defaultGetBook, shape = nul
       plan: Object.fromEntries(on.map((f) => [f, plan[f]?.how || ''])),
       ...(on.includes('says') ? { speakers: Object.entries(shape?.speakers || {}).map(([sid, s]) => ({ id: sid, name: s.name, aliases: s.aliases || [] })) } : {}),
       ...(on.includes('topics') ? { topics: (shape?.topics || []).map(({ key, name, hint }) => ({ key, name, hint })) } : {}),
+      ...(on.includes('stories') ? { motifs: (shape?.motifs || []).map(({ id: mid, name, hint }) => ({ id: mid, name, hint })) } : {}),
+      ...(cls === 'F' ? { poems: poemsOf(id, book).filter((p) => inUnit(p.ch, p.from)).map(({ ch, from, to, title }) => ({ ch, from, to, title })) } : {}),
     },
     format: { keys: keys.map(({ key, what, fmt }) => ({ key, what, fmt })), samples: Object.fromEntries(Object.entries(fs_).filter(([k]) => k === 'note' || on.includes(k) || (k === 'skeletonWithK' && on.includes('skeleton')) || (k === 'says' && on.includes('says')))) },
-    limits: { gist: LIMITS.gist, thesis: LIMITS.thesis, stepTitle: LIMITS.label, note: LIMITS.note, reciteMin: 8, reciteMax: 60, recitePerChapter: 3 },
+    limits: { gist: LIMITS.gist, gistMinSeg: GIST_MIN_SEG, thesis: LIMITS.thesis, stepTitle: LIMITS.label, note: LIMITS.note, brief: LIMITS.brief, reciteMin: 8, reciteMax: 60, recitePerChapter: cls === 'F' || cls === 'I' ? 6 : 3 },
   }
 }
+/** 这本书 data 步要不要起 Codex(命理只跑 shape,逐章的件全是机算)。 */
+export const hasDataStage = (id, plan = null) => FEATURES[CLASS_OF[id]].some((f) => DATA_FEATURES.includes(f) && featureOn(id, f, plan))
+
+// 原文不到这么多字的段不写段旨(段旨等于把原文译一遍;第一轮人审的通则)
+export const GIST_MIN_SEG = 21
+// 故事梗概的下限(短于此等于没说)
+export const STORY_BRIEF_MIN = 10
+// 段旨不许的套话头(「本段」「书里」「经文」「指出」……):直接说内容
+export const GIST_BAD_HEAD = /^(本段|此段|这一段|该段|本章|此章|书里|书中|经文|原文|作者|文中|这里|此处)|^.{0,6}指出/
 
 /**
  * 一个单元的输出核。逐章逐键清(章段在本单元、k 是原文精确子串、who 在名单里、字数、指着产品说话的词),
@@ -533,7 +635,9 @@ export function sanitizeUnit(raw, id, unit, { book, shape = null }) {
   const dropped = []
   const drop = (where, why) => dropped.push({ where, why })
   if (!raw || typeof raw !== 'object' || !raw.chapters || typeof raw.chapters !== 'object') return { fail: '没有 chapters 对象' }
-  const on = new Set(FEATURES[cls].filter((f) => (shape?.plan || {})[f]?.use ?? DEFAULT_ON[cls].includes(f)))
+  const on = new Set(FEATURES[cls].filter((f) => featureOn(id, f, shape?.plan)))
+  const heads = cls === 'F' ? new Set(poemsOf(id, book).map((p) => `${p.ch}|${p.from}`)) : null
+  const motifIds = new Set((shape?.motifs || []).map((m) => m.id))
   const roster = { ...(shape?.speakers || {}) }
   const newSpeakers = {}
   for (const [k, s] of Object.entries(raw.newSpeakers || {})) {
@@ -562,6 +666,8 @@ export function sanitizeUnit(raw, id, unit, { book, shape = null }) {
         const g = curly(m.gist)
         if (!on.has('gist')) drop(`${ch}.marks.${seg}.gist`, '计划里没开 gist')
         else if (!isStr(g) || len(g) > LIMITS.gist) drop(`${ch}.marks.${seg}.gist`, `超 ${LIMITS.gist} 字或空`)
+        else if (heads ? !heads.has(`${ch}|${seg}`) : len(segs[seg]) < GIST_MIN_SEG) drop(`${ch}.marks.${seg}.gist`, heads ? '诗旨只写在一首的首段' : `原文不到 ${GIST_MIN_SEG} 字的段不写段旨`)
+        else if (GIST_BAD_HEAD.test(g)) drop(`${ch}.marks.${seg}.gist`, `套话头「${GIST_BAD_HEAD.exec(g)[0]}」`)
         else if (metaHit(g)) drop(`${ch}.marks.${seg}.gist`, `有「${metaHit(g)}」`)
         else mm.gist = g
       }
@@ -646,11 +752,52 @@ export function sanitizeUnit(raw, id, unit, { book, shape = null }) {
           if (!inRange(x?.seg) || !isStr(x.k) || !segs[x.seg].includes(x.k) || len(x.k) < 4 || len(x.k) > 80) { drop(`${ch}.recite`, `「${x?.k ?? ''}」不是该段原文子串或长短不合`); continue }
           rs.push({ seg: x.seg, k: x.k })
         }
-        if (rs.length > 3) drop(`${ch}.recite`, `多于 3 句,留前 3`)
-        if (rs.length) r.recite = rs.slice(0, 3)
+        const per = cls === 'F' || cls === 'I' ? 6 : 3
+        if (rs.length > per) drop(`${ch}.recite`, `多于 ${per} 句,留前 ${per}`)
+        if (rs.length) r.recite = rs.slice(0, per)
       }
     }
     if (c?.parallel === true) { if (on.has('parallel') && !sl.part) r.parallel = true; else drop(`${ch}.parallel`, '计划里没开或是分段单元') }
+    // 故事(D)
+    if (Array.isArray(c?.stories) && c.stories.length) {
+      if (!on.has('stories')) drop(`${ch}.stories`, '计划里没开 stories')
+      else {
+        const st = []
+        for (const x of c.stories) {
+          const w = `${ch}.stories.${x?.key ?? '?'}`
+          if (!ID_RE.test(x?.key || '') || !isStr(x.name) || len(x.name) > 12) { drop(w, 'key 或 name 不合'); continue }
+          if (!inRange(x.from) || !inRange(x.to) || x.from > x.to) { drop(w, `段范围 ${x.from}–${x.to} 不在本单元`); continue }
+          if (x.k != null && !(isStr(x.k) && len(x.k) >= 2 && len(x.k) <= 12 && segs[x.from].includes(x.k))) { drop(w, `k「${x.k}」不是起段原文子串或长短不合`); continue }
+          const brief = curly(x.brief)
+          if (!isStr(brief) || len(brief) < STORY_BRIEF_MIN || len(brief) > LIMITS.brief || metaHit(brief)) { drop(w, `梗概缺、不到 ${STORY_BRIEF_MIN} 字、超 ${LIMITS.brief} 字或有指着产品的词`); continue }
+          const one = { key: x.key, name: curly(x.name), from: x.from, to: x.to, brief, ...(x.k ? { k: x.k } : {}), ...(isStr(x.short) && len(x.short) <= 6 ? { short: curly(x.short) } : {}) }
+          const cy = []
+          for (const y of Array.isArray(x.chengyu) ? x.chengyu : []) {
+            const text = curly(y?.text), from = y?.from
+            if (!isStr(text) || len(text) > 8 || !isStr(from)) { drop(`${w}.chengyu`, '成语缺 text / from'); continue }
+            const seg = [...Array(x.to - x.from + 1).keys()].map((d) => x.from + d).find((s0) => segs[s0].includes(from))
+            if (seg == null) { drop(`${w}.chengyu`, `出处句「${from}」不在故事的原文里`); continue }
+            const later = y.later === true || ![...segs.slice(x.from, x.to + 1)].some((o) => o.includes(text))
+            cy.push({ text, from, ...(later ? { later: true } : {}), at: { ch, seg } })
+          }
+          if (cy.length) one.chengyu = cy
+          const ms = (Array.isArray(x.motifs) ? x.motifs : []).filter((m) => motifIds.has(m))
+          if (ms.length) one.motifs = ms
+          st.push(one)
+        }
+        // 不交叉:按起点排,与前一则交叉(不是套在里面)的弃
+        st.sort((a, b) => a.from - b.from || b.to - a.to)
+        const kept = []
+        for (const x of st) {
+          let cross = kept.find((y) => x.from <= y.to && x.to > y.to && x.from > y.from)
+          // 前一则止在下一则起的那一段(下一则从段中间起):前一则收到上一段为止,两则都留
+          if (cross && x.from === cross.to && cross.to > cross.from) { cross.to -= 1; drop(`${ch}.stories.${cross.key}`, `与「${x.name}」同段相接,止段提前一段`); cross = null }
+          const same = kept.find((y) => y.key === x.key)
+          if (cross) drop(`${ch}.stories.${x.key}`, `与「${cross.name}」交叉`); else if (same) drop(`${ch}.stories.${x.key}`, 'key 重复'); else kept.push(x)
+        }
+        if (kept.length) r.stories = kept
+      }
+    }
     if (Object.keys(r).length) out[String(ch)] = r
   }
   // 拼临时包过闸(说话人名单 + 本单元的段标记与骨架)
@@ -717,7 +864,7 @@ export function clauseWith(o, term) {
 }
 /** 汇各单元的输出:{ marks, skeleton, topics:[{key,ch,seg,k,note}], recite:[{ch,seg,k}], parallel:[ch], thesisHint:{ch:[…]}, newSpeakers }。 */
 export function mergeUnits(outs) {
-  const res = { marks: {}, skeleton: {}, topics: [], recite: [], parallel: [], thesisHint: {}, newSpeakers: {}, split: new Set() }
+  const res = { marks: {}, skeleton: {}, topics: [], recite: [], parallel: [], stories: [], thesisHint: {}, newSpeakers: {}, split: new Set() }
   for (const u of outs) {
     Object.assign(res.newSpeakers, Object.fromEntries(Object.entries(u.newSpeakers || {}).filter(([k]) => !res.newSpeakers[k])))
     for (const [ch, r] of Object.entries(u.chapters || {})) {
@@ -732,8 +879,16 @@ export function mergeUnits(outs) {
       for (const t of r.topics || []) res.topics.push({ ...t, ch: Number(ch) })
       for (const x of r.recite || []) res.recite.push({ ch: Number(ch), ...x })
       if (r.parallel) res.parallel.push(Number(ch))
+      for (const x of r.stories || []) {
+        // 各单元各自起的 key 可能撞:撞了加章号
+        let key = x.key
+        if (res.stories.some((y) => y.key === key)) key = `${x.key}-${ch}`
+        if (res.stories.some((y) => y.key === key)) continue
+        res.stories.push({ ...x, key, ch: Number(ch) })
+      }
     }
   }
+  res.stories.sort((a, b) => a.ch - b.ch || a.from - b.from)
   for (const sk of Object.values(res.skeleton)) sk.steps.sort((a, b) => a.from - b.from || (a.k ? 1 : 0) - (b.k ? 1 : 0))
   res.marks = Object.fromEntries(Object.entries(res.marks).sort((a, b) => a[0] - b[0]).map(([ch, s]) => [ch, Object.fromEntries(Object.entries(s).sort((a, b) => a[0] - b[0]))]))
   res.recite.sort((a, b) => a.ch - b.ch || a.seg - b.seg)
@@ -798,10 +953,33 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
   const chs = new Map((book.chapters || []).map((c) => [c.no, (c.segs || []).map((s) => s.o || '')]))
   const p = { book: id, v: 1 }
   const sp = shape.pack || {}
-  if (sp.layers) p.layers = sp.layers
-  if (Object.keys(merged.marks).length) p.marks = merged.marks
+  // 机算部分(study/machine-extras.mjs):F 格律与诗目、G 方名与表、I 课本与卷目、H 歌诀与表、D 年代、A 桥
+  const { notes: mxNotes = [], ...mx } = machineExtras(id, book, { cls, spread: spreadPick })
+  notes.push(...mxNotes)
+  const marks = JSON.parse(JSON.stringify(merged.marks))
+  for (const [ch, segs] of Object.entries(mx.marks || {})) for (const [seg, m] of Object.entries(segs)) Object.assign(((marks[ch] ??= {})[seg] ??= {}), m)
+  if (sp.layers || mx.layers) p.layers = { ...(mx.layers || {}), ...(sp.layers || {}) }
   p.cards = JSON.parse(JSON.stringify(sp.cards || {}))
-  if (sp.outline) p.outline = sp.outline
+  // 故事(D):起止标记、故事卡、寓言目录、母题汇读、只读故事
+  const stories = merged.stories || []
+  if (stories.length) {
+    p.layers = { ...(p.layers || {}), story: { name: '故事', style: 'rule', note: '书里的寓言、史事与说辞里的譬喻。一则有起有止,左侧一道细线标出范围,线头写故事名。', toc: `${stories.length} 则` } }
+    for (const x of stories) {
+      const key = `story:${x.key}`
+      const m0 = ((marks[x.ch] ??= {})[x.from] ??= {}), m1 = ((marks[x.ch] ??= {})[x.to] ??= {})
+      m0.open = [m0.open ?? []].flat().concat(key); if (m0.open.length === 1) m0.open = m0.open[0]
+      m1.close = [m1.close ?? []].flat().concat(key); if (m1.close.length === 1) m1.close = m1.close[0]
+      const o = chs.get(x.ch)[x.from]
+      const q = x.k || clauses(o)[0].replace(/[\uff0c\u3002\uff1b\uff1a\uff1f\uff01\u3001]+$/u, '')
+      const chT = book.chapters.find((c) => c.no === x.ch)?.title || ''
+      p.cards[key] = { name: x.name, ...(x.short ? { short: x.short } : {}), layer: 'story', kicker: `故事 · ${chT}`, brief: x.brief,
+        eg: { q, from: chT, at: { ch: x.ch, seg: x.from, ...(x.k ? { k: x.k } : {}) } }, ...(x.chengyu ? { chengyu: x.chengyu } : {}) }
+    }
+  }
+  if (Object.keys(marks).length) p.marks = Object.fromEntries(Object.entries(marks).sort((a, b) => a[0] - b[0]).map(([ch, s0]) => [ch, Object.fromEntries(Object.entries(s0).sort((a, b) => a[0] - b[0]))]))
+  // 结构图:机器出的在前(主图),shape 写的接在后面
+  const outs = [...[mx.outline ?? []].flat(), ...[sp.outline ?? []].flat()]
+  if (outs.length) p.outline = outs.length === 1 ? outs[0] : outs
   // 汇读
   const sets = {}
   const roster = { ...merged.newSpeakers, ...(shape.speakers || {}) }
@@ -838,12 +1016,24 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
     const card = c.card && p.cards[c.card]
     if (card && !card.eg) card.eg = { q: items[0].at.k, from: book.chapters.find((x) => x.no === items[0].at.ch)?.title || '', at: { ch: items[0].at.ch, seg: items[0].at.seg } }
   }
+  // 母题汇读(D)与机算的汇读(诗人、词牌、方名、出处……)
+  for (const mt of shape.motifs || []) {
+    const items = stories.filter((x) => (x.motifs || []).includes(mt.id)).map((x) => ({ at: { ch: x.ch, seg: x.from }, story: `story:${x.key}`, note: x.name }))
+    if (items.length >= 2) sets[`motif:${mt.id}`] = { kind: 'motif', name: mt.name, items }
+    else notes.push(`母题「${mt.name}」只挂上 ${items.length} 则,不成组`)
+  }
+  Object.assign(sets, mx.sets || {})
   // 卡连汇读(「全书还有 N 处」)
   for (const [k, s] of Object.entries(sets)) if (s.card && p.cards[s.card] && !p.cards[s.card].set) p.cards[s.card].set = k
   if (!Object.keys(p.cards).length) delete p.cards
   // 互指(book 步挑过的重出句)
   if (bookOut?.xrefs?.length) p.xrefs = bookOut.xrefs
+  if (mx.xrefs?.length) p.xrefs = [...(p.xrefs || []), ...mx.xrefs]
   if (Object.keys(sets).length) p.sets = sets
+  // 第二目录:机算的在前;故事有了就出寓言目录
+  const indexes = [...(mx.indexes || [])]
+  if (stories.length) indexes.push({ key: 'fables', title: id === 'zhanguoce' ? '故事与譬喻' : '寓言目录', note: `${stories.length} 则,按篇次排`, items: stories.map((x) => ({ title: x.name, at: { ch: x.ch, seg: x.from }, card: `story:${x.key}`, ...((x.motifs || []).filter((m) => sets[`motif:${m}`]).length ? { tags: x.motifs.filter((m) => sets[`motif:${m}`]).map((m) => `motif:${m}`) } : {}) })) })
+  if (indexes.length) p.indexes = indexes
   // 说话人(开过口的)
   const speakers = {}
   for (const w of spoke.keys()) {
@@ -854,8 +1044,9 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
   if (Object.keys(speakers).length) p.speakers = speakers
   // 背诵
   const recite = []
-  const famous = spreadPick(merged.recite.filter((x, i, a) => a.findIndex((y) => y.k === x.k) === i), 60)
+  const famous = spreadPick(merged.recite.filter((x, i, a) => a.findIndex((y) => y.k === x.k) === i), cls === 'F' || cls === 'I' ? 120 : 60)
   if (famous.length) recite.push({ title: '名句', items: famous.map(({ ch, seg, k }) => ({ ch, seg, k })) })
+  recite.push(...(mx.recite || []))
   if (cls === 'E') {
     const n = book.chapters.length, total = book.chapters.reduce((a, c) => a + chapterChars(c), 0)
     if (n > 1 && total / n <= 800) recite.push({ title: '逐章', items: book.chapters.map((c) => ({ ch: c.no })) })
@@ -866,7 +1057,9 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
   const quiz = []
   const tryQ = (q) => { if (!quizShortfall(q, p, book)) quiz.push(q) }
   if (famous.length) tryQ({ kind: 'next-line', title: '接下句 · 名句', recite: '名句' })
+  for (const g of mx.recite || []) if (g.items.some((it) => it.seg != null)) tryQ({ kind: 'next-line', title: `接下句 · ${g.title}`.slice(0, 16), recite: g.title })
   if (p.speakers) tryQ({ kind: 'who-said', title: '这是谁说的' })
+  if (stories.some((x) => x.chengyu?.length)) tryQ({ kind: 'chengyu-source', title: '成语出自哪一则' })
   if (cls === 'C' || Object.keys(merged.skeleton).length) {
     const sk0 = p.skeleton
     p.skeleton = merged.skeleton
@@ -874,7 +1067,8 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
     p.skeleton = sk0
   }
   // 筛读
-  const paths = [...(sp.paths || [])]
+  const paths = [...(mx.paths || []), ...(sp.paths || [])]
+  if (stories.length) paths.push({ key: 'stories', title: '只读故事', note: '只排故事起止之内的段,议论收起', rule: 'story' })
   if (cls === 'B') {
     for (const [w, arr] of [...spoke].sort((a, b) => b[1].length - a[1].length)) {
       if (paths.length >= 8) break
@@ -884,6 +1078,7 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
   }
   if (paths.length) p.paths = paths
   if (merged.parallel.length) p.parallel = merged.parallel
+  if (mx.prosody) p.prosody = mx.prosody
   // 骨架:分段起草的长章,论点由 book 步补;补不上的整章不收
   const skeleton = {}
   for (const [ch, sk] of Object.entries(merged.skeleton)) {
@@ -899,7 +1094,7 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
 
 // ───────────────────────── book:装配与核 ─────────────────────────
 export function buildBookInput(id, { book, shape, merged }) {
-  const echoes = echoCandidates(book)
+  const echoes = ECHO_CLASSES.includes(CLASS_OF[id]) ? echoCandidates(book) : []
   const ctx = (l) => { const o = book.chapters.find((c) => c.no === l.ch).segs[l.seg].o; const i = o.indexOf(l.k); return o.slice(Math.max(0, i - 30), i + l.k.length + 30) }
   const thesisNeeded = [...merged.split].map((ch) => ({ ch: Number(ch), title: book.chapters.find((c) => c.no === Number(ch))?.title || '', hints: merged.thesisHint[ch] || [], steps: merged.skeleton[ch].steps.map(({ title, gist, from, to }) => ({ title, gist, from, to })) }))
   const firstGists = (ch) => Object.values(merged.marks[ch] || {}).map((m) => m.gist).filter(Boolean).slice(0, 4)
@@ -954,6 +1149,7 @@ export function texts(id) {
 - chapters:章目(ch 章号、title 章名、segs 段数、chars 字数);
 - daodu:这本书的一篇介绍文章,逐段({h2} 是小标题,{quote, translation} 是引文);
 - hints.speakers:原文里「某某曰」一类引子的粗统计(机器扫的,可能有错,只作参考);
+- machine:**机器已经算好的件**(结构图、第二目录、背诵组、筛读、分层、格律、跨书桥……)。这些**不要再写**:machine.outline 里已有结构图的,你就不写 outline;已有的背诵组与筛读也不必重复;
 - spec:规格里与这一类有关的条文(总则、各件做什么、同类书的读法卡怎么写、字数规矩);
 - features:这一类可选的逐章特性(says 说话人、gist 段旨、topics 同题、skeleton 骨架、recite 名句、parallel 分行、concepts 概念);一问一答的书骨架只在长篇论说的章开——短问短答的章一段一步,与段旨重复,不要开;
 - keys:这一类能用的键,每个键做什么、格式、由谁来产(stage:shape 本步写 · data 下一步逐章写 · machine 脚本算 · book 通观全书时写);
@@ -965,10 +1161,11 @@ export function texts(id) {
 2. plan:features 里每一项逐个定 {"use": true/false, "how": "打算怎么做,≤ 60 字"}。这本书用不上的就写 false,不要硬用(例如通篇没有对话就不开 says;一章只是几句韵文就不开 skeleton)。
 3. 写本步产的几样(keys 里 stage 为 shape 的),格式照 keys 的 fmt:
    - cards:书级的读法卡 1–3 张(这本书怎么成书、怎么读、与同类书的关系;只写 daodu 里写到的与书里明摆着的),另按需要写人物卡(p-<说话人 id>)、题卡(t-<题键>)、概念卡(c-<概念 id>)、层卡;**卡不写 eg**;
-   - outline:这本书的形(tree / list / chain 三选一,规则见 keys;分组是今人的读法就在 note 里说明);
+   - outline:这本书的形(tree / list / chain 三选一,规则见 keys;分组是今人的读法就在 note 里说明)。**machine.outline 里已有的就不写**;
    - speakers:开了 says 才写;id 用小写拼音,aliases 收原文里称呼他的别的字样(如「吴子」「起」「文侯」),下一步靠它认人;
    - topics:开了 topics 才写(4–10 个题,每题给 hint 说明哪些段算);
    - concepts:开了 concepts 才写(3–10 个反复出现、意思要讲清的词;terms 是原文里的写法);
+   - motifs:开了 stories 才写(3–10 个母题:同一个意思换着故事讲的那几样,如「技进乎道」「无用之用」;下一步每则故事挂上去);
    - paths:「先读几章」一类,按章号;
    - layers:书里确有几层文字或几部分时才写,否则不写。
 4. **不许发明 keys 里没有的键**,也不许给键加 keys 里没有的字段。
@@ -982,7 +1179,8 @@ out.json:{"answers":{"ceng":"…","gujia":"…","lianjie":"…","xuehui":"…"},
 输入 in.json:
 - book:书名与类别(${cls} ${CLASS_NAME[cls]});
 - chapters:这一单元的几章(ch 章号、title、from–to 是这一单元给的段号范围、total 全章段数、part 若有表示这是长章的第几部分、segs 逐段 {seg 段号, o 原文, t 站内译文〔可能有错,以原文为准〕});
-- shape:这本书的四问、要做的 features、每项打算怎么做(plan)、说话人名单 speakers(id、name、aliases)、题目 topics(key、name、hint);
+- shape:这本书的四问、要做的 features、每项打算怎么做(plan)、说话人名单 speakers(id、name、aliases)、题目 topics(key、name、hint)、母题 motifs(id、name、hint)、
+  诗词曲另有 poems(这一单元里每首的 ch / from(首段,诗旨写在这里)/ to / title);
 - format:各键的格式(keys)与样例(samples,取自别的书,**只学写法,不学内容**);
 - limits:字数上限。
 
@@ -990,11 +1188,15 @@ out.json:{"answers":{"ceng":"…","gujia":"…","lianjie":"…","xuehui":"…"},
 1. 坐标:ch 用章号,seg 用 segs 里给的段号(章内下标,不是从本单元起数);只许指 segs 里给了的段。
 2. 凡是 k(引子、名目、落点、名句),必须是那一段 o 的**精确子串**——一个字、一个标点都不改,不跨段拼接;写完逐条在原文里查一遍。
 3. says:每处有人开口都标,k 取引出说话的那几个字(「文侯曰」「起对曰」「武侯问曰」),who 用 shape.speakers 的 id;名单里没有的人,在 newSpeakers 里补 {"<id>":{"name":"…"}} 再用。只有「曰」而没有人名的,按对话轮换判断是谁;判不了就不标。同一个 k 在段里出现几次,按出现先后各写一条。
-4. gist:原文 30 字以上的段每段一句,≤ ${LIMITS.gist} 字,照原文概括这一段讲什么,不加评价、不发挥。
+4. gist:原文 ${GIST_MIN_SEG} 字以上的段每段一句(短段不写——段旨会变成把原文译一遍),≤ ${LIMITS.gist} 字,照原文概括这一段讲什么,不加评价、不发挥;
+   **不要套话头**(不写「本段……」「书里……」「经文……」「作者指出……」),直接说内容。诗词曲(F)写的是「诗旨」:一首一句,只写在 shape.poems 给的那一首的 from 段上(其余段不写)。
 5. skeleton:每章一份(这一单元若只是长章的一部分,只写这一部分的 steps,thesis 写一句这一部分在证什么,整章论点以后另补);steps 依次往后、段范围不重叠;步名 ≤ ${LIMITS.label} 字;列举段(几事几计、一曰二曰)写 lists,名目 k 与落点 at.k 都是原文子串、at.ch 是本章。
 6. topics:段讲的正是某个题时才标,k 取原文里点题的几个字。
 7. recite:每章挑 0–3 句真值得背的(8–60 字,原文子串),没有就不挑。
 8. parallel:这一章对句、排比多,一句一行读更清楚时写 true。
+8b. stories(寓言、史事、譬喻):一则一条,照 format 的 fmt。一则故事要有起有止、有人物、有一个要证的意思;议论不算故事。
+   from / to 是本章段号;一段里起的(一段里有几则)写 k——那一段里这一则开头的 2–12 个字。梗概 ≤ ${LIMITS.brief} 字,照原文说、不评价、不发挥。
+   由它来的成语写 chengyu(from 是原文里的出处句;原文里没有这几个字的是后人概括,写 later: true)。motifs 挂 shape 里的母题 id。故事之间不许交叉。
 9. 不写输入里没有的键。拿不准的不写;段旨只说书里说了什么。
 10. ${NOMETA}
 ${RED}
@@ -1062,7 +1264,8 @@ export function createRunner(id, opts = {}) {
   }
   const readShape = () => (fs.existsSync(P.shape) ? readJson(P.shape) : null)
   // 切法一经落盘(data/units.json)就固定下来,各单元的输出按它对位;要重切先删掉 data/ 目录
-  const units = () => (fs.existsSync(P.units) ? readJson(P.units) : planUnits(book, { max: opts.unitChars ?? UNIT_CHARS }))
+  const units = () => (fs.existsSync(P.units) ? readJson(P.units) : hasDataStage(id, readShapePlan()) ? planUnits(book, { max: opts.unitChars ?? UNIT_CHARS, ...unitOpts(id, book) }) : [])
+  const readShapePlan = () => { try { return readJson(P.shape).plan } catch { return null } }
 
   /** 起一次 Codex,读它写的 out.json,check(j) → null 或理由;不过重试一次;日志里有限流字样就等 limitWait 再试,至多 limitTries 次。 */
   async function codexJson(tag, text, inFiles, check, rawFile) {
@@ -1131,6 +1334,7 @@ export function createRunner(id, opts = {}) {
     if (!shp && !prepOnly) { log('✗ 还没有 shape.json(先跑 shape)'); return 1 }
     if (!shp) log('· 还没有 shape.json:按这一类的默认计划装配(说话人名单、题目为空),只供看 in.json 的样子')
     const all = units()
+    if (!all.length) { log(`· 这本书逐章没有要 Codex 写的件(${CLASS_NAME[cls]}:都是机算),data 步跳过`); if (!fs.existsSync(P.units)) writeJson(P.units, []); return done('data') }
     if (!fs.existsSync(P.units)) writeJson(P.units, all)
     const pick = want ? all.filter((u) => want.map(Number).includes(u.no)) : all
     if (resanitize) {
@@ -1211,15 +1415,21 @@ export function createRunner(id, opts = {}) {
   return { id, cls, WORK, paths: P, stats, content: book, units, prepShape, shape, data, bookStage, readShape, readUnitOuts }
 }
 
-/** 估算:每本书的单元数、各步 in.json 的大致字数(不起 Codex、不写盘)。 */
+// 估算用的经验数(第一轮 38 本实测)
+export const TOKENS_PER_UNIT = 34000
+export const TOKENS_SHAPE_ONLY = 40000
+/** 估算:每本书的单元数与 token(不起 Codex、不写盘)。 */
 export function estimate(ids = Object.keys(CLASS_OF), { getBook = defaultGetBook } = {}) {
   return ids.map((id) => {
     const book = getBook(id)
     if (!book) return { id, missing: true }
-    const us = planUnits(book)
+    const us = hasDataStage(id) ? planUnits(book, unitOpts(id, book)) : []
     const chars = book.chapters.reduce((a, c) => a + chapterChars(c), 0)
     const tChars = book.chapters.reduce((a, c) => a + c.segs.reduce((x, s) => x + len(s.t || ''), 0), 0)
-    return { id, title: titleOf(id), cls: CLASS_OF[id], chapters: book.chapters.length, chars, tChars, units: us.length, split: us.filter((u) => u.slices.some((s) => s.part)).length }
+    // 实测(第一轮 38 本,10.49M token / 288 单元):单元平均 3.4 万 token(shape 与 book 两步含在内,按单元摊)。
+    // 没有 data 步的书(命理)只跑 shape ≈ 4 万。
+    const tokens = us.length ? Math.round(us.length * TOKENS_PER_UNIT) : TOKENS_SHAPE_ONLY
+    return { id, title: titleOf(id), cls: CLASS_OF[id], chapters: book.chapters.length, chars, tChars, units: us.length, split: us.filter((s0) => s0.slices.some((x) => x.part)).length, tokens }
   })
 }
 
@@ -1232,7 +1442,9 @@ if (IS_MAIN) {
   const opt = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : d }
   if (argv.includes('--estimate')) {
     const rows = estimate(pos.length ? pos : undefined)
-    for (const r of rows) console.log(r.missing ? `${r.id}\t(清单里没有)` : `${r.cls}\t${r.id}\t${r.title}\t章 ${r.chapters}\t原文 ${r.chars}\t译文 ${r.tChars}\t单元 ${r.units}${r.split ? `(长章分段 ${r.split})` : ''}`)
+    for (const r of rows) console.log(r.missing ? `${r.id}\t(清单里没有)` : `${r.cls}\t${r.id}\t${r.title}\t章 ${r.chapters}\t原文 ${r.chars}\t译文 ${r.tChars}\t单元 ${r.units}${r.split ? `(长章分段 ${r.split})` : ''}\t估 ${(r.tokens / 1e4).toFixed(0)} 万`)
+    const tot = rows.filter((r) => !r.missing).reduce((a, r) => a + r.tokens, 0)
+    console.log(`合计\t${rows.filter((r) => !r.missing).length} 本\t单元 ${rows.reduce((a, r) => a + (r.units || 0), 0)}\t估 ${(tot / 1e4).toFixed(0)} 万 token ≈ ${(tot / 6e5).toFixed(1)}–${(tot / 5e5).toFixed(1)} 个周额度点`)
     process.exit(0)
   }
   const [id, stage] = pos

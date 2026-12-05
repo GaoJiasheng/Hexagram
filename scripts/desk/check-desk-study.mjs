@@ -8,6 +8,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bookById } from './books.mjs'
 import { isValidGanZhi } from '../../src/features/shared/ganzhi/index.js'
+import { analyzeLine, isVerseText, SCHEMES as RHYME_SCHEMES } from '../../src/features/reader/prosody.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const PACKS = path.join(ROOT, 'public/desk/v1')
@@ -26,14 +27,35 @@ export function loadBase(group, cacheDir = BASE_CACHE, authoredDir = BASE_AUTHOR
   return null
 }
 
-export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua', 'base', 'needs', 'pillars']
+export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'prosody', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua', 'base', 'needs', 'pillars']
 export const LAYER_STYLES = ['flush', 'flush-bold', 'indent', 'rule', 'quiet']
 export const OUTLINE_KINDS = ['tree', 'grid', 'matrix', 'list', 'chain']
 export const FLAW_KINDS = ['misquote', 'unsourced', 'staged', 'selfclash', 'history']
 // 伪书包里不许出现的「教人施用」句式(粗筛;终审靠人)
 export const USE_WORDS = ['可以用来', '学会这一招', '活学活用', '职场', '谈判技巧', '为我所用']
 export const XREF_KINDS = ['quote', 'echo', 'gloss', 'sequel', 'rebut']   // rebut 驳论:这一处在驳对方那句话(荀子驳孟、墨、庄、慎)
-export const SET_KINDS = ['person', 'concept', 'line', 'motif', 'topic', 'pair']
+// poet 诗人(唐诗、宋词按人)· form 体式(词牌、曲牌)· formula 方(伤寒、金匮的方在全书各处;名字须在那一段里,同 person)——2026-12-05 加
+export const SET_KINDS = ['person', 'concept', 'line', 'motif', 'topic', 'pair', 'poet', 'form', 'formula']
+// 名字须出现在所指那一段原文里的汇读种类
+export const NAMED_SET_KINDS = ['person', 'formula']
+// 我方文字的红线粗筛(按书所在的组;同 check-desk-base 的 WORDS,在这里另存一份免得两个闸互相 import)。只筛我方写的字段,原文引例不筛;终审靠人
+export const RED_WORDS = {
+  mingli: ['主富贵', '必凶', '必贵', '大吉', '大凶', '此命', '你的命', '必发', '必败', '主贫', '主夭', '命好', '命不好', '注定', '百发百中', '一定应验'],
+  zhongyi: ['可治', '主治', '服用', '剂量', '疗效', '治疗', '功效', '用量', '煎服', '对症', '祛病', '自行服', '可以治'],
+  neidan: ['行功', '运气法', '下手处', '周天功法', '依此修炼', '可修炼', '修炼之法', '炼己筑基之法', '采药之法', '火候口诀'],
+}
+// 一句话里有这些字样,是在声明红线本身,不筛
+export const RED_DISCLAIMER = /不述|不讲|不教|不下|不演|不作|不替|仅依原文|只依原文|照原文|照录|非医疗|非为/
+export const NEIDAN_BOOKS = ['cantongqi', 'wuzhenpian', 'huangting']
+/** 一本书该过哪张红线词表(没有返回 null)。 */
+export function redKindOf(bookId) {
+  if (NEIDAN_BOOKS.includes(bookId)) return 'neidan'
+  const g = bookById(bookId)?.group
+  return g === 'mingli' || g === 'zhongyi' ? g : null
+}
+// 格律(prosody,机算):每行 [平仄串, 韵部键, 色号];平仄串一字一符 p 平 · z 仄 · r 入声(仄)· d 一字两收平仄不一 · . 韵书未收
+export const PROSODY_TONE_RE = /^[pzrd.]*$/
+export const PROSODY_COLORS = 6
 export const PATH_RULES = ['story', 'monologue', 'dialogue']
 export const QUIZ_KINDS = ['next-line', 'who-said', 'list-recall', 'chengyu-source', 'gua-name', 'whom']
 export const QUIZ_KEYS = ['kind', 'title', 'recite']
@@ -521,7 +543,7 @@ export function checkStudy(pack, book, opts = {}) {
       const t = loc(iw, it.at, { needSeg: true })
       cap(iw, 'note', it.note, LIMITS.note)
       if (it.story != null && !seen.has(it.story)) err(iw, `story「${it.story}」不是 marks 里开过的节`)
-      if (t != null && s.kind === 'person' && !names.some((n) => t.includes(n))) err(iw, `人名「${names.join(' / ')}」不在该段原文里`)
+      if (t != null && NAMED_SET_KINDS.includes(s.kind) && !names.some((n) => t.includes(n))) err(iw, `${s.kind === 'person' ? '人名' : '名字'}「${names.join(' / ')}」不在该段原文里`)
     }
   }
 
@@ -674,6 +696,69 @@ export function checkStudy(pack, book, opts = {}) {
         if (!Array.isArray(st.swaps) || !st.swaps.every((x) => typeof x === 'string' && [...x].length === 1)) err(w, 'swaps 须是单字的数组')
       }
     }
+  }
+
+  // —— 格律(机算;F 诗词曲:唐诗、宋词、元曲、悟真篇)——
+  // prosody = { parts: {韵部键: 名}, chapters: { "<章>": { scheme, tones, segs: { "<段>": [[平仄串, 韵部键, 色号], …] } } } }
+  // 一段切几行照 src/features/reader/prosody.js 的 analyzeLine(句读与全角空格断句、曲牌题头剥掉);闸重切一遍逐行对字数
+  if (pack.prosody != null) {
+    const P = pack.prosody
+    if (typeof P !== 'object' || Array.isArray(P)) err('prosody', '须是对象 {parts, chapters}')
+    else {
+      for (const f of Object.keys(P)) if (!['parts', 'chapters'].includes(f)) err('prosody', `不认识的键「${f}」`)
+      const parts = P.parts && typeof P.parts === 'object' ? P.parts : {}
+      for (const [k, v] of Object.entries(parts)) if (typeof v !== 'string' || !v) err(`prosody.parts.${k}`, '须是韵部名字符串')
+      for (const [chKey, c] of Object.entries(P.chapters || {})) {
+        const cw = `prosody.chapters.${chKey}`
+        const segs = chs.get(Number(chKey))
+        if (!segs) { err(cw, `没有第 ${chKey} 章`); continue }
+        if (!c || typeof c !== 'object') { err(cw, '须是对象'); continue }
+        if (!RHYME_SCHEMES.includes(c.scheme)) err(cw, `scheme「${c.scheme}」不在 ${RHYME_SCHEMES.join(' / ')} 里`)
+        if (typeof c.tones !== 'boolean') err(cw, 'tones 须是 true / false')
+        for (const [segKey, lines] of Object.entries(c.segs || {})) {
+          const w = `${cw}.segs.${segKey}`
+          const text = segs[Number(segKey)]
+          if (text == null) { err(w, `第 ${chKey} 章没有第 ${segKey} 段`); continue }
+          if (!isVerseText(text)) { err(w, '该段不是韵文段(没有句读,或是诗题 / 曲牌题)'); continue }
+          const want = analyzeLine(text, { scheme: c.scheme, tones: false })
+          if (!Array.isArray(lines) || lines.length !== want.length) { err(w, `行数 ${Array.isArray(lines) ? lines.length : '?'} 与切句 ${want.length} 不合`); continue }
+          for (const [i, ln] of lines.entries()) {
+            const lw = `${w}[${i}]`
+            if (!Array.isArray(ln) || ln.length !== 3) { err(lw, '每行须是 [平仄串, 韵部键, 色号]'); continue }
+            const [tones, key, color] = ln
+            if (typeof tones !== 'string' || !PROSODY_TONE_RE.test(tones)) err(lw, `平仄串「${tones}」只许 p z r d .`)
+            else if (c.tones ? [...tones].length !== want[i].chars.length : tones !== '') err(lw, c.tones ? `平仄串 ${[...tones].length} 符,该行 ${want[i].chars.length} 字` : '这一章不标平仄,平仄串须为空')
+            if (typeof key !== 'string' || (key && !Object.hasOwn(parts, key))) err(lw, `韵部键「${key}」不在 parts 里`)
+            if (!Number.isInteger(color) || color < 0 || color > PROSODY_COLORS) err(lw, `色号 ${color} 须是 0–${PROSODY_COLORS}`)
+          }
+        }
+      }
+    }
+  }
+
+  // —— 红线粗筛:我方写的字(段旨、卡、论点、各处 note)不许出现所在组的禁用词(命理断语、中医功效用法、内丹工法);原文引例不筛 ——
+  const redKind = opts.redWords === false ? null : redKindOf(id)
+  if (redKind) {
+    const words = RED_WORDS[redKind]
+    // 自己声明红线的句子(「原典所载方药与主治仅依原文阅读」「不下吉凶断语」)不算
+    const scan = (where, t) => {
+      if (typeof t !== 'string') return
+      for (const sent of t.split(/(?<=[。；！？])/)) {
+        if (RED_DISCLAIMER.test(sent)) continue
+        for (const wd of words) if (sent.includes(wd)) err(where, `我方文字出现「${wd}」(${redKind === 'zhongyi' ? '不述功效用法' : redKind === 'mingli' ? '不下断语' : '不演工法'})`)
+      }
+    }
+    const notes = (where, arr) => (Array.isArray(arr) ? arr : []).forEach((x, i) => scan(`${where}[${i}].note`, x?.note))
+    for (const [ch, segs] of Object.entries(pack.marks || {})) for (const [s, m] of Object.entries(segs || {})) { scan(`marks.${ch}.${s}.gist`, m?.gist); scan(`marks.${ch}.${s}.label`, m?.label) }
+    for (const [k, c] of Object.entries(cards)) { for (const f of ['brief', 'kicker', 'intro']) scan(`cards.${k}.${f}`, c?.[f]); (c?.body || []).forEach((b, i) => scan(`cards.${k}.body[${i}]`, b)); notes(`cards.${k}.chengyu`, c?.chengyu) }
+    for (const [k, l] of Object.entries(layers)) { scan(`layers.${k}.note`, l?.note); scan(`layers.${k}.toc`, l?.toc) }
+    for (const [oi, o] of outlines.entries()) { scan(`outline[${oi}].note`, o?.note); const walkN = (ns, w) => (ns || []).forEach((n, i) => { scan(`${w}[${i}].note`, n?.note); walkN(n?.children, `${w}[${i}].children`) }); walkN(o?.nodes, `outline[${oi}].nodes`) }
+    for (const [i, ix] of (Array.isArray(pack.indexes) ? pack.indexes : []).entries()) { scan(`indexes[${i}].note`, ix?.note); notes(`indexes[${i}].items`, ix?.items) }
+    for (const [k, s] of Object.entries(sets)) notes(`sets.${k}.items`, s?.items)
+    for (const [i, r] of (pack.recite || []).entries()) { scan(`recite[${i}].note`, r?.note); notes(`recite[${i}].items`, r?.items) }
+    for (const [i, p] of (pack.paths || []).entries()) scan(`paths[${i}].note`, p?.note)
+    notes('xrefs', pack.xrefs)
+    for (const [ch, sk] of Object.entries(pack.skeleton || {})) { scan(`skeleton.${ch}.thesis`, sk?.thesis); (sk?.steps || []).forEach((st, i) => { scan(`skeleton.${ch}.steps[${i}].gist`, st?.gist); scan(`skeleton.${ch}.steps[${i}].title`, st?.title) }) }
   }
 
   // —— 反向的跨书互指(机算):别的书的 xrefs 指到本书,build-study 汇来 ——

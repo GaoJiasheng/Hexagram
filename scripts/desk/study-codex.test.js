@@ -6,10 +6,10 @@ import path from 'node:path'
 import {
   CLASS_OF, planUnits, buildUnitInput, sanitizeUnit, buildShapeInput, sanitizeShape, parseErr, pruneOnce, echoCandidates, clauseWith,
   mergeUnits, assemblePack, buildBookInput, sanitizeBook, createRunner, texts, trimDeep, redFor, META_RE, keysFor,
-  spreadPick, pickConcept,
+  spreadPick, pickConcept, specFor, CLASSES, hasDataStage, unitOpts, featureOn, GIST_MIN_SEG, machineSummary, estimate, FORCE_OFF,
 } from './study-codex.mjs'
 import { applyStudy, writeStaged, groupErrors } from './study-apply.mjs'
-import { checkStudy, TOP_KEYS } from './check-desk-study.mjs'
+import { checkStudy, quizShortfall, TOP_KEYS } from './check-desk-study.mjs'
 
 // —— 假书(id 借用 wuzi,类 B)——
 const C1 = [
@@ -376,5 +376,165 @@ describe('跑法与入暂存', () => {
     expect(b.sets?.['person:wenhou']).toBeUndefined()
     const c = assemblePack('wuzi', { shape: { ...shape, assemble: { noSet: ['wenhou'] } }, merged, book }).pack
     expect(c.sets?.['person:wenhou']).toBeUndefined()
+  })
+})
+
+// ───────────────────────── 第二轮:D / A / F / G / I / H(规格 §8) ─────────────────────────
+const LZ1 = [
+  { o: '子列子居郑圃，四十年人无识者。国君卿大夫眎之，犹众庶也。' },
+  { o: '太形、王屋二山，方七百里，高万仞。北山愚公者，年且九十，面山而居。惩山北之塞，出入之迂也，聚室而谋曰：「吾与汝毕力平险。」' },
+  { o: '河曲智叟笑而止之曰：「甚矣，汝之不惠！」北山愚公曰：「虽我之死，有子存焉。」操蛇之神闻之，惧其不已也，告之于帝。帝感其诚，命夸蛾氏二子负二山。' },
+  { o: '短。' },
+]
+const LZ = { chapters: [{ no: 1, title: '天瑞篇', segs: LZ1 }] }
+const LZ_SHAPE = {
+  book: 'liezi', cls: 'D',
+  answers: { ceng: '正文一层', gujia: '故事是单位', lianjie: '母题', xuehui: '讲得出一则故事' },
+  plan: { stories: { use: true, how: '' }, gist: { use: true, how: '' }, recite: { use: true, how: '' }, says: { use: false, how: '' }, concepts: { use: false, how: '' } },
+  motifs: [{ id: 'zhi', name: '愚智之辨', hint: '' }],
+  speakers: {}, topics: [], concepts: [], pack: {},
+}
+const LZ_UNIT = { no: 1, slices: [{ ch: 1, from: 0, to: 3 }] }
+
+describe('第二轮:分类与特性', () => {
+  it('六类的书单、每类开哪些特性、命理不跑 data', () => {
+    expect(Object.keys(CLASSES)).toEqual(['B', 'C', 'E', 'D', 'A', 'F', 'G', 'I', 'H'])
+    expect(CLASS_OF.liezi).toBe('D'); expect(CLASS_OF.cantongqi).toBe('A'); expect(CLASS_OF.tangshi300).toBe('F')
+    expect(CLASS_OF.shanghanlun).toBe('G'); expect(CLASS_OF.guwenguanzhi).toBe('I'); expect(CLASS_OF.sanming).toBe('H')
+    expect(hasDataStage('zhenquan')).toBe(false)
+    expect(hasDataStage('liezi')).toBe(true)
+    // 本草经:段旨与名句一概不开(一段一药,段旨只能复述主治)
+    expect(FORCE_OFF.bencaojing).toContain('gist')
+    expect(featureOn('bencaojing', 'gist', null)).toBe(false)
+    expect(featureOn('shanghanlun', 'gist', null)).toBe(true)
+  })
+  it('红线:中医、命理、内丹、古文、诗词各自的那一条进指令', () => {
+    expect(redFor('shanghanlun')).toMatch(/不述功效/)
+    expect(redFor('sanming')).toMatch(/研习不断命/)
+    expect(redFor('cantongqi')).toMatch(/不演工法/)
+    expect(redFor('guwenguanzhi')).toMatch(/课本/)
+    expect(redFor('tangshi300')).toMatch(/格律/)
+    for (const t of Object.values(texts('shanghanlun'))) expect(t).toMatch(/不述功效/)
+  })
+  it('规格切片:每类取到自己那张读法卡(§8)', () => {
+    for (const [cls, re] of [['D', /8\.2 D 寓言史事/], ['A', /8\.3 A 经传叠层/], ['F', /8\.4 F 诗词曲/], ['G', /8\.5 G 条文与表/], ['I', /8\.6 I 古文/], ['H', /8\.7 H 命理/]]) {
+      const sp = specFor(cls)
+      expect(sp.cards.join('')).toMatch(re)
+      expect(sp.cards.join('')).toMatch(/8\.1 第二轮总则/)
+    }
+  })
+})
+
+describe('第二轮:段旨与切单元的新规矩', () => {
+  it('短段不写段旨、套话头剔掉', () => {
+    const r = sanitizeUnit({ chapters: { 1: { marks: { 3: { gist: '愚公决意移山' }, 0: { gist: '本段讲列子居郑圃四十年' }, 1: { gist: '愚公谋划移山' } } } } }, 'liezi', LZ_UNIT, { book: LZ, shape: LZ_SHAPE })
+    expect(r.chapters[1].marks[1].gist).toBe('愚公谋划移山')
+    expect(r.chapters[1].marks[3]).toBeUndefined()
+    expect(r.chapters[1].marks[0]).toBeUndefined()
+    expect(r.dropped.map((d) => d.why).join()).toMatch(new RegExp(`不到 ${GIST_MIN_SEG} 字`))
+    expect(r.dropped.map((d) => d.why).join()).toMatch(/套话头/)
+  })
+  it('诗词曲:诗旨只写在一首的首段;一首不拆进两个单元', () => {
+    const book = { chapters: [{ no: 1, title: '五言古诗', segs: [{ o: '《甲》', kind: 'title' }, { o: '一一一一一一一一一一一一，二二二二二二二二二二二二。' }, { o: '《乙》', kind: 'title' }, { o: '三三三三三三三三三三三三，四四四四四四四四四四四四。' }] }] }
+    const r = sanitizeUnit({ chapters: { 1: { marks: { 0: { gist: '写退吏之叹' }, 1: { gist: '这一句的意思' } } } } }, 'tangshi300', { no: 1, slices: [{ ch: 1, from: 0, to: 3 }] }, { book, shape: null })
+    expect(r.chapters[1].marks[0].gist).toBe('写退吏之叹')
+    expect(r.chapters[1].marks[1]).toBeUndefined()
+    const long = { chapters: [{ no: 1, title: '七言古诗', segs: Array.from({ length: 8 }, (_, i) => (i % 2 ? { o: '句'.repeat(900) } : { o: `《第${i}首》`, kind: 'title' })) }] }
+    const us = planUnits(long, { max: 1200, ...unitOpts('tangshi300', long) })
+    for (const u of us) for (const sl of u.slices) expect(long.chapters[0].segs[sl.from].kind).toBe('title')
+  })
+})
+
+describe('第二轮:故事(D)', () => {
+  const unitOut = () => sanitizeUnit({
+    chapters: { 1: {
+      marks: { 1: { gist: '愚公谋划移山' } },
+      stories: [
+        { key: 'yugong', name: '愚公移山', short: '愚公', from: 1, to: 2, brief: '九十岁的愚公聚室而谋，要平太形、王屋二山。', chengyu: [{ text: '愚公移山', from: '吾与汝毕力平险' }], motifs: ['zhi', '不存在的'] },
+        { key: 'kuae', name: '夸蛾负山', from: 2, to: 2, k: '操蛇之神', brief: '帝感其诚，命夸蛾氏二子负走两山。' },
+        { key: 'bad', name: '坏的', from: 0, to: 9, brief: '段范围出界。' },
+        { key: 'bad2', name: '坏梗概', from: 0, to: 0, brief: '梗' },
+      ],
+    } } }, 'liezi', LZ_UNIT, { book: LZ, shape: LZ_SHAPE })
+  it('起止、梗概、成语(later 机器判)、母题;出界与坏条剔掉', () => {
+    const r = unitOut()
+    const st = r.chapters[1].stories
+    expect(st.map((x) => x.key)).toEqual(['yugong', 'kuae'])
+    expect(st[0].motifs).toEqual(['zhi'])
+    expect(st[0].chengyu[0]).toEqual({ text: '愚公移山', from: '吾与汝毕力平险', later: true, at: { ch: 1, seg: 1 } })
+    expect(st[1].k).toBe('操蛇之神')
+    // 一则套在另一则里是允许的(两则都收到第 2 段)
+    expect(st[0].to).toBe(2)
+    expect(r.dropped.map((d) => d.where).join()).toMatch(/bad/)
+  })
+  it('拼包:起止标记、故事卡、寓言目录、母题汇读、只读故事、成语自测;过闸', () => {
+    const merged = mergeUnits([{ chapters: unitOut().chapters }])
+    const { pack } = assemblePack('liezi', { shape: LZ_SHAPE, merged, bookOut: null, book: LZ })
+    expect(pack.marks['1']['1'].open).toBe('story:yugong')
+    expect(pack.marks['1']['2'].open).toBe('story:kuae')
+    expect(pack.marks['1']['2'].close).toEqual(['story:yugong', 'story:kuae'])
+    expect(pack.cards['story:yugong']).toMatchObject({ name: '愚公移山', short: '愚公', layer: 'story' })
+    expect(pack.cards['story:yugong'].eg.at).toEqual({ ch: 1, seg: 1 })
+    expect(pack.layers.story.style).toBe('rule')
+    expect(pack.indexes.find((ix) => ix.key === 'fables').items.map((i) => i.title)).toEqual(['愚公移山', '夸蛾负山'])
+    expect(pack.sets?.['motif:zhi']).toBeUndefined()         // 只挂上一则,不成组
+    expect(pack.paths.map((p) => p.key)).toContain('stories')
+    // 成语自测要四则以上带成语的故事才出得来(这里只一则,照闸的规矩不出)
+    expect(pack.quiz).toBeUndefined()
+    expect(quizShortfall({ kind: 'chengyu-source', title: '成语' }, pack, LZ)).toMatch(/只有 1 则/)
+    expect(checkStudy(pack, LZ).errors).toEqual([])
+  })
+})
+
+describe('第二轮:机算并进包', () => {
+  const book = { chapters: [{ no: 4, title: '五言律诗', segs: [{ o: '《送杜少府之任蜀州》', kind: 'title' }, { o: '城阙辅三秦，风烟望五津。' }, { o: '海内存知己，天涯若比隣。' }] }] }
+  const shape = { book: 'tangshi300', cls: 'F', answers: {}, plan: { gist: { use: true, how: '' }, recite: { use: true, how: '' }, concepts: { use: false, how: '' } }, speakers: {}, topics: [], concepts: [], motifs: [], pack: {} }
+  it('F:格律、诗目与诗人目录、体裁结构图都由机器出;shape 写的结构图被剔', () => {
+    const ms = machineSummary('tangshi300', book)
+    expect(ms.outline.map((o) => o.title)).toEqual(['体裁'])
+    expect(ms.prosody).toMatch(/标了韵脚/)
+    const { shape: sh, dropped } = sanitizeShape({ answers: { ceng: '一', gujia: '二', lianjie: '三', xuehui: '四' }, outline: { kind: 'tree', title: '我也写一张', nodes: [{ title: '甲', from: 4, to: 4 }] } }, 'tangshi300', book)
+    expect(sh.pack.outline).toBeUndefined()
+    expect(dropped.map((d) => d.why).join()).toMatch(/由机器出/)
+    const merged = mergeUnits([{ chapters: { 4: { marks: { 0: { gist: '送别而不作儿女之态' } } } } }])
+    const { pack } = assemblePack('tangshi300', { shape, merged, bookOut: null, book })
+    expect(pack.prosody.chapters[4].tones).toBe(true)
+    expect(pack.outline.title).toBe('体裁')
+    expect(pack.indexes.map((ix) => ix.key)).toEqual(['poems', 'poets'])
+    expect(checkStudy(pack, book).errors).toEqual([])
+  })
+  it('H:shape → data(跳过)→ book(不起 Codex)→ apply 走通,只起一次 Codex', async () => {
+    // 一段论说 + 八条歌诀(句式整齐的短韵语,机器认出来作背诵组;要八条以上才成组)
+    const ZQ = { chapters: [{ no: 2, title: '论十干十二支', segs: [
+      { o: '天地之间，一气而已。惟有动静，遂分阴阳。有老少，遂分四象。' },
+      ...Array.from({ length: 8 }, (_, i) => ({ o: `立春念三丙火用，余日甲木旺提${'纲网罔冈刚钢岗港'[i]}。` })),
+    ] }] }
+    const work = fs.mkdtempSync(path.join(os.tmpdir(), 'study-codex-h-'))
+    const calls2 = []
+    const run = async (tag, text, files) => {
+      calls2.push(tag)
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'study-codex-h-run-'))
+      for (const [from, to] of files) fs.copyFileSync(from, path.join(tmp, to))
+      fs.writeFileSync(path.join(tmp, 'out.json'), JSON.stringify({ answers: { ceng: '歌诀与论说夹排', gujia: '一套要推的规则', lianjie: '概念的前置', xuehui: '认得这套符号' }, special: '', devices: [], plan: {}, cards: { how: { name: '怎么读', brief: '先读论十干十二支' } } }))
+      return { tmp, code: 0, sec: 1, tokens: '1,000', log: '' }
+    }
+    try {
+      const R = createRunner('zhenquan', { work, run, getBook: (id) => (id === 'zhenquan' ? ZQ : null), log: () => {}, stagger: 0 })
+      expect(await R.shape()).toBe(0)
+      expect(await R.data()).toBe(0)
+      expect(await R.bookStage()).toBe(0)
+      expect(calls2).toEqual(['study-zhenquan-shape'])                 // 只起了 shape 这一次
+      const r = applyStudy('zhenquan', { work, book: ZQ, books: (id) => (id === 'zhenquan' ? ZQ : null) })
+      expect(r.errors).toEqual([])
+      expect(r.pack.recite[0].title).toBe('歌诀')
+      expect(r.pack.recite[0].items).toHaveLength(8)
+      expect(r.pack.recite[0].items[0]).toEqual({ ch: 2, seg: 1 })
+      expect(r.pack.cards.how.name).toBe('怎么读')
+    } finally { fs.rmSync(work, { recursive: true, force: true }) }
+  })
+  it('H:逐章没有单元;估算把没有 data 步的书算成一次 shape', () => {
+    const rows = estimate(['zhenquan'], { getBook: () => ({ chapters: [{ no: 1, title: '原序', segs: [{ o: '序。' }] }] }) })
+    expect(rows[0].units).toBe(0)
+    expect(rows[0].tokens).toBeLessThan(100000)
   })
 })
