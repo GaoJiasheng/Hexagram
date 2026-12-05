@@ -137,6 +137,9 @@ struct YaoCardPage: View {
     @Binding var measured: CGFloat
     var openSet: (String) -> Void
     var openCard: (String) -> Void
+    /// 占辞小签(组包「占辞」表,规格 §6.7):点了开那张概念卡 / 打开占辞表。组包不在本机时整节不出。
+    var openConcept: (String) -> Void = { _ in }
+    var openTable: (String) -> Void = { _ in }
 
     var body: some View {
         let c = pack?.chapter(ch)
@@ -179,7 +182,49 @@ struct YaoCardPage: View {
         }
         .padding(.horizontal, 14).padding(.vertical, 4)
         .background(accent.opacity(0.06), in: RoundedRectangle(cornerRadius: 14))
+        if let t = yaoText { zhanci(t) }
         footer(c)
+    }
+
+    /// 这一爻的占辞(K9):爻辞里的占断套语按组包「占辞」表的行名最长匹配取出,一个一枚小签,有卡的点了开卡;
+    /// 后面「占辞表 ›」开整张表。只讲字义(卡里),不讲这一爻吉凶如何应验。爻辞里没有占辞的(「潜龙勿用」只有勿用)照实列。
+    @ViewBuilder private func zhanci(_ text: String) -> some View {
+        if let base = BaseStore.shared.pack(for: book.id), base.table("zhanci") != nil {
+            let words = base.zhanci(in: text)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .firstTextBaseline) {
+                    ConceptHead(text: "这一爻的占辞", accent: accent)
+                    Spacer(minLength: 0)
+                    Button { openTable("zhanci") } label: {
+                        HStack(spacing: 3) {
+                            Text("占辞表").font(.system(size: 13, weight: .semibold))
+                            Image(systemName: "chevron.right").font(.system(size: 9.5, weight: .bold))
+                        }
+                        .foregroundStyle(accent).frame(minHeight: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("占辞表")
+                    .accessibilityHint("卦辞、爻辞里各种占辞的各处")
+                }
+                if words.isEmpty {
+                    Text("爻辞里没有占断的套语。").font(.system(size: 13.5)).foregroundStyle(Ink.soft)
+                } else {
+                    ChipFlow(spacing: 8) {
+                        ForEach(words) { r in
+                            if let cid = r.concept, let cc = base.concepts[cid] {
+                                ConceptChip(name: r.title, accent: accent) { openConcept(cid) }
+                                    .accessibilityLabel(r.title + "\u{FF0C}概念卡:" + cc.name)
+                            } else {
+                                Text(r.title).font(Fonts.song(15)).foregroundStyle(Ink.soft)
+                                    .padding(.horizontal, 11).padding(.vertical, 7)
+                                    .overlay(Capsule().stroke(Ink.line, lineWidth: 1))
+                                    .accessibilityLabel(r.title + "\u{FF0C}还没有卡")
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /// 卦画:当前爻主题色加重(画粗),应爻主题色淡、旁标「应」,其余淡墨。

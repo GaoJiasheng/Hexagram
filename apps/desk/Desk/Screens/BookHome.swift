@@ -479,6 +479,8 @@ struct BookHomeScreen: View {
                 if r == nil { r = env["DESK_OPEN"].flatMap { opened[$0] } }
                 if r == nil, let i = env["DESK_COURSE"].flatMap(Int.init) { r = .lesson(i) }
                 if r == nil { r = env["DESK_CONCEPT"].map { .concept($0) } }
+                // DESK_TABLE=<表键>:组包的机算小表(配 DESK_TABLE_PART=块下标、DESK_TABLE_Q=字)
+                if r == nil, let t = env["DESK_TABLE"] { r = .table(t, part: env["DESK_TABLE_PART"].flatMap(Int.init) ?? 0) }
                 if r == nil, let a = env["DESK_ALLUSION"] { r = .allusion(a) }
                 if r == nil, let widgetCard { r = .concept(widgetCard) }
                 guard let r else { return }

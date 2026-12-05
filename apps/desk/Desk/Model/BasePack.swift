@@ -20,6 +20,9 @@ struct BasePack: Decodable {
     var allusions: [String: Allusion]
     /// 带读(规格 §6.2「带读」、§6.4b `course`):入门十课,一课是卡与原文落点交替的一串步。没有的组是空表。
     var course: [Lesson]
+    /// 机算小表(规格 §6.7「小表按组加」;scripts/desk/base-tables.mjs 出,真源里没有):中医「六经与藏象」「药方索引」、
+    /// 内丹「隐语表」、周易「占辞」。没有的组是空表。见 BaseTable.swift。
+    var tables: [BaseTable]
 
     /// 落点(一律带 book;用的时候按正读的书归一成本书 / 跨书)。
     typealias Loc = StudyPack.Loc
@@ -157,15 +160,16 @@ struct BasePack: Decodable {
         history = (try? c.decode([StudyPack.Lenient<HistoryItem>].self, forKey: .history))?.compactMap(\.value) ?? []
         allusions = (try? c.decode([String: StudyPack.Lenient<Allusion>].self, forKey: .allusions))?.compactMapValues(\.value) ?? [:]
         course = (try? c.decode([StudyPack.Lenient<Lesson>].self, forKey: .course))?.compactMap(\.value) ?? []
+        tables = (try? c.decode([StudyPack.Lenient<BaseTable>].self, forKey: .tables))?.compactMap(\.value) ?? []
         index = Self.makeIndex(concepts)
         usesIndex = Self.makeUsesIndex(allusions)
     }
-    init(group: String, concepts: [String: Concept], history: [HistoryItem] = [], allusions: [String: Allusion] = [:], course: [Lesson] = []) {
-        self.group = group; v = 1; books = []; self.concepts = concepts; self.history = history; self.allusions = allusions; self.course = course
+    init(group: String, concepts: [String: Concept], history: [HistoryItem] = [], allusions: [String: Allusion] = [:], course: [Lesson] = [], tables: [BaseTable] = []) {
+        self.group = group; v = 1; books = []; self.concepts = concepts; self.history = history; self.allusions = allusions; self.course = course; self.tables = tables
         index = Self.makeIndex(concepts)
         usesIndex = Self.makeUsesIndex(allusions)
     }
-    private enum K: String, CodingKey { case group, v, books, concepts, history, allusions, course }
+    private enum K: String, CodingKey { case group, v, books, concepts, history, allusions, course, tables }
 
     /// 典故用处的反查:书 → 「章:段」→ (典故 id, 那一处的 k)。见 Allusions.swift 的 allusions(book:ch:seg:k:)。
     private(set) var usesIndex: [String: [String: [(id: String, k: String)]]] = [:]

@@ -116,6 +116,8 @@ struct ConceptCardPage: View {
     var openPillar: ((Int, String) -> Void)? = nil
     /// 小表的初值(从命例盘「在十神表里看」过来时带上日主与那一格);有它就一打开滚到小表。
     var seed: WidgetSeed? = nil
+    /// 组包的机算小表(规格 §6.7):卡带 widget 指着一张表、或这张卡是某张表的一行时,「在表里」一节给入口(表键、块下标、筛选字)。
+    var openTable: ((String, Int, String?) -> Void)? = nil
     /// 「考一考这张 ›」打开的自测(只出与这张小表对应的题型)。
     @State private var quiz: QuizTarget?
     /// 用到它的:至多列这么多个。
@@ -154,6 +156,7 @@ struct ConceptCardPage: View {
                             ConceptCalcView(lines: lines, accent: accent)
                         }
                     }
+                    tableLinks(c)
                     if !c.rules.isEmpty { section("书里怎么判") { ForEach(Array(c.rules.enumerated()), id: \.offset) { _, p in point(p.note, p.at) } } }
                     if let eg = c.eg {
                         section("一个例") {
@@ -206,6 +209,37 @@ struct ConceptCardPage: View {
 
     @Environment(\.deskInQuiz) private var inQuiz
     static let widgetAnchor = "concept-widget"
+
+    static func groupRows(_ xs: [(table: BaseTable, part: Int, row: BaseTable.Row)]) -> [(offset: Int, element: (table: BaseTable, part: Int, rows: [BaseTable.Row]))] {
+        var out: [(table: BaseTable, part: Int, rows: [BaseTable.Row])] = []
+        for x in xs {
+            if let i = out.firstIndex(where: { $0.table.key == x.table.key && $0.part == x.part }) { out[i].rows.append(x.row) } else { out.append((x.table, x.part, [x.row])) }
+        }
+        return Array(out.enumerated()).map { ($0.offset, $0.element) }
+    }
+
+    /// 「在表里」:卡的 widget 是一张机算小表(六经与藏象……)给整张表;卡是某张表的一行(隐语表、占辞、药方)给那一行——
+    /// 小字是各列的处数(「参同契 6 · 悟真篇 23」),点了打开那张表并筛到这一行。
+    @ViewBuilder private func tableLinks(_ c: BasePack.Concept) -> some View {
+        let whole = c.widget.flatMap { w in MingliTables.Kind(rawValue: w) == nil ? base.table(w) : nil }
+        let rows = base.tableRows(concept: id).filter { $0.table.key != whole?.key }
+        if let openTable, whole != nil || !rows.isEmpty {
+            section("在表里") {
+                if let t = whole { BaseTableLink(title: t.title, sub: t.summary, accent: accent) { openTable(t.key, 0, nil) } }
+                // 同一张表同一块里占几行的(占辞「吉凶悔吝」一卡管吉、凶、悔亡……)并成一条,小字列这几行的名字
+                ForEach(Self.groupRows(rows), id: \.offset) { _, g in
+                    let p = g.table.parts[g.part]
+                    let title = g.table.title + (g.table.parts.count > 1 ? " · " + p.title : "")
+                    if g.rows.count == 1, let r = g.rows.first {
+                        let counts = p.cols.compactMap { col in p.cell(r.key, col.key).map { "\(col.title) \($0.t ?? String($0.n))" } }
+                        BaseTableLink(title: title, sub: counts.joined(separator: " · "), accent: accent) { openTable(g.table.key, g.part, r.title) }
+                    } else {
+                        BaseTableLink(title: title, sub: g.rows.map(\.title).joined(separator: "、"), accent: accent) { openTable(g.table.key, g.part, nil) }
+                    }
+                }
+            }
+        }
+    }
 
     /// 「考一考这张 ›」:命理组的卡、这张表有对应的题型、这本书的内容包在手边才出。
     @ViewBuilder private func quizLink(_ kind: MingliTables.Kind) -> some View {
@@ -594,6 +628,11 @@ struct BaseShelfSection: View {
                     row(CourseText.title(status.count), sub: BasePack.courseLine(status), icon: "signpost.right") { open(.course) }
                         .accessibilityIdentifier("入门课")
                 }
+            }
+            // 机算小表(规格 §6.7):一张一行
+            ForEach(base.tables) { t in
+                row(t.title, sub: t.summary, icon: "tablecells") { open(.table(t.key)) }
+                    .accessibilityIdentifier("表:" + t.title)
             }
             if let quiz {
                 row("考一考", sub: "题目由规则现算\u{FF0C}只考规则", icon: "checklist", action: quiz)

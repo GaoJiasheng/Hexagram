@@ -464,6 +464,8 @@ struct ReaderScreen: View {
             else if let w = env["DESK_WIDGET"].flatMap(MingliTables.Kind.init(rawValue:)),
                     let id = BaseStore.shared.pack(for: model.book.id)?.widgetCard(w) { sheet = .study(.concept(id)) }
             else if let c = env["DESK_CONCEPT"], !c.isEmpty { sheet = .study(.concept(c)) }      // 概念卡(组包的概念 id,如 shishen2)
+            // 组包的机算小表:DESK_TABLE=<表键 liujing|yaofang|yinyu|zhanci>(配 DESK_TABLE_PART=块下标、DESK_TABLE_Q=字)
+            else if let t = env["DESK_TABLE"], !t.isEmpty { sheet = .study(.table(t, part: env["DESK_TABLE_PART"].flatMap(Int.init) ?? 0)) }
             // 命例盘:DESK_PILLAR=n 开当前章第 n 处命例(0 起,只数 kind case 的)的盘(配 DESK_BOOK、DESK_CH;
             // 盘里另认 DESK_PILLAR_LIT=<词> 开盘即亮、DESK_PILLAR_CELL=g1 开盘即出这一格的说明,见 PillarChartPage.debugOpen)
             else if let n = env["DESK_PILLAR"].flatMap(Int.init), let i = StudyStore.pack(model.book.id)?.casePillars(ch: model.current.ch)[safe: n] { sheet = .study(.pillar(i)) }

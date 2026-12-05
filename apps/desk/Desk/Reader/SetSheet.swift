@@ -26,8 +26,12 @@ enum StudyRoute: Hashable, Identifiable {
     case conceptAt(String, WidgetSeed)
     /// 命例盘(规格 §6.3 第 2 条,见 PillarViews.swift):读法包 pillars 的第几处(全书下标);book:那处在别的书里(从概念卡「排成盘」过去),本书 nil。
     case pillar(Int, book: String? = nil)
+    /// 组包的机算小表(规格 §6.7,见 BaseTableViews.swift):table 一张表(块下标、筛选字)· tableCell 一格的各处(表、块、行键、列键)。
+    case table(String, part: Int = 0, q: String? = nil), tableCell(String, part: Int, row: String, col: String)
     var id: String {
         switch self {
+        case .table(let k, let p, let q): return "t:\(k):\(p):" + (q ?? "")
+        case .tableCell(let k, let p, let r, let c): return "tc:\(k):\(p):\(r):\(c)"
         case .pillar(let i, let b): return "m:\(i)" + (b.map { ":" + $0 } ?? "")
         case .note(let n, let at): return "n:" + n.id + (at.map { ":\($0.ch):\($0.seg ?? -1)" } ?? "")
         case .allusion(let a, let h): return "a:" + a + (h.map { ":\($0.ch):\($0.seg ?? -1)" } ?? "")
@@ -273,7 +277,7 @@ struct StudyBrowser: View {
                 r
             } else if let study {
                 switch top {
-                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson: EmptyView()
+                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell: EmptyView()
                 case .card(let c):
                     StudyCardPage(ref: c, study: study, accent: accent, measured: $measured, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
                                   openSet: { push(.set($0)) })
@@ -295,7 +299,8 @@ struct StudyBrowser: View {
                                     jump: { onJump($0, nil) })
                 case .yao(let ch, let pos):
                     YaoCardPage(book: book, pack: pack, study: study, ch: ch, pos: pos, accent: accent, measured: $measured,
-                                openSet: { push(.set($0)) }, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) })
+                                openSet: { push(.set($0)) }, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
+                                openConcept: { push(.concept($0)) }, openTable: { push(.table($0)) })
                 case .gua(let ch):
                     GuaSheetPage(book: book, pack: pack, study: study, ch: ch, accent: accent,
                                  lit: litHere, jump: { onJump($0, nil) })
@@ -344,7 +349,16 @@ struct StudyBrowser: View {
             let seed: WidgetSeed? = { if case .conceptAt(_, let w) = r { return w }; return nil }()
             return AnyView(ConceptCardPage(book: book, pack: pack, base: base, id: id, accent: accent, measured: $measured,
                                            open: { push(.concept($0)) }, jump: jumpTo,
-                                           openPillar: { i, b in push(.pillar(i, book: b == book.id ? nil : b)) }, seed: seed))
+                                           openPillar: { i, b in push(.pillar(i, book: b == book.id ? nil : b)) }, seed: seed,
+                                           openTable: { k, p, q in push(.table(k, part: p, q: q)) }))
+        case .table(let k, let p, let q):
+            guard let base else { return AnyView(EmptyView()) }
+            return AnyView(BaseTablePage(base: base, key: k, part: p, query: q, accent: accent, openConcept: { push(.concept($0)) },
+                                         openCell: { p, r, c in push(.tableCell(k, part: p, row: r, col: c)) }, jump: jumpTo))
+        case .tableCell(let k, let p, let r, let c):
+            guard let base else { return AnyView(EmptyView()) }
+            return AnyView(BaseTableCellPage(book: book, pack: pack, base: base, key: k, part: p, row: r, col: c, accent: accent,
+                                             openConcept: { push(.concept($0)) }, jump: jumpTo))
         case .concepts:
             guard let base else { return AnyView(EmptyView()) }
             return AnyView(ConceptListPage(base: base, accent: accent, open: { push(.concept($0)) }))
@@ -381,11 +395,13 @@ struct StudyBrowser: View {
         case .course: return CourseText.title(BaseStore.shared.pack(for: book.id)?.course.count ?? 10)
         case .lesson(let i): return BaseStore.shared.pack(for: book.id)?.course[safe: i]?.title ?? "这一课"
         case .pillar: return "命例盘"
+        case .table(let k, _, _): return BaseStore.shared.pack(for: book.id)?.table(k)?.title ?? "表"
+        case .tableCell(let k, let p, let r, _): return BaseStore.shared.pack(for: book.id)?.table(k)?.parts[safe: p]?.rows.first { $0.key == r }?.title ?? "各处"
         default: break
         }
         guard let study else { return "返回" }
         switch stack[stack.count - 2] {
-        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson: return "返回"
+        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell: return "返回"
         case .card(let c): return study.card(c.key)?.name ?? "说明"
         case .set(let k): return study.set(k)?.name ?? "汇读"
         case .index(let k): return study.index(k)?.title ?? "目录"
