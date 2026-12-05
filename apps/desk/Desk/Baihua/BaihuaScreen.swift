@@ -404,7 +404,7 @@ struct BaihuaScreen: View {
         switch b {
         case .h2: return fs * 2.4
         case .h3: return fs * 1.7
-        case .fig, .pull, .callout, .img, .video, .outline, .code, .ask: return fs * 1.5
+        case .fig, .pull, .callout, .img, .video, .outline, .code, .ask, .widget: return fs * 1.5
         case .divider: return fs * 2
         case .cite: return fs * 1.3
         case .quote: return fs * 1.2
@@ -526,6 +526,8 @@ struct BaihuaScreen: View {
             .overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 1) }
         case .fig(let cap, let fig):
             FigBlockView(cap: cap, fig: fig, ctx: FigContext(accent: accent, accent2: theme.accent2Color, book: book, chapter: no, width: col))
+        case .widget(let w):
+            BHWidgetBlock(w: w, accent: accent, accent2: theme.accent2Color, width: col)
         case .h3(let x):
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 RoundedRectangle(cornerRadius: 1.5).fill(theme.accent2Color.opacity(0.8)).frame(width: 3, height: fs * 0.8)

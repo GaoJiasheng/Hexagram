@@ -281,6 +281,8 @@ enum BHBlock: Hashable {
     case divider
     /// 书包文章的「想一想」:先给问题,点开才见答案(答案可划线)
     case ask(q: String, a: String)
+    /// 官方白话包的交互件(观数白话的四柱图、五行生克图……,docs/desk-baihua-spec.md §1.2):kind + 站内同一套参数 + 图注
+    case widget(BHWidget)
 
     /// ctx 为 nil:官方白话包(只有十种块、只认 ** 记号);有 ctx:书包文章(另认六种块与 `等宽`、链接)。
     init?(_ v: JSONValue, ctx: BHDecodeContext? = nil) {
@@ -333,6 +335,9 @@ enum BHBlock: Hashable {
             let lang = v["lang"]?.string
             self = .code(raw, lang: (lang ?? "").isEmpty ? nil : lang)
         case "divider": guard ctx != nil else { return nil }; self = .divider
+        case "widget":
+            guard ctx == nil, let w = BHWidget(v) else { return nil }
+            self = .widget(w)
         case "ask":
             let q = mark(v["q"]?.string ?? ""), a = mark(v["a"]?.string ?? "")
             guard ctx != nil, !q.isEmpty, !a.isEmpty else { return nil }
@@ -349,6 +354,25 @@ enum BHBlock: Hashable {
         default: return nil
         }
     }
+}
+
+/// 一个交互件块:{ t:"widget", kind, p, cap? }。kind 只认书桌有原生件的九种,别的(更新的内容包里将来多出来的)不收。
+/// 参数在打包时已过站内同一道闸(schema.js);这里只取形,各件自己再按缺省兜底。
+struct BHWidget: Hashable {
+    enum Kind: String, CaseIterable { case sizhu, wuxing, jiazi, shishen, dizhi, qizhu, jieqi, matrix, geju }
+    let kind: Kind
+    let p: JSONValue
+    let cap: String
+
+    init?(_ v: JSONValue) {
+        guard let k = v["kind"]?.string.flatMap(Kind.init(rawValue:)) else { return nil }
+        kind = k
+        p = v["p"] ?? .object([:])
+        cap = v["cap"]?.string ?? ""
+    }
+
+    func str(_ k: String) -> String? { p[k]?.string.flatMap { $0.isEmpty ? nil : $0 } }
+    func strs(_ k: String) -> [String] { p[k]?.array?.compactMap(\.string) ?? [] }
 }
 
 struct BHHero: Hashable {

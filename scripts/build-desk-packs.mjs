@@ -38,6 +38,7 @@ import { figKey, checkFig } from './desk/fig-gate.mjs'
 import { DESK_BOOKS, CATEGORIES, COLLISIONS } from './desk/books.mjs'
 import { subChapter, isSubKey } from './lib/sub-chapter.mjs'
 import { artKeyFor, exportPath as baseArtExport } from './desk/base-art.mjs'
+import { deskWidget, CAP_REWRITES } from './desk/baihua-widgets.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(ROOT, 'public/desk/v1')
@@ -86,7 +87,9 @@ function applyDeskNotes(id, dn, chNo, i, seg) {
 
 // 每本书打包时的零碎统计(打包后逐书一行报出来)
 const report = new Map()
-const rep = (id) => { if (!report.has(id)) report.set(id, { titles: 0, verseCh: 0, dropped: {}, orphans: [], subs: 0 }); return report.get(id) }
+const rep = (id) => { if (!report.has(id)) report.set(id, { titles: 0, verseCh: 0, dropped: {}, widgets: {}, orphans: [], subs: 0 }); return report.get(id) }
+// 观数白话的交互件(widget):逐种落地 / 丢弃数,图注改写命中了 CAP_REWRITES 的哪几条、改了几处
+const widgetTally = { landed: {}, dropped: {}, capUsed: new Set(), capChanged: 0 }
 
 function buildBook(spec) {
   const chapters = []
@@ -151,7 +154,7 @@ function buildBook(spec) {
 }
 
 // ── 白话深读 ──────────────────────────────────────────────────────────
-// 按每章的 src 去站内白话(src/data/<corpus>/baihua/<slug>.json)里取,块归一成 docs/desk-baihua-spec.md §1 的十种。
+// 按每章的 src 去站内白话(src/data/<corpus>/baihua/<slug>.json)里取,块归一成 docs/desk-baihua-spec.md §1 的十一种(交互件 widget 见 §1.2)。
 // 图解:scripts/authored/desk-figs/<id>.json 里有、且过闸的才带 fig;其余只带 cap。
 const baihuaCache = new Map()
 const baihuaOf = (corpus, slug) => {
@@ -159,8 +162,9 @@ const baihuaOf = (corpus, slug) => {
   if (!baihuaCache.has(p)) baihuaCache.set(p, exists(p) ? read(p) : null)
   return baihuaCache.get(p)
 }
-// 站内白话的块 → 书桌的十种(docs/desk-baihua-spec.md §1)。书桌渲染不了的块(观数的交互件 widget 等)丢掉、逐书计数。
-function normBlocks(srcBlocks, where, figs, R, fc) {
+// 站内白话的块 → 书桌的十一种(docs/desk-baihua-spec.md §1)。书桌渲染不了的块丢掉、逐书计数。
+// wctx:交互件用({ chapterOf(corpus, slug, ch) → 书桌本书里那一章 {no, title} })。
+function normBlocks(srcBlocks, where, figs, R, fc, wctx = {}) {
   const strs = (v) => (Array.isArray(v) ? v : [v]).map((x) => (typeof x === 'string' ? x : x?.text)).filter((x) => {
     if (typeof x !== 'string') { err(`${where}:items 里有非文字项`); return false }
     return x.trim().length > 0
@@ -196,7 +200,22 @@ function normBlocks(srcBlocks, where, figs, R, fc) {
         blocks.push(blk)
         break
       }
-      // widget(观数的排盘 / 矩阵等交互件):书桌没有对应件,说明文字又是「点一格、拖时间轴」一类操作说明,单留它会误导——整块不收
+      // widget(观数的排盘 / 矩阵等交互件):书桌有原生件的九种转成 widget 块(参数过站内同一道闸,图注里的网页操作说明改成书桌的说法);
+      // 参数不合、或书桌没有的件,整块不收、计数(scripts/desk/baihua-widgets.mjs)
+      case 'widget': {
+        const r = deskWidget(b, { ...wctx, capUsed: widgetTally.capUsed })
+        if (r.block) {
+          blocks.push(r.block)
+          R.widgets[b.kind] = (R.widgets[b.kind] || 0) + 1
+          widgetTally.landed[b.kind] = (widgetTally.landed[b.kind] || 0) + 1
+          if ((r.block.cap || '') !== (b.caption || '').trim()) widgetTally.capChanged++
+        } else {
+          const k = `widget:${b.kind}(${r.drop})`
+          R.dropped[k] = (R.dropped[k] || 0) + 1
+          widgetTally.dropped[b.kind] = (widgetTally.dropped[b.kind] || 0) + 1
+        }
+        break
+      }
       default: { const k = b.type + (b.kind ? `:${b.kind}` : ''); R.dropped[k] = (R.dropped[k] || 0) + 1 }
     }
   }
@@ -220,6 +239,8 @@ function buildBaihua(spec, chapters) {
   const fc = { n: 0, done: 0 }
   let nSubs = 0
   const used = new Map()   // 白话文件 → 用上的键(没用上的报出来)
+  // 交互件里的站内章链接 → 书桌本书里的那一章
+  const wctx = { chapterOf: (corpus, slug, ch) => { const c = chapters.find((x) => x.src.corpus === corpus && x.src.slug === slug && x.src.ch === ch); return c ? { no: c.no, title: c.title } : null } }
   for (const c of chapters) {
     const file = baihuaOf(c.src.corpus, c.src.slug)
     if (!file) continue
@@ -230,7 +251,7 @@ function buildBaihua(spec, chapters) {
     let entry = null
     if (src?.blocks?.length) {
       used.get(key).add(String(c.src.ch))
-      entry = essayOf(src, normBlocks(src.blocks, where, figs, R, fc), c.title)
+      entry = essayOf(src, normBlocks(src.blocks, where, figs, R, fc, wctx), c.title)
     }
     // 细粒度白话(「章-序」键:诗经一首一篇、传习录一条一篇、长短经一篇一篇):挂成这一章的 subs,按序号排
     const subKeys = Object.keys(file).filter((k) => isSubKey(k) && k.split('-')[0] === String(c.src.ch))
@@ -244,7 +265,7 @@ function buildBaihua(spec, chapters) {
         const piece = subChapter(ROOT, c.src.corpus, c.src.slug, classic, k)
         if (!piece) { err(`${where}:细粒度白话「${k}」在原文里找不到对应的段`); continue }
         used.get(key).add(k)
-        const sub = { key: k, name: piece.title, from: piece.from, to: piece.to, ...essayOf(sc, normBlocks(sc.blocks, `${where}「${k}」`, figs, R, fc), piece.title) }
+        const sub = { key: k, name: piece.title, from: piece.from, to: piece.to, ...essayOf(sc, normBlocks(sc.blocks, `${where}「${k}」`, figs, R, fc, wctx), piece.title) }
         subs.push(sub)
       }
       if (subs.length) {
@@ -538,6 +559,8 @@ const ids = new Set()
 for (const b of BOOKS) { if (ids.has(b.id)) err(`书 id「${b.id}」重复`); ids.add(b.id) }
 const books = BOOKS.map((b) => (b.build === 'yijing' ? buildYijing(b) : buildBook(b)))
 for (const b of books) { const a = scanArt(b.id); if (a) b.art = a }
+// 图注改写表的每一条都得命中过(站内白话改了图注,旧条目不能悄悄失效)
+CAP_REWRITES.forEach(([from], i) => { if (!widgetTally.capUsed.has(i)) err(`交互件图注改写「${from}」一处也没命中(scripts/desk/baihua-widgets.mjs 的 CAP_REWRITES)`) })
 {
   const cache = new Map()
   const getBook = (id) => { if (!corePaths.has(id)) return null; if (!cache.has(id)) cache.set(id, JSON.parse(fs.readFileSync(corePaths.get(id), 'utf8'))); return cache.get(id) }
@@ -556,6 +579,8 @@ for (const b of books) {
   if (R.titles) bits.push(`诗题 ${R.titles}`)
   if (b.verse) bits.push('韵文')
   if (R.verseCh) bits.push(`韵文章 ${R.verseCh}`)
+  const wg = Object.entries(R.widgets)
+  if (wg.length) bits.push(`交互件 ${wg.map(([k, n]) => `${k}×${n}`).join(' ')}`)
   const dr = Object.entries(R.dropped)
   if (dr.length) bits.push(`丢块 ${dr.map(([k, n]) => `${k}×${n}`).join(' ')}`)
   if (R.orphans.length) bits.push(`未挂白话 ${R.orphans.length}(${R.orphans.slice(0, 3).join('、')}${R.orphans.length > 3 ? '…' : ''})`)
@@ -565,6 +590,13 @@ for (const b of books) {
 const total = books.reduce((n, b) => n + b.bytes + (b.baihua?.bytes || 0), 0)
 const byCat = CATEGORIES.map((c) => { const xs = books.filter((b) => b.category === c); return `${c} ${xs.length}` }).join(' · ')
 console.log(`门类:${byCat}`)
+{
+  const kinds = [...new Set([...Object.keys(widgetTally.landed), ...Object.keys(widgetTally.dropped)])]
+  if (kinds.length) {
+    const sum = (o) => Object.values(o).reduce((a, n) => a + n, 0)
+    console.log(`交互件:落地 ${sum(widgetTally.landed)} · 丢弃 ${sum(widgetTally.dropped)}(${kinds.map((k) => `${k} ${widgetTally.landed[k] || 0}/${widgetTally.dropped[k] || 0}`).join(' · ')});图注改写 ${widgetTally.capChanged} 处`)
+  }
+}
 if (COLLISIONS.length) console.log(`id 撞名:${COLLISIONS.join(';')}`)
 console.log(`合计 ${books.length} 本 · 核心包 ${(books.reduce((n, b) => n + b.bytes, 0) / 1048576).toFixed(1)} MB · 白话包 ${(books.reduce((n, b) => n + (b.baihua?.bytes || 0), 0) / 1048576).toFixed(1)} MB · 共 ${(total / 1048576).toFixed(1)} MB;随 App 带 ${books.filter((b) => b.bundled).length} 本(${(books.filter((b) => b.bundled).reduce((n, b) => n + b.bytes, 0) / 1048576).toFixed(1)} MB)`)
 console.log(`→ ${path.relative(ROOT, OUT)}/manifest.json(${books.length} 本)`)

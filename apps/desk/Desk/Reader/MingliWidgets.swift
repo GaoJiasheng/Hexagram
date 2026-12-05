@@ -187,7 +187,7 @@ struct EvenRows: Layout {
 }
 
 /// 选择用的一格:字(五行着色)+ 一行小字;选中的底色加深、描边。读屏念「日主，甲」值「已选」。
-private struct PickCell: View {
+struct PickCell: View {
     let text: String
     var sub: String? = nil
     var color: Color = Ink.text
@@ -217,12 +217,12 @@ private struct PickCell: View {
 }
 
 /// 一行小标签(「日主」「月」……),读屏跳过(各格自己念)。
-private func rowLabel(_ t: String) -> some View {
+func rowLabel(_ t: String) -> some View {
     Text(t).font(.system(size: 12, weight: .semibold)).kerning(1).foregroundStyle(Ink.faint).accessibilityHidden(true)
 }
 
 /// 两段开关:两说并排、一样大,选中的一段底色加深——看得出是「两说」,不是「默认与例外」。
-private struct TwoWay: View {
+struct TwoWay: View {
     let names: [String]
     let selected: Int
     var disabled = false
@@ -254,7 +254,7 @@ private struct TwoWay: View {
 }
 
 /// 结果那一句:读屏照读;变了就播报。
-private struct ResultLine: View {
+struct ResultLine: View {
     let text: String
     let accent: Color
     var body: some View {
@@ -267,11 +267,11 @@ private struct ResultLine: View {
     }
 }
 
-private func gColor(_ c: String) -> Color { WuxingColor.of(GanzhiRules.wuxingOf(c) ?? "") }
+func gColor(_ c: String) -> Color { WuxingColor.of(GanzhiRules.wuxingOf(c) ?? "") }
 
 // MARK: 1 · 十神表
 
-private struct ShishenTable: View {
+struct ShishenTable: View {
     let accent: Color
     @State private var day: String
     @State private var picked: String?
@@ -338,12 +338,12 @@ private struct ShishenTable: View {
 // MARK: 2 · 五行生克环
 
 /// 画圈用:第 i 个点(共 n 个)在圆上的位置,第 0 个在正上方,顺时针。
-private func ringPoint(_ i: Int, _ n: Int, center c: CGPoint, r: CGFloat) -> CGPoint {
+func ringPoint(_ i: Int, _ n: Int, center c: CGPoint, r: CGFloat) -> CGPoint {
     let a = -Double.pi / 2 + Double(i) * 2 * .pi / Double(n)
     return CGPoint(x: c.x + r * cos(a), y: c.y + r * sin(a))
 }
 /// 箭头:落在 p,从 q 方向来。
-private func arrowHead(_ p: CGPoint, from q: CGPoint, len: CGFloat = 8) -> Path {
+func arrowHead(_ p: CGPoint, from q: CGPoint, len: CGFloat = 8) -> Path {
     let ang = atan2(p.y - q.y, p.x - q.x)
     var path = Path()
     for s in [-1.0, 1.0] {
@@ -354,47 +354,66 @@ private func arrowHead(_ p: CGPoint, from q: CGPoint, len: CGFloat = 8) -> Path 
     return path
 }
 /// 线段两头各缩进 d(不压在圆圈上)。
-private func trimmed(_ a: CGPoint, _ b: CGPoint, _ d: CGFloat) -> (CGPoint, CGPoint) {
+func trimmed(_ a: CGPoint, _ b: CGPoint, _ d: CGFloat) -> (CGPoint, CGPoint) {
     let dx = b.x - a.x, dy = b.y - a.y, l = max(hypot(dx, dy), 0.001)
     return (CGPoint(x: a.x + dx / l * d, y: a.y + dy / l * d), CGPoint(x: b.x - dx / l * d, y: b.y - dy / l * d))
 }
 
-private struct ShengkeRing: View {
+/// 五行生克环。概念卡里的小表用缺省(生克都画、无标签);白话里的交互件(BHWidget wuxing)另给:
+/// mode 只画生 / 只画克 / 都画,labels 每行圈外一行小字(中医「肝 · 胆」、十神「印绶 · 生我」),highlight 预先描一圈。
+struct ShengkeRing: View {
+    enum Mode { case both, sheng, ke }
     let accent: Color
+    var mode: Mode = .both
+    var labels: [String: String] = [:]
+    var highlight: Set<String> = []
     @State private var sel: String?
 
-    init(seed: WidgetSeed, accent: Color) {
+    init(seed: WidgetSeed, accent: Color, mode: Mode = .both, labels: [String: String] = [:], highlight: Set<String> = []) {
         self.accent = accent
+        self.mode = mode
+        self.labels = labels
+        self.highlight = highlight
         _sel = State(initialValue: seed.pick.flatMap { GanzhiRules.wuxing.contains($0) ? $0 : nil })
     }
 
+    private func shown(_ e: MingliTables.Edge) -> Bool { mode == .both || (mode == .sheng) == (e.kind == .sheng) }
+    /// 选中那一行的几条线(按「它生、生它、它克、克它」),只取这张图画的那一种。
+    private func lines(_ w: String) -> [(label: String, edge: MingliTables.Edge)] {
+        let ls = MingliTables.shengkeLines(w)
+        return zip(["它生", "生它", "它克", "克它"], ls).map { ($0, $1) }.filter { shown($0.edge) }
+    }
+
     var body: some View {
-        let lit = sel.map(MingliTables.shengkeLines) ?? []
+        let picked = sel.map(lines) ?? []
+        let lit = picked.map(\.edge)
+        let pad: CGFloat = labels.isEmpty ? 30 : 64
         VStack(alignment: .leading, spacing: 12) {
             GeometryReader { g in
                 let side = min(g.size.width, g.size.height)
                 let c = CGPoint(x: g.size.width / 2, y: g.size.height / 2)
-                let r = side / 2 - 30
+                let r = side / 2 - pad
                 ZStack {
                     Canvas { ctx, _ in draw(ctx, c: c, r: r, lit: Set(lit)) }
                         .accessibilityHidden(true)
                     ForEach(Array(GanzhiRules.wuxing.enumerated()), id: \.offset) { i, w in
+                        if let l = labels[w] { label(l, i, c: c, r: r) }
                         node(w).position(ringPoint(i, 5, center: c, r: r))
                     }
                 }
             }
-            .frame(maxWidth: 320).aspectRatio(1, contentMode: .fit)
+            .aspectRatio(1, contentMode: .fit).frame(maxWidth: labels.isEmpty ? 320 : 360)
             .frame(maxWidth: .infinity)
             HStack(spacing: 14) {
-                legendLine(dashed: false, color: accent, text: "外圈箭头 · 生")
-                legendLine(dashed: false, color: Ink.soft, text: "内里星线 · 克")
+                if mode != .ke { legendLine(dashed: false, color: accent, text: "外圈箭头 · 生") }
+                if mode != .sheng { legendLine(dashed: false, color: Ink.soft, text: "内里星线 · 克") }
             }
             .frame(maxWidth: .infinity)
             .accessibilityHidden(true)       // 只是线的颜色对照;关系由下面几行字说
             if let s = sel {
                 VStack(alignment: .leading, spacing: 6) {
-                    ForEach(0..<lit.count, id: \.self) { k in
-                        let label = ["它生", "生它", "它克", "克它"][k], e = lit[k]
+                    ForEach(0..<picked.count, id: \.self) { k in
+                        let label = picked[k].label, e = picked[k].edge
                         HStack(spacing: 10) {
                             Text(label).font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.faint).frame(width: 34, alignment: .leading)
                             edgeText(e)
@@ -408,10 +427,37 @@ private struct ShengkeRing: View {
                 .background(accent.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
                 .onChange(of: s) { _, _ in UIAccessibility.post(notification: .announcement, argument: lit.map(\.text).joined(separator: FW.comma)) }
             } else {
-                let all = MingliTables.allEdges
-                ResultLine(text: "相生" + FW.colon + all.filter { $0.kind == .sheng }.map(\.text).joined(separator: FW.dun) + "。\n相克" + FW.colon
-                           + all.filter { $0.kind == .ke }.map(\.text).joined(separator: FW.dun) + "。\n点一行\u{FF0C}看它生谁、谁生它、它克谁、谁克它。", accent: accent)
+                ResultLine(text: overview, accent: accent)
             }
+        }
+    }
+
+    /// 圈外的一行小字:左右两行贴在圆圈外侧(向外对齐),上下三行沿半径放在圈外。
+    private func label(_ l: String, _ i: Int, c: CGPoint, r: CGFloat) -> some View {
+        let p = ringPoint(i, 5, center: c, r: r)
+        let cosA = cos(-Double.pi / 2 + Double(i) * 2 * .pi / 5)
+        let side = abs(cosA) > 0.8
+        let t = Text(l).font(.system(size: 10.5, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1).fixedSize()
+        return Group {
+            if side {
+                t.frame(width: 120, alignment: cosA > 0 ? .leading : .trailing)
+                    .position(x: p.x + (cosA > 0 ? 1 : -1) * (27 + 60), y: p.y)
+            } else {
+                t.position(ringPoint(i, 5, center: c, r: r + 36))
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    /// 没选时那一句:这张图画了哪几条线,再一句怎么点。
+    private var overview: String {
+        let all = MingliTables.allEdges
+        let sheng: String = "相生" + FW.colon + all.filter { $0.kind == .sheng }.map(\.text).joined(separator: FW.dun) + "。"
+        let ke: String = "相克" + FW.colon + all.filter { $0.kind == .ke }.map(\.text).joined(separator: FW.dun) + "。"
+        switch mode {
+        case .both: return sheng + "\n" + ke + "\n点一行\u{FF0C}看它生谁、谁生它、它克谁、谁克它。"
+        case .sheng: return sheng + "\n点一行\u{FF0C}看它生谁、谁生它。"
+        case .ke: return ke + "\n点一行\u{FF0C}看它克谁、谁克它。"
         }
     }
 
@@ -426,24 +472,26 @@ private struct ShengkeRing: View {
 
     private func node(_ w: String) -> some View {
         let on = sel == w
-        let dim = sel != nil && !on && !MingliTables.shengkeLines(sel!).contains { $0.from == w || $0.to == w }
+        let dim = sel != nil && !on && !lines(sel!).contains { $0.edge.from == w || $0.edge.to == w }
+        let ring = highlight.contains(w)
         return Button { withAnimation(.easeOut(duration: 0.15)) { sel = on ? nil : w } } label: {
             Text(w).font(Fonts.song(21, bold: true)).foregroundStyle(WuxingColor.of(w))
                 .frame(width: 46, height: 46)
                 .background(on ? WuxingColor.of(w).opacity(0.16) : Ink.card, in: Circle())
                 .overlay(Circle().stroke(WuxingColor.of(w).opacity(on ? 0.9 : 0.5), lineWidth: on ? 2 : 1))
+                .overlay(Circle().stroke(accent.opacity(ring ? 0.7 : 0), style: StrokeStyle(lineWidth: 1.4, dash: [3, 3])).padding(-5))
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
         .opacity(dim ? 0.5 : 1)
-        .accessibilityLabel("五行" + FW.comma + w)
+        .accessibilityLabel("五行" + FW.comma + w + (labels[w].map { FW.comma + $0 } ?? ""))
         .accessibilityValue(on ? "已选" : "")
     }
 
     private func draw(_ ctx: GraphicsContext, c: CGPoint, r: CGFloat, lit: Set<MingliTables.Edge>) {
         let nodeR: CGFloat = 27
         let idx = Dictionary(uniqueKeysWithValues: GanzhiRules.wuxing.enumerated().map { ($0.element, $0.offset) })
-        for e in MingliTables.allEdges {
+        for e in MingliTables.allEdges where shown(e) {
             guard let i = idx[e.from], let j = idx[e.to] else { continue }
             let on = lit.contains(e)
             let alpha: Double = lit.isEmpty ? 0.7 : (on ? 1 : 0.2)
@@ -474,7 +522,7 @@ private struct ShengkeRing: View {
     }
 }
 
-private func legendLine(dashed: Bool, color: Color, text: String) -> some View {
+func legendLine(dashed: Bool, color: Color, text: String) -> some View {
     HStack(spacing: 5) {
         Rectangle().fill(color).frame(width: 18, height: 1.6)
         Text(text).font(.system(size: 11)).foregroundStyle(Ink.soft)
