@@ -73,10 +73,33 @@ enum StudyRoute: Hashable, Identifiable {
 
 /// 汇读的种类名与书首页上的排列次序。
 enum StudyKind {
-    static let order = ["person", "topic", "concept", "motif", "line"]
+    static let order = ["person", "topic", "concept", "motif", "line", "poet", "form", "formula"]
     static func label(_ k: String) -> String {
-        ["person": "人物", "topic": "同题", "concept": "概念", "motif": "母题", "line": "一爻"][k] ?? "汇读"
+        ["person": "人物", "topic": "同题", "concept": "概念", "motif": "母题", "line": "一爻", "poet": "作者", "form": "词牌曲牌", "formula": "方"][k] ?? "汇读"
     }
+    /// 机取的目录型汇读(规格 §8.8 W2 / W3):诗人 / 词牌曲牌宫调 / 方。书首页不另列小签(第二目录里已有),表单按首 / 按处排。
+    static let catalog: Set<String> = ["poet", "form", "formula"]
+    /// 一组里条目的量词:诗词曲一首一条,方是「处」。
+    static func unit(_ k: String) -> String { k == "poet" || k == "form" ? "首" : "处" }
+}
+
+/// 中医的方(规格 §8.5、§8.8 W3):方名目录与「方」那一组汇读常驻的一行。
+struct MedNoteLine: View {
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text("\u{26A0}").font(.system(size: 13, weight: .semibold))
+            Text(MedNoteLine.text).font(.system(size: 13, weight: .medium)).lineSpacing(3)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .foregroundStyle(Ink.soft)
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Ink.card, in: RoundedRectangle(cornerRadius: 10))
+        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ink.line, lineWidth: 1))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("注意," + MedNoteLine.text)
+    }
+    static let text = "非医疗建议\u{FF1A}这里只列出处与原文\u{FF0C}不述功效、用法、用量\u{3002}"
 }
 
 /// 一处的叫法与原文摘句(汇读条目、互指预览条共用)。
@@ -124,13 +147,35 @@ extension StudyPack {
     /// 一组汇读的条目,按章、段排(数据里是按「问」的先后写的,读的时候按书的次序走)。
     func orderedItems(_ key: String) -> [SetItem] {
         // 本书各处在前,跨书的(at 带 book)在后、按书聚在一起
-        (sets[key]?.items ?? []).enumerated()
+        // 方(formula):第一条是方的定义段(note「方」),其余是用到它的条文(规格 §8.8 W3)
+        let defFirst = sets[key]?.kind == "formula"
+        return (sets[key]?.items ?? []).enumerated()
             .sorted { a, b in
                 let ba = a.element.at.book ?? "", bb = b.element.at.book ?? ""
                 if ba != bb { return ba.isEmpty || (!bb.isEmpty && ba < bb) }
+                if defFirst {
+                    let da = a.element.note == "方", db = b.element.note == "方"
+                    if da != db { return da }
+                }
                 return (a.element.at.ch, a.element.at.seg ?? -1, a.offset) < (b.element.at.ch, b.element.at.seg ?? -1, b.offset)
             }
             .map(\.element)
+    }
+
+    /// 挂着这一组汇读的第二目录(词牌、诗人、方名……):表单页头的种类名取它的题名。
+    func index(holding set: String) -> Index? {
+        indexes.first { ix in ix.items.contains { ($0.sets ?? []).contains(set) } }
+    }
+    /// 这一组的种类名:人物 / 母题照旧;机取目录型的取挂它那张目录的题名(词牌、曲牌、宫调、词人、诗人),方一律叫「方」。
+    func kindLabel(set key: String) -> String {
+        guard let s = sets[key] else { return "汇读" }
+        if s.kind == "formula" { return "方" }
+        if StudyKind.catalog.contains(s.kind), let ix = index(holding: key) { return ix.title }
+        return StudyKind.label(s.kind)
+    }
+    /// 中医的方:这张目录挂的是方(条目的汇读是 formula)。
+    func isFormulaIndex(_ ix: Index) -> Bool {
+        ix.items.contains { ($0.sets ?? []).contains { sets[$0]?.kind == "formula" } }
     }
 
     /// 一张卡底下要列的汇读:卡自己写了 set 的、汇读的 card 指向它的、故事卡所在的各组(母题、人物)。
@@ -552,14 +597,20 @@ struct StudySetPage: View {
             if let l = acc.last, l.ch == e.element.at.ch, l.book == e.element.at.book { acc[acc.count - 1].rows.append((e.offset, e.element)) }
             else { acc.append((e.element.at.ch, e.element.at.book, [(e.offset, e.element)])) }
         }
+        // 机取目录型(词牌、诗人):一章一首的书(宋词、元曲),章名就是条目附注,不另起章头
+        let catalog = StudyKind.catalog.contains(study.set(key)?.kind ?? "")
+        let headless = catalog && study.set(key)?.kind != "formula" && groups.allSatisfy { $0.rows.count == 1 && $0.book == nil }
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 header(items.count)
                     .padding(.bottom, 10)
                 ForEach(groups, id: \.rows.first?.i) { g in
                     Section {
-                        ForEach(g.rows, id: \.i) { r in row(r.i, r.item, place: g.ch) }
+                        ForEach(g.rows, id: \.i) { r in
+                            if catalog && study.set(key)?.kind != "formula" { poemRow(r.i, r.item, divider: headless && r.i > 0) } else { row(r.i, r.item, place: g.ch) }
+                        }
                     } header: {
+                        if !headless {
                         HStack(spacing: 8) {
                             Text(g.book.map { CrossBook.bookTitle($0) + (CrossBook.place(StudyPack.Loc(ch: g.ch, book: $0)).map { " · " + $0 } ?? "") }
                                  ?? pack.map { StudyPlace.name(book, $0, ch: g.ch) } ?? "第 \(g.ch) \(book.unit)")
@@ -568,6 +619,7 @@ struct StudySetPage: View {
                         }
                         .padding(.top, 18).padding(.bottom, 2)
                         .accessibilityAddTraits(.isHeader)
+                        }
                     }
                 }
             }
@@ -580,10 +632,11 @@ struct StudySetPage: View {
     @ViewBuilder private func header(_ n: Int) -> some View {
         let s = study.set(key)
         let card = s?.card.flatMap { study.card($0) }
+        let kind = s?.kind ?? ""
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
-                Text(StudyKind.label(s?.kind ?? "")).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
-                Text("· 全书 \(n) 处").font(.system(size: 13)).foregroundStyle(Ink.faint)
+                Text(study.kindLabel(set: key)).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                Text("· 全书 \(n) \(StudyKind.unit(kind))").font(.system(size: 13)).foregroundStyle(Ink.faint)
             }
             Text(s?.name ?? key).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                 .accessibilityAddTraits(.isHeader)
@@ -592,6 +645,13 @@ struct StudySetPage: View {
             }
             if let b = card?.brief ?? s?.note {
                 Text(b).font(.system(size: 16, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
+            }
+            // 机取的几种:交代一句是机器从哪取的、按什么排;方另挂常驻的「非医疗建议」
+            if kind == "formula" {
+                Text("第一条是方的定义处\u{FF0C}其余是用到这个方的条文\u{FF0C}按原书次序").font(.system(size: 13)).foregroundStyle(Ink.soft)
+                MedNoteLine()
+            } else if kind == "poet" || kind == "form" {
+                Text("按书中次序一首一条\u{FF1B}名目是从题目里机取的\u{FF0C}只为检索").font(.system(size: 13)).foregroundStyle(Ink.soft)
             }
             if let ck = s?.card, card != nil {
                 Button { openCard(ck) } label: {
@@ -607,6 +667,37 @@ struct StudySetPage: View {
                 .accessibilityLabel("看说明:" + (card?.name ?? ""))
             }
         }
+    }
+
+    /// 诗词曲的一首:题目(条目附注,机取时带的原题)一行,下面是首句。诗题段(唐诗 kind == title)取它下一段作首句。
+    private func poemRow(_ i: Int, _ item: StudyPack.SetItem, divider: Bool) -> some View {
+        let first: String = {
+            guard item.at.book == nil, let c = pack?.chapter(item.at.ch) else { return StudyPlace.text(pack, item.at) }
+            var seg = item.at.seg ?? 0
+            if c.segs[safe: seg]?.kind == "title" { seg += 1 }
+            return c.segs[safe: seg]?.o ?? ""
+        }()
+        let title = item.note ?? pack.map { StudyPlace.name(book, $0, ch: item.at.ch) } ?? ""
+        return Button { jump(i) } label: {
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text("\(i + 1)").font(Fonts.num(12, weight: .medium)).foregroundStyle(Ink.faint).frame(minWidth: 18, alignment: .trailing)
+                    Text(title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text).lineLimit(2).multilineTextAlignment(.leading)
+                }
+                Text(StudyPlace.excerpt(first, k: item.at.k.flatMap { first.contains($0) ? $0 : nil }, accent: accent, size: 16))
+                    .font(Fonts.song(16)).lineSpacing(4).foregroundStyle(Ink.soft).lineLimit(2).multilineTextAlignment(.leading)
+                    .padding(.leading, 26)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 11)
+            .overlay(alignment: .top) { if divider { Rectangle().fill(Ink.line).frame(height: 0.5) } }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("第 \(i + 1) 首," + title + "," + String(first.prefix(40)))
+        .accessibilityHint("跳到这一首")
+        .accessibilityAddTraits(.isButton)
     }
 
     private func row(_ i: Int, _ item: StudyPack.SetItem, place ch: Int) -> some View {
@@ -655,26 +746,55 @@ struct StudyIndexPage: View {
     #endif
 
     private static func isGroup(_ t: String) -> Bool { t.hasPrefix("group:") }
+    /// 条目多于这么多条就出筛选框(词牌 153、方名 113、诗目 320)。
+    private static let searchFrom = 24
+    /// 标签多于这么多个就不排成一溜筛选小签(诗目按 77 位诗人):筛选框连标签名一起筛。
+    private static let chipMax = 16
+    /// 按年代目录(战国策)的凡例:数据里的 note 没说到的补上(规格 §8.8 W7)。
+    static let eraLegend = "只据篇中人物在位推定\u{FF0C}存疑的放宽区间"
+
+    /// 这一条筛不筛得中:题名、附注、标签名(诗人)。
+    private func matches(_ it: StudyPack.IndexItem, _ q: String) -> Bool {
+        q.isEmpty || it.title.contains(q) || (it.note ?? "").contains(q)
+            || (it.tags ?? []).contains { study.set($0)?.name.contains(q) == true }
+    }
 
     var body: some View {
         if let ix = study.index(key) {
             let grouped = ix.items.contains { ($0.tags ?? []).contains(where: Self.isGroup) }
-            let tags = ix.items.flatMap { $0.tags ?? [] }.filter { !grouped || !Self.isGroup($0) }.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
+            let allTags = ix.items.flatMap { $0.tags ?? [] }.filter { !grouped || !Self.isGroup($0) }.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
+            let tags = allTags.count > Self.chipMax ? [] : allTags
+            let searchable = grouped || ix.items.count > Self.searchFrom
             let q = query.trimmingCharacters(in: .whitespaces)
-            let shown = ix.items.filter { (tag == nil || ($0.tags ?? []).contains(tag!)) && (q.isEmpty || $0.title.contains(q)) }
+            let shown = ix.items.filter { (tag == nil || ($0.tags ?? []).contains(tag!)) && matches($0, q) }
+            let med = study.isFormulaIndex(ix)
+            let legend: String? = {
+                if key == "era" { return (ix.note ?? "").contains("推定") ? ix.note : [ix.note, Self.eraLegend].compactMap { $0 }.joined(separator: "\u{3002}") }
+                return ix.note
+            }()
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0, pinnedViews: grouped ? [.sectionHeaders] : []) {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("第二目录 · \(ix.items.count) 条").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                         Text(ix.title).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
-                        if let n = ix.note { Text(n).font(.system(size: 15)).lineSpacing(5).foregroundStyle(Ink.soft) }
+                        // 目录的 note 是凡例(题目里机取、按年代只据人物在位推定):前面标「凡例」
+                        if let n = legend {
+                            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                Text("凡例").font(.system(size: 11.5, weight: .semibold)).foregroundStyle(accent)
+                                    .padding(.horizontal, 6).padding(.vertical, 2)
+                                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(accent.opacity(0.45), lineWidth: 0.75))
+                                Text(n).font(.system(size: 15)).lineSpacing(5).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                            }
+                            .accessibilityElement(children: .combine)
+                        }
+                        if med { MedNoteLine() }
                         HStack(spacing: 8) {
                             if let c = ix.card, study.card(c) != nil { pill("看说明", icon: "info.circle") { openCard(c) } }
                             if let at = ix.at { pill("出处", icon: "arrow.right") { jump(at, nil) } }
                         }
                     }
                     .padding(.bottom, 12)
-                    if grouped { searchField.padding(.bottom, 8) }
+                    if searchable { searchField.padding(.bottom, 8) }
                     if !tags.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 8) {
@@ -684,6 +804,10 @@ struct StudyIndexPage: View {
                             .padding(.vertical, 2)
                         }
                         .padding(.bottom, 6)
+                    }
+                    if !grouped, shown.isEmpty, !q.isEmpty {
+                        Text("没有找到「\(q)」").font(.system(size: 15)).foregroundStyle(Ink.soft)
+                            .frame(maxWidth: .infinity).padding(.vertical, 40)
                     }
                     if grouped {
                         ForEach(sections(shown), id: \.key) { sec in
@@ -716,7 +840,7 @@ struct StudyIndexPage: View {
     private var searchField: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.faint)
-            TextField("按题名筛", text: $query)
+            TextField(placeholder, text: $query)
                 .font(.system(size: 16)).submitLabel(.search).autocorrectionDisabled()
             if !query.isEmpty {
                 Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Ink.faint) }
@@ -783,9 +907,50 @@ struct StudyIndexPage: View {
         return ReaderModel.Trail(name: name, locs: withAt.compactMap(\.element.at), index: pos)
     }
 
+    /// 筛选框的提示:诗目「按题名或诗人筛」、方名 / 词牌「按方名筛」「按词牌筛」,别的「按题名筛」。
+    private var placeholder: String {
+        if allTagsNamed { return "按题名或诗人筛" }
+        if let ix = study.index(key), ix.items.allSatisfy({ ($0.sets ?? []).count == 1 && StudyKind.catalog.contains(study.set($0.sets![0])?.kind ?? "") }) {
+            return "按" + ix.title + "筛"
+        }
+        return "按题名筛"
+    }
+    /// 诗目这类:条目挂着诗人标签(poet: 汇读),筛选框也认诗人名。
+    private var allTagsNamed: Bool {
+        study.index(key)?.items.contains { ($0.tags ?? []).contains { study.set($0)?.kind == "poet" } } == true
+    }
+
     @ViewBuilder private func row(_ it: StudyPack.IndexItem, trail: ReaderModel.Trail?) -> some View {
         let sets = (it.sets ?? []).filter { study.set($0) != nil }
         let card = it.card.flatMap { study.card($0) != nil ? $0 : nil }
+        // 词牌 / 诗人 / 方名(机取目录型,一条挂一组):一行——名字、「N 首 / N 处」、›,点了进那一组(方的定义处是那一组的第一条)
+        if sets.count == 1, card == nil, let s = study.set(sets[0]), StudyKind.catalog.contains(s.kind) {
+            catalogRow(it, setKey: sets[0])
+        } else {
+            plainRow(it, sets: sets, card: card, trail: trail)
+        }
+    }
+
+    private func catalogRow(_ it: StudyPack.IndexItem, setKey: String) -> some View {
+        Button { openSet(setKey) } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text(it.title).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
+                Spacer(minLength: 8)
+                if let n = it.note { Text(n).font(.system(size: 13)).foregroundStyle(Ink.soft) }
+                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint)
+            }
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(it.title + (it.note.map { "," + $0 } ?? ""))
+        .accessibilityHint("看这一组")
+        .accessibilityAddTraits(.isButton)
+    }
+
+    @ViewBuilder private func plainRow(_ it: StudyPack.IndexItem, sets: [String], card: String?, trail: ReaderModel.Trail?) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 10) {
                 let head = VStack(alignment: .leading, spacing: 4) {
@@ -908,13 +1073,17 @@ struct StudySetsEntry: View {
     var body: some View {
         if let s = StudyStore.pack(book.id), !(s.sets.isEmpty && s.indexes.isEmpty) {
             let accent = book.theme.accentColor
-            let kinds = Set(s.sets.values.map(\.kind)).sorted { (StudyKind.order.firstIndex(of: $0) ?? 99, $0) < (StudyKind.order.firstIndex(of: $1) ?? 99, $1) }
+            // 词牌 / 诗人 / 方这几种机取的汇读,第二目录里一条一组都列着了,这里不再排一堆小签
+            let listed = Set(s.indexes.flatMap { $0.items.flatMap { ($0.sets ?? []) + ($0.tags ?? []) } })
+            let kinds = Set(s.sets.filter { !(StudyKind.catalog.contains($0.value.kind) && listed.contains($0.key)) }.values.map(\.kind))
+                .sorted { (StudyKind.order.firstIndex(of: $0) ?? 99, $0) < (StudyKind.order.firstIndex(of: $1) ?? 99, $1) }
+            let onlyIndexes = kinds.isEmpty && !s.indexes.isEmpty
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
-                    Image(systemName: "square.stack.3d.up").font(.system(size: 16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                    Image(systemName: onlyIndexes ? "list.bullet.rectangle" : "square.stack.3d.up").font(.system(size: 16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("汇读").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                        Text("把散在全书的话按人、按题拢到一起看").font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                        Text(onlyIndexes ? "第二目录" : "汇读").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                        Text(onlyIndexes ? "原书次序之外的几种查法" : "把散在全书的话按人、按题拢到一起看").font(.system(size: 12.5)).foregroundStyle(Ink.soft)
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -937,7 +1106,7 @@ struct StudySetsEntry: View {
                     .accessibilityLabel("\(ix.title),\(ix.items.count) 条")
                 }
                 ForEach(kinds, id: \.self) { kind in
-                    let all = ordered(s, kind)
+                    let all = ordered(s, kind).filter { !(StudyKind.catalog.contains(kind) && listed.contains($0.key)) }
                     let open1 = expanded.contains(kind) || all.count <= Self.fold + 2
                     VStack(alignment: .leading, spacing: 8) {
                         Text(StudyKind.label(kind)).font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)

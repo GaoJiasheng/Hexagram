@@ -232,6 +232,23 @@ struct PillarChartPage: View {
         .accessibilityHidden(true)
     }
 
+    /// 「在十神表里看」:拆成单独一个函数——写在 explainPanel 的 ChipFlow 里,Release 编译会报「表达式类型推断超时」。
+    private func tableButton(day: String, other: String?, openTable: @escaping (String, String?) -> Void) -> some View {
+        let tail: String = other.map { (o: String) -> String in FW.comma + o } ?? ""
+        let label: String = "在十神表里看" + FW.colon + "日主" + day + tail
+        return Button { openTable(day, other) } label: {
+            HStack(spacing: 4) {
+                Text("在十神表里看").font(.system(size: 13.5, weight: .semibold))
+                Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
+            }
+            .foregroundStyle(accent)
+            .padding(.horizontal, 11).padding(.vertical, 6)
+            .background(accent.opacity(0.1), in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+    }
+
     private func explainPanel(_ pc: PillarCase, _ c: PillarCell, _ x: PillarCase.Explain) -> some View {
         let links = conceptLinks(x.terms)
         return VStack(alignment: .leading, spacing: 8) {
@@ -249,17 +266,7 @@ struct PillarChartPage: View {
             if !links.isEmpty || (table != nil && openTable != nil) {
                 ChipFlow(spacing: 8) {
                     if let (day, other) = table, let openTable {
-                        Button { openTable(day, other) } label: {
-                            HStack(spacing: 4) {
-                                Text("在十神表里看").font(.system(size: 13.5, weight: .semibold))
-                                Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
-                            }
-                            .foregroundStyle(accent)
-                            .padding(.horizontal, 11).padding(.vertical, 6)
-                            .background(accent.opacity(0.1), in: Capsule())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("在十神表里看" + FW.colon + "日主" + day + (other.map { FW.comma + $0 } ?? ""))
+                        tableButton(day: day, other: other, openTable: openTable)
                     }
                     ForEach(links, id: \.0) { id, name in
                         Button { open(id) } label: {

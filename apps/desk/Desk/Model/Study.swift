@@ -290,11 +290,16 @@ struct StudyPack: Decodable {
 
     // —— F 说话人 ——
     /// kind == "book":说话人是一部书(引《诗》《书》,规格 §5.1「小扩展」F):另一种淡色、不进「只看一个人」,点了走同一处的跨书互指。
+    /// kind == "role":设辞 / 泛称(「执无鬼者」「或曰」「问者」,规格 §8.1b):开口标记照旧着色,但同 book 一样
+    /// 不进「这是谁说的」「这是对谁说的」的题与干扰项、不出「只看一个人」。
     struct Speaker: Decodable, Hashable {
         var name: String; var short: String?; var set: String?; var card: String?
         var kind: String? = nil
         var book: String? = nil
         var isBook: Bool { kind == "book" }
+        var isRole: Bool { kind == "role" }
+        /// 是一个具体的人(不是引书、不是设辞):只有这样的才进自测与「只看一个人」。
+        var isPerson: Bool { !isBook && !isRole }
     }
 
     // —— G 背与测 ——
@@ -873,7 +878,7 @@ struct PathPlan: Equatable {
 extension StudyPack {
     /// 「只看一个人」的动态路径:键 `speaker:<who>`。
     func speakerPath(_ who: String) -> ReadPath? {
-        guard let sp = speakers[who], !sp.isBook else { return nil }      // 引书不进「只看一个人」
+        guard let sp = speakers[who], sp.isPerson else { return nil }      // 引书、设辞不进「只看一个人」
         return ReadPath(key: "speaker:" + who, title: "只看" + sp.name, note: nil, rule: nil, layer: nil, speaker: who, set: nil, items: nil)
     }
     /// 按键取读法:数据里的 paths,或 `speaker:<who>`。
@@ -888,7 +893,7 @@ extension StudyPack {
             for s in m.says { says[s.who, default: 0] += 1 }
             for w in Set(m.says.map(\.who)) { segs[w, default: 0] += 1 }
         } }
-        return says.compactMap { k, n in speakers[k].flatMap { $0.isBook ? nil : (k, $0, n, segs[k] ?? 0) } }
+        return says.compactMap { k, n in speakers[k].flatMap { $0.isPerson ? (k, $0, n, segs[k] ?? 0) : nil } }
             .sorted { ($1.says, $0.key) < ($0.says, $1.key) }
     }
 

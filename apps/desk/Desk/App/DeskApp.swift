@@ -159,7 +159,9 @@ private struct Root: View {
             if env("DESK_PACKS_ALL", "") == "1" { print("[mem] 整本读进 \(Library.shared.debugHoldAllPacks()) 本"); Stats.shared.recompute() }
             guard !demo.isEmpty else { return }
             await Library.shared.refresh()
-            for id in ["daodejing", "lunyu", env("DESK_BOOK", "daodejing")] { if let b = Library.shared.book(id) { await Library.shared.add(b) } }
+            // DESK_ADD=yijing,shijing:另把这几本也添上(跨书互指「去那里」要那本书在本机)
+            let extra = env("DESK_ADD", "").split(separator: ",").map(String.init)
+            for id in ["daodejing", "lunyu", env("DESK_BOOK", "daodejing")] + extra { if let b = Library.shared.book(id) { await Library.shared.add(b) } }
             if env("DESK_HL", "") == "1" {
                 if let b = Library.shared.book(env("DESK_BOOK", "daodejing")) { await BaihuaStore.shared.ensure(b) }
                 seedHighlights()

@@ -1329,8 +1329,14 @@ final class ChapterLayout {
                     while j + 1 < ch.segs.count, !vis.contains(j + 1) { j += 1 }
                     let fs = NSMutableParagraphStyle()
                     fs.paragraphSpacing = gap
-                    let l = NSMutableAttributedString(string: "…… 略 \(j - i + 1) 段\n", attributes: [
-                        .font: UIFont.systemFont(ofSize: small, weight: .semibold), .foregroundColor: style.accent, .kern: 2, .paragraphStyle: fs, .deskSeg: -1])
+                    // 略去的几段都标了层(滴天髓「只读原文」略去原注、任氏曰):收成一道细的一行,写出略的是哪几层(规格 §8.8 W6)
+                    let names: [String] = marks.isEmpty ? [] : (i...j).compactMap { k in study?.layerKey(ch: ch.no, seg: k).flatMap { study?.layers[$0]?.name } }
+                        .filter { !$0.isEmpty }.reduce(into: []) { if !$0.contains($1) { $0.append($1) } }
+                    let thin = !names.isEmpty && names.count <= 3
+                    let text = thin ? "┄┄ 略 " + names.joined(separator: " · ") + " \(j - i + 1) 段 ┄┄\n" : "…… 略 \(j - i + 1) 段\n"
+                    let l = NSMutableAttributedString(string: text, attributes: [
+                        .font: UIFont.systemFont(ofSize: thin ? small * 0.92 : small, weight: thin ? .regular : .semibold),
+                        .foregroundColor: thin ? style.soft : style.accent, .kern: thin ? 1 : 2, .paragraphStyle: fs, .deskSeg: -1])
                     l.addAttribute(.deskCard, value: StudyEntry.fold(ch: ch.no, from: i, to: j).raw, range: NSRange(location: 0, length: l.length - 1))
                     out.append(l)
                 }
@@ -1483,6 +1489,10 @@ final class ChapterLayout {
                 .foregroundColor: isTitle ? style.accent : lstyle == .quiet ? style.soft : style.text, .paragraphStyle: os, .kern: isTitle ? 2 : 0.6, .deskSeg: i])
             let lead = (tag as NSString).length
             para.addAttribute(.deskLayer, value: "o", range: NSRange(location: lead, length: (shown as NSString).length))
+            // 段首就是层名(滴天髓「原注：」「任氏曰：」):这几个字染主题色,原注 / 任氏曰一眼分得开(只改颜色,不改字、不改字体)
+            if let n = layer?.name, n.count >= 2, s.o.hasPrefix(n), let nx = s.o.dropFirst(n.count).first, nx == "\u{FF1A}" || nx == ":" {
+                para.addAttribute(.foregroundColor, value: style.accent, range: NSRange(location: lead, length: (n as NSString).length + 1))
+            }
             // 叠章(规格 §5.1 L,诗经):重章的诗,诗题右边一枚细线「叠」字小章,点了出叠章对照。不进正文层(划线、偏移不受影响);
             // 只有读法包里有 stanzas 且这首 repeat 的诗才加,别的书、别的诗一个字节不变
             if isTitle, study?.poem(ch: ch.no, titleSeg: i)?.repeat == true {

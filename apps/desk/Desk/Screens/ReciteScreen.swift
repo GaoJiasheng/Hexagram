@@ -129,17 +129,39 @@ enum ReciteDeck {
     /// 句末标点后面紧跟的收引号、收括号归上一句。
     static let closers: Set<Character> = ["\u{300D}", "\u{300F}", "\u{201D}", "\u{2019}", "\u{FF09}", ")", "\u{3011}"]
 
+    /// 切句。另认两种没有逗号的行文(规格 §8.8 之后的补丁):
+    /// ① 空白隔开的韵文句(信心铭「至道无难  唯嫌拣择」、坛经偈「佛法在世间 不离世间觉」):一段空白算一处停顿,空白随上一句;
+    /// ② 全条没有逗号、拿顿号当逗号的(菜根谭后集「谭山林之乐者、未必真得山林之趣。」):有句末标点时,顿号算一处停顿。
+    ///    有逗号的照旧不断顿号(「居善地、心善渊」一类连举照一句背)。
     static func clauses(_ s: String) -> [String] {
+        let dun = dunAsComma(s)
         var out: [String] = []
         var cur = ""
         var cut = false
         for ch in s {
-            if cut && !closers.contains(ch) { if !cur.isEmpty { out.append(cur) }; cur = ""; cut = false }
+            if cut && !closers.contains(ch) && !ch.isWhitespace { if !cur.isEmpty { out.append(cur) }; cur = ""; cut = false }
             cur.append(ch)
-            if stops.contains(ch) { cut = true }
+            if stops.contains(ch) || (dun && ch == "\u{3001}") || (ch.isWhitespace && cur.contains { !$0.isWhitespace }) { cut = true }
         }
         if !cur.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { out.append(cur) }
         return out
+    }
+    /// 顿号当逗号用:全条没有逗号,有顿号,也有句末标点(。？！；),且每个顿号两边的一截都不短于四个字
+    /// (「先明四轻、二重、一信」「伏久者、飞必高」这类连举不算)。
+    static func dunAsComma(_ s: String) -> Bool {
+        guard !s.contains("\u{FF0C}"), !s.contains(","), s.contains("\u{3001}"),
+              s.contains(where: { $0 == "\u{3002}" || $0 == "\u{FF1F}" || $0 == "\u{FF01}" || $0 == "\u{FF1B}" }) else { return false }
+        // 按一切标点切成截,记下每截后面是不是顿号
+        var pieces: [(n: Int, dun: Bool)] = []
+        var n = 0
+        for c in s {
+            if isMark(c) { if n > 0 || c == "\u{3001}" { pieces.append((n, c == "\u{3001}")) }; n = 0 } else { n += 1 }
+        }
+        if n > 0 { pieces.append((n, false)) }
+        for (i, p) in pieces.enumerated() where p.dun {
+            guard p.n >= 4, i + 1 < pieces.count, pieces[i + 1].n >= 4 else { return false }
+        }
+        return true
     }
 
     /// 标点、空白、符号:遮的时候照常显示,只遮字。

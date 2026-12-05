@@ -163,7 +163,8 @@ enum QuizMaker {
     // MARK: 接下句
 
     /// 一条切成上句与下文:按句读切(同背诵)。上句到第一个句号 / 分号 / 问号 / 叹号为止(「山上有泽，咸；」|「君子以虚受人。」);
-    /// 这样的停顿不在中间的,上句只取第一句(「天行健，」|「君子以自强不息。」)。冒号收尾的引子(「象曰：」)并进上句。只有一句的切不开,返回 nil。
+    /// 这样的停顿不在中间的,前后两半对仗(句数成双、逐句字数一样)的从中间切,否则上句只取第一句(「天行健，」|「君子以自强不息。」)。
+    /// 冒号收尾的引子(「象曰：」)并进上句。只有一句的切不开,返回 nil。
     static let majorStops: Set<Character> = ["\u{3002}", "\u{FF1B}", "\u{FF1F}", "\u{FF01}", ".", ";", "?", "!"]
     static func splitLine(_ s: String) -> (upper: String, lower: String)? {
         let cl = ReciteDeck.clauses(s.trimmingCharacters(in: .whitespacesAndNewlines))
@@ -171,6 +172,16 @@ enum QuizMaker {
         var u = 0
         while u < cl.count - 1, let e = end(cl[u]), e == "\u{FF1A}" || e == ":" { u += 1 }
         if let m = cl.indices.first(where: { $0 >= u && end(cl[$0]).map(majorStops.contains) == true }), m < cl.count - 1 { u = m }
+        else {
+            // 中间没有句末停顿、句数成双且前后两半逐句字数一样的(信心铭四句一条「至道无难 唯嫌拣择 但莫憎爱 洞然明白」、
+            // 菜根谭「听静夜之钟声、唤醒梦中之梦、观澄潭之月影、窥见身外之身。」):对仗的两半,从中间切
+            let body = Array(cl[u...])
+            let n = body.count
+            if n >= 4, n % 2 == 0 {
+                let len = body.map { $0.filter { !ReciteDeck.isMark($0) }.count }
+                if Array(len[..<(n / 2)]) == Array(len[(n / 2)...]) { u += n / 2 - 1 }
+            }
+        }
         guard u + 1 < cl.count else { return nil }
         let lower = cl[(u + 1)...].joined().trimmingCharacters(in: .whitespacesAndNewlines)
         guard !lower.isEmpty else { return nil }
@@ -272,7 +283,7 @@ enum QuizMaker {
         for ch in chs {
             guard let c = pack.chapter(ch) else { continue }
             for (seg, m) in study.marks(ch: ch).sorted(by: { $0.key < $1.key }) {
-                let says = m.says.filter { study.speaker($0.who)?.isBook != true }     // 引书(诗云、书曰)不算开口的人
+                let says = m.says.filter { study.speaker($0.who)?.isPerson ?? true }     // 引书(诗云、书曰)、设辞(或曰、执无鬼者)不算开口的人
                 let ws = Set(says.map(\.who))
                 guard ws.count == 1, let who = ws.first, let sp = study.speaker(who), let o = c.segs[safe: seg]?.o else { continue }
                 let aliases = sp.set.flatMap { study.set($0)?.aliases } ?? []
@@ -388,7 +399,7 @@ extension QuizMaker {
     /// 孔子与引书不作干扰项。题源一条站不住(落点不在、k 不是原文子串、问者不在 speakers 里)就跳过。
     fileprivate static func whom(_ q: StudyPack.Quiz, study: StudyPack, pack: BookPack, unit: String, rng: inout QuizRNG) -> Bank {
         let refs = q.items ?? []
-        let askerName: (String?) -> String? = { w in w.flatMap { study.speaker($0) }.flatMap { $0.isBook ? nil : $0.name } }
+        let askerName: (String?) -> String? = { w in w.flatMap { study.speaker($0) }.flatMap { $0.isPerson ? $0.name : nil } }
         let askers = refs.compactMap { askerName($0.who) }.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
         var items: [QuizItem] = []
         var seen = Set<String>()
