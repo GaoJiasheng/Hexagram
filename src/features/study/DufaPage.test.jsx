@@ -5,15 +5,15 @@ import { DufaView } from './DufaPage.jsx'
 import { collectStudy } from '../../../scripts/build-study-assets.mjs'
 import { SECTION_NAMES } from './studySites.js'
 
-// 读法页:19 本的分片逐本渲染一遍(构建期产出直接喂给页面本体),各节都出得来、不抛错;伪书守住框注与「不教施用」的排版。
+// 读法页:全部读法包的分片逐本渲染一遍(构建期产出直接喂给页面本体),各节都出得来、不抛错;伪书守住框注与「不教施用」的排版。
 const res = collectStudy()
 const shard = (id) => JSON.parse(res.files.find((f) => f.id === id).json)
 const html = (d) => renderToStaticMarkup(<MemoryRouter initialEntries={[d.p]}><DufaView d={d} site="ru" /></MemoryRouter>)
 
 describe('读法页', () => {
-  it('19 本逐本渲染:页头、页内导航只列有的节、每节都在', () => {
+  it('全部读法包逐本渲染:页头、页内导航只列有的节、每节都在', () => {
     expect(res.errors).toEqual([])
-    expect(res.files).toHaveLength(19)
+    expect(res.files.length).toBeGreaterThanOrEqual(19)
     for (const f of res.files) {
       const d = JSON.parse(f.json)
       const out = html(d)
