@@ -93,10 +93,10 @@ struct StudyProsodyPage: View {
         var ls: [String] = []
         if tones {
             ls.append("○ 平 · ● 仄 · ◐ 韵书平仄两收 · ◌ 韵书未收。")
-            if marks.contains(.ru) { ls.append("下注「入」的是入声字:韵书作仄,今普通话已派入四声,读来或是平声。") }
+            if marks.contains(.ru) { ls.append("下注「入」的是入声字\u{FF1A}韵书作仄\u{FF0C}今普通话已派入四声\u{FF0C}读来或是平声。") }
         }
-        ls.append("句末韵部同色为同部(本首之内);只出现一次、不与别句同部的不着色。")
-        ls.append("依韵书所记,不判合律与否。")
+        ls.append("句末韵部同色为同部\u{FF08}本首之内\u{FF09}\u{FF1B}只出现一次、不与别句同部的不着色。")
+        ls.append("依韵书所记\u{FF0C}不判合律与否。")
         return VStack(alignment: .leading, spacing: 5) {
             ForEach(ls, id: \.self) { Text($0).font(.system(size: 13)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
         }

@@ -298,7 +298,8 @@ struct TOCSheet: View {
                 Text(c.kind == "text" ? "" : Numerals.chinese(c.no))
                     .font(Fonts.num(13, weight: current ? .bold : .medium))
                     .foregroundStyle(current ? accent : Ink.faint)
-                    .frame(width: 42, alignment: .leading)
+                    .lineLimit(1)
+                    .frame(width: max(42, DeskbookChapterRow.numW(book.chapters)), alignment: .leading)      // 「四百一十四」不折行
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(Fonts.song(17, bold: current)).foregroundStyle(Ink.text).lineLimit(1)
                     if current { Text("正在读").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }

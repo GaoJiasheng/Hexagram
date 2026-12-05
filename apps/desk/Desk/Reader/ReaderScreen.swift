@@ -177,7 +177,15 @@ struct ReaderScreen: View {
             // 注的词是组包里的一个概念(名字或别称):走表单栈,顶上多一条「概念 · 伤官 ›」,点了进概念卡、能退回这条注(规格 §6.3);
             // 这一处是组包里某条典故的用处(同书同章同段、k 相合):同样走表单栈,顶上一条「典故 · 尾生抱柱 ›」(规格 §6.7)
             if noteHasBase(n, at) { studyBrowser(.note(n, at)) }
-            else { NoteSheet(note: n, accent: theme.accentColor) }     // 表单高度按内容定(此前写死 200 / 380,短注下面空一大块)
+            else {
+                // 注的词同时是一条互指的一头(系辞下「盖取诸离」:注与互指落在同几个字上,轻点先出注,互指点不到):
+                // 注底下给一行「所解 · 离」,点了收起注、出互指预览条
+                let xt = noteXrefs(n, at)
+                NoteSheet(note: n, accent: theme.accentColor, xref: xt.isEmpty ? nil : xrefLine(xt)) {
+                    sheet = nil
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { withAnimation(.spring(duration: 0.3)) { peek = XrefPeek(tokens: xt) } }
+                }
+            }     // 表单高度按内容定(此前写死 200 / 380,短注下面空一大块)
         case .card(let c):
             studyBrowser(.card(c))
         case .paths:
@@ -236,6 +244,29 @@ struct ReaderScreen: View {
             return
         }
         model.follow(loc.local, trail: trail)
+    }
+
+    /// 与这条注落在同几个字上的互指(读法包 xrefs 的出发处 / 被指处、backrefs),记号同排版里的 .deskXref。
+    private func noteXrefs(_ n: Note, _ at: StudyPack.Loc?) -> [String] {
+        guard let at, let seg = at.seg, let study = StudyStore.pack(model.book.id) else { return [] }
+        let hit: (StudyPack.Loc) -> Bool = { l in
+            guard l.book == nil || l.book == model.book.id, l.ch == at.ch, l.seg == seg, let k = l.k, !k.isEmpty else { return false }
+            return k.contains(n.k) || n.k.contains(k)
+        }
+        var out: [String] = []
+        for (i, x) in study.xrefs.enumerated() {
+            if hit(x.from) { out.append("f\(i)") }
+            if hit(x.to) { out.append("t\(i)") }
+        }
+        for (i, b) in study.backrefs.enumerated() where hit(b.at) { out.append("b\(i)") }
+        return out
+    }
+
+    /// 注底下那一行的字:「所解 · 离为火」(几条的只说第一条,另注「等 N 处」)。
+    private func xrefLine(_ toks: [String]) -> String {
+        guard let study = StudyStore.pack(model.book.id), let p = toks.first.flatMap(XrefRef.init)?.peer(study) else { return "互指" }
+        let place = p.other.isForeign(to: model.book.id) ? CrossBook.line(p.other) : StudyPlace.name(model.book, model.pack, ch: p.other.ch)
+        return XrefRef.kindLabel(p.kind, reverse: p.reverse) + " · " + place + (toks.count > 1 ? " 等 \(toks.count) 处" : "")
     }
 
     /// 这条注要不要走表单栈:注的词是组包里的概念,或这一处是组包里某条典故的用处。没有组包、组包里两样都没有的书照旧出注释气泡。
@@ -948,11 +979,33 @@ extension Note: Identifiable { var id: String { k + d } }
 struct NoteSheet: View {
     let note: Note
     let accent: Color
+    /// 这几个字另有互指时底下那一行的字(nil 不出)与点了做什么。
+    var xref: String? = nil
+    var openXref: () -> Void = {}
     @State private var measured: CGFloat = 0
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 NoteContent(note: note, accent: accent)
+                if let xref {
+                    Button(action: openXref) {
+                        HStack(spacing: 8) {
+                            Text("互指").font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                            Text(xref).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(accent)
+                        }
+                        .padding(.horizontal, 14).padding(.vertical, 11).frame(minHeight: 44)
+                        .background(accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
+                        .contentShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 4)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("互指\u{FF0C}" + xref)
+                    .accessibilityHint("收起注\u{FF0C}看另一处的原文")
+                    .accessibilityAddTraits(.isButton)
+                }
             }
             .frame(maxWidth: 640, alignment: .leading)
             .padding(24)

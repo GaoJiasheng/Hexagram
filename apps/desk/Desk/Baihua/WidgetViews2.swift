@@ -463,6 +463,7 @@ struct GejuBoard: View {
                 step("三", month + "里藏着谁", aside: "点一下 = 它透到了年、月、时干上") {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(spacing: 6) { ForEach(r.cang, id: \.gan) { c in cangButton(c, isMain: c == r.main) } }
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         Text(BHAttr.text(reasonLine(r), accent: accent, boldColor: Ink.text)).font(.system(size: 14.5)).lineSpacing(4).foregroundStyle(Ink.text)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -497,7 +498,7 @@ struct GejuBoard: View {
                 Text(c.shishen).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.text)
                 Text(c.tou ? "已透" : "未透").font(.system(size: 10.5, weight: c.tou ? .bold : .regular)).foregroundStyle(c.tou ? accent : Ink.faint)
             }
-            .frame(maxWidth: .infinity, minHeight: 88)
+            .frame(maxWidth: 160, minHeight: 88)      // 宽屏上只一个藏干(子午卯酉)时不铺满整行
             .background(c.tou ? accent.opacity(0.14) : Ink.paper.opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(isMain ? accent.opacity(0.7) : Ink.line, lineWidth: isMain ? 1.5 : 0.5))
             .contentShape(Rectangle())
@@ -565,7 +566,7 @@ struct GejuBoard: View {
             ForEach(r.notes, id: \.self) { k in
                 if let n = MingliGeju.notes[k] {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(n.say).font(.system(size: 14)).lineSpacing(4).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                        Text(FW.zh(n.say)).font(.system(size: 14)).lineSpacing(4).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                         Text("「" + n.quote + "」" + chapterTitle(n.ch)).font(Fonts.song(13.5)).lineSpacing(3).foregroundStyle(Ink.soft)
                             .fixedSize(horizontal: false, vertical: true)
                     }

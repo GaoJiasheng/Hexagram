@@ -1182,7 +1182,8 @@ final class ChapterLayout {
                 ps.lineSpacing = style.fontSize * 0.5
                 let size = max(14, style.fontSize * 0.62)
                 let font = UIFont.systemFont(ofSize: size, weight: .medium)
-                let p = NSMutableAttributedString(string: "这一章要用到\u{2003}", attributes: [
+                // 「这一章要用到」几个字之间也不断行(U+2060):小签多、头一个签排不进第一行时,整句挪不动,只把签折到下一行,不把「到」字甩下去
+                let p = NSMutableAttributedString(string: "这一章要用到".map(String.init).joined(separator: "\u{2060}") + "\u{2003}", attributes: [
                     .font: UIFont.systemFont(ofSize: max(13, style.fontSize * 0.56), weight: .semibold), .foregroundColor: style.soft, .kern: 1])
                 for (i, (id, name)) in named.enumerated() {
                     if i > 0 { p.append(NSAttributedString(string: "\u{2004}", attributes: [.font: font])) }
@@ -1776,7 +1777,7 @@ extension ChapterLayout {
             }
         }
         out.append(NSAttributedString(string: "\u{2028}", attributes: plain))
-        let tail = (cfg.tones ? "入声字亦画实心 · " : "") + "句末同色为同部 · 依韵书所记,不判合律与否"
+        let tail = (cfg.tones ? "入声字亦画实心 · " : "") + "句末同色为同部 · 依韵书所记\u{FF0C}不判合律与否"
         out.append(NSAttributedString(string: tail + "\n", attributes: [.font: UIFont.systemFont(ofSize: size * 0.82), .foregroundColor: style.faint]))
         let ps = NSMutableParagraphStyle()
         ps.alignment = center ? .center : .natural

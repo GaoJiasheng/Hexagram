@@ -95,10 +95,10 @@ struct BHWidgetBlock: View {
         case .shishen: return "十神不是某个字自带的属性——换一个日主\u{FF0C}十个名字全部重排。"
         case .dizhi: return "冲是正对面\u{FF0C}三合是等边三角\u{FF0C}六合是一组平行线——关系全写在位置里。"
         case .jiazi: return "十与十二各走一格\u{FF0C}要走六十步才同时回到起点——所以是六十甲子。"
-        case .qizhu: return "口诀背后只是一个取余\u{FF1A}十个年干\u{FF0C}只有五种起法。"
+        case .qizhu: return "口诀背后只是一个取余\u{FF1A}十个天干\u{FF0C}只有五种起法。"
         case .jieqi: return "年从立春换\u{FF0C}月从「节」换——八字用的是太阳走到哪\u{FF0C}不是月亮圆几回。"
         case .matrix: return w.str("foot") ?? "横是一类\u{FF0C}竖是另一类——交叉处才是答案。"
-        case .geju: return "到格名为止。地支三合会局也会让用神变化(《论用神变化》「丁生亥月\u{FF0C}本为正官\u{FF0C}支全卯未\u{FF0C}则化为印」)\u{FF0C}格局的成败、救应、高低更要看整个八字——原书用了四十章去讲\u{FF0C}请去读书。"
+        case .geju: return "到格名为止。地支三合会局也会让用神变化\u{FF08}《论用神变化》「丁生亥月\u{FF0C}本为正官\u{FF0C}支全卯未\u{FF0C}则化为印」\u{FF09}\u{FF0C}格局的成败、救应、高低更要看整个八字——原书用了四十章去讲\u{FF0C}请去读书。"
         }
     }
 }
@@ -259,9 +259,10 @@ private struct SizhuBoard: View {
                 Text(cg.char).font(Fonts.song(16, bold: true)).foregroundStyle(WuxingColor.of(cg.wuxing))
                 Text(cg.shishen).font(.system(size: 10.5)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.75)
             }
-            .frame(maxWidth: .infinity, minHeight: 44)
+            .frame(maxWidth: 88, minHeight: 44)      // 宽屏上一栏很宽:选中框只罩住这个字,不铺满整栏
             .background(on ? accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 8))
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(on ? accent.opacity(0.6) : .clear, lineWidth: 1.2))
+            .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -361,19 +362,19 @@ private struct DizhiBoard: View {
             GeometryReader { g in
                 let side = min(g.size.width, g.size.height)
                 let c = CGPoint(x: g.size.width / 2, y: g.size.height / 2)
-                let r = side / 2 - 48
+                let r = side / 2 - 56
                 ZStack {
                     Canvas { ctx, _ in draw(ctx, c: c, r: r) }.accessibilityHidden(true)
                     ForEach(Array(GanzhiRules.zhi.enumerated()), id: \.offset) { i, z in
                         Text(Self.monthName[i]).font(.system(size: 9.5)).foregroundStyle(Ink.faint).fixedSize()
-                            .position(pos(i, c, r + 34)).accessibilityHidden(true)
+                            .position(pos(i, c, r + 44)).accessibilityHidden(true)      // 圈外 44:让开自刑的点线圈(半径 29)与图注点到的虚线圈
                         node(z).position(pos(i, c, r))
                     }
                 }
             }
             .aspectRatio(1, contentMode: .fit).frame(maxWidth: 380)
             .frame(maxWidth: .infinity)
-            Text("子在下(北)、卯在左(东)、午在上(南)、酉在右(西)\u{FF1B}圈外小字是各支所建之月。")
+            Text("子在下\u{FF08}北\u{FF09}、卯在左\u{FF08}东\u{FF09}、午在上\u{FF08}南\u{FF09}、酉在右\u{FF08}西\u{FF09}\u{FF1B}圈外小字是各支所建之月。")
                 .font(.system(size: 11.5)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
             let d = detail
             WidgetDetail(head: d?.head, text: d?.body, hint: "点一个地支\u{FF0C}看它的藏干与它牵动的合冲刑害。", accent: accent)
@@ -491,7 +492,8 @@ private struct DizhiBoard: View {
         return Button { withAnimation(.easeOut(duration: 0.15)) { sel = isSel ? nil : z } } label: {
             Text(z).font(Fonts.song(19, bold: true)).foregroundStyle(WuxingColor.of(wx))
                 .frame(width: 44, height: 44)
-                .background(isSel ? accent.opacity(0.18) : Ink.card, in: Circle())
+                .background(isSel ? accent.opacity(0.18) : .clear, in: Circle())
+                .background(Ink.card, in: Circle())      // 底下垫实色:连线画到圆心,选中的半透明底色不能让线透出来
                 .overlay(Circle().stroke(isSel ? accent.opacity(0.85) : Ink.line, lineWidth: isSel ? 2 : 1))
                 .overlay(Circle().stroke(accent.opacity(foc ? 0.75 : 0), style: StrokeStyle(lineWidth: 1.4, dash: [3, 3])).padding(-4))
                 .contentShape(Circle())
@@ -535,6 +537,7 @@ private struct JiaziBoard: View {
     @State private var playing = false
     @State private var pick: (g: Int, z: Int)? = nil
     @Environment(\.accessibilityReduceMotion) private var reduce
+    @Environment(\.colorScheme) private var scheme
 
     private static let cell: CGFloat = 44
     private static let gap: CGFloat = 3
@@ -585,7 +588,7 @@ private struct JiaziBoard: View {
             }
             player
             let d = detail
-            WidgetDetail(head: d?.head, text: d?.body, hint: "点任意一格\u{FF0C}看它是第几位、为什么(不)存在。", accent: accent)
+            WidgetDetail(head: d?.head, text: d?.body, hint: "点任意一格\u{FF0C}看它是第几位、为什么\u{FF08}不\u{FF09}存在。", accent: accent)
         }
         .task(id: playing) {
             guard playing else { return }
@@ -605,18 +608,20 @@ private struct JiaziBoard: View {
         let cur = i != nil && i == step
         let trail = i.map { step >= 0 && $0 < step } ?? false
         let hl = i != nil && highlight.contains(gz)
-        let fill: Color = cur ? accent.opacity(0.32) : hl ? accent.opacity(0.16) : trail ? accent.opacity(0.07) : (i == nil ? .clear : Ink.paper.opacity(0.7))
+        // 深色底上主题色淡得多:当前、图注点到的、走过的三档各提一截,否则亮格与普通格几乎分不出(深色时尤甚)
+        let dark = scheme == .dark
+        let fill: Color = cur ? accent.opacity(dark ? 0.58 : 0.34) : hl ? accent.opacity(dark ? 0.36 : 0.18) : trail ? accent.opacity(dark ? 0.16 : 0.08) : (i == nil ? .clear : Ink.paper.opacity(0.7))
         let label: String = i.map { gz + FW.comma + "六十甲子第 \($0 + 1) 位" + (hl ? FW.comma + "图注点到的" : "") } ?? (gz + FW.comma + "阴阳不配、不存在")
         return Button { playing = false; withAnimation(.easeOut(duration: 0.15)) { pick = (g, z) } } label: {
             VStack(spacing: 0) {
                 if let i {
-                    Text("\(i + 1)").font(Fonts.num(8.5, weight: .medium)).foregroundStyle(Ink.faint)
+                    Text("\(i + 1)").font(Fonts.num(8.5, weight: .medium)).foregroundStyle(cur || hl ? Ink.soft : Ink.faint)
                     Text(gz).font(Fonts.song(13.5, bold: hl || cur)).foregroundStyle(Ink.text)
                 }
             }
             .frame(width: Self.cell, height: Self.cell)
             .background(fill, in: RoundedRectangle(cornerRadius: 7))
-            .overlay(RoundedRectangle(cornerRadius: 7).stroke(isAct ? accent.opacity(0.85) : hl ? accent.opacity(0.45) : (i == nil ? Ink.line.opacity(0.5) : Ink.line), lineWidth: isAct ? 1.6 : 0.5))
+            .overlay(RoundedRectangle(cornerRadius: 7).stroke(isAct ? accent.opacity(0.9) : hl ? accent.opacity(dark ? 0.8 : 0.5) : (i == nil ? Ink.line.opacity(0.5) : Ink.line), lineWidth: isAct ? 1.6 : hl ? 1 : 0.5))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

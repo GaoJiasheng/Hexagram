@@ -113,6 +113,21 @@ struct PillarCase {
 /// 全角标点(工具链可能把字面量里的全角逗号、冒号、分号静默转成半角,一律走转义)。
 enum FW {
     static let comma = "\u{FF0C}", colon = "\u{FF1A}", semi = "\u{FF1B}", dun = "\u{3001}"
+    /// 整句中文里的半角 , ; : ( ) 换成全角(照搬站内、为与站内逐字对拍而留半角的那几句,显示时用)。
+    static func zh(_ s: String) -> String {
+        var o = ""; o.reserveCapacity(s.count)
+        for c in s {
+            switch c {
+            case ",": o += comma
+            case ";": o += semi
+            case ":": o += colon
+            case "(": o += "\u{FF08}"
+            case ")": o += "\u{FF09}"
+            default: o.append(c)
+            }
+        }
+        return o
+    }
 }
 
 // MARK: 评语里的字 → 盘上亮哪几格

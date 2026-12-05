@@ -147,13 +147,19 @@ struct BaseTableGrid: View {
 
     private static let gap: CGFloat = 4
     private var hasSub: Bool { rows.contains { $0.sub != nil } }
+    /// 这一块表身可用的宽(量出来的;没量到之前是 0,照窄屏排)。
+    @State private var avail: CGFloat = 0
     /// 行名一栏的宽:三个字以内排一行,再长的折成两行(有小字的行只排一行),手机上五列的表(五行藏象)也放得下。
+    /// 宽屏(iPad)上行名一栏排成一行也放得下整张表时就排一行,不把「利有攸往」「桂枝去芍药加附子汤」折成两截。
     private var headW: CGFloat {
-        let w = part.rows.map { r -> CGFloat in
+        let narrow = part.rows.map { r -> CGFloat in
             let n = r.title.count
             return CGFloat(n <= 3 || r.sub != nil ? n : (n + 1) / 2) * 15 + 16
         }.max() ?? 56
-        return min(max(w, 56), 132)
+        let w = min(max(narrow, 56), 132)
+        let one = min(max((part.rows.map { CGFloat($0.title.count) }.max() ?? 2) * 16 + 18, 56), 240)
+        let body = part.cols.reduce(CGFloat(0)) { $0 + colW($1) + Self.gap }
+        return one > w && avail > 0 && one + Self.gap + body <= avail ? one : w
     }
     /// 一列的宽:列名与格里写的字取长者;只写处数的列窄。
     private func colW(_ c: BaseTable.Axis) -> CGFloat {
@@ -195,6 +201,7 @@ struct BaseTableGrid: View {
             }
             .scrollIndicators(.visible)
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { avail = $0 }
     }
 
     @ViewBuilder private func rowHead(_ r: BaseTable.Row) -> some View {
@@ -204,6 +211,7 @@ struct BaseTableGrid: View {
             HStack(spacing: 3) {
                 Text(r.title).font(Fonts.song(15.5, bold: true)).foregroundStyle(card ? accent : Ink.text)
                     .lineLimit(r.sub == nil ? 2 : 1).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(1)
                 if tappable { Image(systemName: card ? "chevron.right" : "arrow.right").font(.system(size: 8.5, weight: .bold)).foregroundStyle(Ink.faint) }
             }
             if let s = r.sub { Text(s).font(.system(size: 11)).foregroundStyle(Ink.faint).lineLimit(1) }

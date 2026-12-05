@@ -53,6 +53,16 @@ struct DeskbookChapterRow: View {
     private var accent: Color { book.theme.accentColor }
     private var minutes: Int { c.meta?.minutes ?? max(1, (c.meta?.chars ?? 0) / 450) }
 
+    /// 章号一栏的宽:按这本书最长的章号(「二十一」「四百一十四」)定,一本书里各行对齐,三个字以上的章号不折成两行。
+    @MainActor private static var numWCache: [Int: CGFloat] = [:]
+    @MainActor static func numW(_ count: Int) -> CGFloat {
+        if let w = numWCache[count] { return w }
+        let n = (1...max(count, 1)).map { Numerals.chinese($0).count }.max() ?? 2
+        let w = max(38, CGFloat(n) * 13.5 + 4)
+        numWCache[count] = w
+        return w
+    }
+
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             if !book.isCollection {
@@ -63,9 +73,10 @@ struct DeskbookChapterRow: View {
                     }
                     Text(Numerals.chinese(c.no)).font(Fonts.num(13, weight: current ? .bold : .medium))
                         .foregroundStyle(current ? accent : Ink.faint)
+                        .lineLimit(1)
                         .padding(.top, 2)
                 }
-                .frame(width: rich ? 40 : 38, alignment: .leading)
+                .frame(width: (rich ? 2 : 0) + Self.numW(book.chapters), alignment: .leading)
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text(c.title).font(Fonts.song(17, bold: current || book.isCollection)).foregroundStyle(Ink.text)

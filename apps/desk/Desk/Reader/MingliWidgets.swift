@@ -397,7 +397,7 @@ struct ShengkeRing: View {
                     Canvas { ctx, _ in draw(ctx, c: c, r: r, lit: Set(lit)) }
                         .accessibilityHidden(true)
                     ForEach(Array(GanzhiRules.wuxing.enumerated()), id: \.offset) { i, w in
-                        if let l = labels[w] { label(l, i, c: c, r: r) }
+                        if let l = labels[w] { label(l, i, c: c, r: r, width: g.size.width) }
                         node(w).position(ringPoint(i, 5, center: c, r: r))
                     }
                 }
@@ -433,11 +433,17 @@ struct ShengkeRing: View {
     }
 
     /// 圈外的一行小字:左右两行贴在圆圈外侧(向外对齐),上下三行沿半径放在圈外。
-    private func label(_ l: String, _ i: Int, c: CGPoint, r: CGFloat) -> some View {
+    /// 左右两行在窄屏上放不下一行(「印绶 · 生我」六七个字)时,从「 · 」处折成两行,不伸进卡片内边距。
+    private func label(_ l: String, _ i: Int, c: CGPoint, r: CGFloat, width: CGFloat) -> some View {
         let p = ringPoint(i, 5, center: c, r: r)
         let cosA = cos(-Double.pi / 2 + Double(i) * 2 * .pi / 5)
         let side = abs(cosA) > 0.8
-        let t = Text(l).font(.system(size: 10.5, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1).fixedSize()
+        let room = width / 2 - abs(p.x - c.x) - 27 - 2
+        let est = l.reduce(CGFloat(0)) { $0 + ($1.isASCII || $1 == "·" ? 4 : 10.5) }
+        let wrap = side && est > room && l.contains(" · ")
+        let shown = wrap ? l.replacingOccurrences(of: " · ", with: "\n") : l
+        let t = Text(shown).font(.system(size: 10.5, weight: .medium)).foregroundStyle(Ink.soft)
+            .lineLimit(wrap ? 2 : 1).multilineTextAlignment(cosA > 0 ? .leading : .trailing).fixedSize()
         return Group {
             if side {
                 t.frame(width: 120, alignment: cosA > 0 ? .leading : .trailing)
@@ -477,7 +483,8 @@ struct ShengkeRing: View {
         return Button { withAnimation(.easeOut(duration: 0.15)) { sel = on ? nil : w } } label: {
             Text(w).font(Fonts.song(21, bold: true)).foregroundStyle(WuxingColor.of(w))
                 .frame(width: 46, height: 46)
-                .background(on ? WuxingColor.of(w).opacity(0.16) : Ink.card, in: Circle())
+                .background(on ? WuxingColor.of(w).opacity(0.16) : .clear, in: Circle())
+                .background(Ink.card, in: Circle())
                 .overlay(Circle().stroke(WuxingColor.of(w).opacity(on ? 0.9 : 0.5), lineWidth: on ? 2 : 1))
                 .overlay(Circle().stroke(accent.opacity(ring ? 0.7 : 0), style: StrokeStyle(lineWidth: 1.4, dash: [3, 3])).padding(-5))
                 .contentShape(Circle())
@@ -773,7 +780,7 @@ private struct HechongTable: View {
                     }
                 }
             }
-            .frame(maxWidth: 340).aspectRatio(1, contentMode: .fit)
+            .aspectRatio(1, contentMode: .fit).frame(maxWidth: 340)      // 先定方再限宽:反过来写,宽屏上限了宽、高仍按整宽取方,环被拉得很高
             .frame(maxWidth: .infinity)
             ChipFlow(spacing: 12) {
                 legend("合", .solid)
@@ -841,7 +848,8 @@ private struct HechongTable: View {
         return Button { withAnimation(.easeOut(duration: 0.15)) { zhi = z } } label: {
             Text(z).font(Fonts.song(19, bold: true)).foregroundStyle(gColor(z))
                 .frame(width: 44, height: 44)
-                .background(on ? accent.opacity(0.18) : Ink.card, in: Circle())
+                .background(on ? accent.opacity(0.18) : .clear, in: Circle())
+                .background(Ink.card, in: Circle())      // 连线从这一支的圆心画出:底下垫实色,线不透出来
                 .overlay(Circle().stroke(on ? accent.opacity(0.85) : (related ? accent.opacity(0.4) : Ink.line), lineWidth: on ? 2 : 1))
                 .contentShape(Circle())
         }

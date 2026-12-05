@@ -98,7 +98,7 @@ struct XrefPeekBar: View {
                             .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text).lineLimit(3)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } else {
-                        Text("这本书还不在书桌上,添上就能看到原文。").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                        Text("这本书还不在书桌上\u{FF0C}添上就能看到原文。").font(.system(size: 14)).foregroundStyle(Ink.soft)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     HStack(alignment: .bottom, spacing: 12) {
