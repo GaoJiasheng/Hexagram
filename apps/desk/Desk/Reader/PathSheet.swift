@@ -78,10 +78,14 @@ struct PathSheet: View {
         let plan = s.plan(p, chapters: chs.count) { ch in chs.indices.contains(ch - 1) ? chs[ch - 1].segs.count : 0 }
         let count: String = plan.isChapterLevel ? "\(plan.chapterCount) \(book.unit)"
             : "\(plan.chapterCount) \(book.unit) · \(plan.segCount { ch in chs.indices.contains(ch - 1) ? chs[ch - 1].segs.count : 0 }) 段"
-        return row(title: p.title, note: p.note, count: plan.chapters.isEmpty ? "暂无" : count, on: current == p.key, key: p.key, enabled: !plan.chapters.isEmpty)
+        // 按整章(整篇)点名的读法(课本篇目、先读几篇):篇名排在说明下面,一眼看得到是哪几篇(规格 §8.8 W5)
+        let named = plan.isChapterLevel && !(p.items ?? []).isEmpty && plan.chapterCount <= 30
+        let detail: String? = named ? plan.chapters.keys.filter(plan.onPath).sorted().compactMap { chs[safe: $0 - 1]?.title }.filter { !$0.isEmpty }.joined(separator: " · ") : nil
+        return row(title: p.title, note: p.note, count: plan.chapters.isEmpty ? "暂无" : count, on: current == p.key, key: p.key, enabled: !plan.chapters.isEmpty,
+                   detail: detail.flatMap { $0.isEmpty ? nil : $0 })
     }
 
-    private func row(title: String, note: String?, count: String, on: Bool, key: String?, enabled: Bool = true) -> some View {
+    private func row(title: String, note: String?, count: String, on: Bool, key: String?, enabled: Bool = true, detail: String? = nil) -> some View {
         Button { pick(key); dismiss() } label: {
             HStack(alignment: .center, spacing: 12) {
                 Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(accent)
@@ -90,6 +94,10 @@ struct PathSheet: View {
                     Text(title).font(Fonts.song(17, bold: on)).foregroundStyle(Ink.text)
                     if let note, !note.isEmpty {
                         Text(note).font(.system(size: 13)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let detail {
+                        Text(detail).font(Fonts.song(13)).foregroundStyle(Ink.faint).lineSpacing(2).lineLimit(on ? nil : 2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 Spacer(minLength: 8)

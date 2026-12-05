@@ -5,30 +5,48 @@ import SwiftUI
 
 // MARK: 一条
 
-/// 背诵的一条:一屏的原文。落点只有章的,整章连成一条,长了按段切成几条(见 ReciteDeck.budget)。
+/// 背诵的一条。落点到段 / 句的一屏一条;落点只有章的,一整章(一整篇)是一条,长了按段分成几屏(pages,规格 §8.8 W5)。
 struct ReciteCard: Identifiable, Hashable {
-    /// 记录用的键:「章」「章.段」「章.段.句」;整章切开的是「章.起-止」。只由数据决定,换屏幕、换字号不变。
+    /// 记录用的键:「章」「章.段」「章.段.句」。只由数据决定,换屏幕、换字号不变。
     var id: String
     var ch: Int
     var src: Src
     var title: String         // 出处:第八章 · 上善若水
-    var text: String
-    var trans: String?
-    /// 按句读切开的各句(含句末标点);两种遮法都按它一句一句显。
-    var clauses: [String] { ReciteDeck.clauses(text) }
+    /// 一屏的原文与译文;整章一条的可能有几屏,其余都只有一屏。
+    var pages: [Page]
+    /// 数据里这一条的附注(课本篇目的「九年级上册」)。
+    var note: String? = nil
+    /// 旧版把长章切成几条时各条的键(「章.起-止」):这一章没有自己的记录时,照它们认「会了」没有(见 ReciteStore.rec)。
+    var legacy: [String] = []
+    struct Page: Hashable { var text: String; var trans: String? }
+
+    init(id: String, ch: Int, src: Src, title: String, text: String, trans: String?) {
+        self.id = id; self.ch = ch; self.src = src; self.title = title; pages = [Page(text: text, trans: trans)]
+    }
+    init(id: String, ch: Int, src: Src, title: String, pages: [Page], note: String?, legacy: [String]) {
+        self.id = id; self.ch = ch; self.src = src; self.title = title; self.pages = pages; self.note = note; self.legacy = legacy
+    }
+    var text: String { pages.map(\.text).joined(separator: "\n") }
+    var trans: String? { pages.first?.trans }
+    /// 按句读切开的各句(含句末标点);两种遮法都按它一句一句显。多屏的取第一屏。
+    var clauses: [String] { clauses(page: 0) }
+    func clauses(page i: Int) -> [String] { pages.indices.contains(i) ? ReciteDeck.clauses(pages[i].text) : [] }
+    var isPaged: Bool { pages.count > 1 }
 }
 
 enum ReciteDeck {
     /// 整章一条的上限(原文字数)。按手机标准字号一屏约放得下的量定一个固定值——
     /// 不随屏幕现算,否则同一条换台设备就成了别的键,「会了」的记录对不上。
     static let budget = 100
+    /// 整章一条分屏时一屏的上限(原文字数;不在段中间分,一段太长的按句末另起一屏)。只管显示,不进记录的键。
+    static let pageBudget = 120
 
     /// 一组的各条,照数据里的次序。坏落点(章段不存在、k 不在段里)跳过。
     static func cards(_ g: StudyPack.Recite, study: StudyPack, pack: BookPack, book: BookInfo) -> [ReciteCard] {
         let locs = g.items ?? g.set.flatMap { study.set($0)?.items.map(\.at) } ?? []
         var out: [ReciteCard] = []
         var seen = Set<String>()
-        for l in locs {
+        for (li, l) in locs.enumerated() {
             guard let c = pack.chapter(l.ch), l.ch > 0 else { continue }
             let head = c.numberedLabel(unit: book.unit, spaced: false)
             if let s = l.seg {
@@ -41,27 +59,68 @@ enum ReciteDeck {
                 if seen.insert(key).inserted { out.append(ReciteCard(id: key, ch: c.no, src: c.src, title: head, text: text, trans: seg.t)) }
                 continue
             }
-            // 整章:按段累加,到上限就另起一条(不在段中间切,一段超长就自成一条)
-            var pieces: [[Int]] = [[]]
-            var n = 0
-            for (i, s) in c.segs.enumerated() {
-                let len = s.o.count
-                if n > 0 && n + len > budget { pieces.append([]); n = 0 }
-                pieces[pieces.count - 1].append(i); n += len
-            }
-            pieces = pieces.filter { !$0.isEmpty }
-            let verse = book.isVerse(c)
-            for (pi, idx) in pieces.enumerated() {
-                let key = pieces.count == 1 ? "\(l.ch)" : "\(l.ch).\(idx.first!)-\(idx.last!)"
-                let segs = idx.map { c.segs[$0] }
-                let ts = segs.compactMap(\.t).filter { !$0.isEmpty }
-                let title = pieces.count == 1 ? head : head + " · \(pi + 1)/\(pieces.count)"
-                if seen.insert(key).inserted {
-                    out.append(ReciteCard(id: key, ch: c.no, src: c.src, title: title, text: segs.map(\.o).joined(separator: verse ? "\n" : ""),
-                                          trans: ts.isEmpty ? nil : ts.joined()))
-                }
-            }
+            // 整章(整篇):一条,背会的是这一整章;长的分几屏(规格 §8.8 W5「一条 = 一整篇」)。
+            // 旧版按 budget 把长章切成几条各记各的,那些键留在 legacy 里,老记录照认
+            let key = "\(l.ch)"
+            guard seen.insert(key).inserted else { continue }
+            let pieces = segGroups(c, limit: budget)
+            let legacy = pieces.count > 1 ? pieces.map { "\(l.ch).\($0.first!)-\($0.last!)" } : []
+            let note = g.items != nil ? g.note(at: li) : nil
+            out.append(ReciteCard(id: key, ch: c.no, src: c.src, title: head, pages: pages(c, verse: book.isVerse(c)), note: note, legacy: legacy))
         }
+        return out
+    }
+
+    /// 一章的段按字数累加成组,到上限另起一组(不在段中间切,一段超长自成一组)。
+    static func segGroups(_ c: Chapter, limit: Int) -> [[Int]] {
+        var pieces: [[Int]] = [[]]
+        var n = 0
+        for (i, s) in c.segs.enumerated() {
+            let len = s.o.count
+            if n > 0 && n + len > limit { pieces.append([]); n = 0 }
+            pieces[pieces.count - 1].append(i); n += len
+        }
+        return pieces.filter { !$0.isEmpty }
+    }
+
+    /// 整章一条的各屏:段按 pageBudget 成组;单独一段就超过一屏半的,按句末(。！？；)另起一屏,译文跟着段走(这一段的译文挂在它的最后一屏)。
+    static func pages(_ c: Chapter, verse: Bool) -> [ReciteCard.Page] {
+        var out: [ReciteCard.Page] = []
+        var buf: [String] = [], tbuf: [String] = [], n = 0
+        func flush() {
+            guard !buf.isEmpty else { return }
+            out.append(.init(text: buf.joined(separator: verse ? "\n" : ""), trans: tbuf.isEmpty ? nil : tbuf.joined()))
+            buf = []; tbuf = []; n = 0
+        }
+        for s in c.segs {
+            let len = s.o.count
+            let t = (s.t ?? "").isEmpty ? nil : s.t
+            if len > pageBudget * 4 / 3 {
+                flush()
+                let parts = sentenceChunks(s.o, limit: pageBudget)
+                for (k, p) in parts.enumerated() { out.append(.init(text: p, trans: k == parts.count - 1 ? t : nil)) }
+                continue
+            }
+            if n > 0 && n + len > pageBudget { flush() }
+            buf.append(s.o); if let t { tbuf.append(t) }; n += len
+        }
+        flush()
+        return out.isEmpty ? [.init(text: "", trans: nil)] : out
+    }
+
+    /// 一段长文按句末标点切成几块(块数 = 字数 ÷ limit 向上取整,各块大致等长;不在句中切;句末标点后紧跟的收引号随前一块)。
+    static func sentenceChunks(_ o: String, limit: Int) -> [String] {
+        let ends: Set<Character> = ["\u{3002}", "\u{FF01}", "\u{FF1F}", "\u{FF1B}"]
+        // 切成几块就按几块均分(171 字切两块各八十来字,不切成 120 + 51)
+        let n = max(1, Int((Double(o.count) / Double(limit)).rounded(.up)))
+        let target = max(1, o.count / n)
+        var out: [String] = [], cur = "", cut = false
+        for ch in o {
+            if cut && !closers.contains(ch) { if cur.count >= target { out.append(cur); cur = "" }; cut = false }
+            cur.append(ch)
+            if ends.contains(ch) { cut = true }
+        }
+        if !cur.isEmpty { if let last = out.last, cur.count < limit / 3 { out[out.count - 1] = last + cur } else { out.append(cur) } }
         return out
     }
 
@@ -127,20 +186,30 @@ final class ReciteStore {
         if let d = try? JSONEncoder().encode(g) { UserDefaults.standard.set(d, forKey: k) }
     }
 
+    /// 一条的记录:有自己键的用它;整章一条、本机只有旧版分条记录的(「章.起-止」),各条都会了才算会,最近一次过的时间取最晚那条。
+    static func rec(_ c: ReciteCard, in r: [String: Rec]) -> Rec? {
+        if let x = r[c.id] { return x }
+        let olds = c.legacy.compactMap { r[$0] }
+        guard !olds.isEmpty else { return nil }
+        let t = olds.map(\.touched).max() ?? 0
+        if olds.count == c.legacy.count, olds.allSatisfy(\.known) { return Rec(n: 1, last: t, again: nil) }
+        return Rec(n: 0, last: nil, again: t)
+    }
+
     /// 会了几条 / 共几条。
     func progress(_ book: String, _ group: String, cards: [ReciteCard]) -> (known: Int, total: Int) {
         let r = recs(book, group)
-        return (cards.filter { r[$0.id]?.known == true }.count, cards.count)
+        return (cards.filter { Self.rec($0, in: r)?.known == true }.count, cards.count)
     }
 
     /// 这一轮的次序:没会的在前(没碰过的最先,其余按最久没过的),会了的按最久没复习的排后面。
     func order(_ book: String, _ group: String, cards: [ReciteCard]) -> [ReciteCard] {
         let r = recs(book, group)
-        let pending = cards.filter { r[$0.id]?.known != true }
-        let known = cards.filter { r[$0.id]?.known == true }
+        let pending = cards.filter { Self.rec($0, in: r)?.known != true }
+        let known = cards.filter { Self.rec($0, in: r)?.known == true }
         func byAge(_ xs: [ReciteCard]) -> [ReciteCard] {
             xs.enumerated().sorted { a, b in
-                let ta = r[a.element.id]?.touched ?? 0, tb = r[b.element.id]?.touched ?? 0
+                let ta = Self.rec(a.element, in: r)?.touched ?? 0, tb = Self.rec(b.element, in: r)?.touched ?? 0
                 return ta != tb ? ta < tb : a.offset < b.offset
             }.map(\.element)
         }
@@ -302,6 +371,8 @@ struct ReciteScreen: View {
     @State private var total = 0
     @State private var done = 0             // 这一轮点过「会了」的条数
     @State private var revealed = 0
+    /// 整章一条分了几屏的(规格 §8.8 W5):正背到第几屏。换条、再过一遍都回第一屏。
+    @State private var page = 0
     @State private var showTrans = false
     @State private var drag: CGFloat = 0
     /// 背诵也是学习:计时记在这一条所在的那一章(口径同阅读页,见 ReadClock)。
@@ -419,19 +490,23 @@ struct ReciteScreen: View {
     // MARK: 一条一屏
 
     private func session(_ c: ReciteCard) -> some View {
-        let cl = c.clauses
+        let pg = c.pages.indices.contains(page) ? page : 0
+        let cl = c.clauses(page: pg)
         let all = revealed >= cl.count
+        let trans = c.pages[pg].trans
         return GeometryReader { geo in
             let auto = min(34, max(22, floor(geo.size.width / 22)))        // 同阅读页的自适应字号
             let font = floor(auto * 1.08 * TextSize.of(textSize).scale)
             VStack(spacing: 0) {
-                HStack {
+                HStack(alignment: .firstTextBaseline) {
                     Text(c.title).font(Fonts.song(15)).foregroundStyle(Ink.soft).lineLimit(1)
+                    if let n = c.note, !n.isEmpty { Text(n).font(.system(size: 12)).foregroundStyle(theme.accentColor).lineLimit(1) }
                     Spacer()
                     Text("还剩 \(queue.count) 条 · 共 \(total)").font(.system(size: 12.5)).foregroundStyle(Ink.faint)
                 }
                 .accessibilityElement(children: .combine)
-                .padding(.bottom, 14)
+                .padding(.bottom, c.isPaged ? 8 : 14)
+                if c.isPaged { pageBar(c, page: pg).padding(.bottom, 10) }
                 TopThirdScroll {
                     VStack(alignment: .leading, spacing: 18) {
                         masked(cl, font: font)
@@ -439,13 +514,13 @@ struct ReciteScreen: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .contentShape(Rectangle())
-                            .onTapGesture { revealNext(cl.count) }
+                            .onTapGesture { revealNext(cl.count, card: c) }
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel(spoken(cl))
-                            .accessibilityHint(all ? "" : "轻点显出下一句")
-                            .accessibilityAddTraits(all ? [] : .isButton)
-                            .accessibilityAction { revealNext(cl.count) }
-                        if showTrans, let t = c.trans {
+                            .accessibilityHint(all ? (pg < c.pages.count - 1 ? "轻点翻到下一屏" : "") : "轻点显出下一句")
+                            .accessibilityAddTraits(all && pg == c.pages.count - 1 ? [] : .isButton)
+                            .accessibilityAction { revealNext(cl.count, card: c) }
+                        if showTrans, let t = trans {
                             HStack(alignment: .top, spacing: 10) {
                                 RoundedRectangle(cornerRadius: 1.5).fill(theme.accent2Color.opacity(0.7)).frame(width: 3)
                                 Text(t).font(Font(Fonts.uiSong(max(15, font * 0.66)) as CTFont)).foregroundStyle(Ink.soft)
@@ -457,7 +532,7 @@ struct ReciteScreen: View {
                     }
                     .padding(.vertical, 8)
                 }
-                aids(c, all: all, count: cl.count)
+                aids(c, page: pg, all: all, count: cl.count)
                 answerButtons
             }
             .padding(.horizontal, geo.size.width > 600 ? 48 : 26)
@@ -514,9 +589,9 @@ struct ReciteScreen: View {
     }
 
     /// 正文下面一行:看译文 · 显出下一句 / 再遮上。
-    private func aids(_ c: ReciteCard, all: Bool, count: Int) -> some View {
+    private func aids(_ c: ReciteCard, page pg: Int, all: Bool, count: Int) -> some View {
         HStack(spacing: 10) {
-            if c.trans != nil {
+            if c.pages[pg].trans != nil {
                 Button { clock.touch(); withAnimation(.easeOut(duration: 0.2)) { showTrans.toggle() } } label: {
                     chip(showTrans ? "收起译文" : "看译文", icon: "text.alignleft")
                 }
@@ -526,12 +601,57 @@ struct ReciteScreen: View {
             if all {
                 Button { resetReveal() } label: { chip("再遮上", icon: "eye.slash") }
                     .accessibilityLabel("再遮上")
+                // 整篇一条:这一屏显完了,接着背下一屏
+                if pg < c.pages.count - 1 {
+                    Button { turn(to: pg + 1) } label: { chip("下一屏", icon: "chevron.right") }
+                        .accessibilityLabel("下一屏,第 \(pg + 2) 屏,共 \(c.pages.count) 屏")
+                }
             } else {
-                Button { revealNext(count) } label: { chip("显出下一句", icon: "eye") }
+                Button { revealNext(count, card: c) } label: { chip("显出下一句", icon: "eye") }
                     .accessibilityLabel("显出下一句")
             }
         }
         .padding(.vertical, 10)
+    }
+
+    /// 整篇一条的分屏条:「第 2 / 7 屏」+ 一排小点(读过的屏实心),左右两个箭头;点点也能跳。
+    private func pageBar(_ c: ReciteCard, page pg: Int) -> some View {
+        let n = c.pages.count
+        return HStack(spacing: 10) {
+            Button { turn(to: pg - 1) } label: {
+                Image(systemName: "chevron.left").font(.system(size: 13, weight: .bold)).frame(width: 32, height: 32).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).foregroundStyle(pg > 0 ? theme.accentColor : Ink.faint).disabled(pg == 0)
+            .accessibilityLabel("上一屏")
+            Text("整篇 · 第 \(pg + 1) / \(n) 屏").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(Ink.soft).fixedSize()
+            HStack(spacing: 4) {
+                ForEach(0..<n, id: \.self) { i in
+                    Capsule().fill(i == pg ? theme.accentColor : theme.accentColor.opacity(i < pg ? 0.45 : 0.15))
+                        .frame(width: i == pg ? 14 : 6, height: 6)
+                        .onTapGesture { turn(to: i) }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipped()
+            .accessibilityHidden(true)
+            Button { turn(to: pg + 1) } label: {
+                Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).frame(width: 32, height: 32).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).foregroundStyle(pg < n - 1 ? theme.accentColor : Ink.faint).disabled(pg >= n - 1)
+            .accessibilityLabel("下一屏")
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    /// 换到第 i 屏:遮回去,从这一屏第一句起。
+    private func turn(to i: Int) {
+        guard let c = card, c.pages.indices.contains(i) else { return }
+        clock.touch()
+        withAnimation(.easeOut(duration: 0.2)) {
+            page = i
+            showTrans = false
+            revealed = mode.initial(c.clauses(page: i).count)
+        }
     }
 
     private func chip(_ s: String, icon: String) -> some View {
@@ -604,6 +724,7 @@ struct ReciteScreen: View {
         queue = q
         total = cards.count
         done = 0
+        page = 0
         resetReveal()
         startClock()
     }
@@ -617,19 +738,24 @@ struct ReciteScreen: View {
             queue.removeFirst()
             if known { done += 1 } else if !queue.isEmpty { queue.append(c) }   // 再来:放到这一轮最后;只剩它一条就下一轮
             showTrans = false
+            page = 0
             resetReveal()
         }
     }
 
-    private func revealNext(_ n: Int) {
+    /// 轻点:显出下一句;这一屏显完了、后面还有屏的,翻到下一屏。
+    private func revealNext(_ n: Int, card c: ReciteCard? = nil) {
         clock.touch()
-        guard revealed < n else { return }
+        guard revealed < n else {
+            if let c, page < c.pages.count - 1 { turn(to: page + 1) }
+            return
+        }
         withAnimation(.easeOut(duration: 0.18)) { revealed += 1 }
     }
 
     private func resetReveal() {
         clock.touch()
-        revealed = mode.initial(card?.clauses.count ?? 0)
+        revealed = mode.initial(card?.clauses(page: page).count ?? 0)
     }
 
     private func startClock() {
@@ -638,13 +764,14 @@ struct ReciteScreen: View {
     }
 
     #if DEBUG
-    /// DESK_RECITE_MODE=first|prev 选遮法;DESK_RECITE_REVEAL=n 一进来就显出 n 句(-1 全显);DESK_RECITE_TRANS=1 展开译文。出样张用。
+    /// DESK_RECITE_MODE=first|prev 选遮法;DESK_RECITE_PAGE=p 整篇一条直接到第 p 屏;DESK_RECITE_REVEAL=n 一进来就显出 n 句(-1 全显);DESK_RECITE_TRANS=1 展开译文。出样张用。
     private func debugSetup() {
         let env = ProcessInfo.processInfo.environment
         if let m = env["DESK_RECITE_MODE"], ReciteMode(rawValue: m) != nil { modeRaw = m }
         DispatchQueue.main.async {
             if group != nil && queue.isEmpty { begin() } else { resetReveal() }
-            if let r = env["DESK_RECITE_REVEAL"].flatMap(Int.init) { revealed = r < 0 ? (card?.clauses.count ?? 0) : r }
+            if let p = env["DESK_RECITE_PAGE"].flatMap(Int.init), card?.pages.indices.contains(p) == true { page = p; resetReveal() }      // 整篇一条:直接到第 p 屏(0 起)
+            if let r = env["DESK_RECITE_REVEAL"].flatMap(Int.init) { revealed = r < 0 ? (card?.clauses(page: page).count ?? 0) : r }
             if env["DESK_RECITE_TRANS"] == "1" { showTrans = true }
         }
     }

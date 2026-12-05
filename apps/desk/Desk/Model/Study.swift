@@ -438,6 +438,8 @@ struct StudyPack: Decodable {
     /// 「generic」泛举的干支(不出盘)。at:四柱在该段原文里的 utf16 下标;dayun:紧跟着的大运(原书所列);
     /// dayunSeg:大运另起一段时是哪一段。缺 ch / seg / pillars 的条目丢掉。
     var pillars: [PillarSpot]
+    /// 格律(机算,规格 §8.1b W1;诗词曲几本才有):章 → 段 → 各句的平仄串、韵部、色号。没有的书 nil。
+    var prosody: StudyProsody?
     struct PillarSpot: Decodable, Hashable {
         var ch: Int
         var seg: Int
@@ -484,6 +486,7 @@ struct StudyPack: Decodable {
         base = (try? c.decode(String.self, forKey: .base)).flatMap { $0.isEmpty ? nil : $0 }
         needs = (try? c.decode([String: [Lenient<String>]].self, forKey: .needs))?.mapValues { $0.compactMap(\.value) } ?? [:]
         pillars = (try? c.decode([Lenient<PillarSpot>].self, forKey: .pillars))?.compactMap(\.value) ?? []
+        prosody = (try? c.decode(StudyProsody.self, forKey: .prosody)).flatMap { $0.chapters.isEmpty ? nil : $0 }
         sections = Self.pairSections(marks)
         // 跨书落点里写的就是本书的,当本书的落点(covers / 反向记号都按本书算)
         let own = book
@@ -498,7 +501,7 @@ struct StudyPack: Decodable {
         // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
         if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, prosody }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -758,6 +761,10 @@ enum StudyStore {
     /// 清单上的读法包本机没有(或文件名变了)就下载。新包下好立即替换缓存,下一次排版、开目录就用上。
     static func ensure(_ b: BookInfo) async {
         guard !b.isDeskbook, let info = b.study, !info.file.isEmpty, !loading.contains(b.id), !failed.contains(info.file) else { return }
+        #if DEBUG
+        // 调试顶替的那本(DESK_STUDY):不拿清单上的包把它盖掉
+        if let v = ProcessInfo.processInfo.environment["DESK_STUDY"], debugStudyPath(v, b.id) != nil { return }
+        #endif
         if localName(b.id) == info.file, FileManager.default.fileExists(atPath: local(b.id).path) { return }
         loading.insert(b.id)
         defer { loading.remove(b.id) }
@@ -780,6 +787,8 @@ enum StudyEntry {
     case pillar(Int)
     /// 「@concept:<id>」章首前置条上的一个概念(组包,规格 §6.3)。
     case concept(String)
+    /// 「@prosody:章:段」韵文段下的格律行(规格 §8.8 W1):点了出这一段逐字的平仄与韵部(入声字另注)。
+    case prosody(ch: Int, seg: Int)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
@@ -789,6 +798,7 @@ enum StudyEntry {
         else if p.count == 2, p[0] == "dissect", let c = Int(p[1]) { self = .dissect(ch: c) }
         else if p.count == 2, p[0] == "flaw", let i = Int(p[1]) { self = .flaw(i) }
         else if p.count == 3, p[0] == "stanza", let c = Int(p[1]), let s = Int(p[2]) { self = .stanza(ch: c, seg: s) }
+        else if p.count == 3, p[0] == "prosody", let c = Int(p[1]), let s = Int(p[2]) { self = .prosody(ch: c, seg: s) }
         else if p.count == 3, p[0] == "spread", let c = Int(p[1]), let s = Int(p[2]) { self = .spread(ch: c, seg: s) }
         else if p.count == 4, p[0] == "spread", let c = Int(p[1]), let s = Int(p[2]), let i = Int(p[3]) { self = .spread(ch: c, seg: s, step: i) }
         else if p.count == 4, p[0] == "fold", let c = Int(p[1]), let a = Int(p[2]), let b = Int(p[3]) { self = .fold(ch: c, from: a, to: b) }
@@ -804,6 +814,7 @@ enum StudyEntry {
         case .stanza(let c, let s): return "@stanza:\(c):\(s)"
         case .concept(let id): return "@concept:" + id
         case .pillar(let i): return "@pillar:\(i)"
+        case .prosody(let c, let s): return "@prosody:\(c):\(s)"
         }
     }
     /// 旁白自定义动作的名字。
@@ -817,6 +828,7 @@ enum StudyEntry {
         case .stanza: return "叠章对照"
         case .concept: return "概念"
         case .pillar: return "命例盘"
+        case .prosody: return "逐字格律"
         }
     }
 }

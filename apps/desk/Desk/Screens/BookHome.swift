@@ -514,7 +514,7 @@ struct BookHomeScreen: View {
     private var hero: some View {
         ZStack(alignment: .bottomLeading) {
             BookArt(book: book, kind: .banner)
-                .frame(height: hSize == .regular ? 340 : 290).frame(maxWidth: .infinity).clipped()
+                .frame(height: hSize == .regular ? 340 : 290).frame(minWidth: 0, maxWidth: .infinity).clipped()     // minWidth 0:铺满的宽图不把整页撑出屏宽
                 .overlay(LinearGradient(stops: [.init(color: book.theme.paperColor.opacity(0), location: 0.25), .init(color: book.theme.paperColor.opacity(0.8), location: 0.72),
                                                 .init(color: book.theme.paperColor, location: 1)], startPoint: .top, endPoint: .bottom))
                 .accessibilityHidden(true)

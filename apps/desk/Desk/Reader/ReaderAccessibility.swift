@@ -96,6 +96,14 @@ extension TextPageController {
                 els.append(e)
                 return
             }
+            // 格律(规格 §8.8 W1):凡例与各段下的格律行单独一个元素,念 .deskProsody 给的话(占位的空白与小签念不出意思);
+            // 段下的那一行带「逐字格律」动作。不并进前后的段
+            if let say = st.attribute(.deskProsody, at: r.location, effectiveRange: nil) as? String {
+                let seg = st.attribute(.deskSeg, at: r.location, effectiveRange: nil) as? Int ?? -1
+                let card = st.attribute(.deskCard, at: r.location, effectiveRange: nil) as? String
+                make(say, r, r, seg, false, card.map { [$0] } ?? [])
+                return
+            }
             var text = sub.replacingOccurrences(of: "\u{2028}", with: "").replacingOccurrences(of: "\u{FFFC}", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty else { return }
             // 按步分开显示的步名行「第 2 步 · 六可」念作「第 2 步,六可」(并进后面那一段一起念)

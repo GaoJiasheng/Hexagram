@@ -348,81 +348,122 @@ private struct OutlineBody: View {
         .modifier(CardAction(card: n.card, show: showCard))
     }
 
-    // MARK: matrix(行 × 列;行名一栏钉在左边,表身横着滑)
+    // MARK: matrix(行 × 列;行名一栏钉在左边,表身横着滑;行多的按行分屏)
 
-    private static let rowHeadW: CGFloat = 86
-    private static let cellW: CGFloat = 124
-    // 每格是一句原文(孝经五等之孝):留够三行,否则字与底下的进度记号抢高度,只剩一行加省略号
-    private static let cellH: CGFloat = 94
-    private static let colHeadH: CGFloat = 30
+    /// 格子的尺寸:小表(孝经五等之孝 5 × 3、本草三品 × 六部)每格放得下一句原文;大表(穷通 10 × 12、三命 60 × 12)格内只是两三个字的短题,
+    /// 格子收小,一屏多看几列。
+    private struct MatrixMetrics {
+        var rowHeadW: CGFloat, cellW: CGFloat, cellH: CGFloat, colHeadH: CGFloat, gap: CGFloat, font: CGFloat
+        static let roomy = MatrixMetrics(rowHeadW: 86, cellW: 124, cellH: 94, colHeadH: 30, gap: 6, font: 14.5)
+        static let compact = MatrixMetrics(rowHeadW: 50, cellW: 58, cellH: 40, colHeadH: 28, gap: 4, font: 13)
+    }
+    @State private var matrixPage = 0
 
     @ViewBuilder private var matrix: some View {
         let rows = outline.rows ?? [], cols = outline.cols ?? []
-        HStack(alignment: .top, spacing: 6) {
-            VStack(alignment: .leading, spacing: 6) {
-                Color.clear.frame(width: Self.rowHeadW, height: Self.colHeadH)
-                ForEach(rows, id: \.key) { r in
-                    Text(r.title).font(Fonts.song(15, bold: true)).foregroundStyle(Ink.text)
-                        .lineLimit(2).minimumScaleFactor(0.8)
-                        .frame(width: Self.rowHeadW, height: Self.cellH, alignment: .leading)
-                        .accessibilityAddTraits(.isHeader)
-                }
-            }
-            ScrollView(.horizontal) {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 6) {
-                        ForEach(cols, id: \.key) { c in
-                            Text(c.title).font(.system(size: 12.5, weight: .bold)).foregroundStyle(Ink.soft)
-                                .lineLimit(1).minimumScaleFactor(0.8)
-                                .frame(width: Self.cellW, height: Self.colHeadH)
-                                .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
-                                .accessibilityAddTraits(.isHeader)
-                        }
-                    }
-                    ForEach(rows, id: \.key) { r in
-                        HStack(spacing: 6) {
-                            ForEach(cols, id: \.key) { c in matrixCell(r, c) }
-                        }
+        let big = MatrixPaging.isLarge(rows: rows.count, cols: cols.count)
+        let m = big ? MatrixMetrics.compact : .roomy
+        let pages = MatrixPaging.pages(rows: rows.count)
+        let page = pages.indices.contains(matrixPage) ? matrixPage : 0
+        let shown = pages.isEmpty ? [] : Array(rows[pages[page]])
+        VStack(alignment: .leading, spacing: 10) {
+            if pages.count > 1 { matrixPager(rows, pages: pages, page: page) }
+            HStack(alignment: .top, spacing: m.gap) {
+                // 行名一栏钉在左边(不随表身横滑);列名一行在表身顶上,与格子同滑
+                VStack(alignment: .leading, spacing: m.gap) {
+                    Color.clear.frame(width: m.rowHeadW, height: m.colHeadH)
+                    ForEach(shown, id: \.key) { r in
+                        Text(r.title).font(Fonts.song(big ? 14 : 15, bold: true)).foregroundStyle(Ink.text)
+                            .lineLimit(2).minimumScaleFactor(0.7)
+                            .frame(width: m.rowHeadW, height: m.cellH, alignment: .leading)
+                            .accessibilityAddTraits(.isHeader)
                     }
                 }
+                ScrollView(.horizontal) {
+                    VStack(alignment: .leading, spacing: m.gap) {
+                        HStack(spacing: m.gap) {
+                            ForEach(cols, id: \.key) { c in
+                                Text(c.title).font(.system(size: big ? 12 : 12.5, weight: .bold)).foregroundStyle(Ink.soft)
+                                    .lineLimit(1).minimumScaleFactor(0.7)
+                                    .frame(width: m.cellW, height: m.colHeadH)
+                                    .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                                    .accessibilityAddTraits(.isHeader)
+                            }
+                        }
+                        ForEach(shown, id: \.key) { r in
+                            HStack(spacing: m.gap) {
+                                ForEach(cols, id: \.key) { c in matrixCell(r, c, m: m, big: big) }
+                            }
+                        }
+                    }
+                }
+                .scrollIndicators(.visible)
             }
-            .scrollIndicators(.visible)
+            .id(page)
+            if big { Text("左右滑看其余各列 · 点一格进原文那一处").font(.system(size: 12)).foregroundStyle(Ink.faint) }
         }
     }
 
-    @ViewBuilder private func matrixCell(_ r: StudyPack.Axis, _ c: StudyPack.Axis) -> some View {
+    /// 行多的表按行分屏:一排小签「甲子–癸酉」,点了换屏(三命通会六十日一屏一旬)。
+    private func matrixPager(_ rows: [StudyPack.Axis], pages: [Range<Int>], page: Int) -> some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 6) {
+                ForEach(Array(pages.enumerated()), id: \.offset) { i, r in
+                    let label = MatrixPaging.label(rows.map(\.title), r)
+                    chip(label, on: i == page) { withAnimation(.easeOut(duration: 0.2)) { matrixPage = i } }
+                        .accessibilityLabel("第 \(i + 1) 屏,\(label)")
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    @ViewBuilder private func matrixCell(_ r: StudyPack.Axis, _ c: StudyPack.Axis, m: MatrixMetrics, big: Bool) -> some View {
         if let cell = outline.cell(row: r.key, col: c.key) {
             let ch = pack.chapter(cell.at.ch)
             let sec = ch.map { Stats.shared.sec($0.src) } ?? 0
             let title = cell.title ?? ch?.title ?? ""
-            Button { open(cell.at.ch) } label: {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(Fonts.song(14.5)).foregroundStyle(Ink.text).lineLimit(3).multilineTextAlignment(.leading)
-                    Spacer(minLength: 0)
-                    HStack(spacing: 4) {
-                        if let n = cell.n { Text("\(n) 处").font(Fonts.num(11, weight: .medium)).foregroundStyle(Ink.faint) }
-                        Spacer(minLength: 0)
-                        ChapterMark(sec: sec, color: accent).scaleEffect(0.8)
+            Button { goCell(cell) } label: {
+                VStack(alignment: big ? .center : .leading, spacing: 3) {
+                    Text(big ? MatrixPaging.short(title, row: r.key) : title).font(Fonts.song(m.font)).foregroundStyle(Ink.text)
+                        .lineLimit(big ? 2 : 3).minimumScaleFactor(big ? 0.75 : 1).multilineTextAlignment(big ? .center : .leading)
+                    if !big { Spacer(minLength: 0) }
+                    if !big {
+                        HStack(spacing: 4) {
+                            if let n = cell.n { Text("\(n)").font(Fonts.num(11, weight: .medium)).foregroundStyle(Ink.faint) }
+                            Spacer(minLength: 0)
+                            ChapterMark(sec: sec, color: accent).scaleEffect(0.8)
+                        }
                     }
                 }
-                .padding(8)
-                .frame(width: Self.cellW, height: Self.cellH, alignment: .topLeading)
-                .background(Ink.card, in: RoundedRectangle(cornerRadius: 10))
-                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ink.line, lineWidth: 0.5))
+                .padding(big ? 6 : 8)
+                .frame(width: m.cellW, height: m.cellH, alignment: big ? .center : .topLeading)
+                .background(Ink.card, in: RoundedRectangle(cornerRadius: big ? 8 : 10))
+                .overlay(RoundedRectangle(cornerRadius: big ? 8 : 10).stroke(Ink.line, lineWidth: 0.5))
+                // 大表格子小,学习小印放不下:读过的那一格右上角一个小点
+                .overlay(alignment: .topTrailing) {
+                    if big, sec > 0 { Circle().fill(accent.opacity(sec >= Stats.learnedSec ? 0.9 : 0.4)).frame(width: 5, height: 5).padding(4) }
+                }
                 .contentShape(RoundedRectangle(cornerRadius: 10))
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(r.title) · \(c.title):\(title)" + (cell.n.map { ",\($0) 处" } ?? "") + "," + status(sec))
+            .accessibilityLabel("\(r.title) · \(c.title):\(title)" + (cell.n.map { ",\($0)" } ?? "") + "," + status(sec))
             .accessibilityAddTraits(.isButton)
         } else {
             // 空格(原文里没有这一格):一个淡淡的「—」,不可点
-            RoundedRectangle(cornerRadius: 10).stroke(Ink.line, style: StrokeStyle(lineWidth: 0.8, dash: [3, 3]))
-                .frame(width: Self.cellW, height: Self.cellH)
+            RoundedRectangle(cornerRadius: big ? 8 : 10).stroke(Ink.line, style: StrokeStyle(lineWidth: 0.8, dash: [3, 3]))
+                .frame(width: m.cellW, height: m.cellH)
                 .overlay { Text("—").font(.system(size: 15)).foregroundStyle(Ink.faint.opacity(0.7)) }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(r.title) · \(c.title):空")
         }
+    }
+
+    /// 点一格:落点带段的(穷通调候、三命日时、孝经)落到那一段;只到章的进章。
+    private func goCell(_ cell: StudyPack.Cell) {
+        if cell.at.seg != nil, let openAt { openAt(cell.at); return }
+        open(cell.at.ch)
     }
 
     // MARK: list(清单;顶层有子节点的按顶层分组筛,另可按字筛)
@@ -692,5 +733,32 @@ enum ReadOffset {
         guard let v = UserDefaults.standard.string(forKey: key(book)) else { return 0 }
         let p = v.split(separator: ":").compactMap { Int($0) }
         return p.count == 3 && p[0] == ch && p[1] == seg ? p[2] : 0
+    }
+}
+
+/// 大表(规格 §8.8 W4)按行分屏:行数过一屏的,每屏 10 行(三命通会六十甲子一屏一旬);小表一屏。纯函数,配单测。
+enum MatrixPaging {
+    static let perPage = 10
+    /// 行多于这个数才分屏(穷通十干一屏放得下)。
+    static let pageOver = 12
+    /// 格数多或列多的算大表,格子收小。
+    static func isLarge(rows: Int, cols: Int) -> Bool { cols > 6 || rows * cols > 40 }
+    static func pages(rows n: Int) -> [Range<Int>] {
+        guard n > 0 else { return [] }
+        guard n > pageOver else { return [0..<n] }
+        return stride(from: 0, to: n, by: perPage).map { $0..<min($0 + perPage, n) }
+    }
+    /// 大表格内的短题:题名以行键起头的(三命「甲子日子时」)去掉行键与随后的「日」,只留「子时」——行名已钉在左边。
+    static func short(_ title: String, row: String) -> String {
+        guard !row.isEmpty, title.hasPrefix(row) else { return title }
+        var t = title.dropFirst(row.count)
+        if t.first == "日" { t = t.dropFirst() }
+        return t.isEmpty ? title : String(t)
+    }
+    /// 一屏的小签:首行与末行的名(「甲子–癸酉」)。
+    static func label(_ titles: [String], _ r: Range<Int>) -> String {
+        guard let a = titles[safe: r.lowerBound] else { return "" }
+        guard r.count > 1, let b = titles[safe: r.upperBound - 1] else { return a }
+        return a + "–" + b
     }
 }

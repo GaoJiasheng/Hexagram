@@ -23,6 +23,9 @@ final class ReaderModel {
     let pack: BookPack
     var current: PageRef
     var showTranslation = false
+    /// 格律(规格 §8.8 W1):韵文段下排平仄与韵脚。全书通用一个开关,记在本机(同「显示插画」),默认关。
+    private(set) var showProsody = UserDefaults.standard.bool(forKey: ReaderModel.prosodyKey)
+    static let prosodyKey = "desk.prosody"
     var fontSize: CGFloat = 22
     private(set) var face: ReadingFont = .song
     @ObservationIgnored private var revealed: [Int: Set<Int>] = [:]   // 章 → 点开了译文的段
@@ -140,6 +143,7 @@ final class ReaderModel {
     var style: ReaderStyle {
         var s = ReaderStyle()
         s.showTranslation = showTranslation
+        s.prosody = showProsody
         s.fontSize = fontSize
         s.face = face
         s.bookID = book.id
@@ -206,6 +210,15 @@ final class ReaderModel {
     }
 
     func toggleTranslation() { showTranslation.toggle(); revealed.removeAll(); rebuild() }
+
+    /// 这本书有没有格律层(读法包 prosody):没有的书工具条不出「格律」。
+    var hasProsody: Bool { StudyStore.pack(book.id)?.prosody != nil }
+    /// 开 / 关格律:记到本机,重排,落回原来那一段。
+    func toggleProsody() {
+        showProsody.toggle()
+        UserDefaults.standard.set(showProsody, forKey: Self.prosodyKey)
+        rebuild()
+    }
 
     /// 轻点一段:展开 / 收起这一段的译文。留在这一段所在的页。
     func toggle(seg: Int, inChapter ch: Int) {

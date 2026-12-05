@@ -11,6 +11,8 @@ enum StudyRoute: Hashable, Identifiable {
     /// dissect:拆这一卷(伪书,章号)· flaw:一处破绽的卡(flaws 下标),见 ForgeryViews.swift。
     /// stanza:叠章对照(诗经,章号、诗题段),见 StanzaViews.swift。
     case card(StudyCardRef), set(String), index(String), skeleton(Int), spread(Int, Int, Int? = nil), yao(Int, Int), gua(Int), dissect(Int), flaw(Int), stanza(Int, Int)
+    /// 逐字格律(章号、段下标;规格 §8.8 W1,见 ProsodyViews.swift)。
+    case prosody(Int, Int)
     /// 概念层(组包,规格 §6.3,见 ConceptViews.swift):note 带「概念 · 伤官 ›」入口的详注 · concept 一张概念卡 ·
     /// concepts 全部概念(可筛)· history 这门学问的来路。这几层不要求这本书有读法包里的别的东西。
     /// note 的第二个值:这条注在哪(本书的章、段,k 是注的词;从阅读页点进来才有),认它是不是某条典故的用处。
@@ -46,6 +48,7 @@ enum StudyRoute: Hashable, Identifiable {
         case .dissect(let c): return "d:\(c)"
         case .flaw(let i): return "f:\(i)"
         case .stanza(let c, let t): return "z:\(c):\(t)"
+        case .prosody(let c, let s): return "r:\(c):\(s)"
         }
     }
     /// 入口里能开成表单一层的(筛读略掉的那几段不是表单,在阅读页就地展开)。
@@ -59,11 +62,12 @@ enum StudyRoute: Hashable, Identifiable {
         case .stanza(let c, let t): self = .stanza(c, t)
         case .concept(let id): self = .concept(id)
         case .pillar(let i): self = .pillar(i)
+        case .prosody(let c, let s): self = .prosody(c, s)
         }
     }
     /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
     var isCard: Bool {
-        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .conceptAt, .pillar, .allusion: return true; default: return false }
+        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .conceptAt, .pillar, .allusion, .prosody: return true; default: return false }
     }
 }
 
@@ -257,6 +261,8 @@ struct StudyBrowser: View {
                                   openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) }, jump: { onJump($0, nil) })
                 case .stanza(let ch, let t):
                     StudyStanzaPage(book: book, pack: pack, study: study, ch: ch, seg: t, accent: accent, measured: $measured, jump: { onJump($0, nil) })
+                case .prosody(let ch, let t):
+                    StudyProsodyPage(book: book, pack: pack, study: study, ch: ch, seg: t, accent: accent, measured: $measured, jump: { onJump($0, nil) })
                 }
             }
         }
@@ -345,6 +351,7 @@ struct StudyBrowser: View {
         case .dissect: return "拆这一卷"
         case .flaw(let i): return study.flaws[safe: i].map { "破绽 · " + $0.kindName } ?? "破绽"
         case .stanza: return "叠章对照"
+        case .prosody: return "逐字格律"
         }
     }
 }

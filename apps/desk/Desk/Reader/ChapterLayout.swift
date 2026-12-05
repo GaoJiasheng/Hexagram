@@ -39,6 +39,13 @@ extension NSAttributedString.Key {
     static let deskNeeds = NSAttributedString.Key("desk.needs")
     /// 一段里从中间另起的节头(颜氏家训一段开了几则事例,规格 §1 layers.head):值是节键。分页防孤行靠它(节头不落栏底)。
     static let deskHead = NSAttributedString.Key("desk.head")
+    /// 格律行(规格 §8.8 W1)上的一个平仄符号:值是「p / z / r / d / .」,后面可接「|色号」(入韵句句末那一符描成本部的颜色)。
+    /// 字本身是一个全角空白占位,圆由 DeskLayoutManager 画(○ 平 · ● 仄与入声 · ◐ 两读 · ◌ 韵书未收)——画时取色,深浅外观自己跟着变。
+    static let deskTone = NSAttributedString.Key("desk.tone")
+    /// 格律行上的韵部小签(「人 十一真」):值是色号(0 不着色)。框与底色由 DeskLayoutManager 画。
+    static let deskRhyme = NSAttributedString.Key("desk.rhyme")
+    /// 格律这一段(凡例行与各段下的格律行):值是给读屏念的话。旁白把它单独当一个元素,不并进下一段。
+    static let deskProsody = NSAttributedString.Key("desk.prosody")
 }
 
 extension UIColor {
@@ -132,6 +139,7 @@ final class DeskLayoutManager: NSLayoutManager {
                 UIBezierPath(roundedRect: box, cornerRadius: box.height / 2).fill()
             }
         }
+        drawProsody(ts, chars: chars, glyphsToShow: glyphsToShow, origin: origin)
         for b in ruleLines(ts, chars: chars, glyphsToShow: glyphsToShow) {
             tint.withAlphaComponent(0.55).setFill()
             UIBezierPath(roundedRect: b.offsetBy(dx: origin.x, dy: origin.y), cornerRadius: b.width / 2).fill()
@@ -142,6 +150,71 @@ final class DeskLayoutManager: NSLayoutManager {
             UIBezierPath(roundedRect: box, cornerRadius: 12).fill()
             tint.withAlphaComponent(0.75).setFill()
             UIBezierPath(roundedRect: CGRect(x: box.minX, y: box.minY + 10, width: 3.5, height: max(box.height - 20, 4)), cornerRadius: 2).fill()
+        }
+    }
+
+    /// 格律行(规格 §8.8 W1):平仄符号一字一圆(○ 平 · ● 仄 / 入声 · ◐ 两读 · ◌ 韵书未收),韵部小签一圈细框(同部同色)。
+    /// 符号的字是全角空白占位,这里按字形框画;颜色在画的时候取,深浅外观切换不用重排。
+    private func drawProsody(_ ts: NSTextStorage, chars: NSRange, glyphsToShow: NSRange, origin: CGPoint) {
+        let ink = UIColor.inkSoft
+        ts.enumerateAttribute(.deskTone, in: chars) { v, r, _ in
+            guard let v = v as? String, let code = v.first else { return }
+            let g = NSIntersectionRange(glyphRange(forCharacterRange: r, actualCharacterRange: nil), glyphsToShow)
+            guard g.length > 0, let font = ts.attribute(.font, at: r.location, effectiveRange: nil) as? UIFont else { return }
+            let color = v.split(separator: "|").dropFirst().first.flatMap { Int($0) }.flatMap(RhymeColor.of) ?? ink
+            for gi in g.location..<NSMaxRange(g) {
+                guard let tc = textContainer(forGlyphAt: gi, effectiveRange: nil) else { continue }
+                let box = boundingRect(forGlyphRange: NSRange(location: gi, length: 1), in: tc)
+                var lineR = NSRange()
+                let lf = lineFragmentRect(forGlyphAt: gi, effectiveRange: &lineR)
+                let base = lf.minY + location(forGlyphAt: gi).y
+                // 格的中线:这一字到下一字(同一行)的起点之间——格宽含字距补的那一截
+                let x0 = lf.minX + location(forGlyphAt: gi).x
+                let x1 = gi + 1 < NSMaxRange(lineR) ? lf.minX + location(forGlyphAt: gi + 1).x : box.maxX
+                let d = font.pointSize * 0.62
+                let c = CGPoint(x: origin.x + (x1 > x0 ? (x0 + x1) / 2 : box.midX), y: origin.y + base - font.capHeight * 0.5)
+                Self.toneMark(code, in: CGRect(x: c.x - d / 2, y: c.y - d / 2, width: d, height: d), color: color, faint: .inkFaint)
+            }
+        }
+        ts.enumerateAttribute(.deskRhyme, in: chars) { v, r, _ in
+            guard let n = v as? Int else { return }
+            let g = NSIntersectionRange(glyphRange(forCharacterRange: r, actualCharacterRange: nil), glyphsToShow)
+            guard g.length > 0 else { return }
+            let color = RhymeColor.of(n)
+            for b in lineBoxes(ts, glyphs: g, origin: origin) {
+                let box = b.insetBy(dx: 0, dy: b.height * 0.06)
+                let p = UIBezierPath(roundedRect: box, cornerRadius: 4)
+                if let color {
+                    color.withAlphaComponent(0.12).setFill(); p.fill()
+                    color.withAlphaComponent(0.55).setStroke()
+                } else {
+                    UIColor.inkFaint.withAlphaComponent(0.6).setStroke()
+                }
+                p.lineWidth = 0.8
+                p.stroke()
+            }
+        }
+    }
+
+    /// 画一个平仄符号(阅读页与格律表单共用一套画法):p 空心 · z / r 实心 · d 左半实 · . 虚线圈(淡)。
+    static func toneMark(_ code: Character, in rect: CGRect, color: UIColor, faint: UIColor) {
+        let lw = max(1, rect.width * 0.14)
+        let ring = UIBezierPath(ovalIn: rect.insetBy(dx: lw / 2, dy: lw / 2))
+        ring.lineWidth = lw
+        switch code {
+        case "z", "r":
+            color.setFill(); UIBezierPath(ovalIn: rect).fill()
+        case "d":
+            color.setStroke(); ring.stroke()
+            let half = UIBezierPath()
+            half.addArc(withCenter: CGPoint(x: rect.midX, y: rect.midY), radius: rect.width / 2, startAngle: .pi / 2, endAngle: .pi * 1.5, clockwise: true)
+            half.close()
+            color.setFill(); half.fill()
+        case "p":
+            color.setStroke(); ring.stroke()
+        default:
+            ring.setLineDash([lw * 0.9, lw * 1.1], count: 2, phase: 0)
+            faint.setStroke(); ring.stroke()
         }
     }
 
@@ -309,6 +382,8 @@ struct ReaderStyle: Equatable {
     var citeColor: UIColor { accent.mixed(with: soft, 0.45) }
     /// 筛读(规格 §2 H):这一章只排这几段,连着略掉的几段收成一行「…… 略 N 段」。nil = 整章照排。段号不变。
     var visible: Set<Int>? = nil
+    /// 格律(规格 §8.8 W1):读法包有 prosody 的章,韵文段下各排一段平仄与韵脚。工具条「格律」开关,默认关。
+    var prosody = false
 }
 
 /// 一章的排版与分页:整章排成一条文字流,按栏的大小切进一个个文字容器(TextKit 1 的多容器分页)。
@@ -1167,6 +1242,9 @@ final class ChapterLayout {
             out.append(disLine(needsLine != nil ? style.fontSize * 0.55 : style.fontSize * 1.2))
         }
         if let needsLine { out.append(needsLine(style.fontSize * 1.2)) }
+        // 格律(规格 §8.8 W1):开着、且这一章在读法包 prosody 里的,章首一行凡例(符号与「依韵书所记,不判合律与否」)
+        let prosody = style.prosody ? study?.prosody : nil
+        if let pr = prosody, let cfg = pr.chapter(ch.no) { out.append(Self.prosodyLegend(cfg, style: style, center: style.verse || (ch.verse ?? false))) }
         // 分层版式(读法包 marks;规格 docs/desk-reading-spec.md §2 A):段按所属层的 style 排——flush 顶格 · flush-bold 顶格加重 ·
         // indent 低一格 · quiet 小一号淡一些 · rule 左侧一道细线(DeskLayoutManager 画)。段上方标段名(层名 · label,有卡的带小 i 可点);
         // 节(open … close)起处另起节头。没有 marks 的书照旧平排。周易的卦另有几样数据表达不了的:爻题着色可点、文言节头下一句交代、爻辞与小象挨着。
@@ -1267,6 +1345,9 @@ final class ChapterLayout {
             // 语录体(论语)每条前面标条号,小一号、主题色,方便「某篇第几条」这样指认
             let isLine = s.line != nil && s.label != nil && s.label != "象"
             let isTitle = s.kind == "title"          // 诗题(《关雎》):章内小标题
+            // 这一段下面要不要排格律行:段与它之间只留一点空,段间的留白挪到格律行后面
+            let prosLines: [StudyProsody.Line]? = isTitle ? nil : prosody?.lines(ch: ch.no, seg: i)
+            if prosLines != nil { os.paragraphSpacing = style.fontSize * 0.3 }
             let m = marks[i]
             let layerKey = marks.isEmpty ? nil : study?.layerKey(ch: ch.no, seg: i)
             let layer = layerKey.flatMap { study?.layers[$0] }
@@ -1570,6 +1651,12 @@ final class ChapterLayout {
             }
             if let rule, !exSplit { para.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: para.length)) }
             block.append(para)
+            if let pl = prosLines, let pr = prosody, let cfg = pr.chapter(ch.no) {
+                let pb = Self.prosodyBlock(pl, text: s.o, prosody: pr, tones: cfg.tones, style: style, ch: ch.no, seg: i,
+                                           center: verse, indent: indent, spacing: open ? style.fontSize * 0.45 : gap)
+                if let rule { pb.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: pb.length)) }
+                block.append(pb)
+            }
             if open, let t = s.t {
                 var tps = tsy
                 if indent > 0, let c = tsy.mutableCopy() as? NSMutableParagraphStyle {
@@ -1585,6 +1672,109 @@ final class ChapterLayout {
             }
             out.append(block)
         }
+        return out
+    }
+}
+
+// MARK: 格律行(规格 §8.8 W1)
+
+extension ChapterLayout {
+    /// 格律行的字号(界面元件:随正文字号走,但小一档,免挤坏窄屏)。
+    static func prosodySize(_ style: ReaderStyle) -> CGFloat { max(12, style.fontSize * 0.6) }
+
+    /// 平仄符号的占位:一个全角空白(宽一个字),圆由 DeskLayoutManager 按 .deskTone 画。
+    /// advance:每个占位要占多宽(给了就用字距补齐到正文一个字的宽,符号正落在各字之下)。
+    private static func toneRun(_ codes: [String], font: UIFont, advance: CGFloat? = nil) -> NSAttributedString {
+        let out = NSMutableAttributedString()
+        let kern = advance.map { max(0, $0 - font.pointSize) } ?? 0
+        for c in codes { out.append(NSAttributedString(string: "\u{3000}", attributes: [.font: font, .deskTone: c, .kern: kern])) }
+        return out
+    }
+
+    /// 韵部小签:「人 十一真」。两头各留四分之一个字的空(框画到这里),字与字之间不断行。
+    private static func rhymeTag(end: String?, part: String?, color: Int, size: CGFloat, style: ReaderStyle) -> NSAttributedString {
+        let font = UIFont.systemFont(ofSize: size * 0.9, weight: .medium)
+        let words = [end, part].compactMap { $0 }.filter { !$0.isEmpty }
+        guard !words.isEmpty else { return NSAttributedString() }
+        let fg = RhymeColor.of(color) ?? style.soft
+        // 没有韵部(本首里不与别句同部)的只写句末字,淡色、不加框
+        guard part != nil else { return NSAttributedString(string: words.joined(), attributes: [.font: font, .foregroundColor: style.faint]) }
+        let body = words.joined(separator: "\u{2009}")
+        let t = (["\u{2005}"] + body.map(String.init) + ["\u{2005}"]).joined(separator: "\u{2060}")
+        return NSAttributedString(string: t, attributes: [.font: font, .foregroundColor: fg, .deskRhyme: color])
+    }
+
+    /// 一段韵文下面的格律行。标平仄的章一句一行(符号 + 韵部签);只标韵脚的章各句的签顺次排成一行(窄屏自动折行)。
+    /// 整段属这一段(.deskSeg),点了出逐字说明(@prosody:章:段);不进正文层,划线、注释坐标不受影响。
+    static func prosodyBlock(_ lines: [StudyProsody.Line], text o: String, prosody pr: StudyProsody, tones: Bool, style: ReaderStyle,
+                             ch: Int, seg: Int, center: Bool, indent: CGFloat, spacing: CGFloat) -> NSMutableAttributedString {
+        let size = prosodySize(style)
+        let symFont = UIFont.systemFont(ofSize: size)
+        let chars = StudyProsody.pair(lines, text: o)
+        let out = NSMutableAttributedString()
+        // 标平仄、居中排的韵文(近体一句一行):符号一字一格、格宽同正文一个字,块左齐到正文那一行的起点——
+        // 圆正落在各字之下,句末签接在句末标点的位置之后。正文一行 = 字数 + 一个句末标点,每字宽 = 字号 + 字距 0.6
+        let adv = style.fontSize + 0.6
+        let n = lines.map(\.tones.count).max() ?? 0
+        let underChars = tones && center && n > 0 && style.pageWidth > 0 && CGFloat(n + 1) * adv <= style.pageWidth - indent
+        let lead: CGFloat = underChars ? indent + floor((style.pageWidth - indent - CGFloat(n + 1) * adv) / 2) : indent
+        let gapFont = UIFont.systemFont(ofSize: size * 0.9)
+        for (j, l) in lines.enumerated() {
+            let cs = chars?[j]
+            let end = cs?.last.map(String.init)
+            let part = pr.partName(l.part)
+            if tones && !l.tones.isEmpty {
+                if j > 0 { out.append(NSAttributedString(string: "\u{2028}", attributes: [.font: symFont])) }
+                var codes = l.marks.map(\.code)
+                if l.color > 0, let last = codes.indices.last { codes[last] += "|\(l.color)" }
+                out.append(toneRun(codes, font: symFont, advance: underChars ? adv : nil))
+                let tag = rhymeTag(end: part == nil ? nil : end, part: part, color: l.color, size: size, style: style)
+                if tag.length > 0 {
+                    out.append(NSAttributedString(string: "\u{2002}", attributes: [.font: gapFont]))
+                    out.append(tag)
+                }
+            } else {
+                if j > 0 { out.append(NSAttributedString(string: "\u{2002}\u{2002}", attributes: [.font: gapFont])) }
+                out.append(rhymeTag(end: end, part: part, color: l.color, size: size, style: style))
+            }
+        }
+        out.append(NSAttributedString(string: "\n", attributes: [.font: symFont]))
+        let ps = NSMutableParagraphStyle()
+        ps.alignment = center && !underChars ? .center : .natural
+        ps.lineSpacing = size * 0.55
+        ps.paragraphSpacing = spacing
+        ps.firstLineHeadIndent = lead; ps.headIndent = lead
+        let spoken = "格律," + lines.enumerated().map { j, l in pr.spoken(l, chars: chars?[j]) }.joined(separator: "；")
+        out.addAttributes([.paragraphStyle: ps, .deskSeg: seg, .deskProsody: spoken, .deskCard: StudyEntry.prosody(ch: ch, seg: seg).raw],
+                          range: NSRange(location: 0, length: out.length))
+        return out
+    }
+
+    /// 章首的格律凡例:「格律 · 平水韵　○ 平　● 仄　◐ 两读　◌ 未收」+「同色为同部 · 依韵书所记,不判合律与否」。不属于任何段。
+    static func prosodyLegend(_ cfg: StudyProsody.Chapter, style: ReaderStyle, center: Bool) -> NSAttributedString {
+        let size = prosodySize(style)
+        let font = UIFont.systemFont(ofSize: size * 0.9, weight: .medium)
+        let symFont = UIFont.systemFont(ofSize: size * 0.9)
+        let head: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: size * 0.9, weight: .semibold), .foregroundColor: style.accent, .kern: 1.5]
+        let plain: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: style.soft]
+        let out = NSMutableAttributedString(string: "格律 · " + StudyProsody.schemeName(cfg.scheme), attributes: head)
+        if cfg.tones {
+            for (c, w) in [("p", "平"), ("z", "仄"), ("d", "两读"), (".", "未收")] {
+                out.append(NSAttributedString(string: "\u{2003}", attributes: plain))
+                out.append(toneRun([c], font: symFont))
+                out.append(NSAttributedString(string: "\u{2009}" + w, attributes: plain))
+            }
+        }
+        out.append(NSAttributedString(string: "\u{2028}", attributes: plain))
+        let tail = (cfg.tones ? "入声字亦画实心 · " : "") + "句末同色为同部 · 依韵书所记,不判合律与否"
+        out.append(NSAttributedString(string: tail + "\n", attributes: [.font: UIFont.systemFont(ofSize: size * 0.82), .foregroundColor: style.faint]))
+        let ps = NSMutableParagraphStyle()
+        ps.alignment = center ? .center : .natural
+        ps.lineSpacing = size * 0.35
+        ps.paragraphSpacing = style.fontSize * 1.0
+        let spoken = "格律,依" + StudyProsody.schemeName(cfg.scheme) + (cfg.tones ? "标平仄:空心圈平,实心圈仄,入声字也是实心,半实两读,虚线圈韵书未收。" : "只标韵脚。")
+            + "句末同色为同部。依韵书所记,不判合律与否。"
+        out.addAttributes([.paragraphStyle: ps, .deskSeg: -1, .deskProsody: spoken], range: NSRange(location: 0, length: out.length))
         return out
     }
 }

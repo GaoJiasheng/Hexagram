@@ -434,6 +434,8 @@ struct ReaderScreen: View {
         TypesetDump.run(chapters: model.pack.chapters, unit: model.book.unit, style: model.style)
         // DESK_PATH=<路径键> 启动即生效(speaker:<who> 只看一个人;空串 = 通读);DESK_OPEN=paths 打开读法表单
         if let k = env["DESK_PATH"] { model.setPath(k.isEmpty ? nil : k) }
+        // DESK_PROSODY=1 / 0:启动即开 / 关格律(记到本机,同点工具条「律」)
+        if let v = env["DESK_PROSODY"], (v == "1") != model.showProsody { model.toggleProsody() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             if env["DESK_OPEN"] == "baihua" {
                 // DESK_SUB=1-2 打开这一章的那一篇细粒度白话;DESK_BLOCK=-1 落到最后一块(看篇末)
@@ -483,6 +485,7 @@ struct ReaderScreen: View {
             else if env["DESK_OPEN"] == "dissect" { sheet = .study(.dissect(model.current.ch)) }      // 拆这一卷(伪书,当前章)
             else if let f = env["DESK_FLAW"].flatMap(Int.init) { sheet = .study(.flaw(f)) }      // 伪书第 f 条破绽的卡(flaws 下标)
             else if env["DESK_OPEN"] == "skeleton" { sheet = .study(.skeleton(model.current.ch)) }      // 这一篇怎么走(当前章)
+            else if let t = env["DESK_PROSODY_SEG"].flatMap(Int.init) { sheet = .study(.prosody(model.current.ch, t)) }      // 逐字格律(当前章第 t 段)
             else if let t = env["DESK_STANZA"].flatMap(Int.init) { sheet = .study(.stanza(model.current.ch, t)) }      // 叠章对照(诗经:DESK_BOOK=shijing DESK_CH=章 DESK_STANZA=诗题段下标)
             else if let s = env["DESK_SPREAD"].flatMap(Int.init) { sheet = .study(.spread(model.current.ch, s, env["DESK_SPREAD_STEP"].flatMap(Int.init))) }   // 当前章第 s 段的摊开表(DESK_SPREAD_STEP=i 滚到第 i 步的第一组,同步名行下的摊开)
             else if let i = env["DESK_STEP"].flatMap(Int.init), let st = StudyStore.pack(model.book.id)?.skeleton(ch: model.current.ch)?.steps[safe: i] {
@@ -577,6 +580,7 @@ struct ReaderScreen: View {
             if hSize == .regular {
                 if hasDeep { float("book.pages", label: model.book.deepLabel) { openDeepHere() } }
                 if hasArt { float(showArt ? "photo.fill" : "photo", label: showArt ? "隐藏插画" : "显示插画", on: showArt) { showArt.toggle() } }
+                if model.hasProsody { prosodyButton }
                 translateButton
                 settingsButton
                 if let t = reciteT { float("text.quote", label: "背这一章") { model.touch(); recite = t } }
@@ -584,6 +588,7 @@ struct ReaderScreen: View {
                 float("highlighter", label: "划线与批注") { sheet = .marks }
                 tocButton
             } else {
+                if model.hasProsody { prosodyButton }
                 translateButton
                 settingsButton
                 tocButton
@@ -623,6 +628,19 @@ struct ReaderScreen: View {
                 .background(model.showTranslation ? AnyShapeStyle(theme.accentColor) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
         }
         .accessibilityLabel(model.showTranslation ? "收起全部译文" : "展开全部译文")
+    }
+
+    /// 「格律」开关(规格 §8.8 W1;只在读法包有 prosody 的书上出):开着时韵文段下排平仄与韵脚,样子同「译」。
+    private var prosodyButton: some View {
+        Button { model.touch(); UIImpactFeedbackGenerator(style: .light).impactOccurred(); model.toggleProsody() } label: {
+            Text("律").font(Fonts.song(15, bold: true)).frame(width: 38, height: 38)
+                .foregroundStyle(model.showProsody ? .white : Ink.text)
+                .background(model.showProsody ? AnyShapeStyle(theme.accentColor) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+        }
+        .accessibilityLabel("格律")
+        .accessibilityValue(model.showProsody ? "已显示平仄与韵脚" : "未显示")
+        .accessibilityHint(model.showProsody ? "收起平仄与韵脚" : "在韵文段下排出平仄与韵脚;依韵书所记,不判合律与否")
+        .accessibilityAddTraits(model.showProsody ? .isSelected : [])
     }
 
     private var settingsButton: some View {
