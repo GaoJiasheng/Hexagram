@@ -70,7 +70,8 @@ struct TOCSheet: View {
         }
         }
         .background(Ink.paper)
-        .presentationDetents(panel ? [.large] : [.fraction(0.62), .large])
+        // iPad 竖屏的表单本来就比屏矮一截,再取 62% 只剩半屏多一点、一屏看不到几章(11-30 看到的);iPad 直接整高
+        .presentationDetents(panel || UIDevice.current.userInterfaceIdiom == .pad ? [.large] : [.fraction(0.62), .large])
         .presentationDragIndicator(panel ? .hidden : .visible)
         .presentationBackground(Ink.paper)
     }
