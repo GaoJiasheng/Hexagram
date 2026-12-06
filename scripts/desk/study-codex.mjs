@@ -867,6 +867,27 @@ export function clauseWith(o, term) {
   for (const c of clauses(o)) { if (pos >= acc && pos < acc + c.length) { const t = c.replace(/[\uff0c\u3002\uff1b\uff1a\uff1f\uff01\u3001,.;:?!\u300d\u300f\uff09]+$/u, '').replace(/^[\u300c\u300e\uff08]+/u, ''); return t.includes(term) ? t : term } acc += c.length }
   return term
 }
+/**
+ * 说话人 id 撞车(2026-12-07,列子漏过的那一类):mergeUnits 对 newSpeakers 是「先到为准」,
+ * 不同单元给同一个 id 起了不同的 name(严恢被并进颜回、申子被并进慎子),后到的那人就静默挂到了先到的名下;
+ * shape.speakers 又压过单元(assemblePack 里 shape 在后),单元补的同 id 异名也一样被吞。
+ * 返回 ['<id>:单元 02「甲」/ 单元 07「乙」', …];同一人的异称也算(要么换 id,要么把 name 写成一样)。
+ */
+export function speakerClashes(outs, shapeSpeakers = {}) {
+  const first = new Map(), clash = []
+  for (const [i, u] of outs.entries()) {
+    const tag = `单元 ${u.unit != null ? unitNo(u.unit) : i + 1}`
+    for (const [k, s] of Object.entries(u.newSpeakers || {})) {
+      const sh = shapeSpeakers?.[k]
+      if (sh && sh.name !== s.name) clash.push(`${k}:shape「${sh.name}」/ ${tag}「${s.name}」`)
+      const prev = first.get(k)
+      if (!prev) first.set(k, { name: s.name, tag })
+      else if (prev.name !== s.name) clash.push(`${k}:${prev.tag}「${prev.name}」/ ${tag}「${s.name}」`)
+    }
+  }
+  return clash
+}
+
 /** 汇各单元的输出:{ marks, skeleton, topics:[{key,ch,seg,k,note}], recite:[{ch,seg,k}], parallel:[ch], thesisHint:{ch:[…]}, newSpeakers }。 */
 export function mergeUnits(outs) {
   const res = { marks: {}, skeleton: {}, topics: [], recite: [], parallel: [], stories: [], thesisHint: {}, newSpeakers: {}, split: new Set() }

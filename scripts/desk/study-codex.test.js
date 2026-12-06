@@ -7,6 +7,7 @@ import {
   CLASS_OF, planUnits, buildUnitInput, sanitizeUnit, buildShapeInput, sanitizeShape, parseErr, pruneOnce, echoCandidates, clauseWith,
   mergeUnits, assemblePack, buildBookInput, sanitizeBook, createRunner, texts, trimDeep, redFor, META_RE, keysFor,
   spreadPick, pickConcept, specFor, CLASSES, hasDataStage, unitOpts, featureOn, GIST_MIN_SEG, machineSummary, estimate, FORCE_OFF,
+  speakerClashes,
 } from './study-codex.mjs'
 import { applyStudy, writeStaged, groupErrors } from './study-apply.mjs'
 import { checkStudy, quizShortfall, TOP_KEYS } from './check-desk-study.mjs'
@@ -550,5 +551,18 @@ describe('第二轮:机算并进包', () => {
     const rows = estimate(['zhenquan'], { getBook: () => ({ chapters: [{ no: 1, title: '原序', segs: [{ o: '序。' }] }] }) })
     expect(rows[0].units).toBe(0)
     expect(rows[0].tokens).toBeLessThan(100000)
+  })
+})
+
+describe('说话人 id 撞车(2026-12-07)', () => {
+  it('不同单元同 id 异名、单元与 shape 同 id 异名都报;同名不报', () => {
+    const outs = [
+      { unit: 1, newSpeakers: { yanhui: { name: '颜回' }, guanyin: { name: '关尹' } } },
+      { unit: 2, newSpeakers: { yanhui: { name: '严恢' }, guanyin: { name: '关尹' } } },
+      { unit: 3, newSpeakers: { yuxiong: { name: '粥熊' } } },
+    ]
+    const c = speakerClashes(outs, { yuxiong: { name: '鬻熊' } })
+    expect(c).toEqual(['yanhui:单元 01「颜回」/ 单元 02「严恢」', 'yuxiong:shape「鬻熊」/ 单元 03「粥熊」'])
+    expect(speakerClashes([{ unit: 1, newSpeakers: { a: { name: '甲' } } }, { unit: 2, newSpeakers: { a: { name: '甲' } } }])).toEqual([])
   })
 })

@@ -11,9 +11,17 @@ import path from 'node:path'
 import { checkStudy, makeBookGetter } from './check-desk-study.mjs'
 import { ROOT } from './concepts-lib.mjs'
 import { readJson, writeJson } from './extras-codex.mjs'
-import { CLASS_OF, STAGED, workDir, planUnits, unitNo, unitOpts, hasDataStage, mergeUnits, assemblePack } from './study-codex.mjs'
+import { CLASS_OF, STAGED, workDir, planUnits, unitNo, unitOpts, hasDataStage, mergeUnits, assemblePack, speakerClashes } from './study-codex.mjs'
 
 const AUTHORED = path.join(ROOT, 'scripts/authored')
+
+/**
+ * 说话人 id 撞车闸(speakerClashes)只对新稿生效。第一轮已上线的这六本过不了,真源不为过闸改动,撞车只打成提示:
+ * 多数是同一人的异称(长短经 刘邦 / 汉高帝、曹操 / 魏武帝;韩非子 晋文公重耳 / 晋文公;坛经 大众 / 众人……),
+ * 也有真撞车留在线上待另批核改的——长短经 shenzi 慎子 / 申子、zhaozi 赵咨 / 昭子、lixiong 李熊 / 李雄、zhujun 邾君 / 朱隽、
+ * tangju 唐且 / 唐睢;韩非子 huoyuezhe 难者 / 或曰者(shape 与单元)。清单见 docs/review/staged-2026-12-07/README.md。
+ */
+export const SPEAKER_CLASH_GRANDFATHERED = new Set(['changduanjing', 'chuanxilu', 'hanfeizi', 'mozi', 'tanjing', 'weimojie'])
 
 /** 从工作目录收三步的产出。返回 { shape, outs, bookOut, missing:[单元号], notes:[…] } 或 { fail }。 */
 export function collectStudy(work, book) {
@@ -53,10 +61,13 @@ export function applyStudy(id, { work = workDir(id), book, books = makeBookGette
   const got = collectStudy(work, book)
   if (got.fail) return { errors: [got.fail], notes: [] }
   if (got.missing.length && !allowMissing) return { errors: [`单元 ${got.missing.join('、')} 还没有输出(先跑 data;或加 --allow-missing 先拼已有的)`], notes: got.notes }
+  const clashes = speakerClashes(got.outs, got.shape.speakers)
+  const clashErr = SPEAKER_CLASH_GRANDFATHERED.has(id) ? [] : clashes.map((c) => `${id} · speakers.${c} —— 同一 id 名字不同(换 id,或同一人就把 name 写成一样)`)
+  if (clashes.length && !clashErr.length) got.notes.push(`说话人 id 同名异称 ${clashes.length} 处(第一轮旧稿,只提示不拦)`)
   const merged = mergeUnits(got.outs)
   const { pack, notes } = assemblePack(id, { shape: got.shape, merged, bookOut: got.bookOut, book })
   const { errors, offsite } = checkStudy(pack, book, { books })
-  return { pack, errors, offsite, notes: [...got.notes, ...notes] }
+  return { pack, errors: [...clashErr, ...errors], offsite, notes: [...got.notes, ...notes] }
 }
 
 /** 写暂存;目标若落在 scripts/authored/ 下直接拒(防手误传 --out)。 */
