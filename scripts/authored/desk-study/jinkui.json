@@ -1188,8 +1188,7 @@
           "ch": 1,
           "seg": 1
         }
-      },
-      "set": "concept:shanggong"
+      }
     },
     "c-maizheng": {
       "name": "脉证",
@@ -1209,8 +1208,7 @@
           "ch": 1,
           "seg": 0
         }
-      },
-      "set": "concept:maizheng"
+      }
     },
     "c-fufang": {
       "name": "附方",
@@ -2009,35 +2007,6 @@
     }
   ],
   "sets": {
-    "concept:shanggong": {
-      "kind": "concept",
-      "name": "上工治未病",
-      "card": "c-shanggong",
-      "items": [
-        {
-          "at": {
-            "ch": 1,
-            "seg": 1,
-            "k": "上工治未病"
-          },
-          "note": "以肝病传脾为例，说上工见病知传、先实未病之脏"
-        }
-      ]
-    },
-    "concept:maizheng": {
-      "kind": "concept",
-      "name": "脉证",
-      "card": "c-maizheng",
-      "items": [
-        {
-          "at": {
-            "ch": 1,
-            "seg": 0,
-            "k": "脉证二条"
-          }
-        }
-      ]
-    },
     "concept:fufang": {
       "kind": "concept",
       "name": "附方",
