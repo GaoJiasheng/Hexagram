@@ -22,7 +22,7 @@
 //         长章拆单元后整章的论点(thesis)——才起一次 Codex。book/in.json → book/out.json。没有这两样就不起。
 import fs from 'node:fs'
 import path from 'node:path'
-import { checkStudy, quizShortfall, clauses, TOP_KEYS, LIMITS, XREF_KINDS, OUTLINE_KINDS, LAYER_STYLES, SPEAKER_KINDS } from './check-desk-study.mjs'
+import { checkStudy, quizShortfall, clauses, TOP_KEYS, LIMITS, XREF_KINDS, OUTLINE_KINDS, LAYER_STYLES, SPEAKER_KINDS, GIST_HEAD_BANNED } from './check-desk-study.mjs'
 import { ROOT, getBook as defaultGetBook, titleOf, runCodex as defaultRunCodex, len, LIMIT_RE, redOf, RED_OF_BATCH, COMMON } from './concepts-lib.mjs'
 import { docParas, loadDaoduDoc, siteSources, readJson, writeJson, sizeOf } from './extras-codex.mjs'
 import { bookById } from './books.mjs'
@@ -623,10 +623,9 @@ export const hasDataStage = (id, plan = null) => FEATURES[CLASS_OF[id]].some((f)
 export const GIST_MIN_SEG = 21
 // 故事梗概的下限(短于此等于没说)
 export const STORY_BRIEF_MIN = 10
-// 段旨不许的套话头(「本段」「书里」「经文」「指出」……):直接说内容
-// 「述……」「言……」开头(「述东方诸佛……」「言炉鼎……」)也是套话头;第一轮真源里的 63 条 2026-12-07 已逐条改写,
-// 这两种自此由全局闸 check-desk-study(GIST_HEAD_BANNED)对全部包拦;其余几种(本段 / 书里 / 指出……)仍只拦新稿
-export const GIST_BAD_HEAD = /^(本段|此段|这一段|该段|本章|此章|书里|书中|经文|原文|作者|文中|这里|此处|述|言)|^.{0,6}指出/
+// 段旨不许的套话头(「本段」「书里」「经文」「指出」「述」「言」……):直接说内容。
+// 与全局闸 check-desk-study 的 GIST_HEAD_BANNED 是同一条(2026-12-07 全部读法包清完后并入全局闸);这里起草时先剔,免得整包过不了闸
+export const GIST_BAD_HEAD = GIST_HEAD_BANNED
 
 /**
  * 一个单元的输出核。逐章逐键清(章段在本单元、k 是原文精确子串、who 在名单里、字数、指着产品说话的词),

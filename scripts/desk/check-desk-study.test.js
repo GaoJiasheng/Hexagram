@@ -88,6 +88,17 @@ describe('读法包闸', () => {
     expect(has(run(base({ skeleton: { 1: { thesis: '论', steps: [{ title: '步', from: 0, to: 1, gist: '言谈须有义法' }] } } })), /步旨以「言」起头/)).toBe(true)
   })
 
+  it('段旨 / 步旨不许「本段」「原文」「书里」「作者」…或开头几字内「指出」起头', () => {
+    for (const [g, head] of [['原文谓衄家不可发汗', '原文'], ['书里记玄觉号一宿觉', '书里'], ['本段讲列子居郑圃', '本段'], ['作者主张按五帝后裔定五德', '作者'], ['这里说的是测隐', '这里'], ['指出天下之害起于不相爱', '指出'], ['墨子指出教人学而执有命相悖', '墨子指出'], ['引诸家论将，指出勇非全才', '引诸家论将，指出']]) {
+      expect(has(run(base({ marks: { 1: { 1: { gist: g } } } })), new RegExp(`段旨以「${head}」起头`))).toBe(true)
+    }
+    expect(has(run(base({ skeleton: { 1: { thesis: '论', steps: [{ title: '步', from: 0, to: 1, gist: '承上指出偏材非中庸之德' }] } } })), /步旨以「承上指出」起头/)).toBe(true)
+    // 说出内容的写法不误伤:「原道」不是「原文」,「指出」落在第七字以后不算起头
+    for (const g of ['原道一篇推本仁义', '墨子以义责攻宋之失', '荀子驳孟子性善之说，指出其不察', '这一步收束全章']) {
+      expect(has(run(base({ marks: { 1: { 1: { gist: g } } } })), /起头/)).toBe(false)
+    }
+  })
+
   it('marks:label / card 须是字符串;open / close 可为数组;says 的 who / k / n', () => {
     const r = run(base({ cards: { a: { name: '甲' } }, marks: { 1: { 1: { label: ['甲', '乙'], card: ['a'], open: ['x', 'y'], close: ['y', 'x'] } } } }))
     expect(has(r, /label 须是字符串/)).toBe(true)
