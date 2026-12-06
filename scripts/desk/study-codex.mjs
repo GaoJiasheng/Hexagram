@@ -624,7 +624,9 @@ export const GIST_MIN_SEG = 21
 // 故事梗概的下限(短于此等于没说)
 export const STORY_BRIEF_MIN = 10
 // 段旨不许的套话头(「本段」「书里」「经文」「指出」……):直接说内容
-export const GIST_BAD_HEAD = /^(本段|此段|这一段|该段|本章|此章|书里|书中|经文|原文|作者|文中|这里|此处)|^.{0,6}指出/
+// 「述……」开头(「述东方诸佛……」「述改号服色……」)也是套话头,2026-12-06 起只拦新稿:第一轮已入真源的 57 本里有 40 处(段旨 33、骨架步 7),
+// 全局闸 check-desk-study 不查套话头,故已上线的包不受影响
+export const GIST_BAD_HEAD = /^(本段|此段|这一段|该段|本章|此章|书里|书中|经文|原文|作者|文中|这里|此处|述)|^.{0,6}指出/
 
 /**
  * 一个单元的输出核。逐章逐键清(章段在本单元、k 是原文精确子串、who 在名单里、字数、指着产品说话的词),
@@ -706,7 +708,7 @@ export function sanitizeUnit(raw, id, unit, { book, shape = null }) {
           if (!inRange(st.from) || !inRange(st.to) || st.from > st.to) { drop(`${ch}.skeleton.${st.title}`, `段范围 ${st.from}–${st.to} 不在本单元`); continue }
           const s2 = { title: curly(st.title), from: st.from, to: st.to }
           if (st.k != null) { if (isStr(st.k) && segs[st.from].includes(st.k) && len(st.k) >= 2 && len(st.k) <= 12) s2.k = st.k; else { drop(`${ch}.skeleton.${st.title}`, `k「${st.k}」不合,整步弃`); continue } }
-          if (st.gist != null) { const g = curly(st.gist); if (isStr(g) && len(g) <= LIMITS.gist && !metaHit(g)) s2.gist = g; else drop(`${ch}.skeleton.${st.title}.gist`, '超字数或有指着产品的词') }
+          if (st.gist != null) { const g = curly(st.gist); if (isStr(g) && len(g) <= LIMITS.gist && !metaHit(g) && !GIST_BAD_HEAD.test(g)) s2.gist = g; else drop(`${ch}.skeleton.${st.title}.gist`, GIST_BAD_HEAD.test(g || '') ? `套话头「${GIST_BAD_HEAD.exec(g)[0]}」` : '超字数或有指着产品的词') }
           const lists = []
           for (const ls of Array.isArray(st.lists) ? st.lists : []) {
             if (!isStr(ls?.title)) { drop(`${ch}.skeleton.${st.title}.lists`, '列举缺 title'); continue }
@@ -1203,8 +1205,9 @@ out.json:{"answers":{"ceng":"…","gujia":"…","lianjie":"…","xuehui":"…"},
 2. 凡是 k(引子、名目、落点、名句),必须是那一段 o 的**精确子串**——一个字、一个标点都不改,不跨段拼接;写完逐条在原文里查一遍。
 3. says:每处有人开口都标,k 取引出说话的那几个字(「文侯曰」「起对曰」「武侯问曰」),who 用 shape.speakers 的 id;名单里没有的人,在 newSpeakers 里补 {"<id>":{"name":"…"}} 再用(设辞、泛称的「或曰」「问者」补 {"<id>":{"name":"…","kind":"role"}})。只有「曰」而没有人名的,按对话轮换判断是谁;判不了就不标。同一个 k 在段里出现几次,按出现先后各写一条。
 4. gist:原文 ${GIST_MIN_SEG} 字以上的段每段一句(短段不写——段旨会变成把原文译一遍),≤ ${LIMITS.gist} 字,照原文概括这一段讲什么,不加评价、不发挥;
-   **不要套话头**(不写「本段……」「书里……」「经文……」「作者指出……」),直接说内容。诗词曲(F)写的是「诗旨」:一首一句,只写在 shape.poems 给的那一首的 from 段上(其余段不写)。
+   **不要套话头**(不写「本段……」「书里……」「经文……」「作者指出……」「述……」),直接说内容;骨架步的 gist 同此。诗词曲(F)写的是「诗旨」:一首一句,只写在 shape.poems 给的那一首的 from 段上(其余段不写)。
 5. skeleton:每章一份(这一单元若只是长章的一部分,只写这一部分的 steps,thesis 写一句这一部分在证什么,整章论点以后另补);steps 依次往后、段范围不重叠;步名 ≤ ${LIMITS.label} 字;列举段(几事几计、一曰二曰)写 lists,名目 k 与落点 at.k 都是原文子串、at.ch 是本章。
+5b. 纯讲操作次第的章(丹道工法、方剂煎服、术数推步的操作步骤)不开论证骨架——这一章不写 skeleton(它没有论证可分步,硬分就成了一份操作流程);段旨只写一句抽象概括(这一段讲的是哪一类事),不复述步骤、次序、火候、剂量。
 6. topics:段讲的正是某个题时才标,k 取原文里点题的几个字。
 7. recite:每章挑 0–3 句真值得背的(8–60 字,原文子串),没有就不挑。
 8. parallel:这一章对句、排比多,一句一行读更清楚时写 true。
