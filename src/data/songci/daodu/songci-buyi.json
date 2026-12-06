@@ -1,7 +1,7 @@
 {
   "title": "《宋词补遗》的前世今生",
   "subtitle": "这两首为什么不在《宋词三百首》里",
-  "centralIdea": "这一编只有两首：苏轼的《念奴娇·赤壁怀古》与陆游的《钗头凤》。它不是一部传世的书，是本站的补编——因为站内所据的《宋词三百首》是朱孝臧一九二四年编的那部，它选苏轼十首而独无《赤壁怀古》，选陆游只取一首《卜算子·咏梅》而无《钗头凤》，恰恰漏过了今天最多人能背的两首宋词。这篇讲的就是这一场缺席：那部书为什么会这样选（不是「他不收豪放」——岳飞的《满江红》、辛弃疾的《永遇乐·京口北固亭怀古》、张孝祥的《念奴娇·过洞庭》都在里面），《赤壁怀古》这首词自身的异文公案与句读之争如何让它难做范本，《钗头凤》靠一段宋人笔记里的本事流传又意味着什么，以及今人心里的「宋词」其实是两次挑选叠起来的结果。最后交代本站为什么不动那部书的选目，而另立这一编。",
+  "centralIdea": "这一编只有两首：苏轼的《念奴娇·赤壁怀古》与陆游的《钗头凤》。它不是一部传世的书，是本站的补编——因为站内所据的《宋词三百首》——朱孝臧一九二四年初编、生前又删补重编的二百八十三首本——选苏轼十首而独无《赤壁怀古》，选陆游只取一首《卜算子·咏梅》而无《钗头凤》，恰恰漏过了今天最多人能背的两首宋词。这篇讲的就是这一场缺席：那部书为什么会这样选（不是「他不收豪放」——岳飞的《满江红》、辛弃疾的《永遇乐·京口北固亭怀古》、张孝祥的《念奴娇·过洞庭》都在里面），《赤壁怀古》这首词自身的异文公案与句读之争如何让它难做范本，《钗头凤》靠一段宋人笔记里的本事流传又意味着什么，以及今人心里的「宋词」其实是两次挑选叠起来的结果。最后交代本站为什么不动那部书的选目，而另立这一编。",
   "hero": {
     "badge": "书级导读 · 前世今生",
     "headline": "两首缺席的词",
@@ -180,7 +180,7 @@
     },
     {
       "type": "p",
-      "text": "本站底本取《御定词谱》所载的一本，它与今日传诵最广的那一版最接近；但没有哪一种传世本子逐字等于今人背的那一版。底本作「谈笑处」「樯艣」「人间如梦」，今人通行的「谈笑间」「樯橹」「人生如梦」是《词综》一路的字。而洪迈《容斋续笔》所记的黄庭坚手书本，离得更远。"
+      "text": "本站底本取《御定词谱》所载的一本，它与今日传诵最广的那一版最接近；但没有哪一种传世本子逐字等于今人背的那一版。底本作「谈笑处」「樯艣」「人间如梦」，今人通行作「谈笑间」「樯橹」「人生如梦」。洪迈《容斋续笔》所记的黄庭坚手书本离得更远；而那条笔记拿黄本去对照的「今人歌」，用的正是「浪淘尽」「周郎赤壁」「乱石穿空」「惊涛拍岸」「人生如梦」这些字——今人背的大半，宋时已经这样唱了。倒是清初朱彝尊编《词综》，自注据洪迈所记的黄本「更正」，把这几处一一改从黄本，只「谈笑间」「樯橹」与今人同，结句又作「人间如寄」。"
     },
     {
       "type": "quote",
@@ -195,57 +195,64 @@
     },
     {
       "type": "table",
-      "caption": "三系传本的逐句对照。孰为原笔历来无定论，站内并陈不代裁断，也不替读者拼一个「通行本」。洪迈所记未及的句子，一概不臆补。",
+      "caption": "诸本逐句对照。孰为原笔历来无定论，站内并陈不代裁断，也不替读者拼一个「通行本」。洪迈所记未及的句子，一概不臆补；《词综》一列据四库全书本卷六，它自注据洪迈所记黄本更正。加粗为与本站底本不同之字。",
       "head": [
         "处",
         "本站底本（《御定词谱》一路）",
-        "今人通行（《词综》一路）",
-        "洪迈记黄庭坚手书本"
+        "今人通行",
+        "洪迈记黄庭坚手书本",
+        "《词综》（改从黄本）"
       ],
       "rows": [
         [
           "起句之下",
           "浪淘尽",
           "浪淘尽",
+          "**浪声沈**",
           "**浪声沈**"
         ],
         [
           "赤壁所属",
           "三国周郎赤壁",
           "三国周郎赤壁",
-          "**孙吴赤壁**"
+          "**孙吴赤壁**",
+          "**三国孙吴赤壁**"
         ],
         [
           "写江之势",
           "乱石穿空，惊涛拍岸",
           "乱石穿空，惊涛拍岸",
+          "**乱石崩云，惊涛掠岸**",
           "**乱石崩云，惊涛掠岸**"
         ],
         [
           "周郎风神",
           "谈笑处、樯艣",
           "**谈笑间、樯橹**",
-          "所记未及此句，不臆补"
+          "所记未及此句，不臆补",
+          "**谈笑间、樯橹**"
         ],
         [
           "收拍之前",
           "多情应笑我，早生华发",
           "多情应笑我，早生华发",
+          "**多情应是、笑我生华发**",
           "**多情应是、笑我生华发**"
         ],
         [
           "结句",
           "人间如梦",
           "**人生如梦**",
-          "**人生如寄**"
+          "**人生如寄**",
+          "**人间如寄**"
         ]
       ]
     },
     {
       "type": "figure",
       "ftype": "谱系",
-      "caption": "同一首词的三系传本。今人背的那一版是《词综》一路的字，它在词学史上属于后出的校改本，而不是最早的本子。",
-      "svg": "<svg viewBox=\"0 0 640 316\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">《赤壁怀古》的三系传本</text>\n<text x=\"320\" y=\"50\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">没有哪一种传世本子逐字等于今人所背的那一版</text>\n<rect x=\"24\" y=\"132\" width=\"126\" height=\"64\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"87\" y=\"160\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">苏轼原笔</text>\n<text x=\"87\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">已不可见</text>\n<path d=\"M150 164 L182 96\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/>\n<path d=\"M150 164 L182 164\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/>\n<path d=\"M150 164 L182 236\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/>\n<rect x=\"186\" y=\"70\" width=\"252\" height=\"56\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"312\" y=\"94\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">洪迈《容斋续笔》记黄庭坚手书本</text>\n<text x=\"312\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">浪声沈 · 孙吴赤壁 · 乱石崩云 · 人生如寄</text>\n<rect x=\"186\" y=\"136\" width=\"252\" height=\"56\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"312\" y=\"160\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">《御定词谱》一路（本站底本）</text>\n<text x=\"312\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">谈笑处 · 樯艣 · 人间如梦</text>\n<rect x=\"186\" y=\"202\" width=\"252\" height=\"56\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"312\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">《词综》一路</text>\n<text x=\"312\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">谈笑间 · 樯橹 · 人生如梦</text>\n<path d=\"M438 230 L470 230\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<path d=\"M470 230 L462 226 L462 234 Z\" style=\"fill:var(--cinnabar)\"/>\n<rect x=\"474\" y=\"202\" width=\"142\" height=\"56\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"545\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">今人所背的</text>\n<text x=\"545\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">那一版</text>\n<text x=\"320\" y=\"288\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">孰为原笔历来无定论。站内三系并陈，不代裁断，也不拼一个「通行本」。</text></svg>"
+      "caption": "同一首词的三系传本。今人背的那一版，大半字句宋时已有人这样唱（洪迈称之「今人歌」）；清初《词综》反倒改从黄庭坚手书本。",
+      "svg": "<svg viewBox=\"0 0 640 316\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">《赤壁怀古》的三系传本</text>\n<text x=\"320\" y=\"50\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">没有哪一种传世本子逐字等于今人所背的那一版</text>\n<rect x=\"24\" y=\"132\" width=\"126\" height=\"64\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"87\" y=\"160\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">苏轼原笔</text>\n<text x=\"87\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">已不可见</text>\n<path d=\"M150 164 L182 96\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/>\n<path d=\"M150 164 L182 164\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/>\n<path d=\"M150 164 L182 236\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/>\n<rect x=\"186\" y=\"70\" width=\"252\" height=\"56\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"312\" y=\"94\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">洪迈《容斋续笔》记黄庭坚手书本</text>\n<text x=\"312\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">浪声沈 · 孙吴赤壁 · 乱石崩云 · 人生如寄</text>\n<path d=\"M438 98 L470 98\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/>\n<path d=\"M470 98 L462 94 L462 102 Z\" style=\"fill:var(--line)\"/>\n<rect x=\"474\" y=\"70\" width=\"142\" height=\"56\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"545\" y=\"94\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">《词综》改从此本</text>\n<text x=\"545\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">唯作谈笑间 · 人间如寄</text>\n<rect x=\"186\" y=\"136\" width=\"252\" height=\"56\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"312\" y=\"160\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">《御定词谱》一路（本站底本）</text>\n<text x=\"312\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">谈笑处 · 樯艣 · 人间如梦</text>\n<rect x=\"186\" y=\"202\" width=\"252\" height=\"56\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"312\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">今人通行</text>\n<text x=\"312\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">谈笑间 · 樯橹 · 人生如梦</text>\n<path d=\"M438 230 L474 230\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n<rect x=\"474\" y=\"202\" width=\"142\" height=\"56\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"545\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">浪淘尽 · 人生如梦</text>\n<text x=\"545\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">宋时已是「今人歌」</text>\n<text x=\"320\" y=\"288\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">孰为原笔历来无定论。站内三系并陈，不代裁断，也不拼一个「通行本」。</text></svg>"
     },
     {
       "type": "p",
@@ -418,12 +425,12 @@
       "items": [
         "本编是**本站补编，非传世选本**。所收两首的原文一律走管线抓自维基文库，「选哪些」是本站的编纂行为，与《战国策（选）》、本站元曲选目同例，书目中已标明。",
         "《念奴娇·赤壁怀古》底本取《御定词谱》所载一本；《钗头凤》底本出《渭南文集》所附放翁词。所引词句逐字可核。",
-        "《宋词三百首》的入选统计（苏轼十首、陆游一首、「念奴娇」四见，以及岳飞《满江红》、辛弃疾《永遇乐》、张孝祥《念奴娇》诸篇的首号）**一律据本站底本二百八十三首逐字检索与实计**，非采自他书统计。传世各本收词数略有出入，另见《宋词三百首》的书级导读。",
+        "《宋词三百首》的入选统计（苏轼十首、陆游一首、「念奴娇」四见，以及岳飞《满江红》、辛弃疾《永遇乐》、张孝祥《念奴娇》诸篇的首号）**一律据本站底本二百八十三首逐字检索与实计**，非采自他书统计。传世各本收词数略有出入，另见《宋词三百首》的书级导读。据彭玉平《朱祖谋〈宋词三百首〉探论》转述，朱本一九二四年初编三百首，后经编者删补重编为二百八十三首，删去的二十八首中有苏轼词；**初编本收不收《赤壁怀古》，本站未见初编原刻，不作断语**，本篇所说的「不选」一律指本站底本这一本。",
         "朱孝臧生平、《彊村丛书》所收家数、他校订编年的东坡词集与龙榆生《东坡乐府笺》所据、卷首序言标举「体格尤重于神致」诸义，均据词学界通行叙述转述，未逐字覆核原刻。**这些材料不在本站书目之内，故只作转述，不作站内引文。**",
         "常州词派张惠言、周济一脉的「寄托」「浑成」之说，属词学史通说；一九六〇年代《宋词选》（胡云翼编）改以豪放为宗一事，亦属文学史通行叙述，此处只述取向、不作评骘。",
         "俞文豹《吹剑续录》「关西大汉唱大江东去」一则出于宋人笔记，非实录，文中已标为相传。",
         "《钗头凤》沈园本事见陈鹄《耆旧续闻》、周密《齐东野语》等宋人笔记，**诸家所记互有出入、非同时代实录，一律标为相传**；旧题唐琬和作「世情薄」一阕真伪历来有争议，站内如实说明，不作判定。相关年份一概不给确数。",
-        "《赤壁怀古》异文三系与「小乔初嫁了」的句读之争，孰为原笔历来无定论，本篇并陈来路，不代裁断；洪迈《容斋续笔》所记未及的句子，一概不臆补。",
+        "《赤壁怀古》异文三系与「小乔初嫁了」的句读之争，孰为原笔历来无定论，本篇并陈来路，不代裁断；洪迈《容斋续笔》所记未及的句子，一概不臆补。洪迈所记见《容斋续笔》卷八「诗词改字」，原是转述向巨原之言、记元不伐家藏的黄庭坚书本，拿来对照的是「今人歌」；朱彝尊《词综》所录此词及其按语（据黄本更正、「了」字属下句）见卷六，均据维基文库所收四库全书本核过。这两部书不在本站书目之内，只作转述。",
         "编者未留下逐首取舍的说明，本篇对「为何不选」的解释是从其编选标准倒推的推断，已在正文明说，不坐实为编者本人的理由；**不选是标准之别，不作眼力高下之评**。",
         "本站作文学与文献研读，**不把词句读作人生格言、处世箴言或励志警句**；亦不以作者生平作为词意的唯一解——本事可以助解，不能代替词。"
       ]
