@@ -38,7 +38,7 @@ struct ReaderScreen: View {
     @AppStorage("desk.showArt") private var showArt = true
     @AppStorage(TextSize.key) private var textSize = TextSize.standard.rawValue
     @AppStorage(ReadingFont.key) private var fontRaw = ReadingFont.song.rawValue
-    @AppStorage(PageTurn.key) private var turnRaw = PageTurn.slide.rawValue
+    @AppStorage(PageTurn.key) private var turnRaw = PageTurn.standard.rawValue
     @Environment(\.colorScheme) private var scheme
     @Environment(\.scenePhase) private var phase
     @Environment(\.horizontalSizeClass) private var hSize

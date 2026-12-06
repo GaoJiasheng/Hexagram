@@ -196,10 +196,12 @@ private final class DownloadProgress: NSObject, URLSessionTaskDelegate, @uncheck
     }
 }
 
-/// 翻页方式:滑动(默认)/ 仿真(卷页)。只存本机;开了「减弱动态效果」一律按滑动。
+/// 翻页方式:滑动 / 仿真(平面折页,默认)。只存本机;开了「减弱动态效果」一律按滑动。
 enum PageTurn: String, CaseIterable, Identifiable {
     case slide, curl
     static let key = "desk.pageTurn"
+    /// 没选过的人用哪一档(自己选过的照存着的)。改回滑动默认:这一行换成 .slide
+    static let standard = PageTurn.curl
     var id: String { rawValue }
     var label: String { self == .slide ? "滑动" : "仿真" }
 }
@@ -225,7 +227,7 @@ struct ReadingSettingsPanel: View {
     var onChange: () -> Void = {}
     @AppStorage(TextSize.key) private var size = TextSize.standard.rawValue
     @AppStorage(ReadingFont.key) private var font = ReadingFont.song.rawValue
-    @AppStorage(PageTurn.key) private var turn = PageTurn.slide.rawValue
+    @AppStorage(PageTurn.key) private var turn = PageTurn.standard.rawValue
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private var store: FontStore { .shared }
 

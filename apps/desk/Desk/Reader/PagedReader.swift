@@ -182,7 +182,7 @@ final class EndPageController: UIHostingController<AnyView> {
 }
 
 /// 仿真翻页时一页的底子:纸色 + 顶上一抹主题色 + 本章题头插画(或章号水印),与阅读页背后那层画法一致、按屏幕坐标对齐——
-/// 卷起来的那一页是不透明的纸,翻过去看到的是下一页自己的底子,不是透出来的字。
+/// 折起来的那一页是不透明的纸,折痕那边露出的是下一页自己的底子,不是透出来的字。
 struct PageBackdropSpec {
     var paper: UIColor
     var accent: UIColor
@@ -194,7 +194,7 @@ struct PageBackdropSpec {
 
 final class PageBackdropView: UIView {
     let spec: PageBackdropSpec
-    /// 翻页控制器的视图:本页在整屏底子坐标里的位置按它算(卷页时页面本身在变形,不能拿页面自己去换算)。
+    /// 翻页控制器的视图:本页在整屏底子坐标里的位置按它算(滑动时页面在挪,不能拿页面自己去换算)。
     weak var anchor: UIView?
     private var origin: CGPoint { guard let a = anchor, let w = a.window else { return .zero }; return a.convert(CGPoint.zero, to: w) }
     private var canvas: CGSize { anchor?.window?.bounds.size ?? .zero }
@@ -281,24 +281,7 @@ final class CurlPageController: UIViewController {
     }
 }
 
-/// 仿真翻页时一页的背面:纸色,略暗一点(像纸背)。
-final class BackPageController: UIViewController {
-    let front: PageRef
-    private let paper: UIColor
-    init(front: PageRef, paper: UIColor) { self.front = front; self.paper = paper; super.init(nibName: nil, bundle: nil) }
-    required init?(coder: NSCoder) { fatalError() }
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        view.backgroundColor = paper
-        let shade = UIView()
-        shade.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor.white.withAlphaComponent(0.03) : UIColor.black.withAlphaComponent(0.035) }
-        shade.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        shade.frame = view.bounds
-        view.addSubview(shade)
-    }
-}
-
-/// 左右翻页的容器。用系统的 UIPageViewController:滑动(.scroll,默认)或仿真(.pageCurl,翻页方式设置)。
+/// 左右翻页的容器。滑动:系统的 UIPageViewController(.scroll);仿真:自绘的平面折页 FoldPageViewController(翻页方式设置)。
 /// 换翻页方式时外面换 id 重建本控制器,model.current 不变,停在同一页。
 struct PagedReader: UIViewControllerRepresentable {
     let model: ReaderModel
@@ -319,26 +302,35 @@ struct PagedReader: UIViewControllerRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
-    func makeUIViewController(context: Context) -> UIPageViewController {
-        let pvc: UIPageViewController
+    func makeUIViewController(context: Context) -> UIViewController {
+        let c = context.coordinator
         if curl {
-            // 单页书脊在左;双面:每页背后接一张纸背,卷起来时不透出反字
-            pvc = UIPageViewController(transitionStyle: .pageCurl, navigationOrientation: .horizontal, options: [.spineLocation: UIPageViewController.SpineLocation.min.rawValue])
-            pvc.isDoubleSided = true
-            // 系统卷页自带「点页边翻页」的轻点手势,会和「轻点一段看译文」打架:关掉,只留拖动
-            for g in pvc.gestureRecognizers where g is UITapGestureRecognizer { g.isEnabled = false }
-            for g in pvc.gestureRecognizers where g is UIPanGestureRecognizer { g.delegate = context.coordinator }
-        } else {
-            pvc = UIPageViewController(transitionStyle: .scroll, navigationOrientation: .horizontal, options: [.interPageSpacing: 24])
+            // 仿真:平面折页。只认拖动,不加「点页边翻页」(滑动模式也没有;轻点留给「看译文」)
+            let fold = FoldPageViewController()
+            fold.paper = backdrop?(model.current).paper ?? .systemBackground
+            fold.pageAfter = { [weak c] r in c?.parent.model.after(r) }
+            fold.pageBefore = { [weak c] r in c?.parent.model.before(r) }
+            fold.makePage = { [weak c] r in c?.controller(for: r) ?? UIViewController() }
+            fold.canTurn = { [weak c] in c?.parent.model.isLaidOut ?? false }      // 排版没完不起折页、不去取下一页
+            fold.onLanded = { [weak c] r in
+                guard let c else { return }
+                c.shown = r
+                c.parent.model.landed(on: r)
+            }
+            c.fold = fold
+            c.host = fold.view
+            return fold
         }
+        let pvc = UIPageViewController(transitionStyle: .scroll, navigationOrientation: .horizontal, options: [.interPageSpacing: 24])
         pvc.dataSource = context.coordinator
         pvc.delegate = context.coordinator
         pvc.view.backgroundColor = .clear
         context.coordinator.pvc = pvc
+        context.coordinator.host = pvc.view
         return pvc
     }
 
-    func updateUIViewController(_ pvc: UIPageViewController, context: Context) {
+    func updateUIViewController(_ vc: UIViewController, context: Context) {
         let c = context.coordinator
         c.parent = self
         guard model.pageSize != .zero else { return }
@@ -351,17 +343,24 @@ struct PagedReader: UIViewControllerRepresentable {
             let animated = c.shownVersion == version && c.shown != nil && !UIAccessibility.isReduceMotionEnabled
             c.shownVersion = version
             c.shown = model.current
-            let front = c.controller(for: model.current)
-            // 仿真(书脊在左、双面)也只给正面一张:背面由数据源按「正 · 背 · 正」的次序要
-            pvc.setViewControllers([front], direction: dir, animated: animated)
+            if let fold = vc as? FoldPageViewController {
+                // 仿真:相邻一页(旁白翻页)与跳章都自动折一次(往后从右下角折过去);减弱动态效果时直接换页
+                fold.paper = backdrop?(model.current).paper ?? .systemBackground
+                fold.show(model.current, forward: dir == .forward, animated: animated)
+            } else if let pvc = vc as? UIPageViewController {
+                pvc.setViewControllers([c.controller(for: model.current)], direction: dir, animated: animated)
+            }
         }
     }
 
-    final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate, UIGestureRecognizerDelegate {
+    final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
         var parent: PagedReader
         var shown: PageRef?
         var shownVersion = -1
         weak var pvc: UIPageViewController?
+        weak var fold: FoldPageViewController?
+        /// 翻页容器的视图:仿真时每页底子按它在屏幕上的位置对齐
+        weak var host: UIView?
         init(_ p: PagedReader) { parent = p }
 
         func controller(for r: PageRef) -> UIViewController {
@@ -390,7 +389,7 @@ struct PagedReader: UIViewControllerRepresentable {
                 // 仿真翻页:页面铺一层不透明的底子(按屏幕坐标对齐阅读页背后那一层)。
                 // 套一层容器:章末页是 SwiftUI 宿主,内容画在宿主视图自己的层上,底子不能插在它里面
                 let bg = PageBackdropView(spec: spec)
-                bg.anchor = pvc?.view
+                bg.anchor = host
                 return CurlPageController(ref: r, inner: vc, backdrop: bg)
             }
             return vc
@@ -408,34 +407,16 @@ struct PagedReader: UIViewControllerRepresentable {
             return true
         }
 
-        func back(of r: PageRef) -> UIViewController {
-            BackPageController(front: r, paper: parent.backdrop?(r).paper ?? .systemBackground)
-        }
-
         private func ref(of vc: UIViewController) -> PageRef? {
             (vc as? TextPageController)?.ref ?? (vc as? EndPageController)?.ref ?? (vc as? CurlPageController)?.ref
         }
 
-        // 仿真(双面)的次序:正 0 · 背 0 · 正 1 · 背 1 …… 往后翻先要当前页的背面,再要下一页;往前翻先要上一页的背面,再要上一页。
         func pageViewController(_ pvc: UIPageViewController, viewControllerBefore vc: UIViewController) -> UIViewController? {
-            if parent.curl {
-                if let b = vc as? BackPageController { return controller(for: b.front) }
-                guard let r = ref(of: vc), let b = parent.model.before(r) else { return nil }
-                return back(of: b)
-            }
             guard let r = ref(of: vc), let b = parent.model.before(r) else { return nil }
             return controller(for: b)
         }
 
         func pageViewController(_ pvc: UIPageViewController, viewControllerAfter vc: UIViewController) -> UIViewController? {
-            if parent.curl {
-                if let b = vc as? BackPageController {
-                    guard let a = parent.model.after(b.front) else { return nil }
-                    return controller(for: a)
-                }
-                guard let r = ref(of: vc), parent.model.after(r) != nil else { return nil }
-                return back(of: r)
-            }
             guard let r = ref(of: vc), let a = parent.model.after(r) else { return nil }
             return controller(for: a)
         }
@@ -444,12 +425,6 @@ struct PagedReader: UIViewControllerRepresentable {
             guard completed, let vc = pvc.viewControllers?.first, let r = ref(of: vc) else { return }
             shown = r
             parent.model.landed(on: r)
-        }
-
-        /// 仿真翻页的拖动:正选着字时不翻(拖的是选区的拖柄)。
-        func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
-            if let t = (pvc?.viewControllers?.first as? CurlPageController)?.inner as? TextPageController, t.hasSelection { return false }
-            return true
         }
     }
 }
