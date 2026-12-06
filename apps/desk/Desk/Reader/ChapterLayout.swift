@@ -557,10 +557,29 @@ final class ChapterLayout {
     /// 例外:栏首若是接着上一栏的半段、而这一行以「这类前括号起头,整章分页在新容器的首行会按段首那样挤压括号,
     /// 比连着排多排进一两个字;带上半段上下文重排反而少排,往后的行跟着错位,挤不回来就多出一行、栏底末行被裁切框切掉(长译文跨栏时最常见)。
     /// 所以两种排法都试:先带整段上下文,逐行与整章分页对不上就改从本栏第一个字起排,取逐行一致的那一种。
+    ///
+    /// 超长段(走查 P-12:五行大义一段五千多字,每翻一页都把整段重排一遍,一页 20–34 ms,寻常页 9–12 ms):
+    /// 本栏前后的上下文超过 longContext 个字时,先试只带前后各三行(按整章排版里的行切,起点是一行的行首):
+    /// 本栏各行都不是独立排版的第一行,行首缩进、前括号挤压与整章一样;逐行核得上就用它,核不上照旧带整段。
+    static let longContext = 600
+    static let contextLines = 3
     func makeColumnView(_ i: Int) -> ColumnTextView {
         let chars = manager.characterRange(forGlyphRange: manager.glyphRange(for: containers[i]), actualGlyphRange: nil)
         let ns = storage.string as NSString
         let head = ns.paragraphRange(for: NSRange(location: chars.location, length: 0))
+        let tailEnd = NSMaxRange(ns.paragraphRange(for: NSRange(location: max(NSMaxRange(chars) - 1, chars.location), length: 0)))
+        if chars.length > 0, (chars.location - head.location) + max(0, tailEnd - NSMaxRange(chars)) > Self.longContext {
+            let from = lineStart(before: chars.location, lines: Self.contextLines, floor: head.location)
+            let to = lineEnd(after: NSMaxRange(chars), lines: Self.contextLines, ceil: max(tailEnd, NSMaxRange(chars)))
+            let short = columnView(i, from: from, to: to)
+            if linesMatch(column: i, view: short) {
+                #if DEBUG
+                if ProcessInfo.processInfo.environment["DESK_VERIFY"] == "1" { verify(column: i, view: short) }
+                #endif
+                liveViews.add(short)
+                return short
+            }
+        }
         var v = columnView(i, from: head.location)
         if head.location < chars.location, !linesMatch(column: i, view: v) {
             let alt = columnView(i, from: chars.location)
@@ -573,13 +592,36 @@ final class ChapterLayout {
         return v
     }
 
-    /// 第 i 栏的显示文本框,storage 从整章第 start 个字起、到本栏末字所在段的段尾止。
-    func columnView(_ i: Int, from start: Int) -> ColumnTextView {
+    /// 整章排版里,第 c 个字所在行往前数 lines 行的那一行行首(不越过 floor)。
+    private func lineStart(before c: Int, lines: Int, floor: Int) -> Int {
+        var at = c
+        for _ in 0..<lines {
+            guard at > floor else { break }
+            var r = NSRange()
+            manager.lineFragmentRect(forGlyphAt: manager.glyphIndexForCharacter(at: at - 1), effectiveRange: &r)
+            at = max(floor, manager.characterRange(forGlyphRange: r, actualGlyphRange: nil).location)
+        }
+        return at
+    }
+    /// 整章排版里,从第 c 个字起往后数 lines 行的行尾(不越过 ceil)。
+    private func lineEnd(after c: Int, lines: Int, ceil: Int) -> Int {
+        var at = c
+        for _ in 0..<lines {
+            guard at < ceil, at < storage.length else { break }
+            var r = NSRange()
+            manager.lineFragmentRect(forGlyphAt: manager.glyphIndexForCharacter(at: at), effectiveRange: &r)
+            at = min(ceil, max(at + 1, NSMaxRange(manager.characterRange(forGlyphRange: r, actualGlyphRange: nil))))
+        }
+        return at
+    }
+
+    /// 第 i 栏的显示文本框,storage 从整章第 start 个字起、到本栏末字所在段的段尾止(给了 end 就到 end 止)。
+    func columnView(_ i: Int, from start: Int, to end: Int? = nil) -> ColumnTextView {
         let c = containers[i]
         let chars = manager.characterRange(forGlyphRange: manager.glyphRange(for: c), actualGlyphRange: nil)
         let ns = storage.string as NSString
         let tail = ns.paragraphRange(for: NSRange(location: max(NSMaxRange(chars) - 1, chars.location), length: 0))
-        let span = NSRange(location: start, length: max(NSMaxRange(tail), NSMaxRange(chars)) - start)
+        let span = NSRange(location: start, length: max(end ?? NSMaxRange(tail), NSMaxRange(chars)) - start)
         let sub = NSMutableAttributedString(attributedString: storage.attributedSubstring(from: span))
         let visible = NSRange(location: chars.location - span.location, length: chars.length)
         // 上下文只占位、不显示:字透明,去掉注释词的点线(下划线另有颜色,字透明了它还在)

@@ -361,10 +361,10 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         holders[other].layer.mask = nil
         holders[other].accessibilityElementsHidden = true
         view.insertSubview(holders[other], belowSubview: holders[cur])
-        install(t, at: other)
         #if DEBUG
         let t0 = CACurrentMediaTime()
         #endif
+        install(t, at: other)
         holders[other].layoutIfNeeded()
         #if DEBUG
         if Self.perf { NSLog("DESKPERF fold 备好下一页 %.2f ms", (CACurrentMediaTime() - t0) * 1000) }
