@@ -19,7 +19,8 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
     var onNote: ((Note, Int?) -> Void)?
     /// 点了段名、爻题、篇首说明:值是说明卡的键(见 StudyCardRef)。
     var onCard: ((String) -> Void)?
-    var onSeg: ((Int) -> Void)?
+    /// 点了正文(不落在注释词、互指等上):段号与这一段在屏上的位置(旁白的「看译文」动作没有位置,给 nil)。
+    var onSeg: ((Int, SegAnchor?) -> Void)?
     var onHighlight: ((String) -> Void)?
     var onMenu: ((ReaderMenuAction) -> Void)?
     /// 点了互指的字句:值是这几个字上的互指记号(见 .deskXref)。
@@ -120,7 +121,21 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
                 return
             }
         }
-        if let s = layout.seg(atCharacter: ch) { onSeg?(s) }
+        if let s = layout.seg(atCharacter: ch) { onSeg?(s, segAnchor(s, in: tv, tap: tv.convert(p, to: nil))) }
+    }
+
+    /// 这一段在所点那一栏里看得见的字框、那一栏的框(窗口坐标)。译文卡摆在它旁边。
+    private func segAnchor(_ s: Int, in tv: ColumnTextView, tap: CGPoint) -> SegAnchor? {
+        guard let clip = tv.superview else { return nil }
+        var r: NSRange?
+        tv.textStorage.enumerateAttribute(.deskSeg, in: NSIntersectionRange(tv.visible, NSRange(location: 0, length: tv.textStorage.length))) { v, rr, _ in
+            guard v as? Int == s else { return }
+            r = r.map { NSUnionRange($0, rr) } ?? rr
+        }
+        guard let r else { return nil }
+        let lm = tv.layoutManagerD
+        let box = lm.boundingRect(forGlyphRange: lm.glyphRange(forCharacterRange: r, actualCharacterRange: nil), in: tv.textContainer)
+        return SegAnchor(seg: tv.convert(box, to: nil), column: clip.convert(clip.bounds.insetBy(dx: 0, dy: ColumnClipView.margin), to: nil), tap: tap)
     }
 
 
@@ -168,6 +183,13 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
 
     /// 长按不出系统的链接预览菜单(注释词已不带 .link,留着以防别处的链接)。
     func textView(_ textView: UITextView, menuConfigurationFor textItem: UITextItem, defaultMenu: UIMenu) -> UITextItem.MenuConfiguration? { nil }
+}
+
+/// 轻点的那一段在屏上的位置(窗口坐标):这一段在所点那一栏里看得见的字框、那一栏的框、点在哪。
+struct SegAnchor: Equatable {
+    var seg: CGRect
+    var column: CGRect
+    var tap: CGPoint
 }
 
 /// 章末页:SwiftUI 画的,套一层带页码的控制器。
@@ -371,7 +393,7 @@ struct PagedReader: UIViewControllerRepresentable {
     /// 注与它在哪(这一页所在章、段;k 是注的词)。
     let onNote: (Note, StudyPack.Loc?) -> Void
     var onCard: (String) -> Void = { _ in }
-    let onSeg: (PageRef, Int) -> Void
+    let onSeg: (PageRef, Int, SegAnchor?) -> Void
     let endPage: (PageRef) -> AnyView
     var onHighlight: (String) -> Void = { _ in }
     var onMenu: (PageRef, ReaderMenuAction) -> Void = { _, _ in }
@@ -462,7 +484,7 @@ struct PagedReader: UIViewControllerRepresentable {
                 let t = TextPageController(ref: r, layout: m.layout(r.ch), pageSize: m.pageSize)
                 t.onNote = { [weak self] n, seg in self?.parent.onNote(n, seg.map { StudyPack.Loc(ch: r.ch, seg: $0, k: n.k) }) }
                 t.onCard = { [weak self] k in self?.parent.onCard(k) }
-                t.onSeg = { [weak self] s in self?.parent.onSeg(r, s) }
+                t.onSeg = { [weak self] s, a in self?.parent.onSeg(r, s, a) }
                 t.onHighlight = { [weak self] id in self?.parent.onHighlight(id) }
                 t.onMenu = { [weak self] a in self?.parent.onMenu(r, a) }
                 t.onXref = { [weak self] x in self?.parent.onXref(x) }

@@ -250,9 +250,10 @@ final class ReaderModel {
     }
 
     /// 建一章的排版对象(不进缓存)。lazyPaginate:只排文字流、分页交给外面分片推进(见 rebuild)。
-    private func makeLayout(_ ch: Int, lazyPaginate: Bool = false) -> ChapterLayout {
+    /// reveal:试排用(轻点看译文先试排展开后的样子),不给就按现在点开了的段。
+    private func makeLayout(_ ch: Int, lazyPaginate: Bool = false, reveal: Set<Int>? = nil) -> ChapterLayout {
         var st = style
-        st.revealed = revealed[ch] ?? []
+        st.revealed = reveal ?? revealed[ch] ?? []
         st.visible = plan?.visible(ch).map { unfoldCh == ch ? $0.union(unfoldSegs) : $0 }
         return ChapterLayout(chapter: chapter(ch), unit: book.unit, pageSize: pageSize, columns: columns, style: st,
                              highlights: HighlightStore.shared.inChapter(book: book.id, no: ch), lazyPaginate: lazyPaginate)
@@ -347,7 +348,8 @@ final class ReaderModel {
 
     /// 轻点一段:展开 / 收起这一段的译文。留在这一段所在的页。
     /// 这一段若从前一页起头(点的是它在这一页的后半),展开 / 收起后仍留在这一页,不跳回段首那页(走查 U-2)。
-    func toggle(seg: Int, inChapter ch: Int) {
+    /// pulse:排好后让这一段在落定的那页上轻亮一下(轻点看译文的当场反馈;展开的亮译文,收起的亮原文)。
+    func toggle(seg: Int, inChapter ch: Int, pulse: Bool = false) {
         guard !showTranslation, !(chapter(ch).segs[seg].t ?? "").isEmpty else { return }
         // 改之前:这一段从第几页起头、现在在它的第几页
         let onPage: Int? = current.ch == ch ? current.page : nil
@@ -357,7 +359,9 @@ final class ReaderModel {
         revealed[ch] = s
         anchorSeg = seg
         rebuild(then: { [weak self] in
-            guard let self, let onPage, let oldStart, onPage > oldStart, self.current.ch == ch else { return }
+            guard let self, self.current.ch == ch else { return }
+            defer { if pulse { self.pulseSeg(seg, inChapter: ch) } }
+            guard let onPage, let oldStart, onPage > oldStart else { return }
             // 译文排在这一段原文之后,段首之后的几页原文版面不变:照原来隔了几页落回去,
             // 但不越过这一段的末页(收起时译文那几页没了)
             let l = self.layout(ch)
@@ -370,6 +374,108 @@ final class ReaderModel {
             self.layoutVersion += 1
             self.remember()
         })
+    }
+
+    /// 轻点一段的结果(见 tapSeg)。
+    enum SegTap: Equatable {
+        case none           // 这一段没有译文,或正「全部展开译文」:什么也不做
+        case toggled        // 就地展开 / 收起了,落定的那页上这一段轻亮一下
+        case card(String, inline: Bool)   // 本页露不出译文:正文不动,出译文卡(值是译文;inline = 这一段在正文里已展开,译文排在别页)
+    }
+    /// 展开后的译文在本页至少露出这么多行才就地展开(整段译文都在本页的不论行数),否则出卡。
+    static let minVisibleLines = 2
+
+    /// 轻点一段(owner 实测:段落长时点开的译文排到了下一页 / 下一栏之后,本页毫无变化,以为没点中)。
+    /// 展开:先试排展开后的样子——本页这一段的原文不挪、译文在本页露得出(整段都在,或至少两行)才换上,
+    /// 停在同一页、新露出的译文轻亮一下;露不出(段尾在页底、段跨几页、短段会被整段挤到下一栏 / 下一页)就不动正文,返回 .card 出译文卡。
+    /// 超大章第一片排不完的也出卡(展开要分片排好几秒,先给看译文;卡上「在正文里展开」再走分片排版)。
+    /// 已展开的:本页看得见它的译文(点的多半就是译文)就地收起;译文在别页(翻回段首那页又点了它)出卡,不悄悄把别页的译文收掉。
+    func tapSeg(_ seg: Int, inChapter ch: Int) -> SegTap {
+        guard !showTranslation, chapter(ch).segs.indices.contains(seg), let t = chapter(ch).segs[seg].t, !t.isEmpty else { return .none }
+        let open = revealed[ch]?.contains(seg) ?? false
+        // 当前页所在这一章已排好的版面(正在分片排版、在章末页、点的不是当前章:没有,照旧就地展开 / 收起)
+        let laid: ChapterLayout? = isLaidOut && current.ch == ch && !isEndPage(current) ? layouts[ch].flatMap { $0.pageChars.indices.contains(current.page) ? $0 : nil } : nil
+        if open, let l = laid, let tr = l.translationRange(seg: seg), NSIntersectionRange(tr, l.pageChars[current.page]).length == 0 {
+            return .card(t, inline: true)
+        }
+        guard !open, let old = laid else {
+            toggle(seg: seg, inChapter: ch, pulse: true)
+            return .toggled
+        }
+        let p0 = current.page
+        let reveal = (revealed[ch] ?? []).union([seg])
+        let trial = makeLayout(ch, lazyPaginate: true, reveal: reveal)
+        guard trial.paginateSlice(until: Date().addingTimeInterval(Self.firstSlice)) else { return .card(t, inline: false) }
+        // 本页页首那个字在试排里落在哪一页(这一段之前的版面不变,一般就是同一页)
+        let p1 = trial.page(forCharacter: old.pageChars[p0].location)
+        // 这一段在本页的原文展开后仍要整截留在这一页
+        if let o = old.originalRange(seg: seg) {
+            let mine = NSIntersectionRange(o, old.pageChars[p0])
+            if mine.length > 0, trial.page(forCharacter: mine.location) != p1 || trial.page(forCharacter: NSMaxRange(mine) - 1) != p1 { return .card(t, inline: false) }
+        }
+        guard let tr = trial.translationRange(seg: seg), trial.pageChars.indices.contains(p1) else { return .card(t, inline: false) }
+        let shown = NSIntersectionRange(tr, trial.pageChars[p1])
+        guard shown == tr || trial.lineCount(in: shown) >= Self.minVisibleLines else { return .card(t, inline: false) }
+        // 露得出:换上试排好的版面(不再重排一遍),停在同一页
+        revealed[ch] = reveal
+        layouts[ch] = trial
+        anchorSeg = seg
+        current = PageRef(ch: ch, page: p1)
+        layoutVersion += 1
+        remember()
+        pulse(shown, in: trial)
+        return .toggled
+    }
+
+    /// 译文卡上「在正文里展开」:就地展开这一段,翻到译文起头的那一页,译文轻亮一下。
+    func expandInline(seg: Int, inChapter ch: Int) {
+        guard !showTranslation, !(revealed[ch]?.contains(seg) ?? false), !(chapter(ch).segs[seg].t ?? "").isEmpty else { return }
+        revealed[ch, default: []].insert(seg)
+        anchorSeg = seg
+        rebuild(then: { [weak self] in
+            guard let self, self.current.ch == ch else { return }
+            let l = self.layout(ch)
+            guard let tr = l.translationRange(seg: seg) else { return }
+            let p = l.page(forCharacter: tr.location)
+            if p != self.current.page {
+                self.current = PageRef(ch: ch, page: p)
+                self.layoutVersion += 1
+                self.remember()
+            }
+            if l.pageChars.indices.contains(p) { self.pulse(NSIntersectionRange(tr, l.pageChars[p]), in: l) }
+        })
+    }
+
+    /// 这一段在当前页上轻亮一下:展开着的亮本页露出的译文(没露出就亮原文),收起的亮原文。
+    private func pulseSeg(_ seg: Int, inChapter ch: Int) {
+        guard isLaidOut, current.ch == ch, !isEndPage(current) else { return }
+        let l = layout(ch)
+        guard l.pageChars.indices.contains(current.page) else { return }
+        let page = l.pageChars[current.page]
+        let t = l.translationRange(seg: seg).map { NSIntersectionRange($0, page) }
+        if let t, t.length > 0 { pulse(t, in: l); return }
+        if let o = l.originalRange(seg: seg) { pulse(NSIntersectionRange(o, page), in: l) }
+    }
+
+    /// 一段字轻亮一次。版本一变页面要重建,新的文本框这一拍之后才在(闪动只同步给当时在屏上的文本框),晚一点闪。
+    private func pulse(_ r: NSRange, in l: ChapterLayout) {
+        pendingPulse?.cancel()
+        guard r.length > 0 else { return }
+        let w = DispatchWorkItem { [weak l] in l?.flash(r, pulses: 1, peak: 0.22, duration: 0.9) }
+        pendingPulse = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12, execute: w)
+    }
+    /// 还没闪出来的那一下(紧接着又点了一段、出了译文卡:作废,免得它闪完把卡的底色一并抹掉)。
+    @ObservationIgnored private var pendingPulse: DispatchWorkItem?
+
+    /// 译文卡开着时,这一段在当前页的原文铺一层淡底色(标出卡译的是哪一段);seg 为 nil 撤掉。
+    func tintSeg(_ seg: Int?, inChapter ch: Int) {
+        pendingPulse?.cancel(); pendingPulse = nil
+        guard let l = layouts[ch] else { return }
+        guard let seg, isLaidOut, current.ch == ch, !isEndPage(current), l.pageChars.indices.contains(current.page),
+              let o = l.originalRange(seg: seg) else { l.tint(nil); return }
+        let r = NSIntersectionRange(o, l.pageChars[current.page])
+        l.tint(r.length > 0 ? r : nil)
     }
 
     /// 读法包换了(刚下好):按新包重排,留在原来那一段。

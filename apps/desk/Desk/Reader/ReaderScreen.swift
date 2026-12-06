@@ -56,6 +56,8 @@ struct ReaderScreen: View {
     @State private var recite: ReciteTarget?
     /// 点开的互指预览条(页面底部浮出)。
     @State private var peek: XrefPeek?
+    /// 轻点一段、展开的译文在本页露不出来时浮出的译文卡(见 TransCard.swift)。
+    @State private var transCard: TransCardState?
     private var sync: SyncEngine { .shared }
 
     var theme: BookTheme { model.book.theme }
@@ -146,6 +148,15 @@ struct ReaderScreen: View {
                 goTo(loc)
             }
         }
+        .overlay {
+            if let c = transCard {
+                TransCardLayer(card: c, accent: theme.accentColor, expand: {
+                    closeTransCard()
+                    model.touch()
+                    if c.inline { model.toggle(seg: c.seg, inChapter: c.ch, pulse: true) } else { model.expandInline(seg: c.seg, inChapter: c.ch) }
+                }, close: { closeTransCard() })
+            }
+        }
         .overlay { highlightCard }
         .highlightUndoBar(enabled: sheet == nil)
         .overlay { tocSidePanel }
@@ -171,6 +182,7 @@ struct ReaderScreen: View {
         .onChange(of: sheet?.id) { _, _ in model.touch() }
         .onChange(of: sheet == nil) { _, closed in if closed { model.redrawChips() } }     // 读过一张概念卡回来:章首前置条上那一签变淡
         .onChange(of: model.current) { _, _ in if peek != nil { withAnimation(.easeOut(duration: 0.2)) { peek = nil } } }   // 翻走了就收起预览条
+        .onChange(of: model.layoutVersion) { _, _ in closeTransCard() }      // 翻页、重排(转屏、换字号、全部展开):译文卡的位置作废
         .onChange(of: showFinish) { _, on in if !on { model.resume() } }
         #if DEBUG
         .onAppear { debugOpen() }
@@ -212,11 +224,20 @@ struct ReaderScreen: View {
                             sheet = StudyRoute(e).map { .study($0) }
                         } else { openCard(k) }
                     },
-                    onSeg: { r, seg in
+                    onSeg: { r, seg, anchor in
                         if closePeek() { return }       // 预览条开着时,点正文别处只是收起它
-                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
                         model.touch()
-                        model.toggle(seg: seg, inChapter: r.ch)
+                        // 旁白的「看译文」动作(没有位置):照旧就地展开 / 收起
+                        guard let anchor else { model.toggle(seg: seg, inChapter: r.ch, pulse: true); return }
+                        // 露得出就就地展开(停在本页、新露出的译文轻亮一下);露不出就不动正文,在这一段旁边出译文卡
+                        switch model.tapSeg(seg, inChapter: r.ch) {
+                        case .none: return
+                        case .toggled: UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        case .card(let t, let inline):
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            model.tintSeg(seg, inChapter: r.ch)
+                            withAnimation(.easeOut(duration: 0.18)) { transCard = TransCardState(ch: r.ch, seg: seg, text: t, anchor: anchor, inline: inline) }
+                        }
                     },
                     endPage: { r in AnyView(endPage(r)) },
                     onHighlight: { id in
@@ -379,6 +400,13 @@ struct ReaderScreen: View {
         guard let sp = StudyStore.pack(model.book.id)?.speaker(who) else { return }
         if let k = sp.set { sheet = .study(.set(k)) }
         else if let c = sp.card { sheet = .card(StudyCardRef(book: model.book.id, raw: c)) }
+    }
+
+    /// 收起译文卡(撤掉那一段的淡底色)。
+    private func closeTransCard() {
+        guard let c = transCard else { return }
+        model.tintSeg(nil, inChapter: c.ch)
+        withAnimation(.easeOut(duration: 0.15)) { transCard = nil }
     }
 
     /// 预览条开着就收起它,返回 true(这一次轻点到此为止)。

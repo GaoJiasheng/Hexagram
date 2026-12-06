@@ -736,12 +736,13 @@ final class ChapterLayout {
 
     private var flashTimer: Timer?
     /// 让一段字闪两下(改底色透明度)。用定时器不用 CADisplayLink / rAF,后台也照常走完。
-    func flash(_ r: NSRange) {
+    /// pulses / peak / duration:轻点看译文那一下只轻亮一次(1 / 0.22 / 0.9),跳转落点照旧两起两落。
+    func flash(_ r: NSRange, pulses: Int = 2, peak: CGFloat = 0.4, duration: Double = 1.3) {
         flashTimer?.invalidate()
         manager.flashRange = r
-        for v in liveViews.allObjects { v.layoutManagerD.flashRange = NSRange(location: r.location - v.offset, length: r.length) }
+        for v in liveViews.allObjects { v.layoutManagerD.flashRange = Self.local(r, in: v) }
         let t0 = Date()
-        let dur = 1.3
+        let dur = duration
         flashTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30, repeats: true) { [weak self] t in
             guard let self else { t.invalidate(); return }
             let x = Date().timeIntervalSince(t0) / dur
@@ -750,12 +751,42 @@ final class ChapterLayout {
                 t.invalidate(); self.manager.flashAlpha = 0; self.manager.flashRange = nil
                 for v in views { v.layoutManagerD.flashAlpha = 0; v.layoutManagerD.flashRange = nil }
             } else {
-                self.manager.flashAlpha = CGFloat(sin(x * .pi * 4 - .pi / 2) * 0.5 + 0.5) * 0.4   // 两起两落
+                self.manager.flashAlpha = CGFloat(sin(x * .pi * 2 * Double(pulses) - .pi / 2) * 0.5 + 0.5) * peak   // 默认两起两落
                 for v in views { v.layoutManagerD.flashAlpha = self.manager.flashAlpha }
             }
             self.manager.invalidateDisplay(forCharacterRange: r)
             for v in views { v.layoutManagerD.invalidateDisplay(forCharacterRange: NSRange(location: 0, length: v.textStorage.length)) }
         }
+    }
+
+    /// 常亮一层淡底色(译文卡开着时,标出它译的是哪一段);nil 撤掉。与 flash 共用一处画法,后来的盖掉前面的。
+    func tint(_ r: NSRange?, alpha: CGFloat = 0.1) {
+        flashTimer?.invalidate(); flashTimer = nil
+        let a: CGFloat = r == nil ? 0 : alpha
+        manager.flashRange = r; manager.flashAlpha = a
+        for v in liveViews.allObjects {
+            v.layoutManagerD.flashRange = r.map { Self.local($0, in: v) }
+            v.layoutManagerD.flashAlpha = a
+            v.layoutManagerD.invalidateDisplay(forCharacterRange: NSRange(location: 0, length: v.textStorage.length))
+        }
+    }
+
+    /// 整章下标的范围换成某一栏文本框的本地下标,先截到这一栏装着的字里——起点在这一栏之前时直接减会成负数,
+    /// 而 NSRange 在 Foundation 里是无符号的,负的起点一求交集就成了空(长段跨栏时闪动、底色只落在第一栏的原因)。
+    private static func local(_ r: NSRange, in v: ColumnTextView) -> NSRange {
+        let i = NSIntersectionRange(r, NSRange(location: v.offset, length: v.textStorage.length))
+        return NSRange(location: i.length > 0 ? i.location - v.offset : 0, length: i.length)
+    }
+
+    /// 某一段译文在 storage 里的范围(没展开的段没有)。
+    func translationRange(seg: Int) -> NSRange? { layerRanges["t\(seg)"] }
+
+    /// 一个字范围占了整章排版里的几行。
+    func lineCount(in r: NSRange) -> Int {
+        guard r.length > 0, NSMaxRange(r) <= storage.length else { return 0 }
+        var n = 0
+        manager.enumerateLineFragments(forGlyphRange: manager.glyphRange(forCharacterRange: r, actualCharacterRange: nil)) { _, _, _, _, _ in n += 1 }
+        return n
     }
 
     /// 第 p 页上出现的各段(原文或译文有字落在这页就算),按段序。

@@ -159,7 +159,7 @@ extension TextPageController {
             let segs = layout.chapter.segs
             if !(translationAll?() ?? false), segs.indices.contains(seg), !(segs[seg].t ?? "").isEmpty {
                 out.append(UIAccessibilityCustomAction(name: layout.translationShown(seg: seg) ? "收起译文" : "看译文") { [weak self] _ in
-                    self?.onSeg?(seg); return true
+                    self?.onSeg?(seg, nil); return true
                 })
             }
             let pieces = layout.pieces(in: whole)
