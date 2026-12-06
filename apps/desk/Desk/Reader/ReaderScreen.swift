@@ -161,6 +161,7 @@ struct ReaderScreen: View {
         .task { await BaseStore.shared.ensure(model.book) }      // 组包同理(只有挂了概念层的书有)
         .onChange(of: HighlightStore.shared.version) { _, _ in model.syncHighlights() }
         .onChange(of: StudyStore.Signal.shared.version) { _, _ in model.reloadStudy() }      // 读法包刚下好(加书后立即开读):按新包重排
+        .onChange(of: BaseStore.shared.packVersion) { _, _ in model.reloadStudy() }         // 组包刚下好同理(章首前置条在排版里)
         .onAppear { model.resume() }
         .onDisappear { model.pause(leaving: true) }
         .onChange(of: phase) { _, p in if p == .active { if other == nil && deep == nil { model.resume() } } else { model.pause() } }

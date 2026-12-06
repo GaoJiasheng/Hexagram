@@ -282,6 +282,9 @@ final class BaseStore {
     @ObservationIgnored private var failed: Set<String> = []
     /// 下好新包时加一,看着它的界面(书首页)跟着刷新。
     private(set) var version = 0
+    /// 组包本身换了(下好新包)才加一;题图下好不算。阅读页看它重排:章首前置条(「这一章要用到」)在排版里,
+    /// 组包晚到时此前排好的那一章少这一条,不重排就比下次打开少一两行、分页差一页(诗经第一章、长短经第二卷复现过)。
+    private(set) var packVersion = 0
 
     private static let dir: URL = {
         let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("packs", isDirectory: true)
@@ -350,6 +353,7 @@ final class BaseStore {
         UserDefaults.standard.set(info.file, forKey: "desk.base.\(g)")
         cache[g] = p
         version += 1
+        packVersion += 1
     }
 
     // MARK: 来路页题图
