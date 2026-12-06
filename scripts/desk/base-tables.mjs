@@ -81,11 +81,18 @@ export function liujingTable(books, concepts, notes) {
       cells[`${r.key}|${zx.cols[i].wx}`] = cell([{ at: { book: 'suwen', ch: suwenCh, seg, k: r.kw[i] } }], t)
     })
     if (bad) notes.push(`五行藏象 ${bad} 格的原文在书桌段落里找不到,没收`)
+    // 行名「在味」一类按字面查不到卡:只把对得上的五行挂上卡(12-06 增补)。五志、五体、五声在全组 0 处(后世名目)、
+    // 五音 3 处、五方 1 处且是方剂义,不挂;列(木火土金水)不带 concept,由「在地」一行挂五行
+    const ZX_ROW_CARD = { di: '五行', wei: '五味', zang: '五脏', qiao: '九窍', se: '五色' }
+    const zci = conceptIndex(concepts)
     parts.push({
       key: 'zangxiang', title: '五行藏象', corner: '五行',
       note: `《素问 · ${zx.source.title}》五段排比，一格一句原文。这是书里的取象体系，不是诊断。`,
       cols, cells,
-      rows: zx.rows.map((r) => ({ key: r.key, title: r.label })),
+      rows: zx.rows.map((r) => {
+        const cid = ZX_ROW_CARD[r.key] && zci.get(ZX_ROW_CARD[r.key])
+        return cid ? { key: r.key, title: r.label, concept: cid } : { key: r.key, title: r.label }
+      }),
     })
   } else notes.push('素问《阴阳应象大论》在书桌里找不到,五行藏象不出')
 
