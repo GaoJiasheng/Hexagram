@@ -37,7 +37,7 @@ const app = await (await api(`/v1/apps?filter[bundleId]=${BUNDLE_ID}`)).json()
 const appId = (app.data || []).find((a) => a.attributes?.bundleId === BUNDLE_ID)?.id
 if (!appId) { console.error('找不到 app:', BUNDLE_ID); process.exit(1) }
 
-const groups = await (await api(`/v1/betaGroups?filter[app]=${appId}&fields[betaGroups]=name,isInternalGroup`)).json()
+const groups = await (await api(`/v1/betaGroups?filter[app]=${appId}&fields[betaGroups]=name,isInternalGroup,hasAccessToAllBuilds`)).json()
 const ig = (groups.data || []).find((g) => g.attributes.isInternalGroup)
 if (!ig) { console.error('没有内部测试组,先在 TestFlight 建一个'); process.exit(1) }
 
@@ -51,6 +51,12 @@ for (let i = 0; i < 40; i++) {
   await sleep(30000)
 }
 if (!buildId) { console.error(`build ${want} 超时未 VALID,稍后手动加组`); process.exit(1) }
+
+// 「自动包含全部构建」的内部组:VALID 即在组里,不必(也不能)再显式加
+if (ig.attributes.hasAccessToAllBuilds) {
+  console.error(`✅ build ${want} 已 VALID;内部测试组「${ig.attributes.name}」自动包含全部构建,TestFlight 里可装`)
+  process.exit(0)
+}
 
 const res = await api(`/v1/betaGroups/${ig.id}/relationships/builds`, {
   method: 'POST', body: JSON.stringify({ data: [{ type: 'builds', id: buildId }] }),

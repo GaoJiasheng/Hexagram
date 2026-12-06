@@ -9,8 +9,8 @@
 # .p8 在 ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8。本脚本只引用变量,不打印任何凭据。
 #
 # 前置(只有 owner 能做):App ID pub.gavin.hexa.desk 已勾 Sign in with Apple;App Store Connect 里已建这个 App 的记录;
-# 服务端书桌接口与内容包已上生产(见 docs/desk-appstore.md §4)。上传成功后的 build 要在 App Store Connect 里手动加进
-# TestFlight 测试组(scripts/tf-attach.mjs 写死的是观象 App 的 bundle id,不能直接用在这里)。
+# 服务端书桌接口与内容包已上生产(见 docs/desk-appstore.md §4)。上传后脚本经 API 把 build 加进 TestFlight
+# 内部测试组(scripts/tf-attach.mjs,BUNDLE_ID=pub.gavin.hexa.desk)。
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$(cd ../.. && pwd)"
@@ -74,4 +74,8 @@ if [ "${DRY:-0}" = "1" ]; then echo "✓ DRY=1:只归档导出,不上传"; exit 
 
 echo "▶ 上传 App Store Connect"
 xcrun altool --upload-app -f "$IPA" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
-echo "✅ 已上传 $VERSION ($BUILD)。等 App Store Connect 处理完(VALID)后,在 TestFlight 里把这个 build 加进内部测试组。"
+echo "✅ 已上传 $VERSION ($BUILD)"
+# 上传成功的 build 只是 VALID,不会自己进 TestFlight 测试组:等处理完后经 App Store Connect API 加进内部测试组
+echo "▶ 加内部测试组(等处理完,通常 5–20 分钟)"
+BUNDLE_ID=pub.gavin.hexa.desk node "$ROOT/scripts/tf-attach.mjs" "$BUILD" \
+  || echo "⚠ 自动加组失败,稍后手动:BUNDLE_ID=pub.gavin.hexa.desk node scripts/tf-attach.mjs $BUILD"
