@@ -15,11 +15,13 @@ struct ReadDay: Codable, Equatable {
 @MainActor
 @Observable
 final class ReadDaysStore {
-    static let shared = ReadDaysStore(totals: .shared)
+    static let shared = ReadDaysStore(totals: .shared, archive: .shared)
     private(set) var days: [String: ReadDay] = [:]
     /// 时长累计卷(走查 U-7):裁掉老日子以后「学过」不消失。纯本机派生,与这里的记录增删同步清理。
     /// 单测里构造的 store 不带它(不碰 App 的真文件)。
     @ObservationIgnored private let totals: ReadTotalsStore?
+    /// 时长归档(走查 U-7 后半):裁掉的老日子折进这里,统计照算。单测里构造的 store 不带它时,裁掉就是丢掉(此前的行为)。
+    @ObservationIgnored let archive: ReadArchiveStore?
     @ObservationIgnored private(set) var dirty = DirtySet()
     /// 今天已计过字数的段(`slug|ch|seg`),同一天同一段不重复计。只留当天。
     @ObservationIgnored private var counted: [String: Set<String>] = [:]
@@ -59,9 +61,10 @@ final class ReadDaysStore {
     /// 写过几次盘(调试与单测看合并写有没有起作用)。
     @ObservationIgnored private(set) var writes = 0
 
-    init(file: URL = ReadDaysStore.defaultFile, dev fixedDev: String? = nil, totals: ReadTotalsStore? = nil) {
+    init(file: URL = ReadDaysStore.defaultFile, dev fixedDev: String? = nil, totals: ReadTotalsStore? = nil, archive: ReadArchiveStore? = nil) {
         self.file = file
         self.totals = totals
+        self.archive = archive
         if let fixedDev { dev = fixedDev }
         else if let d = UserDefaults.standard.string(forKey: "desk.dev"), d.count == 16 { dev = d }
         else {
@@ -195,16 +198,53 @@ final class ReadDaysStore {
 
     /// 只在越界时才扫(此前每一笔都把全部键扫一遍)。
     @ObservationIgnored private var pruneFloor = ""
+    /// 裁:400 天以前的、超出 2500 条的最老几天。带归档时裁掉的折进归档(走查 U-7 后半),并且**按整天裁**——
+    /// 归档靠「早于水位的都折过」防重复累加,一天折一半会让另一半永远进不去。归档一时读不出:这一次不裁(多留一阵,不丢)。
     private func prune() {
-        let floor = Self.day(Date().addingTimeInterval(-Double(Self.keepDays) * 86400))
+        if let archive, !archive.canFold { return }
+        var floor = Self.day(Date().addingTimeInterval(-Double(Self.keepDays) * 86400))
+        if let a = archive, a.through > floor { floor = a.through }
+        var gone: [String] = []
         if floor != pruneFloor {
             pruneFloor = floor
-            for k in days.keys where k.prefix(10) < floor { put(k, nil) }
+            gone = days.keys.filter { $0.prefix(10) < floor }
         }
-        if days.count > Self.maxKeys {
-            for k in days.keys.sorted().prefix(days.count - Self.maxKeys) { put(k, nil) }
+        if days.count - gone.count > Self.maxKeys {
+            if archive == nil {
+                let goneSet = Set(gone)
+                gone += days.keys.filter { !goneSet.contains($0) }.sorted().prefix(days.count - gone.count - Self.maxKeys)
+            } else {
+                // 按日数,从最老的一天起整天裁,直到不超
+                var perDay: [String: Int] = [:]
+                for k in days.keys where k.prefix(10) >= floor { perDay[String(k.prefix(10)), default: 0] += 1 }
+                var left = days.count - gone.count
+                for d in perDay.keys.sorted() {
+                    guard left > Self.maxKeys else { break }
+                    left -= perDay[d]!
+                    floor = Self.nextDay(d)
+                }
+                pruneFloor = floor
+                gone = days.keys.filter { $0.prefix(10) < floor }
+            }
         }
+        // 什么都没裁就不动水位:新装的设备第一次同步拉回来的老日子还要能折进来
+        guard !gone.isEmpty else { return }
+        if let archive {
+            archive.fold(gone.compactMap { k in days[k].map { (k, $0) } }, through: floor)
+            // 归档变了:统计整体重算一次(归档那部分不走流水)
+            journal = []; journalValid = false
+        }
+        for k in gone { put(k, nil) }
     }
+
+    /// 后一天(YYYY-MM-DD)。
+    static func nextDay(_ d: String) -> String {
+        guard let x = Stats.date(d) else { return d }
+        return day(Stats.add(1, to: x))
+    }
+
+    /// 早于归档水位的日子(已折进归档的):云端再送回来也不收。
+    private var archivedBefore: String { archive?.through ?? "" }
 
     /// 合并写:约 writeDelay 秒内的改动写一次。
     private func scheduleWrite() {
@@ -249,6 +289,7 @@ final class ReadDaysStore {
     func zero(corpus: String, slug: String) {
         retryHeld()
         totals?.zero(corpus: corpus, slug: slug)      // 累计卷也清掉,否则「学过」在删了记录之后还留着(走查 U-7)
+        if archive?.rows.isEmpty == false { archive?.zero(corpus: corpus, slug: slug); journalValid = false; bump() }
         let needle = "|\(corpus)|\(slug)|"
         var any = false
         for (k, e) in days where k.dropFirst(10).hasPrefix(needle) && (e.sec > 0 || e.c > 0 || e.n > 0) {
@@ -261,6 +302,7 @@ final class ReadDaysStore {
     /// 只搬本机设备号的键——别的设备的键由那台设备装上新版时自己搬,免得同一笔被搬两次。
     func remapOwn(corpus: String, slug: String, _ f: (Int) -> Int) {
         totals?.remap(corpus: corpus, slug: slug, f)
+        if archive?.rows.isEmpty == false { archive?.remap(corpus: corpus, slug: slug, f); journalValid = false; bump() }
         let needle = "|\(corpus)|\(slug)|"
         let now = Date()
         var moved: [String: ReadDay] = [:]
@@ -286,6 +328,7 @@ final class ReadDaysStore {
     func resetAll() {
         held = false                      // 用户要清空:盘上那份不再并回来
         totals?.resetAll()
+        archive?.resetAll()
         days = [:]; dirty.removeAll(); counted = [:]
         journal = []; journalValid = false
         bump(); flush()
@@ -332,7 +375,9 @@ final class ReadDaysStore {
         retryHeld()
         guard !held else { return }       // 本机那份还没读出来:云端的先不并(下一轮同步还会带回来)
         var changed = false
+        let floor = archivedBefore
         for (k, d) in parsed {
+            if !floor.isEmpty, k.prefix(10) < floor { continue }      // 已折进归档(走查 U-7 后半),不再收
             if let cur = days[k], cur.at >= d.at { continue }
             put(k, d)
             changed = true

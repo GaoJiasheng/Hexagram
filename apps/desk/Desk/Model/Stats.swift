@@ -74,8 +74,10 @@ struct DayTotals: Equatable {
         perBookDay[b] = inner.isEmpty ? nil : inner
     }
 
-    static func full(_ days: [String: ReadDay], bookOf: [Src: String]) -> DayTotals {
+    /// archive:时长归档里裁掉的老日子(键 4 段,各设备已合并;走查 U-7 后半)。与 days 的日子不重叠(早于水位的 days 里没有)。
+    static func full(_ days: [String: ReadDay], archive: [String: ReadDay] = [:], bookOf: [Src: String]) -> DayTotals {
         var t = DayTotals()
+        for (k, e) in archive { t.add(k, e, sign: 1, bookOf: bookOf) }
         for (k, e) in days { t.add(k, e, sign: 1, bookOf: bookOf) }
         return t
     }
@@ -180,7 +182,7 @@ final class Stats {
                     // 累计卷(走查 U-7):只把这一轮动过的几章的当前合计报过去
                     ReadTotalsStore.shared.observe(self.totals.bySrc, only: Set(j.compactMap { DayTotals.parse($0.key)?.src }))
                 } else {
-                    self.totals = .full(ReadDaysStore.shared.days, bookOf: self.bookOf)
+                    self.totals = .full(ReadDaysStore.shared.days, archive: ReadDaysStore.shared.archive?.asDays ?? [:], bookOf: self.bookOf)
                     ReadTotalsStore.shared.observe(self.totals.bySrc)
                 }
             }
@@ -232,7 +234,7 @@ final class Stats {
         books = idx
         self.bookOf = bookOf
         _ = ReadDaysStore.shared.drainJournal()           // 整体算,此前的流水作废
-        totals = .full(ReadDaysStore.shared.days, bookOf: bookOf)
+        totals = .full(ReadDaysStore.shared.days, archive: ReadDaysStore.shared.archive?.asDays ?? [:], bookOf: bookOf)
         // 累计卷(走查 U-7):整张报一遍——老用户第一次升到新版、盘上还没有这一卷时,这一遍就是从现有 days 现算的那一份
         ReadTotalsStore.shared.observe(totals.bySrc)
         rebuildMarks()
