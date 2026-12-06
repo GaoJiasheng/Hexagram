@@ -82,6 +82,12 @@ describe('读法包闸', () => {
     expect(has(run(base({ paths: [{ key: 'p', title: '路', note: long(41), items: [{ ch: 1 }] }] })), /note 41 字/)).toBe(true)
   })
 
+  it('段旨 / 步旨不许「述」「言」起头', () => {
+    expect(has(run(base({ marks: { 1: { 1: { gist: '述东方诸佛同说诚实言' } } } })), /段旨以「述」起头/)).toBe(true)
+    expect(has(run(base({ marks: { 1: { 1: { gist: '诸佛同说诚实言' } } } })), /起头/)).toBe(false)
+    expect(has(run(base({ skeleton: { 1: { thesis: '论', steps: [{ title: '步', from: 0, to: 1, gist: '言谈须有义法' }] } } })), /步旨以「言」起头/)).toBe(true)
+  })
+
   it('marks:label / card 须是字符串;open / close 可为数组;says 的 who / k / n', () => {
     const r = run(base({ cards: { a: { name: '甲' } }, marks: { 1: { 1: { label: ['甲', '乙'], card: ['a'], open: ['x', 'y'], close: ['y', 'x'] } } } }))
     expect(has(r, /label 须是字符串/)).toBe(true)

@@ -69,6 +69,9 @@ export const QUIZ_KEYS = ['kind', 'title', 'recite']
 export const WHOM_ITEM_KEYS = ['ch', 'seg', 'k', 'who']
 export const WHOM_MIN = 12
 // 字数上限(按字符数,不按字节)。§1 只给了前四条;其余几项是照同类比出来的(见交回说明)。
+// 段旨 / 步旨不许以「述……」「言……」起头(套话头;2026-12-07 第一轮 57 本已逐条改写成有内容的一句,自此全局拦)。
+// 新稿另有更宽的一套(study-codex.mjs 的 GIST_BAD_HEAD:本段 / 书里 / 指出……),那套只拦新稿。
+export const GIST_HEAD_BANNED = /^[述言]/
 export const LIMITS = { gist: 30, brief: 60, body: 160, note: 40, intro: 160, layerNote: 160, toc: 60, thesis: 60, label: 12, quizTitle: 16 }
 
 const len = (s) => [...String(s ?? '')].length
@@ -378,6 +381,7 @@ export function checkStudy(pack, book, opts = {}) {
       if (m.speaker != null && !hasSpeaker(m.speaker)) err(w, `speaker「${m.speaker}」没定义`)
       if (m.set != null && !hasSet(m.set)) err(w, `set「${m.set}」没定义`)
       cap(w, 'gist', m.gist, LIMITS.gist)
+      if (typeof m.gist === 'string' && GIST_HEAD_BANNED.test(m.gist)) err(w, `段旨以「${m.gist[0]}」起头(套话头,直接说这段讲了什么)`)
       cap(w, 'label', m.label, LIMITS.label)
       // says:谁开口;k 是引子(该段原文子串),n 指第几次出现(1 起)
       if (m.says != null) {
@@ -677,6 +681,7 @@ export function checkStudy(pack, book, opts = {}) {
       const sw = `${w}.steps[${i}]${st.title ? `「${st.title}」` : ''}`
       need(sw, 'title', st.title)
       cap(sw, 'gist', st.gist, LIMITS.gist)
+      if (typeof st.gist === 'string' && GIST_HEAD_BANNED.test(st.gist)) err(sw, `步旨以「${st.gist[0]}」起头(套话头,直接说这一步讲了什么)`)
       // 步的 from / to 是本章段下标:依次往后、不重叠(中间可以空出不归任何一步的段)。
       // 一段太长、一步从段中间起的:写 k(from 那一段原文里这一步开头的几个字,取第一次出现处);这时可以与前一步同段(前一步的 to == 本步的 from),
       // 但起点必须在前一步的起点之后。
