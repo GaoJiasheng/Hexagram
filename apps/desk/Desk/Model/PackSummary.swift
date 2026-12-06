@@ -14,6 +14,12 @@ struct PackSummary: Codable, Equatable {
     var overview: Src?
     /// 学完的键(corpus:slug,一本书有几个 slug 就几条)
     var keys: [String]
+    /// 各章题名、是不是不排号的「传文」章(周易十翼 kind == text)、书包章的分钟数(0 = 没写),全书总览的题名。
+    /// 书桌首页「接着学」「今日一章」只要这几样,有了就不必为一行字把整本书解进内存(走查 P-3)。老摘要没有这几项(nil)。
+    var titles: [String]?
+    var textKinds: [Bool]?
+    var minutes: [Int]?
+    var overviewTitle: String?
 
     @MainActor init(_ p: BookPack) {
         version = p.version
@@ -21,6 +27,18 @@ struct PackSummary: Codable, Equatable {
         chars = p.chapters.map { $0.segs.isEmpty ? ($0.meta?.chars ?? 0) : $0.segs.reduce(0) { $0 + ReaderModel.charCount($1.o) } }
         overview = p.overview?.src
         keys = FinishedStore.keys(p)
+        titles = p.chapters.map(\.title)
+        textKinds = p.chapters.map { $0.kind == "text" }
+        minutes = p.chapters.map { $0.meta?.minutes ?? 0 }
+        overviewTitle = p.overview?.title
+    }
+
+    var hasTitles: Bool { titles != nil && textKinds != nil && minutes != nil }
+    /// 一章的题名与是否传文章(0 = 总览);没有这一章 nil。
+    func head(_ no: Int) -> (title: String, text: Bool)? {
+        if no == 0 { return overviewTitle.map { ($0, false) } }
+        guard let t = titles?[safe: no - 1] else { return nil }
+        return (t, textKinds?[safe: no - 1] ?? false)
     }
 
     var count: Int { srcs.count }
@@ -64,6 +82,21 @@ final class PackSummaries {
         map[b.id] = s
         scheduleSave()
         return s
+    }
+
+    /// 带章题的摘要(书桌首页用)。老摘要没有章题的,这一次照旧读包补上(读进 Library 的缓存,随后点开阅读页还用得上),存盘后以后就不必再读。
+    func titled(_ b: BookInfo) -> PackSummary? {
+        guard let s = of(b) else { return nil }
+        if s.hasTitles { return s }
+        guard let p = Library.shared.pack(b) else { return s }
+        var t = s
+        t.titles = p.chapters.map(\.title)
+        t.textKinds = p.chapters.map { $0.kind == "text" }
+        t.minutes = p.chapters.map { $0.meta?.minutes ?? 0 }
+        t.overviewTitle = p.overview?.title
+        map[b.id] = t
+        scheduleSave()
+        return t
     }
 
     /// 装上新版 / 删书时丢掉旧摘要。

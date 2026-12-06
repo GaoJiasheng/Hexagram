@@ -1,5 +1,4 @@
 import SwiftUI
-import AVFoundation
 
 @main
 struct DeskApp: App {
@@ -17,8 +16,8 @@ struct DeskApp: App {
                 // 「用书桌打开」(隔空投送、文件、分享菜单):书包先过一遍确认卡片
                 .onOpenURL { url in if url.isFileURL { ImportCenter.shared.open(url) } }
                 .task {
-                    // 文章里的动图静音循环播,不打断别的 App 正放的声音
-                    try? AVAudioSession.sharedInstance().setCategory(.ambient, options: .mixWithOthers)
+                    // 文章里的动图静音循环播、不打断别的 App 正放的声音:音频会话的设置挪到第一次放动图时(AmbientAudio,
+                    // 走查 P-3:启动时设它要占主线程约 90 毫秒)
                     _ = FontStore.shared        // 本机已下的字体先注册上(阅读页取字体前)
                     #if DEBUG
                     AXDump.schedule()

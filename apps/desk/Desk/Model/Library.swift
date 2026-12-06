@@ -321,7 +321,13 @@ final class Library {
                 if tasks[b.id] == nil, !refreshingPacks.contains(b.id) { Task { await self.refreshPack(b) } }
             }
         }
+        #if DEBUG
+        let t0 = Date()
+        #endif
         guard let url, let d = try? Data(contentsOf: url), let p = try? JSONDecoder().decode(BookPack.self, from: d) else { staleFor[b.id] = nil; return nil }
+        #if DEBUG
+        if Stats.perf { NSLog("DESKPERF 解包 %@ %.1f ms(%d KB)", b.id, Date().timeIntervalSince(t0) * 1000, d.count / 1024) }
+        #endif
         return p
     }
 

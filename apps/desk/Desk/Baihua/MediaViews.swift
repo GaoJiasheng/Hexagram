@@ -254,6 +254,7 @@ struct LoopPlayer: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIView(context: Context) -> PlayerUIView {
+        AmbientAudio.ensure()
         let v = PlayerUIView()
         v.playerLayer.videoGravity = .resizeAspect
         v.backgroundColor = .clear
@@ -303,6 +304,23 @@ struct LoopPlayer: UIViewRepresentable {
         v.playerLayer.player = nil
         c.player = nil; c.looper = nil
         if c.withSound { try? AVAudioSession.sharedInstance().setCategory(.ambient, options: .mixWithOthers) }
+    }
+}
+
+/// 动图静音循环播,不打断别的 App 正放的声音:第一次要放动图前把音频会话设成 ambient(此前在启动时设,
+/// 占主线程约 90 毫秒,走查 P-3)。放出声来时换 playback、放完换回(见 LoopPlayer)。
+enum AmbientAudio {
+    @MainActor private static var done = false
+    @MainActor static func ensure() {
+        guard !done else { return }
+        done = true
+        #if DEBUG
+        let t0 = Date()
+        #endif
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, options: .mixWithOthers)
+        #if DEBUG
+        NSLog("DESKPERF 音频会话设为 ambient %.1f ms", Date().timeIntervalSince(t0) * 1000)
+        #endif
     }
 }
 

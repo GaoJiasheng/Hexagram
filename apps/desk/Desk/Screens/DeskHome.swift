@@ -122,8 +122,9 @@ struct DeskHome: View {
 
     /// 「第 N 卦 · 题名」;周易十翼等非卦章只显示题名。
     private func chapterLabel(_ b: BookInfo, _ n: Int, withNo: Bool = true) -> String {
-        let c = library.pack(b)?.chapter(n)
-        if c?.kind == "text" || n == 0, let t = c?.title { return t }
+        // 章题取摘要里的(走查 P-3:此前为这一行字把整本书解进内存,冷启动时主线程上就要解一本大书)
+        let c = PackSummaries.shared.titled(b)?.head(n)
+        if c?.text == true || n == 0, let t = c?.title { return t }
         let head = "第 \(Numerals.chinese(n)) \(b.unit)"
         if withNo, let t = c?.title, !t.isEmpty { return "\(head) · \(t)" }
         return head
@@ -376,12 +377,13 @@ struct DeskHome: View {
     }
 
     private func todayRow(_ b: BookInfo, _ next: Int) -> some View {
-        let c = library.pack(b)?.chapters[safe: next - 1]
-        let isText = c?.kind == "text"
+        let sum = PackSummaries.shared.titled(b)     // 章题、分钟数取摘要里的(走查 P-3)
+        let c = sum?.head(next)
+        let isText = c?.text == true
         let title = c?.title ?? ""
         let chars = stats.chapterChars(b.id, next)
-        let est = c?.meta?.minutes ?? max(1, Int((Double(chars) / (b.isArticleBook ? 450 : 120)).rounded(.up)))       // 原文连读带看译文,一分钟一百来字;文章四五百字
-        let spent = c.map { stats.sec($0.src) } ?? 0
+        let est = sum?.minutes?[safe: next - 1].flatMap { $0 > 0 ? $0 : nil } ?? max(1, Int((Double(chars) / (b.isArticleBook ? 450 : 120)).rounded(.up)))       // 原文连读带看译文,一分钟一百来字;文章四五百字
+        let spent = sum?.src(next).map { stats.sec($0) } ?? 0
         return Button { open(b, chapter: next) } label: {
             HStack(spacing: 14 * k) {
                 Text(isText ? String(title.prefix(1)) : Numerals.chinese(next)).font(Fonts.song(17 * k, bold: true)).foregroundStyle(b.theme.accentColor)
