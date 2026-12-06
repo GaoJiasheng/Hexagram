@@ -339,6 +339,20 @@ final class CurlPageController: UIViewController {
         footer?.view.isHidden = (f?.footer ?? .zero).isEmpty
         banner?.view.isHidden = (f?.banner ?? .zero).isEmpty
     }
+
+    /// 背面透印用的快照:底子 + 正文,不带页脚与声明条——它们镜像过去会在背面透出一条反着的页脚。
+    func backSnapshot(afterScreenUpdates: Bool) -> UIView? {
+        guard let bd = backdrop.snapshotView(afterScreenUpdates: afterScreenUpdates) else { return nil }
+        let box = UIView(frame: view.bounds)
+        box.isUserInteractionEnabled = false
+        bd.frame = backdrop.frame
+        box.addSubview(bd)
+        if let tx = inner.view.snapshotView(afterScreenUpdates: afterScreenUpdates) {
+            tx.frame = inner.view.frame
+            box.addSubview(tx)
+        }
+        return box
+    }
 }
 
 /// 左右翻页的容器。滑动:系统的 UIPageViewController(.scroll);仿真:自绘的平面折页 FoldPageViewController(翻页方式设置)。

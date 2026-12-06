@@ -282,6 +282,7 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
     /// DESK_FOLD=0.62,0.6 角停在整页宽高的这个比例处;
     /// DESK_FOLD=demo 连着慢慢往后自动折三页(录屏看整张纸怎么翻)。
     private static var debugDone = false
+    static let perf = ProcessInfo.processInfo.environment["DESK_PERF"] == "1"
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         guard !Self.debugDone, let v = ProcessInfo.processInfo.environment["DESK_FOLD"] else { return }
@@ -356,8 +357,17 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
     private func beginFold(forward: Bool, target: PageRef, corner: CGPoint, vertical: Bool, start: CGPoint, userDriven: Bool) {
         let W = view.bounds.width
         let other = 1 - cur
+        #if DEBUG
+        let t0 = CACurrentMediaTime()
+        #endif
         removePage(at: other)
         install(target, at: other)
+        #if DEBUG
+        if Self.perf {
+            holders[other].layoutIfNeeded()
+            NSLog("DESKPERF fold 新页 %.2f ms", (CACurrentMediaTime() - t0) * 1000)
+        }
+        #endif
         let top = forward ? cur : other, under = forward ? other : cur
         let dark = traitCollection.userInterfaceStyle == .dark
         let startTip = forward ? corner : CGPoint(x: -W, y: corner.y)
@@ -381,7 +391,9 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         // 背面要的那一份快照:翻起来的那张页(往后翻是当前页,往前翻是上一页)。按下时截一次
         flapSnapshot?.removeFromSuperview()
         flapSnapshot = nil
-        if let pv = pages[top]?.vc.view, let snap = pv.snapshotView(afterScreenUpdates: !forward) {
+        // 只截底子与正文,不带页脚、声明条(它们镜像到背面会透出一条反字的页脚);不是整张纸的页面才截整页
+        let topVC = pages[top]?.vc
+        if let snap = (topVC as? CurlPageController)?.backSnapshot(afterScreenUpdates: !forward) ?? topVC?.view.snapshotView(afterScreenUpdates: !forward) {
             snap.frame = flapView.bounds
             snap.isUserInteractionEnabled = false
             flapView.insertSubview(snap, at: 0)
