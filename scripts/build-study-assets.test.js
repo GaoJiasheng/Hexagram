@@ -62,7 +62,7 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
         }
       })
     }
-  })
+  }, 30000)   // 全量 collectStudy;79 本后单跑约 4 秒,并发时过 5 秒默认上限
 
   it('链接里的引句最小转义:汉字照写,URL 里有含义的字符照转;解回来与原句相同', () => {
     const k = '学而时习之，不亦说乎？a+b&c#d 50%'
@@ -107,7 +107,7 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
       for (const it of ev.items) expect(d.cards[it.card].cites?.length, `${id} ${it.card}`).toBeGreaterThan(0)
       expect(d.daodu.h).toBe(`/moulue/${id}/daodu`)
     }
-  })
+  }, 30000)   // 全量 collectStudy;79 本后单跑约 4 秒,并发时过 5 秒默认上限
   it('阅读页读法层(§7.2):坐标换成站内章段,说话人 / 节 / 步的引句回查不中即报;节开而未关、关而未开都报', () => {
     const ok = collectRead('lunyu', {
       speakers: { kongzi: { name: '孔子' }, zigong: { name: '子贡', set: 'person:zigong' }, shi: { name: '诗', kind: 'book' } },
