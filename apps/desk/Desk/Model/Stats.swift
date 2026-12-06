@@ -96,18 +96,17 @@ struct DayTotals: Equatable {
 /// 口径:
 /// - 学过:某一章(按站内坐标 Src)累计活跃秒数 ≥ 这一章的「读完时长」,跨天、跨设备合计,
 ///   再与本机累计卷(ReadTotalsStore,走查 U-7:裁掉老日子以后印不消失)取较大。
-///   读完时长 = clamp(按原文字数估的时长, 45 秒, 180 秒),每分钟 300 字(走查 U-16):长章照旧 3 分钟,
-///   短章按它本来多长算,下限 45 秒免得一扫而过就算学过。
+///   门槛一律 3 分钟(owner 2026-12-06 定;走查 U-16 曾试「短章按字数算、下限 45 秒」,learnedFloor 调低即可恢复)。
 /// - 书:日聚合的 corpus/slug/ch 用本机已下载内容包里各章的 `Chapter.src` 归到书桌的书与章;归不上的(网站上读的别的书)只进总数和「其他」一行。
 /// - 周:周一起。连续周数:从上周往回数连续达标的周,本周已达标再加一。过去的周按那一周生效的目标判(本机留目标改动史)。
 @MainActor
 @Observable
 final class Stats {
     static let shared = Stats()
-    /// 「学过」的时长门槛(秒,走查 U-16):按原文字数估的读完时长,夹在 learnedFloor…learnedCap 之间。
-    /// 口径一行可改回「一律 3 分钟」:把 learnedFloor 改成 180(或让 learnedSec(chars:) 直接返回 learnedCap)。
+    /// 「学过」的时长门槛(秒):按原文字数估的读完时长,夹在 learnedFloor…learnedCap 之间。
+    /// owner 2026-12-06 定一律 3 分钟:learnedFloor = learnedCap = 180。想让短章按字数算,把 learnedFloor 调低(走查 U-16 试过 45)。
     nonisolated static let learnedCap = 180
-    nonisolated static let learnedFloor = 45
+    nonisolated static let learnedFloor = 180
     /// 估读速:每分钟多少字(原文字数,不含标点)。
     nonisolated static let charsPerMinute = 300
     nonisolated static func learnedSec(chars: Int) -> Int {

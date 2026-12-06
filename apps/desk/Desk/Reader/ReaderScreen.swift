@@ -1100,7 +1100,7 @@ struct NoteContent: View {
 /// 说明卡的表单见 SetSheet.swift(StudyBrowser / StudyCardPage):卡、汇读、第二目录同一张表单里一层层点。
 
 /// 目录里一章的状态:学过(满这一章的读完时长)一枚小印;读到一半(有时长、不满)空心圈;没读不标。
-/// goal 是这一章的门槛(Stats.learnedSec(src),走查 U-16:长章 3 分钟,短章按字数算、下限 45 秒)。
+/// goal 是这一章的门槛(Stats.learnedSec(src),owner 定一律 3 分钟)。
 struct ChapterMark: View {
     let sec: Int
     var goal: Int = Stats.learnedCap

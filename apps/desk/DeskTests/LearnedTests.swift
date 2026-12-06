@@ -128,22 +128,12 @@ final class LearnedTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: bk[0]), raw)
     }
 
-    // MARK: U-16 按章长算的门槛
+    // MARK: 「学过」门槛(owner 2026-12-06 定一律 3 分钟)
 
-    /// 长章照旧 3 分钟,短章按它本来多长算(每分钟 300 字),下限 45 秒、上限 180 秒。
-    func testLearnedSecByChars() {
-        XCTAssertEqual(Stats.learnedSec(chars: 0), 180, "算不出字数的按上限")
-        XCTAssertEqual(Stats.learnedSec(chars: 40), 45, "四十来字的短章:下限 45 秒")
-        XCTAssertEqual(Stats.learnedSec(chars: 224), 45, "边界之下仍是 45 秒")
-        XCTAssertEqual(Stats.learnedSec(chars: 225), 45, "225 字正好 45 秒")
-        XCTAssertEqual(Stats.learnedSec(chars: 300), 60, "一分钟 300 字")
-        XCTAssertEqual(Stats.learnedSec(chars: 600), 120)
-        XCTAssertEqual(Stats.learnedSec(chars: 900), 180, "900 字正好到上限")
-        XCTAssertEqual(Stats.learnedSec(chars: 5000), 180, "长章不超过 3 分钟")
-        // 门槛一律落在 45…180 之间
-        for n in stride(from: 0, through: 4000, by: 7) {
-            let v = Stats.learnedSec(chars: n)
-            XCTAssertTrue((Stats.learnedFloor...Stats.learnedCap).contains(v), "\(n) 字 → \(v)")
+    /// 不论章长短,门槛都是 180 秒。
+    func testLearnedSecFlatThreeMinutes() {
+        for n in [0, 40, 225, 300, 900, 5000] {
+            XCTAssertEqual(Stats.learnedSec(chars: n), 180, "\(n) 字")
         }
     }
 
