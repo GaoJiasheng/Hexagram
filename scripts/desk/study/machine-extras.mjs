@@ -354,6 +354,7 @@ function extrasD(id, book, notes) {
 }
 function extrasA(id, book, notes) {
   const x = { xrefs: [] }
+  // 参同契借卦象、不是引《周易》的原话:记作 echo(预览条写「又见」),不用 quote(「引自」会让人以为是引文)
   if (id === 'cantongqi') {
     const z = tryJson('src/data/dao/zhushi-anchored/cantongqi.json') || {}
     const gua = tryJson('src/data/yijing/hexagrams.json')
@@ -364,7 +365,7 @@ function extrasA(id, book, notes) {
       const o = segsOf(book, Number(ch))[Number(seg)]?.o
       if (!o || !o.includes(a.term)) { bad++; continue }
       const nm = nameOf(a.hex)
-      x.xrefs.push({ from: { ch: Number(ch), seg: Number(seg), k: a.term }, to: { book: 'yijing', ch: a.hex }, kind: 'quote', note: nm ? `借${nm}卦之象` : '借卦象' })
+      x.xrefs.push({ from: { ch: Number(ch), seg: Number(seg), k: a.term }, to: { book: 'yijing', ch: a.hex }, kind: 'echo', note: nm ? `借${nm}卦之象` : '借卦象' })
     }
     if (bad) notes.push(`参同契桥点 ${bad} 处在书桌段落里对不上,没收`)
   }
