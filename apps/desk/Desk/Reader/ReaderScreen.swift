@@ -557,6 +557,7 @@ struct ReaderScreen: View {
             }
             else if env["DESK_OPEN"] == "toc" { if wide { tocPanel = true } else { sheet = .toc } }
             else if env["DESK_OPEN"] == "end" { model.jumpToEnd() }
+            else if env["DESK_RESIZEBURST"] == "1" { model.debugResizeBurst() }
             else if env["DESK_OPEN"] == "trans" { model.toggleTranslation() }
             else if let k = env["DESK_CARD"], !k.isEmpty { openCard(k) }      // 周易「line|九二」在卦里出爻位卡
             // 小表:DESK_WIDGET=<shishen|shengke|yueling|changsheng|hechong|nayin|jieqi> 开带这张表的卡并滚到表

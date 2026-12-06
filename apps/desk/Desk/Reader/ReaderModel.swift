@@ -275,10 +275,47 @@ final class ReaderModel {
         return prevChapter(before: r.ch).map { PageRef(ch: $0, page: pageCount($0) - 1) }
     }
 
+    /// 只是页面大小在接连变(台前调度 / 分屏拖窗口):第一下照旧马上重排,之后 0.3 秒内再来的合并成一次、停手 0.25 秒后排(走查 P-13:
+    /// 此前拖动时每个中间尺寸都整章重排一遍,大章一次就要零点几秒)。转屏、换字号字体、栏数变了不等。
+    @ObservationIgnored private var lastSizeChange = Date.distantPast
+    @ObservationIgnored private var pendingRelayout: DispatchWorkItem?
+    static let resizeQuiet: TimeInterval = 0.25
+
     /// 页面大小、栏数(转屏)或「显示译文」变了:重排,落回原来那一段。
     func relayout(size: CGSize, fontSize: CGFloat, columns: Int = 1, face: ReadingFont = .song) {
         guard size.width > 50, size.height > 50 else { return }
-        if size == pageSize && fontSize == self.fontSize && columns == self.columns && face == self.face && (!layouts.isEmpty || building != nil) { return }
+        if size == pageSize && fontSize == self.fontSize && columns == self.columns && face == self.face && (!layouts.isEmpty || building != nil) {
+            pendingRelayout?.cancel(); pendingRelayout = nil      // 又拖回了原来的大小
+            return
+        }
+        let onlySize = pageSize != .zero && fontSize == self.fontSize && columns == self.columns && face == self.face
+        let now = Date()
+        #if DEBUG
+        let debounce = ProcessInfo.processInfo.environment["DESK_NODEBOUNCE"] != "1"
+        #else
+        let debounce = true
+        #endif
+        if debounce, onlySize, now.timeIntervalSince(lastSizeChange) < 0.3 {
+            lastSizeChange = now
+            pendingRelayout?.cancel()
+            let w = DispatchWorkItem { [weak self] in
+                guard let self else { return }
+                self.pendingRelayout = nil
+                self.applyRelayout(size: size, fontSize: fontSize, columns: columns, face: face)
+            }
+            pendingRelayout = w
+            DispatchQueue.main.asyncAfter(deadline: .now() + Self.resizeQuiet, execute: w)
+            return
+        }
+        pendingRelayout?.cancel(); pendingRelayout = nil
+        applyRelayout(size: size, fontSize: fontSize, columns: columns, face: face)
+        lastSizeChange = onlySize ? Date() : .distantPast      // 从排完那一刻算:拖动中下一个尺寸常是排完紧跟着来的
+    }
+
+    private func applyRelayout(size: CGSize, fontSize: CGFloat, columns: Int, face: ReadingFont) {
+        #if DEBUG
+        debugRelayouts += 1
+        #endif
         pageSize = size
         self.fontSize = fontSize
         self.columns = columns
@@ -667,6 +704,28 @@ final class ReaderModel {
     }
 
     #if DEBUG
+    @ObservationIgnored var debugRelayouts = 0
+    /// 调试(DESK_RESIZEBURST=1):模拟台前调度拖窗口——接连 30 个中间尺寸、每 16 毫秒一个,数整章重排了几次、主线程被占多久。
+    func debugResizeBurst() {
+        guard pageSize != .zero else { return }
+        let base = pageSize, f = fontSize, c = columns, fc = face
+        let r0 = debugRelayouts
+        var busy: Double = 0
+        func step(_ i: Int) {
+            guard i < 30 else {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                    guard let self else { return }
+                    NSLog("DESKPERF 拖窗口 30 个尺寸:整章重排 %d 次,同步排版共占主线程 %.0f ms,末了 size=%@", self.debugRelayouts - r0, busy, "\(self.pageSize)")
+                }
+                return
+            }
+            let t0 = Date()
+            relayout(size: CGSize(width: base.width - CGFloat(i * 4), height: base.height), fontSize: f, columns: c, face: fc)
+            busy += Date().timeIntervalSince(t0) * 1000
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.016) { step(i + 1) }
+        }
+        step(1)
+    }
     /// 调试:跳到这一章的章末页(出样张)。
     func jumpToEnd() {
         guard isLaidOut else { return }
