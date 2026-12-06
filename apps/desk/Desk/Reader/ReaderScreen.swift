@@ -47,6 +47,8 @@ struct ReaderScreen: View {
     @State private var hlCard: String?
     /// iPad 横屏:目录做成右侧侧栏,不用表单。
     @State private var tocPanel = false
+    /// 仿真翻页:纸、正文区、页脚、声明条在阅读页上的位置(见 pagedReader)
+    @State private var curlFrames = CurlFrames.Measured()
     @State private var wide = false
     /// 正开着的白话深读(全屏盖在阅读页上)。
     @State private var deep: BaihuaTarget?
@@ -58,22 +60,29 @@ struct ReaderScreen: View {
 
     var theme: BookTheme { model.book.theme }
 
+    /// 仿真翻页:整屏这张纸一起翻(四边留白、页脚、底子都在纸上;微信读书那样)。减弱动态效果时按滑动。
+    private var curlMode: Bool { turnRaw == PageTurn.curl.rawValue && !reduceMotion }
+    /// 仿真翻页的纸铺满整屏,正文、页脚、声明条仍在原来的位置:三处的位置在这个坐标系里量(见 CurlFrames)
+    private static let pageSpace = "desk.reader.page"
+
     var body: some View {
-        ZStack {
+        // 仿真翻页、排版已完:翻页控件铺满整屏(下面 ZStack 的最上一层),版面这一栏只用来量位置——
+        // 正文区的大小(pageSize)照旧由这一栏的 GeometryReader 定,分页一个字不变
+        let paperTurn = curlMode && model.building == nil
+        return ZStack {
             backdrop.accessibilityHidden(true)      // 底子与插画只是装饰
             VStack(spacing: 0) {
                 Color.clear.frame(height: 46)     // 给左上、右上的悬浮按钮让出一条,不设整栏
                 // 伪书(读法包 kind == forgery):章题上方常驻的「⚠ 托名 · 疑现代伪作」已说了同一件事、且点得开辨伪总卡,不再叠这条灰条;
                 // 读法包还没下到时照旧出(书首页的声明不受影响)
-                if let d = model.book.disclaimers, !d.isEmpty, StudyStore.pack(model.book.id)?.isForgery != true {
+                if let d = disclaimerLines {
                     // 书包的声明:每章第一页顶上一条;别的页留着同样的高度(页面大小不变,不触发重排)
-                    // 定高随系统字号按比例放(默认档仍是 每行 18 + 16);字放大后一行放不下的缩一点,不折行顶出灰条
-                    DisclaimerBanner(lines: d, compact: true, oneLine: TextScale.shared.isLarge)
-                        .frame(maxWidth: 640)
-                        .padding(.horizontal, 24)
-                        .frame(height: CGFloat(d.count) * Fonts.scaled(18, .caption1, grow: Fonts.growGrid) + 16)
-                        .opacity(model.current.page == 0 ? 1 : 0)
+                    // 仿真翻页时这一条画在每页纸上(第一页才有),这里只占位、量位置
+                    disclaimerBanner(d)
+                        .opacity(paperTurn ? 0 : model.current.page == 0 ? 1 : 0)
                         .animation(.easeInOut(duration: 0.2), value: model.current.page == 0)
+                        .accessibilityHidden(paperTurn)
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.pageSpace)) } action: { curlFrames.banner = $0 }
                 }
                 GeometryReader { geo in
                     // 字号跟着屏宽走:手机 22 上下,各尺寸 iPad 30–34;一行约二十来个字,不拉成长条。
@@ -88,65 +97,46 @@ struct ReaderScreen: View {
                     let w = cols == 2 ? floor(min(colAvail, font * 20)) * 2 + gutter : min(avail, font * 24)
                     let size = CGSize(width: floor(w), height: floor(geo.size.height - 8))
                     let face = ReadingFont.resolve(fontRaw)
-                    let curl = turnRaw == PageTurn.curl.rawValue && !reduceMotion     // 减弱动态效果:按滑动
                     // 超大章分片排版时(走查 P-1 的尾巴):正文的位置先让给进度,排好再换回来。
                     // 排版没完不碰 model.layout(…) —— 碰一下就会在主线程上整章排一遍,正是要治的那件事
                     ZStack {
-                    if let p = model.building {
-                        // 头 0.25 秒先不出进度条(短章一晃就排完了,不必闪一下)
-                        if model.buildVisible {
-                            LayoutProgressView(progress: p, accent: theme.accentColor, cancel: model.canCancelBuild ? { model.cancelBuild() } : nil)
+                        if let p = model.building {
+                            // 头 0.25 秒先不出进度条(短章一晃就排完了,不必闪一下)
+                            if model.buildVisible {
+                                LayoutProgressView(progress: p, accent: theme.accentColor, cancel: model.canCancelBuild ? { model.cancelBuild() } : nil)
+                            } else {
+                                Color.clear
+                            }
+                        } else if !curlMode {
+                            pagedReader(curl: false)
                         } else {
-                            Color.clear
+                            Color.clear      // 仿真翻页:纸在上面一层,这里只量位置
                         }
-                    } else {
-                    PagedReader(model: model, version: model.layoutVersion, curl: curl, backdrop: curl ? { r in pageBackdrop(r) } : nil,
-                                onNote: { n, at in if closePeek() { return }; model.touch(); sheet = .note(n, at) },
-                                onCard: { k in
-                                    if closePeek() { return }
-                                    model.touch()
-                                    if let e = StudyEntry(k) {
-                                        // 筛读略掉的那一行:就地展开这一处
-                                        if case .fold(let c, let a, let b) = e { UIImpactFeedbackGenerator(style: .light).impactOccurred(); model.unfold(ch: c, from: a, to: b); return }
-                                        sheet = StudyRoute(e).map { .study($0) }
-                                    } else { openCard(k) }
-                                },
-                                onSeg: { r, seg in
-                                    if closePeek() { return }       // 预览条开着时,点正文别处只是收起它
-                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                                    model.touch()
-                                    model.toggle(seg: seg, inChapter: r.ch)
-                                },
-                                endPage: { r in AnyView(endPage(r)) },
-                                onHighlight: { id in
-                                    if closePeek() { return }
-                                    model.touch()
-                                    if hSize == .regular { withAnimation(.spring(duration: 0.3)) { hlCard = id } } else { sheet = .hl(id) }
-                                },
-                                onMenu: { r, a in model.touch(); menu(r, a) },
-                                onXref: { t in
-                                    model.touch()
-                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                                    withAnimation(.spring(duration: 0.3)) { peek = XrefPeek(tokens: t) }
-                                },
-                                onSpeaker: { w in if closePeek() { return }; model.touch(); openSpeaker(w) },
-                                onCite: { t in
-                                    // 引书的「诗云」:同一处的跨书互指,同点那几个字
-                                    model.touch()
-                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                                    withAnimation(.spring(duration: 0.3)) { peek = XrefPeek(tokens: [t]) }
-                                })
-                        .id(curl)       // 换翻页方式:重建翻页控制器,停在同一页
-                    }
                     }
                         .onAppear { model.relayout(size: size, fontSize: font, columns: cols, face: face) }
                         .onChange(of: size) { _, s in model.relayout(size: s, fontSize: font, columns: cols, face: face) }
                         .onChange(of: font) { _, f in model.relayout(size: size, fontSize: f, columns: cols, face: face) }   // 换字号:重排,落回同一段
                         .onChange(of: face) { _, f in model.relayout(size: size, fontSize: font, columns: cols, face: f) }   // 换字体:同上
                 }
-                footer
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.pageSpace)) } action: { curlFrames.text = $0 }
+                // 仿真翻页时页脚画在每页纸上(页码本来就随页变),这一份只占位、量位置
+                footer(model.current)
+                    .opacity(paperTurn ? 0 : 1)
+                    .allowsHitTesting(!paperTurn)
+                    .accessibilityHidden(paperTurn)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.pageSpace)) } action: { curlFrames.footer = $0 }
+            }
+            if paperTurn {
+                pagedReader(curl: true)
+                    .ignoresSafeArea()
+                    // 量到的框是安全区里那一块(铺进安全区不算在内),纸的真位置再往四边各让出安全区
+                    .onGeometryChange(for: CGRect.self) { g in
+                        let f = g.frame(in: .named(Self.pageSpace)), i = g.safeAreaInsets
+                        return CGRect(x: f.minX - i.leading, y: f.minY - i.top, width: f.width + i.leading + i.trailing, height: f.height + i.top + i.bottom)
+                    } action: { curlFrames.paper = $0 }
             }
         }
+        .coordinateSpace(.named(Self.pageSpace))
         .overlay(alignment: .top) { chrome }
         .overlay(alignment: .bottom) { remoteBanner }
         .overlay(alignment: .bottomLeading) { backButton }
@@ -184,6 +174,69 @@ struct ReaderScreen: View {
         #if DEBUG
         .onAppear { debugOpen() }
         #endif
+    }
+
+    /// 这本书的声明(每章第一页顶上那一条);伪书已有常驻的托名标记,不再叠。
+    private var disclaimerLines: [String]? {
+        guard let d = model.book.disclaimers, !d.isEmpty, StudyStore.pack(model.book.id)?.isForgery != true else { return nil }
+        return d
+    }
+
+    /// 声明条(定高):阅读页那一份与仿真翻页每页纸上那一份同一个样子。
+    private func disclaimerBanner(_ d: [String]) -> some View {
+        // 定高随系统字号按比例放(默认档仍是 每行 18 + 16);字放大后一行放不下的缩一点,不折行顶出灰条
+        let h = CGFloat(d.count) * Fonts.scaled(18, .caption1, grow: Fonts.growGrid) + 16
+        return DisclaimerBanner(lines: d, compact: true, oneLine: TextScale.shared.isLarge)
+            .frame(maxWidth: 640)
+            .padding(.horizontal, 24)
+            .frame(height: h)
+    }
+
+    /// 翻页控件。仿真时铺满整屏(纸连同四边、页脚、底子一起翻),每页的正文、页脚、声明条放回版面上原来的位置。
+    private func pagedReader(curl: Bool) -> some View {
+        PagedReader(model: model, version: model.layoutVersion, curl: curl, backdrop: curl ? { r in pageBackdrop(r) } : nil,
+                    frames: curl ? curlFrames.relative : nil,
+                    pageFooter: curl ? { r in AnyView(footer(r)) } : nil,
+                    pageBanner: curl ? { r in
+                        guard r.page == 0, let d = disclaimerLines else { return nil }
+                        return AnyView(disclaimerBanner(d))
+                    } : nil,
+                    onNote: { n, at in if closePeek() { return }; model.touch(); sheet = .note(n, at) },
+                    onCard: { k in
+                        if closePeek() { return }
+                        model.touch()
+                        if let e = StudyEntry(k) {
+                            // 筛读略掉的那一行:就地展开这一处
+                            if case .fold(let c, let a, let b) = e { UIImpactFeedbackGenerator(style: .light).impactOccurred(); model.unfold(ch: c, from: a, to: b); return }
+                            sheet = StudyRoute(e).map { .study($0) }
+                        } else { openCard(k) }
+                    },
+                    onSeg: { r, seg in
+                        if closePeek() { return }       // 预览条开着时,点正文别处只是收起它
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        model.touch()
+                        model.toggle(seg: seg, inChapter: r.ch)
+                    },
+                    endPage: { r in AnyView(endPage(r)) },
+                    onHighlight: { id in
+                        if closePeek() { return }
+                        model.touch()
+                        if hSize == .regular { withAnimation(.spring(duration: 0.3)) { hlCard = id } } else { sheet = .hl(id) }
+                    },
+                    onMenu: { r, a in model.touch(); menu(r, a) },
+                    onXref: { t in
+                        model.touch()
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        withAnimation(.spring(duration: 0.3)) { peek = XrefPeek(tokens: t) }
+                    },
+                    onSpeaker: { w in if closePeek() { return }; model.touch(); openSpeaker(w) },
+                    onCite: { t in
+                        // 引书的「诗云」:同一处的跨书互指,同点那几个字
+                        model.touch()
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        withAnimation(.spring(duration: 0.3)) { peek = XrefPeek(tokens: [t]) }
+                    })
+            .id(curl)       // 换翻页方式:重建翻页控制器,停在同一页
     }
 
     @ViewBuilder private func sheetView(_ s: ReaderSheet) -> some View {
@@ -303,19 +356,19 @@ struct ReaderScreen: View {
     }
 
     /// 周易:当前这一页上有哪几爻的爻辞 / 小象(页脚小卦画与卦画表单亮这几道)。章末页、卦辞 / 彖 / 大象 / 文言页是空集。
-    private var litLines: Set<Int> {
-        let r = model.current
-        guard model.isLaidOut, !model.isEndPageSafe else { return [] }
+    private var litLines: Set<Int> { litLines(model.current) }
+    private func litLines(_ r: PageRef) -> Set<Int> {
+        guard model.isLaidOut, !model.isEndPage(r) else { return [] }
         let c = model.chapter(r.ch)
         guard c.gua != nil else { return [] }
         return GuaPlace.lit(c, segs: model.layout(r.ch).segs(onPage: r.page))
     }
 
     /// 页脚左侧的小卦画(六十四卦各章;十翼不出)。筛读条、顺着读条占着页脚时不出(调用处只在通常的页脚里放它)。
-    @ViewBuilder private var footerGua: some View {
-        if model.isLaidOut, let g = model.chapter(model.current.ch).gua, g.binary.count == 6 {
-            MiniGuaButton(binary: g.binary, name: g.name, lit: litLines, accent: theme.accentColor) {
-                model.touch(); sheet = .study(.gua(model.current.ch))
+    @ViewBuilder private func footerGua(_ r: PageRef) -> some View {
+        if model.isLaidOut, let g = model.chapter(r.ch).gua, g.binary.count == 6 {
+            MiniGuaButton(binary: g.binary, name: g.name, lit: litLines(r), accent: theme.accentColor) {
+                model.touch(); sheet = .study(.gua(r.ch))
             }
         }
     }
@@ -727,9 +780,8 @@ struct ReaderScreen: View {
 
     /// 这一页从哪一层 / 哪一节开始(周易:卦辞 / 彖传 / 爻辞 / 文言 · 六爻第二遍……;庄子:哪一则故事),接在页脚的章名后面——
     /// 文言有二十多段、一则故事跨几页,翻到中间时页面上没有别的东西说明自己在哪。读法包的 marks 决定(StudyPack.caption)。
-    private var partCaption: String? {
-        let r = model.current
-        guard r.page > 0, model.isLaidOut, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id) else { return nil }
+    private func partCaption(_ r: PageRef) -> String? {
+        guard r.page > 0, model.isLaidOut, !model.isEndPage(r), let study = StudyStore.pack(model.book.id) else { return nil }
         let first = model.layout(r.ch).firstSeg
         guard first.indices.contains(r.page) else { return nil }
         // 节名以章名起头的(孟子「梁惠王上一」接在章名「梁惠王上」后面):去掉重复的章名,页脚成「梁惠王上 · 一」
@@ -738,14 +790,13 @@ struct ReaderScreen: View {
             guard !title.isEmpty, c.hasPrefix(title), c.count > title.count else { return c }
             return String(c.dropFirst(title.count)).trimmingCharacters(in: CharacterSet(charactersIn: " ·\u{00B7}"))
         }.flatMap { $0.isEmpty ? nil : $0 }
-        let s = [cap, stepCaption].compactMap { $0 }.joined(separator: " · ")
+        let s = [cap, stepCaption(r)].compactMap { $0 }.joined(separator: " · ")
         return s.isEmpty ? nil : s
     }
 
     /// 诗经(读法包有 stanzas,规格 §5.1 L):这一页读到哪首诗——页首那一段所在的那首(诗题段也算)。没有 stanzas 的书是 nil。
-    private var poemCaption: String? {
-        let r = model.current
-        guard model.isLaidOut, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id) else { return nil }
+    private func poemCaption(_ r: PageRef) -> String? {
+        guard model.isLaidOut, !model.isEndPage(r), let study = StudyStore.pack(model.book.id) else { return nil }
         let poems = study.poems(ch: r.ch)
         guard !poems.isEmpty else { return nil }
         let first = model.layout(r.ch).firstSeg
@@ -757,9 +808,8 @@ struct ReaderScreen: View {
     }
 
     /// 论证类的书(读法包有 skeleton):这一页从骨架的第几步开始(「第 2 步 · 五事七计」),接在页脚上(规格 §2 I)。
-    private var stepCaption: String? {
-        let r = model.current
-        guard r.page > 0, model.isLaidOut, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id),
+    private func stepCaption(_ r: PageRef) -> String? {
+        guard r.page > 0, model.isLaidOut, !model.isEndPage(r), let study = StudyStore.pack(model.book.id),
               let steps = study.skeleton(ch: r.ch)?.steps else { return nil }
         let l = model.layout(r.ch)
         // 按步分开显示的章:按页首的 (段, 偏移) 判(同一段里有几步);别的章照旧按页首段
@@ -772,8 +822,9 @@ struct ReaderScreen: View {
         return "第 \(i + 1) 步 · " + steps[i].title
     }
 
-    private var footer: some View {
-        let n = model.isLaidOut ? model.pageCount(model.current.ch) : 1
+    /// 页脚(章名、页点……)。r 是哪一页的:滑动时只有一份、跟着 model.current;仿真翻页时每页各一份(随纸一起翻)。
+    private func footer(_ r: PageRef) -> some View {
+        let n = model.isLaidOut ? model.pageCount(r.ch) : 1
         return HStack(spacing: 10) {
             // 跨书进来的:「↩ 回到《大学》」一直在页脚最前面,直到点了它或退出这本书
             if let o = model.crossOrigin { crossBack(o) }
@@ -781,24 +832,24 @@ struct ReaderScreen: View {
             if let t = model.trail {
                 trailBar(t)
             } else if model.pathKey != nil, let p = model.plan {
-                pathBar(p)
+                pathBar(p, r)
             } else {
                 HStack(spacing: 10) {
-                    footerGua
-                    footerCaption
+                    footerGua(r)
+                    footerCaption(r)
                 }
             }
             // 翻页点:这一章有几页、现在在第几页。超过 12 页改写「12 / 37」(走查 U-3:此前点只有 12 个,第 12 页往后高亮停在最后一点)
             if n > Self.maxDots {
-                pageCounter(page: model.current.page, of: n)
+                pageCounter(page: r.page, of: n)
             } else {
                 HStack(spacing: 5) {
                     ForEach(0..<n, id: \.self) { i in
-                        Capsule().fill(i == model.current.page ? theme.accentColor : theme.accentColor.opacity(0.22))
-                            .frame(width: i == model.current.page ? 16 : 6, height: 6)
+                        Capsule().fill(i == r.page ? theme.accentColor : theme.accentColor.opacity(0.22))
+                            .frame(width: i == r.page ? 16 : 6, height: 6)
                     }
                 }
-                .animation(.spring(duration: 0.3), value: model.current.page)
+                .animation(.spring(duration: 0.3), value: r.page)
             }
         }
         .animation(.spring(duration: 0.45, bounce: 0.4), value: model.learnedFlash)
@@ -873,14 +924,14 @@ struct ReaderScreen: View {
     }
 
     /// 筛读生效时的小条:「读法 · 只看孔子独白」,点 × 退出(回到通读,停在同一段)。样式照顺着读那条。
-    private func pathBar(_ p: PathPlan) -> some View {
+    private func pathBar(_ p: PathPlan, _ r: PageRef) -> some View {
         HStack(spacing: 4) {
             // 整条可点:回到读法表单(换一条或退出);点按区撑到 44 点高
             Button { model.touch(); sheet = .paths } label: {
                 HStack(spacing: 4) {
                     Image(systemName: "line.3.horizontal.decrease").font(Fonts.sys(11, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(theme.accentColor)
                     ViewThatFits(in: .horizontal) {
-                        Text("读法 · \(p.title)  ").foregroundStyle(theme.accentColor) + Text(model.chapter(model.current.ch).title).foregroundStyle(Ink.faint)
+                        Text("读法 · \(p.title)  ").foregroundStyle(theme.accentColor) + Text(model.chapter(r.ch).title).foregroundStyle(Ink.faint)
                         Text("读法 · \(p.title)").foregroundStyle(theme.accentColor)
                     }
                     .font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).lineLimit(1)
@@ -915,36 +966,36 @@ struct ReaderScreen: View {
     }
 
     /// 页脚左边:章名(接这一页在哪一层 / 哪一节)、刚学过的小印、首页的「轻点一段看译文」。
-    @ViewBuilder private var footerCaption: some View {
+    @ViewBuilder private func footerCaption(_ r: PageRef) -> some View {
         HStack(spacing: 10) {
             // 放不下(手机上章名 + 节名 + 步名)时只留后半截,不截成「计篇 · 第 2…」
             ViewThatFits(in: .horizontal) {
                 // 诗经(读法包有 stanzas):「周南 · 关雎」,读到哪首算哪首;没有 stanzas 的书照旧
-                if let pn = poemCaption {
-                    Text(model.chapter(model.current.ch).title + " · " + pn).lineLimit(1)
+                if let pn = poemCaption(r) {
+                    Text(model.chapter(r.ch).title + " · " + pn).lineLimit(1)
                     Text(pn).lineLimit(1)       // 两段放不下:保后一段(诗名)
                 } else {
                     // 放不下时先省书名(只留章名「第二十三篇 · 性恶篇」),再不够只留篇名、截断
-                    if let p = partCaption {
-                        Text(model.chapter(model.current.ch).title + " · " + p).lineLimit(1)
+                    if let p = partCaption(r) {
+                        Text(model.chapter(r.ch).title + " · " + p).lineLimit(1)
                         Text(p).lineLimit(1)
                     } else {
-                        let c = model.chapter(model.current.ch)
+                        let c = model.chapter(r.ch)
                         let warn = StudyStore.pack(model.book.id)?.isForgery == true ? "⚠ " : ""      // 伪书的「⚠」省书名时也留着
                         let label = c.numberedLabel(unit: model.book.unit, spaced: false)
-                        Text(model.caption(model.current.ch)).lineLimit(1)
+                        Text(model.caption(r.ch)).lineLimit(1)
                         Text(warn + label).lineLimit(1)
                         Text(warn + (c.title.isEmpty ? label : c.title)).lineLimit(1)
                     }
                 }
             }
             .font(Fonts.sys(12, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(theme.accentColor)
-            if model.learnedFlash == model.current.ch {
+            if model.learnedFlash == r.ch {
                 LearnedStamp(color: theme.accentColor)
                     .transition(reduceMotion ? .opacity : .asymmetric(insertion: .scale(scale: 2.2).combined(with: .opacity), removal: .opacity))   // 减弱动态效果:不盖印,只淡入
             }
             Spacer()
-            if !model.showTranslation && model.current.page == 0 && !model.isEndPageSafe && model.learnedFlash != model.current.ch && model.crossOrigin == nil {   // 跨书进来的页脚让给「回到《…》」
+            if !model.showTranslation && r.page == 0 && !(model.isLaidOut && model.isEndPage(r)) && model.learnedFlash != r.ch && model.crossOrigin == nil {   // 跨书进来的页脚让给「回到《…》」
                 Group {
                     if TextScale.shared.isLarge {
                         // 系统字号大时页脚放不下整句(截成「轻点…」):依次退到短句、只留图标

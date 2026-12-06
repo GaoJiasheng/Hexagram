@@ -134,8 +134,12 @@ struct BaihuaScreen: View {
         GeometryReader { geo in
             let w = geo.size.width
             let margin: CGFloat = w > 600 ? 48 : 22
-            let col = min(w - margin * 2, 680)
             let sideTOC = w >= 1100 && (bh?.sections.count ?? 0) > 1
+            // 右边常驻小目录时,正文栏给它让出位置(目录宽 + 卡片内边距 24 + 右边距 20 + 与正文的间隔 28),
+            // 在剩下的宽度里居中,两者并排不重叠(此前正文按整屏居中,伸到目录底下,iPad Air 横屏挡住右边一截)。题图照旧铺满整宽
+            let tocW: CGFloat = min(240, floor(w * 0.2))
+            let reserve: CGFloat = sideTOC ? tocW + 24 + 20 + 28 : 0
+            let col = min(w - reserve - margin * 2, 680)
             let fs: CGFloat = (col >= 600 ? 20 : 18) * TextSize.of(textSize).scale     // 字号四档(本机设置,与阅读页同一档)
             ZStack(alignment: .top) {
                 theme.paperColor.ignoresSafeArea()
@@ -143,15 +147,16 @@ struct BaihuaScreen: View {
                     ScrollViewReader { proxy in
                         ScrollView {
                             LazyVStack(alignment: .leading, spacing: 0) {
-                                header(c, width: w, col: col, top: geo.safeAreaInsets.top).padding(.top, -inset(geo)).id(-1)
+                                header(c, width: w, col: col, top: geo.safeAreaInsets.top, reserve: reserve).padding(.top, -inset(geo)).id(-1)
                                 ForEach(Array(c.blocks.enumerated()), id: \.offset) { i, b in
                                     block(b, i, c, col: col, fs: fs)
                                         .padding(.top, gapBefore(b, i, c, fs: fs))
                                         .frame(width: col, alignment: .leading)
                                         .frame(maxWidth: .infinity)
+                                        .padding(.trailing, reserve)
                                         .id(i)
                                 }
-                                ending(c, col: col).id(-2)
+                                ending(c, col: col).padding(.trailing, reserve).id(-2)
                             }
                             .scrollTargetLayout()
                         }
@@ -166,7 +171,7 @@ struct BaihuaScreen: View {
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { proxy.scrollTo(t, anchor: anchor(geo)) }
                         }
                         .overlay(alignment: .topTrailing) {
-                            if sideTOC { sideTOCView(c, proxy, anchor(geo), width: (w - col) / 2 - 28).padding(.top, 70).padding(.trailing, 20) }
+                            if sideTOC { sideTOCView(c, proxy, anchor(geo), width: tocW).padding(.top, 70).padding(.trailing, 20) }
                         }
                         .sheet(item: $sheet) { s in sheetView(s, c, proxy, anchor(geo)) }
                     }
@@ -342,7 +347,8 @@ struct BaihuaScreen: View {
 
     // MARK: 题头
 
-    private func header(_ c: BHChapter, width: CGFloat, col: CGFloat, top: CGFloat) -> some View {
+    /// reserve:右边常驻小目录让出的宽度(题图照旧整宽,题字那一栏随正文左移)。
+    private func header(_ c: BHChapter, width: CGFloat, col: CGFloat, top: CGFloat, reserve: CGFloat = 0) -> some View {
         let img = ArtStore.shared.image(book, .head(no))
         let h = min(max(width * 0.52, 240), 420) + top
         return VStack(alignment: .leading, spacing: 0) {
@@ -389,6 +395,7 @@ struct BaihuaScreen: View {
             }
             .frame(width: col, alignment: .leading)
             .frame(maxWidth: .infinity)
+            .padding(.trailing, reserve)
             .padding(.top, c.hero == nil ? -54 : -84)
         }
     }
@@ -933,7 +940,7 @@ struct BaihuaScreen: View {
                 .padding(.vertical, 3)
             }
         }
-        .frame(width: min(width, 240), alignment: .leading)
+        .frame(width: width, alignment: .leading)
         // 还停在题图上时也显示(此前要先滚一下才出来):压在题图上,垫一层纸色卡片免得字看不清
         .padding((top ?? -1) >= 0 ? 0 : 12)
         .background { if (top ?? -1) < 0 { RoundedRectangle(cornerRadius: 14).fill(theme.paperColor.opacity(0.88)) } }

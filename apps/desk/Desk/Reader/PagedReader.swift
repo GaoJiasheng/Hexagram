@@ -258,28 +258,86 @@ final class PageBackdropView: UIView {
     }
 }
 
-/// 仿真翻页的一页:底子在下,正文页(或章末页)作子控制器叠在上面。
+/// 仿真翻页时纸上几样东西的位置(翻页控件自己的坐标;纸铺满整屏)。
+/// 正文区与阅读页版面那一栏同一个框——分页按它的大小排,只是纸比它大,四边留白、页脚、声明条也在纸上。
+struct CurlFrames: Equatable {
+    var text: CGRect = .zero
+    var footer: CGRect = .zero
+    var banner: CGRect = .zero
+
+    /// 阅读页上量到的位置(同一个坐标系里):纸本身、正文区、页脚、声明条。
+    struct Measured: Equatable {
+        var paper: CGRect = .zero
+        var text: CGRect = .zero
+        var footer: CGRect = .zero
+        var banner: CGRect = .zero
+        /// 换成纸自己的坐标
+        var relative: CurlFrames {
+            let dx = -paper.minX, dy = -paper.minY
+            return CurlFrames(text: text.offsetBy(dx: dx, dy: dy), footer: footer.offsetBy(dx: dx, dy: dy),
+                              banner: banner == .zero ? .zero : banner.offsetBy(dx: dx, dy: dy))
+        }
+    }
+}
+
+/// 仿真翻页时纸上的一块 SwiftUI(页脚、声明条):每次重画都调一次 make,
+/// 里面读到的阅读状态(读法、顺着读、学过的小印……)变了就跟着刷新。
+struct LivePagePart: View {
+    let make: () -> AnyView
+    var body: some View { make() }
+}
+
+/// 仿真翻页的一页:一整张纸。底子铺满,正文页(或章末页)作子控制器放在正文区,页脚、声明条放在版面上原来的位置。
 final class CurlPageController: UIViewController {
     let ref: PageRef
     let inner: UIViewController
     private let backdrop: PageBackdropView
+    private let footer: UIViewController?
+    private let banner: UIViewController?
+    /// 纸上各处的位置(随转屏、分栏变)
+    var frames: () -> CurlFrames? = { nil }
     /// 这一页的底子(仿真翻页的背面用它的快照垫纸)
     var backdropView: UIView { backdrop }
-    init(ref: PageRef, inner: UIViewController, backdrop: PageBackdropView) {
+    init(ref: PageRef, inner: UIViewController, backdrop: PageBackdropView, footer: AnyView?, banner: AnyView?) {
         self.ref = ref; self.inner = inner; self.backdrop = backdrop
+        self.footer = footer.map { Self.host($0) }
+        self.banner = banner.map { Self.host($0) }
         super.init(nibName: nil, bundle: nil)
     }
     required init?(coder: NSCoder) { fatalError() }
+
+    private static func host(_ v: AnyView) -> UIViewController {
+        let h = UIHostingController(rootView: v.frame(maxWidth: .infinity, maxHeight: .infinity))
+        h.view.backgroundColor = .clear
+        h.safeAreaRegions = []          // 位置由外面给定(阅读页上量好的),不再自己让安全区
+        h.sizingOptions = []
+        return h
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         backdrop.frame = view.bounds
         backdrop.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(backdrop)
-        addChild(inner)
-        inner.view.frame = view.bounds
-        inner.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        view.addSubview(inner.view)
-        inner.didMove(toParent: self)
+        // 次序:底子 · 页脚 · 声明条 · 正文(正文区不盖页脚,点页脚的按钮落在页脚上)
+        for c in [footer, banner, inner].compactMap({ $0 }) {
+            addChild(c)
+            view.addSubview(c.view)
+            c.didMove(toParent: self)
+        }
+        // 旁白顺序按版面:声明条、正文、页脚
+        view.accessibilityElements = [banner?.view, inner.view, footer?.view].compactMap { $0 }
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let f = frames()
+        let text = f?.text ?? .zero
+        inner.view.frame = text.isEmpty ? view.bounds : text
+        footer?.view.frame = f?.footer ?? .zero
+        banner?.view.frame = f?.banner ?? .zero
+        footer?.view.isHidden = (f?.footer ?? .zero).isEmpty
+        banner?.view.isHidden = (f?.banner ?? .zero).isEmpty
     }
 }
 
@@ -291,6 +349,11 @@ struct PagedReader: UIViewControllerRepresentable {
     var curl = false
     /// 仿真翻页时每页的底子(滑动时页面透明,底子是阅读页背后那一层)。
     var backdrop: ((PageRef) -> PageBackdropSpec)?
+    /// 仿真翻页:纸铺满整个翻页控件,正文、页脚、声明条各在哪(nil = 滑动,控件就是正文区)
+    var frames: CurlFrames?
+    /// 仿真翻页:每页纸上的页脚、声明条(声明条只有每章第一页有,其余页 nil)
+    var pageFooter: ((PageRef) -> AnyView)?
+    var pageBanner: ((PageRef) -> AnyView?)?
     /// 注与它在哪(这一页所在章、段;k 是注的词)。
     let onNote: (Note, StudyPack.Loc?) -> Void
     var onCard: (String) -> Void = { _ in }
@@ -335,6 +398,11 @@ struct PagedReader: UIViewControllerRepresentable {
     func updateUIViewController(_ vc: UIViewController, context: Context) {
         let c = context.coordinator
         c.parent = self
+        if c.frames != frames {
+            // 转屏、分栏、声明条出没:纸上各处挪位(分页不受影响;版面大小变了的,下面按新版本整体重置)
+            c.frames = frames
+            (vc as? FoldPageViewController)?.relayoutPages()
+        }
         guard model.pageSize != .zero else { return }
         if c.shownVersion != version || c.shown != model.current {
             let dir: UIPageViewController.NavigationDirection = {
@@ -363,7 +431,9 @@ struct PagedReader: UIViewControllerRepresentable {
         weak var fold: FoldPageViewController?
         /// 翻页容器的视图:仿真时每页底子按它在屏幕上的位置对齐
         weak var host: UIView?
-        init(_ p: PagedReader) { parent = p }
+        /// 仿真翻页:纸上各处的位置(每页布局时来取)
+        var frames: CurlFrames?
+        init(_ p: PagedReader) { parent = p; frames = p.frames }
 
         func controller(for r: PageRef) -> UIViewController {
             let m = parent.model
@@ -392,7 +462,12 @@ struct PagedReader: UIViewControllerRepresentable {
                 // 套一层容器:章末页是 SwiftUI 宿主,内容画在宿主视图自己的层上,底子不能插在它里面
                 let bg = PageBackdropView(spec: spec)
                 bg.anchor = host
-                return CurlPageController(ref: r, inner: vc, backdrop: bg)
+                // 页脚、声明条画在纸上,随纸一起翻;每次重画再取一遍,读法条、学过的小印等跟着变
+                let footer: AnyView? = parent.pageFooter == nil ? nil : AnyView(LivePagePart { [weak self] in self?.parent.pageFooter?(r) ?? AnyView(EmptyView()) })
+                let banner: AnyView? = parent.pageBanner?(r) == nil ? nil : AnyView(LivePagePart { [weak self] in self?.parent.pageBanner?(r) ?? AnyView(EmptyView()) })
+                let page = CurlPageController(ref: r, inner: vc, backdrop: bg, footer: footer, banner: banner)
+                page.frames = { [weak self] in self?.frames }
+                return page
             }
             return vc
         }

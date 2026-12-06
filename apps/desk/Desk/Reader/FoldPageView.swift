@@ -272,6 +272,43 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
 
     deinit { link?.invalidate() }
 
+    /// 纸上各处(正文区、页脚、声明条)挪了位置:两张页面各自重排一下。
+    func relayoutPages() {
+        for p in pages { p?.vc.view.setNeedsLayout() }
+    }
+
+    #if DEBUG
+    /// 调试(出样张):DESK_FOLD=0.35 开页 2.5 秒后从右下角往后折起、停在这个进度(0–1,同程序翻页走的路)不动,
+    /// DESK_FOLD=0.62,0.6 角停在整页宽高的这个比例处;
+    /// DESK_FOLD=demo 连着慢慢往后自动折三页(录屏看整张纸怎么翻)。
+    private static var debugDone = false
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard !Self.debugDone, let v = ProcessInfo.processInfo.environment["DESK_FOLD"] else { return }
+        Self.debugDone = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in self?.debugFold(v, left: v == "demo" ? 3 : 0) }
+    }
+
+    private func debugFold(_ v: String, left: Int) {
+        guard fold == nil, let r = currentRef, let target = pageAfter(r) else { return }
+        let corner = CGPoint(x: view.bounds.width, y: view.bounds.height)
+        if v == "demo" {
+            beginFold(forward: true, target: target, corner: corner, vertical: false, start: corner, userDriven: true)
+            startAnim(to: .zero, duration: 2.4, auto: true, commit: true)
+            if left > 1 { DispatchQueue.main.asyncAfter(deadline: .now() + 3.4) { [weak self] in self?.debugFold(v, left: left - 1) } }
+            return
+        }
+        beginFold(forward: true, target: target, corner: corner, vertical: false, start: corner, userDriven: false)
+        guard var f = fold else { return }
+        // 「0.62,0.6」:角拉到整页宽高的这个比例处(看角怎么翻起)
+        let xy = v.split(separator: ",").compactMap { Double($0) }.map { CGFloat($0) }
+        let t = xy.count == 2 ? CGPoint(x: xy[0] * corner.x, y: xy[1] * corner.y) : autoTip(xy.first ?? 0.3, forward: true)
+        f.tip = FoldGeometry.constrain(t, corner: corner, size: view.bounds.size, vertical: false)
+        fold = f
+        render()
+    }
+    #endif
+
     // MARK: 换页
 
     /// 外面换到某一页(首次显示、跳章、旁白翻页、版面重置)。animated 时自动折一次(往后从右下角折过去,往前倒着来)。
