@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import Desk
 
 /// 第二轮读法界面单(规格 docs/desk-reading-spec.md §8.8):W1 格律的解码与切句、W4 大表分屏、W5 整篇一条的背诵。
@@ -210,5 +211,36 @@ final class ProsodyReciteTests: XCTestCase {
         XCTAssertFalse(cards[0].isPaged)
         XCTAssertEqual(cards[0].text, pack.chapter(8)?.segs[1].o)
         XCTAssertTrue(cards[0].legacy.isEmpty)
+    }
+
+    /// 章题末的括注作者拆出来单排(阅读页章题):全角、半角、带空格都认;括注里套括号的、整题就是括注的不拆
+    func testTitleSplit() {
+        XCTAssertEqual(ChapterLayout.titleSplit("念奴娇·赤壁怀古（苏轼）").0, "念奴娇·赤壁怀古")
+        XCTAssertEqual(ChapterLayout.titleSplit("念奴娇·赤壁怀古（苏轼）").1, "苏轼")
+        XCTAssertEqual(ChapterLayout.titleSplit("乾荷叶 (刘秉忠)").1, "刘秉忠")
+        XCTAssertEqual(ChapterLayout.titleSplit("乾荷叶 (刘秉忠)").0, "乾荷叶")
+        XCTAssertNil(ChapterLayout.titleSplit("大易总叙章第一").1)
+        XCTAssertNil(ChapterLayout.titleSplit("（序）").1)
+    }
+
+    /// 粘住的小签按栏宽预先折行:换行只落在签与签之间的空上,不落在签里;每行量得下
+    func testWrapJoinedKeepsChipsWhole() {
+        let font = UIFont.systemFont(ofSize: 20)
+        let chip = { (n: String) in (["\u{2005}"] + n.map(String.init) + ["\u{2005}"]).joined(separator: "\u{2060}") }
+        let head = "这一章要用到".map(String.init).joined(separator: "\u{2060}") + "\u{2003}"
+        let names = ["轻身延年", "邪气", "咳逆上气", "恶疮", "下利", "疥瘙"]
+        for w in stride(from: 240, through: 420, by: 15) {
+            let p = NSMutableAttributedString(string: head + names.map(chip).joined(separator: "\u{2004}"), attributes: [.font: font])
+            ChapterLayout.wrapJoined(p, width: CGFloat(w))
+            let lines = p.string.components(separatedBy: "\u{2028}")
+            for l in lines {
+                XCTAssertLessThanOrEqual(NSAttributedString(string: l, attributes: [.font: font]).size().width, CGFloat(w) + 0.5, "\(w): \(l)")
+            }
+            for n in names { XCTAssertTrue(lines.contains { $0.replacingOccurrences(of: "\u{2060}", with: "").contains(n) }, "\(w): \(n) 被拆开") }
+        }
+        // 栏宽未知(0)不动
+        let q = NSMutableAttributedString(string: head + chip("下利"), attributes: [.font: font])
+        ChapterLayout.wrapJoined(q, width: 0)
+        XCTAssertFalse(q.string.contains("\u{2028}"))
     }
 }

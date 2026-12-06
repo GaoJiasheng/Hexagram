@@ -1410,6 +1410,7 @@ final class ChapterLayout {
                     p.append(NSAttributedString(string: t, attributes: [.font: font, .foregroundColor: style.accent,
                                                                          .deskChip: g + "|" + id, .deskCard: StudyEntry.concept(id).raw]))
                 }
+                Self.wrapJoined(p, width: style.pageWidth)
                 p.append(NSAttributedString(string: "\n", attributes: [.font: font]))
                 p.addAttributes([.paragraphStyle: ps, .deskSeg: -1, .deskNeeds: "这一章要用到\u{FF1A}" + named.map(\.1).joined(separator: "、")],
                                 range: NSRange(location: 0, length: p.length))
@@ -1436,8 +1437,21 @@ final class ChapterLayout {
                 line.append(NSAttributedString(attachment: att))
                 line.append(NSAttributedString(string: "  "))
             }
-            line.append(NSAttributedString(string: ch.title + "\n"))
-            line.addAttributes([.font: titleFont, .foregroundColor: style.text, .paragraphStyle: ts, .deskSeg: -1], range: NSRange(location: 0, length: line.length))
+            // 题末带括注作者的(宋词「念奴娇·赤壁怀古（苏轼）」、元曲「乾荷叶 (刘秉忠)」):括注小一号、淡一些、整个不拆行——
+            // 不然大字号下会折成「（苏」「轼）」两截
+            let (head, tail) = Self.titleSplit(ch.title)
+            line.append(NSAttributedString(string: head))
+            line.addAttributes([.font: titleFont, .foregroundColor: style.text], range: NSRange(location: 0, length: line.length))
+            if let tail {
+                let t = (["（"] + tail.map(String.init) + ["）"]).joined(separator: "\u{2060}")
+                let tailAttr = NSAttributedString(string: t, attributes: [.font: style.face.uiBold(style.fontSize * 0.95), .foregroundColor: style.soft])
+                // 正题加括注一行放不下就让括注另起一行(TextKit 1 不认 U+2060,不这样会折成「（苏」「轼）」)
+                let fits = style.pageWidth <= 0 || line.size().width + tailAttr.size().width + style.fontSize * 0.3 <= style.pageWidth - 1
+                line.append(NSAttributedString(string: fits ? "\u{2006}" : "\u{2028}", attributes: [.font: titleFont]))
+                line.append(tailAttr)
+            }
+            line.append(NSAttributedString(string: "\n", attributes: [.font: titleFont]))
+            line.addAttributes([.paragraphStyle: ts, .deskSeg: -1], range: NSRange(location: 0, length: line.length))
             out.append(line)
             if hasSub {
                 let ss = NSMutableParagraphStyle()
@@ -1979,6 +1993,7 @@ extension ChapterLayout {
                 out.append(rhymeTag(end: end, part: part, color: l.color, size: size, style: style))
             }
         }
+        if !tones { wrapJoined(out, width: style.pageWidth - lead) }       // 只标韵脚的一行签:签不拆两截(见 wrapJoined)
         out.append(NSAttributedString(string: "\n", attributes: [.font: symFont]))
         let ps = NSMutableParagraphStyle()
         ps.alignment = center && !underChars ? .center : .natural
@@ -1989,6 +2004,46 @@ extension ChapterLayout {
         out.addAttributes([.paragraphStyle: ps, .deskSeg: seg, .deskProsody: spoken, .deskCard: StudyEntry.prosody(ch: ch, seg: seg).raw],
                           range: NSRange(location: 0, length: out.length))
         return out
+    }
+
+    /// 用 U+2060 粘起来的一串(前置条小签、韵部签、「这一章要用到」)在 TextKit 1 里照样会在两个汉字之间折行——
+    /// NSLayoutManager 的断行不认 WJ(CoreText 认),「下利」会折成「下」「利」两截。这里按栏宽先量一遍:
+    /// 粘在一起的算一块、U+2002/2003/2004 与空格算可断的空,放不下的块前把那段空换成一个 U+2028 换行。量不到栏宽(0)就不动。
+    static func wrapJoined(_ p: NSMutableAttributedString, width: CGFloat) {
+        let s = p.string as NSString
+        guard width > 0, s.length > 1 else { return }
+        var tokens: [NSRange] = []
+        var start = 0
+        for i in 1..<s.length {
+            let a = s.character(at: i - 1), b = s.character(at: i)
+            if a != 0x2060 && b != 0x2060 { tokens.append(NSRange(location: start, length: i - start)); start = i }
+        }
+        tokens.append(NSRange(location: start, length: s.length - start))
+        let gaps: Set<unichar> = [0x2002, 0x2003, 0x2004, 0x20]
+        var x: CGFloat = 0
+        var gapRun: NSRange? = nil
+        var cuts: [NSRange] = []
+        for t in tokens {
+            let c = s.character(at: t.location)
+            if t.length == 1, c == 0x0A || c == 0x2028 { x = 0; gapRun = nil; continue }
+            let w = p.attributedSubstring(from: t).size().width
+            if t.length == 1, gaps.contains(c) {
+                gapRun = gapRun.map { NSRange(location: $0.location, length: $0.length + 1) } ?? t
+                x += w
+                continue
+            }
+            if let g = gapRun, x > 0, x + w > width - 1 { cuts.append(g); x = w } else { x += w }
+            gapRun = nil
+        }
+        for g in cuts.reversed() { p.replaceCharacters(in: g, with: "\u{2028}") }
+    }
+
+    /// 章题拆成「正题」与题末括注(作者):「念奴娇·赤壁怀古（苏轼）」→ ("念奴娇·赤壁怀古", "苏轼");半角「乾荷叶 (刘秉忠)」同。
+    /// 括注里还有括号、或正题为空的,不拆。
+    static func titleSplit(_ t: String) -> (String, String?) {
+        guard let m = t.wholeMatch(of: /(.+?)\s*[（(]([^（）()]{1,12})[）)]/) else { return (t, nil) }
+        let head = String(m.1).trimmingCharacters(in: .whitespaces)
+        return head.isEmpty ? (t, nil) : (head, String(m.2))
     }
 
     /// 章首的格律凡例:「格律 · 平水韵　○ 平　● 仄　◐ 两读　◌ 未收」+「同色为同部 · 依韵书所记,不判合律与否」。不属于任何段。

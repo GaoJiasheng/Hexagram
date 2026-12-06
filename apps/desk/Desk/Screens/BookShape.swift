@@ -241,16 +241,24 @@ private struct OutlineBody: View {
 
     /// 这一组每章一格:学过实色、读过一点半色、没读淡色;正在读的那一格描深。
     private func band(_ chs: [Chapter]) -> some View {
-        HStack(spacing: chs.count > 24 ? 1.5 : 2.5) {
-            ForEach(chs) { c in
-                let sec = Stats.shared.sec(c.src)
-                RoundedRectangle(cornerRadius: 1.5)
-                    .fill(accent.opacity(Stats.shared.learned(c.src) ? 0.9 : sec > 0 ? 0.45 : 0.14))
-                    .frame(height: c.no == current ? 7 : 5)
-                    .frame(maxWidth: 22)
+        // 画在 Canvas 里、宽度由外面给:一组上百章(宋词「北宋」129 首)时,一格一个 shape 的 HStack 光格间距就占去两百来点,
+        // 手机横滑卡片里撑破卡宽,整块往左溢出、头一截被裁掉。格宽封顶 22 点(章少的不拉满),格多时间距随之收窄。
+        let levels: [(Double, Bool)] = chs.map { c in
+            (Stats.shared.learned(c.src) ? 0.9 : Stats.shared.sec(c.src) > 0 ? 0.45 : 0.14, c.no == current)
+        }
+        let tint = accent
+        return Canvas { ctx, size in
+            let n = CGFloat(levels.count)
+            guard n > 0 else { return }
+            let gap: CGFloat = min(levels.count > 24 ? 1.5 : 2.5, size.width / n * 0.3)
+            let w = min(22, max(0.5, (size.width - gap * (n - 1)) / n))
+            for (i, l) in levels.enumerated() {
+                let h: CGFloat = l.1 ? 7 : 5
+                let r = CGRect(x: CGFloat(i) * (w + gap), y: (size.height - h) / 2, width: w, height: h)
+                ctx.fill(Path(roundedRect: r, cornerRadius: min(1.5, w / 2)), with: .color(tint.opacity(l.0)))
             }
         }
-        .frame(height: 7)
+        .frame(maxWidth: CGFloat(chs.count) * 24.5, minHeight: 7, maxHeight: 7)
         .accessibilityHidden(true)
     }
 
@@ -363,6 +371,7 @@ private struct OutlineBody: View {
         }
     }
     @State private var matrixPage = 0
+    @State private var matrixAvail: CGFloat = 0
 
     @ViewBuilder private var matrix: some View {
         let rows = outline.rows ?? [], cols = outline.cols ?? []
@@ -403,9 +412,14 @@ private struct OutlineBody: View {
                     }
                 }
                 .scrollIndicators(.visible)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { matrixAvail = $0 }
             }
             .id(page)
-            if big { Text("左右滑看其余各列 · 点一格进原文那一处").font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint) }
+            // 小表(本草三品 × 六部)格子大,宽度放不下全部列时也提一句——不然最后一列恰好贴边,看不出右边还有三部
+            let need = CGFloat(cols.count) * (m.cellW + m.gap) - m.gap
+            if big || (matrixAvail > 0 && need > matrixAvail + 1) {
+                Text("左右滑看其余各列 · 点一格进原文那一处").font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
+            }
         }
     }
 
@@ -431,8 +445,15 @@ private struct OutlineBody: View {
             let title = cell.title ?? ch?.title ?? ""
             Button { goCell(cell) } label: {
                 VStack(alignment: big ? .center : .leading, spacing: 3) {
-                    Text(big ? MatrixPaging.short(title, row: r.key) : title).font(Fonts.song(m.font, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
-                        .lineLimit(big ? 2 : 3).minimumScaleFactor(big ? 0.75 : 1).multilineTextAlignment(big ? .center : .leading)
+                    // 大表格名去掉行键后若与列名一样(三命「甲子日子时」→「子时」),格里再写一遍只是重复表头:画一个淡的去向箭头
+                    let shown = big ? MatrixPaging.short(title, row: r.key) : title
+                    if big && shown == c.title {
+                        Image(systemName: "arrow.up.right").font(Fonts.sys(11, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else {
+                        Text(shown).font(Fonts.song(m.font, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
+                            .lineLimit(big ? 2 : 3).minimumScaleFactor(big ? 0.75 : 1).multilineTextAlignment(big ? .center : .leading)
+                    }
                     if !big { Spacer(minLength: 0) }
                     if !big {
                         HStack(spacing: 4) {

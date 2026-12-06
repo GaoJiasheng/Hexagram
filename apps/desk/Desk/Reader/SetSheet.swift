@@ -724,7 +724,8 @@ struct StudySetPage: View {
                 Text(StudyPlace.excerpt(o, k: item.at.k, accent: accent, size: 17))
                     .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text)
                     .lineLimit(3).multilineTextAlignment(.leading)
-                if let n = item.note, !n.isEmpty {
+                // 机取的组(古文「同题 · 世说新语」)note 常就是篇名,而篇名已在这一处的抬头上,不再重复一行
+                if let n = item.note, !n.isEmpty, item.at.book != nil || !(pack.map { StudyPlace.name(book, $0, ch: item.at.ch) } ?? "").contains(n) {
                     Text(n).font(Fonts.sys(13)).foregroundStyle(Ink.soft)
                 }
             }
@@ -1092,7 +1093,12 @@ struct StudySetsEntry: View {
             let accent = book.theme.accentColor
             // 词牌 / 诗人 / 方这几种机取的汇读,第二目录里一条一组都列着了,这里不再排一堆小签
             let listed = Set(s.indexes.flatMap { $0.items.flatMap { ($0.sets ?? []) + ($0.tags ?? []) } })
-            let kinds = Set(s.sets.filter { !(StudyKind.catalog.contains($0.value.kind) && listed.contains($0.key)) }.values.map(\.kind))
+            // 第二目录里列着的组:词牌 / 诗人 / 方这几种机取的不再排小签;只有一处、没有卡的(古文「出处与作者」里的李斯、王勃…)
+            // 排成小签也毫无「汇」可言,只让「还有 49 个」更长——都从第二目录点得进去
+            let chip: (String, StudyPack.StudySet) -> Bool = { key, st in
+                !listed.contains(key) || !(StudyKind.catalog.contains(st.kind) || (st.items.count < 2 && st.card == nil))
+            }
+            let kinds = Set(s.sets.filter { chip($0.key, $0.value) }.values.map(\.kind))
                 .sorted { (StudyKind.order.firstIndex(of: $0) ?? 99, $0) < (StudyKind.order.firstIndex(of: $1) ?? 99, $1) }
             let onlyIndexes = kinds.isEmpty && !s.indexes.isEmpty
             VStack(alignment: .leading, spacing: 14) {
@@ -1100,7 +1106,8 @@ struct StudySetsEntry: View {
                     Image(systemName: onlyIndexes ? "list.bullet.rectangle" : "square.stack.3d.up").font(Fonts.sys(16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(onlyIndexes ? "第二目录" : "汇读").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                        Text(onlyIndexes ? "原书次序之外的几种查法" : "把散在全书的话按人、按题拢到一起看").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
+                        // 没有按人的组(参同契、诗词、中医……)就不说「按人」
+                        Text(onlyIndexes ? "原书次序之外的几种查法" : kinds.contains("person") ? "把散在全书的话按人、按题拢到一起看" : "把散在全书的话按题拢到一起看").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -1123,7 +1130,7 @@ struct StudySetsEntry: View {
                     .accessibilityLabel("\(ix.title)，\(ix.items.count) 条")
                 }
                 ForEach(kinds, id: \.self) { kind in
-                    let all = ordered(s, kind).filter { !(StudyKind.catalog.contains(kind) && listed.contains($0.key)) }
+                    let all = ordered(s, kind).filter { chip($0.key, $0.set) }
                     let open1 = expanded.contains(kind) || all.count <= Self.fold + 2
                     VStack(alignment: .leading, spacing: 8) {
                         Text(StudyKind.label(kind)).font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(accent)

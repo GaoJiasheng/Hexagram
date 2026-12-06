@@ -243,6 +243,8 @@ struct BasePack: Decodable {
         switch group {
         case "mingli": return "只讲书里怎么说\u{FF0C}不作推断。"
         case "zhongyi": return "研习文献\u{FF0C}不作诊疗。"
+        // 丹经三本(参同契 / 黄庭 / 悟真篇)的隐语卡:与命理、中医同为红线最严的一组(规格 §8.3)
+        case "dao": return "只讲书里怎么用这些词\u{FF0C}不演工法。"
         default: return nil
         }
     }
