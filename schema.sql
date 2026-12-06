@@ -57,6 +57,7 @@ CREATE TABLE user_data (
   key TEXT NOT NULL CHECK (length(key) > 0),
   value TEXT NOT NULL CHECK (json_valid(value)),
   updated_at INTEGER NOT NULL DEFAULT (unixepoch() * 1000),
+  sync_meta TEXT,  -- 增量同步的服务端改动时刻(迁移 0009;JSON,见 server/sync-delta.js)
   PRIMARY KEY (user_id, key),
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );

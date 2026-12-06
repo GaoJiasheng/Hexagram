@@ -49,6 +49,7 @@ import {
   mergeRecordMaps,
   mergeScalar,
 } from '../../server/sync-merge.js'
+import { nextMeta, readMeta, readSince, selectDelta, serializeMeta } from '../../server/sync-delta.js'
 
 const MAX_BODY_BYTES = 4096
 const COMMENTS_MAX_BODY_BYTES = 8192
@@ -1583,15 +1584,31 @@ app.patch('/admin/comments/:id', async (c) => {
 app.post('/sync', async (c) => {
   try {
     const user = await requireUser(c)
-    const clientEntries = validateSync(await readJsonBody(c, SYNC_MAX_BODY_BYTES))
+    const body = await readJsonBody(c, SYNC_MAX_BODY_BYTES)
+    const clientEntries = validateSync(body)
     const db = getDb(c)
-    const cloudResult = await db
-      .prepare('SELECT key, value, updated_at FROM user_data WHERE user_id = ?')
-      .bind(user.id)
-      .all()
+    // 增量回传(docs/sync-delta.md):sync_meta 列由迁移 0009 加。远端还没迁移时 SELECT 报 no such column →
+    // 退回老查询、整表回传、不写 sync_meta,新客户端见回包没有 delta 标记自会整表处理。
+    let hasMetaColumn = true
+    let cloudResult
+    try {
+      cloudResult = await db
+        .prepare('SELECT key, value, updated_at, sync_meta FROM user_data WHERE user_id = ?')
+        .bind(user.id)
+        .all()
+    } catch (error) {
+      if (!/no such column/i.test(String(error?.message || error))) throw error
+      hasMetaColumn = false
+      cloudResult = await db
+        .prepare('SELECT key, value, updated_at FROM user_data WHERE user_id = ?')
+        .bind(user.id)
+        .all()
+    }
     const cloudEntries = new Map()
+    const cloudRows = new Map()
     for (const row of resultRows(cloudResult)) {
       if (!DATA_KEY_SET.has(row.key)) continue
+      cloudRows.set(row.key, row)
       cloudEntries.set(row.key, {
         value: JSON.parse(row.value),
         at: Number(row.updated_at),
@@ -1599,12 +1616,15 @@ app.post('/sync', async (c) => {
     }
 
     const serverNow = Date.now()
+    const { delta: deltaClient, since } = readSince(body, serverNow)
+    const delta = deltaClient && hasMetaColumn
     const responseData = {}
     const writes = []
 
     for (const dataKey of DATA_KEYS) {
       const cloudEntry = cloudEntries.get(dataKey)
       const clientEntry = clientEntries.get(dataKey)
+      const kind = SCALAR_DATA_KEYS.has(dataKey) ? 'scalar' : MAP_DATA_KEYS.has(dataKey) ? 'map' : 'collection'
       let mergedEntry
 
       if (SCALAR_DATA_KEYS.has(dataKey)) {
@@ -1617,24 +1637,51 @@ app.post('/sync', async (c) => {
         mergedEntry = mergeCollectionEntry(cloudEntry, clientEntry, serverNow, mergeProgress)
       }
 
-      responseData[dataKey] = mergedEntry ?? { value: SYNC_DEFAULTS[dataKey], at: 0 }
+      const meta = hasMetaColumn ? readMeta(kind, cloudRows.get(dataKey)) : null
+      const metaAfter = meta ? nextMeta(kind, meta, cloudEntry, mergedEntry, serverNow) : null
+
+      if (delta) {
+        const picked = selectDelta(kind, mergedEntry, clientEntry, metaAfter, since)
+        if (picked) responseData[dataKey] = picked
+      } else {
+        responseData[dataKey] = mergedEntry ?? { value: SYNC_DEFAULTS[dataKey], at: 0 }
+      }
 
       const scalarClientWon = SCALAR_DATA_KEYS.has(dataKey)
         && clientEntry !== undefined
         && mergedEntry !== cloudEntry
       const collectionWasSubmitted = !SCALAR_DATA_KEYS.has(dataKey) && clientEntry !== undefined
-      if (!scalarClientWon && !collectionWasSubmitted) continue
+      if (!scalarClientWon && !collectionWasSubmitted) {
+        // 不写值的行:sync_meta 不可信(旧代码写过 / 迁移前就有的 SCALAR 行)就顺手补上,免得每轮都当「刚改过」
+        if (meta && !meta.trusted && cloudEntry) {
+          writes.push(db.prepare('UPDATE user_data SET sync_meta = ? WHERE user_id = ? AND key = ? AND updated_at = ?')
+            .bind(serializeMeta(kind, metaAfter, cloudEntry.at), user.id, dataKey, cloudEntry.at))
+        }
+        continue
+      }
 
-      writes.push(db.prepare(`
-        INSERT INTO user_data (user_id, key, value, updated_at)
-        VALUES (?, ?, ?, ?)
-        ON CONFLICT(user_id, key) DO UPDATE SET
-          value = excluded.value,
-          updated_at = excluded.updated_at
-      `).bind(user.id, dataKey, JSON.stringify(mergedEntry.value), mergedEntry.at))
+      if (hasMetaColumn) {
+        writes.push(db.prepare(`
+          INSERT INTO user_data (user_id, key, value, updated_at, sync_meta)
+          VALUES (?, ?, ?, ?, ?)
+          ON CONFLICT(user_id, key) DO UPDATE SET
+            value = excluded.value,
+            updated_at = excluded.updated_at,
+            sync_meta = excluded.sync_meta
+        `).bind(user.id, dataKey, JSON.stringify(mergedEntry.value), mergedEntry.at, serializeMeta(kind, metaAfter, mergedEntry.at)))
+      } else {
+        writes.push(db.prepare(`
+          INSERT INTO user_data (user_id, key, value, updated_at)
+          VALUES (?, ?, ?, ?)
+          ON CONFLICT(user_id, key) DO UPDATE SET
+            value = excluded.value,
+            updated_at = excluded.updated_at
+        `).bind(user.id, dataKey, JSON.stringify(mergedEntry.value), mergedEntry.at))
+      }
     }
 
     if (writes.length > 0) await db.batch(writes)
+    if (delta) return c.json({ ok: true, data: responseData, delta: true, cursor: serverNow, keys: DATA_KEYS })
     return c.json({ ok: true, data: responseData })
   } catch (error) {
     if (error instanceof RequestError) {
