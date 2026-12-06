@@ -5,7 +5,9 @@ import UIKit
 /// 云同步(与网站同一个 POST /api/sync)。只在登录后联网;未登录时各项数据照常只存本机。
 ///
 /// 同步的键:
-/// - `highlights` / `readDays` / `finished`:逐条合并的键(服务端按记录里的 at 取新者,删除走墓碑)。只推本机改过的那几条。
+/// - `highlights` / `readDays` / `finished` / `reviews`:逐条合并的键(服务端按记录里的 at 取新者,删除走墓碑)。只推本机改过的那几条。
+///   `reviews`(温习进度,2026-12-07)是后加的键:服务端没登记它时整包 400,所以只在某一轮回包里见到 `reviews`(= 服务端认它)以后才推,
+///   之前改的先攒着(dirty 不清),认了以后的下一轮一起推。
 /// - `readPos`:整值新者胜。先取云端值,只改自己读过的那些 slug,其余原样带回;书桌的条目多带 at、dev。
 /// - `settings`:整值新者胜,是网站的设置。先取云端值,只合进书桌自己的字段(deskGoal)再推,不动网站写的其余字段。
 ///
@@ -31,6 +33,8 @@ final class SyncEngine {
         var dismissed: [String: String] = [:] // 书 → 用户已经选过的那个云端位置「no:seg」
         var pending: [String: ReadPos] = [:]
         var lastSyncAt: Date?
+        /// 服务端认不认 `reviews` 键(上一轮回包里有没有它)。老服务端不认时推了会整包 400。
+        var reviewsOK: Bool? = nil
     }
     @ObservationIgnored private var meta = Meta()
     @ObservationIgnored private var timer: Task<Void, Never>?
@@ -112,6 +116,7 @@ final class SyncEngine {
         HighlightStore.shared.markAllDirty()
         ReadDaysStore.shared.markAllDirty()
         FinishedStore.shared.markAllDirty()
+        ReviewStore.shared.markAllDirty()
         DeskSettings.shared.markDirty()
         save()
         retryAt = nil; failures = 0
@@ -171,7 +176,10 @@ final class SyncEngine {
         let hs = HighlightStore.shared, rd = ReadDaysStore.shared, fin = FinishedStore.shared
         hs.retryHeld(); rd.retryHeld()
         // 本机记录文件一时读不出(held):这一份先不推(内存里只有读不出以后新记的,推上去会盖掉云端)
+        let rv = ReviewStore.shared
+        rv.retryHeld()
         let hSnap = hs.held ? [:] : hs.dirty.stamps, rSnap = rd.held ? [:] : rd.dirty.stamps, fSnap = fin.dirty.stamps
+        let vSnap = (rv.held || meta.reviewsOK != true) ? [:] : rv.dirty.stamps
         var data: [String: Any] = [:]
         func pack(_ snap: [String: Int], _ wire: (String) -> [String: Any]?) -> [String: Any]? {
             var m: [String: Any] = [:]
@@ -181,10 +189,15 @@ final class SyncEngine {
         if let v = pack(hSnap, hs.wire) { data["highlights"] = v }
         if let v = pack(rSnap, rd.wire) { data["readDays"] = v }
         if let v = pack(fSnap, fin.wire) { data["finished"] = v }
-        dlog("push① \(data.keys.sorted()) h=\(hSnap.count) r=\(rSnap.count) f=\(fSnap.count)")
+        if let v = pack(vSnap, rv.wire) { data["reviews"] = v }
+        dlog("push① \(data.keys.sorted()) h=\(hSnap.count) r=\(rSnap.count) f=\(fSnap.count) v=\(vSnap.count)")
         let r1 = try await API.call("POST", "sync", body: ["data": data], token: t, timeout: 30)
-        hs.clearDirty(hSnap); rd.clearDirty(rSnap); fin.clearDirty(fSnap)
+        hs.clearDirty(hSnap); rd.clearDirty(rSnap); fin.clearDirty(fSnap); rv.clearDirty(vSnap)
         let d1 = r1["data"] as? [String: Any] ?? [:]
+        // 服务端认不认 reviews:回包里有它就认。头一回认出来、本机又有攒着的温习改动:这一轮完了再跑一轮推上去
+        let ok = d1["reviews"] != nil
+        if ok, meta.reviewsOK != true, !rv.dirty.isEmpty { again = true }
+        meta.reviewsOK = ok
         // 逐条合并那三张表(云端合并后的整表)在后台解好,主线程只做比较与并入(走查 P-8;服务端照旧整表回传,没动)
         let parsed = await Task.detached(priority: .utility) { RemoteTables(d1) }.value
         apply(d1, parsed)
@@ -236,11 +249,13 @@ final class SyncEngine {
         var highlights: [HighlightStore.Remote]?
         var readDays: [(key: String, day: ReadDay)]?
         var finished: [(key: String, rec: FinishedStore.Rec)]?
+        var reviews: [ReviewStore.Remote]?
         nonisolated init(_ d: [String: Any]) {
             func value(_ k: String) -> [String: Any]? { (d[k] as? [String: Any])?["value"] as? [String: Any] }
             highlights = value("highlights").map(HighlightStore.parseRemote)
             readDays = value("readDays").map(ReadDaysStore.parseRemote)
             finished = value("finished").map(FinishedStore.parseRemote)
+            reviews = value("reviews").map(ReviewStore.parseRemote)
         }
     }
 
@@ -248,6 +263,7 @@ final class SyncEngine {
         if let m = t.highlights { HighlightStore.shared.applyRemote(parsed: m) }
         if let m = t.readDays { ReadDaysStore.shared.applyRemote(parsed: m) }
         if let m = t.finished { FinishedStore.shared.applyRemote(parsed: m) }
+        if let m = t.reviews { ReviewStore.shared.applyRemote(parsed: m, known: Set(HighlightStore.shared.items.map(\.id))) }
         if let s = d["settings"] as? [String: Any], let v = s["value"] as? [String: Any], let at = (s["at"] as? NSNumber)?.doubleValue {
             DeskSettings.shared.applyRemote(v, at: Date(timeIntervalSince1970: at / 1000))
         }

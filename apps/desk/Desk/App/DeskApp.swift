@@ -160,6 +160,20 @@ private struct Root: View {
             if env("DESK_STATS", "") == "1" { await StatsSeed.run() }
             if env("DESK_SEEDMIG", "") == "1" { seedMigration() }
             if env("DESK_WENGU_SEED", "") == "1" { await WenguSeed.run() }
+            // DESK_LOGIN=邮箱 密码:没登录时用本机后端的测试账号登进去(只在调试版、且只认 localhost 的后端,绝不碰线上)
+            let login = env("DESK_LOGIN", "").split(separator: " ", maxSplits: 1).map(String.init)
+            // 已登着别的本机测试账号:先退掉;本机记录有别的主时选「并入」
+            if login.count == 2, ["localhost", "127.0.0.1"].contains(API.base.host ?? "") {
+                let acc = AccountStore.shared
+                if acc.token != nil, acc.user?.email != login[0] { acc.dropSession() }
+                if acc.token == nil {
+                    do {
+                        try await acc.login(email: login[0], password: login[1])
+                        if acc.pendingSwitch != nil { await acc.resolveSwitch(.merge) }
+                        NSLog("DESKLOGIN 已登录本机后端 %@", API.base.absoluteString)
+                    } catch { NSLog("DESKLOGIN 失败 %@", String(describing: error)) }
+                }
+            }
             // DESK_ADD_N=15:把书目里前 15 本官方典籍下到本机(量内存用);DESK_PACKS_ALL=1:照改之前的统计把下过的书整本读进内存
             if let n = Int(env("DESK_ADD_N", "")) {
                 await Library.shared.refresh()

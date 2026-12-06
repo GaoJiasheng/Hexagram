@@ -3,8 +3,9 @@ import Observation
 
 // 「温故」的温习(规格 docs/desk-notes-review-design.md §四、§六):
 // 划线自动进温习,按阶梯 1/3/7/14/30/60/120 天排;反馈三档「记得 / 模糊 / 忘了」。
-// 规则(ReviewRule、ReviewDay)是纯函数,单测直接核;状态(ReviewStore)存本机 review.json,不进云同步
-// (服务端 DATA_KEYS 没有对应的键,硬塞会整包 400;入云待 owner 定,见设计稿 §九)。
+// 规则(ReviewRule、ReviewDay)是纯函数,单测直接核;状态(ReviewStore)存本机 review.json,
+// 并随云同步 `reviews` 键逐条合并(2026-12-07,设计稿 §九 3):卡按划线 id、`at` 新者胜;日志按「log|日|设备」各记各的、显示时相加。
+// 服务端没有 `reviews` 键的老版本会把整包 400——所以只在上一轮同步的回包里见到 `reviews` 时才推(SyncEngine)。
 
 /// 温习的反馈三档。rawValue 是日志里的字段名。
 enum ReviewGrade: String, Codable, CaseIterable, Identifiable {
@@ -264,7 +265,7 @@ enum ReviewRule {
     }
 }
 
-/// 温习状态:Application Support/review.json,改了就写。只存本机,不进云同步(见文件头)。
+/// 温习状态:Application Support/review.json,改了就写;云同步见文件头。
 @MainActor
 @Observable
 final class ReviewStore {
@@ -295,6 +296,10 @@ final class ReviewStore {
         var v = 1
         var cards: [String: ReviewCard]
         var log: [String: ReviewDayLog]
+        /// 别的设备的日志(「日|设备」),云同步带回来的;老文件没有。
+        var others: [String: ReviewDayLog]? = nil
+        /// 待推上云的键(卡 id、`log|日|设备`);老文件没有。
+        var dirty: DirtySet? = nil
     }
     private struct LooseV1: Decodable {
         var cards: [String: Lossy<ReviewCard>]?
@@ -305,9 +310,17 @@ final class ReviewStore {
     }()
     private static let decoder: JSONDecoder = { let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601; return d }()
 
-    init(file: URL = ReviewStore.defaultFile, defaults: UserDefaults = .standard) {
+    /// 别的设备的日志:键「日|设备」。只读,显示今日已温、连续天数时与本机的相加。
+    private(set) var others: [String: ReviewDayLog] = [:]
+    @ObservationIgnored private(set) var dirty = DirtySet()
+    /// 本机设备号(与时长记录同一个 desk.dev);单测给定。
+    @ObservationIgnored private let fixedDev: String?
+    var dev: String { fixedDev ?? defaults.string(forKey: "desk.dev") ?? "local" }
+
+    init(file: URL = ReviewStore.defaultFile, defaults: UserDefaults = .standard, dev: String? = nil) {
         self.file = file
         self.defaults = defaults
+        self.fixedDev = dev
         let d = defaults.integer(forKey: Self.dailyKey)
         daily = d > 0 ? d : ReviewRule.defaultDaily
         switch RecordFile.read(file) {
@@ -321,7 +334,9 @@ final class ReviewStore {
         var c: [String: ReviewCard] = [:]
         var l: [String: ReviewDayLog] = [:]
         var repaired = false
-        if let f = try? Self.decoder.decode(FileV1.self, from: d) { c = f.cards; l = f.log }
+        var o: [String: ReviewDayLog] = [:]
+        var dd = DirtySet()
+        if let f = try? Self.decoder.decode(FileV1.self, from: d) { c = f.cards; l = f.log; o = f.others ?? [:]; dd = f.dirty ?? DirtySet() }
         else {
             RecordFile.quarantine(file)
             if let f = try? Self.decoder.decode(LooseV1.self, from: d) {
@@ -338,7 +353,11 @@ final class ReviewStore {
                 l[k] = e
             }
         }
-        cards = c; log = l
+        if merging {
+            for (k, v) in others { o[k] = v }
+            for k in dirty.keys { dd.mark(k) }
+        }
+        cards = c; log = l; others = o; dirty = dd
         if repaired || merging { write() }
     }
 
@@ -354,7 +373,7 @@ final class ReviewStore {
     private func write() {
         retryHeld()
         guard !held else { return }
-        if let d = try? Self.encoder.encode(FileV1(cards: cards, log: log)) { try? d.write(to: file, options: .atomic) }
+        if let d = try? Self.encoder.encode(FileV1(cards: cards, log: log, others: others, dirty: dirty)) { try? d.write(to: file, options: .atomic) }
     }
 
     private func save() {
@@ -365,9 +384,22 @@ final class ReviewStore {
     // MARK: 读
 
     func card(_ id: String) -> ReviewCard? { cards[id] }
-    func doneToday(_ today: String = ReviewDay.today) -> Int { log[today]?.total ?? 0 }
-    func newToday(_ today: String = ReviewDay.today) -> Int { log[today]?.n ?? 0 }
-    func streak(_ today: String = ReviewDay.today) -> Int { ReviewRule.streak(log, today: today) }
+    func doneToday(_ today: String = ReviewDay.today) -> Int { allLog[today]?.total ?? 0 }
+    func newToday(_ today: String = ReviewDay.today) -> Int { allLog[today]?.n ?? 0 }
+    func streak(_ today: String = ReviewDay.today) -> Int { ReviewRule.streak(allLog, today: today) }
+
+    /// 本机与别的设备的日志逐日相加(今日已温、新引入扣额度、连续天数都按它:手机上温了 20 条,iPad 上今天就不再排)。
+    var allLog: [String: ReviewDayLog] {
+        guard !others.isEmpty else { return log }
+        var m = log
+        for (k, v) in others {
+            let day = String(k.prefix(10))
+            var e = m[day] ?? ReviewDayLog()
+            e.r += v.r; e.m += v.m; e.f += v.f; e.n += v.n
+            m[day] = e
+        }
+        return m
+    }
 
     /// 今天的队列(扣掉今天已温的、已引入的新卡)。
     func queue(_ hs: [Highlight], today: String = ReviewDay.today) -> [String] {
@@ -412,9 +444,12 @@ final class ReviewStore {
             }
             if old == nil || old?.reps == 0 { e.n += 1 }
             log[today] = e
+            dirty.mark(Self.logKey(today, dev))
         }
+        dirty.mark(id)
         pruneLog(today)
         save()
+        SyncEngine.shared.noteChange()
     }
 
     /// 不温习这条 / 恢复。恢复的从今天起算到期。
@@ -425,7 +460,9 @@ final class ReviewStore {
         if !off && c.due < today { c.due = today }
         c.at = now
         cards[id] = c
+        dirty.mark(id)
         save()
+        SyncEngine.shared.noteChange()
     }
 
     func setDaily(_ n: Int) {
@@ -446,6 +483,79 @@ final class ReviewStore {
     private func pruneLog(_ today: String) {
         let floor = ReviewDay.add(-Self.keepDays, to: today)
         for k in log.keys where k < floor { log[k] = nil }
+        for k in others.keys where k.prefix(10) < floor { others[k] = nil }
+    }
+
+    // MARK: 云同步(键 reviews,逐条 at 新者胜)
+
+    static func logKey(_ day: String, _ dev: String) -> String { "log|\(day)|\(dev)" }
+
+    /// 一条推上云的样子:卡 → 卡的各字段 + at;本机某天的日志 → r/m/f/n + at(推的时刻;只有本机写自己的日志键)。
+    func wire(_ k: String) -> [String: Any]? {
+        if k.hasPrefix("log|") {
+            let p = k.split(separator: "|", omittingEmptySubsequences: false)
+            guard p.count == 3, let e = log[String(p[1])] else { return nil }
+            return ["r": e.r, "m": e.m, "f": e.f, "n": e.n, "at": API.iso(Date())]
+        }
+        guard let c = cards[k] else { return nil }
+        var w: [String: Any] = ["level": c.level, "due": c.due, "reps": c.reps, "lapses": c.lapses, "intro": c.intro, "off": c.off, "at": API.iso(c.at)]
+        if let l = c.last { w["last"] = l }
+        return w
+    }
+
+    /// 登录那一刻:本机的卡与本机的日志全部推一遍。
+    func markAllDirty() {
+        for k in cards.keys { dirty.mark(k) }
+        for d in log.keys { dirty.mark(Self.logKey(d, dev)) }
+        write()
+    }
+    func clearDirty(_ snap: [String: Int]) { dirty.clear(snap); write() }
+
+    /// 云端来的一条(后台线程上解好)。
+    enum Remote: Equatable { case card(String, ReviewCard), log(day: String, dev: String, ReviewDayLog) }
+
+    nonisolated static func parseRemote(_ map: [String: Any]) -> [Remote] {
+        map.compactMap { k, raw in
+            guard let r = raw as? [String: Any], r["deleted"] as? Bool != true, let at = API.date(r["at"]) else { return nil }
+            func int(_ f: String) -> Int { (r[f] as? NSNumber)?.intValue ?? 0 }
+            if k.hasPrefix("log|") {
+                let p = k.split(separator: "|", omittingEmptySubsequences: false)
+                guard p.count == 3, p[1].count == 10, !p[2].isEmpty else { return nil }
+                return .log(day: String(p[1]), dev: String(p[2]), ReviewDayLog(r: int("r"), m: int("m"), f: int("f"), n: int("n")))
+            }
+            guard let due = r["due"] as? String, let intro = r["intro"] as? String else { return nil }
+            return .card(k, ReviewCard(level: min(max(int("level"), 0), ReviewRule.ladder.count - 1), due: due, reps: int("reps"), lapses: int("lapses"),
+                                       last: r["last"] as? String, intro: intro, off: r["off"] as? Bool == true, at: at))
+        }
+    }
+
+    /// 并入云端:卡比本机新才收;本机已没有那条划线、又 30 天没动过的卡不收(与 prune 同一口径,免得清掉又被拉回来);
+    /// 别的设备的日志照收,本机自己的日志以本机为准。
+    func applyRemote(parsed: [Remote], known ids: Set<String>, now: Date = Date()) {
+        retryHeld()
+        guard !held else { return }
+        let cutoff = now.addingTimeInterval(-30 * 86400)
+        var changed = false
+        for r in parsed {
+            switch r {
+            case .card(let k, let c):
+                if let cur = cards[k], cur.at >= c.at { continue }
+                if !ids.contains(k), c.at < cutoff { continue }
+                cards[k] = c; changed = true
+            case .log(let day, let d, let e):
+                guard d != dev else { continue }
+                let k = "\(day)|\(d)"
+                if others[k] != e { others[k] = e; changed = true }
+            }
+        }
+        if changed { pruneLog(ReviewDay.today); save() }
+    }
+
+    /// 换账号时选了「不并入」:温习状态清空(日志、别的设备的日志一起)。
+    func resetAll() {
+        held = false
+        cards = [:]; log = [:]; others = [:]; dirty.removeAll()
+        save()
     }
 
     #if DEBUG

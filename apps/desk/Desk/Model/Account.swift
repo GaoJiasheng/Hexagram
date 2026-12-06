@@ -278,12 +278,13 @@ final class AccountStore {
     }
 }
 
-/// 本机的学习记录(会跟着账号同步的那几样):划线批注、时长、学完、各书位置、每周目标。书桌上摆哪几本、内容包不算。
+/// 本机的学习记录(会跟着账号同步的那几样):划线批注、时长、学完、各书位置、每周目标、温习进度。书桌上摆哪几本、内容包不算。
 @MainActor
 enum LocalData {
     static var hasAny: Bool {
         HighlightStore.shared.items.contains { !$0.deleted } || !ReadDaysStore.shared.days.isEmpty
             || FinishedStore.shared.hasAny || !ProgressStore.shared.pos.isEmpty || DeskSettings.shared.isGoalSet
+            || !ReviewStore.shared.cards.isEmpty
     }
 
     /// 「不并入」:全部清掉(不可恢复),登录后由云端那一份补上。
@@ -293,6 +294,7 @@ enum LocalData {
         FinishedStore.shared.resetAll()
         ProgressStore.shared.resetAll()
         DeskSettings.shared.resetAll()
+        ReviewStore.shared.resetAll()          // 温习进度 2026-12-07 起入云,随账号走
         Stats.shared.recompute()
     }
 }
