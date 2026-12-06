@@ -1,0 +1,5281 @@
+{
+  "book": "zhanguoce",
+  "v": 1,
+  "layers": {
+    "story": {
+      "name": "故事",
+      "style": "rule",
+      "note": "书里的寓言、史事与说辞里的譬喻。一则有起有止，左侧一道细线标出范围，线头写故事名。",
+      "toc": "48 则"
+    }
+  },
+  "marks": {
+    "1": {
+      "0": {
+        "gist": "苏秦以秦地利兵强，劝秦惠王并诸侯、称帝而治",
+        "says": [
+          {
+            "k": "苏秦始将连横说秦惠王曰",
+            "who": "suqin"
+          }
+        ],
+        "open": "story:shuoqin"
+      },
+      "1": {
+        "gist": "秦王以羽毛未丰不可高飞为辞，请苏秦改日再教",
+        "says": [
+          {
+            "k": "秦王曰",
+            "who": "qinhuiwang"
+          }
+        ]
+      },
+      "2": {
+        "gist": "苏秦历数古帝王皆以战成功，称并天下非用兵不可",
+        "says": [
+          {
+            "k": "苏秦曰",
+            "who": "suqin"
+          }
+        ],
+        "close": "story:shuoqin"
+      },
+      "3": {
+        "gist": "苏秦说秦不成，落魄归家遭冷遇，发愤读书刺股揣摩",
+        "says": [
+          {
+            "k": "苏秦喟叹曰",
+            "who": "suqin"
+          },
+          {
+            "k": "血流至足。曰",
+            "who": "suqin"
+          },
+          {
+            "k": "期年揣摩成，曰",
+            "who": "suqin"
+          }
+        ],
+        "open": "story:cigu",
+        "close": "story:cigu"
+      },
+      "4": {
+        "gist": "苏秦说赵王，封武安君、受相印，约纵散横以抑秦",
+        "open": "story:xiangzhao"
+      },
+      "5": {
+        "gist": "苏秦相赵，诸侯听其策而相亲，穷巷之士横行天下",
+        "close": "story:xiangzhao"
+      },
+      "6": {
+        "gist": "苏秦过洛阳，家人前倨后卑，他叹势位富贵不可忽",
+        "says": [
+          {
+            "k": "苏秦曰",
+            "who": "suqin",
+            "n": 1
+          },
+          {
+            "k": "嫂曰",
+            "who": "sao"
+          },
+          {
+            "k": "苏秦曰",
+            "who": "suqin",
+            "n": 2
+          }
+        ],
+        "open": "story:qianju",
+        "close": "story:qianju"
+      }
+    },
+    "2": {
+      "0": {
+        "gist": "张仪为秦说楚王，盛言秦强，以群羊攻猛虎比合纵",
+        "says": [
+          {
+            "k": "说楚王曰",
+            "who": "zhangyi"
+          }
+        ],
+        "open": "story:quyang",
+        "close": "story:quyang"
+      },
+      "1": {
+        "gist": "天下强国非秦即楚，楚不亲秦，则韩魏从秦攻楚"
+      },
+      "2": {
+        "gist": "合纵是聚群弱攻至强，纵人只言其利不言其害"
+      },
+      "3": {
+        "gist": "秦兵顺江而下十日抵扞关，诸侯之救远在半年之外"
+      },
+      "4": {
+        "gist": "秦楚战汉中、蓝田而两虎相搏，韩魏得以坐制其后",
+        "open": "story:lianghu",
+        "close": "story:lianghu"
+      },
+      "5": {
+        "gist": "秦攻卫与阳晋时，楚可攻宋东指，尽有泗上诸侯"
+      },
+      "6": {
+        "gist": "张仪举苏秦诈伪反复、被齐王车裂，断言合纵难成",
+        "open": "story:lieqin",
+        "close": "story:lieqin"
+      },
+      "7": {
+        "gist": "张仪许以互质太子、嫁秦女献邑，请秦楚结为昆弟"
+      },
+      "8": {
+        "gist": "楚王自称年幼不习长计，以国从秦，遣使献宝",
+        "says": [
+          {
+            "k": "楚王曰",
+            "who": "chuwang"
+          }
+        ]
+      }
+    },
+    "3": {
+      "0": {
+        "gist": "邹忌问妻、妾、客自己与徐公孰美，三人都说他美",
+        "says": [
+          {
+            "k": "谓其妻曰",
+            "who": "zouji"
+          },
+          {
+            "k": "其妻曰：「君",
+            "who": "zoujiqi"
+          },
+          {
+            "k": "而复问其妾曰",
+            "who": "zouji"
+          },
+          {
+            "k": "妾曰：「徐公",
+            "who": "zoujiqie"
+          },
+          {
+            "k": "问之客曰",
+            "who": "zouji"
+          },
+          {
+            "k": "客曰：「徐公",
+            "who": "zoujike"
+          }
+        ],
+        "open": "story:kuijing"
+      },
+      "1": {
+        "gist": "邹忌见徐公自知不如，夜思妻私、妾畏、客有求",
+        "says": [
+          {
+            "k": "寝而思之曰",
+            "who": "zouji"
+          }
+        ],
+        "close": "story:kuijing"
+      },
+      "2": {
+        "gist": "邹忌以己之受蔽喻王之受蔽，威王下令悬赏求谏",
+        "says": [
+          {
+            "k": "入朝见威王曰",
+            "who": "zouji"
+          },
+          {
+            "k": "王曰：「善",
+            "who": "qiweiwang"
+          },
+          {
+            "k": "乃下令",
+            "who": "qiweiwang"
+          }
+        ],
+        "open": "story:nayjian"
+      },
+      "3": {
+        "gist": "令下后进谏者由多渐少，燕赵韩魏闻之皆朝于齐",
+        "close": "story:nayjian"
+      }
+    },
+    "4": {
+      "0": {
+        "gist": "宣王呼斶前，斶反呼王前，并举秦令证士贵于王",
+        "says": [
+          {
+            "k": "齐宣王见颜斶，曰",
+            "who": "qixuanwang"
+          },
+          {
+            "k": "斶亦曰",
+            "who": "yanchu"
+          },
+          {
+            "k": "左右曰",
+            "who": "zuoyou"
+          },
+          {
+            "k": "斶对曰",
+            "who": "yanchu"
+          },
+          {
+            "k": "王忿然作色曰",
+            "who": "qixuanwang"
+          },
+          {
+            "k": "对曰：「士贵耳",
+            "who": "yanchu"
+          },
+          {
+            "k": "王曰：「有说乎",
+            "who": "qixuanwang"
+          },
+          {
+            "k": "斶曰",
+            "who": "yanchu"
+          }
+        ],
+        "open": [
+          "story:yanchu-shigui",
+          "story:qinling-liuxiaji"
+        ],
+        "close": "story:qinling-liuxiaji"
+      },
+      "1": {
+        "gist": "左右夸齐王富强，讥士高者不过匹夫，下者监门闾里",
+        "says": [
+          {
+            "k": "左右皆曰",
+            "who": "zuoyou"
+          }
+        ]
+      },
+      "2": {
+        "gist": "颜斶引古圣王得士、老子以贱为本，力证士之可贵",
+        "says": [
+          {
+            "k": "斶对曰",
+            "who": "yanchu"
+          },
+          {
+            "k": "易传不云乎",
+            "who": "yizhuan"
+          },
+          {
+            "k": "老子曰",
+            "who": "laozi"
+          }
+        ]
+      },
+      "3": {
+        "gist": "宣王自认取辱，愿为弟子，许以太牢、乘车、丽服",
+        "says": [
+          {
+            "k": "宣王曰",
+            "who": "qixuanwang"
+          }
+        ]
+      },
+      "4": {
+        "gist": "颜斶以玉璞为喻辞谢厚禄，愿归乡安步自守",
+        "says": [
+          {
+            "k": "颜斶辞去曰",
+            "who": "yanchu"
+          }
+        ]
+      },
+      "5": {
+        "close": "story:yanchu-shigui"
+      }
+    },
+    "5": {
+      "0": {
+        "gist": "冯谖托人投孟尝君门下，自称无好无能，左右以草具待之",
+        "says": [
+          {
+            "k": "孟尝君曰",
+            "who": "mengchangjun"
+          },
+          {
+            "k": "曰：「客何能",
+            "who": "mengchangjun"
+          },
+          {
+            "k": "孟尝君笑而受之曰",
+            "who": "mengchangjun"
+          }
+        ],
+        "open": "story:fengxuan-tanjia"
+      },
+      "1": {
+        "gist": "冯谖三次弹铗而歌，求鱼、求车、求养家，孟尝君一一满足",
+        "says": [
+          {
+            "k": "歌曰",
+            "who": "fengxuan",
+            "n": 1
+          },
+          {
+            "k": "孟尝君曰",
+            "who": "mengchangjun",
+            "n": 1
+          },
+          {
+            "k": "歌曰",
+            "who": "fengxuan",
+            "n": 2
+          },
+          {
+            "k": "孟尝君曰",
+            "who": "mengchangjun",
+            "n": 2
+          },
+          {
+            "k": "过其友曰",
+            "who": "fengxuan"
+          },
+          {
+            "k": "歌曰",
+            "who": "fengxuan",
+            "n": 3
+          },
+          {
+            "k": "孟尝君问",
+            "who": "mengchangjun"
+          },
+          {
+            "k": "对曰",
+            "who": "fengxuan"
+          }
+        ],
+        "close": "story:fengxuan-tanjia"
+      },
+      "2": {
+        "gist": "孟尝君求人往薛收债，冯谖应命，临行问买何物而归",
+        "says": [
+          {
+            "k": "问门下诸客",
+            "who": "mengchangjun"
+          },
+          {
+            "k": "冯谖署曰",
+            "who": "fengxuan"
+          },
+          {
+            "k": "孟尝君怪之，曰",
+            "who": "mengchangjun"
+          },
+          {
+            "k": "左右曰",
+            "who": "zuoyou"
+          },
+          {
+            "k": "孟尝君笑曰",
+            "who": "mengchangjun"
+          },
+          {
+            "k": "谢曰",
+            "who": "mengchangjun"
+          },
+          {
+            "k": "冯谖曰",
+            "who": "fengxuan"
+          },
+          {
+            "k": "辞曰",
+            "who": "fengxuan"
+          },
+          {
+            "k": "孟尝君曰",
+            "who": "mengchangjun"
+          }
+        ],
+        "open": "story:fengxuan-shiyi"
+      },
+      "3": {
+        "gist": "冯谖到薛合券后矫命以债赐民、焚其券，百姓称万岁"
+      },
+      "4": {
+        "gist": "冯谖回报以债赐民是为君市义，孟尝君不悦",
+        "says": [
+          {
+            "k": "衣冠而见之，曰",
+            "who": "mengchangjun"
+          },
+          {
+            "k": "曰：「收毕矣",
+            "who": "fengxuan"
+          },
+          {
+            "k": "冯谖曰",
+            "who": "fengxuan"
+          },
+          {
+            "k": "孟尝君曰",
+            "who": "mengchangjun"
+          },
+          {
+            "k": "曰：「今君有区区之薛",
+            "who": "fengxuan"
+          },
+          {
+            "k": "孟尝君不说，曰",
+            "who": "mengchangjun"
+          }
+        ],
+        "close": "story:fengxuan-shiyi"
+      },
+      "5": {
+        "gist": "孟尝君罢归薛受民迎，冯谖游梁、请立宗庙，凿成三窟",
+        "says": [
+          {
+            "k": "齐王谓孟尝君曰",
+            "who": "qiwang"
+          },
+          {
+            "k": "孟尝君顾谓冯谖",
+            "who": "mengchangjun"
+          },
+          {
+            "k": "冯谖曰",
+            "who": "fengxuan"
+          },
+          {
+            "k": "谓惠王曰",
+            "who": "fengxuan"
+          },
+          {
+            "k": "冯谖先驱诫孟尝君曰",
+            "who": "fengxuan"
+          },
+          {
+            "k": "封书谢孟尝君曰",
+            "who": "qiwang"
+          },
+          {
+            "k": "冯谖诫孟尝君曰",
+            "who": "fengxuan"
+          },
+          {
+            "k": "还报孟尝君曰",
+            "who": "fengxuan"
+          }
+        ],
+        "open": "story:fengxuan-sanku"
+      },
+      "6": {
+        "close": "story:fengxuan-sanku"
+      }
+    },
+    "6": {
+      "0": {
+        "gist": "威后先问岁、民后问王，又问齐国贤者何以不用、子仲何以不杀",
+        "says": [
+          {
+            "k": "威后问使者曰",
+            "who": "zhaoweihou"
+          },
+          {
+            "k": "使者不说，曰",
+            "who": "qishizhe"
+          },
+          {
+            "k": "威后曰",
+            "who": "zhaoweihou"
+          },
+          {
+            "k": "乃进而问之曰",
+            "who": "zhaoweihou"
+          }
+        ],
+        "open": "story:weihou-wenshi",
+        "close": "story:weihou-wenshi"
+      }
+    },
+    "7": {
+      "0": {
+        "gist": "秦攻赵，齐要长安君为质方出兵，太后拒谏",
+        "says": [
+          {
+            "k": "齐曰",
+            "who": "qiguo"
+          },
+          {
+            "k": "太后明谓左右",
+            "who": "zhaotaihou"
+          }
+        ],
+        "open": "story:chulong-shuo"
+      },
+      "1": {
+        "gist": "触龙求见，先问太后起居饮食，太后怒色稍解",
+        "says": [
+          {
+            "k": "自谢，曰",
+            "who": "chulong"
+          },
+          {
+            "k": "太后曰",
+            "who": "zhaotaihou",
+            "n": 1
+          },
+          {
+            "k": "曰：「日食饮",
+            "who": "chulong"
+          },
+          {
+            "k": "曰：「恃鬻耳",
+            "who": "zhaotaihou"
+          },
+          {
+            "k": "曰：「老臣今者",
+            "who": "chulong"
+          },
+          {
+            "k": "太后曰",
+            "who": "zhaotaihou",
+            "n": 2
+          }
+        ]
+      },
+      "2": {
+        "gist": "触龙由托幼子说到爱子当计深远，太后许长安君为质",
+        "says": [
+          {
+            "k": "左师公曰",
+            "who": "chulong",
+            "n": 1
+          },
+          {
+            "k": "太后曰",
+            "who": "zhaotaihou",
+            "n": 1
+          },
+          {
+            "k": "对曰",
+            "who": "chulong",
+            "n": 1
+          },
+          {
+            "k": "太后曰",
+            "who": "zhaotaihou",
+            "n": 2
+          },
+          {
+            "k": "对曰",
+            "who": "chulong",
+            "n": 2
+          },
+          {
+            "k": "太后笑曰",
+            "who": "zhaotaihou"
+          },
+          {
+            "k": "对曰",
+            "who": "chulong",
+            "n": 3
+          },
+          {
+            "k": "曰：「君过矣",
+            "who": "zhaotaihou"
+          },
+          {
+            "k": "左师公曰",
+            "who": "chulong",
+            "n": 2
+          },
+          {
+            "k": "太后曰",
+            "who": "zhaotaihou",
+            "n": 3
+          },
+          {
+            "k": "左师公曰",
+            "who": "chulong",
+            "n": 3
+          },
+          {
+            "k": "曰：「无有",
+            "who": "zhaotaihou"
+          },
+          {
+            "k": "曰：「微独赵",
+            "who": "chulong"
+          },
+          {
+            "k": "曰：「老妇不闻也",
+            "who": "zhaotaihou"
+          },
+          {
+            "k": "太后曰",
+            "who": "zhaotaihou",
+            "n": 4
+          }
+        ],
+        "close": "story:chulong-shuo"
+      },
+      "3": {
+        "gist": "子义说人主之子尚不能恃无功之尊而守重器，何况人臣",
+        "says": [
+          {
+            "k": "子义闻之曰",
+            "who": "ziyi"
+          }
+        ]
+      }
+    },
+    "8": {
+      "0": {
+        "gist": "秦围邯郸，魏使新垣衍入赵，劝赵尊秦昭王为帝以求罢兵",
+        "says": [
+          {
+            "k": "谓赵王曰",
+            "who": "xinyuanyan"
+          }
+        ],
+        "open": "story:buidiqin"
+      },
+      "1": {
+        "gist": "鲁仲连责平原君，请见辛垣衍；辛垣衍先辞后许",
+        "says": [
+          {
+            "k": "乃见平原君曰",
+            "who": "luzhonglian"
+          },
+          {
+            "k": "平原君曰",
+            "who": "pingyuanjun",
+            "n": 2
+          },
+          {
+            "k": "鲁连曰",
+            "who": "luzhonglian"
+          },
+          {
+            "k": "平原君曰",
+            "who": "pingyuanjun",
+            "n": 3
+          },
+          {
+            "k": "平原君遂见辛垣衍曰",
+            "who": "pingyuanjun"
+          },
+          {
+            "k": "辛垣衍曰",
+            "who": "xinyuanyan",
+            "n": 2
+          },
+          {
+            "k": "平原君曰",
+            "who": "pingyuanjun",
+            "n": 4
+          }
+        ]
+      },
+      "2": {
+        "gist": "鲁仲连向辛垣衍陈秦称帝之害，举齐威王朝周叱周为证",
+        "says": [
+          {
+            "k": "辛垣衍曰",
+            "who": "xinyuanyan",
+            "n": 1
+          },
+          {
+            "k": "鲁连曰",
+            "who": "luzhonglian",
+            "n": 1
+          },
+          {
+            "k": "辛垣衍曰",
+            "who": "xinyuanyan",
+            "n": 2
+          },
+          {
+            "k": "鲁连曰",
+            "who": "luzhonglian",
+            "n": 2
+          },
+          {
+            "k": "辛垣衍曰",
+            "who": "xinyuanyan",
+            "n": 3
+          },
+          {
+            "k": "鲁连曰",
+            "who": "luzhonglian",
+            "n": 3
+          },
+          {
+            "k": "辛垣衍曰",
+            "who": "xinyuanyan",
+            "n": 4
+          },
+          {
+            "k": "鲁仲连曰",
+            "who": "luzhonglian",
+            "n": 1
+          },
+          {
+            "k": "赴于齐曰",
+            "who": "zhoushi"
+          },
+          {
+            "k": "威王勃然怒曰",
+            "who": "qiweiwang"
+          },
+          {
+            "k": "辛垣衍曰",
+            "who": "xinyuanyan",
+            "n": 5
+          },
+          {
+            "k": "鲁仲连曰",
+            "who": "luzhonglian",
+            "n": 2
+          },
+          {
+            "k": "辛垣衍曰",
+            "who": "xinyuanyan",
+            "n": 6
+          },
+          {
+            "k": "鲁仲连曰",
+            "who": "luzhonglian",
+            "n": 3
+          },
+          {
+            "k": "辛垣衍怏然不悦曰",
+            "who": "xinyuanyan"
+          }
+        ],
+        "open": "story:weiwangchaozhou",
+        "close": "story:weiwangchaozhou"
+      },
+      "3": {
+        "gist": "鲁仲连举纣醢鬼侯、闵王欲行天子礼于邹鲁，言帝秦之祸",
+        "says": [
+          {
+            "k": "鲁仲连曰",
+            "who": "luzhonglian"
+          },
+          {
+            "k": "谓鲁人曰",
+            "who": "yiweizi"
+          },
+          {
+            "k": "鲁人曰",
+            "who": "luren",
+            "n": 2
+          },
+          {
+            "k": "维子曰",
+            "who": "yiweizi"
+          },
+          {
+            "k": "夷维子谓邹之孤曰",
+            "who": "yiweizi"
+          },
+          {
+            "k": "邹之群臣曰",
+            "who": "zouchen"
+          }
+        ],
+        "open": [
+          "story:zhouhaiguihou",
+          "story:minwangzhilu"
+        ],
+        "close": [
+          "story:zhouhaiguihou",
+          "story:minwangzhilu"
+        ]
+      },
+      "4": {
+        "gist": "辛垣衍拜谢，不敢再言帝秦；秦将闻之退军五十里",
+        "says": [
+          {
+            "k": "再拜谢曰",
+            "who": "xinyuanyan"
+          }
+        ]
+      },
+      "5": {
+        "gist": "信陵君救赵，秦军退；鲁仲连辞封辞金，终身不复见平原君",
+        "says": [
+          {
+            "k": "鲁连笑曰",
+            "who": "luzhonglian"
+          }
+        ],
+        "close": "story:buidiqin"
+      }
+    },
+    "9": {
+      "0": {
+        "gist": "秦王在朝廷迎接范雎，说义渠之事已了，愿以宾主之礼受教",
+        "says": [
+          {
+            "k": "谓范睢曰",
+            "who": "qinzhaowang"
+          }
+        ],
+        "open": "story:fanju-sanwen"
+      },
+      "1": {
+        "gist": "秦王屏退左右跪请赐教，范雎只答「唯唯」，如此三次",
+        "says": [
+          {
+            "k": "秦王跪而请曰",
+            "who": "qinzhaowang"
+          },
+          {
+            "k": "范睢曰",
+            "who": "fanju",
+            "n": 1
+          },
+          {
+            "k": "范睢曰",
+            "who": "fanju",
+            "n": 2
+          }
+        ]
+      },
+      "2": {
+        "says": [
+          {
+            "k": "秦王跽曰",
+            "who": "qinzhaowang"
+          }
+        ]
+      },
+      "3": {
+        "gist": "范雎说明三问不答之故：不畏死辱，只恐王受太后奸臣蒙蔽",
+        "says": [
+          {
+            "k": "范睢谢曰",
+            "who": "fanju"
+          }
+        ],
+        "open": [
+          "story:lvshang-wenwang",
+          "story:wuzixu-qishi"
+        ],
+        "close": [
+          "story:lvshang-wenwang",
+          "story:wuzixu-qishi"
+        ]
+      },
+      "4": {
+        "gist": "秦王请范雎事无大小尽言、勿疑寡人，二人相对再拜",
+        "says": [
+          {
+            "k": "秦王跽曰",
+            "who": "qinzhaowang"
+          }
+        ],
+        "close": "story:fanju-sanwen"
+      },
+      "5": {
+        "gist": "范雎铺陈秦国地利兵强，指穰侯谋国不忠、王计有失",
+        "says": [
+          {
+            "k": "范睢曰",
+            "who": "fanju"
+          }
+        ],
+        "open": "story:yuanjiao-jingong"
+      },
+      "6": {
+        "says": [
+          {
+            "k": "王曰",
+            "who": "qinzhaowang"
+          }
+        ]
+      },
+      "7": {
+        "gist": "范雎驳越韩魏攻齐之计，献远交近攻、亲韩魏以威楚赵",
+        "says": [
+          {
+            "k": "睢曰",
+            "who": "fanju"
+          }
+        ],
+        "open": "story:qi-fa-chu",
+        "close": "story:qi-fa-chu"
+      },
+      "8": {
+        "gist": "范雎教亲魏三步：重币、割地、举兵；秦拔邢丘，魏请附",
+        "says": [
+          {
+            "k": "王曰",
+            "who": "qinzhaowang"
+          },
+          {
+            "k": "范睢曰",
+            "who": "fanju"
+          }
+        ]
+      },
+      "9": {
+        "gist": "范雎以木蠹、心腹之病喻韩，劝王收韩，王问韩不听怎么办",
+        "says": [
+          {
+            "k": "曰",
+            "who": "fanju",
+            "n": 1
+          },
+          {
+            "k": "王曰",
+            "who": "qinzhaowang"
+          }
+        ]
+      },
+      "10": {
+        "gist": "范雎献攻荥阳、断太行之策，使韩断为三而听命，王称善",
+        "says": [
+          {
+            "k": "范睢曰",
+            "who": "fanju"
+          },
+          {
+            "k": "王曰",
+            "who": "qinzhaowang"
+          }
+        ],
+        "close": "story:yuanjiao-jingong"
+      },
+      "11": {
+        "gist": "范雎说秦只闻太后、穰侯不闻有王，引淖齿、李兑为戒",
+        "says": [
+          {
+            "k": "范睢曰",
+            "who": "fanju"
+          },
+          {
+            "k": "诗曰",
+            "who": "shi"
+          }
+        ],
+        "open": "story:sigui"
+      },
+      "12": {
+        "gist": "秦王惊惧，废太后，逐穰侯，赶走高陵君、泾阳君"
+      },
+      "13": {
+        "gist": "昭王说齐公得管仲称仲父，如今得范雎也以为父",
+        "says": [
+          {
+            "k": "昭王谓范睢曰",
+            "who": "qinzhaowang"
+          }
+        ],
+        "close": "story:sigui"
+      }
+    },
+    "10": {
+      "0": {
+        "gist": "张唐不肯赴燕为相，甘罗请行，被文信侯叱退，以项櫜自比",
+        "says": [
+          {
+            "k": "张唐辞曰",
+            "who": "zhangtang"
+          },
+          {
+            "k": "甘罗曰",
+            "who": "ganluo",
+            "n": 1
+          },
+          {
+            "k": "文信侯曰",
+            "who": "wenxinhou"
+          },
+          {
+            "k": "甘罗曰",
+            "who": "ganluo",
+            "n": 2
+          },
+          {
+            "k": "文信君叱去曰",
+            "who": "wenxinhou"
+          },
+          {
+            "k": "甘罗曰",
+            "who": "ganluo",
+            "n": 3
+          }
+        ],
+        "open": "story:ganluo-zhangtang"
+      },
+      "1": {
+        "gist": "甘罗以武安君被绞杀之事相激，张唐应允赴燕，甘罗借车先使赵",
+        "says": [
+          {
+            "k": "甘罗见张唐曰",
+            "who": "ganluo"
+          },
+          {
+            "k": "唐曰",
+            "who": "zhangtang",
+            "n": 2
+          },
+          {
+            "k": "甘罗曰",
+            "who": "ganluo",
+            "n": 1
+          },
+          {
+            "k": "曰",
+            "who": "zhangtang",
+            "n": 4
+          },
+          {
+            "k": "曰",
+            "who": "zhangtang",
+            "n": 5
+          },
+          {
+            "k": "曰",
+            "who": "ganluo",
+            "n": 6
+          },
+          {
+            "k": "曰",
+            "who": "zhangtang",
+            "n": 7
+          },
+          {
+            "k": "甘罗曰",
+            "who": "ganluo",
+            "n": 2
+          },
+          {
+            "k": "唐曰",
+            "who": "zhangtang",
+            "n": 3
+          },
+          {
+            "k": "甘罗谓文信侯曰",
+            "who": "ganluo"
+          }
+        ],
+        "close": "story:ganluo-zhangtang"
+      },
+      "2": {
+        "gist": "甘罗说赵王割五城换燕太子归国，赵攻燕得上谷，以什一与秦",
+        "says": [
+          {
+            "k": "谓赵王曰",
+            "who": "ganluo"
+          },
+          {
+            "k": "曰",
+            "who": "zhaowang",
+            "n": 2
+          },
+          {
+            "k": "曰",
+            "who": "zhaowang",
+            "n": 3
+          }
+        ],
+        "open": "story:ganluo-shuozhao",
+        "close": "story:ganluo-shuozhao"
+      }
+    },
+    "11": {
+      "0": {
+        "gist": "秦王以五百里易安陵遭拒，唐雎挺剑相抗，秦王长跪谢罪",
+        "says": [
+          {
+            "k": "秦王使人谓安陵君曰",
+            "who": "qinwang"
+          },
+          {
+            "k": "安陵君曰",
+            "who": "anlingjun",
+            "n": 2
+          },
+          {
+            "k": "秦王谓唐且曰",
+            "who": "qinwang"
+          },
+          {
+            "k": "唐且对曰",
+            "who": "tangju",
+            "n": 1
+          },
+          {
+            "k": "谓唐且曰",
+            "who": "qinwang",
+            "n": 2
+          },
+          {
+            "k": "唐且对曰",
+            "who": "tangju",
+            "n": 2
+          },
+          {
+            "k": "秦王曰",
+            "who": "qinwang",
+            "n": 1
+          },
+          {
+            "k": "唐且曰",
+            "who": "tangju",
+            "n": 3
+          },
+          {
+            "k": "秦王曰",
+            "who": "qinwang",
+            "n": 2
+          },
+          {
+            "k": "唐且曰",
+            "who": "tangju",
+            "n": 4
+          },
+          {
+            "k": "长跪而谢之曰",
+            "who": "qinwang"
+          }
+        ],
+        "open": [
+          "story:tangju-burushiming",
+          "story:san-cike"
+        ],
+        "close": [
+          "story:tangju-burushiming",
+          "story:san-cike"
+        ]
+      }
+    },
+    "12": {
+      "0": {
+        "gist": "信陵君救赵后赵王郊迎，唐雎劝他把自己有德于赵的事忘掉",
+        "says": [
+          {
+            "k": "唐且谓信陵君曰",
+            "who": "tangjuxl"
+          },
+          {
+            "k": "信陵君曰",
+            "who": "xinlingjun",
+            "n": 2
+          },
+          {
+            "k": "对曰",
+            "who": "tangjuxl"
+          },
+          {
+            "k": "信陵君曰",
+            "who": "xinlingjun",
+            "n": 3
+          }
+        ],
+        "open": "story:tangju-xinlingjun",
+        "close": "story:tangju-xinlingjun"
+      }
+    },
+    "13": {
+      "0": {
+        "gist": "庄辛谏襄王宠四幸臣，避居赵国；秦破郢后襄王召回问计",
+        "says": [
+          {
+            "k": "庄辛谓楚襄王曰",
+            "who": "zhuangxin"
+          },
+          {
+            "k": "襄王曰",
+            "who": "xiangwang",
+            "n": 2
+          },
+          {
+            "k": "庄辛曰",
+            "who": "zhuangxin",
+            "n": 1
+          },
+          {
+            "k": "庄辛曰",
+            "who": "zhuangxin",
+            "n": 2
+          },
+          {
+            "k": "襄王曰",
+            "who": "xiangwang",
+            "n": 3
+          }
+        ],
+        "open": "story:zhuangxin"
+      },
+      "1": {
+        "gist": "庄辛说亡羊补牢未迟，楚地尚有数千里，不止百里",
+        "says": [
+          {
+            "k": "庄辛对曰",
+            "who": "zhuangxin"
+          },
+          {
+            "k": "鄙语曰",
+            "who": "biyuyu"
+          }
+        ]
+      },
+      "2": {
+        "gist": "蜻蛉、黄雀自以为无患，终为童子、公子所捕",
+        "open": [
+          "story:qingling",
+          "story:huangque"
+        ],
+        "close": [
+          "story:qingling",
+          "story:huangque"
+        ]
+      },
+      "3": {
+        "gist": "黄鹄高翔自以为无患，终为射者所获",
+        "open": "story:huanghu",
+        "close": "story:huanghu"
+      },
+      "4": {
+        "gist": "蔡圣侯游乐不以国家为事，不知子发已受命来擒",
+        "open": "story:caishenghou",
+        "close": "story:caishenghou"
+      },
+      "5": {
+        "gist": "落到襄王：与四臣驰骋云梦，不知穰侯已受命攻楚"
+      },
+      "6": {
+        "gist": "襄王闻言变色战栗，封庄辛为阳陵君并予淮北之地",
+        "close": "story:zhuangxin"
+      }
+    },
+    "14": {
+      "0": {
+        "gist": "燕昭王即位后卑身厚币招贤，向郭隗问报齐之法",
+        "says": [
+          {
+            "k": "故往见郭隗先生曰",
+            "who": "yanzhaowang"
+          }
+        ],
+        "open": "story:zhaowang"
+      },
+      "1": {
+        "gist": "郭隗说待士之礼决定来什么人，劝王朝事国中贤者",
+        "says": [
+          {
+            "k": "郭隗先生对曰",
+            "who": "guowei"
+          }
+        ]
+      },
+      "2": {
+        "gist": "郭隗讲涓人五百金买死马首而千里马至，请从隗始",
+        "says": [
+          {
+            "k": "昭王曰",
+            "who": "yanzhaowang"
+          },
+          {
+            "k": "郭隗先生曰",
+            "who": "guowei"
+          },
+          {
+            "k": "涓人言于君曰",
+            "who": "juanren"
+          },
+          {
+            "k": "君大怒曰",
+            "who": "gujun"
+          },
+          {
+            "k": "涓人对曰",
+            "who": "juanren"
+          }
+        ],
+        "open": "story:maishou",
+        "close": "story:maishou"
+      },
+      "3": {
+        "gist": "昭王为隗筑宫师之，贤士争往，后以乐毅伐齐入临淄",
+        "close": "story:zhaowang"
+      }
+    },
+    "15": {
+      "0": {
+        "gist": "苏代以鹬蚌相持、渔者并擒为喻，劝赵惠王止伐燕",
+        "says": [
+          {
+            "k": "苏代为燕谓惠王曰",
+            "who": "sudai"
+          },
+          {
+            "k": "鹬曰",
+            "who": "yu",
+            "n": 1
+          },
+          {
+            "k": "蚌亦谓鹬曰",
+            "who": "bang"
+          },
+          {
+            "k": "惠王曰",
+            "who": "zhaohuiwang",
+            "n": 2
+          }
+        ],
+        "open": "story:yubang",
+        "close": "story:yubang"
+      }
+    },
+    "16": {
+      "0": {
+        "gist": "江一以狐借虎威为喻，说北方畏昭奚恤实是畏楚王甲兵",
+        "says": [
+          {
+            "k": "荆宣王问群臣曰",
+            "who": "jingxuanwang"
+          },
+          {
+            "k": "江一对曰",
+            "who": "jiangyi"
+          },
+          {
+            "k": "狐曰",
+            "who": "hu"
+          }
+        ],
+        "open": "story:hujia",
+        "close": "story:hujia"
+      }
+    },
+    "17": {
+      "0": {
+        "gist": "陈轸以画蛇添足为喻，劝破魏的昭阳不再攻齐",
+        "says": [
+          {
+            "k": "起而问",
+            "who": "chenzhen"
+          },
+          {
+            "k": "昭阳曰",
+            "who": "zhaoyang"
+          },
+          {
+            "k": "陈轸曰",
+            "who": "chenzhen",
+            "n": 1
+          },
+          {
+            "k": "陈轸曰",
+            "who": "chenzhen",
+            "n": 2
+          },
+          {
+            "k": "舍人相谓曰",
+            "who": "sheren"
+          },
+          {
+            "k": "右手画蛇，曰",
+            "who": "sheren"
+          },
+          {
+            "k": "夺其巵曰",
+            "who": "sheren"
+          }
+        ],
+        "open": "story:huashe",
+        "close": "story:huashe"
+      }
+    },
+    "18": {
+      "0": {
+        "gist": "太子丹自秦逃归，欲图秦，太傅鞫武劝其勿触逆鳞",
+        "says": [
+          {
+            "k": "谓其太傅鞫武曰",
+            "who": "taizidan"
+          },
+          {
+            "k": "武对曰",
+            "who": "juwu"
+          },
+          {
+            "k": "太子曰",
+            "who": "taizidan"
+          },
+          {
+            "k": "太傅曰",
+            "who": "juwu"
+          }
+        ],
+        "open": "story:juwujian"
+      },
+      "1": {
+        "gist": "鞫武谏遣樊将军入匈奴、外结诸国，太子不忍，鞫武荐田光",
+        "says": [
+          {
+            "k": "太傅鞫武谏曰",
+            "who": "juwu"
+          },
+          {
+            "k": "太子丹曰",
+            "who": "taizidan"
+          },
+          {
+            "k": "鞫武曰",
+            "who": "juwu",
+            "n": 1
+          },
+          {
+            "k": "太子曰",
+            "who": "taizidan",
+            "n": 1
+          },
+          {
+            "k": "鞫武曰",
+            "who": "juwu",
+            "n": 2
+          },
+          {
+            "k": "道太子曰",
+            "who": "juwu"
+          },
+          {
+            "k": "田光曰",
+            "who": "tianguang"
+          }
+        ],
+        "close": "story:juwujian"
+      },
+      "2": {
+        "gist": "田光自言年老精衰，荐荆轲；太子送至门，嘱其勿泄",
+        "says": [
+          {
+            "k": "太子避席而请曰",
+            "who": "taizidan"
+          },
+          {
+            "k": "田光曰",
+            "who": "tianguang",
+            "n": 1
+          },
+          {
+            "k": "太子曰",
+            "who": "taizidan"
+          },
+          {
+            "k": "田光曰",
+            "who": "tianguang",
+            "n": 2
+          },
+          {
+            "k": "送之至门，曰",
+            "who": "taizidan"
+          },
+          {
+            "k": "田光俛而笑曰",
+            "who": "tianguang"
+          }
+        ],
+        "open": "story:tianguang"
+      },
+      "3": {
+        "gist": "田光荐荆轲见太子，以太子疑己，自刭以明不泄",
+        "says": [
+          {
+            "k": "偻行见荆轲，曰",
+            "who": "tianguang"
+          },
+          {
+            "k": "荆轲曰",
+            "who": "jingke"
+          },
+          {
+            "k": "田光曰",
+            "who": "tianguang"
+          },
+          {
+            "k": "欲自杀以激荆轲，曰",
+            "who": "tianguang"
+          }
+        ],
+        "close": "story:tianguang"
+      },
+      "4": {
+        "gist": "太子向荆轲陈秦势与劫刺秦王之谋，荆轲许诺，尊为上卿",
+        "says": [
+          {
+            "k": "有顷而后言曰",
+            "who": "taizidan"
+          },
+          {
+            "k": "太子避席顿首曰",
+            "who": "taizidan"
+          },
+          {
+            "k": "荆轲曰",
+            "who": "jingke"
+          }
+        ],
+        "open": "story:tuoming",
+        "close": "story:tuoming"
+      },
+      "5": {
+        "gist": "秦破赵临燕，荆轲请以樊将军首与督亢图取信，太子不忍",
+        "says": [
+          {
+            "k": "乃请荆卿曰",
+            "who": "taizidan"
+          },
+          {
+            "k": "荆卿曰：「微太子言",
+            "who": "jingke"
+          },
+          {
+            "k": "太子曰",
+            "who": "taizidan"
+          }
+        ],
+        "open": "story:fanyuqi"
+      },
+      "6": {
+        "gist": "荆轲私见樊於期陈刺秦之计，樊於期自刎，首级函封",
+        "says": [
+          {
+            "k": "私见樊於期曰",
+            "who": "jingke"
+          },
+          {
+            "k": "樊将军仰天太息流涕曰",
+            "who": "fanyuqi"
+          },
+          {
+            "k": "轲曰",
+            "who": "jingke",
+            "n": 1
+          },
+          {
+            "k": "樊於期乃前曰",
+            "who": "fanyuqi"
+          },
+          {
+            "k": "荆轲曰",
+            "who": "jingke"
+          },
+          {
+            "k": "樊於期偏袒扼腕而进曰",
+            "who": "fanyuqi"
+          }
+        ],
+        "close": "story:fanyuqi"
+      },
+      "7": {
+        "gist": "太子求毒匕首、以秦武阳为副，疑荆轲迟留，荆轲怒而发",
+        "says": [
+          {
+            "k": "乃复请之曰",
+            "who": "taizidan"
+          },
+          {
+            "k": "叱太子曰",
+            "who": "jingke"
+          }
+        ],
+        "open": "story:yishui"
+      },
+      "8": {
+        "gist": "易水之上，高渐离击筑，荆轲作歌，就车而去不顾",
+        "says": [
+          {
+            "k": "又前而为歌曰",
+            "who": "jingke"
+          }
+        ],
+        "close": "story:yishui"
+      },
+      "9": {
+        "gist": "荆轲厚遗蒙嘉，蒙嘉向秦王转达燕王称臣献首献图",
+        "says": [
+          {
+            "k": "嘉为先言于秦王曰",
+            "who": "mengjia"
+          }
+        ],
+        "open": "story:tuqiong"
+      },
+      "10": {
+        "gist": "咸阳宫献图，图穷匕首见，荆轲逐秦王不中，被斩",
+        "says": [
+          {
+            "k": "前为谢曰",
+            "who": "jingke"
+          },
+          {
+            "k": "秦王谓轲曰",
+            "who": "qinwang"
+          },
+          {
+            "k": "左右乃曰",
+            "who": "zuoyou"
+          },
+          {
+            "k": "箕踞以骂曰",
+            "who": "jingke"
+          },
+          {
+            "k": "黄金二百镒，曰",
+            "who": "qinwang"
+          }
+        ],
+        "close": "story:tuqiong"
+      },
+      "11": {
+        "gist": "秦怒而伐燕，燕王杀太子丹欲献秦，五年后燕亡",
+        "open": "story:yanwang"
+      },
+      "12": {
+        "gist": "高渐离以击筑见秦皇帝，以筑击之不中而死",
+        "close": "story:yanwang"
+      }
+    }
+  },
+  "cards": {
+    "how": {
+      "name": "怎么读这十八篇",
+      "kicker": "读法 · 怎么读",
+      "brief": "篇篇独立，从哪一篇进去都行；每段先看谁在说、说给谁听、想要什么。",
+      "body": [
+        "十八篇彼此独立，不必按次序。最省力的入口是三则寓言：鹬蚌相争、狐假虎威、画蛇添足，都极短；接着读邹忌讽齐王纳谏与触龙说赵太后，看进言的人怎么绕远路走近道。",
+        "想看气节一面，读颜斶说齐王与鲁仲连义不帝秦；想看纵横家本色，读苏秦始将连横。荆轲刺秦王篇幅最长，也最不像说辞，读来更像一篇小说。",
+        "读每一段都问三件事：谁在说，说给谁听，想要什么结果。篇中的寓言要放回原来那一场游说里看，离开那个场合就只剩一层道理。"
+      ],
+      "see": [
+        "chengshu",
+        "shuoci"
+      ]
+    },
+    "chengshu": {
+      "name": "一部编出来的书",
+      "kicker": "读法 · 成书",
+      "brief": "不出一人之手：西汉末刘向把六种名目的残卷合校去重，按国别编成三十三篇并定名。",
+      "body": [
+        "刘向校中秘书时，这类记游士谋策的卷子各有名目：《国策》《国事》《短长》《事语》《长书》《修书》。他合到一处、除去重复、按国别编次，得三十三篇，定名《战国策》。他是编者，不是作者。",
+        "所以各篇文风差别很大，同一件事在不同篇里说法未必一致，人物年代也偶有龃龉，这是原来残卷的样子。东汉高诱作注；北宋时篇卷已有阙，曾巩向士大夫家访求补足，三十三篇复完。",
+        "此后注本分两系：南宋姚宏校注本保存高诱旧注，鲍彪另作新注并改编次、改文字，元吴师道逐条纠正鲍注。清黄丕烈据姚宏本刊刻，成为通行善本。"
+      ],
+      "see": [
+        "shuoci",
+        "how"
+      ]
+    },
+    "shuoci": {
+      "name": "说辞，不是信史",
+      "kicker": "读法 · 分寸",
+      "brief": "说辞为说服而作，铺陈夸张是本分；它记的是战国人怎么说、怎么打算。",
+      "body": [
+        "书中主体是策士的说辞。为了说服，兵车说成万乘、小胜说成天下震动都是常事；同一套说辞换个人名、国名照样能用。研究者指出其中不少是后人拟作，甚至可能是纵横家的练习稿。",
+        "一九七三年马王堆出土帛书《战国纵横家书》二十七章，十一章与今本《战国策》《史记》大体相合，十六章是佚文。学者据帛书推定，苏秦主要活动在燕昭王时，晚于张仪，「苏张同时」的旧图景因此动摇。",
+        "这些篇章是乱世里的标本，多数说话人身处随时可能亡国的境地。读它是为了看清一套说话方式怎么运作，看穿而不照搬，不当作处世信条。"
+      ],
+      "see": [
+        "chengshu",
+        "p-suqin",
+        "p-zhangyi"
+      ]
+    },
+    "p-suqin": {
+      "name": "苏秦",
+      "kicker": "人物 · 策士",
+      "brief": "第一篇的主角：说秦不用，落魄还家，发愤读书，再出说赵佩相印。",
+      "body": [
+        "苏秦始将连横写一个策士从落魄到显达的全过程：说秦惠王十次上书不用，黑貂裘敝、黄金百斤尽，归家后妻不下纴、嫂不为炊；发愤读书、引锥刺股，一年后说动赵王，回乡时嫂子伏地。",
+        "「贫穷则父母不子，富贵则亲戚畏惧」是他自己的话。他的年代历来有争议：《史记》说他与张仪同时，一纵一横；据马王堆帛书，学者推定他主要活动在燕昭王时，晚于张仪。各说并陈。"
+      ],
+      "see": [
+        "p-zhangyi",
+        "shuoci"
+      ],
+      "set": "person:suqin"
+    },
+    "p-zhangyi": {
+      "name": "张仪",
+      "kicker": "人物 · 策士",
+      "brief": "张仪连横说楚一篇的说话人，为秦游说楚王。",
+      "body": [
+        "《史记》的经典叙事是苏秦主合纵、张仪主连横，二人同门、一纵一横；马王堆帛书出土后，学界重估苏秦的年代，认为他晚于张仪，两人未必同时并世。",
+        "「俱事鬼谷先生」的说法只有《史记》两条极简的记载支撑，两人若非同时，这条孤证更难当信史。"
+      ],
+      "see": [
+        "p-suqin",
+        "shuoci"
+      ]
+    },
+    "p-yanchu": {
+      "name": "颜斶",
+      "kicker": "人物 · 士",
+      "brief": "齐宣王叫他上前，他反叫王上前，当面说出「士贵耳，王者不贵」。",
+      "body": [
+        "颜斶说齐王一篇不是在谋利，是在守一样东西：士与君谁贵。它与鲁仲连义不帝秦、唐雎不辱使命同属书中气节的一面——汇编没有统一的主张，所以什么样的人都留下了。"
+      ],
+      "see": [
+        "p-luzhonglian"
+      ],
+      "set": "person:yanchu"
+    },
+    "p-luzhonglian": {
+      "name": "鲁仲连",
+      "short": "鲁连",
+      "kicker": "人物 · 士",
+      "brief": "邯郸被围时，宁可蹈东海而死，也不肯尊秦为帝。",
+      "body": [
+        "鲁仲连义不帝秦一篇里，与他往复辩难的是辛垣衍，引见的是平原君。原文多称他「鲁连」。这一篇与颜斶、唐雎诸篇一起，是书中不谋利而守节的那一面。"
+      ],
+      "see": [
+        "p-yanchu"
+      ],
+      "set": "person:luzhonglian"
+    },
+    "p-fanju": {
+      "name": "范雎",
+      "kicker": "人物 · 策士",
+      "brief": "范雎说秦王一篇的说话人；篇题作「范雎」，底本正文一律作「范睢」。",
+      "body": [
+        "「雎」与「睢」形近而音义皆别，今多作「范雎」，也有学者主「范睢」。底本作「范睢」是长期辗转抄刻留下的歧异，读到时知是同一人即可。"
+      ],
+      "see": [
+        "chengshu"
+      ],
+      "set": "person:fanju"
+    },
+    "p-tangju": {
+      "name": "唐雎",
+      "kicker": "人物 · 安陵君使者",
+      "brief": "安陵君派去见秦王的使者，底本作「唐且」。与劝信陵君的唐雎，史籍或以为一人，年代相隔甚远，存疑。"
+    },
+    "p-tangjuxl": {
+      "name": "唐雎",
+      "kicker": "人物 · 说信陵君者",
+      "brief": "劝信陵君忘掉有德于赵的那位唐雎，底本作「唐且」。与出使秦国的唐雎，史籍或以为一人，年代相隔甚远，存疑。"
+    },
+    "story:shuoqin": {
+      "name": "说秦不行",
+      "short": "说秦",
+      "layer": "story",
+      "kicker": "故事 · 苏秦始将连横",
+      "brief": "苏秦以连横说秦惠王，盛称秦可并天下；秦王以羽毛未丰推辞，苏秦再陈非兵不可，仍不见用。",
+      "eg": {
+        "q": "苏秦始将连横说秦惠王曰",
+        "from": "苏秦始将连横",
+        "at": {
+          "ch": 1,
+          "seg": 0
+        }
+      }
+    },
+    "story:cigu": {
+      "name": "引锥刺股",
+      "short": "刺股",
+      "layer": "story",
+      "kicker": "故事 · 苏秦始将连横",
+      "brief": "苏秦上书十次不行，资用乏绝归家，妻嫂父母都冷落他；他夜读阴符，困时引锥刺股，一年揣摩成。",
+      "eg": {
+        "q": "说秦王书十上而说不行",
+        "from": "苏秦始将连横",
+        "at": {
+          "ch": 1,
+          "seg": 3
+        }
+      },
+      "chengyu": [
+        {
+          "text": "引锥刺股",
+          "from": "读书欲睡，引锥自刺其股，血流至足",
+          "later": true,
+          "at": {
+            "ch": 1,
+            "seg": 3
+          }
+        }
+      ]
+    },
+    "story:xiangzhao": {
+      "name": "说赵相赵",
+      "short": "相赵",
+      "layer": "story",
+      "kicker": "故事 · 苏秦始将连横",
+      "brief": "苏秦在华屋下抵掌说赵王，封武安君、受相印，约纵抑秦；诸侯相亲，贤于兄弟。",
+      "eg": {
+        "q": "于是乃摩燕乌集阙",
+        "from": "苏秦始将连横",
+        "at": {
+          "ch": 1,
+          "seg": 4
+        }
+      },
+      "chengyu": [
+        {
+          "text": "抵掌而谈",
+          "from": "见说赵王于华屋之下，抵掌而谈",
+          "at": {
+            "ch": 1,
+            "seg": 4
+          }
+        }
+      ]
+    },
+    "story:qianju": {
+      "name": "前倨后卑",
+      "short": "前倨后卑",
+      "layer": "story",
+      "kicker": "故事 · 苏秦始将连横",
+      "brief": "苏秦将说楚王，路过洛阳，父母郊迎，妻侧目，嫂跪拜谢罪；问嫂何以前倨后卑，嫂答因他位尊多金。",
+      "eg": {
+        "q": "将说楚王",
+        "from": "苏秦始将连横",
+        "at": {
+          "ch": 1,
+          "seg": 6
+        }
+      },
+      "chengyu": [
+        {
+          "text": "前倨后恭",
+          "from": "嫂，何前倨而后卑也？",
+          "later": true,
+          "at": {
+            "ch": 1,
+            "seg": 6
+          }
+        },
+        {
+          "text": "侧目而视",
+          "from": "妻侧目而视，倾耳而听",
+          "at": {
+            "ch": 1,
+            "seg": 6
+          }
+        }
+      ]
+    },
+    "story:quyang": {
+      "name": "驱羊攻虎",
+      "short": "驱羊",
+      "layer": "story",
+      "kicker": "故事 · 张仪连横说楚",
+      "brief": "张仪说合纵如驱群羊去攻猛虎，虎与羊不能相斗；楚不与猛虎而与群羊，是计谋失当。",
+      "eg": {
+        "q": "且夫为从者",
+        "from": "张仪连横说楚",
+        "at": {
+          "ch": 2,
+          "seg": 0,
+          "k": "且夫为从者"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "驱羊攻虎",
+          "from": "无以异于驱群羊而攻猛虎也",
+          "later": true,
+          "at": {
+            "ch": 2,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    "story:lianghu": {
+      "name": "两虎相搏",
+      "short": "两虎",
+      "layer": "story",
+      "kicker": "故事 · 张仪连横说楚",
+      "brief": "楚与秦战于汉中，败而失汉中；楚王怒而袭秦，战于蓝田又退。张仪称此为两虎相搏，韩魏坐收其后。",
+      "eg": {
+        "q": "楚尝与秦构难",
+        "from": "张仪连横说楚",
+        "at": {
+          "ch": 2,
+          "seg": 4,
+          "k": "楚尝与秦构难"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "两虎相搏",
+          "from": "此所谓两虎相搏者也",
+          "at": {
+            "ch": 2,
+            "seg": 4
+          }
+        }
+      ]
+    },
+    "story:lieqin": {
+      "name": "苏秦车裂",
+      "short": "车裂",
+      "layer": "story",
+      "kicker": "故事 · 张仪连横说楚",
+      "brief": "张仪说：苏秦约纵相燕，暗与燕王谋破齐，佯罪入齐为相，二年事觉，被齐王车裂于市。",
+      "eg": {
+        "q": "「凡天下所信约从亲坚者苏秦",
+        "from": "张仪连横说楚",
+        "at": {
+          "ch": 2,
+          "seg": 6
+        }
+      }
+    },
+    "story:kuijing": {
+      "name": "窥镜比美",
+      "short": "比美",
+      "layer": "story",
+      "kicker": "故事 · 邹忌讽齐王纳谏",
+      "brief": "邹忌问妻、妾、客自己与徐公孰美，都说他美；见了徐公自知不如，夜里想通是私我、畏我、有求于我。",
+      "eg": {
+        "q": "邹忌修八尺有余",
+        "from": "邹忌讽齐王纳谏",
+        "at": {
+          "ch": 3,
+          "seg": 0
+        }
+      }
+    },
+    "story:nayjian": {
+      "name": "讽王纳谏",
+      "short": "纳谏",
+      "layer": "story",
+      "kicker": "故事 · 邹忌讽齐王纳谏",
+      "brief": "邹忌以妻私妾畏客有求说威王之蔽，威王悬赏求谏，群臣进谏门庭若市，一年后无可进言，诸国来朝。",
+      "eg": {
+        "q": "于是入朝见威王曰",
+        "from": "邹忌讽齐王纳谏",
+        "at": {
+          "ch": 3,
+          "seg": 2
+        }
+      },
+      "chengyu": [
+        {
+          "text": "门庭若市",
+          "from": "群臣进谏，门庭若市",
+          "at": {
+            "ch": 3,
+            "seg": 3
+          }
+        }
+      ]
+    },
+    "story:yanchu-shigui": {
+      "name": "颜斶争士贵",
+      "short": "士贵",
+      "layer": "story",
+      "kicker": "故事 · 颜斶说齐王",
+      "brief": "齐宣王呼颜斶上前，斶反呼王前，论证士贵于王；宣王服而愿为弟子，斶辞厚禄归乡，终身不辱。",
+      "eg": {
+        "q": "齐宣王见颜斶",
+        "from": "颜斶说齐王",
+        "at": {
+          "ch": 4,
+          "seg": 0
+        }
+      },
+      "chengyu": [
+        {
+          "text": "安步当车",
+          "from": "安步以当车",
+          "later": true,
+          "at": {
+            "ch": 4,
+            "seg": 4
+          }
+        },
+        {
+          "text": "返璞归真",
+          "from": "归反扑，则终身不辱也",
+          "later": true,
+          "at": {
+            "ch": 4,
+            "seg": 5
+          }
+        }
+      ]
+    },
+    "story:qinling-liuxiaji": {
+      "name": "秦令护柳下季垄",
+      "short": "秦令",
+      "layer": "story",
+      "kicker": "故事 · 颜斶说齐王",
+      "brief": "秦攻齐，下令近柳下季墓五十步樵采者死，又令得齐王头者封万户侯。",
+      "eg": {
+        "q": "昔者秦攻齐",
+        "from": "颜斶说齐王",
+        "at": {
+          "ch": 4,
+          "seg": 0,
+          "k": "昔者秦攻齐"
+        }
+      }
+    },
+    "story:fengxuan-tanjia": {
+      "name": "弹铗而歌",
+      "short": "弹铗",
+      "layer": "story",
+      "kicker": "故事 · 冯谖客孟尝君",
+      "brief": "冯谖自称无好无能，寄食孟尝君门下，三次弹剑而歌，求鱼、求车、求养家，孟尝君一一满足。",
+      "eg": {
+        "q": "齐人有冯谖者",
+        "from": "冯谖客孟尝君",
+        "at": {
+          "ch": 5,
+          "seg": 0
+        }
+      },
+      "chengyu": [
+        {
+          "text": "长铗归来",
+          "from": "长铗归来乎！食无鱼",
+          "at": {
+            "ch": 5,
+            "seg": 1
+          }
+        },
+        {
+          "text": "弹铗而歌",
+          "from": "复弹其铗，歌曰",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    "story:fengxuan-shiyi": {
+      "name": "焚券市义",
+      "short": "市义",
+      "layer": "story",
+      "kicker": "故事 · 冯谖客孟尝君",
+      "brief": "冯谖往薛收债，矫命以债赐民、焚其债券，回报说替孟尝君买回了义，孟尝君不悦。",
+      "eg": {
+        "q": "后孟尝君出记",
+        "from": "冯谖客孟尝君",
+        "at": {
+          "ch": 5,
+          "seg": 2
+        }
+      },
+      "chengyu": [
+        {
+          "text": "焚券市义",
+          "from": "因烧其券",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 3
+          }
+        }
+      ]
+    },
+    "story:fengxuan-sanku": {
+      "name": "狡兔三窟",
+      "short": "三窟",
+      "layer": "story",
+      "kicker": "故事 · 冯谖客孟尝君",
+      "brief": "孟尝君被罢归薛，民迎于道；冯谖游梁使梁王重聘，齐王遂谢罪请回，又立宗庙于薛，成三窟。",
+      "eg": {
+        "q": "后期年",
+        "from": "冯谖客孟尝君",
+        "at": {
+          "ch": 5,
+          "seg": 5
+        }
+      },
+      "chengyu": [
+        {
+          "text": "狡兔三窟",
+          "from": "狡兔有三窟",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 5
+          }
+        },
+        {
+          "text": "高枕无忧",
+          "from": "未得高枕而卧也",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 5
+          }
+        },
+        {
+          "text": "扶老携幼",
+          "from": "民扶老携幼",
+          "at": {
+            "ch": 5,
+            "seg": 5
+          }
+        }
+      ]
+    },
+    "story:weihou-wenshi": {
+      "name": "赵威后问齐使",
+      "short": "问齐使",
+      "layer": "story",
+      "kicker": "故事 · 赵威后问齐使",
+      "brief": "齐王遣使问候赵威后，威后先问岁与民后问王，又追问齐国贤士孝女何以不用、无用之人何以不杀。",
+      "eg": {
+        "q": "齐王使使者问赵威后",
+        "from": "赵威后问齐使",
+        "at": {
+          "ch": 6,
+          "seg": 0
+        }
+      },
+      "chengyu": [
+        {
+          "text": "舍本逐末",
+          "from": "故有问舍本而问末者耶",
+          "later": true,
+          "at": {
+            "ch": 6,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    "story:chulong-shuo": {
+      "name": "触龙说赵太后",
+      "short": "触龙",
+      "layer": "story",
+      "kicker": "故事 · 触龙说赵太后",
+      "brief": "齐索长安君为质，太后拒谏；触龙从饮食起居谈起，说爱子当计深远，太后乃遣长安君质齐。",
+      "eg": {
+        "q": "赵太后新用事",
+        "from": "触龙说赵太后",
+        "at": {
+          "ch": 7,
+          "seg": 0
+        }
+      }
+    },
+    "story:buidiqin": {
+      "name": "鲁仲连义不帝秦",
+      "short": "不帝秦",
+      "layer": "story",
+      "kicker": "故事 · 鲁仲连义不帝秦",
+      "brief": "秦围邯郸，魏使辛垣衍劝赵尊秦为帝；鲁仲连见辛垣衍，陈帝秦之害，辛垣衍谢而不复言，鲁仲连辞封金而去。",
+      "eg": {
+        "q": "秦围赵之邯郸",
+        "from": "鲁仲连义不帝秦",
+        "at": {
+          "ch": 8,
+          "seg": 0
+        }
+      },
+      "chengyu": [
+        {
+          "text": "义不帝秦",
+          "from": "不敢复言帝秦",
+          "later": true,
+          "at": {
+            "ch": 8,
+            "seg": 4
+          }
+        },
+        {
+          "text": "排难解纷",
+          "from": "为人排患、释难、解纷乱而无所取也",
+          "later": true,
+          "at": {
+            "ch": 8,
+            "seg": 5
+          }
+        }
+      ]
+    },
+    "story:weiwangchaozhou": {
+      "name": "齐威王朝周",
+      "short": "威王朝周",
+      "layer": "story",
+      "kicker": "故事 · 鲁仲连义不帝秦",
+      "brief": "诸侯不朝贫弱的周，齐威王独朝；周烈王崩，齐后往吊，周怒称斩后至之臣，威王怒骂，为天下笑。",
+      "eg": {
+        "q": "昔齐威王尝为仁义矣",
+        "from": "鲁仲连义不帝秦",
+        "at": {
+          "ch": 8,
+          "seg": 2,
+          "k": "昔齐威王尝为仁义矣"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "天崩地坼",
+          "from": "天崩地坼，天子下席",
+          "at": {
+            "ch": 8,
+            "seg": 2
+          }
+        }
+      ]
+    },
+    "story:zhouhaiguihou": {
+      "name": "纣醢鬼侯",
+      "short": "醢鬼侯",
+      "layer": "story",
+      "kicker": "故事 · 鲁仲连义不帝秦",
+      "brief": "鬼侯、鄂侯、文王为纣三公：纣醢鬼侯、脯鄂侯，拘文王于牖里，百日欲置之死。",
+      "eg": {
+        "q": "昔者，鬼侯之鄂侯",
+        "from": "鲁仲连义不帝秦",
+        "at": {
+          "ch": 8,
+          "seg": 3,
+          "k": "昔者，鬼侯之鄂侯"
+        }
+      }
+    },
+    "story:minwangzhilu": {
+      "name": "闵王之鲁",
+      "short": "闵王之鲁",
+      "layer": "story",
+      "kicker": "故事 · 鲁仲连义不帝秦",
+      "brief": "齐闵王将至鲁，夷维子要鲁人以天子礼相待，鲁人闭关不纳；欲入邹吊丧，邹臣宁伏剑而不从。",
+      "eg": {
+        "q": "齐闵王将之鲁",
+        "from": "鲁仲连义不帝秦",
+        "at": {
+          "ch": 8,
+          "seg": 3,
+          "k": "齐闵王将之鲁"
+        }
+      }
+    },
+    "story:fanju-sanwen": {
+      "name": "秦王三问",
+      "short": "三问",
+      "layer": "story",
+      "kicker": "故事 · 范雎说秦王",
+      "brief": "秦王屏退左右跪请赐教，范雎三问不对，随后陈说不畏死辱、只恐王受蒙蔽，秦王请他尽言，二人再拜。",
+      "eg": {
+        "q": "范睢至秦",
+        "from": "范雎说秦王",
+        "at": {
+          "ch": 9,
+          "seg": 0
+        }
+      }
+    },
+    "story:lvshang-wenwang": {
+      "name": "吕尚遇文王",
+      "short": "吕尚",
+      "layer": "story",
+      "kicker": "故事 · 范雎说秦王",
+      "brief": "吕尚本是渭水边钓鱼的渔父，一番深谈即被文王立为太师、载归，文王终得天下。",
+      "eg": {
+        "q": "吕尚之遇文王",
+        "from": "范雎说秦王",
+        "at": {
+          "ch": 9,
+          "seg": 3,
+          "k": "吕尚之遇文王"
+        }
+      }
+    },
+    "story:wuzixu-qishi": {
+      "name": "伍子胥乞食",
+      "short": "伍子胥",
+      "layer": "story",
+      "kicker": "故事 · 范雎说秦王",
+      "brief": "伍子胥藏身橐中出昭关，夜行昼伏，坐行蒲服乞食于吴市，终兴吴国，阖庐称霸。",
+      "eg": {
+        "q": "伍子胥橐载",
+        "from": "范雎说秦王",
+        "at": {
+          "ch": 9,
+          "seg": 3,
+          "k": "伍子胥橐载"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "昼伏夜行",
+          "from": "夜行而昼伏",
+          "later": true,
+          "at": {
+            "ch": 9,
+            "seg": 3
+          }
+        }
+      ]
+    },
+    "story:yuanjiao-jingong": {
+      "name": "远交近攻",
+      "short": "远交近攻",
+      "layer": "story",
+      "kicker": "故事 · 范雎说秦王",
+      "brief": "范雎指秦闭关不出之失，驳越国攻齐，献远交近攻；秦先举兵拔邢丘使魏请附，再谋攻荥阳断韩为三。",
+      "eg": {
+        "q": "范睢曰",
+        "from": "范雎说秦王",
+        "at": {
+          "ch": 9,
+          "seg": 5
+        }
+      },
+      "chengyu": [
+        {
+          "text": "远交近攻",
+          "from": "王不如远交而近攻",
+          "later": true,
+          "at": {
+            "ch": 9,
+            "seg": 7
+          }
+        }
+      ]
+    },
+    "story:qi-fa-chu": {
+      "name": "齐伐楚而肥韩魏",
+      "short": "齐伐楚",
+      "layer": "story",
+      "kicker": "故事 · 范雎说秦王",
+      "brief": "齐伐楚战胜，再辟千里却寸地未得；诸侯见齐疲敝、君臣不亲，举兵伐之，齐主辱军破。",
+      "eg": {
+        "q": "昔者，齐人伐楚",
+        "from": "范雎说秦王",
+        "at": {
+          "ch": 9,
+          "seg": 7,
+          "k": "昔者，齐人伐楚"
+        }
+      }
+    },
+    "story:sigui": {
+      "name": "四贵擅秦",
+      "short": "四贵",
+      "layer": "story",
+      "kicker": "故事 · 范雎说秦王",
+      "brief": "范雎说秦只闻太后、穰侯、泾阳、华阳，不闻有王，引淖齿、李兑为戒；秦王惧，废太后逐穰侯，尊范雎为父。",
+      "eg": {
+        "q": "范睢曰",
+        "from": "范雎说秦王",
+        "at": {
+          "ch": 9,
+          "seg": 11
+        }
+      }
+    },
+    "story:ganluo-zhangtang": {
+      "name": "甘罗激张唐",
+      "short": "激张唐",
+      "layer": "story",
+      "kicker": "故事 · 甘罗说赵",
+      "brief": "张唐怕过赵被捕，不肯赴燕为相；十二岁的甘罗请行，以武安君违应侯之意被绞杀相激，张唐应允动身。",
+      "eg": {
+        "q": "文信侯欲攻赵以广河间",
+        "from": "甘罗说赵",
+        "at": {
+          "ch": 10,
+          "seg": 0
+        }
+      }
+    },
+    "story:ganluo-shuozhao": {
+      "name": "甘罗说赵",
+      "short": "说赵",
+      "layer": "story",
+      "kicker": "故事 · 甘罗说赵",
+      "brief": "甘罗先至赵，说秦燕互不相欺是为攻赵，劝赵王割五城与秦换归燕太子；赵攻燕得上谷三十六县，以什一与秦。",
+      "eg": {
+        "q": "见赵王",
+        "from": "甘罗说赵",
+        "at": {
+          "ch": 10,
+          "seg": 2
+        }
+      }
+    },
+    "story:tangju-burushiming": {
+      "name": "唐雎不辱使命",
+      "short": "唐雎使秦",
+      "layer": "story",
+      "kicker": "故事 · 唐雎不辱使命",
+      "brief": "秦王欲以五百里易安陵，唐雎使秦力拒；秦王以天子之怒相胁，唐雎以布衣之怒挺剑而起，秦王长跪谢罪。",
+      "eg": {
+        "q": "秦王使人谓安陵君曰",
+        "from": "唐雎不辱使命",
+        "at": {
+          "ch": 11,
+          "seg": 0
+        }
+      },
+      "chengyu": [
+        {
+          "text": "伏尸百万",
+          "from": "天子之怒，伏尸百万，流血千里",
+          "at": {
+            "ch": 11,
+            "seg": 0
+          }
+        },
+        {
+          "text": "布衣之怒",
+          "from": "大王尝闻布衣之怒乎",
+          "at": {
+            "ch": 11,
+            "seg": 0
+          }
+        },
+        {
+          "text": "以头抢地",
+          "from": "布衣之怒，亦免冠徒跣，以头抢地尔",
+          "at": {
+            "ch": 11,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    "story:san-cike": {
+      "name": "布衣三士",
+      "short": "三士",
+      "layer": "story",
+      "kicker": "故事 · 唐雎不辱使命",
+      "brief": "专诸刺王僚，彗星袭月；聂政刺韩傀，白虹贯日；要离刺庆忌，仓鹰击于殿上，三人皆布衣之士。",
+      "eg": {
+        "q": "夫专诸之刺王僚也",
+        "from": "唐雎不辱使命",
+        "at": {
+          "ch": 11,
+          "seg": 0,
+          "k": "夫专诸之刺王僚也"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "白虹贯日",
+          "from": "聂政之刺韩傀也，白虹贯日",
+          "at": {
+            "ch": 11,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    "story:tangju-xinlingjun": {
+      "name": "唐雎说信陵君",
+      "short": "说信陵君",
+      "layer": "story",
+      "kicker": "故事 · 唐雎说信陵君",
+      "brief": "信陵君杀晋鄙救邯郸存赵，赵王郊迎；唐雎说人有德于我不可忘，我有德于人不可不忘，信陵君受教。",
+      "eg": {
+        "q": "信陵君杀晋鄙",
+        "from": "唐雎说信陵君",
+        "at": {
+          "ch": 12,
+          "seg": 0
+        }
+      }
+    },
+    "story:zhuangxin": {
+      "name": "庄辛谏襄王",
+      "short": "庄辛",
+      "layer": "story",
+      "kicker": "故事 · 庄辛论幸臣",
+      "brief": "庄辛谏襄王宠四幸臣必危，避居赵国；秦果破郢，襄王召回庄辛，听他设喻后封为阳陵君。",
+      "eg": {
+        "q": "庄辛谓楚襄王曰",
+        "from": "庄辛论幸臣",
+        "at": {
+          "ch": 13,
+          "seg": 0
+        }
+      },
+      "chengyu": [
+        {
+          "text": "亡羊补牢",
+          "from": "亡羊而补牢，未为迟也",
+          "later": true,
+          "at": {
+            "ch": 13,
+            "seg": 1
+          }
+        },
+        {
+          "text": "见兔顾犬",
+          "from": "见兔而顾犬，未为晚也",
+          "later": true,
+          "at": {
+            "ch": 13,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    "story:qingling": {
+      "name": "蜻蛉无患",
+      "short": "蜻蛉",
+      "layer": "story",
+      "kicker": "故事 · 庄辛论幸臣",
+      "brief": "蜻蛉飞翔天地间，啄蚊饮露，自以为无患，不知五尺童子正调胶丝要粘住它。",
+      "eg": {
+        "q": "王独不见夫蜻蛉乎",
+        "from": "庄辛论幸臣",
+        "at": {
+          "ch": 13,
+          "seg": 2,
+          "k": "王独不见夫蜻蛉乎"
+        }
+      }
+    },
+    "story:huangque": {
+      "name": "黄雀无患",
+      "short": "黄雀",
+      "layer": "story",
+      "kicker": "故事 · 庄辛论幸臣",
+      "brief": "黄雀啄粒栖树，自以为无患，不知公子王孙挟弹摄丸，倏忽之间坠于其手。",
+      "eg": {
+        "q": "黄雀因是以",
+        "from": "庄辛论幸臣",
+        "at": {
+          "ch": 13,
+          "seg": 2,
+          "k": "黄雀因是以"
+        }
+      }
+    },
+    "story:huanghu": {
+      "name": "黄鹄高翔",
+      "short": "黄鹄",
+      "layer": "story",
+      "kicker": "故事 · 庄辛论幸臣",
+      "brief": "黄鹄游江海、凌清风高翔，自以为无患，不知射者正治缯缴，终落入鼎鼐。",
+      "eg": {
+        "q": "「夫雀其小者也",
+        "from": "庄辛论幸臣",
+        "at": {
+          "ch": 13,
+          "seg": 3
+        }
+      }
+    },
+    "story:caishenghou": {
+      "name": "蔡圣侯之事",
+      "short": "蔡圣侯",
+      "layer": "story",
+      "kicker": "故事 · 庄辛论幸臣",
+      "brief": "蔡圣侯南游北陵、拥妾驰骋，不以国家为事，不知子发已受宣王之命，以朱丝系他去见。",
+      "eg": {
+        "q": "「夫黄鹄其小者也",
+        "from": "庄辛论幸臣",
+        "at": {
+          "ch": 13,
+          "seg": 4
+        }
+      }
+    },
+    "story:zhaowang": {
+      "name": "燕昭王招贤",
+      "short": "昭王招贤",
+      "layer": "story",
+      "kicker": "故事 · 郭隗说燕昭王",
+      "brief": "燕昭王欲报齐仇，问郭隗；郭隗请王先从自己开始，昭王为隗筑宫，乐毅等士争往，终伐齐入临淄。",
+      "eg": {
+        "q": "燕昭王收破燕后即位",
+        "from": "郭隗说燕昭王",
+        "at": {
+          "ch": 14,
+          "seg": 0
+        }
+      },
+      "chengyu": [
+        {
+          "text": "请自隗始",
+          "from": "今王诚欲致士，先从隗始",
+          "later": true,
+          "at": {
+            "ch": 14,
+            "seg": 2
+          }
+        }
+      ]
+    },
+    "story:maishou": {
+      "name": "五百金买马首",
+      "short": "马首",
+      "layer": "story",
+      "kicker": "故事 · 郭隗说燕昭王",
+      "brief": "古君千金求千里马三年不得，涓人以五百金买回死马之首，不满一年千里马来了三匹。",
+      "eg": {
+        "q": "臣闻古之君人",
+        "from": "郭隗说燕昭王",
+        "at": {
+          "ch": 14,
+          "seg": 2,
+          "k": "臣闻古之君人"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "千金市骨",
+          "from": "买其首五百金",
+          "later": true,
+          "at": {
+            "ch": 14,
+            "seg": 2
+          }
+        }
+      ]
+    },
+    "story:yubang": {
+      "name": "鹬蚌相争",
+      "short": "鹬蚌",
+      "layer": "story",
+      "kicker": "故事 · 鹬蚌相争",
+      "brief": "蚌出晒，鹬啄其肉，蚌合壳夹住鹬嘴，两者各不相让，渔者把它们一并捉了。",
+      "eg": {
+        "q": "蚌方出曝",
+        "from": "鹬蚌相争",
+        "at": {
+          "ch": 15,
+          "seg": 0,
+          "k": "蚌方出曝"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "鹬蚌相争",
+          "from": "两者不肯相舍",
+          "later": true,
+          "at": {
+            "ch": 15,
+            "seg": 0
+          }
+        },
+        {
+          "text": "渔翁得利",
+          "from": "渔者得而并禽之",
+          "later": true,
+          "at": {
+            "ch": 15,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    "story:hujia": {
+      "name": "狐假虎威",
+      "short": "狐虎",
+      "layer": "story",
+      "kicker": "故事 · 狐假虎威",
+      "brief": "虎捉到狐，狐称天帝使它长百兽，让虎随它而行；百兽见了都逃，虎以为它们怕的是狐。",
+      "eg": {
+        "q": "虎求百兽而食之",
+        "from": "狐假虎威",
+        "at": {
+          "ch": 16,
+          "seg": 0,
+          "k": "虎求百兽而食之"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "狐假虎威",
+          "from": "虎不知兽畏己而走也，以为畏狐也",
+          "later": true,
+          "at": {
+            "ch": 16,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    "story:huashe": {
+      "name": "画蛇添足",
+      "short": "蛇足",
+      "layer": "story",
+      "kicker": "故事 · 画蛇添足",
+      "brief": "舍人比赛画蛇，先成者饮酒；一人先画成，又给蛇添足，酒被后成者夺去饮了。",
+      "eg": {
+        "q": "楚有祠者",
+        "from": "画蛇添足",
+        "at": {
+          "ch": 17,
+          "seg": 0,
+          "k": "楚有祠者"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "画蛇添足",
+          "from": "为蛇足者，终亡其酒",
+          "later": true,
+          "at": {
+            "ch": 17,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    "story:juwujian": {
+      "name": "鞫武荐田光",
+      "short": "鞫武",
+      "layer": "story",
+      "kicker": "故事 · 荆轲刺秦王",
+      "brief": "太子丹自秦逃归欲图秦，鞫武劝勿触逆鳞、请遣樊将军入匈奴；太子不忍，鞫武荐田光。",
+      "eg": {
+        "q": "燕太子丹质于秦",
+        "from": "荆轲刺秦王",
+        "at": {
+          "ch": 18,
+          "seg": 0
+        }
+      },
+      "chengyu": [
+        {
+          "text": "委肉虎蹊",
+          "from": "是以委肉当饿虎之蹊",
+          "later": true,
+          "at": {
+            "ch": 18,
+            "seg": 1
+          }
+        },
+        {
+          "text": "旷日弥久",
+          "from": "太傅之计，旷日弥久",
+          "at": {
+            "ch": 18,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    "story:tianguang": {
+      "name": "田光荐轲",
+      "short": "田光",
+      "layer": "story",
+      "kicker": "故事 · 荆轲刺秦王",
+      "brief": "田光以骐骥衰而驽马先之自比，荐荆轲；因太子嘱勿泄，自刭以明不言、激荆轲。",
+      "eg": {
+        "q": "太子跪而逢迎",
+        "from": "荆轲刺秦王",
+        "at": {
+          "ch": 18,
+          "seg": 2
+        }
+      }
+    },
+    "story:tuoming": {
+      "name": "太子托命",
+      "short": "托命",
+      "layer": "story",
+      "kicker": "故事 · 荆轲刺秦王",
+      "brief": "太子向荆轲陈秦并诸侯之势，求勇士劫秦王归地、不成则刺之；荆轲辞而后许，尊为上卿。",
+      "eg": {
+        "q": "轲见太子",
+        "from": "荆轲刺秦王",
+        "at": {
+          "ch": 18,
+          "seg": 4
+        }
+      }
+    },
+    "story:fanyuqi": {
+      "name": "樊於期献首",
+      "short": "樊於期",
+      "layer": "story",
+      "kicker": "故事 · 荆轲刺秦王",
+      "brief": "荆轲请以樊将军首与督亢地图取信，太子不忍；荆轲私见樊於期陈计，樊於期自刎。",
+      "eg": {
+        "q": "久之",
+        "from": "荆轲刺秦王",
+        "at": {
+          "ch": 18,
+          "seg": 5
+        }
+      },
+      "chengyu": [
+        {
+          "text": "切齿拊心",
+          "from": "此臣日夜切齿拊心也",
+          "at": {
+            "ch": 18,
+            "seg": 6
+          }
+        },
+        {
+          "text": "痛入骨髓",
+          "from": "常痛于骨髓",
+          "later": true,
+          "at": {
+            "ch": 18,
+            "seg": 6
+          }
+        }
+      ]
+    },
+    "story:yishui": {
+      "name": "易水送别",
+      "short": "易水",
+      "layer": "story",
+      "kicker": "故事 · 荆轲刺秦王",
+      "brief": "太子备毒匕首、以秦武阳为副，疑荆轲迟留；荆轲怒而发，易水上和筑作歌，就车不顾。",
+      "eg": {
+        "q": "于是",
+        "from": "荆轲刺秦王",
+        "at": {
+          "ch": 18,
+          "seg": 7
+        }
+      },
+      "chengyu": [
+        {
+          "text": "一去不复还",
+          "from": "壮士一去兮不复还",
+          "later": true,
+          "at": {
+            "ch": 18,
+            "seg": 8
+          }
+        }
+      ]
+    },
+    "story:tuqiong": {
+      "name": "图穷匕见",
+      "short": "图穷",
+      "layer": "story",
+      "kicker": "故事 · 荆轲刺秦王",
+      "brief": "荆轲厚遗蒙嘉得见秦王，献图时图穷而匕首见，逐秦王绕柱，断股被八创，倚柱笑骂而死。",
+      "eg": {
+        "q": "既至秦",
+        "from": "荆轲刺秦王",
+        "at": {
+          "ch": 18,
+          "seg": 9
+        }
+      },
+      "chengyu": [
+        {
+          "text": "图穷匕见",
+          "from": "图穷而匕首见",
+          "later": true,
+          "at": {
+            "ch": 18,
+            "seg": 10
+          }
+        }
+      ]
+    },
+    "story:yanwang": {
+      "name": "燕亡筑击",
+      "short": "燕亡",
+      "layer": "story",
+      "kicker": "故事 · 荆轲刺秦王",
+      "brief": "秦怒伐燕拔蓟，燕王杀太子丹欲献秦，五年燕亡；高渐离以筑击秦皇帝，不中而死。",
+      "eg": {
+        "q": "于是",
+        "from": "荆轲刺秦王",
+        "at": {
+          "ch": 18,
+          "seg": 11
+        }
+      }
+    }
+  },
+  "outline": {
+    "kind": "list",
+    "title": "十八篇各是什么路数",
+    "note": "选篇的大致路数，是今人的分法；原书按国别编次",
+    "nodes": [
+      {
+        "title": "苏秦始将连横",
+        "note": "纵横说辞：说秦不用，归家发愤，再出佩相印",
+        "at": {
+          "ch": 1
+        }
+      },
+      {
+        "title": "张仪连横说楚",
+        "note": "纵横说辞：张仪为秦连横，说楚王",
+        "at": {
+          "ch": 2
+        }
+      },
+      {
+        "title": "邹忌讽齐王纳谏",
+        "note": "谏说：从照镜子说起，讽齐王广开言路",
+        "at": {
+          "ch": 3
+        }
+      },
+      {
+        "title": "颜斶说齐王",
+        "note": "气节：王叫斶上前，斶反叫王上前，论士贵",
+        "at": {
+          "ch": 4
+        }
+      },
+      {
+        "title": "冯谖客孟尝君",
+        "note": "养士：冯谖为孟尝君营三窟",
+        "at": {
+          "ch": 5
+        }
+      },
+      {
+        "title": "赵威后问齐使",
+        "note": "问对：不先问王，先问岁与民",
+        "at": {
+          "ch": 6
+        }
+      },
+      {
+        "title": "触龙说赵太后",
+        "note": "谏说：不谈国事，先从腿脚说起",
+        "at": {
+          "ch": 7
+        }
+      },
+      {
+        "title": "鲁仲连义不帝秦",
+        "note": "气节：邯郸被围，不肯尊秦为帝",
+        "at": {
+          "ch": 8
+        }
+      },
+      {
+        "title": "范雎说秦王",
+        "note": "纵横说辞：秦王跽而请，范雎进说",
+        "at": {
+          "ch": 9
+        }
+      },
+      {
+        "title": "甘罗说赵",
+        "note": "说辞：甘罗出使赵国，说赵王",
+        "at": {
+          "ch": 10
+        }
+      },
+      {
+        "title": "唐雎不辱使命",
+        "note": "气节：天子之怒对布衣之怒",
+        "at": {
+          "ch": 11
+        }
+      },
+      {
+        "title": "唐雎说信陵君",
+        "note": "谏说：唐雎劝信陵君",
+        "at": {
+          "ch": 12
+        }
+      },
+      {
+        "title": "庄辛论幸臣",
+        "note": "谏说：秦破郢都，庄辛说亡羊补牢",
+        "at": {
+          "ch": 13
+        }
+      },
+      {
+        "title": "郭隗说燕昭王",
+        "note": "求贤：五百金买死马之头",
+        "at": {
+          "ch": 14
+        }
+      },
+      {
+        "title": "鹬蚌相争",
+        "note": "寓言：苏代劝赵王别伐燕",
+        "at": {
+          "ch": 15
+        }
+      },
+      {
+        "title": "狐假虎威",
+        "note": "寓言：江一对楚宣王论昭奚恤",
+        "at": {
+          "ch": 16
+        }
+      },
+      {
+        "title": "画蛇添足",
+        "note": "寓言：陈轸劝昭阳见好就收",
+        "at": {
+          "ch": 17
+        }
+      },
+      {
+        "title": "荆轲刺秦王",
+        "note": "气节：易水送别，图穷匕见",
+        "at": {
+          "ch": 18
+        }
+      }
+    ]
+  },
+  "indexes": [
+    {
+      "key": "era",
+      "title": "按年代",
+      "note": "只据篇中人物在位推定；存疑的放宽区间",
+      "items": [
+        {
+          "title": "邹忌讽齐王纳谏",
+          "at": {
+            "ch": 3
+          },
+          "note": "齐威王时(约前 4 世纪中叶)"
+        },
+        {
+          "title": "狐假虎威",
+          "at": {
+            "ch": 16
+          },
+          "note": "楚宣王时(约前 369—前 340)"
+        },
+        {
+          "title": "颜斶说齐王",
+          "at": {
+            "ch": 4
+          },
+          "note": "齐宣王时(约前 4 世纪后期)"
+        },
+        {
+          "title": "苏秦始将连横",
+          "at": {
+            "ch": 1
+          },
+          "note": "战国中期 · 篇系秦惠王时"
+        },
+        {
+          "title": "画蛇添足",
+          "at": {
+            "ch": 17
+          },
+          "note": "楚怀王初年(约前 320 年代)"
+        },
+        {
+          "title": "冯谖客孟尝君",
+          "at": {
+            "ch": 5
+          },
+          "note": "战国中后期 · 孟尝君时"
+        },
+        {
+          "title": "张仪连横说楚",
+          "at": {
+            "ch": 2
+          },
+          "note": "战国中期 · 篇系张仪说楚王"
+        },
+        {
+          "title": "郭隗说燕昭王",
+          "at": {
+            "ch": 14
+          },
+          "note": "燕昭王即位至伐齐(约前 311—前 284)"
+        },
+        {
+          "title": "鹬蚌相争",
+          "at": {
+            "ch": 15
+          },
+          "note": "赵惠文王时(约前 3 世纪初)"
+        },
+        {
+          "title": "庄辛论幸臣",
+          "at": {
+            "ch": 13
+          },
+          "note": "约前 278 年前后(秦拔鄢郢)"
+        },
+        {
+          "title": "范雎说秦王",
+          "at": {
+            "ch": 9
+          },
+          "note": "秦昭王中期(约前 270 年前后)"
+        },
+        {
+          "title": "赵威后问齐使",
+          "at": {
+            "ch": 6
+          },
+          "note": "赵孝成王初年(约前 265 年前后)"
+        },
+        {
+          "title": "触龙说赵太后",
+          "at": {
+            "ch": 7
+          },
+          "note": "约前 265 年(赵太后新用事)"
+        },
+        {
+          "title": "鲁仲连义不帝秦",
+          "at": {
+            "ch": 8
+          },
+          "note": "约前 258 年前后(邯郸之围)"
+        },
+        {
+          "title": "唐雎说信陵君",
+          "at": {
+            "ch": 12
+          },
+          "note": "约前 257 年(救邯郸之后)"
+        },
+        {
+          "title": "甘罗说赵",
+          "at": {
+            "ch": 10
+          },
+          "note": "秦王政初年(约前 240 年代)"
+        },
+        {
+          "title": "荆轲刺秦王",
+          "at": {
+            "ch": 18
+          },
+          "note": "秦灭六国之际(约前 232—前 221)"
+        },
+        {
+          "title": "唐雎不辱使命",
+          "at": {
+            "ch": 11
+          },
+          "note": "约前 225 年后(秦灭韩魏之后)"
+        }
+      ]
+    },
+    {
+      "key": "fables",
+      "title": "故事与譬喻",
+      "note": "48 则，按篇次排",
+      "items": [
+        {
+          "title": "说秦不行",
+          "at": {
+            "ch": 1,
+            "seg": 0
+          },
+          "card": "story:shuoqin",
+          "tags": [
+            "motif:hezong"
+          ]
+        },
+        {
+          "title": "引锥刺股",
+          "at": {
+            "ch": 1,
+            "seg": 3
+          },
+          "card": "story:cigu"
+        },
+        {
+          "title": "说赵相赵",
+          "at": {
+            "ch": 1,
+            "seg": 4
+          },
+          "card": "story:xiangzhao",
+          "tags": [
+            "motif:hezong"
+          ]
+        },
+        {
+          "title": "前倨后卑",
+          "at": {
+            "ch": 1,
+            "seg": 6
+          },
+          "card": "story:qianju"
+        },
+        {
+          "title": "驱羊攻虎",
+          "at": {
+            "ch": 2,
+            "seg": 0
+          },
+          "card": "story:quyang",
+          "tags": [
+            "motif:biyu",
+            "motif:hezong"
+          ]
+        },
+        {
+          "title": "两虎相搏",
+          "at": {
+            "ch": 2,
+            "seg": 4
+          },
+          "card": "story:lianghu",
+          "tags": [
+            "motif:hezong"
+          ]
+        },
+        {
+          "title": "苏秦车裂",
+          "at": {
+            "ch": 2,
+            "seg": 6
+          },
+          "card": "story:lieqin",
+          "tags": [
+            "motif:hezong"
+          ]
+        },
+        {
+          "title": "窥镜比美",
+          "at": {
+            "ch": 3,
+            "seg": 0
+          },
+          "card": "story:kuijing",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "讽王纳谏",
+          "at": {
+            "ch": 3,
+            "seg": 2
+          },
+          "card": "story:nayjian",
+          "tags": [
+            "motif:jianfeng"
+          ]
+        },
+        {
+          "title": "颜斶争士贵",
+          "at": {
+            "ch": 4,
+            "seg": 0
+          },
+          "card": "story:yanchu-shigui",
+          "tags": [
+            "motif:shijun",
+            "motif:qijie"
+          ]
+        },
+        {
+          "title": "秦令护柳下季垄",
+          "at": {
+            "ch": 4,
+            "seg": 0
+          },
+          "card": "story:qinling-liuxiaji",
+          "tags": [
+            "motif:biyu",
+            "motif:shijun"
+          ]
+        },
+        {
+          "title": "弹铗而歌",
+          "at": {
+            "ch": 5,
+            "seg": 0
+          },
+          "card": "story:fengxuan-tanjia",
+          "tags": [
+            "motif:qiuxian",
+            "motif:shijun"
+          ]
+        },
+        {
+          "title": "焚券市义",
+          "at": {
+            "ch": 5,
+            "seg": 2
+          },
+          "card": "story:fengxuan-shiyi",
+          "tags": [
+            "motif:qiuxian"
+          ]
+        },
+        {
+          "title": "狡兔三窟",
+          "at": {
+            "ch": 5,
+            "seg": 5
+          },
+          "card": "story:fengxuan-sanku",
+          "tags": [
+            "motif:qiuxian",
+            "motif:shijun"
+          ]
+        },
+        {
+          "title": "赵威后问齐使",
+          "at": {
+            "ch": 6,
+            "seg": 0
+          },
+          "card": "story:weihou-wenshi",
+          "tags": [
+            "motif:qiuxian"
+          ]
+        },
+        {
+          "title": "触龙说赵太后",
+          "at": {
+            "ch": 7,
+            "seg": 0
+          },
+          "card": "story:chulong-shuo",
+          "tags": [
+            "motif:jianfeng"
+          ]
+        },
+        {
+          "title": "鲁仲连义不帝秦",
+          "at": {
+            "ch": 8,
+            "seg": 0
+          },
+          "card": "story:buidiqin",
+          "tags": [
+            "motif:qijie"
+          ]
+        },
+        {
+          "title": "齐威王朝周",
+          "at": {
+            "ch": 8,
+            "seg": 2
+          },
+          "card": "story:weiwangchaozhou",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "纣醢鬼侯",
+          "at": {
+            "ch": 8,
+            "seg": 3
+          },
+          "card": "story:zhouhaiguihou",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "闵王之鲁",
+          "at": {
+            "ch": 8,
+            "seg": 3
+          },
+          "card": "story:minwangzhilu",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "秦王三问",
+          "at": {
+            "ch": 9,
+            "seg": 0
+          },
+          "card": "story:fanju-sanwen",
+          "tags": [
+            "motif:shijun"
+          ]
+        },
+        {
+          "title": "吕尚遇文王",
+          "at": {
+            "ch": 9,
+            "seg": 3
+          },
+          "card": "story:lvshang-wenwang",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "伍子胥乞食",
+          "at": {
+            "ch": 9,
+            "seg": 3
+          },
+          "card": "story:wuzixu-qishi",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "远交近攻",
+          "at": {
+            "ch": 9,
+            "seg": 5
+          },
+          "card": "story:yuanjiao-jingong",
+          "tags": [
+            "motif:hezong"
+          ]
+        },
+        {
+          "title": "齐伐楚而肥韩魏",
+          "at": {
+            "ch": 9,
+            "seg": 7
+          },
+          "card": "story:qi-fa-chu",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "四贵擅秦",
+          "at": {
+            "ch": 9,
+            "seg": 11
+          },
+          "card": "story:sigui",
+          "tags": [
+            "motif:jianfeng"
+          ]
+        },
+        {
+          "title": "甘罗激张唐",
+          "at": {
+            "ch": 10,
+            "seg": 0
+          },
+          "card": "story:ganluo-zhangtang"
+        },
+        {
+          "title": "甘罗说赵",
+          "at": {
+            "ch": 10,
+            "seg": 2
+          },
+          "card": "story:ganluo-shuozhao",
+          "tags": [
+            "motif:hezong"
+          ]
+        },
+        {
+          "title": "唐雎不辱使命",
+          "at": {
+            "ch": 11,
+            "seg": 0
+          },
+          "card": "story:tangju-burushiming",
+          "tags": [
+            "motif:qijie"
+          ]
+        },
+        {
+          "title": "布衣三士",
+          "at": {
+            "ch": 11,
+            "seg": 0
+          },
+          "card": "story:san-cike",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "唐雎说信陵君",
+          "at": {
+            "ch": 12,
+            "seg": 0
+          },
+          "card": "story:tangju-xinlingjun",
+          "tags": [
+            "motif:jianfeng"
+          ]
+        },
+        {
+          "title": "庄辛谏襄王",
+          "at": {
+            "ch": 13,
+            "seg": 0
+          },
+          "card": "story:zhuangxin",
+          "tags": [
+            "motif:jianfeng"
+          ]
+        },
+        {
+          "title": "蜻蛉无患",
+          "at": {
+            "ch": 13,
+            "seg": 2
+          },
+          "card": "story:qingling",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "黄雀无患",
+          "at": {
+            "ch": 13,
+            "seg": 2
+          },
+          "card": "story:huangque",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "黄鹄高翔",
+          "at": {
+            "ch": 13,
+            "seg": 3
+          },
+          "card": "story:huanghu",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "蔡圣侯之事",
+          "at": {
+            "ch": 13,
+            "seg": 4
+          },
+          "card": "story:caishenghou",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "燕昭王招贤",
+          "at": {
+            "ch": 14,
+            "seg": 0
+          },
+          "card": "story:zhaowang",
+          "tags": [
+            "motif:qiuxian"
+          ]
+        },
+        {
+          "title": "五百金买马首",
+          "at": {
+            "ch": 14,
+            "seg": 2
+          },
+          "card": "story:maishou",
+          "tags": [
+            "motif:qiuxian",
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "鹬蚌相争",
+          "at": {
+            "ch": 15,
+            "seg": 0
+          },
+          "card": "story:yubang",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "狐假虎威",
+          "at": {
+            "ch": 16,
+            "seg": 0
+          },
+          "card": "story:hujia",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "画蛇添足",
+          "at": {
+            "ch": 17,
+            "seg": 0
+          },
+          "card": "story:huashe",
+          "tags": [
+            "motif:biyu"
+          ]
+        },
+        {
+          "title": "鞫武荐田光",
+          "at": {
+            "ch": 18,
+            "seg": 0
+          },
+          "card": "story:juwujian",
+          "tags": [
+            "motif:qiuxian"
+          ]
+        },
+        {
+          "title": "田光荐轲",
+          "at": {
+            "ch": 18,
+            "seg": 2
+          },
+          "card": "story:tianguang",
+          "tags": [
+            "motif:qiuxian",
+            "motif:qijie"
+          ]
+        },
+        {
+          "title": "太子托命",
+          "at": {
+            "ch": 18,
+            "seg": 4
+          },
+          "card": "story:tuoming",
+          "tags": [
+            "motif:qiuxian"
+          ]
+        },
+        {
+          "title": "樊於期献首",
+          "at": {
+            "ch": 18,
+            "seg": 5
+          },
+          "card": "story:fanyuqi",
+          "tags": [
+            "motif:qijie"
+          ]
+        },
+        {
+          "title": "易水送别",
+          "at": {
+            "ch": 18,
+            "seg": 7
+          },
+          "card": "story:yishui",
+          "tags": [
+            "motif:qijie"
+          ]
+        },
+        {
+          "title": "图穷匕见",
+          "at": {
+            "ch": 18,
+            "seg": 9
+          },
+          "card": "story:tuqiong",
+          "tags": [
+            "motif:qijie"
+          ]
+        },
+        {
+          "title": "燕亡筑击",
+          "at": {
+            "ch": 18,
+            "seg": 11
+          },
+          "card": "story:yanwang",
+          "tags": [
+            "motif:qijie"
+          ]
+        }
+      ]
+    }
+  ],
+  "xrefs": [
+    {
+      "from": {
+        "ch": 8,
+        "seg": 5,
+        "k": "夺晋鄙军"
+      },
+      "to": {
+        "ch": 12,
+        "seg": 0,
+        "k": "杀晋鄙"
+      },
+      "kind": "echo",
+      "note": "同一件事：信陵君夺晋鄙军救赵"
+    },
+    {
+      "from": {
+        "ch": 14,
+        "seg": 3,
+        "k": "闵王出走于外"
+      },
+      "to": {
+        "ch": 8,
+        "seg": 3,
+        "k": "齐闵王将之鲁"
+      },
+      "kind": "echo",
+      "note": "燕伐齐、闵王出走，两篇各写一面"
+    }
+  ],
+  "sets": {
+    "person:suqin": {
+      "kind": "person",
+      "name": "苏秦",
+      "card": "p-suqin",
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 0,
+            "k": "苏秦始将连横说秦惠王曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 2,
+            "k": "苏秦曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 3,
+            "k": "苏秦喟叹曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 6,
+            "k": "苏秦曰"
+          },
+          "note": "问"
+        }
+      ]
+    },
+    "person:zouji": {
+      "kind": "person",
+      "name": "邹忌",
+      "items": [
+        {
+          "at": {
+            "ch": 3,
+            "seg": 0,
+            "k": "谓其妻曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 1,
+            "k": "寝而思之曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 2,
+            "k": "入朝见威王曰"
+          },
+          "note": "问"
+        }
+      ]
+    },
+    "person:yanchu": {
+      "kind": "person",
+      "name": "颜斶",
+      "aliases": [
+        "斶"
+      ],
+      "card": "p-yanchu",
+      "items": [
+        {
+          "at": {
+            "ch": 4,
+            "seg": 0,
+            "k": "斶亦曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 2,
+            "k": "斶对曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 4,
+            "k": "颜斶辞去曰"
+          },
+          "note": "言"
+        }
+      ]
+    },
+    "person:mengchangjun": {
+      "kind": "person",
+      "name": "孟尝君",
+      "items": [
+        {
+          "at": {
+            "ch": 5,
+            "seg": 0,
+            "k": "孟尝君曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 1,
+            "k": "孟尝君曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 2,
+            "k": "问门下诸客"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 4,
+            "k": "衣冠而见之，曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 5,
+            "k": "孟尝君顾谓冯谖"
+          },
+          "note": "答"
+        }
+      ]
+    },
+    "person:fengxuan": {
+      "kind": "person",
+      "name": "冯谖",
+      "items": [
+        {
+          "at": {
+            "ch": 5,
+            "seg": 1,
+            "k": "歌曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 2,
+            "k": "冯谖署曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 4,
+            "k": "曰：「收毕矣"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 5,
+            "k": "冯谖曰"
+          },
+          "note": "答"
+        }
+      ]
+    },
+    "person:zhaotaihou": {
+      "kind": "person",
+      "name": "赵太后",
+      "items": [
+        {
+          "at": {
+            "ch": 7,
+            "seg": 0,
+            "k": "太后明谓左右"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 1,
+            "k": "太后曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 2,
+            "k": "太后曰"
+          },
+          "note": "答"
+        }
+      ]
+    },
+    "person:xinyuanyan": {
+      "kind": "person",
+      "name": "辛垣衍",
+      "aliases": [
+        "新垣衍"
+      ],
+      "items": [
+        {
+          "at": {
+            "ch": 8,
+            "seg": 0,
+            "k": "谓赵王曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 1,
+            "k": "辛垣衍曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 2,
+            "k": "辛垣衍曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 4,
+            "k": "再拜谢曰"
+          },
+          "note": "言"
+        }
+      ]
+    },
+    "person:luzhonglian": {
+      "kind": "person",
+      "name": "鲁仲连",
+      "aliases": [
+        "鲁连"
+      ],
+      "card": "p-luzhonglian",
+      "items": [
+        {
+          "at": {
+            "ch": 8,
+            "seg": 1,
+            "k": "乃见平原君曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 2,
+            "k": "鲁连曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 3,
+            "k": "鲁仲连曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 5,
+            "k": "鲁连笑曰"
+          },
+          "note": "言"
+        }
+      ]
+    },
+    "person:fanju": {
+      "kind": "person",
+      "name": "范雎",
+      "aliases": [
+        "范睢"
+      ],
+      "card": "p-fanju",
+      "items": [
+        {
+          "at": {
+            "ch": 9,
+            "seg": 1,
+            "k": "范睢曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 3,
+            "k": "范睢谢曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 5,
+            "k": "范睢曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 7,
+            "k": "睢曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 8,
+            "k": "范睢曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 9,
+            "k": "曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 10,
+            "k": "范睢曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 11,
+            "k": "范睢曰"
+          },
+          "note": "问"
+        }
+      ]
+    },
+    "person:ganluo": {
+      "kind": "person",
+      "name": "甘罗",
+      "items": [
+        {
+          "at": {
+            "ch": 10,
+            "seg": 0,
+            "k": "甘罗曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 10,
+            "seg": 1,
+            "k": "甘罗见张唐曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 10,
+            "seg": 2,
+            "k": "谓赵王曰"
+          },
+          "note": "问"
+        }
+      ]
+    },
+    "person:taizidan": {
+      "kind": "person",
+      "name": "燕太子丹",
+      "items": [
+        {
+          "at": {
+            "ch": 18,
+            "seg": 0,
+            "k": "谓其太傅鞫武曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 1,
+            "k": "太子丹曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 2,
+            "k": "太子避席而请曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 4,
+            "k": "有顷而后言曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 5,
+            "k": "乃请荆卿曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 7,
+            "k": "乃复请之曰"
+          },
+          "note": "问"
+        }
+      ]
+    },
+    "person:tianguang": {
+      "kind": "person",
+      "name": "田光",
+      "items": [
+        {
+          "at": {
+            "ch": 18,
+            "seg": 1,
+            "k": "田光曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 2,
+            "k": "田光曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 3,
+            "k": "偻行见荆轲，曰"
+          },
+          "note": "问"
+        }
+      ]
+    },
+    "person:jingke": {
+      "kind": "person",
+      "name": "荆轲",
+      "items": [
+        {
+          "at": {
+            "ch": 18,
+            "seg": 3,
+            "k": "荆轲曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 4,
+            "k": "荆轲曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 5,
+            "k": "荆卿曰：「微太子言"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 6,
+            "k": "私见樊於期曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 7,
+            "k": "叱太子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 8,
+            "k": "又前而为歌曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 10,
+            "k": "前为谢曰"
+          },
+          "note": "问"
+        }
+      ]
+    },
+    "motif:hezong": {
+      "kind": "motif",
+      "name": "合纵连横",
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 0
+          },
+          "story": "story:shuoqin",
+          "note": "说秦不行"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 4
+          },
+          "story": "story:xiangzhao",
+          "note": "说赵相赵"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 0
+          },
+          "story": "story:quyang",
+          "note": "驱羊攻虎"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 4
+          },
+          "story": "story:lianghu",
+          "note": "两虎相搏"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 6
+          },
+          "story": "story:lieqin",
+          "note": "苏秦车裂"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 5
+          },
+          "story": "story:yuanjiao-jingong",
+          "note": "远交近攻"
+        },
+        {
+          "at": {
+            "ch": 10,
+            "seg": 2
+          },
+          "story": "story:ganluo-shuozhao",
+          "note": "甘罗说赵"
+        }
+      ]
+    },
+    "motif:shijun": {
+      "kind": "motif",
+      "name": "士与君",
+      "items": [
+        {
+          "at": {
+            "ch": 4,
+            "seg": 0
+          },
+          "story": "story:yanchu-shigui",
+          "note": "颜斶争士贵"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 0
+          },
+          "story": "story:qinling-liuxiaji",
+          "note": "秦令护柳下季垄"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 0
+          },
+          "story": "story:fengxuan-tanjia",
+          "note": "弹铗而歌"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 5
+          },
+          "story": "story:fengxuan-sanku",
+          "note": "狡兔三窟"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 0
+          },
+          "story": "story:fanju-sanwen",
+          "note": "秦王三问"
+        }
+      ]
+    },
+    "motif:jianfeng": {
+      "kind": "motif",
+      "name": "谏与讽",
+      "items": [
+        {
+          "at": {
+            "ch": 3,
+            "seg": 2
+          },
+          "story": "story:nayjian",
+          "note": "讽王纳谏"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 0
+          },
+          "story": "story:chulong-shuo",
+          "note": "触龙说赵太后"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 11
+          },
+          "story": "story:sigui",
+          "note": "四贵擅秦"
+        },
+        {
+          "at": {
+            "ch": 12,
+            "seg": 0
+          },
+          "story": "story:tangju-xinlingjun",
+          "note": "唐雎说信陵君"
+        },
+        {
+          "at": {
+            "ch": 13,
+            "seg": 0
+          },
+          "story": "story:zhuangxin",
+          "note": "庄辛谏襄王"
+        }
+      ]
+    },
+    "motif:biyu": {
+      "kind": "motif",
+      "name": "以譬为说",
+      "items": [
+        {
+          "at": {
+            "ch": 2,
+            "seg": 0
+          },
+          "story": "story:quyang",
+          "note": "驱羊攻虎"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 0
+          },
+          "story": "story:kuijing",
+          "note": "窥镜比美"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 0
+          },
+          "story": "story:qinling-liuxiaji",
+          "note": "秦令护柳下季垄"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 2
+          },
+          "story": "story:weiwangchaozhou",
+          "note": "齐威王朝周"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 3
+          },
+          "story": "story:zhouhaiguihou",
+          "note": "纣醢鬼侯"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 3
+          },
+          "story": "story:minwangzhilu",
+          "note": "闵王之鲁"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 3
+          },
+          "story": "story:lvshang-wenwang",
+          "note": "吕尚遇文王"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 3
+          },
+          "story": "story:wuzixu-qishi",
+          "note": "伍子胥乞食"
+        },
+        {
+          "at": {
+            "ch": 9,
+            "seg": 7
+          },
+          "story": "story:qi-fa-chu",
+          "note": "齐伐楚而肥韩魏"
+        },
+        {
+          "at": {
+            "ch": 11,
+            "seg": 0
+          },
+          "story": "story:san-cike",
+          "note": "布衣三士"
+        },
+        {
+          "at": {
+            "ch": 13,
+            "seg": 2
+          },
+          "story": "story:qingling",
+          "note": "蜻蛉无患"
+        },
+        {
+          "at": {
+            "ch": 13,
+            "seg": 2
+          },
+          "story": "story:huangque",
+          "note": "黄雀无患"
+        },
+        {
+          "at": {
+            "ch": 13,
+            "seg": 3
+          },
+          "story": "story:huanghu",
+          "note": "黄鹄高翔"
+        },
+        {
+          "at": {
+            "ch": 13,
+            "seg": 4
+          },
+          "story": "story:caishenghou",
+          "note": "蔡圣侯之事"
+        },
+        {
+          "at": {
+            "ch": 14,
+            "seg": 2
+          },
+          "story": "story:maishou",
+          "note": "五百金买马首"
+        },
+        {
+          "at": {
+            "ch": 15,
+            "seg": 0
+          },
+          "story": "story:yubang",
+          "note": "鹬蚌相争"
+        },
+        {
+          "at": {
+            "ch": 16,
+            "seg": 0
+          },
+          "story": "story:hujia",
+          "note": "狐假虎威"
+        },
+        {
+          "at": {
+            "ch": 17,
+            "seg": 0
+          },
+          "story": "story:huashe",
+          "note": "画蛇添足"
+        }
+      ]
+    },
+    "motif:qijie": {
+      "kind": "motif",
+      "name": "守节不屈",
+      "items": [
+        {
+          "at": {
+            "ch": 4,
+            "seg": 0
+          },
+          "story": "story:yanchu-shigui",
+          "note": "颜斶争士贵"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 0
+          },
+          "story": "story:buidiqin",
+          "note": "鲁仲连义不帝秦"
+        },
+        {
+          "at": {
+            "ch": 11,
+            "seg": 0
+          },
+          "story": "story:tangju-burushiming",
+          "note": "唐雎不辱使命"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 2
+          },
+          "story": "story:tianguang",
+          "note": "田光荐轲"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 5
+          },
+          "story": "story:fanyuqi",
+          "note": "樊於期献首"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 7
+          },
+          "story": "story:yishui",
+          "note": "易水送别"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 9
+          },
+          "story": "story:tuqiong",
+          "note": "图穷匕见"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 11
+          },
+          "story": "story:yanwang",
+          "note": "燕亡筑击"
+        }
+      ]
+    },
+    "motif:qiuxian": {
+      "kind": "motif",
+      "name": "养士求贤",
+      "items": [
+        {
+          "at": {
+            "ch": 5,
+            "seg": 0
+          },
+          "story": "story:fengxuan-tanjia",
+          "note": "弹铗而歌"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 2
+          },
+          "story": "story:fengxuan-shiyi",
+          "note": "焚券市义"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 5
+          },
+          "story": "story:fengxuan-sanku",
+          "note": "狡兔三窟"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 0
+          },
+          "story": "story:weihou-wenshi",
+          "note": "赵威后问齐使"
+        },
+        {
+          "at": {
+            "ch": 14,
+            "seg": 0
+          },
+          "story": "story:zhaowang",
+          "note": "燕昭王招贤"
+        },
+        {
+          "at": {
+            "ch": 14,
+            "seg": 2
+          },
+          "story": "story:maishou",
+          "note": "五百金买马首"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 0
+          },
+          "story": "story:juwujian",
+          "note": "鞫武荐田光"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 2
+          },
+          "story": "story:tianguang",
+          "note": "田光荐轲"
+        },
+        {
+          "at": {
+            "ch": 18,
+            "seg": 4
+          },
+          "story": "story:tuoming",
+          "note": "太子托命"
+        }
+      ]
+    }
+  },
+  "speakers": {
+    "suqin": {
+      "name": "苏秦",
+      "set": "person:suqin",
+      "card": "p-suqin"
+    },
+    "qinhuiwang": {
+      "name": "秦惠王"
+    },
+    "sao": {
+      "name": "苏秦之嫂",
+      "kind": "role"
+    },
+    "zhangyi": {
+      "name": "张仪",
+      "card": "p-zhangyi"
+    },
+    "chuwang": {
+      "name": "楚王"
+    },
+    "zouji": {
+      "name": "邹忌",
+      "set": "person:zouji"
+    },
+    "zoujiqi": {
+      "name": "邹忌之妻",
+      "kind": "role"
+    },
+    "zoujiqie": {
+      "name": "邹忌之妾",
+      "kind": "role"
+    },
+    "zoujike": {
+      "name": "邹忌之客",
+      "kind": "role"
+    },
+    "qiweiwang": {
+      "name": "齐威王"
+    },
+    "qixuanwang": {
+      "name": "齐宣王",
+      "short": "宣王"
+    },
+    "yanchu": {
+      "name": "颜斶",
+      "set": "person:yanchu",
+      "card": "p-yanchu"
+    },
+    "zuoyou": {
+      "name": "左右",
+      "kind": "role"
+    },
+    "yizhuan": {
+      "name": "易传",
+      "kind": "book"
+    },
+    "laozi": {
+      "name": "老子",
+      "kind": "book"
+    },
+    "mengchangjun": {
+      "name": "孟尝君",
+      "set": "person:mengchangjun"
+    },
+    "fengxuan": {
+      "name": "冯谖",
+      "set": "person:fengxuan"
+    },
+    "qiwang": {
+      "name": "齐王"
+    },
+    "zhaoweihou": {
+      "name": "赵威后",
+      "short": "威后"
+    },
+    "qishizhe": {
+      "name": "齐使者",
+      "kind": "role"
+    },
+    "qiguo": {
+      "name": "齐国",
+      "kind": "role"
+    },
+    "zhaotaihou": {
+      "name": "赵太后",
+      "short": "太后",
+      "set": "person:zhaotaihou"
+    },
+    "chulong": {
+      "name": "触龙",
+      "short": "左师公"
+    },
+    "ziyi": {
+      "name": "子义"
+    },
+    "xinyuanyan": {
+      "name": "辛垣衍",
+      "set": "person:xinyuanyan"
+    },
+    "luzhonglian": {
+      "name": "鲁仲连",
+      "short": "鲁连",
+      "set": "person:luzhonglian",
+      "card": "p-luzhonglian"
+    },
+    "pingyuanjun": {
+      "name": "平原君"
+    },
+    "zhoushi": {
+      "name": "周室",
+      "kind": "role"
+    },
+    "yiweizi": {
+      "name": "夷维子"
+    },
+    "luren": {
+      "name": "鲁人",
+      "kind": "role"
+    },
+    "zouchen": {
+      "name": "邹之群臣",
+      "kind": "role"
+    },
+    "qinzhaowang": {
+      "name": "秦昭王"
+    },
+    "fanju": {
+      "name": "范雎",
+      "set": "person:fanju",
+      "card": "p-fanju"
+    },
+    "shi": {
+      "name": "诗",
+      "kind": "book"
+    },
+    "zhangtang": {
+      "name": "张唐"
+    },
+    "ganluo": {
+      "name": "甘罗",
+      "set": "person:ganluo"
+    },
+    "wenxinhou": {
+      "name": "文信侯"
+    },
+    "zhaowang": {
+      "name": "赵王"
+    },
+    "qinwang": {
+      "name": "秦王政",
+      "short": "秦王"
+    },
+    "anlingjun": {
+      "name": "安陵君"
+    },
+    "tangju": {
+      "name": "唐雎",
+      "short": "唐且",
+      "card": "p-tangju"
+    },
+    "tangjuxl": {
+      "name": "唐雎",
+      "short": "唐且",
+      "card": "p-tangjuxl"
+    },
+    "xinlingjun": {
+      "name": "信陵君"
+    },
+    "zhuangxin": {
+      "name": "庄辛"
+    },
+    "xiangwang": {
+      "name": "楚襄王",
+      "short": "襄王"
+    },
+    "biyuyu": {
+      "name": "鄙语",
+      "kind": "role"
+    },
+    "yanzhaowang": {
+      "name": "燕昭王"
+    },
+    "guowei": {
+      "name": "郭隗"
+    },
+    "juanren": {
+      "name": "涓人",
+      "kind": "role"
+    },
+    "gujun": {
+      "name": "古之君",
+      "kind": "role"
+    },
+    "sudai": {
+      "name": "苏代"
+    },
+    "yu": {
+      "name": "鹬",
+      "kind": "role"
+    },
+    "bang": {
+      "name": "蚌",
+      "kind": "role"
+    },
+    "zhaohuiwang": {
+      "name": "赵惠王"
+    },
+    "jingxuanwang": {
+      "name": "荆宣王"
+    },
+    "jiangyi": {
+      "name": "江一"
+    },
+    "hu": {
+      "name": "狐",
+      "kind": "role"
+    },
+    "chenzhen": {
+      "name": "陈轸"
+    },
+    "zhaoyang": {
+      "name": "昭阳"
+    },
+    "sheren": {
+      "name": "舍人",
+      "kind": "role"
+    },
+    "taizidan": {
+      "name": "燕太子丹",
+      "short": "太子",
+      "set": "person:taizidan"
+    },
+    "juwu": {
+      "name": "鞫武"
+    },
+    "tianguang": {
+      "name": "田光",
+      "set": "person:tianguang"
+    },
+    "jingke": {
+      "name": "荆轲",
+      "set": "person:jingke"
+    },
+    "fanyuqi": {
+      "name": "樊於期"
+    },
+    "mengjia": {
+      "name": "蒙嘉"
+    }
+  },
+  "recite": [
+    {
+      "title": "名句",
+      "items": [
+        {
+          "ch": 1,
+          "seg": 3,
+          "k": "读书欲睡，引锥自刺其股，血流至足"
+        },
+        {
+          "ch": 1,
+          "seg": 5,
+          "k": "夫贤人在而天下服，一人用而天下从"
+        },
+        {
+          "ch": 1,
+          "seg": 6,
+          "k": "贫穷则父母不子，富贵则亲戚畏惧"
+        },
+        {
+          "ch": 2,
+          "seg": 0,
+          "k": "且夫为从者，无以异于驱群羊而攻猛虎也"
+        },
+        {
+          "ch": 2,
+          "seg": 2,
+          "k": "兵不如者，勿与挑战；粟不如者，勿与持久"
+        },
+        {
+          "ch": 3,
+          "seg": 1,
+          "k": "吾妻之美我者，私我也；妾之美我者，畏我也；客之美我者，欲有求于我也"
+        },
+        {
+          "ch": 3,
+          "seg": 3,
+          "k": "令初下，群臣进谏，门庭若市"
+        },
+        {
+          "ch": 4,
+          "seg": 0,
+          "k": "生王之头，曾不若死士之垄也"
+        },
+        {
+          "ch": 4,
+          "seg": 4,
+          "k": "晚食以当肉，安步以当车，无罪以当贵，清静贞正以自虞"
+        },
+        {
+          "ch": 4,
+          "seg": 5,
+          "k": "斶知足矣，归反扑，则终身不辱也"
+        },
+        {
+          "ch": 5,
+          "seg": 1,
+          "k": "长铗归来乎！食无鱼"
+        },
+        {
+          "ch": 5,
+          "seg": 4,
+          "k": "君家所寡有者以义耳"
+        },
+        {
+          "ch": 5,
+          "seg": 5,
+          "k": "狡兔有三窟，仅得免其死耳。今君有一窟，未得高枕而卧也"
+        },
+        {
+          "ch": 6,
+          "seg": 0,
+          "k": "苟无岁，何以有民？苟无民，何以有君？"
+        },
+        {
+          "ch": 6,
+          "seg": 0,
+          "k": "哀鳏寡，恤孤独，振困穷，补不足"
+        },
+        {
+          "ch": 7,
+          "seg": 2,
+          "k": "父母之爱子，则为之计深远"
+        },
+        {
+          "ch": 7,
+          "seg": 2,
+          "k": "位尊而无功，奉厚而无劳，而挟重器多也"
+        },
+        {
+          "ch": 7,
+          "seg": 3,
+          "k": "犹不能恃无功之尊，无劳之奉，而守金玉之重也，而况人臣乎"
+        },
+        {
+          "ch": 8,
+          "seg": 2,
+          "k": "彼则肆然而为帝，过而遂正于天下，则连有赴东海而死矣"
+        },
+        {
+          "ch": 8,
+          "seg": 2,
+          "k": "天崩地坼，天子下席"
+        },
+        {
+          "ch": 8,
+          "seg": 5,
+          "k": "所贵于天下之士者，为人排患、释难、解纷乱而无所取也"
+        },
+        {
+          "ch": 9,
+          "seg": 3,
+          "k": "死者，人之所必不免也"
+        },
+        {
+          "ch": 9,
+          "seg": 7,
+          "k": "王不如远交而近攻，得寸则王之寸，得尺则王之尺也"
+        },
+        {
+          "ch": 9,
+          "seg": 11,
+          "k": "木实繁者披其枝，披其枝者伤其心。大其都者危其国，尊其臣者卑其主"
+        },
+        {
+          "ch": 10,
+          "seg": 0,
+          "k": "夫项櫜生七岁而为孔子师"
+        },
+        {
+          "ch": 11,
+          "seg": 0,
+          "k": "天子之怒，伏尸百万，流血千里"
+        },
+        {
+          "ch": 11,
+          "seg": 0,
+          "k": "此庸夫之怒也，非士之怒也"
+        },
+        {
+          "ch": 11,
+          "seg": 0,
+          "k": "若士必怒，伏尸二人，流血五步，天下缟素，今日是也"
+        },
+        {
+          "ch": 12,
+          "seg": 0,
+          "k": "事有不可知者，有不可不知者；有不可忘者，有不可不忘者"
+        },
+        {
+          "ch": 12,
+          "seg": 0,
+          "k": "人之有德于我也，不可忘也；吾有德于人也，不可不忘也"
+        },
+        {
+          "ch": 13,
+          "seg": 1,
+          "k": "见兔而顾犬，未为晚也；亡羊而补牢，未为迟也"
+        },
+        {
+          "ch": 13,
+          "seg": 1,
+          "k": "汤、武以百里昌，桀、纣以天下亡"
+        },
+        {
+          "ch": 14,
+          "seg": 1,
+          "k": "帝者与师处，王者与友处，霸者与臣处，亡国与役处"
+        },
+        {
+          "ch": 14,
+          "seg": 2,
+          "k": "死马且买之五百金，况生马乎"
+        },
+        {
+          "ch": 14,
+          "seg": 2,
+          "k": "今王诚欲致士，先从隗始"
+        },
+        {
+          "ch": 15,
+          "seg": 0,
+          "k": "两者不肯相舍，渔者得而并禽之"
+        },
+        {
+          "ch": 15,
+          "seg": 0,
+          "k": "臣恐强秦之为渔父也"
+        },
+        {
+          "ch": 16,
+          "seg": 0,
+          "k": "虎不知兽畏己而走也，以为畏狐也"
+        },
+        {
+          "ch": 17,
+          "seg": 0,
+          "k": "蛇固无足，子安能为之足"
+        },
+        {
+          "ch": 17,
+          "seg": 0,
+          "k": "战无不胜而不知止者，身且死，爵且后归，犹为蛇足也"
+        },
+        {
+          "ch": 18,
+          "seg": 2,
+          "k": "骐骥盛壮之时，一日而驰千里。至其衰也，驽马先之"
+        },
+        {
+          "ch": 18,
+          "seg": 8,
+          "k": "风萧萧兮易水寒，壮士一去兮不复还！"
+        },
+        {
+          "ch": 18,
+          "seg": 10,
+          "k": "发图，图穷而匕首见"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "kind": "next-line",
+      "title": "接下句 · 名句",
+      "recite": "名句"
+    },
+    {
+      "kind": "who-said",
+      "title": "这是谁说的"
+    },
+    {
+      "kind": "chengyu-source",
+      "title": "成语出自哪一则"
+    }
+  ],
+  "paths": [
+    {
+      "key": "yuyan3",
+      "title": "先读三则寓言",
+      "note": "都极短，读完就知道这部书的说话方式",
+      "items": [
+        {
+          "ch": 15
+        },
+        {
+          "ch": 16
+        },
+        {
+          "ch": 17
+        }
+      ]
+    },
+    {
+      "key": "shuofu",
+      "title": "说服两篇",
+      "note": "一篇从照镜子讲起，一篇从腿脚讲起",
+      "items": [
+        {
+          "ch": 3
+        },
+        {
+          "ch": 7
+        }
+      ]
+    },
+    {
+      "key": "qijie",
+      "title": "气节两篇",
+      "note": "颜斶论士贵，鲁仲连不帝秦",
+      "items": [
+        {
+          "ch": 4
+        },
+        {
+          "ch": 8
+        }
+      ]
+    },
+    {
+      "key": "zongheng",
+      "title": "纵横大说辞",
+      "note": "苏秦、张仪、范雎三篇，看合纵连横的说辞怎么铺开",
+      "items": [
+        {
+          "ch": 1
+        },
+        {
+          "ch": 2
+        },
+        {
+          "ch": 9
+        }
+      ]
+    },
+    {
+      "key": "stories",
+      "title": "只读故事",
+      "note": "只排故事起止之内的段，议论收起",
+      "rule": "story"
+    }
+  ]
+}
