@@ -252,11 +252,32 @@ final class ReaderModel {
     /// 建一章的排版对象(不进缓存)。lazyPaginate:只排文字流、分页交给外面分片推进(见 rebuild)。
     /// reveal:试排用(轻点看译文先试排展开后的样子),不给就按现在点开了的段。
     private func makeLayout(_ ch: Int, lazyPaginate: Bool = false, reveal: Set<Int>? = nil) -> ChapterLayout {
+        let st = layoutStyle(ch, reveal: reveal)
+        return ChapterLayout(chapter: chapter(ch), unit: book.unit, pageSize: pageSize, columns: columns, style: st,
+                             highlights: HighlightStore.shared.inChapter(book: book.id, no: ch), lazyPaginate: lazyPaginate)
+    }
+
+    private func layoutStyle(_ ch: Int, reveal: Set<Int>? = nil) -> ReaderStyle {
         var st = style
         st.revealed = reveal ?? revealed[ch] ?? []
         st.visible = plan?.visible(ch).map { unfoldCh == ch ? $0.union(unfoldSegs) : $0 }
-        return ChapterLayout(chapter: chapter(ch), unit: book.unit, pageSize: pageSize, columns: columns, style: st,
-                             highlights: HighlightStore.shared.inChapter(book: book.id, no: ch), lazyPaginate: lazyPaginate)
+        return st
+    }
+
+    /// 「译」来回切:切走前那一版排好的版面留一份,再切回来时(同一章、字号字体、页面大小、栏数、点开的段、读法筛读……排版用到的都没变)
+    /// 直接换上,不再重排——超大章展开全部译文要排一两秒,来回对照时每切一次都等(走查 P-1 的尾巴)。
+    /// 读法包 / 组包换了(reloadStudy)作废;划线在换上时重画。只留一份。
+    struct FlipKey: Equatable { let ch: Int; let style: ReaderStyle; let size: CGSize; let columns: Int }
+    @ObservationIgnored private var flipBack: (key: FlipKey, layout: ChapterLayout)?
+    private func flipKey(_ ch: Int) -> FlipKey {
+        var st = layoutStyle(ch)
+        st.accent = .clear; st.text = .clear; st.soft = .clear; st.faint = .clear      // 同一本书的颜色不变(每次取都是新的 UIColor 对象,比不出相等)
+        return FlipKey(ch: ch, style: st, size: pageSize, columns: columns)
+    }
+    /// 切回去时能直接换上的那一版(没有就 nil)。
+    private func flipReuse() -> ChapterLayout? {
+        guard let fb = flipBack, fb.layout.isReady, fb.key == flipKey(current.ch) else { return nil }
+        return fb.layout
     }
 
     /// 正文页数 + 1 张章末页
@@ -325,15 +346,18 @@ final class ReaderModel {
     }
 
     func toggleTranslation() {
+        let leaving: (key: FlipKey, layout: ChapterLayout)? = isLaidOut ? layouts[current.ch].map { (flipKey(current.ch), $0) } : nil
         showTranslation.toggle()
         revealed.removeAll()
         let was = !showTranslation
-        // 超大章展开全部译文要排几秒:排版中途可以取消,收回到展开之前
-        rebuild(revert: { [weak self] in
+        let reuse = flipReuse()
+        if leaving != nil { flipBack = leaving }
+        // 超大章展开全部译文要排一两秒:排版中途可以取消,收回到展开之前(切走前那一版还留着,取消即换回、不重排)
+        rebuild(reusing: reuse, revert: { [weak self] in
             guard let self else { return }
             self.showTranslation = was
             self.revealed.removeAll()
-            self.rebuild()
+            self.rebuild(reusing: self.flipReuse())
         })
     }
 
@@ -479,18 +503,26 @@ final class ReaderModel {
     }
 
     /// 读法包换了(刚下好):按新包重排,留在原来那一段。
-    func reloadStudy() { rebuild() }
+    func reloadStudy() { flipBack = nil; rebuild() }
 
     /// 重排当前这一章。第一片同步排完(短章就此结束,与此前一样);排不完的(超大章展开全部译文)转成分片排,
     /// 页面上出进度、可取消——主线程不再被占着好几秒(走查 P-1 的尾巴)。
     /// revert:取消时怎么退回去;then:排好以后还要做的事(轻点看译文落回原页)。
-    private func rebuild(revert: (() -> Void)? = nil, then: (() -> Void)? = nil) {
+    /// reusing:直接换上这一版、不重排(「译」来回切,见 flipBack)。
+    private func rebuild(reusing: ChapterLayout? = nil, revert: (() -> Void)? = nil, then: (() -> Void)? = nil) {
         guard pageSize != .zero else { return }
         buildTask?.cancel(); buildTask = nil
         building = nil; revertBuild = nil; buildVisible = false
         cancelPrefetch()
         layouts.removeAll()
         let ch = current.ch
+        if let l = reusing {
+            l.applyHighlights(HighlightStore.shared.inChapter(book: book.id, no: ch))      // 切走期间划线若有改动
+            l.redrawChips()
+            layouts[ch] = l
+            finishRebuild(then)
+            return
+        }
         let l = makeLayout(ch, lazyPaginate: true)
         if l.paginateSlice(until: Date().addingTimeInterval(Self.firstSlice)) {
             layouts[ch] = l
@@ -547,14 +579,23 @@ final class ReaderModel {
         // DESK_VERIFYALL=1:整本书逐章分页,记每章页数;再给每一栏建显示用文本框逐行核对(配 DESK_VERIFY=1)
         if ProcessInfo.processInfo.environment["DESK_VERIFYALL"] == "1" {
             var counts: [String] = []
+            var parity = [0, 0]
             for ch in 1...pack.chapters.count {
                 var st = style; st.revealed = revealed[ch] ?? []
                 let l = ChapterLayout(chapter: chapter(ch), unit: book.unit, pageSize: pageSize, columns: columns, style: st)
                 counts.append("\(ch):\(l.pageCount)")
+                // DESK_PARITY=1:同一章再按旧路(每栏接文本框)排一遍,逐页比起止字
+                if ProcessInfo.processInfo.environment["DESK_PARITY"] == "1" {
+                    let old = ChapterLayout(chapter: chapter(ch), unit: book.unit, pageSize: pageSize, columns: columns, style: st, attachTextViews: true)
+                    let same = old.pageChars == l.pageChars && old.firstSeg == l.firstSeg
+                    parity[same ? 0 : 1] += 1
+                    if !same { NSLog("DESKPARITY diff book=%@ ch=%d new=%d old=%d", book.id, ch, l.pageCount, old.pageCount) }
+                }
                 for i in 0..<(l.pageCount * columns) where l.columnIndices(ofPage: i / columns).contains(i) { _ = l.makeColumnView(i) }
             }
             NSLog("DESKPAGECOUNT book=%@ size=%@ cols=%d font=%.0f %@", book.id, "\(pageSize)", columns, fontSize, counts.joined(separator: " "))
             NSLog("DESKVERIFY done ok=%d bad=%d", DeskVerify.ok, DeskVerify.bad)
+            if ProcessInfo.processInfo.environment["DESK_PARITY"] == "1" { NSLog("DESKPARITY book=%@ same=%d diff=%d", book.id, parity[0], parity[1]) }
             // 同一份结果写到 /tmp/desk-pages-<书>.txt(改分页前后逐书比页数用)
             try? "book=\(book.id) size=\(pageSize) cols=\(columns) verify ok=\(DeskVerify.ok) bad=\(DeskVerify.bad)\n\(counts.joined(separator: " "))\n"
                 .write(toFile: "/tmp/desk-pages-\(book.id).txt", atomically: true, encoding: .utf8)

@@ -586,7 +586,13 @@ struct ReaderScreen: View {
             else if env["DESK_OPEN"] == "toc" { if wide { tocPanel = true } else { sheet = .toc } }
             else if env["DESK_OPEN"] == "end" { model.jumpToEnd() }
             else if env["DESK_RESIZEBURST"] == "1" { model.debugResizeBurst() }
-            else if env["DESK_OPEN"] == "trans" { model.toggleTranslation() }
+            else if env["DESK_OPEN"] == "trans" {
+                model.toggleTranslation()
+                // DESK_TRANSFLIP=1:之后每 4 秒再切一次「译」(收回、再展开),量来回切
+                if env["DESK_TRANSFLIP"] == "1" {
+                    for k in 1...2 { DispatchQueue.main.asyncAfter(deadline: .now() + 4.0 * Double(k)) { NSLog("DESKFLIP %d", k); model.toggleTranslation() } }
+                }
+            }
             else if let k = env["DESK_CARD"], !k.isEmpty { openCard(k) }      // 周易「line|九二」在卦里出爻位卡
             // 小表:DESK_WIDGET=<shishen|shengke|yueling|changsheng|hechong|nayin|jieqi> 开带这张表的卡并滚到表
             // (另认 DESK_WIDGET_PICK、DESK_WIDGET_RULE,见 WidgetSeed.debug)
