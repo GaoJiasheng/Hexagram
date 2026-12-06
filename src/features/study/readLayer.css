@@ -8,6 +8,27 @@ a.read-say:hover, a.read-say:focus-visible { border-bottom-color: color-mix(in s
 a.read-say:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--cinnabar) 25%, transparent); border-radius: 2px; }
 .read-say--cite { color: color-mix(in srgb, var(--cinnabar) 50%, var(--ink-soft)); }
 
+/* 说话人着色的对比度兜底(2026-12-06 在 /fa/hanfeizi/2 与 /ru/mengzi/1 逐组实测,WCAG 2.1 AA 正文 4.5:1)。
+   说话人是正文里的小字、用各组主色;十组 × 三主题量过,只有三处压不住，单给 .read-say 一档,
+   主色本身与其余用主色的地方(印章、标题、注释引线…)一个像素不动:
+     佛   #9c7b4d 观纸 3.63 / 观素 3.92 → #866942(4.73 / 5.11);深色下主色本就 7.32,不动
+     中医 #a9683f 观纸 4.11 / 观素 4.43 → #9b603a(4.71 / 5.09);深色下 6.66,不动
+     易经 朱砂 #c75b49 观水 4.28       → #cb6554(4.71);浅色两档本就 5.34 / 5.76,不动
+   其余各组最低 5.22(儒·观纸),深色一档最低 5.84(心)——法家深色实测 7.36,是全组最高的一档。
+   引书的「淡一档」(--cite 与 --ink-soft 相混)最低 4.50(佛·观纸),故这里一律 :not(.read-say--cite)。 */
+[data-theme='paper-white'] [data-site='fo'] .read-say:not(.read-say--cite),
+:root:not([data-theme]) [data-site='fo'] .read-say:not(.read-say--cite) { color: #866942; }
+[data-theme='paper-white'] [data-site='zhongyi'] .read-say:not(.read-say--cite),
+:root:not([data-theme]) [data-site='zhongyi'] .read-say:not(.read-say--cite) { color: #9b603a; }
+[data-theme='dark'] [data-site='yijing'] .read-say:not(.read-say--cite) { color: #cb6554; }
+
+@media (prefers-color-scheme: dark) {
+  /* 仅「跟随系统」档落到深色时:佛 / 中医回到各自主色(深色下本就够),易经朱砂提亮同上 */
+  :root:not([data-theme]) [data-site='fo'] .read-say:not(.read-say--cite),
+  :root:not([data-theme]) [data-site='zhongyi'] .read-say:not(.read-say--cite) { color: var(--cinnabar); }
+  :root:not([data-theme]) [data-site='yijing'] .read-say:not(.read-say--cite) { color: #cb6554; }
+}
+
 /* 节头:一道细线 + 「线头 · 节名」,节旨点开才出 */
 .read-sec {
   display: block; margin: 1.7rem 0 .55rem; padding-top: .45rem;
