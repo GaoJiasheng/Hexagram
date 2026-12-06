@@ -10,6 +10,8 @@ struct DeskApp: App {
                 // 系统控件(搜索框、分段选择、表单按钮、导航标题)自己跟系统字号走、不经 Fonts;
                 // 与 Fonts.growMax 同一道封顶:到第一档辅助尺寸为止(见 Theme.swift「动态字体收口」)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                // 同一道封顶的 UIKit 那一半:表单里的系统搜索栏读窗口特征,不读 SwiftUI 环境(见 WindowTypeCap)
+                .background(WindowTypeCap().frame(width: 0, height: 0).accessibilityHidden(true))
                 .tint(Ink.cinnabar)
                 .environment(\.locale, Locale(identifier: "zh_CN"))
                 // 「用书桌打开」(隔空投送、文件、分享菜单):书包先过一遍确认卡片

@@ -149,7 +149,12 @@ struct ConceptCardPage: View {
                             if !lines.isEmpty { CalcFold(lines: lines, accent: accent) }
                             quizLink(kind)
                         }
-                        .id(Self.widgetAnchor)
+                        // 「一打开滚到小表」的落点不挂在这一节本身:scrollTo(.top) 会把「拨一拨」贴死在滚动区上沿,
+                        // 表单的圆角又不裁滚动内容,标题就顶出弹层外。落点放在节顶往上一个卡顶留白(cardTop)处,
+                        // 滚到后「拨一拨」离上沿的距离与卡顶「底座」那一行相同。零高的背景,不占版面。
+                        .background(alignment: .top) {
+                            Color.clear.frame(height: Self.cardTop).id(Self.widgetAnchor).padding(.top, -Self.cardTop)
+                        }
                     } else if !lines.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
                             ConceptHead(text: "算一算", accent: accent)
@@ -185,7 +190,7 @@ struct ConceptCardPage: View {
                     }
                 }
                 .frame(maxWidth: 640, alignment: .leading)
-                .padding(.horizontal, 24).padding(.top, 22).padding(.bottom, 20)
+                .padding(.horizontal, 24).padding(.top, Self.cardTop).padding(.bottom, 20)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured = $0 + 12 + (foot == nil ? 0 : 44) }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -209,6 +214,8 @@ struct ConceptCardPage: View {
 
     @Environment(\.deskInQuiz) private var inQuiz
     static let widgetAnchor = "concept-widget"
+    /// 卡顶留白(层级名「底座」离表单上沿);滚到小表时「拨一拨」也停在这么远处。
+    static let cardTop: CGFloat = 22
 
     static func groupRows(_ xs: [(table: BaseTable, part: Int, row: BaseTable.Row)]) -> [(offset: Int, element: (table: BaseTable, part: Int, rows: [BaseTable.Row]))] {
         var out: [(table: BaseTable, part: Int, rows: [BaseTable.Row])] = []

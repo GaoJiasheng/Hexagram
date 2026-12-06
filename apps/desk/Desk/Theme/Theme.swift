@@ -95,6 +95,45 @@ final class TextScale {
     }
 }
 
+/// 系统控件的字号封顶,UIKit 那一半(走查 U-9 补):根视图的 `.dynamicTypeSize(...accessibility1)` 只改 SwiftUI 环境,
+/// 表单里 `.searchable` 出的 UISearchBar 这类 UIKit 控件读的是视图控制器的特征集合,管不到——AX5 下目录弹层的搜索框照样按 AX5 放大。
+/// 这里在窗口上覆写 preferredContentSizeCategory:系统档位超过 AX1 才覆写成 AX1,否则不覆写(默认档原样、一点不动)。
+/// 窗口的特征一路传给根控制器和它呈现的每一张表单,所以所有弹层与主界面一起停在 AX1。
+/// Fonts 的换算读的是 `UIApplication.preferredContentSizeCategory`(系统真实档位,不受这里的覆写影响),growMax 那道封顶照旧。
+struct WindowTypeCap: UIViewRepresentable {
+    static let cap: UIContentSizeCategory = .accessibilityMedium      // = DynamicTypeSize.accessibility1
+    func makeUIView(context: Context) -> CapView { CapView() }
+    func updateUIView(_ v: CapView, context: Context) {}
+
+    final class CapView: UIView {
+        private var token: NSObjectProtocol?
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            isUserInteractionEnabled = false
+            apply()
+            if token == nil {
+                token = NotificationCenter.default.addObserver(forName: UIContentSizeCategory.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.apply() }
+                }
+            }
+        }
+        deinit { if let token { NotificationCenter.default.removeObserver(token) } }
+        private func apply() {
+            guard let w = window else { return }
+            let sys = UIApplication.shared.preferredContentSizeCategory
+            // 没覆写过时不能读 traitOverrides 里的值(UIKit 直接断言崩),先问 contains
+            let has = w.traitOverrides.contains(UITraitPreferredContentSizeCategory.self)
+            if sys > WindowTypeCap.cap {
+                if !has || w.traitOverrides.preferredContentSizeCategory != WindowTypeCap.cap {
+                    w.traitOverrides.preferredContentSizeCategory = WindowTypeCap.cap
+                }
+            } else if has {
+                w.traitOverrides.remove(UITraitPreferredContentSizeCategory.self)
+            }
+        }
+    }
+}
+
 enum Fonts {
     // MARK: 动态字体收口(走查 U-9)
     //
