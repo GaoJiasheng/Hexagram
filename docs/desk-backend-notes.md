@@ -65,6 +65,7 @@ Google 短码的规则:
 - 已有键放宽后的情况:服务端对记录形状本来就不做校验。`readPos`(SCALAR,整值按 `at` 新者胜)多带 `off` / `dev`,`readDays`(MAP)多带字数 `c`,都会原样存回,有测试钉住。
 - MAP 合并是并集。网页端发空 `{}` 不会抹掉 App 写入的条目,删除只能走墓碑。
 - 两处 `DATA_KEYS` 已同步登记:`src/features/yijing/storage.js` 和服务端。
+- **2026-12-07 起有增量回传**:请求带 `since` 的客户端只收变动部分,回包 `delta: true`;协议、`sync_meta` 列(迁移 0009)与发版顺序见 `docs/sync-delta.md`。
 
 ## 原生端三种登录怎么调
 
