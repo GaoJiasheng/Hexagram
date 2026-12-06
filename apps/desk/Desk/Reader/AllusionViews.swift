@@ -41,11 +41,11 @@ struct AllusionCardPage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(AllusionText.kicker).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        Text(AllusionText.kicker).font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                         Text(a.name).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                         if let f = a.fromLine { Text(f).font(Fonts.song(16)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
                         if a.at == nil && a.story.isEmpty {
-                            Text(AllusionText.offsite).font(.system(size: 13.5)).foregroundStyle(Ink.faint).padding(.top, 2)
+                            Text(AllusionText.offsite).font(Fonts.sys(13.5)).foregroundStyle(Ink.faint).padding(.top, 2)
                         }
                     }
                     if let at = a.at {
@@ -54,13 +54,13 @@ struct AllusionCardPage: View {
                     if !a.story.isEmpty {
                         section(AllusionText.story) {
                             ForEach(Array(a.story.enumerated()), id: \.offset) { _, p in
-                                Text(p).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                                Text(p).font(Fonts.sys(16)).lineSpacing(7).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                             }
                         }
                     }
                     usesSection(a)
                     if a.at == nil && !a.story.isEmpty {
-                        Text(AllusionText.retold).font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+                        Text(AllusionText.retold).font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.top, 6)
                             .overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5).offset(y: -6).accessibilityHidden(true) }
@@ -95,11 +95,11 @@ struct AllusionCardPage: View {
             LocExcerpt(book: book, pack: pack, loc: at, accent: accent, go: jump)
         } else {
             VStack(alignment: .leading, spacing: 8) {
-                Text(CrossBook.line(at)).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
+                Text(CrossBook.line(at)).font(Fonts.sys(12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
                 if let k = at.k, !k.isEmpty {
                     Text("「\(k)」").font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                 }
-                Text(AllusionText.notLocal).font(.system(size: 13.5)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                Text(AllusionText.notLocal).font(Fonts.sys(13.5)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                 if let id = at.book, let b = CrossBook.info(id) { AddBookButton(book: b, accent: accent) }
             }
             .padding(12)
@@ -135,7 +135,7 @@ struct AllusionCardPage: View {
                     }
                     if keep.count < flat.count {
                         Button { withAnimation(.easeOut(duration: 0.2)) { expanded = true } } label: {
-                            Text("还有 \(flat.count - keep.count) 处").font(.system(size: 14, weight: .semibold)).foregroundStyle(accent)
+                            Text("还有 \(flat.count - keep.count) 处").font(Fonts.sys(14, weight: .semibold)).foregroundStyle(accent)
                                 .padding(.horizontal, 14).frame(minHeight: 44)
                                 .overlay(Capsule().stroke(accent.opacity(0.35), lineWidth: 1).padding(.vertical, 5))
                                 .contentShape(Rectangle())
@@ -155,7 +155,7 @@ struct AllusionCardPage: View {
         let title = isOwn ? "《\(book.title)》" : CrossBook.bookTitle(owner)
         let local = isOwn || CrossBook.isLocal(owner)
         return HStack(spacing: 8) {
-            Text(title).font(.system(size: 12.5, weight: .semibold)).kerning(1).foregroundStyle(accent)
+            Text(title).font(Fonts.sys(12.5, weight: .semibold)).kerning(1).foregroundStyle(accent)
             Text("\(count) 处").font(Fonts.num(11.5, weight: .medium)).foregroundStyle(Ink.faint)
             Rectangle().fill(Ink.line).frame(height: 0.5).accessibilityHidden(true)
             if !local, let b = CrossBook.info(owner) { AddBookButton(book: b, accent: accent, compact: true) }
@@ -184,15 +184,15 @@ struct AllusionCardPage: View {
         }()
         let content = VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(place).font(.system(size: 12.5, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
+                Text(place).font(Fonts.sys(12.5, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
                 if isHere {
-                    Text(AllusionText.here).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
+                    Text(AllusionText.here).font(Fonts.sys(11, weight: .semibold)).foregroundStyle(.white)
                         .padding(.horizontal, 6).padding(.vertical, 1.5)
                         .background(accent, in: Capsule())
                 }
                 Spacer(minLength: 0)
                 if local && !isHere {
-                    Image(systemName: "arrow.right").font(.system(size: 11, weight: .bold)).foregroundStyle(accent.opacity(0.8)).accessibilityHidden(true)
+                    Image(systemName: "arrow.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(accent.opacity(0.8)).accessibilityHidden(true)
                 }
             }
             Text(line).font(Fonts.song(16)).foregroundStyle(Ink.text).lineLimit(1).truncationMode(.tail)
@@ -231,8 +231,8 @@ struct AddBookButton: View {
         let failed = library.failed.contains(book.id)
         Button { Task { await library.add(book) } } label: {
             HStack(spacing: 5) {
-                if busy { ProgressView().controlSize(.small).tint(.white) } else { Image(systemName: "plus").font(.system(size: compact ? 10.5 : 12, weight: .bold)) }
-                Text(busy ? "正在添" : failed ? "没下下来 · 重试" : "添到书桌").font(.system(size: compact ? 12.5 : 14, weight: .semibold))
+                if busy { ProgressView().controlSize(.small).tint(.white) } else { Image(systemName: "plus").font(Fonts.sys(compact ? 10.5 : 12, weight: .bold)) }
+                Text(busy ? "正在添" : failed ? "没下下来 · 重试" : "添到书桌").font(Fonts.sys(compact ? 12.5 : 14, weight: .semibold))
             }
             .foregroundStyle(.white)
             .padding(.horizontal, compact ? 10 : 14).padding(.vertical, compact ? 5 : 8)
@@ -274,7 +274,7 @@ struct AllusionListPage: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("典故 · \(counts.count) 条").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                    Text("典故 · \(counts.count) 条").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                     Text("这本书用到的典故").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                     searchField
                     sortPicker
@@ -301,7 +301,7 @@ struct AllusionListPage: View {
                     }
                 }
                 if sections.isEmpty {
-                    Text(q.isEmpty ? "这本书还没有收典故" : "没有找到「\(q)」").font(.system(size: 15)).foregroundStyle(Ink.soft)
+                    Text(q.isEmpty ? "这本书还没有收典故" : "没有找到「\(q)」").font(Fonts.sys(15)).foregroundStyle(Ink.soft)
                         .frame(maxWidth: .infinity).padding(.vertical, 40)
                 }
             }
@@ -314,8 +314,8 @@ struct AllusionListPage: View {
 
     private var searchField: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.faint).accessibilityHidden(true)
-            TextField("按名字或出处筛", text: $query).font(.system(size: 16)).submitLabel(.search).autocorrectionDisabled()
+            Image(systemName: "magnifyingglass").font(Fonts.sys(14, weight: .medium)).foregroundStyle(Ink.faint).accessibilityHidden(true)
+            TextField("按名字或出处筛", text: $query).font(Fonts.sys(16)).submitLabel(.search).autocorrectionDisabled()
             if !query.isEmpty {
                 Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Ink.faint).frame(width: 44, height: 44) }
                     .accessibilityLabel("清除")
@@ -332,7 +332,7 @@ struct AllusionListPage: View {
             ForEach(BasePack.AllusionSort.allCases, id: \.self) { s in
                 let on = sort == s
                 Button { withAnimation(.easeOut(duration: 0.15)) { sort = s } } label: {
-                    Text(s.rawValue).font(.system(size: 13.5, weight: on ? .semibold : .regular))
+                    Text(s.rawValue).font(Fonts.sys(13.5, weight: on ? .semibold : .regular))
                         .foregroundStyle(on ? .white : Ink.text)
                         .padding(.horizontal, 14).padding(.vertical, 6)
                         .background(on ? AnyShapeStyle(accent) : AnyShapeStyle(Ink.card), in: Capsule())
@@ -352,11 +352,11 @@ struct AllusionListPage: View {
             HStack(alignment: .center, spacing: 10) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(a?.name ?? id).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text).multilineTextAlignment(.leading)
-                    if let f = a?.from, !f.isEmpty { Text(f).font(.system(size: 12.5)).foregroundStyle(Ink.soft).lineLimit(1) }
+                    if let f = a?.from, !f.isEmpty { Text(f).font(Fonts.sys(12.5)).foregroundStyle(Ink.soft).lineLimit(1) }
                 }
                 Spacer(minLength: 4)
                 Text("\(count) 处").font(Fonts.num(12, weight: .medium)).foregroundStyle(Ink.faint)
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .padding(.vertical, 11)
             .frame(minHeight: 44)
@@ -381,13 +381,13 @@ struct AllusionShelfRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                Image(systemName: "text.quote").font(.system(size: 16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                Image(systemName: "text.quote").font(Fonts.sys(16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("典故").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                    Text("这本书用到的 \(count) 个典故\u{FF0C}出处与别处的用法").font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                    Text("这本书用到的 \(count) 个典故\u{FF0C}出处与别处的用法").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)

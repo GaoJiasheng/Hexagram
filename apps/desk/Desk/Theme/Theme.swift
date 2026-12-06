@@ -69,12 +69,102 @@ extension UIColor {
     }
 }
 
+/// 系统「文字大小」的当前档位。字体工厂(Fonts.song / num / sys)读它 —— 它是 @Observable 的,
+/// 哪个视图的 body 里取过字体,系统字号一改那个视图就自己重画,不必整棵树重建。
+@Observable
+final class TextScale {
+    static let shared = TextScale()
+    private(set) var category: UIContentSizeCategory
+    /// 与 category 配对的特征集合(UIFontMetrics 换算用),不参与观察
+    @ObservationIgnored private(set) var traits: UITraitCollection
+    @ObservationIgnored private var token: NSObjectProtocol?
+    /// 系统字号调到「较大」(xxLarge)及以上:几处横排放不下的(统计格、目标卡、划线面板)改成上下排。
+    /// 默认档与小一档仍照原样横排,版面一点不动。
+    var isLarge: Bool { category >= .extraExtraLarge }
+
+    private init() {
+        let c: UIContentSizeCategory = Thread.isMainThread ? MainActor.assumeIsolated { UIApplication.shared.preferredContentSizeCategory } : .large
+        let cat: UIContentSizeCategory = c == .unspecified ? .large : c
+        category = cat
+        traits = UITraitCollection(preferredContentSizeCategory: cat)
+        token = NotificationCenter.default.addObserver(forName: UIContentSizeCategory.didChangeNotification, object: nil, queue: .main) { [weak self] n in
+            guard let self, let c = n.userInfo?[UIContentSizeCategory.newValueUserInfoKey] as? UIContentSizeCategory, c != .unspecified, c != self.category else { return }
+            self.traits = UITraitCollection(preferredContentSizeCategory: c)
+            self.category = c
+        }
+    }
+}
+
 enum Fonts {
+    // MARK: 动态字体收口(走查 U-9)
+    //
+    // 界面上的字号都写成「默认系统字号(.large)下的点数」,经这里按系统「文字大小」换算后再出字体:
+    // Fonts.song / Fonts.num / Fonts.sys 三个工厂都走 scaled(_:_:grow:),全 App 只此一处换算。
+    // · 默认档(.large)原样返回传进来的点数,一点不差——阅读页的分页、版式回归测试都按默认档跑,不受影响。
+    // · 每个字号按 UIKit 的文本样式换算(textStyle(for:):11 → .caption2、13 → .footnote、17 → .body、20 → .title3……
+    //   按各样式的默认点数就近取),小字与标题各按 Apple 给它们的那条曲线放大,不一律按 .body。
+    // · 封顶 growMax = 1.6 倍:约等于正文在第一档辅助尺寸(AX1,17 → 28 点)的倍率。书桌版面密(目录行、书桌卡片、
+    //   命例盘、小表、矩阵都是网格),再往上放(AX5 下正文是 3.1 倍)一行只剩两三个字、网格直接挤烂;
+    //   超过封顶的部分不再放大,但不退回不放大——AX5 下界面字一律是默认档的 1.6 倍。
+    // · 网格 / 盘面类的件(格子尺寸写死或按屏宽等分的)用 growGrid = 1.3 倍,格子里的字再大就要溢出格子;
+    //   按画布几何算出来的字号(封面题签、进度圈里的数字、题图的大字)用 fixed,不跟系统字号。
+    // · 阅读页正文 / 译文 / 白话正文的字号由 App 里的「字号」设置决定(TextSize),UIKit 排版那一路(ChapterLayout)
+    //   不经这里,系统字号不改分页。
+
+    /// 全局封顶倍率(见上)。
+    static let growMax: CGFloat = 1.6
+    /// 网格、盘面类件内的封顶倍率。
+    static let growGrid: CGFloat = 1.3
+    /// 不随系统字号(按几何算出的字号)。
+    static let fixed: CGFloat = 1
+
+    /// 按字号就近取一个语义对得上的文本样式(各样式在默认档下的点数:caption2 11 · caption 12 · footnote 13 ·
+    /// subheadline 15 · callout 16 · body 17 · title3 20 · title2 22 · title 28 · largeTitle 34)。
+    static func textStyle(for size: CGFloat) -> UIFont.TextStyle {
+        switch size {
+        case ..<11.5: .caption2
+        case ..<12.5: .caption1
+        case ..<14: .footnote
+        case ..<15.5: .subheadline
+        case ..<16.5: .callout
+        case ..<18.5: .body
+        case ..<21: .title3
+        case ..<25: .title2
+        case ..<31: .title1
+        default: .largeTitle
+        }
+    }
+    private static let metrics: [UIFont.TextStyle: UIFontMetrics] = Dictionary(uniqueKeysWithValues:
+        ([.caption2, .caption1, .footnote, .subheadline, .callout, .body, .headline, .title3, .title2, .title1, .largeTitle] as [UIFont.TextStyle])
+            .map { ($0, UIFontMetrics(forTextStyle: $0)) })
+
+    /// 默认档下 size 点的字,在当前系统字号下该是几点。grow 为放大的封顶倍率(fixed = 不随系统字号)。
+    static func scaled(_ size: CGFloat, _ style: UIFont.TextStyle? = nil, grow: CGFloat = growMax) -> CGFloat {
+        let ts = TextScale.shared
+        return scaled(size, style, grow: grow, in: ts.category, traits: ts.traits)
+    }
+    /// 同上,档位由调用处给(单测用)。
+    static func scaled(_ size: CGFloat, _ style: UIFont.TextStyle? = nil, grow: CGFloat, in c: UIContentSizeCategory, traits: UITraitCollection? = nil) -> CGFloat {
+        if c == .large || grow <= 1 || size <= 0 { return size }
+        let st = style ?? textStyle(for: size)
+        let t = traits ?? UITraitCollection(preferredContentSizeCategory: c)
+        let v = (metrics[st] ?? UIFontMetrics(forTextStyle: st)).scaledValue(for: size, compatibleWith: t)
+        return min(v, size * grow)
+    }
+
+    /// 网格件里 size 点的字放大了几倍(默认档为 1)。格子宽高、每字宽度这类按字号写死的尺寸乘它,容器跟着字长。
+    static func gridFactor(_ size: CGFloat = 14) -> CGFloat { scaled(size, grow: growGrid) / size }
+
     /// 原文与标题用思源宋体(随 App 带的子集,scripts/desk/subset-fonts.py);界面数字用圆体,轻一点。
-    static func song(_ size: CGFloat, bold: Bool = false) -> Font {
+    /// size 是默认系统字号下的点数,按系统「文字大小」换算(见上);relativeTo 不给就按字号就近取样式。
+    static func song(_ size: CGFloat, bold: Bool = false, relativeTo style: UIFont.TextStyle? = nil, grow: CGFloat = growMax) -> Font {
         // 跟随「动态字体」放大的写法(.custom)接不上回落链;题名、正文都可能出现扩展区的字,这里换成带回落链的那一款,
-        // 字号仍按动态字体缩放
-        Font(uiSong(UIFontMetrics(forTextStyle: .body).scaledValue(for: size), bold: bold) as CTFont)
+        // 字号自己按动态字体换算
+        Font(uiSong(scaled(size, style, grow: grow), bold: bold) as CTFont)
+    }
+    /// 无衬线(系统字体):代替 `.system(size:weight:design:)`,参数同它,字号按系统「文字大小」换算。
+    static func sys(_ size: CGFloat, weight: Font.Weight? = nil, design: Font.Design? = nil, relativeTo style: UIFont.TextStyle? = nil, grow: CGFloat = growMax) -> Font {
+        .system(size: scaled(size, style, grow: grow), weight: weight, design: design)
     }
     static func uiSong(_ size: CGFloat, bold: Bool = false) -> UIFont {
         guard let f = UIFont(name: bold ? "NotoSerifSC-Bold" : "NotoSerifSC-Regular", size: size) else { return .systemFont(ofSize: size, weight: bold ? .bold : .regular) }
@@ -87,8 +177,8 @@ enum Fonts {
         let list = (also + [extName]).map { UIFontDescriptor(name: $0, size: f.pointSize) }
         return UIFont(descriptor: f.fontDescriptor.addingAttributes([.cascadeList: list]), size: f.pointSize)
     }
-    static func num(_ size: CGFloat, weight: Font.Weight = .semibold) -> Font {
-        .system(size: size, weight: weight, design: .rounded)
+    static func num(_ size: CGFloat, weight: Font.Weight = .semibold, relativeTo style: UIFont.TextStyle? = nil, grow: CGFloat = growMax) -> Font {
+        .system(size: scaled(size, style, grow: grow), weight: weight, design: .rounded)
     }
 }
 
@@ -187,7 +277,7 @@ struct DefaultArt: View {
                         ForEach(Array(columns.enumerated().reversed()), id: \.offset) { _, col in
                             VStack(spacing: 0) {
                                 ForEach(Array(col.enumerated()), id: \.offset) { _, c in
-                                    Text(String(c)).font(Fonts.song(fs, bold: true)).foregroundStyle(theme.accentColor)
+                                    Text(String(c)).font(Fonts.song(fs, bold: true, grow: Fonts.fixed)).foregroundStyle(theme.accentColor)
                                         .lineLimit(1).minimumScaleFactor(0.5)
                                         .frame(width: fs * 1.2, height: cell)
                                 }
@@ -203,7 +293,7 @@ struct DefaultArt: View {
                     .offset(x: w * 0.12, y: h * 0.1)
                 } else {
                     Text(String(label.prefix(1)))
-                        .font(Fonts.song(min(h * 0.9, w * 0.5), bold: true))
+                        .font(Fonts.song(min(h * 0.9, w * 0.5), bold: true, grow: Fonts.fixed))
                         .foregroundStyle(.white.opacity(0.12))
                         .frame(width: w * 0.92, height: h, alignment: .trailing)
                 }

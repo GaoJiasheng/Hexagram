@@ -37,12 +37,12 @@ struct StudySkeletonPage: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("这一篇怎么走 · \(sk.steps.count) 步").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                            Text("这一篇怎么走 · \(sk.steps.count) 步").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                             Text(pack.map { StudyPlace.name(book, $0, ch: ch) } ?? "第\(Numerals.chinese(ch))\(book.unit)")
                                 .font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                                 .accessibilityAddTraits(.isHeader)
                             if !sk.thesis.isEmpty {
-                                Text(sk.thesis).font(.system(size: 16, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
+                                Text(sk.thesis).font(Fonts.sys(16, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                         }
@@ -79,15 +79,15 @@ struct StudySkeletonPage: View {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(st.title).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
                             if current {
-                                Text("在读").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent)
+                                Text("在读").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(accent)
                                     .padding(.horizontal, 7).padding(.vertical, 2)
                                     .background(accent.opacity(0.12), in: Capsule())
                             }
                             Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint)
+                            Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint)
                         }
                         ForEach(Array(gists.enumerated()), id: \.offset) { _, g in
-                            Text(g).font(.system(size: 15)).lineSpacing(4).foregroundStyle(Ink.soft)
+                            Text(g).font(Fonts.sys(15)).lineSpacing(4).foregroundStyle(Ink.soft)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -104,7 +104,7 @@ struct StudySkeletonPage: View {
                         ForEach(Array(lists.enumerated()), id: \.offset) { _, l in
                             Button { if let s = StudyPack.anchorSeg(l) { openSpread(s, l.title) } } label: {
                                 HStack(spacing: 5) {
-                                    Image(systemName: "tablecells").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent)
+                                    Image(systemName: "tablecells").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(accent)
                                     Text(l.title).font(Fonts.song(15)).foregroundStyle(Ink.text)
                                     Text("\(l.items.count)").font(Fonts.num(11, weight: .medium)).foregroundStyle(Ink.faint)
                                 }
@@ -156,7 +156,7 @@ struct StudySpreadPage: View {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text((["摊开成表"] + (headStep.map { ["第 \($0.0 + 1) 步 · \($0.1.title)"] } ?? [])).joined(separator: " · "))
-                        .font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        .font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                     Text(pack.map { StudyPlace.name(book, $0, ch: ch) } ?? "第\(Numerals.chinese(ch))\(book.unit)")
                         .font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                         .accessibilityAddTraits(.isHeader)
@@ -166,7 +166,7 @@ struct StudySpreadPage: View {
                     VStack(alignment: .leading, spacing: 0) {
                         if multi, j == 0 || groups[j - 1].step != g.step, steps.indices.contains(g.step) {
                             Text("第 \(g.step + 1) 步 · \(steps[g.step].title)")
-                                .font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent.opacity(0.85))
+                                .font(Fonts.sys(12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent.opacity(0.85))
                                 .padding(.top, j == 0 ? 8 : 26)
                                 .accessibilityAddTraits(.isHeader)
                         }
@@ -191,7 +191,7 @@ struct StudySpreadPage: View {
         return VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(l.title).font(Fonts.song(19, bold: true)).foregroundStyle(accent)
-                Text("\(l.items.count) 项").font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+                Text("\(l.items.count) 项").font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
                 Rectangle().fill(Ink.line).frame(height: 0.5).alignmentGuide(.firstTextBaseline) { d in d[.bottom] + 4 }
             }
             .padding(.top, 18).padding(.bottom, 4)

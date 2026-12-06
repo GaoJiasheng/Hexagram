@@ -22,8 +22,8 @@ struct StudyProsodyPage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("逐字格律 · " + StudyProsody.schemeName(cfg.scheme)).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
-                        Text(Self.poemName(c, seg: seg)).font(Fonts.song(26, bold: true)).foregroundStyle(Ink.text)
+                        Text("逐字格律 · " + StudyProsody.schemeName(cfg.scheme)).font(Fonts.sys(13, weight: .semibold, grow: Fonts.growGrid)).kerning(1.5).foregroundStyle(accent)
+                        Text(Self.poemName(c, seg: seg)).font(Fonts.song(26, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityAddTraits(.isHeader)
                     }
@@ -34,7 +34,7 @@ struct StudyProsodyPage: View {
                     }
                     notes(cfg.tones, marks: marks)
                     Button { jump(StudyPack.Loc(ch: ch, seg: seg)) } label: {
-                        Label("回正文这一段", systemImage: "arrow.uturn.backward").font(.system(size: 14, weight: .semibold)).foregroundStyle(accent)
+                        Label("回正文这一段", systemImage: "arrow.uturn.backward").font(Fonts.sys(14, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(accent)
                             .frame(minHeight: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -65,19 +65,19 @@ struct StudyProsodyPage: View {
                 HStack(alignment: .top, spacing: 4) {
                     ForEach(Array(l.marks.enumerated()), id: \.offset) { i, t in
                         VStack(spacing: 5) {
-                            Text(cs?[safe: i].map(String.init) ?? " ").font(Fonts.song(Self.size)).foregroundStyle(Ink.text)
+                            Text(cs?[safe: i].map(String.init) ?? " ").font(Fonts.song(Self.size, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
                             ToneDot(tone: t, color: i == l.marks.count - 1 && color != nil ? color! : Ink.soft).frame(width: 12, height: 12)
-                            Text(t == .ru ? "入" : " ").font(.system(size: 10, weight: .semibold)).foregroundStyle(accent)
+                            Text(t == .ru ? "入" : " ").font(Fonts.sys(10, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(accent)
                         }
                         .frame(width: Self.size + 4)
                     }
                 }
             } else if let cs = chars {
                 (Text(String(cs.dropLast())).foregroundStyle(Ink.text) + Text(cs.last.map(String.init) ?? "").foregroundStyle(color ?? Ink.text).bold())
-                    .font(Fonts.song(Self.size - 2))
+                    .font(Fonts.song(Self.size - 2, grow: Fonts.growGrid))
             }
             if let part {
-                Text(part).font(.system(size: 13, weight: .semibold)).foregroundStyle(color ?? Ink.soft)
+                Text(part).font(Fonts.sys(13, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(color ?? Ink.soft)
                     .padding(.horizontal, 7).padding(.vertical, 2)
                     .background((color ?? .clear).opacity(0.12), in: RoundedRectangle(cornerRadius: 4))
                     .overlay(RoundedRectangle(cornerRadius: 4).stroke((color ?? Ink.faint).opacity(0.55), lineWidth: 0.8))
@@ -98,7 +98,7 @@ struct StudyProsodyPage: View {
         ls.append("句末韵部同色为同部\u{FF08}本首之内\u{FF09}\u{FF1B}只出现一次、不与别句同部的不着色。")
         ls.append("依韵书所记\u{FF0C}不判合律与否。")
         return VStack(alignment: .leading, spacing: 5) {
-            ForEach(ls, id: \.self) { Text($0).font(.system(size: 13)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
+            ForEach(ls, id: \.self) { Text($0).font(Fonts.sys(13, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
         }
         .padding(.top, 4)
         .accessibilityElement(children: .combine)

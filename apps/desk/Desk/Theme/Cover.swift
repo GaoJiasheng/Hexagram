@@ -57,13 +57,13 @@ struct CoverView: View {
                     // 没有插画:上半一抹主题色的淡晕,当中一个大字
                     LinearGradient(colors: [theme.accentColor.opacity(0.16), theme.accentColor.opacity(0)], startPoint: .top, endPoint: .center)
                     Text(String(ls.first?.prefix(1) ?? ""))
-                        .font(Fonts.song(w * 0.56, bold: true)).foregroundStyle(theme.accentColor.opacity(0.2))
+                        .font(Fonts.song(w * 0.56, bold: true, grow: Fonts.fixed)).foregroundStyle(theme.accentColor.opacity(0.2))
                         .position(x: w / 2, y: h * 0.3)
                 }
                 VStack(spacing: w * 0.04) {
                     VStack(spacing: fs * 0.12) {
                         ForEach(ls, id: \.self) { l in
-                            Text(l).font(Fonts.song(fs, bold: true)).kerning(ls.count == 1 && l.count <= 3 ? fs * 0.22 : fs * 0.06)
+                            Text(l).font(Fonts.song(fs, bold: true, grow: Fonts.fixed)).kerning(ls.count == 1 && l.count <= 3 ? fs * 0.22 : fs * 0.06)
                                 .lineLimit(1).minimumScaleFactor(0.5)
                         }
                     }
@@ -74,12 +74,12 @@ struct CoverView: View {
                         HStack(spacing: w * 0.03) {
                             if !mark.isEmpty {
                                 let side = w * 0.092
-                                Text(mark).font(Fonts.song(side * 0.7, bold: true)).foregroundStyle(.white)
+                                Text(mark).font(Fonts.song(side * 0.7, bold: true, grow: Fonts.fixed)).foregroundStyle(.white)
                                     .frame(width: side, height: side)
                                     .background(Self.seal, in: RoundedRectangle(cornerRadius: side * 0.16))
                             }
                             if !line.isEmpty {
-                                Text(line).font(.system(size: max(7, w * 0.058), weight: .medium)).kerning(w * 0.008)
+                                Text(line).font(Fonts.sys(max(7, w * 0.058), weight: .medium, grow: Fonts.fixed)).kerning(w * 0.008)
                                     .foregroundStyle(Self.soft).lineLimit(1).minimumScaleFactor(0.6)
                             }
                         }

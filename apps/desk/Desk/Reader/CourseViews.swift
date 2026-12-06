@@ -30,7 +30,7 @@ private struct CourseFoot: ViewModifier {
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
             if let text {
-                Text(text).font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
+                Text(text).font(Fonts.sys(13, weight: .medium)).foregroundStyle(Ink.soft)
                     .frame(maxWidth: .infinity).padding(.vertical, 12)
                     .background(alignment: .top) {
                         Ink.paper.overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5) }.ignoresSafeArea(edges: .bottom)
@@ -64,7 +64,7 @@ struct CourseListPage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(CourseText.kicker + " · " + BasePack.courseLine(status)).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                    Text(CourseText.kicker + " · " + BasePack.courseLine(status)).font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                     Text(CourseText.title(status.count)).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                 }
                 .padding(.bottom, 14)
@@ -90,17 +90,17 @@ struct CourseListPage: View {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(l.title).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
                     if let n = l.note {
-                        Text(n).font(.system(size: 13.5)).foregroundStyle(Ink.soft).lineSpacing(2).lineLimit(2).multilineTextAlignment(.leading)
+                        Text(n).font(Fonts.sys(13.5)).foregroundStyle(Ink.soft).lineSpacing(2).lineLimit(2).multilineTextAlignment(.leading)
                     }
-                    Text("\(s.total) 步").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                    Text("\(s.total) 步").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                 }
                 Spacer(minLength: 6)
                 if done {
-                    Image(systemName: "checkmark.circle.fill").font(.system(size: 18)).foregroundStyle(accent)
+                    Image(systemName: "checkmark.circle.fill").font(Fonts.sys(18)).foregroundStyle(accent)
                 } else {
                     Text("\(s.seen) / \(s.total)").font(Fonts.num(13, weight: .medium)).foregroundStyle(s.seen > 0 ? accent : Ink.faint)
                 }
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .padding(.vertical, 13)
             .frame(minHeight: 44)
@@ -156,10 +156,10 @@ struct CourseLessonPage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(CourseText.kicker + " · " + CourseText.title(status.count)).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        Text(CourseText.kicker + " · " + CourseText.title(status.count)).font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                         Text(l.title).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                         if let n = l.note {
-                            Text(n).font(.system(size: 15)).lineSpacing(5).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                            Text(n).font(Fonts.sys(15)).lineSpacing(5).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     VStack(alignment: .leading, spacing: 0) {
@@ -171,9 +171,9 @@ struct CourseLessonPage: View {
                     if let nextIndex, let next {
                         Button { next(nextIndex) } label: {
                             HStack(spacing: 6) {
-                                Text("下一课").font(.system(size: 15, weight: .semibold))
+                                Text("下一课").font(Fonts.sys(15, weight: .semibold))
                                 Text(base.course[nextIndex].title).font(Fonts.song(15)).lineLimit(1)
-                                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold))
+                                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold))
                             }
                             .foregroundStyle(accent)
                             .padding(.horizontal, 16).frame(minHeight: 44)
@@ -255,15 +255,15 @@ struct CourseLessonPage: View {
         } label: {
             HStack(alignment: .top, spacing: 10) {
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(c?.tierName ?? "概念").font(.system(size: 11.5, weight: .semibold)).kerning(1.2).foregroundStyle(accent)
+                    Text(c?.tierName ?? "概念").font(Fonts.sys(11.5, weight: .semibold)).kerning(1.2).foregroundStyle(accent)
                     Text(c?.name ?? id).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
                     if let b = c?.brief, !b.isEmpty {
-                        Text(b).font(.system(size: 14)).lineSpacing(3).foregroundStyle(Ink.soft).multilineTextAlignment(.leading)
+                        Text(b).font(Fonts.sys(14)).lineSpacing(3).foregroundStyle(Ink.soft).multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(accent).padding(.top, 22)
+                Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(accent).padding(.top, 22)
             }
             .padding(.horizontal, 14).padding(.vertical, 12)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -288,15 +288,15 @@ struct CourseLessonPage: View {
         if local {
             let text = StudyPlace.text(pack, at)
             VStack(alignment: .leading, spacing: 6) {
-                Text("原文").font(.system(size: 11.5, weight: .semibold)).kerning(1.2).foregroundStyle(accent)
-                Text(place).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
+                Text("原文").font(Fonts.sys(11.5, weight: .semibold)).kerning(1.2).foregroundStyle(accent)
+                Text(place).font(Fonts.sys(12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
                 Text(StudyPlace.excerpt(text, k: at.k, accent: accent, size: 17))
                     .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text).lineLimit(3)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button(action: go) {
                     HStack(spacing: 4) {
-                        Text("去那里").font(.system(size: 13.5, weight: .semibold))
-                        Image(systemName: "arrow.right").font(.system(size: 11, weight: .bold))
+                        Text("去那里").font(Fonts.sys(13.5, weight: .semibold))
+                        Image(systemName: "arrow.right").font(Fonts.sys(11, weight: .bold))
                     }
                     .foregroundStyle(accent)
                     .padding(.horizontal, 12).padding(.vertical, 6)
@@ -318,7 +318,7 @@ struct CourseLessonPage: View {
             .accessibilityAction(.default, go)
         } else if let id = at.book, let b = CrossBook.info(id) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("原文").font(.system(size: 11.5, weight: .semibold)).kerning(1.2).foregroundStyle(accent)
+                Text("原文").font(Fonts.sys(11.5, weight: .semibold)).kerning(1.2).foregroundStyle(accent)
                 Text(CrossBook.bookTitle(id)).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
                 AddBookButton(book: b, accent: accent)
             }

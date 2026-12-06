@@ -247,7 +247,7 @@ struct ReadingSettingsPanel: View {
                     }
                 }
                 .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
-                if let e = store.indexError { Text(e).font(.system(size: 12)).foregroundStyle(Ink.cinnabar) }
+                if let e = store.indexError { Text(e).font(Fonts.sys(12)).foregroundStyle(Ink.cinnabar) }
             }
             if paging {
                 group("翻页方式") {
@@ -256,7 +256,7 @@ struct ReadingSettingsPanel: View {
                     }
                     .pickerStyle(.segmented)
                     if reduceMotion && turn == PageTurn.curl.rawValue {
-                        Text("已开「减弱动态效果」，按滑动翻页。").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                        Text("已开「减弱动态效果」，按滑动翻页。").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                     }
                 }
             }
@@ -269,7 +269,7 @@ struct ReadingSettingsPanel: View {
 
     private func group<C: View>(_ title: String, @ViewBuilder _ c: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
+            Text(title).font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
             c()
         }
     }
@@ -286,12 +286,12 @@ struct ReadingSettingsPanel: View {
             }
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Ink.cinnabar)
+                Image(systemName: "checkmark").font(Fonts.sys(13, weight: .bold)).foregroundStyle(Ink.cinnabar)
                     .opacity(selected ? 1 : 0).frame(width: 16)
                 VStack(alignment: .leading, spacing: 2) {
                     // 字体名用它自己的字形写(没下的先用宋体占位)
                     Text(f.label).font(st == .ready ? f.font(18) : Fonts.song(18)).foregroundStyle(Ink.text)
-                    Text(f.face).font(.system(size: 11)).foregroundStyle(Ink.faint)
+                    Text(f.face).font(Fonts.sys(11)).foregroundStyle(Ink.faint)
                 }
                 Spacer(minLength: 8)
                 trailing(f, st)
@@ -306,12 +306,12 @@ struct ReadingSettingsPanel: View {
     @ViewBuilder private func trailing(_ f: ReadingFont, _ st: FontStore.State) -> some View {
         switch st {
         case .ready:
-            if f.downloadable { Text("已下载").font(.system(size: 12)).foregroundStyle(Ink.faint) }
-            else { Text(f == .song ? "内置" : "系统").font(.system(size: 12)).foregroundStyle(Ink.faint) }
+            if f.downloadable { Text("已下载").font(Fonts.sys(12)).foregroundStyle(Ink.faint) }
+            else { Text(f == .song ? "内置" : "系统").font(Fonts.sys(12)).foregroundStyle(Ink.faint) }
         case .idle:
             HStack(spacing: 5) {
                 Text(store.sizeLabel(f) ?? "").font(Fonts.num(12, weight: .medium)).foregroundStyle(Ink.soft)
-                Image(systemName: "arrow.down.circle").font(.system(size: 17)).foregroundStyle(Ink.soft)
+                Image(systemName: "arrow.down.circle").font(Fonts.sys(17)).foregroundStyle(Ink.soft)
             }
             .accessibilityLabel("下载 \(store.sizeLabel(f) ?? "")")
         case .downloading(let p):
@@ -321,8 +321,8 @@ struct ReadingSettingsPanel: View {
             }
         case .failed(let m):
             HStack(spacing: 4) {
-                Text(m).font(.system(size: 12)).foregroundStyle(Ink.cinnabar)
-                Text("· 重试").font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.cinnabar)
+                Text(m).font(Fonts.sys(12)).foregroundStyle(Ink.cinnabar)
+                Text("· 重试").font(Fonts.sys(12, weight: .semibold)).foregroundStyle(Ink.cinnabar)
             }
         }
     }

@@ -57,12 +57,12 @@ struct AskCard<Answer: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
-                Image(systemName: "questionmark.bubble").font(.system(size: 12, weight: .bold)).accessibilityHidden(true)
-                Text("想一想").font(.system(size: 12.5, weight: .bold)).kerning(2)
+                Image(systemName: "questionmark.bubble").font(Fonts.sys(12, weight: .bold)).accessibilityHidden(true)
+                Text("想一想").font(Fonts.sys(12.5, weight: .bold)).kerning(2)
                 Spacer()
                 if open {
                     Button { toggle(false) } label: {
-                        Text("收起答案").font(.system(size: 12.5, weight: .medium)).foregroundStyle(Ink.faint)
+                        Text("收起答案").font(Fonts.sys(12.5, weight: .medium)).foregroundStyle(Ink.faint)
                     }
                     .buttonStyle(.plain)
                     .accessibilityHint("收起来，再自己想一遍")
@@ -82,8 +82,8 @@ struct AskCard<Answer: View>: View {
             } else {
                 Button { toggle(true) } label: {
                     HStack(spacing: 6) {
-                        Text("想好了，看看书里怎么说").font(.system(size: 14, weight: .semibold))
-                        Image(systemName: "chevron.down").font(.system(size: 11, weight: .bold))
+                        Text("想好了，看看书里怎么说").font(Fonts.sys(14, weight: .semibold))
+                        Image(systemName: "chevron.down").font(Fonts.sys(11, weight: .bold))
                     }
                     .foregroundStyle(tint)
                     .padding(.horizontal, 14).padding(.vertical, 9)

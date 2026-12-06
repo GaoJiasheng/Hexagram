@@ -67,10 +67,11 @@ struct ReaderScreen: View {
                 // 读法包还没下到时照旧出(书首页的声明不受影响)
                 if let d = model.book.disclaimers, !d.isEmpty, StudyStore.pack(model.book.id)?.isForgery != true {
                     // 书包的声明:每章第一页顶上一条;别的页留着同样的高度(页面大小不变,不触发重排)
-                    DisclaimerBanner(lines: d, compact: true)
+                    // 定高随系统字号按比例放(默认档仍是 每行 18 + 16);字放大后一行放不下的缩一点,不折行顶出灰条
+                    DisclaimerBanner(lines: d, compact: true, oneLine: TextScale.shared.isLarge)
                         .frame(maxWidth: 640)
                         .padding(.horizontal, 24)
-                        .frame(height: CGFloat(d.count) * 18 + 16)
+                        .frame(height: CGFloat(d.count) * Fonts.scaled(18, .caption1, grow: Fonts.growGrid) + 16)
                         .opacity(model.current.page == 0 ? 1 : 0)
                         .animation(.easeInOut(duration: 0.2), value: model.current.page == 0)
                 }
@@ -360,17 +361,17 @@ struct ReaderScreen: View {
     @ViewBuilder private var remoteBanner: some View {
         if let p = sync.pending[model.book.id], model.pack.chapters.indices.contains(p.ch - 1) {
             HStack(spacing: 10) {
-                Image(systemName: "ipad.and.iphone").font(.system(size: 13, weight: .semibold)).foregroundStyle(theme.accentColor)
-                Text("另一台设备读到\(remoteLabel(p))").font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.text)
+                Image(systemName: "ipad.and.iphone").font(Fonts.sys(13, weight: .semibold)).foregroundStyle(theme.accentColor)
+                Text("另一台设备读到\(remoteLabel(p))").font(Fonts.sys(14, weight: .medium)).foregroundStyle(Ink.text)
                     .lineLimit(1).minimumScaleFactor(0.75)
                 Button("跳过去") {
                     sync.resolve(model.book.id)
                     withAnimation { model.jump(toChapter: p.ch, seg: p.seg) }
                 }
-                .font(.system(size: 14, weight: .semibold)).foregroundStyle(theme.accentColor)
+                .font(Fonts.sys(14, weight: .semibold)).foregroundStyle(theme.accentColor)
                 Text("·").foregroundStyle(Ink.faint)
                 Button("留在这里") { withAnimation { sync.resolve(model.book.id) } }
-                    .font(.system(size: 14)).foregroundStyle(Ink.soft)
+                    .font(Fonts.sys(14)).foregroundStyle(Ink.soft)
             }
             .padding(.horizontal, 16).padding(.vertical, 10)
             .background(.regularMaterial, in: Capsule())
@@ -441,7 +442,7 @@ struct ReaderScreen: View {
         if model.returnPoint != nil {
             Button { withAnimation { model.goBack() } } label: {
                 Label("回到原处", systemImage: "arrow.uturn.backward")
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(Fonts.sys(14, weight: .semibold))
                     .padding(.horizontal, 14).padding(.vertical, 9)
                     .foregroundStyle(theme.accentColor)
                     .background(.ultraThinMaterial, in: Capsule())
@@ -594,7 +595,7 @@ struct ReaderScreen: View {
                         .transition(.opacity)
                 } else {
                     Text(model.watermark(model.current.ch))
-                        .font(Fonts.song(min(geo.size.width * 0.42, 340), bold: true))
+                        .font(Fonts.song(min(geo.size.width * 0.42, 340), bold: true, grow: Fonts.fixed))
                         .foregroundStyle(theme.accentColor.opacity(0.05))
                         .lineLimit(1).minimumScaleFactor(0.3)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
@@ -650,7 +651,7 @@ struct ReaderScreen: View {
                     }
                     Button { sheet = .marks } label: { Label("划线与批注", systemImage: "highlighter") }
                 } label: {
-                    Image(systemName: "ellipsis").font(.system(size: 15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
+                    Image(systemName: "ellipsis").font(Fonts.sys(15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                         .foregroundStyle(Ink.text)
                         .background(.ultraThinMaterial, in: Circle())
                         .overlay(alignment: .topTrailing) {
@@ -695,7 +696,7 @@ struct ReaderScreen: View {
 
     private var settingsButton: some View {
         ReadingSettingsButton(onChange: { model.touch() }) {
-            Image(systemName: "textformat.size").font(.system(size: 15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
+            Image(systemName: "textformat.size").font(Fonts.sys(15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                 .foregroundStyle(Ink.text)
                 .background(.ultraThinMaterial, in: Circle())
                 .floatHit()
@@ -716,7 +717,7 @@ struct ReaderScreen: View {
 
     private func float(_ icon: String, label: String, on: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: icon).font(.system(size: 15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
+            Image(systemName: icon).font(Fonts.sys(15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                 .foregroundStyle(on ? theme.accentColor : Ink.text)
                 .background(.ultraThinMaterial, in: Circle())
                 .floatHit()
@@ -817,7 +818,7 @@ struct ReaderScreen: View {
                     Capsule().fill(theme.accentColor).frame(width: max(6, 44 * CGFloat(p + 1) / CGFloat(n)), height: 4)
                 }
             Text("\(p + 1) / \(n)")
-                .font(.system(size: 12, weight: .medium).monospacedDigit())
+                .font(Fonts.sys(12, weight: .medium, grow: Fonts.growGrid).monospacedDigit())
                 .foregroundStyle(theme.accentColor)
                 .lineLimit(1).fixedSize()
         }
@@ -834,8 +835,8 @@ struct ReaderScreen: View {
     private func crossBack(_ o: CrossOrigin) -> some View {
         Button { model.touch(); dismiss() } label: {
             HStack(spacing: 4) {
-                Image(systemName: "arrow.uturn.backward").font(.system(size: 11, weight: .bold))
-                Text(o.label).font(.system(size: 12.5, weight: .semibold)).lineLimit(1).fixedSize()
+                Image(systemName: "arrow.uturn.backward").font(Fonts.sys(11, weight: .bold, grow: Fonts.growGrid))
+                Text(o.label).font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).lineLimit(1).fixedSize()
             }
             .foregroundStyle(theme.accentColor)
             .padding(.horizontal, 10).padding(.vertical, 4)
@@ -853,15 +854,15 @@ struct ReaderScreen: View {
     private func trailBar(_ t: ReaderModel.Trail) -> some View {
         let first = t.index == 0, last = t.index == t.locs.count - 1
         return HStack(spacing: 4) {
-            Image(systemName: "square.stack.3d.up").font(.system(size: 11, weight: .semibold)).foregroundStyle(theme.accentColor)
-            Text("\(t.name) · \(t.index + 1) / \(t.locs.count)").font(.system(size: 12, weight: .semibold)).foregroundStyle(theme.accentColor)
+            Image(systemName: "square.stack.3d.up").font(Fonts.sys(11, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(theme.accentColor)
+            Text("\(t.name) · \(t.index + 1) / \(t.locs.count)").font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(theme.accentColor)
                 .lineLimit(1).minimumScaleFactor(0.8)
                 .accessibilityLabel("顺着读，\(t.name)，第 \(t.index + 1) 处，共 \(t.locs.count) 处")
             Spacer(minLength: 6)
             trailButton("上一处", enabled: !first) { model.trailStep(-1) }
             trailButton("下一处", enabled: !last) { model.trailStep(1) }
             Button { withAnimation(.easeOut(duration: 0.2)) { model.trail = nil } } label: {
-                Image(systemName: "xmark").font(.system(size: 10, weight: .bold)).foregroundStyle(Ink.soft)
+                Image(systemName: "xmark").font(Fonts.sys(10, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                     .frame(width: 22, height: 22).background(Ink.line.opacity(0.7), in: Circle())
                     .padding(.vertical, 11).contentShape(Rectangle())
             }
@@ -877,12 +878,12 @@ struct ReaderScreen: View {
             // 整条可点:回到读法表单(换一条或退出);点按区撑到 44 点高
             Button { model.touch(); sheet = .paths } label: {
                 HStack(spacing: 4) {
-                    Image(systemName: "line.3.horizontal.decrease").font(.system(size: 11, weight: .semibold)).foregroundStyle(theme.accentColor)
+                    Image(systemName: "line.3.horizontal.decrease").font(Fonts.sys(11, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(theme.accentColor)
                     ViewThatFits(in: .horizontal) {
                         Text("读法 · \(p.title)  ").foregroundStyle(theme.accentColor) + Text(model.chapter(model.current.ch).title).foregroundStyle(Ink.faint)
                         Text("读法 · \(p.title)").foregroundStyle(theme.accentColor)
                     }
-                    .font(.system(size: 12, weight: .semibold)).lineLimit(1)
+                    .font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).lineLimit(1)
                 }
                 .padding(.vertical, 15).contentShape(Rectangle())
             }
@@ -891,7 +892,7 @@ struct ReaderScreen: View {
             .accessibilityHint("换一条读法或退出")
             Spacer(minLength: 6)
             Button { withAnimation(.easeOut(duration: 0.2)) { model.setPath(nil) } } label: {
-                Image(systemName: "xmark").font(.system(size: 10, weight: .bold)).foregroundStyle(Ink.soft)
+                Image(systemName: "xmark").font(Fonts.sys(10, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                     .frame(width: 22, height: 22).background(Ink.line.opacity(0.7), in: Circle())
                     .padding(.vertical, 11).padding(.horizontal, 11).contentShape(Rectangle())
             }
@@ -903,7 +904,7 @@ struct ReaderScreen: View {
 
     private func trailButton(_ title: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title).font(.system(size: 12.5, weight: .semibold))
+            Text(title).font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid))
                 .foregroundStyle(enabled ? theme.accentColor : Ink.faint)
                 .padding(.horizontal, 9).padding(.vertical, 4)
                 .background(theme.accentColor.opacity(enabled ? 0.1 : 0.04), in: Capsule())
@@ -937,14 +938,26 @@ struct ReaderScreen: View {
                     }
                 }
             }
-            .font(.system(size: 12, weight: .medium)).foregroundStyle(theme.accentColor)
+            .font(Fonts.sys(12, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(theme.accentColor)
             if model.learnedFlash == model.current.ch {
                 LearnedStamp(color: theme.accentColor)
                     .transition(reduceMotion ? .opacity : .asymmetric(insertion: .scale(scale: 2.2).combined(with: .opacity), removal: .opacity))   // 减弱动态效果:不盖印,只淡入
             }
             Spacer()
             if !model.showTranslation && model.current.page == 0 && !model.isEndPageSafe && model.learnedFlash != model.current.ch && model.crossOrigin == nil {   // 跨书进来的页脚让给「回到《…》」
-                Label("轻点一段看译文", systemImage: "hand.tap").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                Group {
+                    if TextScale.shared.isLarge {
+                        // 系统字号大时页脚放不下整句(截成「轻点…」):依次退到短句、只留图标
+                        ViewThatFits(in: .horizontal) {
+                            Label("轻点一段看译文", systemImage: "hand.tap").lineLimit(1)
+                            Label("看译文", systemImage: "hand.tap").lineLimit(1)
+                            Image(systemName: "hand.tap").accessibilityLabel("轻点一段看译文")
+                        }
+                    } else {
+                        Label("轻点一段看译文", systemImage: "hand.tap")
+                    }
+                }
+                .font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
                 Spacer()
             }
         }
@@ -967,9 +980,9 @@ struct ReaderScreen: View {
                              openSub: { k in model.touch(); openDeep(r.ch, sub: k) },
                              showAll: { model.touch(); sheet = .subs(r.ch) })
                 if let y = ch.yanyi, !y.isEmpty {
-                    Text("延伸").font(.system(size: 12, weight: .semibold)).foregroundStyle(theme.accentColor).kerning(2)
+                    Text("延伸").font(Fonts.sys(12, weight: .semibold)).foregroundStyle(theme.accentColor).kerning(2)
                     ForEach(y, id: \.self) { p in
-                        Text(p).font(.system(size: 15)).lineSpacing(7).foregroundStyle(Ink.soft)
+                        Text(p).font(Fonts.sys(15)).lineSpacing(7).foregroundStyle(Ink.soft)
                     }
                 }
                 // 周易每卦:相连的卦(综、错、互、卦序前后,序卦 / 杂卦说它的那一句)
@@ -991,7 +1004,7 @@ struct ReaderScreen: View {
                     Button { model.jump(toChapter: next) } label: {
                         HStack {
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(model.plan != nil ? "读法 · 下一\(model.book.unit)" : "下一\(model.book.unit)").font(.system(size: 12)).opacity(0.85)
+                                Text(model.plan != nil ? "读法 · 下一\(model.book.unit)" : "下一\(model.book.unit)").font(Fonts.sys(12)).opacity(0.85)
                                 Text(model.chapter(next).title).font(Fonts.song(18, bold: true))
                             }
                             Spacer()
@@ -1005,7 +1018,7 @@ struct ReaderScreen: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("「\(p.title)」到这里读完了").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
                         Button { withAnimation { model.setPath(nil) } } label: {
-                            Label("通读全书", systemImage: "book").font(.system(size: 15, weight: .semibold)).foregroundStyle(theme.accentColor)
+                            Label("通读全书", systemImage: "book").font(Fonts.sys(15, weight: .semibold)).foregroundStyle(theme.accentColor)
                                 .padding(.horizontal, 14).padding(.vertical, 8).background(theme.accentColor.opacity(0.1), in: Capsule())
                         }
                         .buttonStyle(.plain)
@@ -1037,10 +1050,10 @@ struct NoteSheet: View {
                 if let xref {
                     Button(action: openXref) {
                         HStack(spacing: 8) {
-                            Text("互指").font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                            Text("互指").font(Fonts.sys(12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                             Text(xref).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
                             Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(accent)
+                            Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(accent)
                         }
                         .padding(.horizontal, 14).padding(.vertical, 11).frame(minHeight: 44)
                         .background(accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
@@ -1073,11 +1086,11 @@ struct NoteContent: View {
             Text(note.k).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
             if let r = note.r { Text(r).font(Fonts.num(15, weight: .medium)).foregroundStyle(accent) }
         }
-        Text(note.d).font(.system(size: 17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
+        Text(note.d).font(Fonts.sys(17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
         if let x = note.x {
             HStack(alignment: .top, spacing: 12) {
                 RoundedRectangle(cornerRadius: 2).fill(accent.opacity(0.7)).frame(width: 3)
-                Text(x).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.soft)
+                Text(x).font(Fonts.sys(16)).lineSpacing(7).foregroundStyle(Ink.soft)
             }
             .padding(.top, 2)
         }
@@ -1095,7 +1108,7 @@ struct ChapterMark: View {
     var body: some View {
         Group {
             if sec >= goal {
-                Image(systemName: "checkmark").font(.system(size: 10, weight: .heavy)).foregroundStyle(.white)
+                Image(systemName: "checkmark").font(Fonts.sys(10, weight: .heavy)).foregroundStyle(.white)
                     .frame(width: 20, height: 20)
                     .background(color, in: RoundedRectangle(cornerRadius: 5))
                     .rotationEffect(.degrees(-6))
@@ -1151,7 +1164,7 @@ struct ChapterLearnedTag: View {
         if sec >= goal {
             LearnedStamp(color: color)
         } else if sec > 0 {
-            Text((sec < 60 ? "已读不到 1 分钟" : "已读 \(sec / 60) 分钟") + " · " + Self.toGo(goal - sec)).font(.system(size: 12)).foregroundStyle(Ink.faint)
+            Text((sec < 60 ? "已读不到 1 分钟" : "已读 \(sec / 60) 分钟") + " · " + Self.toGo(goal - sec)).font(Fonts.sys(12)).foregroundStyle(Ink.faint)
         }
     }
 
@@ -1167,8 +1180,8 @@ struct LearnedStamp: View {
     let color: Color
     var body: some View {
         HStack(spacing: 3) {
-            Image(systemName: "checkmark").font(.system(size: 8, weight: .heavy))
-            Text("学过").font(Fonts.song(10, bold: true))
+            Image(systemName: "checkmark").font(Fonts.sys(8, weight: .heavy, grow: Fonts.growGrid))
+            Text("学过").font(Fonts.song(10, bold: true, grow: Fonts.growGrid))
         }
         .foregroundStyle(.white)
         .padding(.horizontal, 6).padding(.vertical, 2.5)
@@ -1205,10 +1218,10 @@ struct LayoutProgressView: View {
         VStack(spacing: 14) {
             Text("正在排版 \(Int(progress * 100))%").font(Fonts.song(17)).foregroundStyle(Ink.soft)
             ProgressView(value: progress).progressViewStyle(.linear).tint(accent).frame(maxWidth: 220)
-            Text("这一章很长，排好就能翻页").font(.system(size: 13)).foregroundStyle(Ink.faint)
+            Text("这一章很长，排好就能翻页").font(Fonts.sys(13)).foregroundStyle(Ink.faint)
             if let cancel {
                 Button(action: cancel) {
-                    Text("取消").font(.system(size: 15, weight: .medium)).foregroundStyle(Ink.text)
+                    Text("取消").font(Fonts.sys(15, weight: .medium)).foregroundStyle(Ink.text)
                         .padding(.horizontal, 22).frame(height: 44)
                         .background(Ink.card, in: Capsule())
                         .overlay(Capsule().stroke(Ink.line, lineWidth: 0.5))

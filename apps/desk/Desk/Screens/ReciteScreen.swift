@@ -276,14 +276,14 @@ struct ReciteEntry: View {
             } else if !s.recite.isEmpty {
                 Button { open(nil) } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: "text.quote").font(.system(size: 16, weight: .medium)).foregroundStyle(book.theme.accentColor).frame(width: 22)
+                        Image(systemName: "text.quote").font(Fonts.sys(16, weight: .medium)).foregroundStyle(book.theme.accentColor).frame(width: 22)
                         VStack(alignment: .leading, spacing: 3) {
                             Text("背诵").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
                             Text(rows.map { "\($0.0) \($0.1.known) / \($0.1.total)" }.joined(separator: " · "))
-                                .font(.system(size: 12.5)).foregroundStyle(Ink.soft).lineLimit(2)
+                                .font(Fonts.sys(12.5)).foregroundStyle(Ink.soft).lineLimit(2)
                         }
                         Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                        Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(Ink.faint)
                     }
                     .padding(.horizontal, 16).padding(.vertical, 13)
                     .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
@@ -301,10 +301,10 @@ struct ReciteEntry: View {
         let accent = book.theme.accentColor
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {
-                Image(systemName: "text.quote").font(.system(size: 16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                Image(systemName: "text.quote").font(Fonts.sys(16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                 Text("背诵与自测").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
                 Spacer(minLength: 0)
-                Text("记录只在本机").font(.system(size: 11.5)).foregroundStyle(Ink.faint)
+                Text("记录只在本机").font(Fonts.sys(11.5)).foregroundStyle(Ink.faint)
             }
             .padding(.bottom, 6)
             .accessibilityElement(children: .combine)
@@ -315,7 +315,7 @@ struct ReciteEntry: View {
                 row(title: r.0, sub: "会了 \(r.1.known) / \(r.1.total)", icon: nil, value: r.1.total > 0 ? Double(r.1.known) / Double(r.1.total) : 0) { open(i) }
                     .accessibilityLabel("背诵 · \(r.0)，会了 \(r.1.known) 条，共 \(r.1.total) 条")
             }
-            Text("自测").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)
+            Text("自测").font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(accent)
                 .padding(.top, rows.isEmpty ? 4 : 16).padding(.bottom, 6)
                 .accessibilityAddTraits(.isHeader)
             ForEach(Array(s.quiz.enumerated()), id: \.offset) { i, q in
@@ -347,17 +347,17 @@ struct ReciteEntry: View {
         Button(action: action) {
             HStack(spacing: 12) {
                 if let icon {
-                    Image(systemName: icon).font(.system(size: 14, weight: .medium)).foregroundStyle(book.theme.accentColor).frame(width: 22)
+                    Image(systemName: icon).font(Fonts.sys(14, weight: .medium)).foregroundStyle(book.theme.accentColor).frame(width: 22)
                 }
                 VStack(alignment: .leading, spacing: 5) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
                         Spacer(minLength: 6)
-                        Text(sub).font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                        Text(sub).font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
                     }
                     if let value { ProgressBar(value: value, tint: book.theme.accentColor) }
                 }
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .padding(.vertical, 11)
             .contentShape(Rectangle())
@@ -445,13 +445,13 @@ struct ReciteScreen: View {
     private var topBar: some View {
         HStack(spacing: 10) {
             Button { dismiss() } label: {
-                Image(systemName: "xmark").font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+                Image(systemName: "xmark").font(Fonts.sys(15, weight: .semibold)).frame(width: 38, height: 38)
                     .foregroundStyle(Ink.text).background(.ultraThinMaterial, in: Circle())
             }
             .accessibilityLabel("关闭背诵")
             if group != nil, (study?.recite.count ?? 0) > 1 {
                 Button { clock.settle(); group = nil } label: {
-                    Text("换一组").font(.system(size: 14, weight: .semibold)).padding(.horizontal, 12).frame(height: 38)
+                    Text("换一组").font(Fonts.sys(14, weight: .semibold)).padding(.horizontal, 12).frame(height: 38)
                         .foregroundStyle(Ink.text).background(.ultraThinMaterial, in: Capsule())
                 }
                 .accessibilityLabel("换一组背诵")
@@ -464,7 +464,7 @@ struct ReciteScreen: View {
                     }
                     .pickerStyle(.inline)
                 } label: {
-                    Label(mode.label, systemImage: "eye.slash").font(.system(size: 14, weight: .semibold))
+                    Label(mode.label, systemImage: "eye.slash").font(Fonts.sys(14, weight: .semibold))
                         .padding(.horizontal, 12).frame(height: 38)
                         .foregroundStyle(Ink.text).background(.ultraThinMaterial, in: Capsule())
                 }
@@ -481,7 +481,7 @@ struct ReciteScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("背诵").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
-                Text("《\(book.title)》· 选一组").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                Text("《\(book.title)》· 选一组").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
                 ForEach(Array(s.recite.enumerated()), id: \.offset) { i, g in
                     let p = ReciteStore.shared.progress(book.id, g.title, cards: ReciteDeck.cards(g, study: s, pack: target.pack, book: book))
                     Button { group = i } label: {
@@ -502,7 +502,7 @@ struct ReciteScreen: View {
                     .accessibilityLabel("\(g.title)，会了 \(p.known) 条，共 \(p.total) 条")
                     .accessibilityAddTraits(.isButton)
                 }
-                Text("记录只存在这台设备上。").font(.system(size: 12)).foregroundStyle(Ink.faint).padding(.top, 4)
+                Text("记录只存在这台设备上。").font(Fonts.sys(12)).foregroundStyle(Ink.faint).padding(.top, 4)
             }
             .padding(.horizontal, 22).padding(.top, 12)
             .frame(maxWidth: 640).frame(maxWidth: .infinity)
@@ -522,9 +522,9 @@ struct ReciteScreen: View {
             VStack(spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(c.title).font(Fonts.song(15)).foregroundStyle(Ink.soft).lineLimit(1)
-                    if let n = c.note, !n.isEmpty { Text(n).font(.system(size: 12)).foregroundStyle(theme.accentColor).lineLimit(1) }
+                    if let n = c.note, !n.isEmpty { Text(n).font(Fonts.sys(12)).foregroundStyle(theme.accentColor).lineLimit(1) }
                     Spacer()
-                    Text("还剩 \(queue.count) 条 · 共 \(total)").font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+                    Text("还剩 \(queue.count) 条 · 共 \(total)").font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
                 }
                 .accessibilityElement(children: .combine)
                 .padding(.bottom, c.isPaged ? 8 : 14)
@@ -641,11 +641,11 @@ struct ReciteScreen: View {
         let n = c.pages.count
         return HStack(spacing: 10) {
             Button { turn(to: pg - 1) } label: {
-                Image(systemName: "chevron.left").font(.system(size: 13, weight: .bold)).frame(width: 32, height: 32).contentShape(Rectangle())
+                Image(systemName: "chevron.left").font(Fonts.sys(13, weight: .bold)).frame(width: 32, height: 32).contentShape(Rectangle())
             }
             .buttonStyle(.plain).foregroundStyle(pg > 0 ? theme.accentColor : Ink.faint).disabled(pg == 0)
             .accessibilityLabel("上一屏")
-            Text("整篇 · 第 \(pg + 1) / \(n) 屏").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(Ink.soft).fixedSize()
+            Text("整篇 · 第 \(pg + 1) / \(n) 屏").font(Fonts.sys(12.5, weight: .semibold)).foregroundStyle(Ink.soft).fixedSize()
             HStack(spacing: 4) {
                 ForEach(0..<n, id: \.self) { i in
                     Capsule().fill(i == pg ? theme.accentColor : theme.accentColor.opacity(i < pg ? 0.45 : 0.15))
@@ -657,7 +657,7 @@ struct ReciteScreen: View {
             .clipped()
             .accessibilityHidden(true)
             Button { turn(to: pg + 1) } label: {
-                Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).frame(width: 32, height: 32).contentShape(Rectangle())
+                Image(systemName: "chevron.right").font(Fonts.sys(13, weight: .bold)).frame(width: 32, height: 32).contentShape(Rectangle())
             }
             .buttonStyle(.plain).foregroundStyle(pg < n - 1 ? theme.accentColor : Ink.faint).disabled(pg >= n - 1)
             .accessibilityLabel("下一屏")
@@ -677,7 +677,7 @@ struct ReciteScreen: View {
     }
 
     private func chip(_ s: String, icon: String) -> some View {
-        Label(s, systemImage: icon).font(.system(size: 13.5, weight: .medium))
+        Label(s, systemImage: icon).font(Fonts.sys(13.5, weight: .medium))
             .padding(.horizontal, 12).padding(.vertical, 8)
             .foregroundStyle(Ink.soft)
             .background(Ink.line.opacity(0.6), in: Capsule())
@@ -714,17 +714,17 @@ struct ReciteScreen: View {
         let p = ReciteStore.shared.progress(book.id, g.title, cards: cards)
         return VStack(spacing: 16) {
             Spacer()
-            Image(systemName: "checkmark.seal").font(.system(size: 40, weight: .light)).foregroundStyle(theme.accentColor).accessibilityHidden(true)
+            Image(systemName: "checkmark.seal").font(Fonts.sys(40, weight: .light)).foregroundStyle(theme.accentColor).accessibilityHidden(true)
             Text(cards.isEmpty ? "这一组没有能背的条目" : "这一轮过完了").font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text)
             if !cards.isEmpty {
-                Text("「\(g.title)」会了 \(p.known) 条，共 \(p.total) 条").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                Text("「\(g.title)」会了 \(p.known) 条，共 \(p.total) 条").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
                 Button { begin() } label: {
                     Text("再过一遍").font(Fonts.song(17, bold: true)).padding(.horizontal, 28).padding(.vertical, 12)
                         .foregroundStyle(.white).background(theme.accentColor, in: Capsule())
                 }
                 .buttonStyle(.plain)
             }
-            Button("返回") { dismiss() }.font(.system(size: 15, weight: .medium)).foregroundStyle(Ink.soft)
+            Button("返回") { dismiss() }.font(Fonts.sys(15, weight: .medium)).foregroundStyle(Ink.soft)
             Spacer()
         }
         .frame(maxWidth: .infinity)

@@ -227,21 +227,21 @@ struct ImportCard: View {
     private var isDone: Bool { if case .done = center.state { return true } else { return false } }
 
     private func waiting(_ s: String) -> some View {
-        VStack(spacing: 12) { ProgressView(); Text(s).font(.system(size: 15)).foregroundStyle(Ink.soft) }
+        VStack(spacing: 12) { ProgressView(); Text(s).font(Fonts.sys(15)).foregroundStyle(Ink.soft) }
             .frame(maxWidth: .infinity).padding(.top, 80)
     }
 
     private func failed(_ m: String) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            Image(systemName: "exclamationmark.triangle").font(.system(size: 28, weight: .medium)).foregroundStyle(Ink.cinnabar)
+            Image(systemName: "exclamationmark.triangle").font(Fonts.sys(28, weight: .medium)).foregroundStyle(Ink.cinnabar)
             Text("这个书包导不进来").font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text)
-            Text(m).font(.system(size: 15)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+            Text(m).font(Fonts.sys(15)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
             // 走查 U-14:此前写「我的 → 自定义导入」,App 里没有叫「我的」的入口。改指真实入口,并直接给一条能点的
             Text("书包的格式见「添书 → 导入 → 怎么做一本书包」（账号面板里的「自定义导入」是同一页）；用校验器 deskbook.mjs validate 查一遍，会指出是哪个文件、哪一块。")
-                .font(.system(size: 13)).foregroundStyle(Ink.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                .font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             NavigationLink { CustomImportScreen() } label: {
-                Label("怎么做一本书包", systemImage: "questionmark.circle").font(.system(size: 14, weight: .medium))
+                Label("怎么做一本书包", systemImage: "questionmark.circle").font(Fonts.sys(14, weight: .medium))
             }
             Button("好") { center.close() }.buttonStyle(.borderedProminent).padding(.top, 6)
         }
@@ -249,10 +249,10 @@ struct ImportCard: View {
 
     private func done(_ b: BookInfo, _ updated: Bool) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            Image(systemName: "checkmark.seal.fill").font(.system(size: 30)).foregroundStyle(b.theme.accentColor)
+            Image(systemName: "checkmark.seal.fill").font(Fonts.sys(30)).foregroundStyle(b.theme.accentColor)
             Text(updated ? "已更新到第 \(b.revision ?? 1) 版" : "《\(b.title)》已放上书桌").font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text)
             Text(updated ? "阅读进度、时长、划线与批注都照旧。" : "书只存在这台设备上。换一台设备要再导入一次；进度与划线登录后跟着账号走。")
-                .font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                .font(Fonts.sys(15)).foregroundStyle(Ink.soft).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 12) {
                 Button { center.close(read: true) } label: {
                     Text("现在读").font(Fonts.song(17, bold: true)).frame(maxWidth: .infinity).padding(.vertical, 13)
@@ -260,7 +260,7 @@ struct ImportCard: View {
                 }
                 .buttonStyle(.plain)
                 Button { center.close() } label: {
-                    Text("好").font(.system(size: 16, weight: .semibold)).frame(width: 90).padding(.vertical, 13)
+                    Text("好").font(Fonts.sys(16, weight: .semibold)).frame(width: 90).padding(.vertical, 13)
                         .background(Ink.line.opacity(0.6), in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(Ink.text)
                 }
                 .buttonStyle(.plain)
@@ -280,15 +280,15 @@ struct ImportCard: View {
                 .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
                 .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(b.kindLabel + (b.category.map { " · \($0)" } ?? "")).font(.system(size: 12, weight: .semibold)).foregroundStyle(accent)
+                    Text(b.kindLabel + (b.category.map { " · \($0)" } ?? "")).font(Fonts.sys(12, weight: .semibold)).foregroundStyle(accent)
                     Text(b.title).font(Fonts.song(23, bold: true)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                     if let s = b.subtitle { Text(s).font(Fonts.song(15)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
-                    if !b.attribution.isEmpty { Text(b.attribution).font(.system(size: 13)).foregroundStyle(Ink.soft) }
+                    if !b.attribution.isEmpty { Text(b.attribution).font(Fonts.sys(13)).foregroundStyle(Ink.soft) }
                     Text("\(b.chapters) \(b.unit) · \(ByteCountFormatter.string(fromByteCount: Int64(p.fileBytes), countStyle: .file))" + (p.mediaFiles > 0 ? " · \(p.mediaFiles) 个图片与视频" : ""))
-                        .font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+                        .font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
                 }
             }
-            if !b.brief.isEmpty { Text(b.brief).font(.system(size: 15)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true) }
+            if !b.brief.isEmpty { Text(b.brief).font(Fonts.sys(15)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true) }
             DisclaimerBanner(lines: b.disclaimers ?? [])
             VStack(alignment: .leading, spacing: 6) {
                 if let s = b.sourceLine { row("来源", s) }
@@ -299,22 +299,22 @@ struct ImportCard: View {
             }
             .padding(14)
             .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
-            Label("只存在这台设备上，不上传。", systemImage: "lock.iphone").font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
+            Label("只存在这台设备上，不上传。", systemImage: "lock.iphone").font(Fonts.sys(13, weight: .medium)).foregroundStyle(Ink.soft)
             if let rel {
                 switch rel {
                 case .new: primary("放上书桌", accent)
                 case .update(let from):
-                    Text("书桌上已有第 \(from) 版。更新后阅读进度、划线与批注照旧。").font(.system(size: 14)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                    Text("书桌上已有第 \(from) 版。更新后阅读进度、划线与批注照旧。").font(Fonts.sys(14)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                     primary("更新到第 \(b.revision ?? 1) 版", accent)
                 case .same(let r):
-                    Text("书桌上已经有这本（第 \(r) 版），不用再导入。").font(.system(size: 14)).foregroundStyle(Ink.text)
+                    Text("书桌上已经有这本（第 \(r) 版），不用再导入。").font(Fonts.sys(14)).foregroundStyle(Ink.text)
                     Button("好") { center.close() }.buttonStyle(.bordered)
                 case .older(let r):
-                    Text("书桌上已有更新的第 \(r) 版，这一份是旧版，不导入。").font(.system(size: 14)).foregroundStyle(Ink.text)
+                    Text("书桌上已有更新的第 \(r) 版，这一份是旧版，不导入。").font(Fonts.sys(14)).foregroundStyle(Ink.text)
                     Button("好") { center.close() }.buttonStyle(.bordered)
                 }
             } else {
-                HStack(spacing: 10) { ProgressView(); Text("正在放上书桌…").font(.system(size: 15)).foregroundStyle(Ink.soft) }
+                HStack(spacing: 10) { ProgressView(); Text("正在放上书桌…").font(Fonts.sys(15)).foregroundStyle(Ink.soft) }
             }
         }
     }
@@ -329,8 +329,8 @@ struct ImportCard: View {
 
     private func row(_ k: String, _ v: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text(k).font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.faint).frame(width: 34, alignment: .leading)
-            Text(v).font(.system(size: 13)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            Text(k).font(Fonts.sys(12, weight: .semibold)).foregroundStyle(Ink.faint).frame(width: 34, alignment: .leading)
+            Text(v).font(Fonts.sys(13)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
         }
     }
 }
@@ -349,19 +349,19 @@ struct CustomImportScreen: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("自己做一本书，放上书桌").font(Fonts.song(24, bold: true)).foregroundStyle(Ink.text)
                     Text("书桌读的每一本书都是一个「书包」：一个 .deskbook 文件。格式是公开的，谁都可以照着它做一本——读书笔记、讲义、科普文集、带动图的健身书——导进自己的书桌，和典籍一样划线、记时长、学完。")
-                        .font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
+                        .font(Fonts.sys(15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
                 }
                 importButtons
                 section("书包是什么") {
                     Text("一个 zip：里面一份 book.json（书名、作者、门类、目录），每章一个 json 文件，另有图片与短视频。三种体裁：")
-                        .font(.system(size: 14)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                        .font(Fonts.sys(14)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                     kindRow("典籍", "原文分段、译文、字词注，章末一篇深读；像这里的典籍那样翻页读")
                     kindRow("现代书", "一章一篇文章，纵向长文；可带图解、图片与循环播放的动图")
                     kindRow("文集", "若干独立文章，各有作者与日期；目录是文章列表")
                 }
                 section("让 AI 助手帮你做") {
                     Text("做书在电脑上做。把做书用的 skill 装进 AI 助手，它会照书包标准把你的讲义、笔记、文章做成一本书。")
-                        .font(.system(size: 14)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                        .font(Fonts.sys(14)).foregroundStyle(Ink.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                     step(1, "装上 skill", "在电脑上下载 deskbook-skill.zip，解压得到 deskbook 文件夹。用 Claude Code 的，把它放进 ~/.claude/skills/；别的助手，按它装 skill 的办法装，或直接把文件夹里的 SKILL.md 与 standard.md 交给它。")
                     step(2, "说一句「做成书包」", "把材料给它，说「把这份讲义做成书包」。它先列提纲等你点头，再一章一章写，每章写完自己校验，最后打包，交给你一个 .deskbook 文件。")
                     step(3, "传到这台设备", "隔空投送过来，或存进「文件」后点上面的「从文件导入」，或在分享菜单里选「用书桌打开」。放在网上的，点「粘贴链接」。")
@@ -382,7 +382,7 @@ struct CustomImportScreen: View {
                     Link(destination: DeskStandard.skill) { linkRow("做书用的 skill", "deskbook-skill.zip，交给 AI 助手照标准起草", icon: "wand.and.stars") }
                 }
                 section("示例书包") {
-                    Text("点一本直接导入看看（四本加起来不到 0.5 MB）。").font(.system(size: 13)).foregroundStyle(Ink.soft)
+                    Text("点一本直接导入看看（四本加起来不到 0.5 MB）。").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
                     ForEach(DeskStandard.samples, id: \.file) { s in
                         Button { ImportCenter.shared.fetch(DeskStandard.sample(s.file)) } label: { linkRow(s.title, s.kind, icon: "shippingbox", chevron: "arrow.down.circle") }
                             .buttonStyle(.plain)
@@ -398,8 +398,8 @@ struct CustomImportScreen: View {
                     }
                 }
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("导入的书只存在这台设备上，不上传。", systemImage: "lock.iphone").font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
-                    Text("书桌读书包格式 v\(DeskStandard.version)。遇到更新版本的书包，会提示升级 App。").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                    Label("导入的书只存在这台设备上，不上传。", systemImage: "lock.iphone").font(Fonts.sys(13, weight: .medium)).foregroundStyle(Ink.soft)
+                    Text("书桌读书包格式 v\(DeskStandard.version)。遇到更新版本的书包，会提示升级 App。").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                 }
             }
             .frame(maxWidth: 560, alignment: .leading)
@@ -422,7 +422,7 @@ struct CustomImportScreen: View {
     private var importButtons: some View {
         HStack(spacing: 12) {
             Button { picking = true } label: {
-                Label("从文件导入", systemImage: "folder").font(.system(size: 15, weight: .semibold))
+                Label("从文件导入", systemImage: "folder").font(Fonts.sys(15, weight: .semibold))
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
                     .background(Ink.cinnabar, in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(.white)
             }
@@ -432,7 +432,7 @@ struct CustomImportScreen: View {
                 link = clip.flatMap { $0.hasPrefix("https://") ? $0 : nil } ?? ""
                 askLink = true
             } label: {
-                Label("粘贴链接", systemImage: "link").font(.system(size: 15, weight: .semibold))
+                Label("粘贴链接", systemImage: "link").font(Fonts.sys(15, weight: .semibold))
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
                     .background(Ink.cinnabar.opacity(0.1), in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(Ink.cinnabar)
             }
@@ -442,7 +442,7 @@ struct CustomImportScreen: View {
 
     private func section<C: View>(_ title: String, @ViewBuilder _ c: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
+            Text(title).font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
             c()
         }
         .padding(18)
@@ -453,29 +453,29 @@ struct CustomImportScreen: View {
     private func kindRow(_ k: String, _ d: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text(k).font(Fonts.song(15, bold: true)).foregroundStyle(Ink.cinnabar).frame(width: 48, alignment: .leading)
-            Text(d).font(.system(size: 14)).foregroundStyle(Ink.text).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+            Text(d).font(Fonts.sys(14)).foregroundStyle(Ink.text).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private func step(_ n: Int, _ t: String, _ d: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Text("\(n)").font(Fonts.num(13, weight: .bold)).foregroundStyle(.white).frame(width: 24, height: 24).background(Ink.cinnabar, in: Circle())
+            Text("\(n)").font(Fonts.num(13, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(.white).frame(width: 24, height: 24).background(Ink.cinnabar, in: Circle())
             VStack(alignment: .leading, spacing: 3) {
-                Text(t).font(.system(size: 15, weight: .semibold)).foregroundStyle(Ink.text)
-                Text(d).font(.system(size: 13.5)).foregroundStyle(Ink.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                Text(t).font(Fonts.sys(15, weight: .semibold)).foregroundStyle(Ink.text)
+                Text(d).font(Fonts.sys(13.5)).foregroundStyle(Ink.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
 
     private func linkRow(_ t: String, _ sub: String, icon: String, chevron: String = "chevron.right") -> some View {
         HStack(spacing: 12) {
-            Image(systemName: icon).font(.system(size: 16, weight: .medium)).foregroundStyle(Ink.soft).frame(width: 22).accessibilityHidden(true)
+            Image(systemName: icon).font(Fonts.sys(16, weight: .medium)).foregroundStyle(Ink.soft).frame(width: 22).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(t).font(.system(size: 15, weight: .medium)).foregroundStyle(Ink.text)
-                Text(sub).font(.system(size: 12)).foregroundStyle(Ink.faint)
+                Text(t).font(Fonts.sys(15, weight: .medium)).foregroundStyle(Ink.text)
+                Text(sub).font(Fonts.sys(12)).foregroundStyle(Ink.faint)
             }
             Spacer(minLength: 0)
-            Image(systemName: chevron).font(.system(size: 13, weight: .semibold)).foregroundStyle(Ink.faint).accessibilityHidden(true)
+            Image(systemName: chevron).font(Fonts.sys(13, weight: .semibold)).foregroundStyle(Ink.faint).accessibilityHidden(true)
         }
         .contentShape(Rectangle())
     }

@@ -83,23 +83,23 @@ struct DeskbookChapterRow: View {
                     .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                 if book.isCollection {
                     Text(([c.meta?.author, c.meta?.date].compactMap { $0 } + ["\(minutes) 分钟"]).joined(separator: " · "))
-                        .font(.system(size: 12)).foregroundStyle(Ink.faint)
+                        .font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                 }
                 if let line = (rich ? c.meta?.summary : nil) ?? c.meta?.subtitle ?? c.meta?.idea, !line.isEmpty {
-                    Text(line).font(.system(size: 13)).foregroundStyle(Ink.soft).lineLimit(2).multilineTextAlignment(.leading)
+                    Text(line).font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(2).multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if rich {
                     HStack(spacing: 8) {
-                        Text("\(minutes) 分钟").font(.system(size: 11.5)).foregroundStyle(Ink.faint)
-                        if current { Text("正在读").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }
+                        Text("\(minutes) 分钟").font(Fonts.sys(11.5)).foregroundStyle(Ink.faint)
+                        if current { Text("正在读").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(accent) }
                     }
-                } else if current { Text("正在读").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }
+                } else if current { Text("正在读").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(accent) }
             }
             Spacer(minLength: 6)
             if marks > 0 {
                 HStack(spacing: 2) {
-                    Image(systemName: "highlighter").font(.system(size: 11, weight: .medium))
+                    Image(systemName: "highlighter").font(Fonts.sys(11, weight: .medium))
                     Text("\(marks)").font(Fonts.num(11, weight: .semibold))
                 }
                 .foregroundStyle(HLColor.markColor(0)).padding(.top, 3)
@@ -125,11 +125,11 @@ private struct HubTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Image(systemName: icon).font(.system(size: 13, weight: .semibold)).frame(width: 18, height: 18)
-                Text(kicker).font(.system(size: 12, weight: .bold)).kerning(1)
+                Image(systemName: icon).font(Fonts.sys(13, weight: .semibold, grow: Fonts.growGrid)).frame(width: 18, height: 18)
+                Text(kicker).font(Fonts.sys(12, weight: .bold)).kerning(1)
                 Spacer(minLength: 0)
                 if done {
-                    Image(systemName: "checkmark").font(.system(size: 9, weight: .heavy)).foregroundStyle(.white)
+                    Image(systemName: "checkmark").font(Fonts.sys(9, weight: .heavy)).foregroundStyle(.white)
                         .frame(width: 18, height: 18).background(accent, in: RoundedRectangle(cornerRadius: 5))
                 }
             }
@@ -138,7 +138,7 @@ private struct HubTile: View {
             Text(title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text).lineLimit(2).multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 2)
-            Text(foot).font(.system(size: 12, weight: current ? .semibold : .regular)).foregroundStyle(current ? accent : Ink.faint).lineLimit(1).minimumScaleFactor(0.8)
+            Text(foot).font(Fonts.sys(12, weight: current ? .semibold : .regular)).foregroundStyle(current ? accent : Ink.faint).lineLimit(1).minimumScaleFactor(0.8)
         }
         .padding(14)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -221,13 +221,13 @@ struct ArticleTOCSheet: View {
                     Section {
                         Button(action: openMap) {
                             HStack(spacing: 12) {
-                                Image(systemName: "point.3.connected.trianglepath.dotted").font(.system(size: 16, weight: .semibold)).foregroundStyle(accent).frame(width: 38, alignment: .leading)
+                                Image(systemName: "point.3.connected.trianglepath.dotted").font(Fonts.sys(16, weight: .semibold)).foregroundStyle(accent).frame(width: 38, alignment: .leading)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("思想脑图").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                                    Text("\(t.branches) 条主线 · \(t.count) 个节点").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                                    Text("\(t.branches) 条主线 · \(t.count) 个节点").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                                 }
                                 Spacer()
-                                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                                Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(Ink.faint)
                             }
                             .contentShape(Rectangle())
                         }
@@ -289,7 +289,7 @@ private struct TOCHeader: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text(title).font(Fonts.song(15, bold: true)).foregroundStyle(Ink.text)
-            if let note { Text(note).font(.system(size: 12)).foregroundStyle(Ink.faint) }
+            if let note { Text(note).font(Fonts.sys(12)).foregroundStyle(Ink.faint) }
         }
         .textCase(nil)
     }
@@ -390,7 +390,7 @@ struct BookHomeScreen: View {
             VStack(alignment: .leading, spacing: 18) {
                 DisclaimerBanner(lines: book.disclaimers ?? [])
                 if !book.brief.isEmpty { Text(book.brief).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
-                if let a = book.about { Text(a).font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
+                if let a = book.about { Text(a).font(Fonts.sys(15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                 readButtons
                 reciteEntry(pack)
                 StudySetsEntry(book: book) { studyRoute = $0 }
@@ -427,7 +427,7 @@ struct BookHomeScreen: View {
                             VStack(alignment: .leading, spacing: 18) {
                                 DisclaimerBanner(lines: book.disclaimers ?? [])
                                 if !book.brief.isEmpty { Text(book.brief).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
-                                if let a = book.about { Text(a).font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
+                                if let a = book.about { Text(a).font(Fonts.sys(15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                                 readButtons
                                 if let pack { reciteEntry(pack) }
                                 if let pack, let shape { shapeCard(pack, shape, style: shapeStyle) }
@@ -545,7 +545,7 @@ struct BookHomeScreen: View {
                     }
                     Text(book.title).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                     if let s = book.subtitle { Text(s).font(Fonts.song(16)).foregroundStyle(Ink.soft) }
-                    if !book.attribution.isEmpty { Text(book.attribution).font(.system(size: 13)).foregroundStyle(Ink.soft) }
+                    if !book.attribution.isEmpty { Text(book.attribution).font(Fonts.sys(13)).foregroundStyle(Ink.soft) }
                 }
             }
             .padding(.horizontal, 22).padding(.bottom, 2)
@@ -553,7 +553,7 @@ struct BookHomeScreen: View {
     }
 
     private func tag(_ s: String, faint: Bool = false) -> some View {
-        Text(s).font(.system(size: 11, weight: .semibold)).foregroundStyle(faint ? Ink.soft : accent)
+        Text(s).font(Fonts.sys(11, weight: .semibold)).foregroundStyle(faint ? Ink.soft : accent)
             .padding(.horizontal, 8).padding(.vertical, 3)
             .background((faint ? Ink.line : accent.opacity(0.12)), in: Capsule())
     }
@@ -568,9 +568,9 @@ struct BookHomeScreen: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(pos == nil ? (fromOverview ? "从总览读起" : "开始读") : "接着读").font(Fonts.song(17, bold: true))
                     if let p = pos, let c = pack?.chapter(p.ch) {
-                        Text(book.isCollection || p.ch == 0 ? c.title : c.numberedLabel(unit: book.unit)).font(.system(size: 12)).opacity(0.85).lineLimit(1)
+                        Text(book.isCollection || p.ch == 0 ? c.title : c.numberedLabel(unit: book.unit)).font(Fonts.sys(12)).opacity(0.85).lineLimit(1)
                     } else if fromOverview, let o = pack?.overview {
-                        Text(o.title).font(.system(size: 12)).opacity(0.85).lineLimit(1)
+                        Text(o.title).font(Fonts.sys(12)).opacity(0.85).lineLimit(1)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -593,7 +593,7 @@ struct BookHomeScreen: View {
 
     private func shelfLabel(on: Bool) -> some View {
         Label(on ? "在书桌上" : "放上书桌", systemImage: on ? "checkmark" : "plus")
-            .font(.system(size: 15, weight: .semibold))
+            .font(Fonts.sys(15, weight: .semibold))
             .padding(.horizontal, 16).padding(.vertical, 15)
             .background(accent.opacity(0.1), in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(accent)
     }
@@ -637,7 +637,7 @@ struct BookHomeScreen: View {
     private func layerHead(_ title: String, note: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text(title).font(Fonts.song(21, bold: true)).foregroundStyle(Ink.text)
-            Text(note).font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+            Text(note).font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
             Spacer(minLength: 0)
         }
     }
@@ -676,15 +676,15 @@ struct BookHomeScreen: View {
         steps.append(("分章 \(learned)/\(pack.chapters.count)", learned >= pack.chapters.count && !pack.chapters.isEmpty))
         return HStack(spacing: 6) {
             ForEach(Array(steps.enumerated()), id: \.offset) { i, st in
-                if i > 0 { Image(systemName: "arrow.right").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.faint) }
+                if i > 0 { Image(systemName: "arrow.right").font(Fonts.sys(9, weight: .bold)).foregroundStyle(Ink.faint) }
                 HStack(spacing: 5) {
                     ZStack {
                         Circle().stroke(accent.opacity(st.1 ? 0 : 0.45), lineWidth: 1.2)
-                        if st.1 { Circle().fill(accent); Image(systemName: "checkmark").font(.system(size: 7, weight: .heavy)).foregroundStyle(.white) }
+                        if st.1 { Circle().fill(accent); Image(systemName: "checkmark").font(Fonts.sys(7, weight: .heavy)).foregroundStyle(.white) }
                         else { Text("\(i + 1)").font(Fonts.num(9, weight: .bold)).foregroundStyle(accent) }
                     }
                     .frame(width: 15, height: 15)
-                    Text(st.0).font(.system(size: 12.5, weight: .medium)).foregroundStyle(st.1 ? Ink.soft : Ink.text)
+                    Text(st.0).font(Fonts.sys(12.5, weight: .medium)).foregroundStyle(st.1 ? Ink.soft : Ink.text)
                 }
             }
             Spacer(minLength: 0)
@@ -701,14 +701,14 @@ struct BookHomeScreen: View {
                 HStack(alignment: .top, spacing: 12) {
                     VStack(alignment: .leading, spacing: 5) {
                         HStack(spacing: 6) {
-                            Image(systemName: "text.book.closed").font(.system(size: 12, weight: .bold))
-                            Text("全书总览").font(.system(size: 12.5, weight: .bold)).kerning(2)
+                            Image(systemName: "text.book.closed").font(Fonts.sys(12, weight: .bold))
+                            Text("全书总览").font(Fonts.sys(12.5, weight: .bold)).kerning(2)
                         }
                         .foregroundStyle(accent)
                         Text(o.title).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text).multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
                         if let s = o.meta?.idea ?? o.meta?.subtitle, !s.isEmpty {
-                            Text(s).font(.system(size: 13.5)).foregroundStyle(Ink.soft).lineSpacing(3).lineLimit(3).multilineTextAlignment(.leading)
+                            Text(s).font(Fonts.sys(13.5)).foregroundStyle(Ink.soft).lineSpacing(3).lineLimit(3).multilineTextAlignment(.leading)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -719,16 +719,16 @@ struct BookHomeScreen: View {
                     }
                 }
                 HStack(spacing: 10) {
-                    Text("约 \(st.minutes) 分钟").font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+                    Text("约 \(st.minutes) 分钟").font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
                     if st.done {
-                        Label("读过", systemImage: "checkmark").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(accent)
+                        Label("读过", systemImage: "checkmark").font(Fonts.sys(12.5, weight: .semibold)).foregroundStyle(accent)
                     } else if st.started {
-                        Text("读到 \(Int(st.fraction * 100))%").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(accent)
+                        Text("读到 \(Int(st.fraction * 100))%").font(Fonts.sys(12.5, weight: .semibold)).foregroundStyle(accent)
                     }
                     Spacer(minLength: 0)
                     HStack(spacing: 4) {
-                        Text(st.done ? "再读一遍" : st.started ? "接着读" : "先读这篇").font(.system(size: 14, weight: .semibold))
-                        Image(systemName: "arrow.right").font(.system(size: 11, weight: .bold))
+                        Text(st.done ? "再读一遍" : st.started ? "接着读" : "先读这篇").font(Fonts.sys(14, weight: .semibold))
+                        Image(systemName: "arrow.right").font(Fonts.sys(11, weight: .bold))
                     }
                     .foregroundStyle(st.done ? accent : .white)
                     .padding(.horizontal, 14).padding(.vertical, 8)
@@ -765,7 +765,7 @@ struct BookHomeScreen: View {
         return VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text("分章").font(Fonts.song(21, bold: true)).foregroundStyle(Ink.text)
-                Text("\(pack.chapters.count) \(book.unit)").font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+                Text("\(pack.chapters.count) \(book.unit)").font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
                 Spacer(minLength: 0)
                 Text("学过 \(learned) / \(pack.chapters.count)").font(Fonts.num(13, weight: .semibold)).foregroundStyle(Ink.soft)
             }
@@ -773,10 +773,10 @@ struct BookHomeScreen: View {
             if let p = pos, p.ch >= 1, let c = pack.chapter(p.ch) {
                 Button { onRead(p.ch) } label: {
                     HStack(spacing: 10) {
-                        Image(systemName: "bookmark.fill").font(.system(size: 13)).foregroundStyle(accent)
-                        Text("接着读 · " + c.numberedLabel(unit: book.unit)).font(.system(size: 14, weight: .semibold)).foregroundStyle(Ink.text).lineLimit(1)
+                        Image(systemName: "bookmark.fill").font(Fonts.sys(13)).foregroundStyle(accent)
+                        Text("接着读 · " + c.numberedLabel(unit: book.unit)).font(Fonts.sys(14, weight: .semibold)).foregroundStyle(Ink.text).lineLimit(1)
                         Spacer(minLength: 4)
-                        Image(systemName: "arrow.right").font(.system(size: 12, weight: .bold)).foregroundStyle(accent)
+                        Image(systemName: "arrow.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(accent)
                     }
                     .padding(.horizontal, 12).padding(.vertical, 10)
                     .background(accent.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
@@ -845,24 +845,24 @@ struct BookHomeScreen: View {
                           units: [(String, String)]? = nil, tint: Color? = nil) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 4) {
-                Image(systemName: icon).font(.system(size: 10.5, weight: .bold))
-                Text(label).font(.system(size: 11.5, weight: .semibold))
-                if tappable { Spacer(minLength: 0); Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)) }
+                Image(systemName: icon).font(Fonts.sys(10.5, weight: .bold))
+                Text(label).font(Fonts.sys(11.5, weight: .semibold))
+                if tappable { Spacer(minLength: 0); Image(systemName: "chevron.right").font(Fonts.sys(9, weight: .bold)) }
             }
             .foregroundStyle(Ink.faint)
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 if let units {
                     ForEach(Array(units.enumerated()), id: \.offset) { _, u in
                         Text(u.0).font(Fonts.num(21, weight: .bold)).foregroundStyle(Ink.text)
-                        Text(u.1).font(.system(size: 11.5, weight: .medium)).foregroundStyle(Ink.soft)
+                        Text(u.1).font(Fonts.sys(11.5, weight: .medium)).foregroundStyle(Ink.soft)
                     }
                 } else {
                     Text(value).font(Fonts.num(21, weight: .bold)).foregroundStyle(tint ?? Ink.text)
-                    Text(unit).font(.system(size: 11.5, weight: .medium)).foregroundStyle(tint ?? Ink.soft)
+                    Text(unit).font(Fonts.sys(11.5, weight: .medium)).foregroundStyle(tint ?? Ink.soft)
                 }
             }
             .lineLimit(1).minimumScaleFactor(0.7)
-            Text(sub).font(.system(size: 11.5)).foregroundStyle(Ink.faint).lineLimit(1).minimumScaleFactor(0.85)
+            Text(sub).font(Fonts.sys(11.5)).foregroundStyle(Ink.faint).lineLimit(1).minimumScaleFactor(0.85)
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -881,8 +881,8 @@ struct BookHomeScreen: View {
     @ViewBuilder private var aboutBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let a = book.about {
-                Text("关于这本书").font(.system(size: 12.5, weight: .bold)).kerning(1.5).foregroundStyle(Ink.faint)
-                Text(a).font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
+                Text("关于这本书").font(Fonts.sys(12.5, weight: .bold)).kerning(1.5).foregroundStyle(Ink.faint)
+                Text(a).font(Fonts.sys(15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
             }
             facts
         }
@@ -896,7 +896,7 @@ struct BookHomeScreen: View {
             if let r = book.revision { Text("第 \(r) 版" + (rec.map { " · \(Fmt.ymd($0.installedAt))加入" } ?? "")) }
             if book.origin == .imported { Label("自己导入：只存在这台设备上，不上传", systemImage: "lock.iphone").labelStyle(.titleAndIcon) }
         }
-        .font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+        .font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
     }
 
     /// 宽屏两栏的目录收成一行「全部篇目 · N 章」,点开展开成平常的目录。
@@ -904,7 +904,7 @@ struct BookHomeScreen: View {
         if tocOpen {
             VStack(alignment: .trailing, spacing: 6) {
                 Button { withAnimation(.easeOut(duration: 0.2)) { tocOpen = false } } label: {
-                    Label("收起目录", systemImage: "chevron.up").font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
+                    Label("收起目录", systemImage: "chevron.up").font(Fonts.sys(13, weight: .medium)).foregroundStyle(Ink.soft)
                 }
                 .buttonStyle(.plain)
                 chapters(pack)
@@ -912,10 +912,10 @@ struct BookHomeScreen: View {
         } else {
             Button { withAnimation(.easeOut(duration: 0.2)) { tocOpen = true } } label: {
                 HStack(spacing: 12) {
-                    Image(systemName: "list.bullet").font(.system(size: 15, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                    Image(systemName: "list.bullet").font(Fonts.sys(15, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                     Text("全部篇目 · \(pack.chapters.count) \(book.unit)").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.down").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                    Image(systemName: "chevron.down").font(Fonts.sys(12, weight: .bold)).foregroundStyle(Ink.faint)
                 }
                 .padding(.horizontal, 16).padding(.vertical, 14)
                 .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
@@ -937,7 +937,7 @@ struct BookHomeScreen: View {
                 if !p.title.isEmpty {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(p.title).font(Fonts.song(15, bold: true)).foregroundStyle(Ink.soft)
-                        if let n = p.note, outline?.tocParts != nil { Text(n).font(.system(size: 12)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true) }
+                        if let n = p.note, outline?.tocParts != nil { Text(n).font(Fonts.sys(12)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true) }
                     }
                     .padding(.top, 14).padding(.bottom, 4)
                     .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
@@ -970,10 +970,10 @@ struct BookHomeScreen: View {
     private func actionRow(_ title: String, _ sub: String, icon: String, tint: Color = Ink.text, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                Image(systemName: icon).font(.system(size: 16, weight: .medium)).foregroundStyle(tint == Ink.text ? Ink.soft : tint).frame(width: 22)
+                Image(systemName: icon).font(Fonts.sys(16, weight: .medium)).foregroundStyle(tint == Ink.text ? Ink.soft : tint).frame(width: 22)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.system(size: 15, weight: .medium)).foregroundStyle(tint)
-                    Text(sub).font(.system(size: 12)).foregroundStyle(Ink.faint)
+                    Text(title).font(Fonts.sys(15, weight: .medium)).foregroundStyle(tint)
+                    Text(sub).font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                 }
                 Spacer(minLength: 0)
             }

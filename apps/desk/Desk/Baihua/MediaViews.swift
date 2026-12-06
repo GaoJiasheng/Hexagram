@@ -22,7 +22,7 @@ struct BHImageBlock: View {
                 if let img {
                     Image(uiImage: img).resizable().scaledToFit().transition(.opacity)
                 } else {
-                    Image(systemName: "photo").font(.system(size: 22)).foregroundStyle(accent.opacity(0.35))
+                    Image(systemName: "photo").font(Fonts.sys(22)).foregroundStyle(accent.opacity(0.35))
                 }
             }
             .aspectRatio(m.aspect, contentMode: .fit)
@@ -30,7 +30,7 @@ struct BHImageBlock: View {
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay(alignment: .bottomTrailing) {
                 if img != nil {
-                    Image(systemName: "arrow.up.left.and.arrow.down.right").font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: "arrow.up.left.and.arrow.down.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 26, height: 26).background(.black.opacity(0.35), in: Circle()).padding(8)
                         .accessibilityHidden(true)
                 }
@@ -55,7 +55,7 @@ struct BHImageBlock: View {
 private struct Caption: View {
     let text: String
     var body: some View {
-        Text(BHAttr.text(text, accent: Ink.soft)).font(.system(size: 13)).lineSpacing(3).foregroundStyle(Ink.faint)
+        Text(BHAttr.text(text, accent: Ink.soft)).font(Fonts.sys(13)).lineSpacing(3).foregroundStyle(Ink.faint)
             .frame(maxWidth: .infinity, alignment: .center).multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -74,7 +74,7 @@ struct ZoomImageScreen: View {
             Color.black.ignoresSafeArea()
             if let img { ZoomView(image: img).ignoresSafeArea().accessibilityLabel(alt) } else { ProgressView().tint(.white).frame(maxWidth: .infinity, maxHeight: .infinity) }
             Button { dismiss() } label: {
-                Image(systemName: "xmark").font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: "xmark").font(Fonts.sys(15, weight: .bold)).foregroundStyle(.white)
                     .frame(width: 40, height: 40).background(.black.opacity(0.5), in: Circle())
             }
             .accessibilityLabel("收起")
@@ -82,7 +82,7 @@ struct ZoomImageScreen: View {
         }
         .overlay(alignment: .bottom) {
             if let cap {
-                Text(cap).font(.system(size: 14)).foregroundStyle(.white).multilineTextAlignment(.center)
+                Text(cap).font(Fonts.sys(14)).foregroundStyle(.white).multilineTextAlignment(.center)
                     .padding(.horizontal, 14).padding(.vertical, 8).background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 10))
                     .padding(.horizontal, 24).padding(.bottom, 24)
             }
@@ -184,7 +184,7 @@ struct BHVideoBlock: View {
                         .opacity(ready && (playing || started || autoplay) ? 1 : 0)
                 }
                 if !playing {
-                    Image(systemName: "play.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: "play.fill").font(Fonts.sys(20, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 54, height: 54).background(.black.opacity(0.42), in: Circle())
                         .accessibilityHidden(true)
                         .transition(.opacity)
@@ -198,7 +198,7 @@ struct BHVideoBlock: View {
                     Image(systemName: m.sound ? "speaker.wave.2.fill" : "speaker.slash.fill")
                     if let s = m.sec, s > 0 { Text("\(Int(s.rounded())) 秒") }
                 }
-                .font(.system(size: 10.5, weight: .semibold)).foregroundStyle(.white)
+                .font(Fonts.sys(10.5, weight: .semibold)).foregroundStyle(.white)
                 .padding(.horizontal, 7).padding(.vertical, 4).background(.black.opacity(0.35), in: Capsule()).padding(8)
                 .accessibilityHidden(true)
             }
@@ -323,15 +323,15 @@ struct BHOutlineBlock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
-                Image(systemName: "point.3.connected.trianglepath.dotted").font(.system(size: 12, weight: .bold))
-                Text("提纲").font(.system(size: 12.5, weight: .bold)).kerning(2)
+                Image(systemName: "point.3.connected.trianglepath.dotted").font(Fonts.sys(12, weight: .bold))
+                Text("提纲").font(Fonts.sys(12.5, weight: .bold)).kerning(2)
                 Spacer()
                 if !withKids.isEmpty {
                     let allOpen = withKids.allSatisfy(open.contains)
                     Button(allOpen ? "全部收起" : "全部展开") {
                         withAnimation(.easeInOut(duration: 0.25)) { open = allOpen ? [] : Set(withKids) }
                     }
-                    .font(.system(size: 12.5, weight: .semibold))
+                    .font(Fonts.sys(12.5, weight: .semibold))
                 }
             }
             .foregroundStyle(accent)
@@ -364,7 +364,7 @@ private struct OutlineNodeView: View {
         let row = HStack(alignment: .firstTextBaseline, spacing: 10) {
             marker
             Text(BHAttr.text(node.x, accent: accent))
-                .font(level == 0 ? Fonts.song(fs * 1.02, bold: true) : .system(size: fs * (level == 1 ? 0.92 : 0.86), weight: level == 1 ? .medium : .regular))
+                .font(level == 0 ? Fonts.song(fs * 1.02, bold: true, grow: Fonts.fixed) : Fonts.sys(fs * (level == 1 ? 0.92 : 0.86), weight: level == 1 ? .medium : .regular, grow: Fonts.fixed))
                 .foregroundStyle(level >= 2 ? Ink.soft : Ink.text)
                 .lineSpacing(fs * 0.3)
                 .fixedSize(horizontal: false, vertical: true)
@@ -372,7 +372,7 @@ private struct OutlineNodeView: View {
             if hasKids {
                 HStack(spacing: 3) {
                     if !isOpen { Text("\(node.children.count)").font(Fonts.num(11, weight: .semibold)) }
-                    Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).rotationEffect(.degrees(isOpen ? 90 : 0))
+                    Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).rotationEffect(.degrees(isOpen ? 90 : 0))
                 }
                 .foregroundStyle(isOpen ? accent : Ink.faint)
                 .accessibilityHidden(true)
@@ -442,11 +442,11 @@ struct BHCodeBlock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             if let lang {
-                Text(lang).font(.system(size: 10.5, weight: .bold, design: .monospaced)).foregroundStyle(Ink.faint)
+                Text(lang).font(Fonts.sys(10.5, weight: .bold, design: .monospaced)).foregroundStyle(Ink.faint)
                     .padding(.horizontal, 14).padding(.top, 10)
             }
             ScrollView(.horizontal, showsIndicators: true) {
-                Text(x).font(.system(size: max(12, fs * 0.76), design: .monospaced)).foregroundStyle(Ink.text).lineSpacing(4)
+                Text(x).font(Fonts.sys(max(12, fs * 0.76), design: .monospaced, grow: Fonts.fixed)).foregroundStyle(Ink.text).lineSpacing(4)
                     .fixedSize(horizontal: true, vertical: false)
                     .textSelection(.enabled)
                     .padding(14)
@@ -476,15 +476,22 @@ struct BHDivider: View {
 struct DisclaimerBanner: View {
     let lines: [String]
     var compact = false
+    /// 阅读页顶上那条(定高):每句只占一行,放不下缩字(系统字号大时才开)
+    var oneLine = false
     var body: some View {
         if !lines.isEmpty {
+            // 阅读页那条是定高的:放大封顶按网格那一档,与外面的定高同步
+            let grow = compact ? Fonts.growGrid : Fonts.growMax
             HStack(alignment: .top, spacing: 8) {
-                Image(systemName: "info.circle").font(.system(size: compact ? 11 : 12.5, weight: .semibold)).padding(.top, 1)
+                Image(systemName: "info.circle").font(Fonts.sys(compact ? 11 : 12.5, weight: .semibold, grow: grow)).padding(.top, 1)
                 VStack(alignment: .leading, spacing: 3) {
-                    ForEach(lines, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
+                    ForEach(lines, id: \.self) {
+                        if oneLine { Text($0).lineLimit(1).minimumScaleFactor(0.6) }
+                        else { Text($0).fixedSize(horizontal: false, vertical: true) }
+                    }
                 }
             }
-            .font(.system(size: compact ? 11.5 : 13))
+            .font(Fonts.sys(compact ? 11.5 : 13, grow: grow))
             .foregroundStyle(Ink.soft)
             .padding(.horizontal, compact ? 10 : 12).padding(.vertical, compact ? 6 : 9)
             .frame(maxWidth: .infinity, alignment: .leading)

@@ -38,9 +38,9 @@ struct BHOriginLine: View {
         if let open, let ch {
             Button { UIImpactFeedbackGenerator(style: .light).impactOccurred(); open(book, ch) } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    Text(text).font(.system(size: 12.5, weight: .medium)).foregroundStyle(accent)
+                    Text(text).font(Fonts.sys(12.5, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(accent)
                         .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                    Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(accent)
+                    Image(systemName: "chevron.right").font(Fonts.sys(9, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(accent)
                         .accessibilityHidden(true)
                 }
                 .frame(minHeight: 32, alignment: .leading)
@@ -49,7 +49,7 @@ struct BHOriginLine: View {
             .buttonStyle(.plain)
             .accessibilityHint("去读这一章的原文")
         } else {
-            Text(text).font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+            Text(text).font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
         }
     }
 }
@@ -63,10 +63,10 @@ struct BHWidgetBlock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 12) {
-                Text(Self.title(w.kind)).font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                Text(Self.title(w.kind)).font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(1.5).foregroundStyle(accent)
                     .accessibilityAddTraits(.isHeader)
                 content
-                Text(foot).font(.system(size: 12)).lineSpacing(3).foregroundStyle(Ink.faint)
+                Text(foot).font(Fonts.sys(12, grow: Fonts.growGrid)).lineSpacing(3).foregroundStyle(Ink.faint)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 12)
@@ -74,7 +74,7 @@ struct BHWidgetBlock: View {
             .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(Ink.line, lineWidth: 0.5))
             if !w.cap.isEmpty {
-                Text(w.cap).font(.system(size: 13)).lineSpacing(4).foregroundStyle(Ink.faint)
+                Text(w.cap).font(Fonts.sys(13, grow: Fonts.growGrid)).lineSpacing(4).foregroundStyle(Ink.faint)
                     .padding(.horizontal, 6)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -153,8 +153,8 @@ struct WidgetDetail: View {
         Group {
             if let body = text {
                 VStack(alignment: .leading, spacing: 6) {
-                    if let head { Text(head).font(.system(size: 12.5, weight: .semibold)).kerning(1).foregroundStyle(accent) }
-                    Text(BHAttr.text(body, accent: accent, boldColor: Ink.text)).font(.system(size: 15.5)).lineSpacing(5).foregroundStyle(Ink.text)
+                    if let head { Text(head).font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(1).foregroundStyle(accent) }
+                    Text(BHAttr.text(body, accent: accent, boldColor: Ink.text)).font(Fonts.sys(15.5, grow: Fonts.growGrid)).lineSpacing(5).foregroundStyle(Ink.text)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.horizontal, 12).padding(.vertical, 10)
@@ -162,7 +162,7 @@ struct WidgetDetail: View {
                 .background(accent.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
                 .accessibilityElement(children: .combine)
             } else {
-                Text(hint).font(.system(size: 12.5)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
+                Text(hint).font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
             }
         }
         .onChange(of: text) { _, t in if let t { UIAccessibility.post(notification: .announcement, argument: BHText.plain(t)) } }
@@ -241,10 +241,10 @@ private struct SizhuBoard: View {
         let p = c.pillars[i]
         let day = i == 2
         return VStack(spacing: 4) {
-            Text(PillarCase.pillarLabels[i]).font(.system(size: 11, weight: .semibold)).kerning(1).foregroundStyle(Ink.faint)
+            Text(PillarCase.pillarLabels[i]).font(Fonts.sys(11, weight: .semibold, grow: Fonts.growGrid)).kerning(1).foregroundStyle(Ink.faint)
                 .accessibilityHidden(true)
             if layers.contains("shishen") {
-                Text(p.gan.shishen).font(.system(size: 12, weight: day ? .semibold : .medium))
+                Text(p.gan.shishen).font(Fonts.sys(12, weight: day ? .semibold : .medium, grow: Fonts.growGrid))
                     .foregroundStyle(day ? accent : Ink.soft).lineLimit(1).minimumScaleFactor(0.8)
                     .accessibilityHidden(true)
             }
@@ -257,9 +257,9 @@ private struct SizhuBoard: View {
                 }
                 .frame(height: 138, alignment: .top)
             }
-            if layers.contains("nayin") { Text(p.nayin).font(.system(size: 10)).foregroundStyle(Ink.faint).lineLimit(1).minimumScaleFactor(0.7) }
+            if layers.contains("nayin") { Text(p.nayin).font(Fonts.sys(10, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).lineLimit(1).minimumScaleFactor(0.7) }
             if layers.contains("changsheng") {
-                Text(p.changsheng).font(.system(size: 11.5, weight: .medium)).foregroundStyle(Ink.soft)
+                Text(p.changsheng).font(Fonts.sys(11.5, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                     .accessibilityLabel("日主在" + p.zhi.char + "为" + p.changsheng)
             }
         }
@@ -272,7 +272,7 @@ private struct SizhuBoard: View {
         let on = pick == cell
         let foc = focus.contains(ch)
         return Button { toggle(cell) } label: {
-            Text(ch).font(Fonts.song(30, bold: true)).foregroundStyle(WuxingColor.of(wx))
+            Text(ch).font(Fonts.song(30, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(wx))
                 .frame(width: 52, height: 48)
                 .background(on ? accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 9))
                 .overlay(RoundedRectangle(cornerRadius: 9).stroke(on ? accent.opacity(0.6) : .clear, lineWidth: 1.2))
@@ -293,8 +293,8 @@ private struct SizhuBoard: View {
         let role: String = GanzhiRules.cangGanRoles[safe: j] ?? ""
         return Button { toggle(cell) } label: {
             VStack(spacing: 0) {
-                Text(cg.char).font(Fonts.song(16, bold: true)).foregroundStyle(WuxingColor.of(cg.wuxing))
-                Text(cg.shishen).font(.system(size: 10.5)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.75)
+                Text(cg.char).font(Fonts.song(16, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(cg.wuxing))
+                Text(cg.shishen).font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.75)
             }
             .frame(maxWidth: 88, minHeight: 44)      // 宽屏上一栏很宽:选中框只罩住这个字,不铺满整栏
             .background(on ? accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 8))
@@ -312,8 +312,8 @@ private struct SizhuBoard: View {
             ForEach(GanzhiRules.wuxing, id: \.self) { w in
                 let n = c.wuxingCount[w] ?? 0
                 HStack(spacing: 3) {
-                    Text(w).font(Fonts.song(14, bold: true)).foregroundStyle(WuxingColor.of(w))
-                    Text("\(n)").font(Fonts.num(14, weight: .bold)).foregroundStyle(n == 0 ? Ink.faint : Ink.text)
+                    Text(w).font(Fonts.song(14, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(w))
+                    Text("\(n)").font(Fonts.num(14, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(n == 0 ? Ink.faint : Ink.text)
                 }
                 .frame(maxWidth: .infinity, minHeight: 30)
                 .background(Ink.paper.opacity(n == 0 ? 0.3 : 0.7), in: RoundedRectangle(cornerRadius: 8))
@@ -403,7 +403,7 @@ private struct DizhiBoard: View {
                 ZStack {
                     Canvas { ctx, _ in draw(ctx, c: c, r: r) }.accessibilityHidden(true)
                     ForEach(Array(GanzhiRules.zhi.enumerated()), id: \.offset) { i, z in
-                        Text(Self.monthName[i]).font(.system(size: 9.5)).foregroundStyle(Ink.faint).fixedSize()
+                        Text(Self.monthName[i]).font(Fonts.sys(9.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).fixedSize()
                             .position(pos(i, c, r + 44)).accessibilityHidden(true)      // 圈外 44:让开自刑的点线圈(半径 29)与图注点到的虚线圈
                         node(z).position(pos(i, c, r))
                     }
@@ -412,7 +412,7 @@ private struct DizhiBoard: View {
             .aspectRatio(1, contentMode: .fit).frame(maxWidth: 380)
             .frame(maxWidth: .infinity)
             Text("子在下\u{FF08}北\u{FF09}、卯在左\u{FF08}东\u{FF09}、午在上\u{FF08}南\u{FF09}、酉在右\u{FF08}西\u{FF09}\u{FF1B}圈外小字是各支所建之月。")
-                .font(.system(size: 11.5)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
+                .font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
             let d = detail
             WidgetDetail(head: d?.head, text: d?.body, hint: "点一个地支\u{FF0C}看它的藏干与它牵动的合冲刑害。", accent: accent)
         }
@@ -425,7 +425,7 @@ private struct DizhiBoard: View {
         } label: {
             HStack(spacing: 6) {
                 swatch(k).frame(width: 20, height: 10)
-                Text(k.label).font(.system(size: 13.5, weight: isOn ? .semibold : .regular)).foregroundStyle(isOn ? Ink.text : Ink.soft)
+                Text(k.label).font(Fonts.sys(13.5, weight: isOn ? .semibold : .regular, grow: Fonts.growGrid)).foregroundStyle(isOn ? Ink.text : Ink.soft)
             }
             .padding(.horizontal, 11).frame(minHeight: 44)
             .background(isOn ? accent.opacity(0.12) : Ink.paper.opacity(0.6), in: Capsule())
@@ -527,7 +527,7 @@ private struct DizhiBoard: View {
         let foc = focus.contains(z)
         let wx = GanzhiRules.zhiWuxing(z) ?? ""
         return Button { withAnimation(.easeOut(duration: 0.15)) { sel = isSel ? nil : z } } label: {
-            Text(z).font(Fonts.song(19, bold: true)).foregroundStyle(WuxingColor.of(wx))
+            Text(z).font(Fonts.song(19, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(wx))
                 .frame(width: 44, height: 44)
                 .background(isSel ? accent.opacity(0.18) : .clear, in: Circle())
                 .background(Ink.card, in: Circle())      // 底下垫实色:连线画到圆心,选中的半透明底色不能让线透出来
@@ -599,7 +599,7 @@ private struct JiaziBoard: View {
                     VStack(spacing: Self.gap) {
                         Color.clear.frame(width: 26, height: 24)
                         ForEach(GanzhiRules.gan, id: \.self) { g in
-                            Text(g).font(Fonts.song(16, bold: true)).foregroundStyle(gColor(g)).frame(width: 26, height: Self.cell)
+                            Text(g).font(Fonts.song(16, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(g)).frame(width: 26, height: Self.cell)
                         }
                     }
                     .accessibilityHidden(true)
@@ -607,7 +607,7 @@ private struct JiaziBoard: View {
                         VStack(alignment: .leading, spacing: Self.gap) {
                             HStack(spacing: Self.gap) {
                                 ForEach(GanzhiRules.zhi, id: \.self) { z in
-                                    Text(z).font(Fonts.song(16, bold: true)).foregroundStyle(gColor(z)).frame(width: Self.cell, height: 24)
+                                    Text(z).font(Fonts.song(16, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(z)).frame(width: Self.cell, height: 24)
                                 }
                             }
                             .accessibilityHidden(true)
@@ -652,8 +652,8 @@ private struct JiaziBoard: View {
         return Button { playing = false; withAnimation(.easeOut(duration: 0.15)) { pick = (g, z) } } label: {
             VStack(spacing: 0) {
                 if let i {
-                    Text("\(i + 1)").font(Fonts.num(8.5, weight: .medium)).foregroundStyle(cur || hl ? Ink.soft : Ink.faint)
-                    Text(gz).font(Fonts.song(13.5, bold: hl || cur)).foregroundStyle(Ink.text)
+                    Text("\(i + 1)").font(Fonts.num(8.5, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(cur || hl ? Ink.soft : Ink.faint)
+                    Text(gz).font(Fonts.song(13.5, bold: hl || cur, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
                 }
             }
             .frame(width: Self.cell, height: Self.cell)
@@ -680,7 +680,7 @@ private struct JiaziBoard: View {
                 }
                 playerButton("下一步", icon: "forward.end.fill", disabled: step >= 59) { go(step + 1) }
             }
-            Text(progress).font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+            Text(progress).font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
         }
     }
 
@@ -689,8 +689,8 @@ private struct JiaziBoard: View {
     private func playerButton(_ t: String, icon: String, disabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 5) {
-                Image(systemName: icon).font(.system(size: 11, weight: .bold))
-                Text(t).font(.system(size: 13.5, weight: .semibold))
+                Image(systemName: icon).font(Fonts.sys(11, weight: .bold, grow: Fonts.growGrid))
+                Text(t).font(Fonts.sys(13.5, weight: .semibold, grow: Fonts.growGrid))
             }
             .foregroundStyle(disabled ? Ink.faint : accent)
             .padding(.horizontal, 12).frame(minHeight: 44)

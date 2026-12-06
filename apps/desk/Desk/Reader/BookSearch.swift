@@ -106,7 +106,7 @@ struct FindSheet: View {
                             Text("译文 \(String(count("t")))").tag("t")
                         }
                         .pickerStyle(.segmented)
-                        Toggle("书桌上的书都查", isOn: $allDesk).font(.system(size: 15)).tint(accent)
+                        Toggle("书桌上的书都查", isOn: $allDesk).font(Fonts.sys(15)).tint(accent)
                     }
                     .padding(.vertical, 4)
                 }
@@ -126,7 +126,7 @@ struct FindSheet: View {
                                 HStack {
                                     Text("《\(g.info.title)》 \(String(hits.count)) 处").font(Fonts.song(16, bold: true)).foregroundStyle(g.info.theme.accentColor)
                                     Spacer()
-                                    Image(systemName: open ? "chevron.down" : "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Ink.faint)
+                                    Image(systemName: open ? "chevron.down" : "chevron.right").font(Fonts.sys(13, weight: .semibold)).foregroundStyle(Ink.faint)
                                 }
                                 .contentShape(Rectangle())
                             }
@@ -183,12 +183,12 @@ struct FindSheet: View {
     private func row(_ h: FindHit, accent: Color) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text(h.layer == "o" ? "原文" : "译文")
-                .font(.system(size: 11, weight: .semibold))
+                .font(Fonts.sys(11, weight: .semibold))
                 .padding(.horizontal, 6).padding(.vertical, 2)
                 .foregroundStyle(h.layer == "o" ? accent : Ink.soft)
                 .background((h.layer == "o" ? accent : Ink.faint).opacity(0.12), in: Capsule())
             Text(snippet(h, accent: accent))
-                .font(h.layer == "o" ? Fonts.song(16) : .system(size: 15))
+                .font(h.layer == "o" ? Fonts.song(16) : Fonts.sys(15))
                 .foregroundStyle(h.layer == "o" ? Ink.text : Ink.soft)
                 .lineSpacing(4)
                 .multilineTextAlignment(.leading)

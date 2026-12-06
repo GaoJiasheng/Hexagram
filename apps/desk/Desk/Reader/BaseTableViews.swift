@@ -19,7 +19,7 @@ enum BaseTableText {
 struct BaseTableWarn: View {
     let text: String
     var body: some View {
-        Text(text).font(.system(size: 13, weight: .medium)).lineSpacing(3).foregroundStyle(Ink.soft)
+        Text(text).font(Fonts.sys(13, weight: .medium, grow: Fonts.growGrid)).lineSpacing(3).foregroundStyle(Ink.soft)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 12).padding(.vertical, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -62,18 +62,18 @@ struct BaseTablePage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(BaseTableText.kicker).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
-                        Text(t.title).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
-                        if let n = t.note { Text(n).font(.system(size: 14)).lineSpacing(4).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
+                        Text(BaseTableText.kicker).font(Fonts.sys(13, weight: .semibold, grow: Fonts.growGrid)).kerning(1.5).foregroundStyle(accent)
+                        Text(t.title).font(Fonts.song(28, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                        if let n = t.note { Text(n).font(Fonts.sys(14, grow: Fonts.growGrid)).lineSpacing(4).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
                     }
                     if let w = t.warn { BaseTableWarn(text: w) }
                     if t.parts.count > 1 { partPicker(t) }
                     if let n = p.note {
-                        Text(n).font(.system(size: 13)).lineSpacing(3).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
+                        Text(n).font(Fonts.sys(13, grow: Fonts.growGrid)).lineSpacing(3).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
                     }
                     if p.rows.count > Self.filterFrom { searchField }
                     if rows.isEmpty {
-                        Text("没有找到「\(q)」").font(.system(size: 15)).foregroundStyle(Ink.soft).frame(maxWidth: .infinity).padding(.vertical, 40)
+                        Text("没有找到「\(q)」").font(Fonts.sys(15, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).frame(maxWidth: .infinity).padding(.vertical, 40)
                     } else {
                         BaseTableGrid(part: p, rows: rows, accent: accent, base: base,
                                       tapRow: { r in
@@ -107,7 +107,7 @@ struct BaseTablePage: View {
         HStack(spacing: 8) {
             ForEach(Array(t.parts.enumerated()), id: \.offset) { i, p in
                 Button { withAnimation(.easeOut(duration: 0.15)) { part = i; query = "" } } label: {
-                    Text(p.title).font(.system(size: 14.5, weight: .semibold))
+                    Text(p.title).font(Fonts.sys(14.5, weight: .semibold, grow: Fonts.growGrid))
                         .foregroundStyle(i == part ? Color.white : accent)
                         .padding(.horizontal, 14).padding(.vertical, 7)
                         .background(i == part ? accent : accent.opacity(0.1), in: Capsule())
@@ -123,8 +123,8 @@ struct BaseTablePage: View {
 
     private var searchField: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.faint)
-            TextField(BaseTableText.filter, text: $query).font(.system(size: 16)).submitLabel(.search).autocorrectionDisabled()
+            Image(systemName: "magnifyingglass").font(Fonts.sys(14, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
+            TextField(BaseTableText.filter, text: $query).font(Fonts.sys(16, grow: Fonts.growGrid)).submitLabel(.search).autocorrectionDisabled()
             if !query.isEmpty {
                 Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Ink.faint).frame(width: 30, height: 30) }
                     .accessibilityLabel("清除")
@@ -178,7 +178,7 @@ struct BaseTableGrid: View {
         let g = Self.gap
         HStack(alignment: .top, spacing: g) {
             VStack(alignment: .leading, spacing: g) {
-                Text(part.corner ?? "").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                Text(part.corner ?? "").font(Fonts.sys(12, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
                     .frame(width: headW, height: 30, alignment: .leading)
                     .accessibilityHidden(true)
                 ForEach(rows) { r in rowHead(r) }
@@ -187,7 +187,7 @@ struct BaseTableGrid: View {
                 VStack(alignment: .leading, spacing: g) {
                     HStack(spacing: g) {
                         ForEach(part.cols, id: \.key) { c in
-                            Text(c.title).font(.system(size: 12.5, weight: .bold)).foregroundStyle(Ink.soft)
+                            Text(c.title).font(Fonts.sys(12.5, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                                 .lineLimit(1).minimumScaleFactor(0.7)
                                 .frame(width: colW(c), height: 30)
                                 .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
@@ -209,12 +209,12 @@ struct BaseTableGrid: View {
         let tappable = card || r.at != nil
         let label = VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 3) {
-                Text(r.title).font(Fonts.song(15.5, bold: true)).foregroundStyle(card ? accent : Ink.text)
+                Text(r.title).font(Fonts.song(15.5, bold: true, grow: Fonts.growGrid)).foregroundStyle(card ? accent : Ink.text)
                     .lineLimit(r.sub == nil ? 2 : 1).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
                     .layoutPriority(1)
-                if tappable { Image(systemName: card ? "chevron.right" : "arrow.right").font(.system(size: 8.5, weight: .bold)).foregroundStyle(Ink.faint) }
+                if tappable { Image(systemName: card ? "chevron.right" : "arrow.right").font(Fonts.sys(8.5, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint) }
             }
-            if let s = r.sub { Text(s).font(.system(size: 11)).foregroundStyle(Ink.faint).lineLimit(1) }
+            if let s = r.sub { Text(s).font(Fonts.sys(11, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).lineLimit(1) }
         }
         .frame(width: headW, height: rowH, alignment: .leading)
         .contentShape(Rectangle())
@@ -236,13 +236,13 @@ struct BaseTableGrid: View {
             Button { tapCell(r, c, cell) } label: {
                 Group {
                     if let t = cell.t {
-                        Text(t).font(Fonts.song(t.count > 12 ? 14 : 15)).foregroundStyle(Ink.text)
+                        Text(t).font(Fonts.song(t.count > 12 ? 14 : 15, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
                             .lineLimit(t.count > 12 ? 3 : 2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: t.count > 12 ? .topLeading : .center)
                     } else {
                         HStack(alignment: .firstTextBaseline, spacing: 2) {
-                            Text("\(cell.n)").font(Fonts.num(15, weight: .semibold)).foregroundStyle(Ink.text)
-                            Text("处").font(.system(size: 10.5)).foregroundStyle(Ink.faint)
+                            Text("\(cell.n)").font(Fonts.num(15, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
+                            Text("处").font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
@@ -261,7 +261,7 @@ struct BaseTableGrid: View {
         } else {
             RoundedRectangle(cornerRadius: 8).stroke(Ink.line, style: StrokeStyle(lineWidth: 0.8, dash: [3, 3]))
                 .frame(width: w, height: rowH)
-                .overlay { Text("—").font(.system(size: 14)).foregroundStyle(Ink.faint.opacity(0.7)) }
+                .overlay { Text("—").font(Fonts.sys(14, grow: Fonts.growGrid)).foregroundStyle(Ink.faint.opacity(0.7)) }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(r.title) · \(c.title)：无")
         }
@@ -291,24 +291,24 @@ struct BaseTableCellPage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("\(t.title) · \(p.title)").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        Text("\(t.title) · \(p.title)").font(Fonts.sys(13, weight: .semibold, grow: Fonts.growGrid)).kerning(1.5).foregroundStyle(accent)
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
-                            Text(r.title).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
-                            Text(c.title).font(Fonts.song(18)).foregroundStyle(Ink.soft)
+                            Text(r.title).font(Fonts.song(28, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                            Text(c.title).font(Fonts.song(18, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                         }
                         Text(cell.n > cell.items.count ? BaseTableText.capped(cell.n, cell.items.count) : "\(cell.n) 处")
-                            .font(.system(size: 13)).foregroundStyle(Ink.faint)
-                        if r.fromCard { Text(BaseTableText.fromCard).font(.system(size: 12.5)).foregroundStyle(Ink.faint) }
+                            .font(Fonts.sys(13, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
+                        if r.fromCard { Text(BaseTableText.fromCard).font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint) }
                     }
                     if let w = t.warn { BaseTableWarn(text: w) }
                     if let cid = r.concept, let cc = base.concepts[cid] {
                         Button { openConcept(cid) } label: {
                             HStack(spacing: 8) {
-                                Text("概念").font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                                Text("概念").font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(1.5).foregroundStyle(accent)
                                 Text("·").foregroundStyle(Ink.faint)
-                                Text(cc.name).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
+                                Text(cc.name).font(Fonts.song(17, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
                                 Spacer(minLength: 0)
-                                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(accent)
+                                Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(accent)
                             }
                             .padding(.horizontal, 14).padding(.vertical, 11).frame(minHeight: 44)
                             .background(accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
@@ -354,8 +354,8 @@ struct BaseTableCellPage: View {
         let title = isOwn ? "《\(book.title)》" : CrossBook.bookTitle(owner)
         let local = isOwn || CrossBook.isLocal(owner)
         return HStack(spacing: 8) {
-            Text(title).font(.system(size: 12.5, weight: .semibold)).kerning(1).foregroundStyle(accent)
-            Text("\(count) 处").font(Fonts.num(11.5, weight: .medium)).foregroundStyle(Ink.faint)
+            Text(title).font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(1).foregroundStyle(accent)
+            Text("\(count) 处").font(Fonts.num(11.5, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
             Rectangle().fill(Ink.line).frame(height: 0.5).accessibilityHidden(true)
             if !local, let b = CrossBook.info(owner) { AddBookButton(book: b, accent: accent, compact: true) }
         }
@@ -379,16 +379,16 @@ struct BaseTableCellPage: View {
         let note = it.note.flatMap { $0 == place ? nil : $0 }
         let content = VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(place).font(.system(size: 12.5, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
-                if let note { Text(note).font(.system(size: 12, weight: .semibold)).foregroundStyle(accent).lineLimit(1) }
+                Text(place).font(Fonts.sys(12.5, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).lineLimit(1)
+                if let note { Text(note).font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(accent).lineLimit(1) }
                 Spacer(minLength: 0)
-                if local { Image(systemName: "arrow.right").font(.system(size: 11, weight: .bold)).foregroundStyle(accent.opacity(0.8)).accessibilityHidden(true) }
+                if local { Image(systemName: "arrow.right").font(Fonts.sys(11, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(accent.opacity(0.8)).accessibilityHidden(true) }
             }
             if !text.isEmpty {
-                Text(StudyPlace.excerpt(text, k: u.k, accent: accent, size: 16, before: 10)).font(Fonts.song(16)).foregroundStyle(Ink.text)
+                Text(StudyPlace.excerpt(text, k: u.k, accent: accent, size: 16, before: 10)).font(Fonts.song(16, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
                     .lineLimit(2).truncationMode(.tail).fixedSize(horizontal: false, vertical: true)
             } else if let k = u.k, !k.isEmpty, !local {
-                Text("「\(k)」").font(Fonts.song(16, bold: true)).foregroundStyle(accent)
+                Text("「\(k)」").font(Fonts.song(16, bold: true, grow: Fonts.growGrid)).foregroundStyle(accent)
             }
         }
         .padding(.vertical, 9)
@@ -419,11 +419,11 @@ struct BaseTableLink: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 10) {
-                Image(systemName: "tablecells").font(.system(size: 14)).foregroundStyle(accent).frame(width: 22)
-                Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
-                Text(sub).font(.system(size: 12)).foregroundStyle(Ink.faint).lineLimit(1)
+                Image(systemName: "tablecells").font(Fonts.sys(14, grow: Fonts.growGrid)).foregroundStyle(accent).frame(width: 22)
+                Text(title).font(Fonts.song(16, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
+                Text(sub).font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).lineLimit(1)
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
             }
             .padding(.horizontal, 12).padding(.vertical, 10)
             .frame(minHeight: 44)

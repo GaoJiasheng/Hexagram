@@ -45,7 +45,7 @@ struct BookShapeCard: View {
         let learned = Stats.shared.learnedCount(book.id)
         return VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text("这本书的形").font(.system(size: 12, weight: .bold)).kerning(2).foregroundStyle(accent)
+                Text("这本书的形").font(Fonts.sys(12, weight: .bold)).kerning(2).foregroundStyle(accent)
                 Spacer(minLength: 0)
                 Text("学过 \(learned) / \(n)").font(Fonts.num(12.5, weight: .semibold)).foregroundStyle(Ink.soft)
             }
@@ -72,7 +72,7 @@ private struct OutlineTitle: View {
             if let note {
                 HStack(alignment: .top, spacing: 8) {
                     RoundedRectangle(cornerRadius: 1.5).fill(book.theme.accent2Color.opacity(0.7)).frame(width: 3)
-                    Text(note).font(.system(size: 13.5)).foregroundStyle(Ink.soft).lineSpacing(3)
+                    Text(note).font(Fonts.sys(13.5)).foregroundStyle(Ink.soft).lineSpacing(3)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .fixedSize(horizontal: false, vertical: true)
@@ -169,8 +169,8 @@ private struct OutlineBody: View {
                             withAnimation(.easeInOut(duration: 0.25)) { if showAll { full.remove(i) } else { full.insert(i) } }
                         } label: {
                             HStack(spacing: 6) {
-                                Text(showAll ? "收起" : "展开全部 \(kids.count) \(book.unit)").font(.system(size: 13.5, weight: .semibold))
-                                Image(systemName: showAll ? "chevron.up" : "chevron.down").font(.system(size: 10, weight: .bold))
+                                Text(showAll ? "收起" : "展开全部 \(kids.count) \(book.unit)").font(Fonts.sys(13.5, weight: .semibold))
+                                Image(systemName: showAll ? "chevron.up" : "chevron.down").font(Fonts.sys(10, weight: .bold))
                             }
                             .foregroundStyle(accent)
                             .frame(maxWidth: .infinity).padding(.vertical, 11)
@@ -204,10 +204,10 @@ private struct OutlineBody: View {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(n.title).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
                                 .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                            if let span, !single { Text(rangeText(span)).font(.system(size: 12)).foregroundStyle(Ink.faint) }
+                            if let span, !single { Text(rangeText(span)).font(Fonts.sys(12)).foregroundStyle(Ink.faint) }
                         }
                         if let note = n.note, !note.isEmpty {
-                            Text(note).font(.system(size: 13.5)).foregroundStyle(Ink.soft).lineSpacing(2)
+                            Text(note).font(Fonts.sys(13.5)).foregroundStyle(Ink.soft).lineSpacing(2)
                                 .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                         }
                         if !chs.isEmpty, !single {
@@ -221,7 +221,7 @@ private struct OutlineBody: View {
                     }
                     Spacer(minLength: 4)
                     Image(systemName: kids.isEmpty ? "arrow.right" : isOpen ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint).padding(.top, 5)
+                        .font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint).padding(.top, 5)
                 }
                 .padding(.leading, 14).padding(.vertical, 13).padding(.trailing, n.card == nil ? 14 : 0)
                 .contentShape(Rectangle())
@@ -267,10 +267,10 @@ private struct OutlineBody: View {
                         Text(c.title).font(Fonts.song(16, bold: isCur)).foregroundStyle(Ink.text)
                             .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                         if let note = c.note, !note.isEmpty {
-                            Text(note).font(.system(size: 12.5)).foregroundStyle(Ink.soft).lineLimit(3)
+                            Text(note).font(Fonts.sys(12.5)).foregroundStyle(Ink.soft).lineLimit(3)
                                 .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                         }
-                        if isCur { Text("正在读").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }
+                        if isCur { Text("正在读").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(accent) }
                     }
                     Spacer(minLength: 4)
                     ChapterMark(sec: sec, goal: goal, color: accent).padding(.top, 1)
@@ -300,7 +300,7 @@ private struct OutlineBody: View {
                     if let t = g.title {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(t).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                            if let n = g.note { Text(n).font(.system(size: 12.5)).foregroundStyle(Ink.faint).lineLimit(2) }
+                            if let n = g.note { Text(n).font(Fonts.sys(12.5)).foregroundStyle(Ink.faint).lineLimit(2) }
                         }
                         .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
                     }
@@ -334,7 +334,7 @@ private struct OutlineBody: View {
             .overlay(RoundedRectangle(cornerRadius: 11).stroke(isCur ? accent : Ink.line, lineWidth: isCur ? 1.5 : 0.5))
             .overlay(alignment: .topTrailing) {
                 if learned {
-                    Image(systemName: "checkmark").font(.system(size: 6.5, weight: .heavy)).foregroundStyle(.white)
+                    Image(systemName: "checkmark").font(Fonts.sys(6.5, weight: .heavy)).foregroundStyle(.white)
                         .frame(width: 12, height: 12).background(accent, in: RoundedRectangle(cornerRadius: 3)).padding(4)
                 } else if sec > 0 {
                     Circle().stroke(accent.opacity(0.7), lineWidth: 1.2).frame(width: 7, height: 7).padding(5)
@@ -357,13 +357,17 @@ private struct OutlineBody: View {
         var rowHeadW: CGFloat, cellW: CGFloat, cellH: CGFloat, colHeadH: CGFloat, gap: CGFloat, font: CGFloat
         static let roomy = MatrixMetrics(rowHeadW: 86, cellW: 124, cellH: 94, colHeadH: 30, gap: 6, font: 14.5)
         static let compact = MatrixMetrics(rowHeadW: 50, cellW: 58, cellH: 40, colHeadH: 28, gap: 4, font: 13)
+        /// 系统字号放大时格子跟着字长(k = 网格件的放大倍数,默认档为 1、尺寸不变)
+        func grown(_ k: CGFloat) -> MatrixMetrics {
+            k == 1 ? self : MatrixMetrics(rowHeadW: rowHeadW * k, cellW: cellW * k, cellH: cellH * k, colHeadH: colHeadH * k, gap: gap, font: font)
+        }
     }
     @State private var matrixPage = 0
 
     @ViewBuilder private var matrix: some View {
         let rows = outline.rows ?? [], cols = outline.cols ?? []
         let big = MatrixPaging.isLarge(rows: rows.count, cols: cols.count)
-        let m = big ? MatrixMetrics.compact : .roomy
+        let m = (big ? MatrixMetrics.compact : .roomy).grown(Fonts.gridFactor())
         let pages = MatrixPaging.pages(rows: rows.count)
         let page = pages.indices.contains(matrixPage) ? matrixPage : 0
         let shown = pages.isEmpty ? [] : Array(rows[pages[page]])
@@ -374,7 +378,7 @@ private struct OutlineBody: View {
                 VStack(alignment: .leading, spacing: m.gap) {
                     Color.clear.frame(width: m.rowHeadW, height: m.colHeadH)
                     ForEach(shown, id: \.key) { r in
-                        Text(r.title).font(Fonts.song(big ? 14 : 15, bold: true)).foregroundStyle(Ink.text)
+                        Text(r.title).font(Fonts.song(big ? 14 : 15, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
                             .lineLimit(2).minimumScaleFactor(0.7)
                             .frame(width: m.rowHeadW, height: m.cellH, alignment: .leading)
                             .accessibilityAddTraits(.isHeader)
@@ -384,7 +388,7 @@ private struct OutlineBody: View {
                     VStack(alignment: .leading, spacing: m.gap) {
                         HStack(spacing: m.gap) {
                             ForEach(cols, id: \.key) { c in
-                                Text(c.title).font(.system(size: big ? 12 : 12.5, weight: .bold)).foregroundStyle(Ink.soft)
+                                Text(c.title).font(Fonts.sys(big ? 12 : 12.5, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                                     .lineLimit(1).minimumScaleFactor(0.7)
                                     .frame(width: m.cellW, height: m.colHeadH)
                                     .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
@@ -401,7 +405,7 @@ private struct OutlineBody: View {
                 .scrollIndicators(.visible)
             }
             .id(page)
-            if big { Text("左右滑看其余各列 · 点一格进原文那一处").font(.system(size: 12)).foregroundStyle(Ink.faint) }
+            if big { Text("左右滑看其余各列 · 点一格进原文那一处").font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint) }
         }
     }
 
@@ -427,12 +431,12 @@ private struct OutlineBody: View {
             let title = cell.title ?? ch?.title ?? ""
             Button { goCell(cell) } label: {
                 VStack(alignment: big ? .center : .leading, spacing: 3) {
-                    Text(big ? MatrixPaging.short(title, row: r.key) : title).font(Fonts.song(m.font)).foregroundStyle(Ink.text)
+                    Text(big ? MatrixPaging.short(title, row: r.key) : title).font(Fonts.song(m.font, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
                         .lineLimit(big ? 2 : 3).minimumScaleFactor(big ? 0.75 : 1).multilineTextAlignment(big ? .center : .leading)
                     if !big { Spacer(minLength: 0) }
                     if !big {
                         HStack(spacing: 4) {
-                            if let n = cell.n { Text("\(n)").font(Fonts.num(11, weight: .medium)).foregroundStyle(Ink.faint) }
+                            if let n = cell.n { Text("\(n)").font(Fonts.num(11, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.faint) }
                             Spacer(minLength: 0)
                             ChapterMark(sec: sec, goal: ch.map { Stats.shared.learnedSec($0.src) } ?? Stats.learnedCap, color: accent).scaleEffect(0.8)
                         }
@@ -456,7 +460,7 @@ private struct OutlineBody: View {
             // 空格(原文里没有这一格):一个淡淡的「—」,不可点
             RoundedRectangle(cornerRadius: big ? 8 : 10).stroke(Ink.line, style: StrokeStyle(lineWidth: 0.8, dash: [3, 3]))
                 .frame(width: m.cellW, height: m.cellH)
-                .overlay { Text("—").font(.system(size: 15)).foregroundStyle(Ink.faint.opacity(0.7)) }
+                .overlay { Text("—").font(Fonts.sys(15, grow: Fonts.growGrid)).foregroundStyle(Ink.faint.opacity(0.7)) }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(r.title) · \(c.title)：空")
         }
@@ -491,8 +495,8 @@ private struct OutlineBody: View {
             }
             if all.count > 12 {
                 HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass").font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.faint)
-                    TextField("按字筛", text: $listQuery).font(.system(size: 15)).autocorrectionDisabled()
+                    Image(systemName: "magnifyingglass").font(Fonts.sys(13, weight: .medium)).foregroundStyle(Ink.faint)
+                    TextField("按字筛", text: $listQuery).font(Fonts.sys(15)).autocorrectionDisabled()
                 }
                 .padding(.horizontal, 12).padding(.vertical, 8)
                 .background(Ink.card, in: RoundedRectangle(cornerRadius: 11))
@@ -504,7 +508,7 @@ private struct OutlineBody: View {
                     childRow(r.n)
                 }
                 if rows.isEmpty {
-                    Text("没有合这个条件的").font(.system(size: 14)).foregroundStyle(Ink.faint).frame(maxWidth: .infinity).padding(.vertical, 20)
+                    Text("没有合这个条件的").font(Fonts.sys(14)).foregroundStyle(Ink.faint).frame(maxWidth: .infinity).padding(.vertical, 20)
                 }
             }
             .padding(.horizontal, 14)
@@ -514,7 +518,7 @@ private struct OutlineBody: View {
 
     private func chip(_ s: String, on: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(s).font(.system(size: 13, weight: .semibold)).foregroundStyle(on ? .white : accent)
+            Text(s).font(Fonts.sys(13, weight: .semibold)).foregroundStyle(on ? .white : accent)
                 .padding(.horizontal, 12).padding(.vertical, 6)
                 .background(on ? accent : accent.opacity(0.1), in: Capsule())
         }
@@ -531,7 +535,7 @@ private struct OutlineBody: View {
 
     private func infoButton(_ card: String, name: String) -> some View {
         Button { showCard(card) } label: {
-            Image(systemName: "info.circle").font(.system(size: 16, weight: .medium)).foregroundStyle(accent)
+            Image(systemName: "info.circle").font(Fonts.sys(16, weight: .medium)).foregroundStyle(accent)
                 .frame(width: 36, height: 36).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -639,7 +643,7 @@ private struct ChainView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(n.title).font(Fonts.song(18, bold: true)).foregroundStyle(lit ? accent : Ink.text)
-                        if lit { Text("读到这里").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }
+                        if lit { Text("读到这里").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(accent) }
                     }
                     if let note = n.note, !note.isEmpty {
                         Text(note).font(Fonts.song(14.5)).foregroundStyle(Ink.soft).lineSpacing(2)
@@ -675,7 +679,7 @@ private struct ChainView: View {
                         Text(note).font(Fonts.song(13)).foregroundStyle(Ink.soft).lineSpacing(2)
                             .multilineTextAlignment(.center).lineLimit(5).fixedSize(horizontal: false, vertical: true)
                     }
-                    if lit { Text("读到这里").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }
+                    if lit { Text("读到这里").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(accent) }
                 }
                 .padding(.horizontal, 6)
                 .frame(maxWidth: .infinity)

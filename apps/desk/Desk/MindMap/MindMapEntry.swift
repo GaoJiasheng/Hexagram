@@ -17,13 +17,13 @@ struct MindMapCard: View {
             HStack(alignment: .top, spacing: 10) {
                 VStack(alignment: .leading, spacing: 5) {
                     HStack(spacing: 6) {
-                        Image(systemName: "point.3.connected.trianglepath.dotted").font(.system(size: 12, weight: .bold)).accessibilityHidden(true)
-                        Text("思想脑图").font(.system(size: 12.5, weight: .bold)).kerning(2)
+                        Image(systemName: "point.3.connected.trianglepath.dotted").font(Fonts.sys(12, weight: .bold)).accessibilityHidden(true)
+                        Text("思想脑图").font(Fonts.sys(12.5, weight: .bold)).kerning(2)
                     }
                     .foregroundStyle(accent)
                     Text("全书的骨架一张图看完").font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
                     Text("\(tree.branches) 条主线 · \(tree.count) 个节点" + (chs.isEmpty ? "" : " · 学过 \(learned) / \(chs.count) \(book.unit)"))
-                        .font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                        .font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
                 }
                 Spacer(minLength: 6)
                 if walk == nil { pill("打开", icon: "arrow.up.left.and.arrow.down.right", filled: true) }
@@ -41,7 +41,7 @@ struct MindMapCard: View {
                     Spacer(minLength: 0)
                 }
             }
-            if let n = book.mindmapNote { Text(n).font(.system(size: 11.5)).foregroundStyle(Ink.faint) }
+            if let n = book.mindmapNote { Text(n).font(Fonts.sys(11.5)).foregroundStyle(Ink.faint) }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -58,8 +58,8 @@ struct MindMapCard: View {
 
     private func pill(_ t: String, icon: String, filled: Bool) -> some View {
         HStack(spacing: 5) {
-            Image(systemName: icon).font(.system(size: 11, weight: .bold))
-            Text(t).font(.system(size: 14, weight: .semibold))
+            Image(systemName: icon).font(Fonts.sys(11, weight: .bold))
+            Text(t).font(Fonts.sys(14, weight: .semibold))
         }
         .foregroundStyle(filled ? .white : accent)
         .padding(.horizontal, 14).padding(.vertical, 8)
@@ -104,7 +104,7 @@ struct MindPreview: View {
                 let r = CGRect(x: x1, y: cy - min(rowH * 0.42, 9), width: labelW, height: min(rowH * 0.84, 18))
                 ctx.fill(Path(roundedRect: r, cornerRadius: 5), with: .color(hue.opacity(scheme == .dark ? 0.26 : 0.13)))
                 ctx.fill(Path(roundedRect: CGRect(x: r.minX, y: r.minY, width: 3, height: r.height), cornerRadius: 1.5), with: .color(hue))
-                let t = ctx.resolve(Text(node.label).font(.system(size: min(11.5, rowH * 0.58), weight: .semibold)).foregroundColor(Ink.text))
+                let t = ctx.resolve(Text(node.label).font(Fonts.sys(min(11.5, rowH * 0.58), weight: .semibold, grow: Fonts.fixed)).foregroundColor(Ink.text))
                 ctx.draw(t, in: r.insetBy(dx: 7, dy: 1.5).offsetBy(dx: 1, dy: 0))
                 // 二级:细枝,一项一根
                 let m = node.children.count
@@ -134,9 +134,9 @@ struct ChapterInMapLink: View {
         if let t = MindMapStore.tree(book), !t.nodes(forChapter: chapter).isEmpty {
             Button(action: action) {
                 HStack(spacing: 8) {
-                    Image(systemName: "point.3.connected.trianglepath.dotted").font(.system(size: 13, weight: .semibold))
-                    Text("这一\(book.unit)在全书里的位置").font(.system(size: 14, weight: .medium))
-                    Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).opacity(0.6)
+                    Image(systemName: "point.3.connected.trianglepath.dotted").font(Fonts.sys(13, weight: .semibold))
+                    Text("这一\(book.unit)在全书里的位置").font(Fonts.sys(14, weight: .medium))
+                    Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).opacity(0.6)
                 }
                 .foregroundStyle(Ink.soft)
                 .padding(.vertical, 6)

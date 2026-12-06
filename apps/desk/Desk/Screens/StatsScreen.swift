@@ -56,7 +56,7 @@ struct StatsScreen: View {
     private var memoryNote: some View {
         let downloaded = library.allBooks.filter { PackSummaries.shared.of($0) != nil }.count
         return Text("调试 · 内存 \(MemoryFootprint.bytes() / 1_048_576) MB · 本机内容包 \(downloaded) 本" + (ProcessInfo.processInfo.environment["DESK_PACKS_ALL"] == "1" ? " · 整本全读（改之前的做法）" : " · 只读摘要"))
-            .font(.system(size: 12, design: .monospaced)).foregroundStyle(Ink.faint)
+            .font(Fonts.sys(12, design: .monospaced)).foregroundStyle(Ink.faint)
     }
     #endif
 
@@ -69,7 +69,7 @@ struct StatsScreen: View {
                     withAnimation(.spring(duration: 0.3)) { win = x }
                     UISelectionFeedbackGenerator().selectionChanged()
                 } label: {
-                    Text(x.label).font(.system(size: 15, weight: win == x ? .semibold : .medium))
+                    Text(x.label).font(Fonts.sys(15, weight: win == x ? .semibold : .medium))
                         .frame(maxWidth: .infinity).padding(.vertical, 9)
                         .foregroundStyle(win == x ? .white : Ink.soft)
                         .background { if win == x { Capsule().fill(Ink.cinnabar.gradient).matchedGeometryEffect(id: "win", in: ns) } }
@@ -91,10 +91,10 @@ struct StatsScreen: View {
     @ViewBuilder private func numbers(_ s: WindowStats, wide: Bool) -> some View {
         if s.isEmpty {
             HStack(spacing: 16) {
-                Image(systemName: "leaf").font(.system(size: 26, weight: .medium)).foregroundStyle(Ink.cinnabar.opacity(0.7))
+                Image(systemName: "leaf").font(Fonts.sys(26, weight: .medium)).foregroundStyle(Ink.cinnabar.opacity(0.7))
                 VStack(alignment: .leading, spacing: 4) {
                     Text(emptyTitle).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
-                    Text("翻开一章，读完它就算学过（长章满 3 分钟，短章按它本来多长算）；这里的数字会跟着长。").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                    Text("翻开一章，读完它就算学过（长章满 3 分钟，短章按它本来多长算）；这里的数字会跟着长。").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
                 }
                 Spacer(minLength: 0)
             }
@@ -109,17 +109,25 @@ struct StatsScreen: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: wide ? 4 : 2), spacing: 14) {
                 ForEach(cells, id: \.0) { c in
                     VStack(alignment: .leading, spacing: 10) {
-                        HStack(spacing: 6) {
-                            Image(systemName: c.2).font(.system(size: 12, weight: .semibold))
-                            Text(c.0).font(.system(size: 13, weight: .semibold))
-                            Spacer(minLength: 0)
-                            if !c.4.isEmpty { Text(c.4).font(.system(size: 11, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1) }
+                        Group {
+                            if TextScale.shared.isLarge && !c.4.isEmpty {
+                                // 系统字号大时一行放不下「划线 · 7 条带批注」:放得下照旧一行,放不下批注挪到下一行(不截成「7 条…」)
+                                ViewThatFits(in: .horizontal) {
+                                    tileHead(c.2, c.0, c.4)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        tileHead(c.2, c.0, "")
+                                        Text(c.4).font(Fonts.sys(11, weight: .medium)).foregroundStyle(Ink.soft)
+                                    }
+                                }
+                            } else {
+                                tileHead(c.2, c.0, c.4)
+                            }
                         }
                         .foregroundStyle(c.3)
                         HStack(alignment: .firstTextBaseline, spacing: 2) {
                             ForEach(Array(c.1.enumerated()), id: \.offset) { _, p in
                                 Text(p.0).font(Fonts.num(wide ? 34 : 28)).foregroundStyle(Ink.text).contentTransition(.numericText())
-                                Text(p.1).font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
+                                Text(p.1).font(Fonts.sys(13, weight: .medium)).foregroundStyle(Ink.soft)
                             }
                         }
                         .lineLimit(1).minimumScaleFactor(0.55)
@@ -134,6 +142,15 @@ struct StatsScreen: View {
                 }
             }
             .animation(.spring(duration: 0.35), value: win)
+        }
+    }
+
+    private func tileHead(_ icon: String, _ name: String, _ note: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon).font(Fonts.sys(12, weight: .semibold))
+            Text(name).font(Fonts.sys(13, weight: .semibold))
+            Spacer(minLength: 0)
+            if !note.isEmpty { Text(note).font(Fonts.sys(11, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1) }
         }
     }
 
@@ -157,7 +174,7 @@ struct StatsScreen: View {
         VStack(alignment: .leading, spacing: 12) {
             title("按书")
             if s.books.isEmpty {
-                Text("这段时间没有读书的记录。").font(.system(size: 14)).foregroundStyle(Ink.faint).padding(.vertical, 6)
+                Text("这段时间没有读书的记录。").font(Fonts.sys(14)).foregroundStyle(Ink.faint).padding(.vertical, 6)
             } else {
                 let top = max(s.books.map(\.sec).max() ?? 1, 1)
                 VStack(spacing: 0) {
@@ -237,7 +254,7 @@ struct StatsScreen: View {
                 }
                 if !fin.isEmpty {
                     Divider().overlay(Ink.line)
-                    Text("学完的书").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
+                    Text("学完的书").font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
                     ForEach(fin, id: \.book.id) { f in
                         HStack(spacing: 12) {
                             Seal(text: "学完").frame(width: 30, height: 30).rotationEffect(.degrees(-8))
@@ -257,9 +274,9 @@ struct StatsScreen: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text(v).font(Fonts.num(36)).foregroundStyle(color)
-                Text(unit).font(.system(size: 14, weight: .semibold)).foregroundStyle(color.opacity(0.8))
+                Text(unit).font(Fonts.sys(14, weight: .semibold)).foregroundStyle(color.opacity(0.8))
             }
-            Text(note).font(.system(size: 12)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.8)
+            Text(note).font(Fonts.sys(12)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
@@ -273,16 +290,27 @@ struct StatsScreen: View {
         let done = stats.thisWeekSec
         return VStack(alignment: .leading, spacing: 12) {
             title("每周目标")
-            HStack(spacing: 16) {
-                WeekRing(progress: Double(done) / Double(max(goal * 60, 1)), size: 64, line: 7)
-                VStack(alignment: .leading, spacing: 4) {
+            Group {
+                let ring = WeekRing(progress: Double(done) / Double(max(goal * 60, 1)), size: 64, line: 7)
+                let texts = VStack(alignment: .leading, spacing: 4) {
                     Text("每周 \(Fmt.dur(goal * 60))").font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
-                    Text(done >= goal * 60 ? "本周已达成" : "本周还差 \(Fmt.dur(goal * 60 - done))").font(.system(size: 13)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(done >= goal * 60 ? "本周已达成" : "本周还差 \(Fmt.dur(goal * 60 - done))").font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.8)
                 }
-                Spacer(minLength: 0)
-                Button("调整") { showGoal = true }
-                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(Ink.cinnabar)
+                let adjust = Button("调整") { showGoal = true }
+                    .font(Fonts.sys(15, weight: .semibold)).foregroundStyle(Ink.cinnabar)
                     .padding(.horizontal, 16).padding(.vertical, 8).background(Ink.cinnabar.opacity(0.1), in: Capsule())
+                if TextScale.shared.isLarge {
+                    // 系统字号大时横排放不下(「每周 2 小时」被挤成一字一行):放不下就把「调整」挪到下面一行
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 16) { ring; texts; Spacer(minLength: 0); adjust }
+                        VStack(alignment: .leading, spacing: 12) {
+                            HStack(spacing: 16) { ring; texts.fixedSize(horizontal: false, vertical: true); Spacer(minLength: 0) }
+                            adjust
+                        }
+                    }
+                } else {
+                    HStack(spacing: 16) { ring; texts; Spacer(minLength: 0); adjust }
+                }
             }
             .padding(18)
             .background(Ink.card, in: RoundedRectangle(cornerRadius: 20))
@@ -295,11 +323,11 @@ struct StatsScreen: View {
         VStack(alignment: .leading, spacing: 14) {
             ZStack {
                 Circle().fill(Ink.cinnabar.opacity(0.08)).frame(width: 92, height: 92)
-                Image(systemName: "book.pages").font(.system(size: 36, weight: .regular)).foregroundStyle(Ink.cinnabar)
+                Image(systemName: "book.pages").font(Fonts.sys(36, weight: .regular)).foregroundStyle(Ink.cinnabar)
             }
             Text("这里会记下你读过的每一章").font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text)
             Text("读了多久、多少字、划了几处、哪几天翻过书，一年下来铺成一张图。从书桌上挑一本，把一章读完，这一章就算学过（长章满 3 分钟，短章按它本来多长算）。")
-                .font(.system(size: 15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
+                .font(Fonts.sys(15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
         }
         .padding(24)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -346,7 +374,7 @@ struct HeatMap: View {
                 VStack(spacing: gap) {
                     Color.clear.frame(width: labelW - 4, height: 14)
                     ForEach(0..<7, id: \.self) { d in
-                        Text(d % 2 == 0 ? ["一", "", "三", "", "五", "", "日"][d] : "").font(.system(size: 9)).foregroundStyle(Ink.faint)
+                        Text(d % 2 == 0 ? ["一", "", "三", "", "五", "", "日"][d] : "").font(Fonts.sys(9)).foregroundStyle(Ink.faint)
                             .frame(width: labelW - 4, height: cell)
                     }
                 }
@@ -354,7 +382,7 @@ struct HeatMap: View {
                     HStack(alignment: .top, spacing: gap) {
                         ForEach(0..<cols.count, id: \.self) { w in
                             VStack(spacing: gap) {
-                                Text(monthLabel(w, start)).font(.system(size: 9, weight: .medium)).foregroundStyle(Ink.faint)
+                                Text(monthLabel(w, start)).font(Fonts.sys(9, weight: .medium)).foregroundStyle(Ink.faint)
                                     .fixedSize().frame(width: cell, height: 14, alignment: .leading)
                                 ForEach(0..<7, id: \.self) { d in
                                     let v = cols[w][d]
@@ -376,12 +404,12 @@ struct HeatMap: View {
                     Text("\(Fmt.md(d)) · \(stats.perDay[p].map { $0.sec > 0 ? Fmt.dur($0.sec) : "没有读" } ?? "没有读")")
                         .font(Fonts.num(12, weight: .medium)).foregroundStyle(Ink.text)
                 } else {
-                    Text("点一格看那一天").font(.system(size: 11)).foregroundStyle(Ink.faint)
+                    Text("点一格看那一天").font(Fonts.sys(11)).foregroundStyle(Ink.faint)
                 }
                 Spacer()
-                Text("少").font(.system(size: 10)).foregroundStyle(Ink.faint)
+                Text("少").font(Fonts.sys(10)).foregroundStyle(Ink.faint)
                 ForEach(0..<5, id: \.self) { i in RoundedRectangle(cornerRadius: 2.5).fill(Self.ramp[i]).frame(width: 11, height: 11) }
-                Text("多").font(.system(size: 10)).foregroundStyle(Ink.faint)
+                Text("多").font(Fonts.sys(10)).foregroundStyle(Ink.faint)
             }
         }
         // 旁白:整张图一个元素;上下轻扫在有学习记录的日子之间挪,读出那一天的时长(代替点格子)
@@ -434,11 +462,11 @@ struct WeekRing: View {
                 .rotationEffect(.degrees(-90))
             if showPercent {
                 if p >= 1 {
-                    Image(systemName: "checkmark").font(.system(size: size * 0.26, weight: .heavy)).foregroundStyle(Ink.cinnabar)
+                    Image(systemName: "checkmark").font(Fonts.sys(size * 0.26, weight: .heavy, grow: Fonts.fixed)).foregroundStyle(Ink.cinnabar)
                 } else {
                     HStack(alignment: .firstTextBaseline, spacing: 0) {
-                        Text("\(Int((p * 100).rounded(.down)))").font(Fonts.num(size * 0.24))
-                        Text("%").font(Fonts.num(size * 0.13, weight: .medium)).foregroundStyle(Ink.soft)
+                        Text("\(Int((p * 100).rounded(.down)))").font(Fonts.num(size * 0.24, grow: Fonts.fixed))
+                        Text("%").font(Fonts.num(size * 0.13, weight: .medium, grow: Fonts.fixed)).foregroundStyle(Ink.soft)
                     }
                     .foregroundStyle(Ink.text)
                 }
@@ -461,12 +489,12 @@ struct GoalSheet: View {
         NavigationStack {
             VStack(spacing: 24) {
                 Text("按时长算，周一到周日累计。不设每日目标，也不提醒。")
-                    .font(.system(size: 14)).foregroundStyle(Ink.soft).multilineTextAlignment(.center)
+                    .font(Fonts.sys(14)).foregroundStyle(Ink.soft).multilineTextAlignment(.center)
                 HStack(spacing: 22) {
                     step("minus", enabled: m > 30) { m = max(30, m - 30) }
                     VStack(spacing: 2) {
                         Text(Fmt.dur(m * 60)).font(Fonts.num(34)).foregroundStyle(Ink.text).contentTransition(.numericText()).lineLimit(1).minimumScaleFactor(0.7)
-                        Text("每周").font(.system(size: 13)).foregroundStyle(Ink.soft)
+                        Text("每周").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
                     }
                     .frame(minWidth: 170)
                     step("plus", enabled: m < 1200) { m = min(1200, m + 30) }
@@ -474,7 +502,7 @@ struct GoalSheet: View {
                 HStack(spacing: 8) {
                     ForEach(presets, id: \.self) { p in
                         Button { withAnimation { m = p } } label: {
-                            Text(p < 60 ? "\(p)分" : "\(p / 60)时").font(.system(size: 14, weight: .medium))
+                            Text(p < 60 ? "\(p)分" : "\(p / 60)时").font(Fonts.sys(14, weight: .medium))
                                 .padding(.horizontal, 12).padding(.vertical, 7)
                                 .background(m == p ? Ink.cinnabar : Ink.card, in: Capsule())
                                 .foregroundStyle(m == p ? .white : Ink.soft)
@@ -500,7 +528,7 @@ struct GoalSheet: View {
             withAnimation(.snappy) { f() }
             UISelectionFeedbackGenerator().selectionChanged()
         } label: {
-            Image(systemName: icon).font(.system(size: 20, weight: .bold)).frame(width: 52, height: 52)
+            Image(systemName: icon).font(Fonts.sys(20, weight: .bold)).frame(width: 52, height: 52)
                 .background(Ink.cinnabar.opacity(enabled ? 0.12 : 0.05), in: Circle())
                 .foregroundStyle(enabled ? Ink.cinnabar : Ink.faint)
         }

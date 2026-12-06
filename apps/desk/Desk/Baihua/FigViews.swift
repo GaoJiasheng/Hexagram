@@ -22,15 +22,15 @@ struct FigBlockView: View {
             if let fig {
                 FigCard(fig: fig, ctx: ctx)
                 if !cap.isEmpty {
-                    Text(cap).font(.system(size: 13)).lineSpacing(4).foregroundStyle(Ink.faint)
+                    Text(cap).font(Fonts.sys(13)).lineSpacing(4).foregroundStyle(Ink.faint)
                         .padding(.horizontal, 6)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             } else if !cap.isEmpty {
                 // 还没转好的图:只留一句图注,安静地放着
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Image(systemName: "square.on.square.dashed").font(.system(size: 11, weight: .semibold)).foregroundStyle(ctx.accent.opacity(0.55))
-                    Text(cap).font(.system(size: 13)).lineSpacing(4).foregroundStyle(Ink.faint)
+                    Image(systemName: "square.on.square.dashed").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(ctx.accent.opacity(0.55))
+                    Text(cap).font(Fonts.sys(13)).lineSpacing(4).foregroundStyle(Ink.faint)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.horizontal, 4)
@@ -73,8 +73,8 @@ struct FigCard: View {
                     VStack(alignment: .leading, spacing: 6) {
                         ForEach(Array(fig.foot.enumerated()), id: \.offset) { _, f in
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                Text("◆").font(.system(size: 8)).foregroundStyle(ctx.accent2).accessibilityHidden(true)
-                                Text(f).font(.system(size: 14, weight: .medium)).lineSpacing(3).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                                Text("◆").font(Fonts.sys(8)).foregroundStyle(ctx.accent2).accessibilityHidden(true)
+                                Text(f).font(Fonts.sys(14, weight: .medium)).lineSpacing(3).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                             }
                         }
                     }
@@ -125,11 +125,11 @@ struct FigItemText: View {
     var body: some View {
         VStack(alignment: center ? .center : .leading, spacing: 4) {
             if !item.head.isEmpty {
-                Text(item.head).font(.system(size: headSize, weight: .semibold))
+                Text(item.head).font(Fonts.sys(headSize, weight: .semibold))
                     .foregroundStyle(headColor ?? (item.accent ? ctx.accent : Ink.text))
             }
             ForEach(Array(item.body.enumerated()), id: \.offset) { _, b in
-                Text(b).font(.system(size: max(13, headSize - 1.5))).lineSpacing(3).foregroundStyle(Ink.soft)
+                Text(b).font(Fonts.sys(max(13, headSize - 1.5))).lineSpacing(3).foregroundStyle(Ink.soft)
             }
         }
         .multilineTextAlignment(center ? .center : .leading)
@@ -150,20 +150,20 @@ struct FigQuoteCard: View {
         VStack(spacing: 14) {
             Text("“").font(Fonts.song(44, bold: true)).foregroundStyle(ctx.accent.opacity(0.55)).frame(height: 26).offset(y: 6)
                 .accessibilityHidden(true)
-            if let t = fig.title { Text(t).font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(ctx.accent) }
+            if let t = fig.title { Text(t).font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(ctx.accent) }
             Text(fig.text)
                 .font(Fonts.song(ctx.wide ? 30 : 25, bold: true)).lineSpacing(8).kerning(1)
                 .foregroundStyle(Ink.text).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             if let g = fig.gloss {
-                Text(g).font(.system(size: 15)).lineSpacing(4).foregroundStyle(Ink.soft).multilineTextAlignment(.center)
+                Text(g).font(Fonts.sys(15)).lineSpacing(4).foregroundStyle(Ink.soft).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let s = fig.source {
                 Text("—— " + s).font(Fonts.song(13)).foregroundStyle(ctx.accent).padding(.top, 2)
             }
             ForEach(Array(fig.foot.enumerated()), id: \.offset) { _, f in
-                Text(f).font(.system(size: 13)).foregroundStyle(Ink.soft).multilineTextAlignment(.center)
+                Text(f).font(Fonts.sys(13)).foregroundStyle(Ink.soft).multilineTextAlignment(.center)
             }
         }
         .padding(.horizontal, ctx.wide ? 48 : 26).padding(.top, 26).padding(.bottom, 34)
@@ -207,7 +207,7 @@ struct FigCols: View {
                 ForEach(Array(cols.enumerated()), id: \.offset) { i, c in
                     panel(c, i)
                     if cols.count == 2 && i == 0 {
-                        Text("对 照").font(.system(size: 11, weight: .semibold)).kerning(2).foregroundStyle(Ink.faint)
+                        Text("对 照").font(Fonts.sys(11, weight: .semibold)).kerning(2).foregroundStyle(Ink.faint)
                     }
                 }
             }
@@ -298,12 +298,12 @@ struct FigFlow: View {
                 HStack(alignment: .center, spacing: 6) {
                     ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
                         node(s, i, fill: true).frame(maxWidth: .infinity)
-                        if i < steps.count - 1 { Image(systemName: "arrow.right").font(.system(size: 13, weight: .bold)).foregroundStyle(ctx.accent.opacity(0.7)) }
+                        if i < steps.count - 1 { Image(systemName: "arrow.right").font(Fonts.sys(13, weight: .bold)).foregroundStyle(ctx.accent.opacity(0.7)) }
                     }
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 if let r = result {
-                    Image(systemName: "arrow.down").font(.system(size: 14, weight: .bold)).foregroundStyle(ctx.accent)
+                    Image(systemName: "arrow.down").font(Fonts.sys(14, weight: .bold)).foregroundStyle(ctx.accent)
                     resultNode(r)
                 }
             }
@@ -315,7 +315,7 @@ struct FigFlow: View {
                     if i < steps.count - 1 || result != nil {
                         VStack(spacing: 0) {
                             Rectangle().fill(ctx.accent.opacity(0.35)).frame(width: 1.5, height: 10)
-                            Image(systemName: i == steps.count - 1 ? "chevron.down.2" : "chevron.down").font(.system(size: 11, weight: .bold)).foregroundStyle(ctx.accent.opacity(0.75))
+                            Image(systemName: i == steps.count - 1 ? "chevron.down.2" : "chevron.down").font(Fonts.sys(11, weight: .bold)).foregroundStyle(ctx.accent.opacity(0.75))
                         }
                         .frame(height: 26)
                     }
@@ -341,7 +341,7 @@ struct FigFlow: View {
                             p.move(to: CGPoint(x: ra.maxX + 9, y: ra.midY - 5)); p.addLine(to: CGPoint(x: ra.maxX + 2, y: ra.midY)); p.addLine(to: CGPoint(x: ra.maxX + 9, y: ra.midY + 5))
                         }
                         .stroke(ctx.accent2, style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
-                        Image(systemName: "arrow.triangle.2.circlepath").font(.system(size: 12, weight: .bold)).foregroundStyle(ctx.accent2)
+                        Image(systemName: "arrow.triangle.2.circlepath").font(Fonts.sys(12, weight: .bold)).foregroundStyle(ctx.accent2)
                             .frame(width: 24, height: 24).background(Ink.card, in: Circle()).overlay(Circle().stroke(ctx.accent2.opacity(0.5), lineWidth: 1))
                             .position(x: x, y: (ra.midY + rb.midY) / 2)
                     }
@@ -378,7 +378,7 @@ struct FigFlow: View {
         VStack(spacing: 4) {
             Text(r.head).font(Fonts.song(17, bold: true)).foregroundStyle(.white).multilineTextAlignment(.center)
             ForEach(Array(r.body.enumerated()), id: \.offset) { _, b in
-                Text(b).font(.system(size: 13.5)).foregroundStyle(.white.opacity(0.88)).multilineTextAlignment(.center)
+                Text(b).font(Fonts.sys(13.5)).foregroundStyle(.white.opacity(0.88)).multilineTextAlignment(.center)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -403,7 +403,7 @@ struct FigTree: View {
     private func rootBox(_ r: FigItem) -> some View {
         VStack(spacing: 4) {
             Text(r.head).font(Fonts.song(17, bold: true)).foregroundStyle(.white).multilineTextAlignment(.center)
-            ForEach(Array(r.body.enumerated()), id: \.offset) { _, b in Text(b).font(.system(size: 13)).foregroundStyle(.white.opacity(0.88)).multilineTextAlignment(.center) }
+            ForEach(Array(r.body.enumerated()), id: \.offset) { _, b in Text(b).font(Fonts.sys(13)).foregroundStyle(.white.opacity(0.88)).multilineTextAlignment(.center) }
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 20).padding(.vertical, 12)
@@ -531,7 +531,7 @@ struct FigTable: View {
             if !heads.isEmpty {
                 GridRow {
                     ForEach(0..<n, id: \.self) { j in
-                        cell(heads[safe: j] ?? "", font: .system(size: 13.5, weight: .semibold), color: ctx.accent)
+                        cell(heads[safe: j] ?? "", font: Fonts.sys(13.5, weight: .semibold), color: ctx.accent)
                     }
                 }
                 .background(ctx.accent.opacity(0.11))
@@ -539,7 +539,7 @@ struct FigTable: View {
             ForEach(Array(rows.enumerated()), id: \.offset) { i, r in
                 GridRow {
                     ForEach(0..<n, id: \.self) { j in
-                        cell(r[safe: j] ?? "", font: j == 0 ? Fonts.song(15, bold: true) : .system(size: 14.5), color: j == 0 ? Ink.text : Ink.soft)
+                        cell(r[safe: j] ?? "", font: j == 0 ? Fonts.song(15, bold: true) : Fonts.sys(14.5), color: j == 0 ? Ink.text : Ink.soft)
                     }
                 }
                 .background(i % 2 == 1 ? ctx.accent.opacity(0.035) : .clear)
@@ -622,7 +622,7 @@ struct FigGuaView: View {
                             Text(y.head).font(Fonts.song(14.5, bold: true)).foregroundStyle(y.accent ? ctx.accent : Ink.text)
                         }
                         ForEach(Array(y.body.enumerated()), id: \.offset) { _, b in
-                            Text(b).font(.system(size: 14.5, weight: hot ? .semibold : .regular)).foregroundStyle(hot ? ctx.accent : Ink.text)
+                            Text(b).font(Fonts.sys(14.5, weight: hot ? .semibold : .regular)).foregroundStyle(hot ? ctx.accent : Ink.text)
                         }
                     }
                     .fixedSize(horizontal: false, vertical: true)
@@ -658,8 +658,8 @@ struct FigGuaView: View {
             Text(g.name).font(Fonts.song(17, bold: true)).foregroundStyle(g.accent ? ctx.accent : Ink.text)
         }
         let words = VStack(alignment: vertical ? .center : .leading, spacing: 4) {
-            if let h = g.head { Text(h).font(.system(size: 14, weight: .semibold)).foregroundStyle(ctx.accent) }
-            ForEach(Array(g.lines.enumerated()), id: \.offset) { _, l in Text(l).font(.system(size: 13.5)).lineSpacing(2).foregroundStyle(Ink.soft) }
+            if let h = g.head { Text(h).font(Fonts.sys(14, weight: .semibold)).foregroundStyle(ctx.accent) }
+            ForEach(Array(g.lines.enumerated()), id: \.offset) { _, l in Text(l).font(Fonts.sys(13.5)).lineSpacing(2).foregroundStyle(Ink.soft) }
         }
         .multilineTextAlignment(vertical ? .center : .leading)
         .fixedSize(horizontal: false, vertical: true)
@@ -725,10 +725,10 @@ struct FigRing: View {
 
     private func node(_ it: FigItem) -> some View {
         VStack(spacing: 2) {
-            Text(Self.names[it.at ?? ""] ?? "").font(.system(size: 10, weight: .semibold)).foregroundStyle(Ink.faint)
+            Text(Self.names[it.at ?? ""] ?? "").font(Fonts.sys(10, weight: .semibold)).foregroundStyle(Ink.faint)
             Text(it.head).font(Fonts.song(17, bold: true)).foregroundStyle(it.accent ? .white : ctx.accent)
             ForEach(Array(it.body.enumerated()), id: \.offset) { _, b in
-                Text(b).font(.system(size: 11.5)).foregroundStyle(it.accent ? .white.opacity(0.9) : Ink.soft).multilineTextAlignment(.center)
+                Text(b).font(Fonts.sys(11.5)).foregroundStyle(it.accent ? .white.opacity(0.9) : Ink.soft).multilineTextAlignment(.center)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -747,7 +747,7 @@ struct FigRing: View {
             }
             ForEach(Array(sorted.enumerated()), id: \.offset) { _, it in
                 HStack(alignment: .top, spacing: 12) {
-                    Text(Self.names[it.at ?? ""] ?? "·").font(.system(size: 12, weight: .bold)).foregroundStyle(it.accent ? .white : ctx.accent)
+                    Text(Self.names[it.at ?? ""] ?? "·").font(Fonts.sys(12, weight: .bold)).foregroundStyle(it.accent ? .white : ctx.accent)
                         .frame(width: 40, height: 26)
                         .background(it.accent ? ctx.accent : ctx.accent.opacity(0.12), in: Capsule())
                     FigItemText(item: it, ctx: ctx, headSize: 15.5)
@@ -768,7 +768,7 @@ struct FigNotes: View {
             ForEach(Array(lines.enumerated()), id: \.offset) { _, l in
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Circle().fill(ctx.accent.opacity(0.5)).frame(width: 5, height: 5).offset(y: -2)
-                    Text(l).font(.system(size: 15)).lineSpacing(3).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                    Text(l).font(Fonts.sys(15)).lineSpacing(3).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                 }
             }
         }

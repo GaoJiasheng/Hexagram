@@ -149,7 +149,7 @@ struct YaoCardPage: View {
                 if let b, let p = GuaRules.analyze(pos, b) {
                     content(c, b, p)
                 } else {
-                    Text("这一爻的位置算不出来").font(.system(size: 15)).foregroundStyle(Ink.soft)
+                    Text("这一爻的位置算不出来").font(Fonts.sys(15)).foregroundStyle(Ink.soft)
                 }
             }
             .frame(maxWidth: 640, alignment: .leading)
@@ -164,7 +164,7 @@ struct YaoCardPage: View {
         let yaoText = c.flatMap { ch in GuaPlace.yaoSeg(ch, pos: pos).flatMap { ch.segs[safe: $0]?.o } }
         HStack(alignment: .top, spacing: 18) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("爻位 · \(gname)卦").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                Text("爻位 · \(gname)卦").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                 Text(p.title).font(Fonts.song(30, bold: true)).foregroundStyle(Ink.text)
                     .accessibilityAddTraits(.isHeader)
                 if let t = yaoText {
@@ -197,8 +197,8 @@ struct YaoCardPage: View {
                     Spacer(minLength: 0)
                     Button { openTable("zhanci") } label: {
                         HStack(spacing: 3) {
-                            Text("占辞表").font(.system(size: 13, weight: .semibold))
-                            Image(systemName: "chevron.right").font(.system(size: 9.5, weight: .bold))
+                            Text("占辞表").font(Fonts.sys(13, weight: .semibold))
+                            Image(systemName: "chevron.right").font(Fonts.sys(9.5, weight: .bold))
                         }
                         .foregroundStyle(accent).frame(minHeight: 44).contentShape(Rectangle())
                     }
@@ -207,7 +207,7 @@ struct YaoCardPage: View {
                     .accessibilityHint("卦辞、爻辞里各种占辞的各处")
                 }
                 if words.isEmpty {
-                    Text("爻辞里没有占断的套语。").font(.system(size: 13.5)).foregroundStyle(Ink.soft)
+                    Text("爻辞里没有占断的套语。").font(Fonts.sys(13.5)).foregroundStyle(Ink.soft)
                 } else {
                     ChipFlow(spacing: 8) {
                         ForEach(words) { r in
@@ -237,7 +237,7 @@ struct YaoCardPage: View {
                            color: i == pos ? accent : i == p.corresPos ? accent.opacity(0.42) : Ink.faint.opacity(0.55))
                         .frame(height: 9)
                     Text(i == pos ? "此" : i == p.corresPos ? "应" : " ")
-                        .font(.system(size: 11, weight: .semibold)).foregroundStyle(i == pos ? accent : Ink.soft)
+                        .font(Fonts.sys(11, weight: .semibold)).foregroundStyle(i == pos ? accent : Ink.soft)
                         .frame(width: 14)
                 }
             }
@@ -272,10 +272,10 @@ struct YaoCardPage: View {
 
     private func row(_ r: Row) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(r.term).font(.system(size: 13, weight: .semibold)).kerning(1).foregroundStyle(accent).frame(width: 34, alignment: .leading)
+            Text(r.term).font(Fonts.sys(13, weight: .semibold)).kerning(1).foregroundStyle(accent).frame(width: 34, alignment: .leading)
             VStack(alignment: .leading, spacing: 3) {
                 Text(r.value).font(Fonts.song(16.5, bold: true)).foregroundStyle(Ink.text)
-                Text(r.note).font(.system(size: 13)).lineSpacing(3).foregroundStyle(Ink.soft)
+                Text(r.note).font(Fonts.sys(13)).lineSpacing(3).foregroundStyle(Ink.soft)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
@@ -292,10 +292,10 @@ struct YaoCardPage: View {
             if n > 0 {
                 Button { openSet(key) } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: "square.stack.3d.up").font(.system(size: 15, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                        Image(systemName: "square.stack.3d.up").font(Fonts.sys(15, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                         Text("这一爻别处还讲到 \(n) 处").font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
                         Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                        Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(Ink.faint)
                     }
                     .padding(.horizontal, 14).padding(.vertical, 12)
                     .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
@@ -311,8 +311,8 @@ struct YaoCardPage: View {
         if study.card("line") != nil {
             Button { openCard("line") } label: {
                 HStack(spacing: 4) {
-                    Text("爻辞是什么").font(.system(size: 14, weight: .semibold))
-                    Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
+                    Text("爻辞是什么").font(Fonts.sys(14, weight: .semibold))
+                    Image(systemName: "chevron.right").font(Fonts.sys(10, weight: .bold))
                 }
                 .foregroundStyle(accent)
                 .padding(.horizontal, 12).padding(.vertical, 7)
@@ -345,10 +345,10 @@ struct GuaSheetPage: View {
             if let c = pack?.chapter(ch), let g = c.gua {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("卦画 · 第\(Numerals.chinese(ch))卦").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        Text("卦画 · 第\(Numerals.chinese(ch))卦").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                         Text(g.fullName.isEmpty ? g.name : g.fullName).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                             .accessibilityAddTraits(.isHeader)
-                        Text("上卦\(g.upper) · 下卦\(g.lower) · 点一爻去读它\u{FF0C}按住看它变成什么卦").font(.system(size: 13)).foregroundStyle(Ink.soft)
+                        Text("上卦\(g.upper) · 下卦\(g.lower) · 点一爻去读它\u{FF0C}按住看它变成什么卦").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
                     }
                     .padding(.bottom, 14)
                     VStack(spacing: 0) {
@@ -395,7 +395,7 @@ struct GuaSheetPage: View {
                 Text(p?.title ?? "").font(Fonts.song(17, bold: true)).foregroundStyle(on || open ? accent : Ink.text).frame(width: 40, alignment: .leading)
                 Text(GuaPlace.firstSentence(o)).font(Fonts.song(16)).foregroundStyle(Ink.soft).lineLimit(1)
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .padding(.vertical, 10)
             .contentShape(Rectangle())
@@ -423,17 +423,17 @@ struct GuaSheetPage: View {
             HStack(spacing: 14) {
                 HexFigure(binary: zb, width: 30, bar: 4, gap: 3) { $0 == pos ? accent : Ink.text.opacity(0.7) }
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(changeLine(pos) + "\u{FF0C}成").font(.system(size: 13.5)).foregroundStyle(Ink.soft)
+                    Text(changeLine(pos) + "\u{FF0C}成").font(Fonts.sys(13.5)).foregroundStyle(Ink.soft)
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Text(name).font(Fonts.song(20, bold: true)).foregroundStyle(Ink.text)
                         if full != name { Text(full).font(Fonts.song(14)).foregroundStyle(Ink.soft) }
-                        Text("第\(Numerals.chinese(z))卦").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                        Text("第\(Numerals.chinese(z))卦").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                     }
                 }
                 Spacer(minLength: 0)
                 HStack(spacing: 3) {
-                    Text("去这一卦").font(.system(size: 13, weight: .semibold))
-                    Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
+                    Text("去这一卦").font(Fonts.sys(13, weight: .semibold))
+                    Image(systemName: "chevron.right").font(Fonts.sys(10, weight: .bold))
                 }
                 .foregroundStyle(accent)
             }
@@ -476,7 +476,7 @@ struct RelatedGuaView: View {
                 ch < 64 ? Link(rel: "后", spoken: "卦序下一卦", n: ch + 1) : nil,
             ].compactMap { $0 }
             VStack(alignment: .leading, spacing: 12) {
-                Text("相连的卦").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)
+                Text("相连的卦").font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(accent)
                     .accessibilityAddTraits(.isHeader)
                 HStack(spacing: 8) {   // 块不撑满:乾坤只有两块时也是小块
                     ForEach(links, id: \.self) { k in block(k) }
@@ -507,7 +507,7 @@ struct RelatedGuaView: View {
             VStack(spacing: 6) {
                 HexFigure(binary: b, width: 24, bar: 3, gap: 2.4) { _ in Ink.text.opacity(0.75) }
                 Text(name).font(Fonts.song(name.count > 1 ? 14 : 16, bold: true)).foregroundStyle(Ink.text).lineLimit(1).minimumScaleFactor(0.7)
-                Text(k.rel).font(.system(size: 11, weight: .semibold)).foregroundStyle(accent)
+                Text(k.rel).font(Fonts.sys(11, weight: .semibold)).foregroundStyle(accent)
             }
             .frame(maxWidth: 84)
             .padding(.vertical, 10)
@@ -523,16 +523,16 @@ struct RelatedGuaView: View {
 
     private func note(_ k: String, _ s: String) -> some View {
         (Text(k + "\u{FF1A}").foregroundStyle(accent) + Text(s).foregroundStyle(Ink.soft))
-            .font(.system(size: 13))
+            .font(Fonts.sys(13))
     }
 
     private func saying(_ title: String, _ at: StudyPack.Loc) -> some View {
         Button { go(at) } label: {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(title).font(.system(size: 12, weight: .semibold)).kerning(1).foregroundStyle(accent).frame(width: 30, alignment: .leading)
+                Text(title).font(Fonts.sys(12, weight: .semibold)).kerning(1).foregroundStyle(accent).frame(width: 30, alignment: .leading)
                 Text(at.k ?? "").font(Fonts.song(16)).lineSpacing(4).foregroundStyle(Ink.text).multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(10, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .contentShape(Rectangle())
         }

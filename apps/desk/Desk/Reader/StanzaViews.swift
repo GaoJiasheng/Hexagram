@@ -41,7 +41,7 @@ struct StanzaBadgeView: View {
     let accent: Color
     var side: CGFloat = 15
     var body: some View {
-        Text("叠").font(.system(size: side * 0.64, weight: .medium)).foregroundStyle(accent.opacity(0.85))
+        Text("叠").font(Fonts.sys(side * 0.64, weight: .medium, grow: Fonts.fixed)).foregroundStyle(accent.opacity(0.85))
             .frame(width: side, height: side)
             .overlay(RoundedRectangle(cornerRadius: side * 0.22).stroke(accent.opacity(0.75), lineWidth: max(0.8, side * 0.06)))
             .accessibilityLabel("重章")
@@ -92,10 +92,10 @@ struct StudyStanzaPage: View {
 
     private func header(_ p: StudyPack.Stanza, _ c: Chapter, _ r: StanzaCompare.Result) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("叠章对照" + (c.title.isEmpty ? "" : " · " + c.title)).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+            Text("叠章对照" + (c.title.isEmpty ? "" : " · " + c.title)).font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
             Text(Self.name(c, p)).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
             Text(StanzaCompare.summary(stanzas: r.stanzas.count, swaps: r.swaps.count, repeating: r.stanzas.filter(\.repeats).count))
-                .font(.system(size: 16, weight: .medium)).foregroundStyle(Ink.soft)
+                .font(Fonts.sys(16, weight: .medium)).foregroundStyle(Ink.soft)
         }
     }
 
@@ -106,7 +106,7 @@ struct StudyStanzaPage: View {
         return ChipFlow(spacing: 20) {
             ForEach(groups, id: \.index) { s in
                 HStack(spacing: 6) {
-                    Text(Numerals.chinese(s.index + 1)).font(.system(size: 11.5, weight: .semibold)).foregroundStyle(Ink.faint)
+                    Text(Numerals.chinese(s.index + 1)).font(Fonts.sys(11.5, weight: .semibold)).foregroundStyle(Ink.faint)
                     Text(s.swapped.map(String.init).joined(separator: " ")).font(Fonts.song(18, bold: true)).foregroundStyle(swapColor)
                 }
             }
@@ -147,9 +147,9 @@ struct StudyStanzaPage: View {
         VStack(alignment: .leading, spacing: 6) {
             Button { jump(StudyPack.Loc(ch: ch, seg: s.segs.lowerBound)) } label: {
                 HStack(spacing: 6) {
-                    Text("\(Numerals.chinese(s.index + 1))章").font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
-                    if !s.repeats { Text("此章不叠").font(.system(size: 12)).foregroundStyle(Ink.faint) }
-                    Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.faint)
+                    Text("\(Numerals.chinese(s.index + 1))章").font(Fonts.sys(12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                    if !s.repeats { Text("此章不叠").font(Fonts.sys(12)).foregroundStyle(Ink.faint) }
+                    Image(systemName: "chevron.right").font(Fonts.sys(9, weight: .bold)).foregroundStyle(Ink.faint)
                 }
                 .frame(height: 20)
                 .padding(.vertical, 4).contentShape(Rectangle())

@@ -46,7 +46,7 @@ struct PillarChartPage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     Text("命例盘 · 《\(ownerTitle)》" + (ownerPack.map { " " + StudyPlace.name(CrossBook.info(owner) ?? book, $0, ch: pc.spot.ch) } ?? ""))
-                        .font(.system(size: 13, weight: .semibold)).kerning(1.2).foregroundStyle(accent)
+                        .font(Fonts.sys(13, weight: .semibold, grow: Fonts.growGrid)).kerning(1.2).foregroundStyle(accent)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                     if wide {
@@ -67,7 +67,7 @@ struct PillarChartPage: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                Text(Self.footnote).font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
+                Text(Self.footnote).font(Fonts.sys(13, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                     .frame(maxWidth: .infinity).padding(.vertical, 12)
                     .background(alignment: .top) {
                         Ink.paper.overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5) }.ignoresSafeArea(edges: .bottom)
@@ -128,7 +128,7 @@ struct PillarChartPage: View {
             if let e = explained, let x = pc.explain(e) {
                 explainPanel(pc, e, x)
             } else {
-                Text("长按一格\u{FF0C}看它是怎么来的").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                Text("长按一格\u{FF0C}看它是怎么来的").font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
                     .accessibilityHidden(true)      // 读屏走各柱的自定义动作
             }
             if !pc.dayun.isEmpty { dayunRow(pc) }
@@ -139,16 +139,16 @@ struct PillarChartPage: View {
         let p = pc.chart.pillars[i]
         let day = i == 2
         return VStack(spacing: 5) {
-            Text(PillarCase.pillarLabels[i]).font(.system(size: 11, weight: .semibold)).kerning(1).foregroundStyle(Ink.faint)
-            Text(p.gan.shishen).font(.system(size: 12, weight: day ? .semibold : .medium))
+            Text(PillarCase.pillarLabels[i]).font(Fonts.sys(11, weight: .semibold, grow: Fonts.growGrid)).kerning(1).foregroundStyle(Ink.faint)
+            Text(p.gan.shishen).font(Fonts.sys(12, weight: day ? .semibold : .medium, grow: Fonts.growGrid))
                 .foregroundStyle(day ? accent : Ink.soft).lineLimit(1).minimumScaleFactor(0.8)
                 .opacity(dim(.gan(i)) ? 0.3 : 1)
             cell(pc, .gan(i)) {
-                Text(p.gan.char).font(Fonts.song(32, bold: true)).foregroundStyle(WuxingColor.of(p.gan.wuxing))
+                Text(p.gan.char).font(Fonts.song(32, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(p.gan.wuxing))
                     .frame(width: 50, height: 46)
             }
             cell(pc, .zhi(i)) {
-                Text(p.zhi.char).font(Fonts.song(32, bold: true)).foregroundStyle(WuxingColor.of(p.zhi.wuxing))
+                Text(p.zhi.char).font(Fonts.song(32, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(p.zhi.wuxing))
                     .frame(width: 50, height: 46)
             }
             Rectangle().fill(Ink.line).frame(width: 36, height: 0.5).padding(.vertical, 2)
@@ -156,8 +156,8 @@ struct PillarChartPage: View {
                 ForEach(Array(p.cangGan.enumerated()), id: \.offset) { j, cg in
                     cell(pc, .cang(i, j)) {
                         HStack(spacing: 2) {
-                            Text(cg.char).font(Fonts.song(15, bold: true)).foregroundStyle(WuxingColor.of(cg.wuxing))
-                            Text("\u{00B7} " + cg.shishen).font(.system(size: 11.5)).foregroundStyle(Ink.soft)
+                            Text(cg.char).font(Fonts.song(15, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(cg.wuxing))
+                            Text("\u{00B7} " + cg.shishen).font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                         }
                         .lineLimit(1).minimumScaleFactor(0.75)
                         .padding(.horizontal, 4).padding(.vertical, 2)
@@ -165,7 +165,7 @@ struct PillarChartPage: View {
                 }
             }
             .frame(minHeight: 78, alignment: .top)
-            Text(p.nayin).font(.system(size: 10)).foregroundStyle(Ink.faint)
+            Text(p.nayin).font(Fonts.sys(10, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 2)
@@ -222,11 +222,11 @@ struct PillarChartPage: View {
             ForEach(GanzhiRules.wuxing, id: \.self) { w in
                 HStack(spacing: 4) {
                     Circle().fill(WuxingColor.of(w)).frame(width: 7, height: 7)
-                    Text(w).font(Fonts.song(13, bold: true)).foregroundStyle(WuxingColor.of(w))
+                    Text(w).font(Fonts.song(13, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(w))
                 }
             }
             Spacer(minLength: 0)
-            Text("纳音在每柱底下").font(.system(size: 10.5)).foregroundStyle(Ink.faint)
+            Text("纳音在每柱底下").font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
         }
         // 图例只是颜色的对照,读屏用不上(各柱的读法里已经用字说了五行);留作可聚焦的元素还会被审计判成「点按区过小」
         .accessibilityHidden(true)
@@ -238,8 +238,8 @@ struct PillarChartPage: View {
         let label: String = "在十神表里看" + FW.colon + "日主" + day + tail
         return Button { openTable(day, other) } label: {
             HStack(spacing: 4) {
-                Text("在十神表里看").font(.system(size: 13.5, weight: .semibold))
-                Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
+                Text("在十神表里看").font(Fonts.sys(13.5, weight: .semibold, grow: Fonts.growGrid))
+                Image(systemName: "chevron.right").font(Fonts.sys(10, weight: .bold, grow: Fonts.growGrid))
             }
             .foregroundStyle(accent)
             .padding(.horizontal, 11).padding(.vertical, 6)
@@ -253,14 +253,14 @@ struct PillarChartPage: View {
         let links = conceptLinks(x.terms)
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(pc.cellName(c)).font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                Text(pc.cellName(c)).font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(1.5).foregroundStyle(accent)
                 Spacer()
                 Button { withAnimation(.easeOut(duration: 0.18)) { explained = nil } } label: {
-                    Image(systemName: "xmark").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint).frame(width: 40, height: 40).contentShape(Rectangle())
+                    Image(systemName: "xmark").font(Fonts.sys(11, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).frame(width: 40, height: 40).contentShape(Rectangle())
                 }
                 .accessibilityLabel("收起说明")
             }
-            Text(x.text).font(.system(size: 15.5)).lineSpacing(5).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+            Text(x.text).font(Fonts.sys(15.5, grow: Fonts.growGrid)).lineSpacing(5).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
             // 说的是天干(十神)才接十神表;说地支、藏干的不接
             let table: (String, String?)? = { if case .gan(let i) = c { return (pc.chart.dayGan, i == 2 ? nil : pc.chart.pillars[i].gan.char) }; return nil }()
             if !links.isEmpty || (table != nil && openTable != nil) {
@@ -271,8 +271,8 @@ struct PillarChartPage: View {
                     ForEach(links, id: \.0) { id, name in
                         Button { open(id) } label: {
                             HStack(spacing: 4) {
-                                Text("看这张卡 · " + name).font(.system(size: 13.5, weight: .semibold))
-                                Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
+                                Text("看这张卡 · " + name).font(Fonts.sys(13.5, weight: .semibold, grow: Fonts.growGrid))
+                                Image(systemName: "chevron.right").font(Fonts.sys(10, weight: .bold, grow: Fonts.growGrid))
                             }
                             .foregroundStyle(accent)
                             .padding(.horizontal, 11).padding(.vertical, 6)
@@ -305,20 +305,20 @@ struct PillarChartPage: View {
     private func dayunRow(_ pc: PillarCase) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("大运").font(.system(size: 12.5, weight: .semibold)).kerning(2).foregroundStyle(accent)
-                Text("原书所列\u{FF0C}照排").font(.system(size: 11.5)).foregroundStyle(Ink.faint)
+                Text("大运").font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(2).foregroundStyle(accent)
+                Text("原书所列\u{FF0C}照排").font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
             }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     ForEach(Array(pc.dayun.enumerated()), id: \.offset) { _, d in
                         let g = String(d.ganzhi.prefix(1)), z = String(d.ganzhi.suffix(1))
                         VStack(spacing: 3) {
-                            Text(d.shishen).font(.system(size: 10.5)).foregroundStyle(Ink.soft)
+                            Text(d.shishen).font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                             HStack(spacing: 0) {
                                 Text(g).foregroundStyle(WuxingColor.of(GanzhiRules.ganWuxing(g) ?? ""))
                                 Text(z).foregroundStyle(WuxingColor.of(GanzhiRules.zhiWuxing(z) ?? ""))
                             }
-                            .font(Fonts.song(18, bold: true))
+                            .font(Fonts.song(18, bold: true, grow: Fonts.growGrid))
                         }
                         .padding(.horizontal, 9).padding(.vertical, 7)
                         .background(Ink.card, in: RoundedRectangle(cornerRadius: 9))
@@ -336,15 +336,15 @@ struct PillarChartPage: View {
     private func quoteBlock(_ pc: PillarCase, _ quotes: [PillarQuote]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("书里的话").font(.system(size: 12.5, weight: .semibold)).kerning(2).foregroundStyle(accent).accessibilityAddTraits(.isHeader)
-                Text("点带点线的字\u{FF0C}盘上对得上的格亮起来").font(.system(size: 11.5)).foregroundStyle(Ink.faint)
+                Text("书里的话").font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(2).foregroundStyle(accent).accessibilityAddTraits(.isHeader)
+                Text("点带点线的字\u{FF0C}盘上对得上的格亮起来").font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
             }
             ForEach(Array(quotes.enumerated()), id: \.offset) { qi, q in
                 quoteCard(pc, qi, q)
             }
             if quotes.count == 1, let q = quotes.first, PillarQuotes.han((q.text as NSString).substring(from: min((q.text as NSString).length, q.skip.map(NSMaxRange).max() ?? 0))) < 2 {
                 // 穷通宝鉴一类:原书先讲、后列四柱,四柱后面没有紧跟的话——照实说,不另找
-                Text("原书在这里只列四柱\u{FF0C}后面没有紧跟的评语。").font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+                Text("原书在这里只列四柱\u{FF0C}后面没有紧跟的评语。").font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
                 if let c = ownerPack?.chapter(pc.spot.ch), let h = PillarQuotes.heading(pc.spot, text: { c.segs[safe: $0]?.o }) {
                     headingRow(pc, h)
                 }
@@ -357,13 +357,13 @@ struct PillarChartPage: View {
         let loc = StudyPack.Loc(ch: pc.spot.ch, seg: h.seg, k: h.title, book: owner == book.id ? nil : owner)
         let line = "列在\u{300C}" + h.title + "\u{300D}之下"
         return HStack(alignment: .center, spacing: 10) {
-            Text(line).font(.system(size: 13.5)).foregroundStyle(Ink.soft)
+            Text(line).font(Fonts.sys(13.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             Button { jump(loc) } label: {
                 HStack(spacing: 4) {
-                    Text("去那里").font(.system(size: 13.5, weight: .semibold))
-                    Image(systemName: "arrow.right").font(.system(size: 11, weight: .bold))
+                    Text("去那里").font(Fonts.sys(13.5, weight: .semibold, grow: Fonts.growGrid))
+                    Image(systemName: "arrow.right").font(Fonts.sys(11, weight: .bold, grow: Fonts.growGrid))
                 }
                 .foregroundStyle(accent)
                 .padding(.horizontal, 12).padding(.vertical, 6)
@@ -378,9 +378,9 @@ struct PillarChartPage: View {
         let toks = PillarLight.tokens(q.text, chart: pc.chart, skip: q.skip)
         let loc = StudyPack.Loc(ch: pc.spot.ch, seg: q.seg, k: q.k, book: owner == book.id ? nil : owner)
         return VStack(alignment: .leading, spacing: 8) {
-            Text(qi == 0 ? "四柱所在的一段" : "接着的评语").font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft)
+            Text(qi == 0 ? "四柱所在的一段" : "接着的评语").font(Fonts.sys(12, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
             Text(attributed(q, toks, qi))
-                .font(Fonts.song(17)).lineSpacing(6).foregroundStyle(Ink.text).tint(Ink.text)
+                .font(Fonts.song(17, grow: Fonts.growGrid)).lineSpacing(6).foregroundStyle(Ink.text).tint(Ink.text)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.openURL, OpenURLAction { url in
@@ -389,8 +389,8 @@ struct PillarChartPage: View {
                 })
             Button { jump(loc) } label: {
                 HStack(spacing: 4) {
-                    Text("去那里").font(.system(size: 13.5, weight: .semibold))
-                    Image(systemName: "arrow.right").font(.system(size: 11, weight: .bold))
+                    Text("去那里").font(Fonts.sys(13.5, weight: .semibold, grow: Fonts.growGrid))
+                    Image(systemName: "arrow.right").font(Fonts.sys(11, weight: .bold, grow: Fonts.growGrid))
                 }
                 .foregroundStyle(accent)
                 .padding(.horizontal, 12).padding(.vertical, 6)
@@ -419,7 +419,7 @@ struct PillarChartPage: View {
                 if bs < be {
                     out += AttributedString(ns.substring(with: NSRange(location: a, length: bs - a)))
                     var h = AttributedString(ns.substring(with: NSRange(location: bs, length: be - bs)))
-                    h.font = Fonts.song(17, bold: true)
+                    h.font = Fonts.song(17, bold: true, grow: Fonts.growGrid)
                     out += h
                     cur = be
                 }
@@ -433,7 +433,7 @@ struct PillarChartPage: View {
             a.underlineStyle = Text.LineStyle(pattern: .dot, color: accent.opacity(0.6))
             a.foregroundColor = Ink.text
             if lit?.term == t.term {
-                a.font = Fonts.song(17, bold: true)
+                a.font = Fonts.song(17, bold: true, grow: Fonts.growGrid)
                 a.foregroundColor = accent
                 a.backgroundColor = accent.opacity(0.16)
             }

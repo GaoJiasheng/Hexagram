@@ -53,14 +53,14 @@ struct QizhuBoard: View {
             ResultLine(text: pick.map(explain) ?? "点一格\u{FF0C}看这个干支是怎么顺数出来的。", accent: accent)
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(Array(verses.enumerated()), id: \.offset) { i, line in
-                    Text(line).font(Fonts.song(15.5, bold: i == heIdx)).foregroundStyle(i == heIdx ? accent : Ink.soft)
+                    Text(line).font(Fonts.song(15.5, bold: i == heIdx, grow: Fonts.growGrid)).foregroundStyle(i == heIdx ? accent : Ink.soft)
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(i == heIdx ? accent.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 6))
                         .accessibilityLabel(line + (i == heIdx ? FW.comma + "当前这一句" : ""))
                 }
             }
             Text(BHAttr.text("人话\u{FF1A}起头的干定了\u{FF0C}后面只是顺着天干一格一格往下排\u{FF1B}**甲与己、乙与庚、丙与辛、丁与壬、戊与癸**——这五对「天干五合」起的是同一个头\u{FF0C}所以口诀只有五句\u{FF0C}不是十句。", accent: accent, boldColor: Ink.text))
-                .font(.system(size: 13.5)).lineSpacing(4).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                .font(Fonts.sys(13.5, grow: Fonts.growGrid)).lineSpacing(4).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -74,14 +74,14 @@ struct QizhuBoard: View {
                     Text(g).foregroundStyle(gColor(g))
                     Text(z).foregroundStyle(gColor(z))
                 }
-                .font(Fonts.song(19, bold: true))
-                Text(label(i)).font(.system(size: 10.5)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.7)
+                .font(Fonts.song(19, bold: true, grow: Fonts.growGrid))
+                Text(label(i)).font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity, minHeight: 56)
             .background(on ? accent.opacity(0.16) : Ink.paper.opacity(0.6), in: RoundedRectangle(cornerRadius: 9))
             .overlay(RoundedRectangle(cornerRadius: 9).stroke(on ? accent.opacity(0.6) : (i == 0 ? accent.opacity(0.4) : Ink.line), lineWidth: on ? 1.2 : (i == 0 ? 1 : 0.5)))
             .overlay(alignment: .topLeading) {
-                if i == 0 { Text("起").font(.system(size: 9.5, weight: .bold)).foregroundStyle(accent).padding(4) }
+                if i == 0 { Text("起").font(Fonts.sys(9.5, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(accent).padding(4) }
             }
             .contentShape(Rectangle())
         }
@@ -126,11 +126,11 @@ struct JieqiBoard: View {
 
     var body: some View {
         if rows.isEmpty {
-            Text("这一年的节气表没有带上。").font(.system(size: 13)).foregroundStyle(Ink.faint)
+            Text("这一年的节气表没有带上。").font(Fonts.sys(13, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
         } else {
             VStack(alignment: .leading, spacing: 10) {
                 Text(verbatim: String(year) + " 年元旦起\u{FF0C}到次年立春\u{FF1B}交节时刻按北京时间。")
-                    .font(.system(size: 12.5)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                    .font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                 VStack(spacing: 0) {
                     HStack(spacing: 6) {
                         head("时刻", w: nil); head("", w: 52); head("年柱", w: 44); head("月柱", w: 44)
@@ -146,7 +146,7 @@ struct JieqiBoard: View {
     }
 
     private func head(_ t: String, w: CGFloat?) -> some View {
-        Text(t).font(.system(size: 11.5, weight: .semibold)).foregroundStyle(Ink.faint)
+        Text(t).font(Fonts.sys(11.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
             .frame(maxWidth: w == nil ? .infinity : w, alignment: .leading)
             .frame(width: w)
     }
@@ -159,10 +159,10 @@ struct JieqiBoard: View {
         let civil = r.kind == "yuandan" || r.kind == "chunjie"
         return Button { withAnimation(.easeOut(duration: 0.15)) { pick = on ? nil : i } } label: {
             HStack(spacing: 6) {
-                Text(String(r.at.dropFirst(r.at.hasPrefix(String(year)) ? 5 : 0))).font(Fonts.num(13, weight: .medium)).foregroundStyle(Ink.soft)
+                Text(String(r.at.dropFirst(r.at.hasPrefix(String(year)) ? 5 : 0))).font(Fonts.num(13, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                     .lineLimit(1).minimumScaleFactor(0.7)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Text(r.name).font(Fonts.song(15.5, bold: strong)).foregroundStyle(strong ? accent : civil ? Ink.faint : Ink.text)
+                Text(r.name).font(Fonts.song(15.5, bold: strong, grow: Fonts.growGrid)).foregroundStyle(strong ? accent : civil ? Ink.faint : Ink.text)
                     .frame(width: 52, alignment: .leading)
                 pillar(r.y, changed: yChanged)
                 pillar(r.m, changed: mChanged)
@@ -186,7 +186,7 @@ struct JieqiBoard: View {
             Text(g).foregroundStyle(gColor(g))
             Text(z).foregroundStyle(gColor(z))
         }
-        .font(Fonts.song(15.5, bold: changed))
+        .font(Fonts.song(15.5, bold: changed, grow: Fonts.growGrid))
         .frame(width: 44, height: 30)
         .background(changed ? accent.opacity(0.14) : .clear, in: RoundedRectangle(cornerRadius: 6))
     }
@@ -254,25 +254,27 @@ struct MatrixBoard: View {
 
     private static let gap: CGFloat = 4
     private func key(_ r: String, _ c: String) -> String { r + "|" + c }
+    /// 系统字号放大时每字宽、行高跟着放(默认档为 1)
+    private var k: CGFloat { Fonts.gridFactor() }
     private var headW: CGFloat {
         let n = rows.map(\.count).max() ?? 2
-        return min(max(CGFloat(n <= 4 ? n : (n + 1) / 2) * 15 + 14, 40), 120)
+        return min(max(CGFloat(n <= 4 ? n : (n + 1) / 2) * 15 * k + 14, 40), 120 * k)
     }
     /// 一列的宽:列名与格里写的字取长者(长句折行)。
     private func colW(_ c: String) -> CGFloat {
         let n = max(rows.compactMap { cells[key($0, c)].map { max($0.text.count, ($0.sub?.count ?? 0) * 3 / 4) } }.max() ?? 0, c.count)
-        return n > 9 ? min(CGFloat((n + 1) / 2) * 14 + 20, 170) : min(max(CGFloat(n) * 14 + 20, 58), 170)
+        return n > 9 ? min(CGFloat((n + 1) / 2) * 14 * k + 20, 170 * k) : min(max(CGFloat(n) * 14 * k + 20, 58), 170 * k)
     }
     /// 行高:这一行里最长的格折几行。
     private func rowH(_ r: String) -> CGFloat {
         var lines = 1, sub = false
         for c in cols {
             guard let x = cells[key(r, c)] else { continue }
-            let per = max(Int((colW(c) - 14) / 14), 1)
+            let per = max(Int((colW(c) - 14) / (14 * k)), 1)
             lines = max(lines, min((x.text.count + per - 1) / per, 4))
             if x.sub != nil { sub = true }
         }
-        return max(44, CGFloat(lines) * 19 + (sub ? 16 : 0) + 14)
+        return max(44, CGFloat(lines) * 19 * k + (sub ? 16 * k : 0) + 14)
     }
 
     var body: some View {
@@ -283,13 +285,13 @@ struct MatrixBoard: View {
                     if let r = rowLabel { Text("↓ " + r) }
                     if let c = colLabel { Text("→ " + c) }
                 }
-                .font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft)
+                .font(Fonts.sys(12, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
             }
             HStack(alignment: .top, spacing: g) {
                 VStack(alignment: .leading, spacing: g) {
-                    Color.clear.frame(width: headW, height: 32)
+                    Color.clear.frame(width: headW, height: 32 * k)
                     ForEach(rows, id: \.self) { r in
-                        Text(r).font(Fonts.song(15, bold: true)).foregroundStyle(GanzhiRules.isGan(r) ? gColor(r) : Ink.text)
+                        Text(r).font(Fonts.song(15, bold: true, grow: Fonts.growGrid)).foregroundStyle(GanzhiRules.isGan(r) ? gColor(r) : Ink.text)
                             .lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.leading)
                             .frame(width: headW, height: rowH(r), alignment: .leading)
                             .accessibilityAddTraits(.isHeader)
@@ -299,9 +301,9 @@ struct MatrixBoard: View {
                     VStack(alignment: .leading, spacing: g) {
                         HStack(spacing: g) {
                             ForEach(cols, id: \.self) { c in
-                                Text(c).font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.soft)
+                                Text(c).font(Fonts.sys(12, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                                     .lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center)
-                                    .frame(width: colW(c), height: 32)
+                                    .frame(width: colW(c), height: 32 * k)
                                     .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
                                     .accessibilityAddTraits(.isHeader)
                             }
@@ -324,7 +326,7 @@ struct MatrixBoard: View {
         var out = AttributedString()
         for ch in t {
             var a = AttributedString(String(ch))
-            if colorGan, GanzhiRules.isGan(String(ch)) { a.foregroundColor = gColor(String(ch)); a.font = Fonts.song(15, bold: true) }
+            if colorGan, GanzhiRules.isGan(String(ch)) { a.foregroundColor = gColor(String(ch)); a.font = Fonts.song(15, bold: true, grow: Fonts.growGrid) }
             out += a
         }
         return out
@@ -336,9 +338,9 @@ struct MatrixBoard: View {
         if let x = cells[k] {
             let on = pick == k
             let content = VStack(alignment: .leading, spacing: 2) {
-                Text(cellText(x.text)).font(Fonts.song(14.5)).foregroundStyle(Ink.text)
+                Text(cellText(x.text)).font(Fonts.song(14.5, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
                     .lineLimit(4).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
-                if let s = x.sub { Text(s).font(.system(size: 10.5)).foregroundStyle(Ink.soft).lineLimit(2).minimumScaleFactor(0.8) }
+                if let s = x.sub { Text(s).font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).lineLimit(2).minimumScaleFactor(0.8) }
             }
             .padding(.horizontal, 7).padding(.vertical, 5)
             .frame(width: w, height: h, alignment: .leading)
@@ -372,24 +374,24 @@ struct MatrixBoard: View {
             let parts = k.split(separator: "|").map(String.init)
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text((parts.first ?? "") + " × " + (parts.last ?? "")).font(.system(size: 12.5, weight: .semibold)).kerning(1).foregroundStyle(accent)
-                    if let s = x.sub { Text(s).font(.system(size: 12)).foregroundStyle(Ink.soft) }
+                    Text((parts.first ?? "") + " × " + (parts.last ?? "")).font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(1).foregroundStyle(accent)
+                    if let s = x.sub { Text(s).font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.soft) }
                 }
                 if let q = x.quote {
                     HStack(alignment: .top, spacing: 10) {
                         RoundedRectangle(cornerRadius: 1.5).fill(accent.opacity(0.7)).frame(width: 3)
-                        Text(q).font(Fonts.song(16)).lineSpacing(4).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                        Text(q).font(Fonts.song(16, grow: Fonts.growGrid)).lineSpacing(4).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                 }
                 if let n = x.note {
-                    Text(BHAttr.text(n, accent: accent, boldColor: Ink.text)).font(.system(size: 15)).lineSpacing(5).foregroundStyle(Ink.text)
+                    Text(BHAttr.text(n, accent: accent, boldColor: Ink.text)).font(Fonts.sys(15, grow: Fonts.growGrid)).lineSpacing(5).foregroundStyle(Ink.text)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let c = x.caveat {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("原书此处有出入").font(.system(size: 12, weight: .semibold)).foregroundStyle(accent)
-                        Text(c).font(.system(size: 13.5)).lineSpacing(3).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                        Text("原书此处有出入").font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(accent)
+                        Text(c).font(Fonts.sys(13.5, grow: Fonts.growGrid)).lineSpacing(3).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 if let s = Self.seeLine(x) {
@@ -403,7 +405,7 @@ struct MatrixBoard: View {
             .onAppear { announce(x) }
             .onChange(of: k) { _, _ in announce(x) }
         } else {
-            Text("点有内容的格\u{FF0C}看具体解释。").font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+            Text("点有内容的格\u{FF0C}看具体解释。").font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
         }
     }
 
@@ -464,7 +466,7 @@ struct GejuBoard: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(spacing: 6) { ForEach(r.cang, id: \.gan) { c in cangButton(c, isMain: c == r.main) } }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        Text(BHAttr.text(reasonLine(r), accent: accent, boldColor: Ink.text)).font(.system(size: 14.5)).lineSpacing(4).foregroundStyle(Ink.text)
+                        Text(BHAttr.text(reasonLine(r), accent: accent, boldColor: Ink.text)).font(Fonts.sys(14.5, grow: Fonts.growGrid)).lineSpacing(4).foregroundStyle(Ink.text)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -477,10 +479,10 @@ struct GejuBoard: View {
     private func step<C: View>(_ no: String, _ title: String, aside: String?, @ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(no).font(.system(size: 12, weight: .bold)).foregroundStyle(.white)
+                Text(no).font(Fonts.sys(12, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(.white)
                     .frame(width: 22, height: 22).background(accent, in: Circle())
-                Text(title).font(.system(size: 14.5, weight: .semibold)).foregroundStyle(Ink.text)
-                if let aside { Text(aside).font(.system(size: 11.5)).foregroundStyle(Ink.faint).lineLimit(2) }
+                Text(title).font(Fonts.sys(14.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
+                if let aside { Text(aside).font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).lineLimit(2) }
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
@@ -493,10 +495,10 @@ struct GejuBoard: View {
             withAnimation(.easeOut(duration: 0.15)) { if tou.contains(c.gan) { tou.removeAll { $0 == c.gan } } else { tou.append(c.gan) } }
         } label: {
             VStack(spacing: 2) {
-                Text(c.role).font(.system(size: 10.5)).foregroundStyle(Ink.faint)
-                Text(c.gan).font(Fonts.song(22, bold: true)).foregroundStyle(gColor(c.gan))
-                Text(c.shishen).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.text)
-                Text(c.tou ? "已透" : "未透").font(.system(size: 10.5, weight: c.tou ? .bold : .regular)).foregroundStyle(c.tou ? accent : Ink.faint)
+                Text(c.role).font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
+                Text(c.gan).font(Fonts.song(22, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(c.gan))
+                Text(c.shishen).font(Fonts.sys(12, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
+                Text(c.tou ? "已透" : "未透").font(Fonts.sys(10.5, weight: c.tou ? .bold : .regular, grow: Fonts.growGrid)).foregroundStyle(c.tou ? accent : Ink.faint)
             }
             .frame(maxWidth: 160, minHeight: 88)      // 宽屏上只一个藏干(子午卯酉)时不铺满整行
             .background(c.tou ? accent.opacity(0.14) : Ink.paper.opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
@@ -530,27 +532,27 @@ struct GejuBoard: View {
     private func result(_ r: MingliGeju.Result) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("四").font(.system(size: 12, weight: .bold)).foregroundStyle(.white)
+                Text("四").font(Fonts.sys(12, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(.white)
                     .frame(width: 22, height: 22).background(accent, in: Circle())
-                Text("所以这一格叫").font(.system(size: 14.5, weight: .semibold)).foregroundStyle(Ink.text)
+                Text("所以这一格叫").font(Fonts.sys(14.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(r.ge.name).font(Fonts.song(24, bold: true)).foregroundStyle(accent)
-                Text(r.ge.use + "用").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(Ink.soft)
+                Text(r.ge.name).font(Fonts.song(24, bold: true, grow: Fonts.growGrid)).foregroundStyle(accent)
+                Text(r.ge.use + "用").font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                     .padding(.horizontal, 8).padding(.vertical, 2)
                     .overlay(Capsule().stroke(Ink.line, lineWidth: 1))
             }
             .accessibilityElement(children: .combine)
             if !r.jian.isEmpty {
                 Text("兼" + FW.colon + r.jian.map { $0.gan + "\u{FF08}" + $0.shishen + "\u{FF09}" }.joined(separator: FW.dun))
-                    .font(.system(size: 13.5)).foregroundStyle(Ink.soft)
+                    .font(Fonts.sys(13.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
             }
             if let q = MingliGeju.shunNiQuote[r.ge.name] {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(q).font(Fonts.song(16)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
-                    Text("《论用神》· 原书语\u{FF0C}照录").font(.system(size: 11.5)).foregroundStyle(Ink.faint)
+                    Text(q).font(Fonts.song(16, grow: Fonts.growGrid)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                    Text("《论用神》· 原书语\u{FF0C}照录").font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
                 }
                 .padding(.leading, 10)
                 .overlay(alignment: .leading) { RoundedRectangle(cornerRadius: 1.5).fill(accent.opacity(0.6)).frame(width: 3) }
@@ -569,8 +571,8 @@ struct GejuBoard: View {
             ForEach(r.notes, id: \.self) { k in
                 if let n = MingliGeju.notes[k] {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(FW.zh(n.say)).font(.system(size: 14)).lineSpacing(4).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
-                        Text("「" + n.quote + "」" + chapterTitle(n.ch)).font(Fonts.song(13.5)).lineSpacing(3).foregroundStyle(Ink.soft)
+                        Text(FW.zh(n.say)).font(Fonts.sys(14, grow: Fonts.growGrid)).lineSpacing(4).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                        Text("「" + n.quote + "」" + chapterTitle(n.ch)).font(Fonts.song(13.5, grow: Fonts.growGrid)).lineSpacing(3).foregroundStyle(Ink.soft)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.leading, 10)

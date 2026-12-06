@@ -9,7 +9,7 @@ struct ConceptHead: View {
     let text: String
     let accent: Color
     var body: some View {
-        Text(text).font(.system(size: 12.5, weight: .semibold)).kerning(2).foregroundStyle(accent)
+        Text(text).font(Fonts.sys(12.5, weight: .semibold)).kerning(2).foregroundStyle(accent)
             .accessibilityAddTraits(.isHeader)
     }
 }
@@ -24,9 +24,9 @@ struct ConceptChip: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 4) {
-                if showSeen && seen { Image(systemName: "checkmark").font(.system(size: 9.5, weight: .heavy)).foregroundStyle(accent) }
+                if showSeen && seen { Image(systemName: "checkmark").font(Fonts.sys(9.5, weight: .heavy)).foregroundStyle(accent) }
                 Text(name).font(Fonts.song(15))
-                if !showSeen { Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.faint) }
+                if !showSeen { Image(systemName: "chevron.right").font(Fonts.sys(9, weight: .bold)).foregroundStyle(Ink.faint) }
             }
             .foregroundStyle(showSeen && seen ? Ink.soft : Ink.text)
             .padding(.horizontal, 11).padding(.vertical, 7)
@@ -80,11 +80,11 @@ struct NoteConceptPage: View {
     private func entry(_ kind: String, _ name: String, hint: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 8) {
-                Text(kind).font(.system(size: 12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                Text(kind).font(Fonts.sys(12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                 Text("·").foregroundStyle(Ink.faint)
                 Text(name).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(accent)
+                Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(accent)
             }
             .padding(.horizontal, 14).padding(.vertical, 11)
             .frame(minHeight: 44)
@@ -131,10 +131,10 @@ struct ConceptCardPage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(c.tierName).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        Text(c.tierName).font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                         Text(c.name).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                         if !c.aliases.isEmpty {
-                            Text("又称\u{FF1A}" + c.aliases.joined(separator: "、")).font(.system(size: 13.5)).foregroundStyle(Ink.soft)
+                            Text("又称\u{FF1A}" + c.aliases.joined(separator: "、")).font(Fonts.sys(13.5)).foregroundStyle(Ink.soft)
                         }
                     }
                     if !c.brief.isEmpty { para(c.brief, size: 17, weight: .medium, color: Ink.text) }
@@ -196,7 +196,7 @@ struct ConceptCardPage: View {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let foot {
-                    Text(foot).font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.soft)
+                    Text(foot).font(Fonts.sys(13, weight: .medium)).foregroundStyle(Ink.soft)
                         .frame(maxWidth: .infinity).padding(.vertical, 12)
                         .background(alignment: .top) {
                             Ink.paper.overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5) }.ignoresSafeArea(edges: .bottom)
@@ -247,11 +247,11 @@ struct ConceptCardPage: View {
         if !inQuiz, base.group == MingliQuiz.group, !ks.isEmpty, let pack {
             Button { quiz = QuizTarget(book: book, pack: pack, quiz: 0, mingli: ks) } label: {
                 HStack(spacing: 6) {
-                    Image(systemName: "checklist").font(.system(size: 13, weight: .medium)).accessibilityHidden(true)
-                    Text("考一考这张").font(.system(size: 14.5, weight: .semibold))
-                    Text(ks.map(\.title).joined(separator: "、")).font(.system(size: 12)).foregroundStyle(Ink.faint).lineLimit(1)
+                    Image(systemName: "checklist").font(Fonts.sys(13, weight: .medium)).accessibilityHidden(true)
+                    Text("考一考这张").font(Fonts.sys(14.5, weight: .semibold))
+                    Text(ks.map(\.title).joined(separator: "、")).font(Fonts.sys(12)).foregroundStyle(Ink.faint).lineLimit(1)
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.system(size: 10.5, weight: .bold)).accessibilityHidden(true)
+                    Image(systemName: "chevron.right").font(Fonts.sys(10.5, weight: .bold)).accessibilityHidden(true)
                 }
                 .foregroundStyle(accent)
                 .frame(minHeight: 44).contentShape(Rectangle())
@@ -305,7 +305,7 @@ struct ConceptCardPage: View {
                         ChipFlow(spacing: 8) {
                             ForEach(users.prefix(Self.usersCap), id: \.self) { chip($0) }
                             if users.count > Self.usersCap {
-                                Text("…等 \(users.count) 个").font(.system(size: 13)).foregroundStyle(Ink.faint).padding(.vertical, 7)
+                                Text("…等 \(users.count) 个").font(Fonts.sys(13)).foregroundStyle(Ink.faint).padding(.vertical, 7)
                             }
                         }
                     }
@@ -326,7 +326,7 @@ struct ConceptCardPage: View {
     }
 
     private func para(_ t: String, size: CGFloat, weight: Font.Weight = .regular, color: Color) -> some View {
-        Text(t).font(.system(size: size, weight: weight)).lineSpacing(6).foregroundStyle(color).fixedSize(horizontal: false, vertical: true)
+        Text(t).font(Fonts.sys(size, weight: weight)).lineSpacing(6).foregroundStyle(color).fixedSize(horizontal: false, vertical: true)
     }
 
     /// 一处落点:一句说明 + 原文两三行(k 加重)+ 去那里。
@@ -349,11 +349,11 @@ struct ConceptCardPage: View {
     private func pillarLink(_ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Text("盘").font(.system(size: 10.5, weight: .medium)).foregroundStyle(accent)
+                Text("盘").font(Fonts.sys(10.5, weight: .medium)).foregroundStyle(accent)
                     .frame(width: 16, height: 16)
                     .overlay(RoundedRectangle(cornerRadius: 3.5).stroke(accent.opacity(0.75), lineWidth: 0.9))
-                Text("排成盘").font(.system(size: 14, weight: .semibold)).foregroundStyle(accent)
-                Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold)).foregroundStyle(accent)
+                Text("排成盘").font(Fonts.sys(14, weight: .semibold)).foregroundStyle(accent)
+                Image(systemName: "chevron.right").font(Fonts.sys(10, weight: .bold)).foregroundStyle(accent)
             }
             .padding(.horizontal, 12).padding(.vertical, 7)
             .background(accent.opacity(0.1), in: Capsule())
@@ -382,7 +382,7 @@ struct ConceptCalcView: View {
             ForEach(lines, id: \.self) { l in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(l.text).font(Fonts.song(15.5)).foregroundStyle(Ink.text)
-                    if let n = l.note { Text(n).font(.system(size: 10.5)).foregroundStyle(Ink.faint) }
+                    if let n = l.note { Text(n).font(Fonts.sys(10.5)).foregroundStyle(Ink.faint) }
                 }
                 .padding(.horizontal, 11).padding(.vertical, 7)
                 .background(Ink.card, in: RoundedRectangle(cornerRadius: 9))
@@ -425,7 +425,7 @@ struct ConceptListPage: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("概念 · \(base.concepts.count) 张").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                    Text("概念 · \(base.concepts.count) 张").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                     Text("全部概念").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                     searchField
                 }
@@ -451,7 +451,7 @@ struct ConceptListPage: View {
                     }
                 }
                 if shown.isEmpty {
-                    Text("没有找到「\(q)」").font(.system(size: 15)).foregroundStyle(Ink.soft).frame(maxWidth: .infinity).padding(.vertical, 40)
+                    Text("没有找到「\(q)」").font(Fonts.sys(15)).foregroundStyle(Ink.soft).frame(maxWidth: .infinity).padding(.vertical, 40)
                 }
             }
             .frame(maxWidth: 640, alignment: .leading)
@@ -463,8 +463,8 @@ struct ConceptListPage: View {
 
     private var searchField: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.faint)
-            TextField("按名字或别称筛", text: $query).font(.system(size: 16)).submitLabel(.search).autocorrectionDisabled()
+            Image(systemName: "magnifyingglass").font(Fonts.sys(14, weight: .medium)).foregroundStyle(Ink.faint)
+            TextField("按名字或别称筛", text: $query).font(Fonts.sys(16)).submitLabel(.search).autocorrectionDisabled()
             if !query.isEmpty {
                 Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Ink.faint).frame(width: 30, height: 30) }
                     .accessibilityLabel("清除")
@@ -482,15 +482,15 @@ struct ConceptListPage: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(c?.name ?? id).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
-                        if let a = c?.aliases, !a.isEmpty { Text(a.joined(separator: "、")).font(.system(size: 12.5)).foregroundStyle(Ink.faint).lineLimit(1) }
+                        if let a = c?.aliases, !a.isEmpty { Text(a.joined(separator: "、")).font(Fonts.sys(12.5)).foregroundStyle(Ink.faint).lineLimit(1) }
                     }
                     if let b = c?.brief, !b.isEmpty {
-                        Text(b).font(.system(size: 13.5)).foregroundStyle(Ink.soft).lineSpacing(2).lineLimit(2).multilineTextAlignment(.leading)
+                        Text(b).font(Fonts.sys(13.5)).foregroundStyle(Ink.soft).lineSpacing(2).lineLimit(2).multilineTextAlignment(.leading)
                     }
                 }
                 Spacer(minLength: 4)
-                if seen { Image(systemName: "checkmark").font(.system(size: 11, weight: .heavy)).foregroundStyle(accent).padding(.top, 6) }
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint).padding(.top, 6)
+                if seen { Image(systemName: "checkmark").font(Fonts.sys(11, weight: .heavy)).foregroundStyle(accent).padding(.top, 6) }
+                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint).padding(.top, 6)
             }
             .padding(.vertical, 11)
             .contentShape(Rectangle())
@@ -518,14 +518,14 @@ struct BaseHistoryPage: View {
                 if let art { header(art) }
                 VStack(alignment: .leading, spacing: 22) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("来路").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        Text("来路").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                         Text("这门学问的来路").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                     }
                     ForEach(Array(base.history.enumerated()), id: \.offset) { _, h in
                         VStack(alignment: .leading, spacing: 10) {
                             if !h.title.isEmpty { Text(h.title).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader) }
                             ForEach(h.body, id: \.self) { p in
-                                Text(p).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                                Text(p).font(Fonts.sys(16)).lineSpacing(7).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                             }
                             ForEach(h.quotes, id: \.self) { DaoduQuote(quote: $0, tint: accent) }
                         }
@@ -585,14 +585,14 @@ struct BaseShelfSection: View {
         let seen = ConceptSeen.parse(seenRaw)
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
-                Image(systemName: "square.stack.3d.down.right").font(.system(size: 16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                Image(systemName: "square.stack.3d.down.right").font(Fonts.sys(16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("底座").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                    Text("读这几本书先要懂的基础\u{FF0C}从上往下一层靠一层").font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                    Text("读这几本书先要懂的基础\u{FF0C}从上往下一层靠一层").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
                 }
                 Spacer(minLength: 0)
                 let n = base.concepts.values.filter(\.isBasic).count
-                Text("看过 \(base.concepts.filter { $0.value.isBasic && seen.contains($0.key) }.count) / \(n)").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                Text("看过 \(base.concepts.filter { $0.value.isBasic && seen.contains($0.key) }.count) / \(n)").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
@@ -600,7 +600,7 @@ struct BaseShelfSection: View {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(Array(layers.enumerated()), id: \.offset) { i, ids in
                         if i > 0 {
-                            Image(systemName: "arrow.down").font(.system(size: 10, weight: .semibold)).foregroundStyle(accent.opacity(0.45))
+                            Image(systemName: "arrow.down").font(Fonts.sys(10, weight: .semibold)).foregroundStyle(accent.opacity(0.45))
                                 .padding(.leading, 14).accessibilityHidden(true)
                         }
                         ChipFlow(spacing: 8) {
@@ -647,11 +647,11 @@ struct BaseShelfSection: View {
     private func row(_ title: String, sub: String, icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 10) {
-                Image(systemName: icon).font(.system(size: 14)).foregroundStyle(accent).frame(width: 22)
+                Image(systemName: icon).font(Fonts.sys(14)).foregroundStyle(accent).frame(width: 22)
                 Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
-                Text(sub).font(.system(size: 12)).foregroundStyle(Ink.faint)
+                Text(sub).font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .padding(.horizontal, 12).padding(.vertical, 10)
             .background(accent.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))

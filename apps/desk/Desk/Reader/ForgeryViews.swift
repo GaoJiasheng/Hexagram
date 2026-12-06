@@ -32,7 +32,7 @@ struct DaoduQuote: View {
             RoundedRectangle(cornerRadius: 2).fill(tint.opacity(0.6)).frame(width: 3)
             VStack(alignment: .leading, spacing: 6) {
                 Text(quote).font(Fonts.song(17)).lineSpacing(6).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
-                Text("—— " + ForgeryText.daodu).font(.system(size: 13)).foregroundStyle(Ink.faint)
+                Text("—— " + ForgeryText.daodu).font(Fonts.sys(13)).foregroundStyle(Ink.faint)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -53,7 +53,7 @@ struct LocExcerpt: View {
         let local = !foreign || CrossBook.isLocal(loc.book ?? "")
         let place = foreign ? CrossBook.line(loc) : (pack.map { "《\(book.title)》· " + StudyPlace.name(book, $0, ch: loc.ch) } ?? "")
         VStack(alignment: .leading, spacing: 6) {
-            Text(place).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
+            Text(place).font(Fonts.sys(12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
             if local {
                 Text(StudyPlace.excerpt(StudyPlace.text(pack, loc), k: loc.k, accent: accent, size: 17))
                     .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text).lineLimit(3)
@@ -62,8 +62,8 @@ struct LocExcerpt: View {
             if local, let go {
                 Button { go(loc) } label: {
                     HStack(spacing: 4) {
-                        Text("去那里").font(.system(size: 13.5, weight: .semibold))
-                        Image(systemName: "arrow.right").font(.system(size: 11, weight: .bold))
+                        Text("去那里").font(Fonts.sys(13.5, weight: .semibold))
+                        Image(systemName: "arrow.right").font(Fonts.sys(11, weight: .bold))
                     }
                     .foregroundStyle(accent)
                     .padding(.horizontal, 12).padding(.vertical, 6)
@@ -84,7 +84,7 @@ struct LocExcerpt: View {
 private struct ForgeryHead: View {
     let text: String
     var body: some View {
-        Text(text).font(.system(size: 12.5, weight: .semibold)).kerning(2).foregroundStyle(Color.inkWarn)
+        Text(text).font(Fonts.sys(12.5, weight: .semibold)).kerning(2).foregroundStyle(Color.inkWarn)
             .accessibilityAddTraits(.isHeader)
     }
 }
@@ -106,7 +106,7 @@ struct StudyDissectPage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(ForgeryText.dissect + " · 辨伪").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(Color.inkWarn)
+                        Text(ForgeryText.dissect + " · 辨伪").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(Color.inkWarn)
                         Text(pack.map { StudyPlace.name(book, $0, ch: ch) } ?? "第\(Numerals.chinese(ch))\(book.unit)")
                             .font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                             .accessibilityAddTraits(.isHeader)
@@ -127,7 +127,7 @@ struct StudyDissectPage: View {
                 .frame(maxWidth: .infinity)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                Text(ForgeryText.motto).font(.system(size: 13, weight: .medium)).foregroundStyle(Color.inkWarn)
+                Text(ForgeryText.motto).font(Fonts.sys(13, weight: .medium)).foregroundStyle(Color.inkWarn)
                     .frame(maxWidth: .infinity).padding(.vertical, 12)
                     .background(alignment: .top) {
                         // 底色铺到屏底(home 条那一截):滚动的正文不从这一行下面露出来
@@ -145,20 +145,20 @@ struct StudyDissectPage: View {
     }
 
     private func para(_ t: String) -> some View {
-        Text(t).font(.system(size: 16.5)).lineSpacing(6).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+        Text(t).font(Fonts.sys(16.5)).lineSpacing(6).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
     }
 
     @ViewBuilder private func lean(_ l: StudyPack.Dissect.Lean) -> some View {
         if let at = l.at {
             VStack(alignment: .leading, spacing: 6) {
-                Text(l.note).font(.system(size: 15, weight: .medium)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                Text(l.note).font(Fonts.sys(15, weight: .medium)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                 LocExcerpt(book: book, pack: pack, loc: at, accent: accent, go: jump)
             }
         } else {
             // 站内没有原文的(《汉书》《旧唐书》书桌未收):只写它说的那一句,不引原话
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Circle().fill(Ink.faint).frame(width: 5, height: 5)
-                Text(l.note).font(.system(size: 15)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                Text(l.note).font(Fonts.sys(15)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)
         }
@@ -183,14 +183,14 @@ struct StudyFlawPage: View {
         if let f = study.flaws[safe: index] {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("破绽").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(Color.inkWarn)
+                    Text("破绽").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(Color.inkWarn)
                     Text(f.kindName).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                     if let k = f.at.k, !k.isEmpty {
                         Text("「\(k)」").font(Fonts.song(17)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
                             .accessibilityLabel("标在「\(k)」")
                     }
                     if let n = f.note, !n.isEmpty {
-                        Text(n).font(.system(size: 17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                        Text(n).font(Fonts.sys(17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                     }
                     if let b = f.basis, b.at != nil || !(b.quote ?? "").isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
@@ -207,7 +207,7 @@ struct StudyFlawPage: View {
                             ForgeryHead(text: "这句里的字词")
                             ForEach(words, id: \.k) { n in
                                 (Text(n.k).font(Fonts.song(15, bold: true)).foregroundColor(Ink.text)
-                                 + Text((n.r.map { "(\($0))" } ?? "") + "  " + n.d).font(.system(size: 14.5)).foregroundColor(Ink.soft))
+                                 + Text((n.r.map { "(\($0))" } ?? "") + "  " + n.d).font(Fonts.sys(14.5)).foregroundColor(Ink.soft))
                                     .lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                             }
                         }
@@ -216,9 +216,9 @@ struct StudyFlawPage: View {
                     if let tk = f.trickCard, let c = study.card(tk) {
                         Button { openCard(tk) } label: {
                             HStack(spacing: 6) {
-                                Text("手法").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.inkWarn)
+                                Text("手法").font(Fonts.sys(12, weight: .semibold)).foregroundStyle(Color.inkWarn)
                                 Text(c.name ?? tk).font(Fonts.song(15)).foregroundStyle(Ink.text)
-                                Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.faint)
+                                Image(systemName: "chevron.right").font(Fonts.sys(9, weight: .bold)).foregroundStyle(Ink.faint)
                             }
                             .padding(.horizontal, 12).padding(.vertical, 7)
                             .background(Color.inkWarn.opacity(0.09), in: Capsule())
@@ -262,8 +262,8 @@ struct ForgeryShapeGroups: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .top, spacing: 8) {
-                Image(systemName: "exclamationmark.triangle").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(Color.inkWarn)
-                Text(ForgeryText.motto).font(.system(size: 14, weight: .medium)).foregroundStyle(Color.inkWarn)
+                Image(systemName: "exclamationmark.triangle").font(Fonts.sys(12.5, weight: .semibold)).foregroundStyle(Color.inkWarn)
+                Text(ForgeryText.motto).font(Fonts.sys(14, weight: .medium)).foregroundStyle(Color.inkWarn)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)
@@ -298,12 +298,12 @@ struct ForgeryShapeGroups: View {
                     Text(name).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
                         .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                     if let b = c?.brief, !b.isEmpty {
-                        Text(b).font(.system(size: 13)).foregroundStyle(Ink.soft).lineSpacing(2)
+                        Text(b).font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineSpacing(2)
                             .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 Spacer(minLength: 4)
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint).padding(.top, 5)
+                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint).padding(.top, 5)
             }
             .padding(.vertical, 11)
             .contentShape(Rectangle())

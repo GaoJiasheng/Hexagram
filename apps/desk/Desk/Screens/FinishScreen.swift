@@ -34,9 +34,9 @@ struct FinishScreen: View {
                 Spacer().frame(minHeight: pad ? 260 : 150)
                 ZStack(alignment: .topTrailing) {
                     VStack(spacing: 10 * k) {
-                        Text("学完了").font(.system(size: 14 * k, weight: .semibold)).kerning(6).foregroundStyle(book.theme.accentColor)
+                        Text("学完了").font(Fonts.sys(14 * k, weight: .semibold)).kerning(6).foregroundStyle(book.theme.accentColor)
                         Text(book.title).font(Fonts.song(pad ? 68 : 46, bold: true)).foregroundStyle(Ink.text)
-                        Text("\(book.sizeLabel) · \(book.chars) 字").font(.system(size: 14 * k)).foregroundStyle(Ink.soft)
+                        Text("\(book.sizeLabel) · \(book.chars) 字").font(Fonts.sys(14 * k)).foregroundStyle(Ink.soft)
                     }
                     .padding(.horizontal, pad ? 110 : 54)
                     .opacity(stage >= 2 ? 1 : 0)
@@ -75,7 +75,7 @@ struct FinishScreen: View {
                 .offset(y: stage >= 4 || reduceMotion ? 0 : 20)
 
                 if stats.sample {
-                    Text("示例数字（这本书还没有学习记录）").font(.system(size: 11 * k)).foregroundStyle(Ink.faint).padding(.top, 8).opacity(stage >= 4 ? 1 : 0)
+                    Text("示例数字（这本书还没有学习记录）").font(Fonts.sys(11 * k)).foregroundStyle(Ink.faint).padding(.top, 8).opacity(stage >= 4 ? 1 : 0)
                 }
 
                 Spacer(minLength: 28)
@@ -128,11 +128,11 @@ struct FinishScreen: View {
             HStack(alignment: .firstTextBaseline, spacing: 1) {
                 ForEach(Array(parts.enumerated()), id: \.offset) { _, p in
                     Text(p.0).font(Fonts.num(pad ? 34 : (parts.count > 1 ? 20 : 24))).foregroundStyle(Ink.text)
-                    Text(p.1).font(.system(size: (parts.count > 1 ? 10 : 12) * k, weight: .medium)).foregroundStyle(Ink.soft)
+                    Text(p.1).font(Fonts.sys((parts.count > 1 ? 10 : 12) * k, weight: .medium)).foregroundStyle(Ink.soft)
                 }
             }
             .lineLimit(1).minimumScaleFactor(0.6)
-            Text(label).font(.system(size: 12 * k)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.7)
+            Text(label).font(Fonts.sys(12 * k)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 4)
@@ -203,7 +203,7 @@ struct Seal: View {
                 RoundedRectangle(cornerRadius: side * 0.14).fill(Ink.cinnabar)
                 RoundedRectangle(cornerRadius: side * 0.09).stroke(.white.opacity(0.75), lineWidth: max(0.8, side * 0.018)).padding(side * 0.06)
                 VStack(spacing: -side * 0.03) {
-                    ForEach(Array(text.enumerated()), id: \.offset) { _, c in Text(String(c)).font(Fonts.song(side / 3, bold: true)) }
+                    ForEach(Array(text.enumerated()), id: \.offset) { _, c in Text(String(c)).font(Fonts.song(side / 3, bold: true, grow: Fonts.fixed)) }
                 }
                 .foregroundStyle(.white)
             }

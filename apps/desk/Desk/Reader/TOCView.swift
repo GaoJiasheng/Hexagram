@@ -56,7 +56,7 @@ struct TOCSheet: View {
                         }
                     }
                     if !q.isEmpty, !model.pack.chapters.contains(where: { matches($0, q) }) {
-                        Text("没有找到「\(q)」").font(.system(size: 15)).foregroundStyle(Ink.soft)
+                        Text("没有找到「\(q)」").font(Fonts.sys(15)).foregroundStyle(Ink.soft)
                             .frame(maxWidth: .infinity).padding(.vertical, 40)
                     }
                     Color.clear.frame(height: 30)
@@ -77,7 +77,7 @@ struct TOCSheet: View {
 
     private var closeButton: some View {
         Button { if panel { close() } else { dismiss() } } label: {
-            Image(systemName: "xmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Ink.text)
+            Image(systemName: "xmark").font(Fonts.sys(13, weight: .bold)).foregroundStyle(Ink.text)
                 .frame(width: 32, height: 32).background(.ultraThinMaterial, in: Circle())
         }
         .accessibilityLabel("收起目录")
@@ -98,7 +98,7 @@ struct TOCSheet: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 10) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("目录").font(.system(size: 12, weight: .semibold)).kerning(3).foregroundStyle(accent)
+                    Text("目录").font(Fonts.sys(12, weight: .semibold)).kerning(3).foregroundStyle(accent)
                     Text(book.title).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                 }
                 HStack(spacing: 10) {
@@ -117,7 +117,7 @@ struct TOCSheet: View {
                 }
                 .accessibilityElement(children: .combine)
                 if deepEverywhere {
-                    Label(mixed ? "每一篇都有白话深读" : "每\(book.unit)都有白话深读", systemImage: "book.pages").font(.system(size: 12)).foregroundStyle(Ink.soft)
+                    Label(mixed ? "每一篇都有白话深读" : "每\(book.unit)都有白话深读", systemImage: "book.pages").font(Fonts.sys(12)).foregroundStyle(Ink.soft)
                 }
                 DisclaimerBanner(lines: book.disclaimers ?? [], compact: true)
             }
@@ -143,14 +143,14 @@ struct TOCSheet: View {
                 // 诗经:章是「周南」「鹿鸣之什」一组,诗才是读的单位——诗级目录(按组分节、可筛诗名)
                 Button { open(ix.key) } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: "list.bullet.rectangle").font(.system(size: 14, weight: .semibold)).foregroundStyle(accent)
+                        Image(systemName: "list.bullet.rectangle").font(Fonts.sys(14, weight: .semibold)).foregroundStyle(accent)
                             .frame(width: 32, height: 32).background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 9))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("按篇找").font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft)
+                            Text("按篇找").font(Fonts.sys(12, weight: .medium)).foregroundStyle(Ink.soft)
                             Text("\(ix.title) · \(ix.items.count) 条").font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
                         }
                         Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.faint)
+                        Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .semibold)).foregroundStyle(Ink.faint)
                     }
                     .padding(10)
                     .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
@@ -164,9 +164,9 @@ struct TOCSheet: View {
             if let p = model.plan {
                 // 筛读生效:目录里不在路径上的章变淡
                 HStack(spacing: 8) {
-                    Image(systemName: "line.3.horizontal.decrease").font(.system(size: 12, weight: .semibold))
-                    Text("读法 · \(p.title)").font(.system(size: 13, weight: .semibold))
-                    Text("亮着的 \(p.chapterCount) \(book.unit)在路径上").font(.system(size: 12)).foregroundStyle(Ink.soft)
+                    Image(systemName: "line.3.horizontal.decrease").font(Fonts.sys(12, weight: .semibold))
+                    Text("读法 · \(p.title)").font(Fonts.sys(13, weight: .semibold))
+                    Text("亮着的 \(p.chapterCount) \(book.unit)在路径上").font(Fonts.sys(12)).foregroundStyle(Ink.soft)
                     Spacer(minLength: 0)
                 }
                 .foregroundStyle(accent)
@@ -175,9 +175,9 @@ struct TOCSheet: View {
                 .accessibilityElement(children: .combine)
             }
             HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.faint)
+                Image(systemName: "magnifyingglass").font(Fonts.sys(14, weight: .medium)).foregroundStyle(Ink.faint)
                 TextField("章号或篇名", text: $query)
-                    .font(.system(size: 16)).focused($searching)
+                    .font(Fonts.sys(16)).focused($searching)
                     .submitLabel(.search).autocorrectionDisabled()
                 if !query.isEmpty {
                     Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Ink.faint) }
@@ -194,14 +194,14 @@ struct TOCSheet: View {
     private func shortcut(icon: String, label: String, chapter c: Chapter, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                Image(systemName: icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
+                Image(systemName: icon).font(Fonts.sys(14, weight: .semibold)).foregroundStyle(.white)
                     .frame(width: 32, height: 32).background(accent, in: RoundedRectangle(cornerRadius: 9))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(label).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft)
+                    Text(label).font(Fonts.sys(12, weight: .medium)).foregroundStyle(Ink.soft)
                     Text(chapterLabel(c)).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .semibold)).foregroundStyle(Ink.faint)
             }
             .padding(10)
             .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
@@ -237,9 +237,9 @@ struct TOCSheet: View {
 
     private func layerBannerView(_ name: String, _ note: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Text(name).font(Fonts.song(20, bold: true)).foregroundStyle(.white)
+            Text(name).font(Fonts.song(20, bold: true, grow: Fonts.growGrid)).foregroundStyle(.white)
                 .frame(width: 36, height: 36).background(accent, in: RoundedRectangle(cornerRadius: 9))
-            Text(note).font(.system(size: 13)).lineSpacing(4).foregroundStyle(Ink.soft)
+            Text(note).font(Fonts.sys(13)).lineSpacing(4).foregroundStyle(Ink.soft)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, 20).padding(.top, 22).padding(.bottom, 2)
@@ -258,7 +258,7 @@ struct TOCSheet: View {
                 if !p.title.isEmpty {
                     Text(p.title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
                     if !filtered, p.to > p.from {
-                        Text(rangeLabel(p)).font(.system(size: 12)).foregroundStyle(Ink.faint)
+                        Text(rangeLabel(p)).font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                     }
                 } else {
                     Text("全书").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
@@ -266,7 +266,7 @@ struct TOCSheet: View {
                 Spacer()
                 if !filtered { Text("学过 \(learned)/\(chs.count)").font(Fonts.num(12, weight: .medium)).foregroundStyle(learned == chs.count ? accent : Ink.faint) }
             }
-            if let note { Text(note).font(.system(size: 12.5)).foregroundStyle(Ink.soft).lineLimit(2).fixedSize(horizontal: false, vertical: true) }
+            if let note { Text(note).font(Fonts.sys(12.5)).foregroundStyle(Ink.soft).lineLimit(2).fixedSize(horizontal: false, vertical: true) }
         }
         .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 8)
         .frame(maxWidth: .infinity)
@@ -303,7 +303,7 @@ struct TOCSheet: View {
                     .frame(width: max(42, DeskbookChapterRow.numW(book.chapters)), alignment: .leading)      // 「四百一十四」不折行
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(Fonts.song(17, bold: current)).foregroundStyle(Ink.text).lineLimit(1)
-                    if current { Text("正在读").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }
+                    if current { Text("正在读").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(accent) }
                 }
                 Spacer(minLength: 6)
                 indicators(m)
@@ -325,12 +325,12 @@ struct TOCSheet: View {
         HStack(spacing: 9) {
             if m.hl > 0 {
                 HStack(spacing: 2) {
-                    Image(systemName: m.notes > 0 ? "text.bubble" : "highlighter").font(.system(size: 11, weight: .medium))
+                    Image(systemName: m.notes > 0 ? "text.bubble" : "highlighter").font(Fonts.sys(11, weight: .medium))
                     Text("\(m.hl)").font(Fonts.num(11, weight: .semibold))
                 }
                 .foregroundStyle(HLColor.markColor(0))
             }
-            if m.deep && !deepEverywhere { Image(systemName: "book.pages").font(.system(size: 11, weight: .medium)).foregroundStyle(Ink.faint) }
+            if m.deep && !deepEverywhere { Image(systemName: "book.pages").font(Fonts.sys(11, weight: .medium)).foregroundStyle(Ink.faint) }
             if m.sec >= 60 && m.sec < Stats.learnedCap * 4 {
                 Text("\(m.sec / 60)′").font(Fonts.num(11, weight: .medium)).foregroundStyle(Ink.faint)
             } else if m.sec >= Stats.learnedCap * 4 {
@@ -376,7 +376,7 @@ struct TOCSheet: View {
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(current ? accent : Ink.line, lineWidth: current ? 1.5 : 0.5))
             .overlay(alignment: .topTrailing) {
                 if learned {
-                    Image(systemName: "checkmark").font(.system(size: 7, weight: .heavy)).foregroundStyle(.white)
+                    Image(systemName: "checkmark").font(Fonts.sys(7, weight: .heavy, grow: Fonts.growGrid)).foregroundStyle(.white)
                         .frame(width: 13, height: 13).background(accent, in: RoundedRectangle(cornerRadius: 3.5)).padding(5)
                 } else if m.hl > 0 {
                     Circle().fill(HLColor.markColor(0)).frame(width: 6, height: 6).padding(7)

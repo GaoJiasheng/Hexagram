@@ -91,8 +91,8 @@ enum StudyKind {
 struct MedNoteLine: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text("\u{26A0}").font(.system(size: 13, weight: .semibold))
-            Text(MedNoteLine.text).font(.system(size: 13, weight: .medium)).lineSpacing(3)
+            Text("\u{26A0}").font(Fonts.sys(13, weight: .semibold))
+            Text(MedNoteLine.text).font(Fonts.sys(13, weight: .medium)).lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .foregroundStyle(Ink.soft)
@@ -264,7 +264,7 @@ struct StudyBrowser: View {
             if stack.count > 1 {
                 HStack {
                     Button { withAnimation(.easeOut(duration: 0.2)) { _ = stack.popLast() } } label: {
-                        Label(backTitle, systemImage: "chevron.left").font(.system(size: 15, weight: .semibold)).foregroundStyle(accent)
+                        Label(backTitle, systemImage: "chevron.left").font(Fonts.sys(15, weight: .semibold)).foregroundStyle(accent)
                             .lineLimit(1)
                             .frame(minHeight: 44).contentShape(Rectangle())      // 点按区够 44 高(读屏审计要求);上下的留白相应收掉
                     }
@@ -455,29 +455,29 @@ struct StudyCardPage: View {
         let card = study.card(ref.key)
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                if let k = card?.kicker { Text(k).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent) }
+                if let k = card?.kicker { Text(k).font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent) }
                 Text(card?.name ?? "").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                     .accessibilityAddTraits(.isHeader)
                 if let t = ref.lineTitle, let ex = YiPart.explain(lineTitle: t) {
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Text(t).font(Fonts.song(19, bold: true)).foregroundStyle(accent)
-                        Text(ex).font(.system(size: 16, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
+                        Text(ex).font(Fonts.sys(16, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
                     }
                     .padding(.horizontal, 14).padding(.vertical, 12)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
                     .accessibilityElement(children: .combine)
                 }
-                if let b = card?.brief { Text(b).font(.system(size: 17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text) }
+                if let b = card?.brief { Text(b).font(Fonts.sys(17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text) }
                 ForEach(card?.body ?? [], id: \.self) { p in
-                    Text(p).font(.system(size: 16)).lineSpacing(7).foregroundStyle(Ink.soft)
+                    Text(p).font(Fonts.sys(16)).lineSpacing(7).foregroundStyle(Ink.soft)
                 }
                 if let eg = card?.eg {
                     HStack(alignment: .top, spacing: 12) {
                         RoundedRectangle(cornerRadius: 2).fill(accent.opacity(0.7)).frame(width: 3)
                         VStack(alignment: .leading, spacing: 6) {
                             Text(eg.q).font(Fonts.song(18)).lineSpacing(6).foregroundStyle(Ink.text)
-                            Text("—— " + eg.from).font(.system(size: 13)).foregroundStyle(Ink.faint)
+                            Text("—— " + eg.from).font(Fonts.sys(13)).foregroundStyle(Ink.faint)
                         }
                     }
                     .padding(.top, 2)
@@ -502,13 +502,13 @@ struct StudyCardPage: View {
                 let see = (card?.see ?? []).filter { study.card($0) != nil && !relCards.contains($0) }
                 if !see.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("相关").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)
+                        Text("相关").font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(accent)
                         ChipFlow(spacing: 8) {
                             ForEach(see, id: \.self) { k in
                                 Button { openCard(k) } label: {
                                     HStack(spacing: 4) {
                                         Text(study.card(k)?.name ?? k).font(Fonts.song(15))
-                                        Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.faint)
+                                        Image(systemName: "chevron.right").font(Fonts.sys(9, weight: .bold)).foregroundStyle(Ink.faint)
                                     }
                                     .foregroundStyle(Ink.text)
                                     .padding(.horizontal, 11).padding(.vertical, 7)
@@ -523,7 +523,7 @@ struct StudyCardPage: View {
                 }
                 if let l = card?.layer, let layer = study.layers[l], !layer.note.isEmpty {
                     Rectangle().fill(Ink.line).frame(height: 0.5).padding(.top, 4)
-                    Text(layer.note).font(.system(size: 14)).lineSpacing(6).foregroundStyle(Ink.faint)
+                    Text(layer.note).font(Fonts.sys(14)).lineSpacing(6).foregroundStyle(Ink.faint)
                 }
             }
             .frame(maxWidth: 640, alignment: .leading)
@@ -536,18 +536,18 @@ struct StudyCardPage: View {
     /// 由这一则来的成语:成语、出处那句;后人概括的(原文里没有这几个字)标出来。
     private func chengyu(_ cy: [StudyPack.Chengyu]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("由它来的成语").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)
+            Text("由它来的成语").font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(accent)
             ForEach(cy, id: \.self) { c in
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(c.text).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
                         if c.later {
-                            Text("后人概括").font(.system(size: 11, weight: .semibold)).foregroundStyle(Ink.soft)
+                            Text("后人概括").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(Ink.soft)
                                 .padding(.horizontal, 6).padding(.vertical, 2).background(Ink.line, in: Capsule())
                         }
                     }
                     if !c.from.isEmpty { Text("出自「\(c.from)」").font(Fonts.song(15)).foregroundStyle(Ink.soft).lineSpacing(4) }
-                    if let n = c.note { Text(n).font(.system(size: 13)).foregroundStyle(Ink.faint) }
+                    if let n = c.note { Text(n).font(Fonts.sys(13)).foregroundStyle(Ink.faint) }
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -574,13 +574,13 @@ struct StudyCardPage: View {
         let sub: String? = forgery ? nil : s.kind == "motif" ? "\(n) 则\u{FF0C}换着讲同一个意思" : "\(StudyKind.label(s.kind))汇读\u{FF0C}按篇次排"
         return Button { openSet(key) } label: {
             HStack(spacing: 12) {
-                Image(systemName: "square.stack.3d.up").font(.system(size: 15, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                Image(systemName: "square.stack.3d.up").font(Fonts.sys(15, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
-                    if let sub { Text(sub).font(.system(size: 12)).foregroundStyle(Ink.soft) }
+                    if let sub { Text(sub).font(Fonts.sys(12)).foregroundStyle(Ink.soft) }
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .padding(.horizontal, 14).padding(.vertical, 11)
             .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
@@ -630,7 +630,7 @@ struct StudySetPage: View {
                         HStack(spacing: 8) {
                             Text(g.book.map { CrossBook.bookTitle($0) + (CrossBook.place(StudyPack.Loc(ch: g.ch, book: $0)).map { " · " + $0 } ?? "") }
                                  ?? pack.map { StudyPlace.name(book, $0, ch: g.ch) } ?? "第 \(g.ch) \(book.unit)")
-                                .font(.system(size: 12.5, weight: .semibold)).kerning(1).foregroundStyle(accent)
+                                .font(Fonts.sys(12.5, weight: .semibold)).kerning(1).foregroundStyle(accent)
                             Rectangle().fill(Ink.line).frame(height: 0.5)
                         }
                         .padding(.top, 18).padding(.bottom, 2)
@@ -651,29 +651,29 @@ struct StudySetPage: View {
         let kind = s?.kind ?? ""
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
-                Text(study.kindLabel(set: key)).font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
-                Text("· 全书 \(n) \(StudyKind.unit(kind))").font(.system(size: 13)).foregroundStyle(Ink.faint)
+                Text(study.kindLabel(set: key)).font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                Text("· 全书 \(n) \(StudyKind.unit(kind))").font(Fonts.sys(13)).foregroundStyle(Ink.faint)
             }
             Text(s?.name ?? key).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                 .accessibilityAddTraits(.isHeader)
             if let a = s?.aliases, !a.isEmpty {
-                Text("又称 " + a.joined(separator: "、")).font(.system(size: 13)).foregroundStyle(Ink.soft)
+                Text("又称 " + a.joined(separator: "、")).font(Fonts.sys(13)).foregroundStyle(Ink.soft)
             }
             if let b = card?.brief ?? s?.note {
-                Text(b).font(.system(size: 16, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
+                Text(b).font(Fonts.sys(16, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
             }
             // 机取的几种:交代一句是机器从哪取的、按什么排;方另挂常驻的「非医疗建议」
             if kind == "formula" {
-                Text("第一条是方的定义处\u{FF0C}其余是用到这个方的条文\u{FF0C}按原书次序").font(.system(size: 13)).foregroundStyle(Ink.soft)
+                Text("第一条是方的定义处\u{FF0C}其余是用到这个方的条文\u{FF0C}按原书次序").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
                 MedNoteLine()
             } else if kind == "poet" || kind == "form" {
-                Text("按书中次序一首一条\u{FF1B}名目是从题目里机取的\u{FF0C}只为检索").font(.system(size: 13)).foregroundStyle(Ink.soft)
+                Text("按书中次序一首一条\u{FF1B}名目是从题目里机取的\u{FF0C}只为检索").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
             }
             if let ck = s?.card, card != nil {
                 Button { openCard(ck) } label: {
                     HStack(spacing: 4) {
-                        Text("看说明").font(.system(size: 14, weight: .semibold))
-                        Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
+                        Text("看说明").font(Fonts.sys(14, weight: .semibold))
+                        Image(systemName: "chevron.right").font(Fonts.sys(10, weight: .bold))
                     }
                     .foregroundStyle(accent)
                     .padding(.horizontal, 12).padding(.vertical, 6)
@@ -724,7 +724,7 @@ struct StudySetPage: View {
                     .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text)
                     .lineLimit(3).multilineTextAlignment(.leading)
                 if let n = item.note, !n.isEmpty {
-                    Text(n).font(.system(size: 13)).foregroundStyle(Ink.soft)
+                    Text(n).font(Fonts.sys(13)).foregroundStyle(Ink.soft)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -791,15 +791,15 @@ struct StudyIndexPage: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0, pinnedViews: grouped ? [.sectionHeaders] : []) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("第二目录 · \(ix.items.count) 条").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                        Text("第二目录 · \(ix.items.count) 条").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                         Text(ix.title).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                         // 目录的 note 是凡例(题目里机取、按年代只据人物在位推定):前面标「凡例」
                         if let n = legend {
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                Text("凡例").font(.system(size: 11.5, weight: .semibold)).foregroundStyle(accent)
+                                Text("凡例").font(Fonts.sys(11.5, weight: .semibold)).foregroundStyle(accent)
                                     .padding(.horizontal, 6).padding(.vertical, 2)
                                     .overlay(RoundedRectangle(cornerRadius: 4).stroke(accent.opacity(0.45), lineWidth: 0.75))
-                                Text(n).font(.system(size: 15)).lineSpacing(5).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                                Text(n).font(Fonts.sys(15)).lineSpacing(5).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                             }
                             .accessibilityElement(children: .combine)
                         }
@@ -822,7 +822,7 @@ struct StudyIndexPage: View {
                         .padding(.bottom, 6)
                     }
                     if !grouped, shown.isEmpty, !q.isEmpty {
-                        Text("没有找到「\(q)」").font(.system(size: 15)).foregroundStyle(Ink.soft)
+                        Text("没有找到「\(q)」").font(Fonts.sys(15)).foregroundStyle(Ink.soft)
                             .frame(maxWidth: .infinity).padding(.vertical, 40)
                     }
                     if grouped {
@@ -835,7 +835,7 @@ struct StudyIndexPage: View {
                             } header: { sectionHeader(sec.title, kicker: sec.kicker, count: sec.rows.count) }
                         }
                         if shown.isEmpty, !q.isEmpty {
-                            Text("没有找到「\(q)」").font(.system(size: 15)).foregroundStyle(Ink.soft)
+                            Text("没有找到「\(q)」").font(Fonts.sys(15)).foregroundStyle(Ink.soft)
                                 .frame(maxWidth: .infinity).padding(.vertical, 40)
                         }
                     } else {
@@ -855,9 +855,9 @@ struct StudyIndexPage: View {
 
     private var searchField: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.faint)
+            Image(systemName: "magnifyingglass").font(Fonts.sys(14, weight: .medium)).foregroundStyle(Ink.faint)
             TextField(placeholder, text: $query)
-                .font(.system(size: 16)).submitLabel(.search).autocorrectionDisabled()
+                .font(Fonts.sys(16)).submitLabel(.search).autocorrectionDisabled()
             if !query.isEmpty {
                 Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Ink.faint) }
                     .accessibilityLabel("清除")
@@ -900,7 +900,7 @@ struct StudyIndexPage: View {
 
     private func sectionHeader(_ title: String, kicker: String?, count: Int) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            if let k = kicker { Text(k).font(.system(size: 12, weight: .semibold)).kerning(1).foregroundStyle(accent) }
+            if let k = kicker { Text(k).font(Fonts.sys(12, weight: .semibold)).kerning(1).foregroundStyle(accent) }
             Text(title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
             Spacer()
             Text("\(count)").font(Fonts.num(12, weight: .medium)).foregroundStyle(Ink.faint)
@@ -952,8 +952,8 @@ struct StudyIndexPage: View {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(it.title).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
                 Spacer(minLength: 8)
-                if let n = it.note { Text(n).font(.system(size: 13)).foregroundStyle(Ink.soft) }
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint)
+                if let n = it.note { Text(n).font(Fonts.sys(13)).foregroundStyle(Ink.soft) }
+                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -977,9 +977,9 @@ struct StudyIndexPage: View {
                             StanzaBadgeView(accent: accent).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
                         }
                     }
-                    if let n = it.note { Text(n).font(.system(size: 13)).foregroundStyle(Ink.soft) }
+                    if let n = it.note { Text(n).font(Fonts.sys(13)).foregroundStyle(Ink.soft) }
                     let tagNames = (it.tags ?? []).filter { !Self.isGroup($0) }.compactMap { study.set($0)?.name }     // group: 已是节名,不在行里重写
-                    if !tagNames.isEmpty { Text(tagNames.joined(separator: " · ")).font(.system(size: 12)).foregroundStyle(accent.opacity(0.85)) }
+                    if !tagNames.isEmpty { Text(tagNames.joined(separator: " · ")).font(Fonts.sys(12)).foregroundStyle(accent.opacity(0.85)) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
@@ -995,7 +995,7 @@ struct StudyIndexPage: View {
                 }
                 if let card, it.at != nil {
                     Button { openCard(card) } label: {
-                        Image(systemName: "info.circle").font(.system(size: 17)).foregroundStyle(accent).frame(width: 36, height: 36)
+                        Image(systemName: "info.circle").font(Fonts.sys(17)).foregroundStyle(accent).frame(width: 36, height: 36)
                     }
                     .accessibilityLabel("看说明：" + it.title)
                 }
@@ -1018,7 +1018,7 @@ struct StudyIndexPage: View {
 
     private func pill(_ t: String, icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Label(t, systemImage: icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(accent)
+            Label(t, systemImage: icon).font(Fonts.sys(14, weight: .semibold)).foregroundStyle(accent)
                 .padding(.horizontal, 12).padding(.vertical, 6)
                 .background(accent.opacity(0.1), in: Capsule())
         }
@@ -1027,7 +1027,7 @@ struct StudyIndexPage: View {
 
     private func filterChip(_ t: String, on: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(t).font(.system(size: 13.5, weight: on ? .semibold : .regular))
+            Text(t).font(Fonts.sys(13.5, weight: on ? .semibold : .regular))
                 .foregroundStyle(on ? .white : Ink.text)
                 .padding(.horizontal, 12).padding(.vertical, 6)
                 .background(on ? AnyShapeStyle(accent) : AnyShapeStyle(Ink.card), in: Capsule())
@@ -1096,10 +1096,10 @@ struct StudySetsEntry: View {
             let onlyIndexes = kinds.isEmpty && !s.indexes.isEmpty
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
-                    Image(systemName: onlyIndexes ? "list.bullet.rectangle" : "square.stack.3d.up").font(.system(size: 16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
+                    Image(systemName: onlyIndexes ? "list.bullet.rectangle" : "square.stack.3d.up").font(Fonts.sys(16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(onlyIndexes ? "第二目录" : "汇读").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                        Text(onlyIndexes ? "原书次序之外的几种查法" : "把散在全书的话按人、按题拢到一起看").font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                        Text(onlyIndexes ? "原书次序之外的几种查法" : "把散在全书的话按人、按题拢到一起看").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -1108,11 +1108,11 @@ struct StudySetsEntry: View {
                 ForEach(s.isForgery ? [] : s.indexes, id: \.key) { ix in
                     Button { open(.index(ix.key)) } label: {
                         HStack(spacing: 10) {
-                            Image(systemName: "list.bullet.rectangle").font(.system(size: 14)).foregroundStyle(accent)
+                            Image(systemName: "list.bullet.rectangle").font(Fonts.sys(14)).foregroundStyle(accent)
                             Text(ix.title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
-                            Text("\(ix.items.count) 条").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                            Text("\(ix.items.count) 条").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                             Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                            Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(Ink.faint)
                         }
                         .padding(.horizontal, 12).padding(.vertical, 10)
                         .background(accent.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
@@ -1125,7 +1125,7 @@ struct StudySetsEntry: View {
                     let all = ordered(s, kind).filter { !(StudyKind.catalog.contains(kind) && listed.contains($0.key)) }
                     let open1 = expanded.contains(kind) || all.count <= Self.fold + 2
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(StudyKind.label(kind)).font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(accent)
+                        Text(StudyKind.label(kind)).font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(accent)
                             .accessibilityAddTraits(.isHeader)
                         ChipFlow(spacing: 8) {
                             ForEach(open1 ? all : Array(all.prefix(Self.fold)), id: \.key) { e in
@@ -1135,7 +1135,7 @@ struct StudySetsEntry: View {
                             }
                             if !open1 {
                                 Button { withAnimation(.easeOut(duration: 0.2)) { _ = expanded.insert(kind) } } label: {
-                                    Text("还有 \(all.count - Self.fold) 个").font(.system(size: 13, weight: .medium)).foregroundStyle(accent)
+                                    Text("还有 \(all.count - Self.fold) 个").font(Fonts.sys(13, weight: .medium)).foregroundStyle(accent)
                                         .padding(.horizontal, 11).padding(.vertical, 7)
                                         .overlay(Capsule().stroke(accent.opacity(0.35), lineWidth: 1))
                                 }

@@ -7,6 +7,9 @@ struct DeskApp: App {
     var body: some Scene {
         WindowGroup {
             Root()
+                // 系统控件(搜索框、分段选择、表单按钮、导航标题)自己跟系统字号走、不经 Fonts;
+                // 与 Fonts.growMax 同一道封顶:到第一档辅助尺寸为止(见 Theme.swift「动态字体收口」)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .tint(Ink.cinnabar)
                 .environment(\.locale, Locale(identifier: "zh_CN"))
                 // 「用书桌打开」(隔空投送、文件、分享菜单):书包先过一遍确认卡片

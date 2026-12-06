@@ -80,13 +80,13 @@ struct MingliWidget: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .center, spacing: 8) {
-                Text(kind.title).font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                Text(kind.title).font(Fonts.song(18, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
                 if let at = concept.rules.first?.at {
                     Button { jump(at) } label: {
                         HStack(spacing: 3) {
-                            Text("出处").font(.system(size: 13.5, weight: .semibold))
-                            Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
+                            Text("出处").font(Fonts.sys(13.5, weight: .semibold, grow: Fonts.growGrid))
+                            Image(systemName: "chevron.right").font(Fonts.sys(10, weight: .bold, grow: Fonts.growGrid))
                         }
                         .foregroundStyle(accent)
                         .padding(.horizontal, 10)
@@ -107,7 +107,7 @@ struct MingliWidget: View {
             case .nayin: NayinTable(seed: seed, accent: accent)
             case .jieqi: JieqiTable(seed: seed, accent: accent)
             }
-            Text(MingliTables.footnote).font(.system(size: 12)).foregroundStyle(Ink.faint)
+            Text(MingliTables.footnote).font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
         }
         .padding(.horizontal, 14).padding(.top, 6).padding(.bottom, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -125,9 +125,9 @@ struct CalcFold: View {
         VStack(alignment: .leading, spacing: 8) {
             Button { withAnimation(.easeOut(duration: 0.18)) { open.toggle() } } label: {
                 HStack(spacing: 6) {
-                    Text("卡上的算例").font(.system(size: 13.5, weight: .semibold)).foregroundStyle(Ink.soft)
-                    Text("\(lines.count) 条").font(.system(size: 12)).foregroundStyle(Ink.faint)
-                    Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold)).foregroundStyle(Ink.faint)
+                    Text("卡上的算例").font(Fonts.sys(13.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
+                    Text("\(lines.count) 条").font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
+                    Image(systemName: "chevron.down").font(Fonts.sys(10, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
                         .rotationEffect(.degrees(open ? 180 : 0))
                     Spacer(minLength: 0)
                 }
@@ -199,8 +199,8 @@ struct PickCell: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 1) {
-                Text(text).font(Fonts.song(size, bold: true)).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.6)
-                if let sub { Text(sub).font(.system(size: 10.5)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.7) }
+                Text(text).font(Fonts.song(size, bold: true, grow: Fonts.growGrid)).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.6)
+                if let sub { Text(sub).font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.7) }
             }
             .frame(maxWidth: .infinity, minHeight: 44)
             .padding(.vertical, 2)
@@ -218,7 +218,7 @@ struct PickCell: View {
 
 /// 一行小标签(「日主」「月」……),读屏跳过(各格自己念)。
 func rowLabel(_ t: String) -> some View {
-    Text(t).font(.system(size: 12, weight: .semibold)).kerning(1).foregroundStyle(Ink.faint).accessibilityHidden(true)
+    Text(t).font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).kerning(1).foregroundStyle(Ink.faint).accessibilityHidden(true)
 }
 
 /// 两段开关:两说并排、一样大,选中的一段底色加深——看得出是「两说」,不是「默认与例外」。
@@ -233,7 +233,7 @@ struct TwoWay: View {
         HStack(spacing: 0) {
             ForEach(names.indices, id: \.self) { i in
                 Button { pick(i) } label: {
-                    Text(names[i]).font(.system(size: 14, weight: selected == i ? .semibold : .regular))
+                    Text(names[i]).font(Fonts.sys(14, weight: selected == i ? .semibold : .regular, grow: Fonts.growGrid))
                         .foregroundStyle(disabled ? Ink.faint : (selected == i ? Ink.text : Ink.soft))
                         .lineLimit(1).minimumScaleFactor(0.75)
                         .frame(maxWidth: .infinity, minHeight: 44)
@@ -258,7 +258,7 @@ struct ResultLine: View {
     let text: String
     let accent: Color
     var body: some View {
-        Text(text).font(.system(size: 15.5)).lineSpacing(5).foregroundStyle(Ink.text)
+        Text(text).font(Fonts.sys(15.5, grow: Fonts.growGrid)).lineSpacing(5).foregroundStyle(Ink.text)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 12).padding(.vertical, 10)
@@ -297,7 +297,7 @@ struct ShishenTable: View {
             VStack(spacing: 6) {
                 ForEach(groups, id: \.title) { grp in
                     HStack(spacing: 8) {
-                        Text(grp.title).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(Ink.soft)
+                        Text(grp.title).font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                             .frame(width: 36, alignment: .leading).accessibilityHidden(true)
                         ForEach(grp.cells, id: \.gan) { c in cell(grp, c) }
                     }
@@ -313,10 +313,10 @@ struct ShishenTable: View {
             withAnimation(.easeOut(duration: 0.15)) { picked = on ? nil : c.gan }
         } label: {
             HStack(spacing: 8) {
-                Text(c.gan).font(Fonts.song(24, bold: true)).foregroundStyle(WuxingColor.of(c.wuxing))
+                Text(c.gan).font(Fonts.song(24, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(c.wuxing))
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(c.name).font(.system(size: 14.5, weight: .semibold)).foregroundStyle(Ink.text)
-                    Text(c.gan == day ? "日主自己" : (c.sameYinYang ? "阴阳同" : "阴阳异")).font(.system(size: 10.5)).foregroundStyle(Ink.faint)
+                    Text(c.name).font(Fonts.sys(14.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
+                    Text(c.gan == day ? "日主自己" : (c.sameYinYang ? "阴阳同" : "阴阳异")).font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
                 }
                 Spacer(minLength: 0)
             }
@@ -421,7 +421,7 @@ struct ShengkeRing: View {
                     ForEach(0..<picked.count, id: \.self) { k in
                         let label = picked[k].label, e = picked[k].edge
                         HStack(spacing: 10) {
-                            Text(label).font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.faint).frame(width: 34, alignment: .leading)
+                            Text(label).font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).frame(width: 34, alignment: .leading)
                             edgeText(e)
                         }
                         .accessibilityElement(children: .ignore)
@@ -448,7 +448,7 @@ struct ShengkeRing: View {
         let est = l.reduce(CGFloat(0)) { $0 + ($1.isASCII || $1 == "·" ? 4 : 10.5) }
         let wrap = side && est > room && l.contains(" · ")
         let shown = wrap ? l.replacingOccurrences(of: " · ", with: "\n") : l
-        let t = Text(shown).font(.system(size: 10.5, weight: .medium)).foregroundStyle(Ink.soft)
+        let t = Text(shown).font(Fonts.sys(10.5, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
             .lineLimit(wrap ? 2 : 1).multilineTextAlignment(cosA > 0 ? .leading : .trailing).fixedSize()
         return Group {
             if side {
@@ -479,7 +479,7 @@ struct ShengkeRing: View {
             Text(e.kind == .sheng ? "生" : "克").foregroundStyle(Ink.text)
             Text(e.to).foregroundStyle(WuxingColor.of(e.to))
         }
-        .font(Fonts.song(17, bold: true))
+        .font(Fonts.song(17, bold: true, grow: Fonts.growGrid))
     }
 
     private func node(_ w: String) -> some View {
@@ -487,7 +487,7 @@ struct ShengkeRing: View {
         let dim = sel != nil && !on && !lines(sel!).contains { $0.edge.from == w || $0.edge.to == w }
         let ring = highlight.contains(w)
         return Button { withAnimation(.easeOut(duration: 0.15)) { sel = on ? nil : w } } label: {
-            Text(w).font(Fonts.song(21, bold: true)).foregroundStyle(WuxingColor.of(w))
+            Text(w).font(Fonts.song(21, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(w))
                 .frame(width: 46, height: 46)
                 .background(on ? WuxingColor.of(w).opacity(0.16) : .clear, in: Circle())
                 .background(Ink.card, in: Circle())
@@ -538,7 +538,7 @@ struct ShengkeRing: View {
 func legendLine(dashed: Bool, color: Color, text: String) -> some View {
     HStack(spacing: 5) {
         Rectangle().fill(color).frame(width: 18, height: 1.6)
-        Text(text).font(.system(size: 11)).foregroundStyle(Ink.soft)
+        Text(text).font(Fonts.sys(11, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
     }
 }
 
@@ -588,8 +588,8 @@ private struct YuelingTable: View {
                 ForEach(cells, id: \.wuxing) { c in
                     let on = c.state == "旺"
                     VStack(spacing: 2) {
-                        Text(c.wuxing).font(Fonts.song(20, bold: true)).foregroundStyle(WuxingColor.of(c.wuxing))
-                        Text(c.state).font(.system(size: 16, weight: on ? .bold : .medium)).foregroundStyle(on ? accent : Ink.soft)
+                        Text(c.wuxing).font(Fonts.song(20, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(c.wuxing))
+                        Text(c.state).font(Fonts.sys(16, weight: on ? .bold : .medium, grow: Fonts.growGrid)).foregroundStyle(on ? accent : Ink.soft)
                     }
                     .frame(maxWidth: .infinity, minHeight: 58)
                     .background(on ? accent.opacity(0.13) : Ink.paper.opacity(0.6), in: RoundedRectangle(cornerRadius: 9))
@@ -599,7 +599,7 @@ private struct YuelingTable: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(month)月\u{FF08}\(mname)\u{FF09}\(ling)当令" + FW.colon + cells.map { $0.wuxing + $0.state }.joined(separator: FW.comma) + "。")
             if MingliTables.lingRuleUnstated(month, r) {
-                Text("此说于辰戌丑三月未明言\u{FF0C}这里按春、秋、冬三季排").font(.system(size: 12)).foregroundStyle(Ink.soft)
+                Text("此说于辰戌丑三月未明言\u{FF0C}这里按春、秋、冬三季排").font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
             }
             ResultLine(text: "\(month)月\u{FF08}\(mname)\u{FF09}\(ling)当令\u{FF1A}当令者旺\u{FF0C}令所生者相\u{FF0C}生令者休\u{FF0C}克令者囚\u{FF0C}令所克者死。", accent: accent)
         }
@@ -613,10 +613,10 @@ private struct YuelingTable: View {
             let spoken: String = name + FW.comma + "出处" + title + FW.colon + (at.k ?? "")
             Button { jump(at) } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(name).font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.soft)
-                    Text(quote).font(.system(size: 12)).foregroundStyle(Ink.soft)
+                    Text(name).font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
+                    Text(quote).font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                         .multilineTextAlignment(.leading)
-                    Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(accent)
+                    Image(systemName: "chevron.right").font(Fonts.sys(9, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(accent)
                     Spacer(minLength: 0)
                 }
                 .frame(minHeight: 44).contentShape(Rectangle())
@@ -625,7 +625,7 @@ private struct YuelingTable: View {
             .accessibilityLabel(spoken)
             .accessibilityHint("去那里")
         } else {
-            Text(name).font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.faint)
+            Text(name).font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
         }
     }
 }
@@ -658,13 +658,13 @@ private struct ChangshengTable: View {
             }
             TwoWay(names: MingliTables.changshengRules.map(MingliTables.changshengRuleName), selected: differ ? rule : 0, disabled: !differ,
                    accent: accent, spokenPrefix: "阴干怎么排") { rule = $0 }
-            Text(note(differ)).font(.system(size: 12)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+            Text(note(differ)).font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
             EvenRows(minItem: 50) {
                 ForEach(row, id: \.zhi) { c in
                     let mark = MingliTables.changshengMarked.contains(c.stage)
                     VStack(spacing: 1) {
-                        Text(c.zhi).font(Fonts.song(19, bold: true)).foregroundStyle(gColor(c.zhi))
-                        Text(c.stage).font(.system(size: 13, weight: mark ? .bold : .regular)).foregroundStyle(mark ? accent : Ink.soft)
+                        Text(c.zhi).font(Fonts.song(19, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(c.zhi))
+                        Text(c.stage).font(Fonts.sys(13, weight: mark ? .bold : .regular, grow: Fonts.growGrid)).foregroundStyle(mark ? accent : Ink.soft)
                             .lineLimit(1).minimumScaleFactor(0.7)
                     }
                     .frame(maxWidth: .infinity, minHeight: 50)
@@ -745,7 +745,7 @@ private struct HechongTable: View {
                     Text("\u{FF0C}化").foregroundStyle(Ink.soft)
                     Text(h.hua).foregroundStyle(WuxingColor.of(h.hua))
                 }
-                .font(Fonts.song(22, bold: true))
+                .font(Fonts.song(22, bold: true, grow: Fonts.growGrid))
                 .padding(.horizontal, 12).padding(.vertical, 8)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(accent.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
@@ -757,8 +757,8 @@ private struct HechongTable: View {
                     ForEach(GanzhiRules.ganHe, id: \.hua) { p in
                         let on = p.pair.contains(gan)
                         VStack(spacing: 1) {
-                            Text(p.pair.joined()).font(Fonts.song(15, bold: true)).foregroundStyle(on ? Ink.text : Ink.soft)
-                            Text("化" + p.hua).font(.system(size: 11.5)).foregroundStyle(on ? WuxingColor.of(p.hua) : Ink.faint)
+                            Text(p.pair.joined()).font(Fonts.song(15, bold: true, grow: Fonts.growGrid)).foregroundStyle(on ? Ink.text : Ink.soft)
+                            Text("化" + p.hua).font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(on ? WuxingColor.of(p.hua) : Ink.faint)
                         }
                         .frame(maxWidth: .infinity).padding(.vertical, 6)
                         .background(on ? accent.opacity(0.12) : .clear, in: RoundedRectangle(cornerRadius: 8))
@@ -795,7 +795,7 @@ private struct HechongTable: View {
                 legend("害", .dashed)
                 HStack(spacing: 5) {
                     Circle().stroke(accent.opacity(0.7), lineWidth: 1.2).frame(width: 12, height: 12)
-                    Text("会").font(.system(size: 11.5)).foregroundStyle(Ink.soft)
+                    Text("会").font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -803,8 +803,8 @@ private struct HechongTable: View {
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(lines, id: \.label) { l in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(l.label).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(Ink.faint).frame(width: 34, alignment: .leading)
-                        Text(l.text).font(Fonts.song(16.5)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                        Text(l.label).font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).frame(width: 34, alignment: .leading)
+                        Text(l.text).font(Fonts.song(16.5, grow: Fonts.growGrid)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                     }
                     .frame(minHeight: 28)
@@ -840,7 +840,7 @@ private struct HechongTable: View {
                 }
             }
             .frame(width: 26, height: 10)
-            Text(t).font(.system(size: 11.5)).foregroundStyle(Ink.soft)
+            Text(t).font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
         }
     }
 
@@ -852,7 +852,7 @@ private struct HechongTable: View {
                 || rel.chong == z || rel.xing?.others.contains(z) == true || rel.hai == z
         }()
         return Button { withAnimation(.easeOut(duration: 0.15)) { zhi = z } } label: {
-            Text(z).font(Fonts.song(19, bold: true)).foregroundStyle(gColor(z))
+            Text(z).font(Fonts.song(19, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(z))
                 .frame(width: 44, height: 44)
                 .background(on ? accent.opacity(0.18) : .clear, in: Circle())
                 .background(Ink.card, in: Circle())      // 连线从这一支的圆心画出:底下垫实色,线不透出来
@@ -950,8 +950,8 @@ private struct NayinTable: View {
         let hit = filter.map { $0 == g.wuxing }
         return Button { withAnimation(.easeOut(duration: 0.15)) { sel = on ? nil : g.index } } label: {
             VStack(spacing: 1) {
-                Text(g.pair.joined()).font(Fonts.song(14.5, bold: true)).foregroundStyle(Ink.text).lineLimit(1).minimumScaleFactor(0.7)
-                Text(g.name).font(.system(size: 12, weight: hit == true ? .bold : .medium)).foregroundStyle(WuxingColor.of(g.wuxing))
+                Text(g.pair.joined()).font(Fonts.song(14.5, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.text).lineLimit(1).minimumScaleFactor(0.7)
+                Text(g.name).font(Fonts.sys(12, weight: hit == true ? .bold : .medium, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(g.wuxing))
                     .lineLimit(1).minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity, minHeight: 48)
@@ -1000,16 +1000,16 @@ private struct JieqiTable: View {
                 .accessibilityHidden(true)
                 ForEach(rows, id: \.zhi) { r in
                     HStack(spacing: 0) {
-                        Text(r.zhi + "月").font(Fonts.song(17, bold: true)).foregroundStyle(gColor(r.zhi)).frame(maxWidth: .infinity, alignment: .leading)
-                        Text(r.monthName).font(.system(size: 14)).foregroundStyle(Ink.soft).frame(maxWidth: .infinity, alignment: .leading)
-                        Text(r.jie).font(Fonts.song(16)).foregroundStyle(Ink.text).frame(maxWidth: .infinity, alignment: .leading)
+                        Text(r.zhi + "月").font(Fonts.song(17, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(r.zhi)).frame(maxWidth: .infinity, alignment: .leading)
+                        Text(r.monthName).font(Fonts.sys(14, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).frame(maxWidth: .infinity, alignment: .leading)
+                        Text(r.jie).font(Fonts.song(16, grow: Fonts.growGrid)).foregroundStyle(Ink.text).frame(maxWidth: .infinity, alignment: .leading)
                         Group {
                             if let gz = r.monthGanzhi {
                                 HStack(spacing: 0) {
                                     Text(String(gz.prefix(1))).foregroundStyle(gColor(String(gz.prefix(1))))
                                     Text(String(gz.suffix(1))).foregroundStyle(gColor(String(gz.suffix(1))))
                                 }
-                                .font(Fonts.song(17, bold: true))
+                                .font(Fonts.song(17, bold: true, grow: Fonts.growGrid))
                             } else { Text("") }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1021,8 +1021,8 @@ private struct JieqiTable: View {
                 }
             }
             Text("年干定月干\u{FF0C}旧称五虎遁" + yearNote(rows))
-                .font(.system(size: 12)).foregroundStyle(Ink.soft)
-            Text("只列十二个「节」\u{FF0C}中气不列。").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                .font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
+            Text("只列十二个「节」\u{FF0C}中气不列。").font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
         }
     }
 
@@ -1039,6 +1039,6 @@ private struct JieqiTable: View {
     }
 
     private func head(_ t: String) -> some View {
-        Text(t).font(.system(size: 11.5, weight: .semibold)).foregroundStyle(Ink.faint).frame(maxWidth: .infinity, alignment: .leading)
+        Text(t).font(Fonts.sys(11.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).frame(maxWidth: .infinity, alignment: .leading)
     }
 }

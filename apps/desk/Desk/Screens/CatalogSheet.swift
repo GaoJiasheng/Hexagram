@@ -30,7 +30,7 @@ struct CatalogSheet: View {
                     VStack(spacing: 14) {
                         if library.refreshing || library.loadError == nil {
                             ProgressView()
-                            Text("正在取书目…").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                            Text("正在取书目…").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
                         } else {
                             OfflineCard(message: library.loadError ?? "书目取不到", busy: false, note: library.shelf.isEmpty ? nil : "已经放上书桌的书，没网也照样能读。") { Task { await library.refresh() } }
                         }
@@ -145,7 +145,7 @@ struct CatalogSheet: View {
                     }
                 }
                 if !q.isEmpty && off.isEmpty && sg.isEmpty && mg.isEmpty {
-                    Text("没有找到「\(q)」").font(.system(size: 15)).foregroundStyle(Ink.soft).frame(maxWidth: .infinity).padding(.vertical, 30)
+                    Text("没有找到「\(q)」").font(Fonts.sys(15)).foregroundStyle(Ink.soft).frame(maxWidth: .infinity).padding(.vertical, 30)
                         .listRowBackground(Color.clear)
                 }
             }
@@ -167,7 +167,7 @@ struct CatalogSheet: View {
 
     /// 跳栏用的落点(一行零高的空行;空的 Section 滚不过去)。
     private func anchor(_ id: String, _ text: String) -> some View {
-        Text(text).font(.system(size: 12.5)).foregroundStyle(Ink.soft).id(id)
+        Text(text).font(Fonts.sys(12.5)).foregroundStyle(Ink.soft).id(id)
     }
 
     private func bigHeader(_ t: String, _ n: Int, sub: String?) -> some View {
@@ -176,7 +176,7 @@ struct CatalogSheet: View {
                 Text(t).font(Fonts.song(20, bold: true)).foregroundStyle(Ink.text)
                 Text("\(n) 本").font(Fonts.num(12, weight: .medium)).foregroundStyle(Ink.faint)
             }
-            if let sub { Text(sub).font(.system(size: 12)).foregroundStyle(Ink.soft) }
+            if let sub { Text(sub).font(Fonts.sys(12)).foregroundStyle(Ink.soft) }
         }
         .textCase(nil)
         .padding(.top, 8)
@@ -188,8 +188,8 @@ struct CatalogSheet: View {
             withAnimation(.easeInOut(duration: 0.2)) { if collapsed.contains(key) { collapsed.remove(key) } else { collapsed.insert(key) } }
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).rotationEffect(.degrees(isOpen(key) ? 90 : 0))
-                Text(cat).font(.system(size: 14, weight: .semibold))
+                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).rotationEffect(.degrees(isOpen(key) ? 90 : 0))
+                Text(cat).font(Fonts.sys(14, weight: .semibold))
                 Text("\(n)").font(Fonts.num(12, weight: .medium)).foregroundStyle(Ink.faint)
                 Spacer()
                 if onDesk > 0 {
@@ -223,16 +223,16 @@ struct CatalogSheet: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(b.title).font(Fonts.song(18, bold: true)).lineLimit(2)
                 Text("\(b.sizeLabel) · \(b.chars >= 10000 ? Fmt.charsText(b.chars) : "\(b.chars) 字") · \(ByteCountFormatter.string(fromByteCount: Int64(b.totalBytes), countStyle: .file))")
-                    .font(.system(size: 12)).foregroundStyle(Ink.soft)
-                if !b.brief.isEmpty { Text(b.brief).font(.system(size: 13)).foregroundStyle(Ink.soft).lineLimit(2) }
-                if let has = layersLine(b) { Text(has).font(.system(size: 11)).foregroundStyle(Ink.faint).lineLimit(1) }
+                    .font(Fonts.sys(12)).foregroundStyle(Ink.soft)
+                if !b.brief.isEmpty { Text(b.brief).font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(2) }
+                if let has = layersLine(b) { Text(has).font(Fonts.sys(11)).foregroundStyle(Ink.faint).lineLimit(1) }
                 if let d = b.disclaimers?.first {
-                    Label(d, systemImage: "info.circle").font(.system(size: 11)).foregroundStyle(Ink.faint).lineLimit(1).labelStyle(.titleAndIcon)
+                    Label(d, systemImage: "info.circle").font(Fonts.sys(11)).foregroundStyle(Ink.faint).lineLimit(1).labelStyle(.titleAndIcon)
                 }
             }
             Spacer()
             if library.shelf.contains(b.id) {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(b.theme.accentColor).font(.system(size: 22))
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(b.theme.accentColor).font(Fonts.sys(22))
                     .accessibilityLabel("已在书桌上")
             } else if let p = library.progress[b.id] {
                 // 走查 U-12:百分比 + 细进度条 + 取消(此前只有一个转圈,看不出下到哪、也停不下来)
@@ -248,7 +248,7 @@ struct CatalogSheet: View {
                 VStack(alignment: .trailing, spacing: 4) {
                     Button("重试") { Task { await library.add(b) } }
                         .buttonStyle(.bordered).tint(b.theme.accentColor).controlSize(.small)
-                    Text(library.failedWhy[b.id] ?? "没下下来").font(.system(size: 11)).foregroundStyle(Ink.cinnabar)
+                    Text(library.failedWhy[b.id] ?? "没下下来").font(Fonts.sys(11)).foregroundStyle(Ink.cinnabar)
                 }
             } else {
                 Button("放上书桌") { Task { await library.add(b) } }
@@ -288,9 +288,9 @@ struct CatalogSheet: View {
             thumb(shelf.cover(it), title: it.title, theme: it.accent)
             VStack(alignment: .leading, spacing: 4) {
                 Text(it.title).font(Fonts.song(17, bold: true)).lineLimit(2)
-                Text(meta(it.kindLabel, it.chapters, it.unit, it.bytes)).font(.system(size: 12)).foregroundStyle(Ink.soft)
-                if let s = it.summary ?? it.subtitle { Text(s).font(.system(size: 13)).foregroundStyle(Ink.soft).lineLimit(2) }
-                if let e = shelf.failed[it.id] { Text(e).font(.system(size: 11)).foregroundStyle(Ink.cinnabar).lineLimit(2) }
+                Text(meta(it.kindLabel, it.chapters, it.unit, it.bytes)).font(Fonts.sys(12)).foregroundStyle(Ink.soft)
+                if let s = it.summary ?? it.subtitle { Text(s).font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(2) }
+                if let e = shelf.failed[it.id] { Text(e).font(Fonts.sys(11)).foregroundStyle(Ink.cinnabar).lineLimit(2) }
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(local != nil ? .isButton : [])
@@ -305,10 +305,10 @@ struct CatalogSheet: View {
             } else if let local, shelf.updateAvailable(it.id) {
                 VStack(alignment: .trailing, spacing: 3) {
                     Button("更新") { shelf.download(it) }.buttonStyle(.borderedProminent).tint(accent).controlSize(.small)
-                    Text("有第 \(it.revision) 版（本机第 \(local.revision ?? 0) 版）").font(.system(size: 10.5)).foregroundStyle(Ink.faint)
+                    Text("有第 \(it.revision) 版（本机第 \(local.revision ?? 0) 版）").font(Fonts.sys(10.5)).foregroundStyle(Ink.faint)
                 }
             } else if local != nil, library.shelf.contains(it.id) {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(accent).font(.system(size: 22)).accessibilityLabel("已在书桌上")
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(accent).font(Fonts.sys(22)).accessibilityLabel("已在书桌上")
             } else if local != nil {
                 Button("放上书桌") { library.putOnShelf(it.id) }.buttonStyle(.borderedProminent).tint(accent).controlSize(.small)
             } else {
@@ -326,15 +326,15 @@ struct CatalogSheet: View {
             thumb(ArtStore.shared.image(b, .cover, maxPixel: Self.thumbPixel), title: b.title, theme: b.theme)
             VStack(alignment: .leading, spacing: 4) {
                 Text(b.title).font(Fonts.song(17, bold: true)).lineLimit(2)
-                Text(meta(b.kindLabel, b.chapters, b.unit, DeskbookStore.shared.record(b.id)?.fileBytes) + " · 第 \(b.revision ?? 1) 版").font(.system(size: 12)).foregroundStyle(Ink.soft)
-                if !b.brief.isEmpty { Text(b.brief).font(.system(size: 13)).foregroundStyle(Ink.soft).lineLimit(2) }
+                Text(meta(b.kindLabel, b.chapters, b.unit, DeskbookStore.shared.record(b.id)?.fileBytes) + " · 第 \(b.revision ?? 1) 版").font(Fonts.sys(12)).foregroundStyle(Ink.soft)
+                if !b.brief.isEmpty { Text(b.brief).font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(2) }
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { onHome(b) }
             Spacer(minLength: 6)
             if library.shelf.contains(b.id) {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(b.theme.accentColor).font(.system(size: 22)).accessibilityLabel("已在书桌上")
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(b.theme.accentColor).font(Fonts.sys(22)).accessibilityLabel("已在书桌上")
             } else {
                 Button("放上书桌") { library.putOnShelf(b.id) }.buttonStyle(.borderedProminent).tint(b.theme.accentColor).controlSize(.small)
             }

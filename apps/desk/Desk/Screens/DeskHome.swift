@@ -145,7 +145,7 @@ struct DeskHome: View {
     private var greeting: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(Date.now.formatted(.dateTime.month().day().weekday(.wide).locale(Locale(identifier: "zh_CN")))).font(.system(size: 13 * k)).foregroundStyle(Ink.soft)
+                Text(Date.now.formatted(.dateTime.month().day().weekday(.wide).locale(Locale(identifier: "zh_CN")))).font(Fonts.sys(13 * k)).foregroundStyle(Ink.soft)
                 Text("书桌").font(Fonts.song(34 * k, bold: true)).foregroundStyle(Ink.text)
             }
             Spacer()
@@ -162,12 +162,12 @@ struct DeskHome: View {
                 LinearGradient(colors: [.clear, .black.opacity(0.55)], startPoint: .center, endPoint: .bottom)
                 HStack(alignment: .bottom) {
                     VStack(alignment: .leading, spacing: 5) {
-                        Text(p == nil ? "开始学" : "接着学").font(.system(size: 12 * k, weight: .semibold)).kerning(3).opacity(0.9)
+                        Text(p == nil ? "开始学" : "接着学").font(Fonts.sys(12 * k, weight: .semibold)).kerning(3).opacity(0.9)
                         Text(b.title).font(Fonts.song(28 * k * (pad ? 1.1 : 1), bold: true))
-                        Text(chapterLabel(b, ch)).font(.system(size: 14 * k)).opacity(0.92).lineLimit(2)
+                        Text(chapterLabel(b, ch)).font(Fonts.sys(14 * k)).opacity(0.92).lineLimit(2)
                     }
                     Spacer()
-                    Image(systemName: "arrow.right").font(.system(size: 17 * k, weight: .bold))
+                    Image(systemName: "arrow.right").font(Fonts.sys(17 * k, weight: .bold))
                         .frame(width: 46 * k, height: 46 * k).background(.white, in: Circle()).foregroundStyle(b.theme.accentColor)
                 }
                 .foregroundStyle(.white).padding(20 * k)
@@ -176,6 +176,12 @@ struct DeskHome: View {
             .shadow(color: b.theme.accentColor.opacity(0.25), radius: 20, y: 10)
         }
         .buttonStyle(.plain)
+    }
+
+    private var goalButton: some View {
+        Button("设定目标") { showGoal = true }
+            .font(Fonts.sys(12, weight: .semibold)).foregroundStyle(Ink.cinnabar)
+            .padding(.horizontal, 10).padding(.vertical, 5).background(Ink.cinnabar.opacity(0.1), in: Capsule())
     }
 
     /// 本周目标:进度环、已学 / 目标、周一到周日哪几天学过(今天描一圈)。点卡进统计页;没设过目标给「设定目标」。
@@ -189,23 +195,31 @@ struct DeskHome: View {
             HStack(spacing: 16) {
                 WeekRing(progress: Double(done) / Double(max(goal, 1)), size: 78, line: 9, showPercent: true)
                 VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 8) {
-                        Text("本周目标").font(.system(size: 12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
-                        if streak > 0 {
-                            Label("连续 \(streak) 周", systemImage: "flame.fill").font(.system(size: 11, weight: .semibold)).labelStyle(.titleAndIcon)
-                                .foregroundStyle(Color(UIColor.pair("#B7791F", "#E0A84E")))
-                                .padding(.horizontal, 7).padding(.vertical, 2)
-                                .background(Color(UIColor.pair("#B7791F", "#E0A84E")).opacity(0.12), in: Capsule())
+                    let title = Text("本周目标").font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
+                    let flame = Label("连续 \(streak) 周", systemImage: "flame.fill").font(Fonts.sys(11, weight: .semibold)).labelStyle(.titleAndIcon)
+                        .foregroundStyle(Color(UIColor.pair("#B7791F", "#E0A84E")))
+                        .padding(.horizontal, 7).padding(.vertical, 2)
+                        .background(Color(UIColor.pair("#B7791F", "#E0A84E")).opacity(0.12), in: Capsule())
+                    if TextScale.shared.isLarge && streak > 0 {
+                        // 系统字号大时「连续 N 周」会钻到右上角「设定目标」底下:挪到标题下一行,标题行给那颗钮让出位置
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(spacing: 8) { title; if !DeskSettings.shared.isGoalSet { Spacer(minLength: 8); goalButton.hidden() } }
+                            flame
+                        }
+                    } else {
+                        HStack(spacing: 8) {
+                            title
+                            if streak > 0 { flame }
                         }
                     }
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Text(done > 0 ? Fmt.dur(done) : "还没开始").font(Fonts.song(21, bold: true)).foregroundStyle(Ink.text).minimumScaleFactor(0.8).lineLimit(1)
-                        Text("/ \(Fmt.dur(goal))").font(.system(size: 13)).foregroundStyle(Ink.soft).lineLimit(1)
+                        Text("/ \(Fmt.dur(goal))").font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(1)
                     }
                     HStack(spacing: 4) {
                         ForEach(0..<7, id: \.self) { i in
                             let on = days[i]
-                            Text(["一", "二", "三", "四", "五", "六", "日"][i]).font(.system(size: 11, weight: i == todayIdx ? .bold : .medium))
+                            Text(["一", "二", "三", "四", "五", "六", "日"][i]).font(Fonts.sys(11, weight: i == todayIdx ? .bold : .medium, grow: Fonts.growGrid))
                                 .frame(width: 23, height: 23)
                                 .background(on ? Ink.cinnabar.opacity(0.16) : Ink.line.opacity(0.5), in: Circle())
                                 .overlay { if i == todayIdx { Circle().stroke(Ink.cinnabar, lineWidth: 1.5) } }
@@ -216,22 +230,32 @@ struct DeskHome: View {
                 Spacer(minLength: 0)
                 if wide {
                     // iPad 竖屏整行宽:右边再摆两句,不留一大片空
-                    HStack(spacing: 28) {
-                        weekFact(done >= goal ? "已达成" : Fmt.dur(goal - done), done >= goal ? "本周目标" : "本周还差")
-                        weekFact(Fmt.dur(stats.window(.today).sec), "今天")
-                        weekFact("\(stats.totalDays) 天", "总学习天数")
+                    let f1 = weekFact(done >= goal ? "已达成" : Fmt.dur(goal - done), done >= goal ? "本周目标" : "本周还差")
+                    let f2 = weekFact(Fmt.dur(stats.window(.today).sec), "今天")
+                    let f3 = weekFact("\(stats.totalDays) 天", "总学习天数")
+                    if TextScale.shared.isLarge {
+                        // 系统字号大时三句放不下(截成「1 小时 1…」):从后往前少摆一句,直到放得下;
+                        // 右上角有「设定目标」时往下让一让,不压着数字
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 28) { f1; f2; f3 }.fixedSize()
+                            HStack(spacing: 28) { f1; f2 }.fixedSize()
+                            f1.fixedSize()
+                            Color.clear.frame(width: 0, height: 0)
+                        }
+                        .padding(.trailing, 36)
+                        .padding(.top, DeskSettings.shared.isGoalSet ? 0 : 34)
+                    } else {
+                        HStack(spacing: 28) { f1; f2; f3 }
+                            .padding(.trailing, 36)
                     }
-                    .padding(.trailing, 36)
                 }
             }
             .overlay(alignment: .topTrailing) {
                 if !DeskSettings.shared.isGoalSet {
-                    Button("设定目标") { showGoal = true }
-                        .font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.cinnabar)
-                        .padding(.horizontal, 10).padding(.vertical, 5).background(Ink.cinnabar.opacity(0.1), in: Capsule())
+                    goalButton
                         .offset(x: 4, y: -6)
                 } else {
-                    Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Ink.faint)
+                    Image(systemName: "chevron.right").font(Fonts.sys(13, weight: .semibold)).foregroundStyle(Ink.faint)
                 }
             }
             .padding(18)
@@ -245,7 +269,7 @@ struct DeskHome: View {
     private func weekFact(_ v: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(v).font(Fonts.num(22)).foregroundStyle(Ink.text).lineLimit(1).minimumScaleFactor(0.7)
-            Text(label).font(.system(size: 12)).foregroundStyle(Ink.soft)
+            Text(label).font(Fonts.sys(12)).foregroundStyle(Ink.soft)
         }
     }
 
@@ -275,7 +299,7 @@ struct DeskHome: View {
                     Button { withAnimation(.easeInOut(duration: 0.25)) { showAllShelf.toggle() } } label: {
                         Text(showAllShelf ? "只看最近的" : "全部 \(total) 本").padding(.vertical, 13).contentShape(Rectangle())
                     }
-                        .font(.system(size: 14, weight: .semibold)).foregroundStyle(Ink.cinnabar)
+                        .font(Fonts.sys(14, weight: .semibold)).foregroundStyle(Ink.cinnabar)
                         .padding(.vertical, -13)
                 }
             }
@@ -365,7 +389,7 @@ struct DeskHome: View {
                     .frame(width: 46 * k, height: 46 * k).background(b.theme.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 13 * k))
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title).font(Fonts.song(18 * (pad ? 1.15 : 1), bold: true)).foregroundStyle(Ink.text).lineLimit(2)
-                    Text(isText ? b.title : "\(b.title) · 第 \(Numerals.chinese(next)) \(b.unit)").font(.system(size: 12 * (pad ? 1.15 : 1))).foregroundStyle(Ink.soft)
+                    Text(isText ? b.title : "\(b.title) · 第 \(Numerals.chinese(next)) \(b.unit)").font(Fonts.sys(12 * (pad ? 1.15 : 1))).foregroundStyle(Ink.soft)
                     HStack(spacing: 8) {
                         Label("约 \(est) 分钟", systemImage: "clock").labelStyle(.titleAndIcon)
                         if spent > 0 {
@@ -375,7 +399,7 @@ struct DeskHome: View {
                     .font(Fonts.num(11 * (pad ? 1.15 : 1), weight: .medium)).foregroundStyle(Ink.faint)
                 }
                 Spacer(minLength: 4)
-                Image(systemName: "chevron.right").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(13 * k, weight: .semibold)).foregroundStyle(Ink.faint)
             }
             .padding(14 * (pad ? 1.15 : 1)).background(Ink.card, in: RoundedRectangle(cornerRadius: 18))
         }
@@ -402,7 +426,7 @@ struct DeskHome: View {
     private func libTile(_ t: String, _ n: Int, icon: String, focus: String) -> some View {
         Button { catalogFocus = focus; showCatalog = true } label: {
             VStack(alignment: .leading, spacing: 6) {
-                Image(systemName: icon).font(.system(size: 15, weight: .medium)).foregroundStyle(Ink.cinnabar)
+                Image(systemName: icon).font(Fonts.sys(15, weight: .medium)).foregroundStyle(Ink.cinnabar)
                 Text(t).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
                 Text("\(n) 本").font(Fonts.num(12, weight: .medium)).foregroundStyle(Ink.soft)
             }
@@ -416,7 +440,7 @@ struct DeskHome: View {
     private var emptyDesk: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("书桌上还没有书").font(Fonts.song(20, bold: true))
-            Text("挑一本想学的放上来。只摆正在学的几本就好。").font(.system(size: 14)).foregroundStyle(Ink.soft)
+            Text("挑一本想学的放上来。只摆正在学的几本就好。").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(22)
         .background(Ink.card, in: RoundedRectangle(cornerRadius: 22))
@@ -463,7 +487,7 @@ struct BookCard: View {
             }
             .overlay(alignment: .topLeading) {
                 if let o = book.origin {
-                    Text(o.label).font(.system(size: 10, weight: .bold)).foregroundStyle(.white)
+                    Text(o.label).font(Fonts.sys(10, weight: .bold)).foregroundStyle(.white)
                         .padding(.horizontal, 6).padding(.vertical, 2.5).background(.black.opacity(0.38), in: Capsule()).padding(8)
                         .accessibilityLabel(o == .shelf ? "书房的书" : "自己导入的书")
                 }
@@ -478,7 +502,7 @@ struct BookCard: View {
             }
             VStack(alignment: .leading, spacing: 6) {
                 ProgressView(value: Double(learned), total: Double(max(total, 1))).tint(book.theme.accentColor)
-                Text(caption).font(.system(size: 11)).foregroundStyle(Ink.soft).lineLimit(1)
+                Text(caption).font(Fonts.sys(11)).foregroundStyle(Ink.soft).lineLimit(1)
             }
             .padding(12)
         }
@@ -510,13 +534,13 @@ struct PackMissingView: View {
         let p = library.progress[book.id]
         let busy = p != nil
         VStack(spacing: 18) {
-            Image(systemName: "book.closed").font(.system(size: 34, weight: .light)).foregroundStyle(Ink.faint).accessibilityHidden(true)
+            Image(systemName: "book.closed").font(Fonts.sys(34, weight: .light)).foregroundStyle(Ink.faint).accessibilityHidden(true)
             Text("《\(book.title)》的内容没取到").font(Fonts.song(20, bold: true)).foregroundStyle(Ink.text)
             Text(library.failed.contains(book.id) ? "\(library.failedWhy[book.id] ?? "下载没成功")。检查一下网络，再试一次。" : "这本书的内容包不在这台设备上，需要重新下载。")
-                .font(.system(size: 15)).foregroundStyle(Ink.soft).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                .font(Fonts.sys(15)).foregroundStyle(Ink.soft).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             Button { Task { await library.add(book) } } label: {
                 VStack(spacing: 7) {
-                    Text(busy ? "正在下载 \(Int((p ?? 0) * 100))%" : "重新下载").font(.system(size: 16, weight: .semibold))
+                    Text(busy ? "正在下载 \(Int((p ?? 0) * 100))%" : "重新下载").font(Fonts.sys(16, weight: .semibold))
                     // 走查 U-12:细进度条,看得出下到哪
                     if busy { ProgressView(value: p ?? 0).progressViewStyle(.linear).tint(.white).frame(maxWidth: 200) }
                 }
@@ -525,8 +549,8 @@ struct PackMissingView: View {
             }
             .buttonStyle(.plain).disabled(busy)
             .accessibilityLabel(busy ? "正在下载，\(Int((p ?? 0) * 100))%" : "重新下载")
-            if busy { Button("取消下载") { library.cancel(book.id) }.font(.system(size: 15)).foregroundStyle(Ink.soft) }
-            Button("回书桌", action: onClose).font(.system(size: 15)).foregroundStyle(Ink.soft)
+            if busy { Button("取消下载") { library.cancel(book.id) }.font(Fonts.sys(15)).foregroundStyle(Ink.soft) }
+            Button("回书桌", action: onClose).font(Fonts.sys(15)).foregroundStyle(Ink.soft)
         }
         .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -541,17 +565,17 @@ struct OfflineCard: View {
     let retry: () -> Void
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: "wifi.exclamationmark").font(.system(size: 22, weight: .medium)).foregroundStyle(Ink.faint)
+            Image(systemName: "wifi.exclamationmark").font(Fonts.sys(22, weight: .medium)).foregroundStyle(Ink.faint)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 10) {
-                Text(message).font(.system(size: 15)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
-                if let note { Text(note).font(.system(size: 13)).foregroundStyle(Ink.soft) }
+                Text(message).font(Fonts.sys(15)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
+                if let note { Text(note).font(Fonts.sys(13)).foregroundStyle(Ink.soft) }
                 Button(action: retry) {
                     HStack(spacing: 6) {
                         if busy { ProgressView().controlSize(.small) }
                         Text(busy ? "正在重试…" : "重试")
                     }
-                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(Ink.cinnabar)
+                    .font(Fonts.sys(15, weight: .semibold)).foregroundStyle(Ink.cinnabar)
                     .padding(.horizontal, 18).padding(.vertical, 8).background(Ink.cinnabar.opacity(0.1), in: Capsule())
                 }
                 .disabled(busy)

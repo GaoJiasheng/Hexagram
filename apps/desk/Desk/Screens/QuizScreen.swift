@@ -121,11 +121,11 @@ struct QuizScreen: View {
     private var topBar: some View {
         HStack(spacing: 10) {
             Button { dismiss() } label: {
-                Image(systemName: "xmark").font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+                Image(systemName: "xmark").font(Fonts.sys(15, weight: .semibold)).frame(width: 38, height: 38)
                     .foregroundStyle(Ink.text).background(.ultraThinMaterial, in: Circle())
             }
             .accessibilityLabel("关闭自测")
-            Text(barTitle).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+            Text(barTitle).font(Fonts.sys(14, weight: .semibold)).lineLimit(1)
                 .padding(.horizontal, 12).frame(height: 38)
                 .foregroundStyle(Ink.text).background(.ultraThinMaterial, in: Capsule())
                 .accessibilityAddTraits(.isHeader)
@@ -223,7 +223,7 @@ struct QuizScreen: View {
                 }
                 Spacer(minLength: 0)
                 if answered && (right || mine) {
-                    Image(systemName: right ? "checkmark" : "xmark").font(.system(size: 14, weight: .bold)).foregroundStyle(right ? accent : Ink.cinnabar)
+                    Image(systemName: right ? "checkmark" : "xmark").font(Fonts.sys(14, weight: .bold)).foregroundStyle(right ? accent : Ink.cinnabar)
                 }
             }
             .padding(.horizontal, 14).padding(.vertical, 12)
@@ -255,7 +255,7 @@ struct QuizScreen: View {
         let ok = picked == it.answer
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                Image(systemName: ok ? "checkmark.circle.fill" : "xmark.circle.fill").font(.system(size: 17)).foregroundStyle(ok ? theme.accentColor : Ink.cinnabar)
+                Image(systemName: ok ? "checkmark.circle.fill" : "xmark.circle.fill").font(Fonts.sys(17)).foregroundStyle(ok ? theme.accentColor : Ink.cinnabar)
                 Text(verdict(it)).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
             }
             HStack(alignment: .top, spacing: 10) {
@@ -267,8 +267,8 @@ struct QuizScreen: View {
                     } else {
                         Text(it.source).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(6).fixedSize(horizontal: false, vertical: true)
                     }
-                    if let e = it.extra { Text(e).font(.system(size: 13.5)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
-                    Text(it.head).font(.system(size: 12)).foregroundStyle(Ink.faint)
+                    if let e = it.extra { Text(e).font(Fonts.sys(13.5)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
+                    Text(it.head).font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -307,8 +307,8 @@ struct QuizScreen: View {
     private func linkButton(_ s: String, hint: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 3) {
-                Text(s).font(.system(size: 14.5, weight: .semibold))
-                Image(systemName: "chevron.right").font(.system(size: 10.5, weight: .bold))
+                Text(s).font(Fonts.sys(14.5, weight: .semibold))
+                Image(systemName: "chevron.right").font(Fonts.sys(10.5, weight: .bold))
             }
             .foregroundStyle(theme.accentColor)
             .padding(.horizontal, 12)
@@ -382,7 +382,7 @@ struct QuizScreen: View {
             VStack(spacing: 10) {
                 if let goTo {
                     Button { clock.settle(); dismiss(); goTo(it.at) } label: {
-                        Label("去原文", systemImage: "book").font(.system(size: 13.5, weight: .medium))
+                        Label("去原文", systemImage: "book").font(Fonts.sys(13.5, weight: .medium))
                             .padding(.horizontal, 12).padding(.vertical, 8).foregroundStyle(Ink.soft)
                             .background(Ink.line.opacity(0.6), in: Capsule())
                     }
@@ -427,7 +427,7 @@ struct QuizScreen: View {
         let wrong = round.filter { results[$0.id] == false }
         return TopThirdScroll {
             VStack(alignment: .leading, spacing: 16) {
-                Image(systemName: "checkmark.seal").font(.system(size: 36, weight: .light)).foregroundStyle(theme.accentColor).accessibilityHidden(true)
+                Image(systemName: "checkmark.seal").font(Fonts.sys(36, weight: .light)).foregroundStyle(theme.accentColor).accessibilityHidden(true)
                 Text("这一轮 \(round.count) 题").font(Fonts.song(26, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                 if isMingli {
                     // 命理题:只说对了几题、哪几类还生(混着考按题型,单一题型按答案)
@@ -435,7 +435,7 @@ struct QuizScreen: View {
                         .font(Fonts.song(17)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
                 }
                 Text(wrong.isEmpty ? "这一轮没有答错的。记录只存在这台设备上。" : "下面 \(wrong.count) 题还不会\u{FF0C}下一轮先出。记录只存在这台设备上。")
-                    .font(.system(size: 14)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                    .font(Fonts.sys(14)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                 if !wrong.isEmpty {
                     VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array(wrong.enumerated()), id: \.element.id) { i, it in
@@ -452,9 +452,9 @@ struct QuizScreen: View {
                     else { secondary("再来一轮", icon: "arrow.clockwise") { newRound() } }
                     if isMingli, (target.mingli?.count ?? 0) > 1 {
                         Button("换一种题") { withAnimation(.easeInOut(duration: 0.2)) { round = []; index = 0; kinds = nil } }
-                            .font(.system(size: 15, weight: .medium)).foregroundStyle(theme.accentColor).frame(maxWidth: .infinity, minHeight: 44)
+                            .font(Fonts.sys(15, weight: .medium)).foregroundStyle(theme.accentColor).frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    Button(isMingli ? "关闭" : "回书首页") { dismiss() }.font(.system(size: 15, weight: .medium)).foregroundStyle(Ink.soft).padding(.top, 4)
+                    Button(isMingli ? "关闭" : "回书首页") { dismiss() }.font(Fonts.sys(15, weight: .medium)).foregroundStyle(Ink.soft).padding(.top, 4)
                         .frame(maxWidth: .infinity)
                 }
                 .padding(.top, 6)
@@ -472,7 +472,7 @@ struct QuizScreen: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("考一考").font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
-                Text("命理底座 · 题目由规则现算\u{FF0C}只考规则本身\u{FF0C}不涉吉凶").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                Text("命理底座 · 题目由规则现算\u{FF0C}只考规则本身\u{FF0C}不涉吉凶").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
                     .fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 0) {
                     if offered.count > 1 {
@@ -488,7 +488,7 @@ struct QuizScreen: View {
                 .padding(.horizontal, 16).padding(.vertical, 4)
                 .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
                 Text("各家说法不一之处不出题\u{FF1A}十二长生只出阳干\u{FF0C}月令只出两说一致的月\u{FF0C}一对地支兼有两种关系的不问。记录只存在这台设备上。")
-                    .font(.system(size: 12)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true).padding(.top, 4)
+                    .font(Fonts.sys(12)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true).padding(.top, 4)
             }
             .padding(.horizontal, 22).padding(.top, 12).padding(.bottom, 30)
             .frame(maxWidth: 640).frame(maxWidth: .infinity)
@@ -498,21 +498,21 @@ struct QuizScreen: View {
     private func pickerRow(title: String, sub: String, icon: String, count: Int, wrong: Int?, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                Image(systemName: icon).font(.system(size: 14, weight: .medium)).foregroundStyle(theme.accentColor).frame(width: 22)
+                Image(systemName: icon).font(Fonts.sys(14, weight: .medium)).foregroundStyle(theme.accentColor).frame(width: 22)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
                         Spacer(minLength: 6)
-                        Text("共 \(count) 题").font(.system(size: 12.5)).foregroundStyle(Ink.soft)
+                        Text("共 \(count) 题").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
                     }
                     HStack(alignment: .firstTextBaseline) {
-                        Text(sub).font(.system(size: 12.5)).foregroundStyle(Ink.faint).lineLimit(1)
+                        Text(sub).font(Fonts.sys(12.5)).foregroundStyle(Ink.faint).lineLimit(1)
                         Spacer(minLength: 6)
-                        if let wrong, wrong > 0 { Text("还不会 \(wrong)").font(.system(size: 12)).foregroundStyle(Ink.cinnabar) }
+                        if let wrong, wrong > 0 { Text("还不会 \(wrong)").font(Fonts.sys(12)).foregroundStyle(Ink.cinnabar) }
                     }
                 }
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.faint).accessibilityHidden(true)
+                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint).accessibilityHidden(true)
             }
             .padding(.vertical, 12)
             .frame(minHeight: 44)
@@ -531,10 +531,10 @@ struct QuizScreen: View {
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text(wrongTitle(it)).font(Fonts.song(16)).foregroundStyle(Ink.text).lineLimit(2)
-                Text(wrongAnswer(it)).font(.system(size: 13)).foregroundStyle(theme.accentColor).lineLimit(2)
+                Text(wrongAnswer(it)).font(Fonts.sys(13)).foregroundStyle(theme.accentColor).lineLimit(2)
             }
             Spacer(minLength: 0)
-            Text(it.head).font(.system(size: 11.5)).foregroundStyle(Ink.faint).lineLimit(1)
+            Text(it.head).font(Fonts.sys(11.5)).foregroundStyle(Ink.faint).lineLimit(1)
         }
         .padding(.vertical, 11)
         .accessibilityElement(children: .ignore)

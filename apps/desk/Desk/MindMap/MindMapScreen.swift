@@ -193,7 +193,7 @@ struct MindMapView: View {
         VStack(alignment: .leading, spacing: 1) {
             Text(book.title).font(Fonts.song(15, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
                 .fixedSize(horizontal: fixed, vertical: false)
-            Text("思想脑图 · \(model.tree.count)").font(.system(size: 11, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
+            Text("思想脑图 · \(model.tree.count)").font(Fonts.sys(11, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
                 .fixedSize()
         }
         .padding(.horizontal, 12).padding(.vertical, 5)
@@ -209,7 +209,7 @@ struct MindMapView: View {
                     model.outline = o
                 } label: {
                     Image(systemName: o ? "list.bullet.indent" : "point.3.connected.trianglepath.dotted")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(Fonts.sys(14, weight: .semibold))
                         .frame(width: 38, height: 32)
                         .foregroundStyle(model.outline == o ? Color.white : Ink.text)
                         .background(model.outline == o ? accent : .clear, in: Capsule())
@@ -225,9 +225,9 @@ struct MindMapView: View {
 
     private var searchBar: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").font(.system(size: 13, weight: .semibold)).foregroundStyle(Ink.faint)
+            Image(systemName: "magnifyingglass").font(Fonts.sys(13, weight: .semibold)).foregroundStyle(Ink.faint)
             TextField("找节点里的字", text: $model.query)
-                .font(.system(size: 15))
+                .font(Fonts.sys(15))
                 .focused($searchFocus)
                 .submitLabel(.search)
                 .onSubmit { model.jumpMatch(model.matchPos) }
@@ -241,7 +241,7 @@ struct MindMapView: View {
                     .disabled(model.matches.isEmpty).accessibilityLabel("下一处")
             }
         }
-        .font(.system(size: 14, weight: .semibold))
+        .font(Fonts.sys(14, weight: .semibold))
         .foregroundStyle(accent)
         .padding(.horizontal, 14).padding(.vertical, 10)
         .background(.regularMaterial, in: Capsule())
@@ -253,7 +253,7 @@ struct MindMapView: View {
 
     private var controls: some View {
         HStack(spacing: 4) {
-            Text("展开").font(.system(size: 11.5, weight: .semibold)).foregroundStyle(Ink.soft).padding(.leading, 8).padding(.trailing, 2)
+            Text("展开").font(Fonts.sys(11.5, weight: .semibold)).foregroundStyle(Ink.soft).padding(.leading, 8).padding(.trailing, 2)
             ForEach([1, 2, 3, 99], id: \.self) { n in
                 if n < model.tree.maxDepth || n == 99 {
                     Button { model.setLevel(n) } label: {
@@ -268,14 +268,14 @@ struct MindMapView: View {
             Rectangle().fill(Ink.line).frame(width: 1, height: 22).padding(.horizontal, 4)
             if !model.outline {
                 Button { model.fit() } label: {
-                    Image(systemName: "arrow.up.left.and.arrow.down.right").font(.system(size: 14, weight: .semibold)).frame(width: 36, height: 36)
+                    Image(systemName: "arrow.up.left.and.arrow.down.right").font(Fonts.sys(14, weight: .semibold)).frame(width: 36, height: 36)
                 }
                 .foregroundStyle(Ink.text).accessibilityLabel("适应屏幕")
             }
             Button { model.startWalk(from: model.selected ?? 0) } label: {
                 HStack(spacing: 4) {
-                    Image(systemName: "play.fill").font(.system(size: 11, weight: .bold))
-                    Text(model.selected.map { $0 == 0 ? "走读" : "从这里走读" } ?? "走读").font(.system(size: 13.5, weight: .semibold))
+                    Image(systemName: "play.fill").font(Fonts.sys(11, weight: .bold))
+                    Text(model.selected.map { $0 == 0 ? "走读" : "从这里走读" } ?? "走读").font(Fonts.sys(13.5, weight: .semibold))
                 }
                 .padding(.horizontal, 12).frame(height: 36)
                 .foregroundStyle(accent)
@@ -297,7 +297,7 @@ struct MindFloatButton: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Image(systemName: icon).font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+            Image(systemName: icon).font(Fonts.sys(15, weight: .semibold)).frame(width: 38, height: 38)
                 .foregroundStyle(on ? Color.white : Ink.text)
                 .background { if on { Circle().fill(Ink.text.opacity(0.85)) } else { Circle().fill(.ultraThinMaterial) } }
                 .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
@@ -373,11 +373,11 @@ struct MindNodeCard: View {
                     HStack(spacing: 4) {
                         // 面包屑只列祖先(自己就是下面的标题);根节点卡片上写「全书的中心」
                         let path = Array(model.tree.ancestry(n.id).dropLast())
-                        if path.isEmpty { Text("全书的中心").font(.system(size: 12, weight: .semibold)).foregroundStyle(hue).id(n.id) }
+                        if path.isEmpty { Text("全书的中心").font(Fonts.sys(12, weight: .semibold)).foregroundStyle(hue).id(n.id) }
                         ForEach(Array(path.enumerated()), id: \.element) { i, a in
-                            if i > 0 { Image(systemName: "chevron.right").font(.system(size: 8, weight: .bold)).foregroundStyle(Ink.faint) }
+                            if i > 0 { Image(systemName: "chevron.right").font(Fonts.sys(8, weight: .bold)).foregroundStyle(Ink.faint) }
                             Button { model.reveal(a) } label: {
-                                Text(crumb(model.tree[a])).font(.system(size: 12)).foregroundStyle(Ink.soft).lineLimit(1)
+                                Text(crumb(model.tree[a])).font(Fonts.sys(12)).foregroundStyle(Ink.soft).lineLimit(1)
                             }
                             .buttonStyle(.plain).id(a == path.last ? n.id : a)
                         }
@@ -389,7 +389,7 @@ struct MindNodeCard: View {
             }
             Spacer(minLength: 0)
             Button { model.selected = nil; model.endWalk(); model.afterSelect(glide: false) } label: {
-                Image(systemName: "xmark").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.soft)
+                Image(systemName: "xmark").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.soft)
                     .frame(width: 28, height: 28).background(Ink.line.opacity(0.6), in: Circle())
             }
             .accessibilityLabel(model.walking ? "结束走读" : "收起卡片")
@@ -438,7 +438,7 @@ struct MindNodeCard: View {
                 if k.reading { Label("正在读", systemImage: "bookmark.fill").foregroundStyle(Ink.cinnabar) }
                 if let p = k.progress { Text("这一支学过 \(Int((p * 100).rounded()))%").foregroundStyle(Ink.soft) }
             }
-            .font(.system(size: 12.5, weight: .semibold))
+            .font(Fonts.sys(12.5, weight: .semibold))
             .padding(.top, 2)
         }
     }
@@ -451,12 +451,12 @@ struct MindNodeCard: View {
                 Button { onRead(ch) } label: {
                     HStack(spacing: 10) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(n.ch == nil ? "出自" : "读这一\(model.book.unit)").font(.system(size: 11.5, weight: .medium)).opacity(0.85)
+                            Text(n.ch == nil ? "出自" : "读这一\(model.book.unit)").font(Fonts.sys(11.5, weight: .medium)).opacity(0.85)
                             Text(model.book.isCollection ? c.title : "第 \(Numerals.chinese(c.no)) \(model.book.unit) · \(c.title)")
                                 .font(Fonts.song(15.5, bold: true)).lineLimit(1)
                         }
                         Spacer(minLength: 4)
-                        Image(systemName: "arrow.right").font(.system(size: 14, weight: .bold))
+                        Image(systemName: "arrow.right").font(Fonts.sys(14, weight: .bold))
                     }
                     .padding(.horizontal, 16).padding(.vertical, 10)
                     .foregroundStyle(.white)
@@ -482,7 +482,7 @@ struct MindNodeCard: View {
             Button { if let q { model.reveal(q) } } label: { HStack(spacing: 4) { Text("下一项"); Image(systemName: "chevron.right") } }
                 .disabled(q == nil).opacity(q == nil ? 0.35 : 1)
         }
-        .font(.system(size: 14, weight: .semibold))
+        .font(Fonts.sys(14, weight: .semibold))
         .foregroundStyle(accent)
     }
 
@@ -513,7 +513,7 @@ struct MindNodeCard: View {
                     Button { model.endWalk() } label: { Text("走完了").padding(.horizontal, 14).padding(.vertical, 7).background(accent.opacity(0.12), in: Capsule()) }
                 }
             }
-            .font(.system(size: 14, weight: .semibold))
+            .font(Fonts.sys(14, weight: .semibold))
             .foregroundStyle(accent)
         }
     }
@@ -604,13 +604,13 @@ struct MindOutlineRow: View {
                             if model.selected == id, !n.children.isEmpty, id != 0 { model.toggle(id) } else { model.selected = id; model.afterSelect(glide: false) }
                         }
                     Spacer(minLength: 4)
-                    if k.learned { Image(systemName: "checkmark.circle.fill").font(.system(size: 13)).foregroundStyle(hue).accessibilityLabel("学过") }
-                    if k.reading { Image(systemName: "bookmark.fill").font(.system(size: 12)).foregroundStyle(Ink.cinnabar).accessibilityLabel("正在读") }
+                    if k.learned { Image(systemName: "checkmark.circle.fill").font(Fonts.sys(13)).foregroundStyle(hue).accessibilityLabel("学过") }
+                    if k.reading { Image(systemName: "bookmark.fill").font(Fonts.sys(12)).foregroundStyle(Ink.cinnabar).accessibilityLabel("正在读") }
                     if !n.children.isEmpty && n.id != 0 {
                         Button { model.toggle(id) } label: {
                             HStack(spacing: 3) {
                                 if !model.isOpen(id) { Text("\(n.children.count)").font(Fonts.num(11, weight: .semibold)) }
-                                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).rotationEffect(.degrees(model.isOpen(id) ? 90 : 0))
+                                Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).rotationEffect(.degrees(model.isOpen(id) ? 90 : 0))
                             }
                             .foregroundStyle(model.isOpen(id) ? hue : Ink.faint)
                             .frame(minWidth: 34, minHeight: 30, alignment: .trailing)
@@ -630,7 +630,7 @@ struct MindOutlineRow: View {
                     Button { onRead(ch) } label: {
                         Label(model.book.isCollection ? "读《\(c.title)》" : "读第 \(Numerals.chinese(c.no)) \(model.book.unit) · \(c.title)", systemImage: "arrow.right")
                             .labelStyle(TrailingIconLabel())
-                            .font(.system(size: 13.5, weight: .semibold)).foregroundStyle(.white)
+                            .font(Fonts.sys(13.5, weight: .semibold)).foregroundStyle(.white)
                             .padding(.horizontal, 14).padding(.vertical, 8).background(model.book.theme.accentColor, in: Capsule())
                     }
                     .buttonStyle(.plain).padding(.leading, 18).padding(.top, 2)

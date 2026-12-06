@@ -185,34 +185,34 @@ struct BaihuaScreen: View {
                 } else {
                     VStack(spacing: 12) {
                         if !BaihuaStore.shared.offered(book) {
-                            Text("这一\(book.unit)还没有\(book.deepLabel)").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                            Text("这一\(book.unit)还没有\(book.deepLabel)").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
                         } else if chapterHasNone {
                             // 包已在手、这一章就是没有(书包里只有部分章带文章;典籍白话没铺到的章):给空状态,不一直转圈(走查 U-6)
-                            Image(systemName: "doc.text").font(.system(size: 28)).foregroundStyle(Ink.faint).accessibilityHidden(true)
+                            Image(systemName: "doc.text").font(Fonts.sys(28)).foregroundStyle(Ink.faint).accessibilityHidden(true)
                             Text("这一\(book.unit)没有\(book.deepLabel)").font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
-                            Text(target.chapter.numberedLabel(unit: book.unit)).font(.system(size: 14)).foregroundStyle(Ink.soft).multilineTextAlignment(.center)
+                            Text(target.chapter.numberedLabel(unit: book.unit)).font(Fonts.sys(14)).foregroundStyle(Ink.soft).multilineTextAlignment(.center)
                             if bookMode, let n = neighborArticle(after: true) {
                                 Button("下一篇 · \(n.title)") { nav?.go(n.no, nil, nil) }
-                                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(theme.accentColor)
+                                    .font(Fonts.sys(15, weight: .semibold)).foregroundStyle(theme.accentColor)
                                     .lineLimit(1)
                                     .padding(.horizontal, 20).padding(.vertical, 9).background(theme.accentColor.opacity(0.1), in: Capsule())
                                     .padding(.top, 4)
                             }
                             if bookMode, let p = neighborArticle(after: false) {
                                 Button("上一篇 · \(p.title)") { nav?.go(p.no, nil, nil) }
-                                    .font(.system(size: 14)).foregroundStyle(Ink.soft).lineLimit(1)
+                                    .font(Fonts.sys(14)).foregroundStyle(Ink.soft).lineLimit(1)
                             }
                         } else if BaihuaStore.shared.failed.contains(book.id) {
-                            Image(systemName: "wifi.exclamationmark").font(.system(size: 28)).foregroundStyle(Ink.faint).accessibilityHidden(true)
+                            Image(systemName: "wifi.exclamationmark").font(Fonts.sys(28)).foregroundStyle(Ink.faint).accessibilityHidden(true)
                             Text("白话深读没取到").font(Fonts.song(18, bold: true)).foregroundStyle(Ink.text)
-                            Text("检查一下网络，或者稍后再试。原文不受影响。").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                            Text("检查一下网络，或者稍后再试。原文不受影响。").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
                             Button("重试") { Task { await BaihuaStore.shared.retry(book) } }
-                                .font(.system(size: 15, weight: .semibold)).foregroundStyle(theme.accentColor)
+                                .font(Fonts.sys(15, weight: .semibold)).foregroundStyle(theme.accentColor)
                                 .padding(.horizontal, 20).padding(.vertical, 9).background(theme.accentColor.opacity(0.1), in: Capsule())
                                 .padding(.top, 4)
                         } else {
                             ProgressView()
-                            Text("白话深读正在取…").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                            Text("白话深读正在取…").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
                         }
                     }
                     .padding(.horizontal, 32)
@@ -366,10 +366,10 @@ struct BaihuaScreen: View {
             VStack(alignment: .leading, spacing: 14) {
                 if let hero = c.hero { heroHead(hero) }
                 HStack(spacing: 8) {
-                    Text(bookMode ? book.title : book.deepLabel).font(.system(size: 12, weight: .bold)).kerning(bookMode ? 1 : 3).foregroundStyle(theme.accentColor)
+                    Text(bookMode ? book.title : book.deepLabel).font(Fonts.sys(12, weight: .bold)).kerning(bookMode ? 1 : 3).foregroundStyle(theme.accentColor)
                         .lineLimit(1)
                     Rectangle().fill(theme.accentColor.opacity(0.35)).frame(width: 28, height: 1)
-                    Text(headLabel).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
+                    Text(headLabel).font(Fonts.sys(12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
                 }
                 Text(c.title).font(Fonts.song(col >= 600 ? 34 : 27, bold: true)).foregroundStyle(Ink.text).lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
@@ -382,7 +382,7 @@ struct BaihuaScreen: View {
                     if c.figCount > 0 { Label("\(c.figCount) 张图解", systemImage: "square.grid.2x2") }
                     if c.mediaCount > 0 { Label("\(c.mediaCount) 段动画", systemImage: "play.rectangle") }
                 }
-                .font(.system(size: 12.5)).foregroundStyle(Ink.faint)
+                .font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
                 if bookMode && !isOverview && !book.isCollection { mapChip }
                 DisclaimerBanner(lines: book.disclaimers ?? [], compact: true)
                 if let idea = c.idea, !idea.isEmpty { ideaCard(idea) }
@@ -397,7 +397,7 @@ struct BaihuaScreen: View {
     private func heroHead(_ hero: BHHero) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             if let b = hero.badge {
-                Text(b).font(.system(size: 12, weight: .bold)).kerning(2).foregroundStyle(.white)
+                Text(b).font(Fonts.sys(12, weight: .bold)).kerning(2).foregroundStyle(.white)
                     .padding(.horizontal, 12).padding(.vertical, 6)
                     .background(Ink.cinnabar, in: Capsule())
                     .shadow(color: Ink.cinnabar.opacity(0.3), radius: 6, y: 2)
@@ -417,8 +417,8 @@ struct BaihuaScreen: View {
     private func ideaCard(_ idea: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "quote.opening").font(.system(size: 11, weight: .bold)).accessibilityHidden(true)
-                Text("一句话").font(.system(size: 12, weight: .bold)).kerning(2)
+                Image(systemName: "quote.opening").font(Fonts.sys(11, weight: .bold)).accessibilityHidden(true)
+                Text("一句话").font(Fonts.sys(12, weight: .bold)).kerning(2)
             }
             .foregroundStyle(theme.accent2Color)
             Text(idea).font(Fonts.song(16.5)).lineSpacing(7).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
@@ -470,7 +470,7 @@ struct BaihuaScreen: View {
         if face == .hei { return bold ? face.uiBold(size) : face.ui(size) }
         return .systemFont(ofSize: size, weight: bold ? .semibold : .regular)
     }
-    private func prose(_ size: CGFloat) -> Font { proseFace ? face.font(size) : .system(size: size) }
+    private func prose(_ size: CGFloat) -> Font { proseFace ? face.font(size) : Fonts.sys(size, grow: Fonts.fixed) }
 
     @ViewBuilder
     private func block(_ b: BHBlock, _ i: Int, _ c: BHChapter, col: CGFloat, fs: CGFloat) -> some View {
@@ -512,7 +512,7 @@ struct BaihuaScreen: View {
                 .fixedSize(horizontal: false, vertical: true)
             } else if let tr {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Image(systemName: "text.quote").font(.system(size: fs * 0.7)).foregroundStyle(accent.opacity(0.7))
+                    Image(systemName: "text.quote").font(Fonts.sys(fs * 0.7, grow: Fonts.fixed)).foregroundStyle(accent.opacity(0.7))
                     Text(BHAttr.text(tr, accent: accent)).font(prose(fs * 0.9)).lineSpacing(fs * 0.4).foregroundStyle(Ink.soft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -550,7 +550,7 @@ struct BaihuaScreen: View {
                 ForEach(Array(items.enumerated()), id: \.offset) { k, s in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         if ordered {
-                            Text("\(k + 1).").font(Fonts.num(fs * 0.85, weight: .bold)).foregroundStyle(accent).frame(minWidth: 22, alignment: .trailing)
+                            Text("\(k + 1).").font(Fonts.num(fs * 0.85, weight: .bold, grow: Fonts.fixed)).foregroundStyle(accent).frame(minWidth: 22, alignment: .trailing)
                         } else {
                             Circle().fill(accent.opacity(0.7)).frame(width: 6, height: 6).offset(y: -fs * 0.18).frame(width: 14)
                         }
@@ -561,9 +561,9 @@ struct BaihuaScreen: View {
             }
         case .refs(let items):
             VStack(alignment: .leading, spacing: 8) {
-                Text("出处与参照").font(.system(size: 12, weight: .bold)).kerning(2).foregroundStyle(Ink.faint)
+                Text("出处与参照").font(Fonts.sys(12, weight: .bold)).kerning(2).foregroundStyle(Ink.faint)
                 ForEach(Array(items.enumerated()), id: \.offset) { _, s in
-                    Text(BHAttr.text(s, accent: Ink.soft)).font(.system(size: 12.5)).lineSpacing(4).foregroundStyle(Ink.faint)
+                    Text(BHAttr.text(s, accent: Ink.soft)).font(Fonts.sys(12.5)).lineSpacing(4).foregroundStyle(Ink.faint)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -583,11 +583,11 @@ struct BaihuaScreen: View {
             .accessibilityAddTraits(.isHeader)
         case .cite(let x, let by):
             VStack(alignment: .leading, spacing: 10) {
-                Image(systemName: "quote.opening").font(.system(size: fs * 0.8, weight: .bold)).foregroundStyle(accent.opacity(0.45))
+                Image(systemName: "quote.opening").font(Fonts.sys(fs * 0.8, weight: .bold, grow: Fonts.fixed)).foregroundStyle(accent.opacity(0.45))
                 Text(BHAttr.text(x, accent: accent)).font(face.font(fs * 1.06)).lineSpacing(fs * 0.45).foregroundStyle(Ink.text)
                     .fixedSize(horizontal: false, vertical: true)
                 if let by {
-                    Text("— " + by).font(.system(size: fs * 0.78)).foregroundStyle(Ink.soft)
+                    Text("— " + by).font(Fonts.sys(fs * 0.78, grow: Fonts.fixed)).foregroundStyle(Ink.soft)
                         .frame(maxWidth: .infinity, alignment: .trailing).fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -616,8 +616,8 @@ struct BaihuaScreen: View {
             Button { openMap(focus: no) } label: {
                 HStack(spacing: 7) {
                     Circle().fill(MindPalette.hueColor(theme, branches: t.branches, branch: b)).frame(width: 7, height: 7)
-                    Text("脑图 · \(name)").font(.system(size: 12.5, weight: .medium)).lineLimit(1)
-                    Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).opacity(0.55)
+                    Text("脑图 · \(name)").font(Fonts.sys(12.5, weight: .medium)).lineLimit(1)
+                    Image(systemName: "chevron.right").font(Fonts.sys(9, weight: .bold)).opacity(0.55)
                 }
                 .foregroundStyle(Ink.soft)
                 .padding(.horizontal, 11).padding(.vertical, 6)
@@ -642,7 +642,7 @@ struct BaihuaScreen: View {
         }()
         return VStack(alignment: .leading, spacing: 10) {
             if let l = label ?? (name.isEmpty ? nil : name) {
-                Label(l, systemImage: icon).font(.system(size: 12.5, weight: .bold)).foregroundStyle(tint)
+                Label(l, systemImage: icon).font(Fonts.sys(12.5, weight: .bold)).foregroundStyle(tint)
             }
             ForEach(Array(items.enumerated()), id: \.offset) { _, s in
                 Text(BHAttr.text(s, accent: tint)).font(prose(fs * 0.93)).lineSpacing(fs * 0.55)
@@ -721,9 +721,9 @@ struct BaihuaScreen: View {
                 Button { nav?.go(n.no, 0, nil) } label: {
                     HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(book.isCollection || n.kind == "text" ? "下一篇" : "下一\(book.unit) · 第 \(Numerals.chinese(n.no)) \(book.unit)").font(.system(size: 12)).opacity(0.85)
+                            Text(book.isCollection || n.kind == "text" ? "下一篇" : "下一\(book.unit) · 第 \(Numerals.chinese(n.no)) \(book.unit)").font(Fonts.sys(12)).opacity(0.85)
                             Text(n.title).font(Fonts.song(18, bold: true)).multilineTextAlignment(.leading)
-                            if let s = n.meta?.subtitle ?? n.meta?.idea { Text(s).font(.system(size: 13)).opacity(0.85).lineLimit(2).multilineTextAlignment(.leading) }
+                            if let s = n.meta?.subtitle ?? n.meta?.idea { Text(s).font(Fonts.sys(13)).opacity(0.85).lineLimit(2).multilineTextAlignment(.leading) }
                         }
                         Spacer()
                         Image(systemName: "arrow.right")
@@ -743,14 +743,14 @@ struct BaihuaScreen: View {
                     Button { nav?.go(p.no, nil, nil) } label: {
                         Label(book.isCollection ? "上一篇：\(p.title)" : "上一\(book.unit):\(p.title)", systemImage: "arrow.left").lineLimit(1)
                     }
-                    .font(.system(size: 14, weight: .medium)).foregroundStyle(theme.accentColor)
+                    .font(Fonts.sys(14, weight: .medium)).foregroundStyle(theme.accentColor)
                 } else if no == 1, let o = pack.overview {
                     Button { nav?.go(0, nil, nil) } label: { Label("回到总览：\(o.title)", systemImage: "arrow.left").lineLimit(1) }
-                        .font(.system(size: 14, weight: .medium)).foregroundStyle(theme.accentColor)
+                        .font(Fonts.sys(14, weight: .medium)).foregroundStyle(theme.accentColor)
                 }
                 Spacer()
                 Button { sheet = .bookTOC } label: { Label("目录", systemImage: "list.bullet") }
-                    .font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.soft)
+                    .font(Fonts.sys(14, weight: .medium)).foregroundStyle(Ink.soft)
             }
         }
         .padding(.top, 48).padding(.bottom, 80)
@@ -767,15 +767,15 @@ struct BaihuaScreen: View {
                 Spacer()
             }
             Text(MindMapStore.tree(book) == nil ? "全书的来龙去脉有了，接下来一章一章读。" : "全书的来龙去脉有了。可以先在脑图上把骨架走一遍，再一章一章读。")
-                .font(.system(size: 14)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                .font(Fonts.sys(14)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
             if let first = pack.chapters.first {
                 Button { nav?.go(first.no, BaihuaPos.get(book.id, first.no) ?? 0, nil) } label: {
                     HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("从第一\(book.unit)读起").font(.system(size: 12)).opacity(0.85)
+                            Text("从第一\(book.unit)读起").font(Fonts.sys(12)).opacity(0.85)
                             Text(first.title).font(Fonts.song(18, bold: true)).multilineTextAlignment(.leading)
                             if let s = first.meta?.summary ?? first.meta?.subtitle ?? first.meta?.idea {
-                                Text(s).font(.system(size: 13)).opacity(0.85).lineLimit(2).multilineTextAlignment(.leading)
+                                Text(s).font(Fonts.sys(13)).opacity(0.85).lineLimit(2).multilineTextAlignment(.leading)
                             }
                         }
                         Spacer()
@@ -792,7 +792,7 @@ struct BaihuaScreen: View {
             HStack {
                 Spacer()
                 Button { sheet = .bookTOC } label: { Label("目录", systemImage: "list.bullet") }
-                    .font(.system(size: 14, weight: .medium)).foregroundStyle(Ink.soft)
+                    .font(Fonts.sys(14, weight: .medium)).foregroundStyle(Ink.soft)
             }
         }
         .padding(.top, 48).padding(.bottom, 80)
@@ -804,13 +804,13 @@ struct BaihuaScreen: View {
     private func endAction(_ title: String, sub: String, icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                Image(systemName: icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(theme.accentColor).frame(width: 24)
+                Image(systemName: icon).font(Fonts.sys(16, weight: .semibold)).foregroundStyle(theme.accentColor).frame(width: 24)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.system(size: 15.5, weight: .semibold)).foregroundStyle(Ink.text)
-                    Text(sub).font(.system(size: 12.5)).foregroundStyle(Ink.faint).lineLimit(1)
+                    Text(title).font(Fonts.sys(15.5, weight: .semibold)).foregroundStyle(Ink.text)
+                    Text(sub).font(Fonts.sys(12.5)).foregroundStyle(Ink.faint).lineLimit(1)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.faint)
+                Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold)).foregroundStyle(Ink.faint)
             }
             .padding(.horizontal, 16).padding(.vertical, 13)
             .background(theme.accentColor.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
@@ -837,9 +837,9 @@ struct BaihuaScreen: View {
                     Button { go(n.key) } label: {
                         HStack(spacing: 12) {
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("下一篇 · \(i + 2) / \(subs.count)").font(.system(size: 12)).opacity(0.85)
+                                Text("下一篇 · \(i + 2) / \(subs.count)").font(Fonts.sys(12)).opacity(0.85)
                                 Text(n.name).font(Fonts.song(18, bold: true)).multilineTextAlignment(.leading)
-                                if let s = n.essay.subtitle, !s.isEmpty { Text(s).font(.system(size: 13)).opacity(0.85).lineLimit(2).multilineTextAlignment(.leading) }
+                                if let s = n.essay.subtitle, !s.isEmpty { Text(s).font(Fonts.sys(13)).opacity(0.85).lineLimit(2).multilineTextAlignment(.leading) }
                             }
                             Spacer()
                             Image(systemName: "arrow.right")
@@ -852,12 +852,12 @@ struct BaihuaScreen: View {
                 }
                 if let p = subs[safe: i - 1] {
                     Button { go(p.key) } label: { Label("上一篇：\(p.name)", systemImage: "arrow.left").lineLimit(1) }
-                        .font(.system(size: 14, weight: .medium)).foregroundStyle(theme.accentColor)
+                        .font(Fonts.sys(14, weight: .medium)).foregroundStyle(theme.accentColor)
                 }
             }
             Button { dismiss() } label: {
                 Label("回到原文", systemImage: "arrow.uturn.backward")
-                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(theme.accentColor)
+                    .font(Fonts.sys(15, weight: .semibold)).foregroundStyle(theme.accentColor)
                     .padding(.horizontal, 18).padding(.vertical, 11)
                     .background(theme.accentColor.opacity(0.1), in: Capsule())
             }
@@ -874,7 +874,7 @@ struct BaihuaScreen: View {
             Spacer()
             if bookMode { float("highlighter", label: "划线与批注") { sheet = .marks } }
             ReadingSettingsButton(paging: false, onChange: { touch() }) {
-                Image(systemName: "textformat.size").font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+                Image(systemName: "textformat.size").font(Fonts.sys(15, weight: .semibold)).frame(width: 38, height: 38)
                     .foregroundStyle(Ink.text)
                     .background(.ultraThinMaterial, in: Circle())
                     .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
@@ -891,7 +891,7 @@ struct BaihuaScreen: View {
 
     private func float(_ icon: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: icon).font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+            Image(systemName: icon).font(Fonts.sys(15, weight: .semibold)).frame(width: 38, height: 38)
                 .foregroundStyle(Ink.text)
                 .background(.ultraThinMaterial, in: Circle())
                 .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
@@ -919,12 +919,12 @@ struct BaihuaScreen: View {
     private func sideTOCView(_ c: BHChapter, _ proxy: ScrollViewProxy, _ a: UnitPoint, width: CGFloat) -> some View {
         let cur = currentSection(c)
         return VStack(alignment: .leading, spacing: 4) {
-            Text("本篇").font(.system(size: 11, weight: .bold)).kerning(2).foregroundStyle(Ink.faint).padding(.bottom, 6)
+            Text("本篇").font(Fonts.sys(11, weight: .bold)).kerning(2).foregroundStyle(Ink.faint).padding(.bottom, 6)
             ForEach(c.sections, id: \.index) { s in
                 Button { withAnimation(.easeInOut(duration: 0.35)) { top = s.index } } label: {
                     HStack(alignment: .top, spacing: 8) {
                         Capsule().fill(s.index == cur ? theme.accentColor : Ink.line).frame(width: 2.5, height: 16).padding(.top, 1)
-                        Text(s.title).font(.system(size: 13, weight: s.index == cur ? .semibold : .regular))
+                        Text(s.title).font(Fonts.sys(13, weight: s.index == cur ? .semibold : .regular))
                             .foregroundStyle(s.index == cur ? theme.accentColor : Ink.soft)
                             .lineLimit(2).multilineTextAlignment(.leading)
                     }
@@ -1024,8 +1024,8 @@ struct DeepReadCard: View {
             let shown = Array(subs.prefix(5))
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 6) {
-                    Image(systemName: "book.pages").font(.system(size: 11, weight: .bold))
-                    Text("往深里读 · 本\(book.unit) \(subs.count) 篇\(book.deepLabel)").font(.system(size: 12, weight: .bold)).kerning(1.5)
+                    Image(systemName: "book.pages").font(Fonts.sys(11, weight: .bold))
+                    Text("往深里读 · 本\(book.unit) \(subs.count) 篇\(book.deepLabel)").font(Fonts.sys(12, weight: .bold)).kerning(1.5)
                 }
                 .foregroundStyle(theme.accentColor)
                 .padding(.bottom, 8)
@@ -1037,8 +1037,8 @@ struct DeepReadCard: View {
                 if subs.count > shown.count {
                     Button(action: showAll) {
                         HStack(spacing: 4) {
-                            Text("全部 \(subs.count) 篇").font(.system(size: 14, weight: .semibold))
-                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold))
+                            Text("全部 \(subs.count) 篇").font(Fonts.sys(14, weight: .semibold))
+                            Image(systemName: "chevron.right").font(Fonts.sys(12, weight: .bold))
                         }
                         .foregroundStyle(theme.accentColor)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1061,20 +1061,20 @@ struct DeepReadCard: View {
                 HStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(spacing: 6) {
-                            Image(systemName: "book.pages").font(.system(size: 11, weight: .bold))
-                            Text("往深里读 · \(book.deepLabel)").font(.system(size: 12, weight: .bold)).kerning(1.5)
+                            Image(systemName: "book.pages").font(Fonts.sys(11, weight: .bold))
+                            Text("往深里读 · \(book.deepLabel)").font(Fonts.sys(12, weight: .bold)).kerning(1.5)
                         }
                         .foregroundStyle(theme.accentColor)
                         Text(c.title).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text).multilineTextAlignment(.leading)
                         if let s = c.subtitle, !s.isEmpty {
-                            Text(s).font(.system(size: 14)).lineSpacing(4).foregroundStyle(Ink.soft).multilineTextAlignment(.leading).lineLimit(3)
+                            Text(s).font(Fonts.sys(14)).lineSpacing(4).foregroundStyle(Ink.soft).multilineTextAlignment(.leading).lineLimit(3)
                         }
                         HStack(spacing: 12) {
-                            Text("约 \(max(1, c.charCount / 450)) 分钟" + (c.figCount > 0 ? " · \(c.figCount) 张图解" : "")).font(.system(size: 12)).foregroundStyle(Ink.faint)
+                            Text("约 \(max(1, c.charCount / 450)) 分钟" + (c.figCount > 0 ? " · \(c.figCount) 张图解" : "")).font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                             Spacer()
                             HStack(spacing: 4) {
-                                Text("读下去").font(.system(size: 14, weight: .semibold))
-                                Image(systemName: "arrow.right").font(.system(size: 12, weight: .bold))
+                                Text("读下去").font(Fonts.sys(14, weight: .semibold))
+                                Image(systemName: "arrow.right").font(Fonts.sys(12, weight: .bold))
                             }
                             .foregroundStyle(.white)
                             .padding(.horizontal, 14).padding(.vertical, 8)
@@ -1121,13 +1121,13 @@ struct SubEssayRow: View {
                 Text(sub.name).font(Fonts.song(compact ? 16 : 17, bold: true)).foregroundStyle(current ? book.theme.accentColor : Ink.text)
                     .multilineTextAlignment(.leading).lineLimit(2)
                 if let s = sub.essay.subtitle, !s.isEmpty {
-                    Text(s).font(.system(size: 13)).foregroundStyle(Ink.soft).lineLimit(compact ? 1 : 2).multilineTextAlignment(.leading)
+                    Text(s).font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(compact ? 1 : 2).multilineTextAlignment(.leading)
                 }
             }
             Spacer(minLength: 6)
             if marks > 0 {
                 HStack(spacing: 2) {
-                    Image(systemName: "highlighter").font(.system(size: 10, weight: .medium))
+                    Image(systemName: "highlighter").font(Fonts.sys(10, weight: .medium))
                     Text("\(marks)").font(Fonts.num(11, weight: .semibold))
                 }
                 .foregroundStyle(HLColor.markColor(0)).padding(.top, 3)
@@ -1163,7 +1163,7 @@ struct SubEssaySheet: View {
                             Button { pick(nil) } label: {
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(whole.title).font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                                    Text("本\(book.unit)总说 · 约 \(max(1, whole.charCount / 450)) 分钟").font(.system(size: 12)).foregroundStyle(Ink.faint)
+                                    Text("本\(book.unit)总说 · 约 \(max(1, whole.charCount / 450)) 分钟").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                                 }
                             }
                             .buttonStyle(.plain)
@@ -1177,7 +1177,7 @@ struct SubEssaySheet: View {
                                 .id(s.key)
                         }
                     } header: {
-                        Text("\(subs.count) 篇").font(.system(size: 12, weight: .semibold)).foregroundStyle(Ink.soft).textCase(nil)
+                        Text("\(subs.count) 篇").font(Fonts.sys(12, weight: .semibold)).foregroundStyle(Ink.soft).textCase(nil)
                     }
                 }
                 .listStyle(.insetGrouped)

@@ -33,33 +33,47 @@ struct HighlightPanel: View {
     private func shut() { if let close { close() } else { dismiss() } }
     private var store: HighlightStore { .shared }
 
+    private func colors(_ h: Highlight) -> some View {
+        HLColorRow(selected: h.color) { store.setColor(id, $0) }
+    }
+    @ViewBuilder private func actions(_ h: Highlight) -> some View {
+        Button { editNote() } label: {
+            Label(h.hasNote ? "改批注" : "写批注", systemImage: "square.and.pencil").lineLimit(1)
+                // 系统字号大时按钮字走 Fonts 的封顶、整句不截(默认档沿用按钮自己的字体,一点不动)
+                .font(TextScale.shared.isLarge ? Fonts.sys(17) : nil)
+                .fixedSize(horizontal: TextScale.shared.isLarge, vertical: false)
+        }
+        .buttonStyle(.bordered)
+        Button(role: .destructive) { store.deleteUndoably(id); shut() } label: {
+            Image(systemName: "trash")
+        }
+        .buttonStyle(.bordered)
+        .accessibilityLabel("删除划线")
+    }
+
     var body: some View {
         if let h = store.get(id) {
             VStack(alignment: .leading, spacing: 16) {
                 Text(h.text)
-                    .font(h.layer == "o" ? Fonts.song(19) : .system(size: 16))
+                    .font(h.layer == "o" ? Fonts.song(19) : Fonts.sys(16))
                     .foregroundStyle(Ink.text).lineLimit(3)
                     .padding(.horizontal, 10).padding(.vertical, 6)
                     .background(HLColor.fillColor(h.color), in: RoundedRectangle(cornerRadius: 6))
                 if h.hasNote, let n = h.note {
                     HStack(alignment: .top, spacing: 10) {
                         RoundedRectangle(cornerRadius: 2).fill(HLColor.markColor(h.color)).frame(width: 3)
-                        Text(n).font(.system(size: 15)).lineSpacing(5).foregroundStyle(Ink.soft).lineLimit(4)
+                        Text(n).font(Fonts.sys(15)).lineSpacing(5).foregroundStyle(Ink.soft).lineLimit(4)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                 }
-                HStack {
-                    HLColorRow(selected: h.color) { store.setColor(id, $0) }
-                    Spacer()
-                    Button { editNote() } label: {
-                        Label(h.hasNote ? "改批注" : "写批注", systemImage: "square.and.pencil")
+                if TextScale.shared.isLarge {
+                    // 系统字号大时一行放不下(「改批注」被挤成两行):放不下就色点一行、按钮一行
+                    ViewThatFits(in: .horizontal) {
+                        HStack { colors(h); Spacer(); actions(h) }
+                        VStack(alignment: .leading, spacing: 12) { colors(h); HStack { Spacer(); actions(h) } }
                     }
-                    .buttonStyle(.bordered)
-                    Button(role: .destructive) { store.deleteUndoably(id); shut() } label: {
-                        Image(systemName: "trash")
-                    }
-                    .buttonStyle(.bordered)
-                    .accessibilityLabel("删除划线")
+                } else {
+                    HStack { colors(h); Spacer(); actions(h) }
                 }
             }
             .frame(maxWidth: 640, alignment: .leading)
@@ -84,14 +98,14 @@ struct HighlightUndoBar: ViewModifier {
         content.overlay(alignment: .bottom) {
             if enabled, let h = store.lastDeleted {
                 HStack(spacing: 14) {
-                    Image(systemName: "trash").font(.system(size: 14)).foregroundStyle(Ink.soft).accessibilityHidden(true)
-                    Text(h.hasNote ? "已删除划线和批注" : "已删除划线").font(.system(size: 15)).foregroundStyle(Ink.text)
+                    Image(systemName: "trash").font(Fonts.sys(14)).foregroundStyle(Ink.soft).accessibilityHidden(true)
+                    Text(h.hasNote ? "已删除划线和批注" : "已删除划线").font(Fonts.sys(15)).foregroundStyle(Ink.text)
                     Spacer(minLength: 8)
                     Button {
                         UIImpactFeedbackGenerator(style: .light).impactOccurred()
                         store.undoDelete()
                     } label: {
-                        Text("撤销").font(.system(size: 15, weight: .semibold)).foregroundStyle(Ink.cinnabar)
+                        Text("撤销").font(Fonts.sys(15, weight: .semibold)).foregroundStyle(Ink.cinnabar)
                             .padding(.horizontal, 6).frame(minHeight: 44)
                     }
                     .buttonStyle(.plain)
@@ -147,20 +161,20 @@ struct NoteEditor: View {
             VStack(alignment: .leading, spacing: 14) {
                 if let h = HighlightStore.shared.get(id) {
                     Text(h.text)
-                        .font(h.layer == "o" ? Fonts.song(17) : .system(size: 15))
+                        .font(h.layer == "o" ? Fonts.song(17) : Fonts.sys(15))
                         .foregroundStyle(Ink.soft).lineLimit(2)
                         .padding(.leading, 10)
                         .overlay(alignment: .leading) { RoundedRectangle(cornerRadius: 2).fill(HLColor.markColor(h.color)).frame(width: 3) }
                 }
                 TextEditor(text: $text)
-                    .font(.system(size: 17))
+                    .font(Fonts.sys(17))
                     .focused($focused)
                     .scrollContentBackground(.hidden)
                     .padding(10)
                     .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
                     .overlay(alignment: .topLeading) {
                         if text.isEmpty {
-                            Text("写下这里的想法…").font(.system(size: 17)).foregroundStyle(Ink.faint).padding(.horizontal, 15).padding(.vertical, 18).allowsHitTesting(false)
+                            Text("写下这里的想法…").font(Fonts.sys(17)).foregroundStyle(Ink.faint).padding(.horizontal, 15).padding(.vertical, 18).allowsHitTesting(false)
                         }
                     }
             }
@@ -225,10 +239,10 @@ struct HighlightsSheet: View {
                 }
                 if all.isEmpty {
                     Section {
-                        Text("在正文里长按选字，选「划线」或「批注」。").font(.system(size: 15)).foregroundStyle(Ink.soft)
+                        Text("在正文里长按选字，选「划线」或「批注」。").font(Fonts.sys(15)).foregroundStyle(Ink.soft)
                     }
                 } else if shown.isEmpty {
-                    Section { Text("没有符合条件的记录").font(.system(size: 15)).foregroundStyle(Ink.soft) }
+                    Section { Text("没有符合条件的记录").font(Fonts.sys(15)).foregroundStyle(Ink.soft) }
                 }
                 ForEach(groups, id: \.key) { key, rows in
                     let no = key / 2
@@ -270,13 +284,13 @@ struct HighlightsSheet: View {
             RoundedRectangle(cornerRadius: 2).fill(HLColor.markColor(h.color)).frame(width: 4)
             VStack(alignment: .leading, spacing: 7) {
                 Text(h.text)
-                    .font(h.layer == "o" ? Fonts.song(17) : .system(size: 15))
+                    .font(h.layer == "o" ? Fonts.song(17) : Fonts.sys(15))
                     .foregroundStyle(Ink.text)
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(HLColor.fillColor(h.color), in: RoundedRectangle(cornerRadius: 4))
                     .multilineTextAlignment(.leading)
                 if h.hasNote, let n = h.note {
-                    Text(n).font(.system(size: 15)).lineSpacing(4).foregroundStyle(Ink.soft).multilineTextAlignment(.leading)
+                    Text(n).font(Fonts.sys(15)).lineSpacing(4).foregroundStyle(Ink.soft).multilineTextAlignment(.leading)
                 }
                 HStack(spacing: 8) {
                     Text(h.layer == "o" ? "原文" : h.layer == "t" ? "译文" : "白话")
@@ -289,7 +303,7 @@ struct HighlightsSheet: View {
                     Text(Self.date.string(from: h.at))
                     if stale { Text(h.isBaihua ? "白话已改" : "原文已改").foregroundStyle(Ink.cinnabar) }
                 }
-                .font(.system(size: 12)).foregroundStyle(Ink.faint)
+                .font(Fonts.sys(12)).foregroundStyle(Ink.faint)
             }
             Spacer(minLength: 0)
         }

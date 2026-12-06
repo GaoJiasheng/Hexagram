@@ -69,7 +69,7 @@ struct XrefPeekBar: View {
                 let local = !foreign || CrossBook.isLocal(other.book ?? "")
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 8) {
-                        Text(XrefRef.kindLabel(x.kind, reverse: x.reverse)).font(.system(size: 12, weight: .semibold)).kerning(1.5)
+                        Text(XrefRef.kindLabel(x.kind, reverse: x.reverse)).font(Fonts.sys(12, weight: .semibold)).kerning(1.5)
                             .foregroundStyle(accent)
                         Text(foreign ? CrossBook.shortPlace(other) : StudyPlace.name(book, pack, ch: other.ch))
                             .font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
@@ -82,15 +82,15 @@ struct XrefPeekBar: View {
                                 .disabled(p.index == refs.count - 1).accessibilityLabel("下一条")
                         }
                         Button { close() } label: {
-                            Image(systemName: "xmark").font(.system(size: 12, weight: .bold)).foregroundStyle(Ink.soft)
+                            Image(systemName: "xmark").font(Fonts.sys(12, weight: .bold)).foregroundStyle(Ink.soft)
                                 .frame(width: 30, height: 30).background(Ink.line.opacity(0.6), in: Circle())
                         }
                         .accessibilityLabel("收起")
                     }
-                    .font(.system(size: 13, weight: .semibold)).tint(accent)
+                    .font(Fonts.sys(13, weight: .semibold)).tint(accent)
                     if foreign && local && CrossBook.line(other) != CrossBook.shortPlace(other) {
                         // 跨书:原文上面一行小字写书名与章题(诗经取落点往前最近的诗题)
-                        Text(CrossBook.line(other)).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
+                        Text(CrossBook.line(other)).font(Fonts.sys(12, weight: .medium)).foregroundStyle(Ink.soft).lineLimit(1)
                             .padding(.bottom, -4)
                     }
                     if local {
@@ -98,19 +98,19 @@ struct XrefPeekBar: View {
                             .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text).lineLimit(3)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } else {
-                        Text("这本书还不在书桌上\u{FF0C}添上就能看到原文。").font(.system(size: 14)).foregroundStyle(Ink.soft)
+                        Text("这本书还不在书桌上\u{FF0C}添上就能看到原文。").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     HStack(alignment: .bottom, spacing: 12) {
                         if let n = x.note, !n.isEmpty {
-                            Text(n).font(.system(size: 13)).foregroundStyle(Ink.soft).lineLimit(2)
+                            Text(n).font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(2)
                         }
                         Spacer(minLength: 0)
                         if local {
                             Button { go(other) } label: {
                                 HStack(spacing: 4) {
-                                    Text("去那里").font(.system(size: 14, weight: .semibold))
-                                    Image(systemName: "arrow.right").font(.system(size: 12, weight: .bold))
+                                    Text("去那里").font(Fonts.sys(14, weight: .semibold))
+                                    Image(systemName: "arrow.right").font(Fonts.sys(12, weight: .bold))
                                 }
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 14).padding(.vertical, 8)
@@ -149,8 +149,8 @@ struct XrefPeekBar: View {
         let failed = library.failed.contains(b.id)
         Button { Task { await library.add(b) } } label: {
             HStack(spacing: 6) {
-                if busy { ProgressView().controlSize(.small).tint(.white) } else { Image(systemName: "plus").font(.system(size: 12, weight: .bold)) }
-                Text(busy ? "正在添" : failed ? "没下下来 · 重试" : "添到书桌").font(.system(size: 14, weight: .semibold))
+                if busy { ProgressView().controlSize(.small).tint(.white) } else { Image(systemName: "plus").font(Fonts.sys(12, weight: .bold)) }
+                Text(busy ? "正在添" : failed ? "没下下来 · 重试" : "添到书桌").font(Fonts.sys(14, weight: .semibold))
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 14).padding(.vertical, 8)

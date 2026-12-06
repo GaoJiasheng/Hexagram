@@ -21,11 +21,11 @@ struct PathSheet: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("读法").font(.system(size: 13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
+                    Text("读法").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                     Text("同一本书的另一条读法").font(Fonts.song(26, bold: true)).foregroundStyle(Ink.text)
                         .accessibilityAddTraits(.isHeader)
                     Text("选了以后，阅读页只排这条路径上的章与段；别的段收成一行，可以点开。进度仍记在原处。")
-                        .font(.system(size: 14)).lineSpacing(4).foregroundStyle(Ink.soft)
+                        .font(Fonts.sys(14)).lineSpacing(4).foregroundStyle(Ink.soft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.bottom, 14)
@@ -45,7 +45,7 @@ struct PathSheet: View {
                         }
                         if shown.count < ranking.count {
                             Button { withAnimation(.easeOut(duration: 0.2)) { showAllSpeakers = true } } label: {
-                                Text("还有 \(ranking.count - shown.count) 人").font(.system(size: 14, weight: .medium)).foregroundStyle(accent)
+                                Text("还有 \(ranking.count - shown.count) 人").font(Fonts.sys(14, weight: .medium)).foregroundStyle(accent)
                                     .padding(.horizontal, 14).padding(.vertical, 8)
                                     .overlay(Capsule().stroke(accent.opacity(0.35), lineWidth: 1))
                             }
@@ -66,7 +66,7 @@ struct PathSheet: View {
 
     private func sectionHead(_ t: String) -> some View {
         HStack(spacing: 8) {
-            Text(t).font(.system(size: 12.5, weight: .semibold)).kerning(1).foregroundStyle(accent)
+            Text(t).font(Fonts.sys(12.5, weight: .semibold)).kerning(1).foregroundStyle(accent)
             Rectangle().fill(Ink.line).frame(height: 0.5)
         }
         .padding(.top, 20).padding(.bottom, 2)
@@ -88,12 +88,12 @@ struct PathSheet: View {
     private func row(title: String, note: String?, count: String, on: Bool, key: String?, enabled: Bool = true, detail: String? = nil) -> some View {
         Button { pick(key); dismiss() } label: {
             HStack(alignment: .center, spacing: 12) {
-                Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(accent)
+                Image(systemName: "checkmark").font(Fonts.sys(14, weight: .bold)).foregroundStyle(accent)
                     .opacity(on ? 1 : 0).frame(width: 18)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title).font(Fonts.song(17, bold: on)).foregroundStyle(Ink.text)
                     if let note, !note.isEmpty {
-                        Text(note).font(.system(size: 13)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                        Text(note).font(Fonts.sys(13)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                     }
                     if let detail {
                         Text(detail).font(Fonts.song(13)).foregroundStyle(Ink.faint).lineSpacing(2).lineLimit(on ? nil : 2)
