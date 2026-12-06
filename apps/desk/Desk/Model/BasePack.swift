@@ -237,6 +237,21 @@ struct BasePack: Decodable {
     /// 底座卡分层(书首页「底座」)。
     var basicLayers: [[String]] { layers(concepts.filter { $0.value.isBasic }.map(\.key)) }
 
+    /// 底座按书过滤的组:组里的书体裁各异(诗词曲:小令 / 套数 / 宫调只属元曲),底座卡只在它落点所在的书上出。
+    /// 别的组的底座是全组共通的基础,一律全出。
+    static let basicByBook: Set<String> = ["shici"]
+    /// 一张卡的落点落在哪几本书(判法、例、书证、各家、来历)。
+    func books(of id: String) -> Set<String> {
+        guard let c = concepts[id] else { return [] }
+        let locs = c.rules.map(\.at) + c.cites.map(\.at) + [c.eg?.at, c.origin?.at].compactMap { $0 } + c.schools.compactMap(\.at)
+        return Set(locs.compactMap(\.book))
+    }
+    /// 这本书首页「底座」出的卡分层;按书过滤的组只留落点在这本书的卡(没有就是空,书首页不出「底座」那一块)。
+    func basicLayers(for book: String) -> [[String]] {
+        guard Self.basicByBook.contains(group) else { return basicLayers }
+        return layers(concepts.filter { $0.value.isBasic && books(of: $0.key).contains(book) }.map(\.key))
+    }
+
     /// 卡底常驻的一句(按组);别的组不出。
     var footnote: String? { Self.footnote(group) }
     static func footnote(_ group: String) -> String? {

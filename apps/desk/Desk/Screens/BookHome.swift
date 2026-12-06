@@ -374,7 +374,7 @@ struct BookHomeScreen: View {
             if !base.concepts.isEmpty {
                 // 命理组的书(读法包 base == mingli、组包在本机):底座下「考一考 ›」进引擎出题的自测(规格 §6.3 第 6 条)
                 let mingli = base.group == MingliQuiz.group && StudyStore.pack(book.id)?.base == MingliQuiz.group
-                BaseShelfSection(base: base, accent: accent, open: { studyRoute = $0 },
+                BaseShelfSection(base: base, book: book.id, accent: accent, open: { studyRoute = $0 },
                                  quiz: mingli ? pack.map { p in { quiz = QuizTarget(book: book, pack: p, quiz: 0, mingli: MingliQuiz.Kind.allCases) } } : nil,
                                  allusionCount: allusions)
             } else if allusions > 0 {

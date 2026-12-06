@@ -581,16 +581,22 @@ struct BaseShelfSection: View {
     /// 带读看过的步(「入门十课 ›」那一行的进度)
     @AppStorage private var courseRaw: String
 
-    init(base: BasePack, accent: Color, open: @escaping (StudyRoute) -> Void, quiz: (() -> Void)? = nil, allusionCount: Int = 0) {
-        self.base = base; self.accent = accent; self.open = open; self.quiz = quiz; self.allusionCount = allusionCount
+    /// 正看的书(底座按书过滤的组用它,见 BasePack.basicByBook);nil 出全组底座。
+    var book: String? = nil
+
+    init(base: BasePack, book: String? = nil, accent: Color, open: @escaping (StudyRoute) -> Void, quiz: (() -> Void)? = nil, allusionCount: Int = 0) {
+        self.base = base; self.book = book; self.accent = accent; self.open = open; self.quiz = quiz; self.allusionCount = allusionCount
         _seenRaw = AppStorage(wrappedValue: "", ConceptSeen.key(base.group))
         _courseRaw = AppStorage(wrappedValue: "", CourseProgress.key(base.group))
     }
 
     var body: some View {
-        let layers = base.basicLayers
+        let layers = book.map { base.basicLayers(for: $0) } ?? base.basicLayers
+        let shown = layers.flatMap { $0 }
         let seen = ConceptSeen.parse(seenRaw)
         VStack(alignment: .leading, spacing: 14) {
+            // 这本书没有适用的底座卡(按书过滤的组):不出「底座」题头与分层,只留下面几行入口
+            if !shown.isEmpty {
             HStack(spacing: 12) {
                 Image(systemName: "square.stack.3d.down.right").font(Fonts.sys(16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                 VStack(alignment: .leading, spacing: 3) {
@@ -598,12 +604,10 @@ struct BaseShelfSection: View {
                     Text("读这几本书先要懂的基础\u{FF0C}从上往下一层靠一层").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
                 }
                 Spacer(minLength: 0)
-                let n = base.concepts.values.filter(\.isBasic).count
-                Text("看过 \(base.concepts.filter { $0.value.isBasic && seen.contains($0.key) }.count) / \(n)").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
+                Text("看过 \(shown.filter { seen.contains($0) }.count) / \(shown.count)").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
-            if !layers.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(Array(layers.enumerated()), id: \.offset) { i, ids in
                         if i > 0 {
@@ -619,8 +623,8 @@ struct BaseShelfSection: View {
                         .accessibilityLabel("第 \(i + 1) 层")
                     }
                 }
-            }
             Rectangle().fill(Ink.line).frame(height: 0.5)
+            }
             row("全部概念", sub: "\(base.concepts.count) 张\u{FF0C}按名字与别称筛", icon: "list.bullet.rectangle") { open(.concepts) }
             if !base.history.isEmpty {
                 row("这门学问的来路", sub: "\(base.history.count) 节", icon: "point.topleft.down.to.point.bottomright.curvepath") { open(.history) }

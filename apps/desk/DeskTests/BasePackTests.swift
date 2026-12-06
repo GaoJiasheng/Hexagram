@@ -88,6 +88,23 @@ final class BasePackTests: XCTestCase {
         XCTAssertFalse(p.basicLayers.flatMap { $0 }.contains("shangguan"))
     }
 
+    /// 底座按书过滤(诗词曲组):只出落点在这本书的底座卡;别的组全出。
+    func testBasicLayersByBook() throws {
+        let json = """
+        {"group":"shici","books":["tangshi300","songci300","yuanqu"],
+         "concepts":{
+          "xiaoxu":{"name":"小序","tier":"basic","rules":[{"note":"","at":{"book":"songci300","ch":66,"seg":0}}]},
+          "xiaoling":{"name":"小令","tier":"basic","cites":[{"note":"","at":{"book":"yuanqu","ch":4,"seg":0}}]},
+          "changting":{"name":"长亭","tier":"concept","cites":[{"note":"","at":{"book":"tangshi300","ch":1,"seg":0}}]}}}
+        """
+        let p = try decode(json)
+        XCTAssertEqual(p.basicLayers(for: "songci300").flatMap { $0 }, ["xiaoxu"])
+        XCTAssertEqual(p.basicLayers(for: "yuanqu").flatMap { $0 }, ["xiaoling"])
+        XCTAssertTrue(p.basicLayers(for: "tangshi300").isEmpty, "没有适用的底座卡就不出")
+        let m = try decode(json.replacingOccurrences(of: "\"shici\"", with: "\"mingli\""))
+        XCTAssertEqual(Set(m.basicLayers(for: "tangshi300").flatMap { $0 }), ["xiaoxu", "xiaoling"], "别的组不按书过滤")
+    }
+
     func testUsers() {
         let p = graph()
         XCTAssertEqual(p.users(of: "shishen"), ["shangguan"])
