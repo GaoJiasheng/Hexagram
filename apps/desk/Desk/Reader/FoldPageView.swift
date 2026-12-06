@@ -137,6 +137,8 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
     var makePage: (PageRef) -> UIViewController = { _ in UIViewController() }
     /// 排版没完(超大章分片排)时不起折页
     var canTurn: () -> Bool = { true }
+    /// 这一页能不能趁空先备好(它所在的章已经排好;没排好的不碰,碰了就在主线程上整章排)
+    var canPrepare: (PageRef) -> Bool = { _ in false }
     /// 手指翻页落定
     var onLanded: (PageRef) -> Void = { _ in }
     /// 这本书的纸色(背面盖的那一层)
@@ -315,6 +317,7 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
     /// 外面换到某一页(首次显示、跳章、旁白翻页、版面重置)。animated 时自动折一次(往后从右下角折过去,往前倒着来)。
     func show(_ r: PageRef, forward: Bool, animated: Bool) {
         if anim != nil || fold != nil { abortFold() }
+        dropPrepared()        // 版面可能换了(重排、跳章):备好的那一页作废
         if pan.state == .began || pan.state == .changed { pan.isEnabled = false; pan.isEnabled = true }
         guard animated, currentRef != nil, view.window != nil, view.bounds.width > 0, !UIAccessibility.isReduceMotionEnabled else {
             replaceCurrent(r)
@@ -332,6 +335,45 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         install(r, at: cur)
         view.bringSubviewToFront(holders[cur])
         resetVisuals()
+        prepareSoon()
+    }
+
+    // MARK: 趁空备下一页
+
+    /// 落定后过一小会儿(手停下来、主线程空闲),把往后翻的那一页先建好,垫在当前页底下(当前页是不透明的纸,看不见它;
+    /// 旁白也读不到)。下一次往后折起手就直接用它——此前每次起手现建页面,正文栏加页脚约 8 毫秒(模拟器),
+    /// 其中页脚那一份 SwiftUI 约 4.5 毫秒。往前翻、跳章、重排照旧现建。
+    private var prepareWork: DispatchWorkItem?
+    func prepareSoon() {
+        prepareWork?.cancel()
+        let w = DispatchWorkItem { [weak self] in self?.prepare() }
+        prepareWork = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25, execute: w)
+    }
+
+    private func prepare() {
+        prepareWork = nil
+        guard fold == nil, anim == nil, view.window != nil, view.bounds.width > 0, canTurn(),
+              let r = currentRef, let t = pageAfter(r), canPrepare(t) else { return }
+        let other = 1 - cur
+        if pages[other]?.ref == t { return }
+        removePage(at: other)
+        holders[other].layer.mask = nil
+        holders[other].accessibilityElementsHidden = true
+        view.insertSubview(holders[other], belowSubview: holders[cur])
+        install(t, at: other)
+        #if DEBUG
+        let t0 = CACurrentMediaTime()
+        #endif
+        holders[other].layoutIfNeeded()
+        #if DEBUG
+        if Self.perf { NSLog("DESKPERF fold 备好下一页 %.2f ms", (CACurrentMediaTime() - t0) * 1000) }
+        #endif
+    }
+
+    private func dropPrepared() {
+        prepareWork?.cancel(); prepareWork = nil
+        if fold == nil { removePage(at: 1 - cur) }
     }
 
     private func install(_ r: PageRef, at i: Int) {
@@ -360,12 +402,18 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         #if DEBUG
         let t0 = CACurrentMediaTime()
         #endif
-        removePage(at: other)
-        install(target, at: other)
+        // 往后翻的那一页趁空备好了(prepareSoon):直接用,起手不再现建页面(正文栏、页脚各一份 SwiftUI)
+        let reuse = pages[other]?.ref == target
+        prepareWork?.cancel(); prepareWork = nil
+        if !reuse {
+            removePage(at: other)
+            install(target, at: other)
+        }
+        holders[other].accessibilityElementsHidden = false
         #if DEBUG
         if Self.perf {
             holders[other].layoutIfNeeded()
-            NSLog("DESKPERF fold 新页 %.2f ms", (CACurrentMediaTime() - t0) * 1000)
+            NSLog("DESKPERF fold 新页 %.2f ms%@", (CACurrentMediaTime() - t0) * 1000, reuse ? "(备好的)" : "")
         }
         #endif
         let top = forward ? cur : other, under = forward ? other : cur
@@ -492,6 +540,7 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         resetVisuals()
         CATransaction.commit()
         if commit, f.userDriven, let r = currentRef { onLanded(r) }
+        prepareSoon()
     }
 
     /// 中途收掉(外面换页、转屏):留在原页,不报落定。
@@ -505,6 +554,7 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         view.bringSubviewToFront(holders[cur])
         resetVisuals()
         CATransaction.commit()
+        prepareSoon()
     }
 
     private func resetVisuals() {

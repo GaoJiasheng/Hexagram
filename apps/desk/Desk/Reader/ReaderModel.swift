@@ -49,6 +49,11 @@ final class ReaderModel {
     private(set) var pageSize: CGSize = .zero       // 整页正文区(双栏时含中缝)
     private(set) var columns = 1                      // iPad 横屏 2 栏,其余 1 栏
     @ObservationIgnored private var layouts: [Int: ChapterLayout] = [:]
+    /// 走查 P-6:读到一章最后两页时,在主线程空闲时分片预排下一章(与超大章同一套分片:每片 30 毫秒、让出 6 毫秒),
+    /// 翻进下一章时不再现排(此前三命通会第 9→10 章手势一起就卡 1.4–1.8 秒)。没排完就翻过去了,剩下的当场排完接着用。
+    @ObservationIgnored private var prefetch: (ch: Int, layout: ChapterLayout?, task: Task<Void, Never>)?
+    /// 下一章预排好了(仿真翻页借此把下一页先备好,见 FoldPageViewController.prepareSoon)。
+    @ObservationIgnored var onPrefetched: (() -> Void)?
     @ObservationIgnored private var anchorSeg = 0
     /// 「回到原处」:从查本书跳走前的位置(章、页、页首段、当时那一章的排版对象)。翻几页后自己消失。
     private(set) var returnPoint: PageRef?
@@ -146,6 +151,7 @@ final class ReaderModel {
     /// 点开一处略掉的段:只展开这一处,落到它的第一段。
     func unfold(ch: Int, from: Int, to: Int) {
         guard isLaidOut, from <= to else { return }
+        cancelPrefetch()
         if unfoldCh != ch { if let u = unfoldCh { layouts[u] = nil }; unfoldSegs = [] }
         unfoldCh = ch
         unfoldSegs.formUnion(from...to)
@@ -189,10 +195,58 @@ final class ReaderModel {
 
     func layout(_ ch: Int) -> ChapterLayout {
         if let l = layouts[ch] { return l }
+        // 正在预排这一章:不重新起头,把剩下的当场排完
+        if let p = prefetch, p.ch == ch, let l = p.layout {
+            p.task.cancel(); prefetch = nil
+            _ = l.paginateSlice(until: nil)
+            l.applyHighlights(HighlightStore.shared.inChapter(book: book.id, no: ch))      // 预排期间划线若有改动
+            keep(ch, l)
+            return l
+        }
         let l = makeLayout(ch)
+        keep(ch, l)
+        return l
+    }
+
+    private func keep(_ ch: Int, _ l: ChapterLayout) {
         layouts[ch] = l
         if layouts.count > 6 { for k in layouts.keys where abs(k - current.ch) > 2 { layouts[k] = nil } }
-        return l
+    }
+
+    /// 这一章已经排好(在缓存里)。翻页容器先备下一页前问一句:没排好的不去碰(碰了就在主线程上整章排)。
+    func hasLayout(_ ch: Int) -> Bool { layouts[ch] != nil }
+
+    private func cancelPrefetch() { prefetch?.task.cancel(); prefetch = nil }
+
+    /// 停在本章最后两页(含章末页)时预排下一章。
+    private func schedulePrefetch() {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["DESK_NOPREFETCH"] == "1" { return }      // 量「改之前」
+        #endif
+        guard isLaidOut, prefetch == nil, let l = layouts[current.ch], current.page >= l.pageCount - 2,
+              let next = nextChapter(after: current.ch), layouts[next] == nil else { return }
+        let task = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 200_000_000)        // 等翻页落定、手停下来
+            guard let self, !Task.isCancelled, self.prefetch?.ch == next else { return }
+            #if DEBUG
+            let t0 = Date()
+            #endif
+            let nl = self.makeLayout(next, lazyPaginate: true)
+            self.prefetch?.layout = nl
+            while !nl.paginateSlice(until: Date().addingTimeInterval(Self.slice)) {
+                try? await Task.sleep(nanoseconds: Self.sliceGap)
+                guard !Task.isCancelled, self.prefetch?.layout === nl else { return }
+            }
+            guard !Task.isCancelled, self.prefetch?.layout === nl else { return }
+            self.prefetch = nil
+            nl.applyHighlights(HighlightStore.shared.inChapter(book: self.book.id, no: next))
+            self.keep(next, nl)
+            #if DEBUG
+            if FoldPageViewController.perf { NSLog("DESKPERF 预排第 %d 章 %.0f ms(分片)", next, Date().timeIntervalSince(t0) * 1000) }
+            #endif
+            self.onPrefetched?()
+        }
+        prefetch = (next, nil, task)
     }
 
     /// 建一章的排版对象(不进缓存)。lazyPaginate:只排文字流、分页交给外面分片推进(见 rebuild)。
@@ -291,6 +345,7 @@ final class ReaderModel {
         guard pageSize != .zero else { return }
         buildTask?.cancel(); buildTask = nil
         building = nil; revertBuild = nil; buildVisible = false
+        cancelPrefetch()
         layouts.removeAll()
         let ch = current.ch
         let l = makeLayout(ch, lazyPaginate: true)
@@ -389,6 +444,7 @@ final class ReaderModel {
         if s.layer == "t", !showTranslation, !(revealed[s.ch] ?? []).contains(s.seg), !(chapter(s.ch).text(seg: s.seg, layer: "t") ?? "").isEmpty {
             revealed[s.ch, default: []].insert(s.seg)
             layouts[s.ch] = nil
+            cancelPrefetch()
         }
         // 筛读时要去的那一段被略掉了(汇读、查本书、顺着读跳进来):就地展开它,不退出读法
         if let vis = plan?.visible(s.ch), !vis.contains(s.seg), !(unfoldCh == s.ch && unfoldSegs.contains(s.seg)) {
@@ -396,6 +452,7 @@ final class ReaderModel {
             unfoldCh = s.ch
             unfoldSegs.insert(s.seg)
             layouts[s.ch] = nil
+            cancelPrefetch()
         }
         let l = layout(s.ch)
         let r = l.range(seg: s.seg, layer: s.layer, start: s.start, end: s.end)
@@ -464,7 +521,7 @@ final class ReaderModel {
 
     private func remember() {
         // 点开的略去段换章复原:离开那一章就丢掉它的排版,回来重新收起
-        if let u = unfoldCh, u != current.ch { unfoldCh = nil; unfoldSegs = []; layouts[u] = nil }
+        if let u = unfoldCh, u != current.ch { unfoldCh = nil; unfoldSegs = []; layouts[u] = nil; if prefetch?.ch == u { cancelPrefetch() } }
         ProgressStore.shared.set(book.id, ch: current.ch, seg: anchorSeg)
         // 结构图有 chain 的书:另记页首在段里的偏移(书首页判「读到哪一环」用,同一段里有几环时靠它分)
         if isLaidOut, !isEndPage(current), StudyStore.pack(book.id)?.outlines.contains(where: { $0.kindValue == .chain }) == true,
@@ -472,6 +529,7 @@ final class ReaderModel {
             ReadOffset.set(book.id, ch: current.ch, seg: anchorSeg, off: fp.seg == anchorSeg ? fp.off : 0)
         }
         if active { clock.start(chapter(current.ch).src); clock.touch(); armDwell(); arm() }
+        schedulePrefetch()
     }
 
     // MARK: 学过
@@ -521,7 +579,7 @@ final class ReaderModel {
         active = false
         dwell?.cancel(); dwell = nil
         // 人已经走了就别再排:分片排版占的是主线程,书桌那边会跟着顿
-        if leaving { buildTask?.cancel(); buildTask = nil; building = nil; revertBuild = nil; buildVisible = false }
+        if leaving { buildTask?.cancel(); buildTask = nil; building = nil; revertBuild = nil; buildVisible = false; cancelPrefetch() }
         if leaving { clock.stop() } else { clock.settle() }
     }
 
@@ -614,6 +672,7 @@ final class ReaderModel {
         guard isLaidOut else { return }
         current = PageRef(ch: current.ch, page: layout(current.ch).pageCount)
         layoutVersion += 1
+        remember()
     }
     #endif
 

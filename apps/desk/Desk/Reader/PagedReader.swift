@@ -391,6 +391,8 @@ struct PagedReader: UIViewControllerRepresentable {
             fold.pageBefore = { [weak c] r in c?.parent.model.before(r) }
             fold.makePage = { [weak c] r in c?.controller(for: r) ?? UIViewController() }
             fold.canTurn = { [weak c] in c?.parent.model.isLaidOut ?? false }      // 排版没完不起折页、不去取下一页
+            fold.canPrepare = { [weak c] r in c?.parent.model.hasLayout(r.ch) ?? false }
+            model.onPrefetched = { [weak fold] in fold?.prepareSoon() }      // 下一章预排好了:章末页上把下一章第一页也先备好
             fold.onLanded = { [weak c] r in
                 guard let c else { return }
                 c.shown = r
