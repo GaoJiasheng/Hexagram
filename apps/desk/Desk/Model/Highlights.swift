@@ -115,7 +115,26 @@ final class HighlightStore {
         }
     }
 
+    /// 一口气改很多条(删书连记录一起删、书包换版式搬章号):中间不写盘,做完写一次(走查 P-14:此前逐条整份重写,
+    /// 3000 条划线时一次约 10 毫秒,一本书几百条就是好几秒)。
+    @ObservationIgnored private var batching = 0
+    @ObservationIgnored private var batchIDs: [String] = []
+    #if DEBUG
+    /// 写盘次数(单测核「批量只写一次」用)
+    @ObservationIgnored private(set) var writes = 0
+    #endif
+    func batch(_ body: () -> Void) {
+        batching += 1
+        body()
+        batching -= 1
+        guard batching == 0 else { return }
+        let ids = batchIDs
+        batchIDs = []
+        if !ids.isEmpty { save(changed: ids) }
+    }
+
     private func save(changed ids: [String] = []) {
+        if batching > 0 { batchIDs += ids; return }
         version += 1
         for i in ids { dirty.mark(i) }
         write()
@@ -125,6 +144,9 @@ final class HighlightStore {
     private func write() {
         retryHeld()
         guard !held else { return }
+        #if DEBUG
+        writes += 1
+        #endif
         if let d = try? Self.encoder.encode(FileV1(items: items, dirty: dirty)) { try? d.write(to: file, options: .atomic) }
     }
 

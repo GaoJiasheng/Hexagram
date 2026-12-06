@@ -41,6 +41,22 @@ final class LocalRecordTests: XCTestCase {
         XCTAssertTrue(RecordFile.backups(of: f).isEmpty)
     }
 
+    /// 批量删(删书连记录一起删):几百条只写一次盘,删掉的都留墓碑、都记成要推上云的改动(走查 P-14)。
+    func testHighlightsBatchDeleteWritesOnce() throws {
+        let f = dir.appendingPathComponent("highlights.json")
+        let s = HighlightStore(file: f)
+        let ch = chapter()
+        for _ in 0..<300 { _ = s.add(book: "daodejing", chapter: ch, pieces: [HLPiece(seg: 0, layer: "o", start: 0, end: 2, text: "不尚")], color: 0) }
+        XCTAssertEqual(s.alive(book: "daodejing").count, 300)
+        let before = s.writes, v0 = s.version
+        s.batch { for h in s.alive(book: "daodejing") { s.delete(h.id) } }
+        XCTAssertEqual(s.writes - before, 1, "批量只写一次盘")
+        XCTAssertEqual(s.version, v0 + 1)
+        XCTAssertTrue(s.alive(book: "daodejing").isEmpty)
+        XCTAssertEqual(s.items.filter(\.deleted).count, 300)
+        XCTAssertEqual(HighlightStore(file: f).items.filter(\.deleted).count, 300, "盘上那份是删完的样子")
+    }
+
     /// 解不开的文件:改名留底(原字节一字不差),能解的条目救回来,主文件马上写成好的。
     func testHighlightsCorruptIsBackedUpAndSalvaged() throws {
         let f = dir.appendingPathComponent("highlights.json")

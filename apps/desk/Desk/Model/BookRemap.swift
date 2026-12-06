@@ -26,12 +26,14 @@ enum BookRemap {
         // 时长与字数(学过由它算):只搬本机设备的键
         ReadDaysStore.shared.remapOwn(corpus: DeskbookInstaller.corpus, slug: id, f)
         // 划线:按存下的字核——在新坐标那一篇里找得到才搬;已经对得上原章号、新坐标里反而没有的(别的设备搬过、同步下来的)不动
-        for h in HighlightStore.shared.alive(book: id) {
-            let to = f(h.no)
-            guard to != h.no else { continue }
-            let inNew = found(h, id, to), inHere = found(h, id, h.no)
-            if inHere && !inNew { continue }
-            HighlightStore.shared.relocate(h.id, ch: to, no: to)
+        HighlightStore.shared.batch {      // 写一次盘(走查 P-14)
+            for h in HighlightStore.shared.alive(book: id) {
+                let to = f(h.no)
+                guard to != h.no else { continue }
+                let inNew = found(h, id, to), inHere = found(h, id, h.no)
+                if inHere && !inNew { continue }
+                HighlightStore.shared.relocate(h.id, ch: to, no: to)
+            }
         }
         #if DEBUG
         print("[remap] \(id): 老版式 → 有总览,阅读记录章号挪一位")

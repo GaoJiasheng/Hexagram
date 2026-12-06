@@ -451,7 +451,7 @@ final class DeskbookStore {
         packs[id] = nil
         Library.shared.remove(id)
         if records {
-            for h in HighlightStore.shared.alive(book: id) { HighlightStore.shared.delete(h.id) }
+            HighlightStore.shared.batch { for h in HighlightStore.shared.alive(book: id) { HighlightStore.shared.delete(h.id) } }      // 写一次盘(走查 P-14)
             ProgressStore.shared.forget(id)
             BaihuaPos.clear(id)
             ReadDaysStore.shared.zero(corpus: DeskbookInstaller.corpus, slug: id)
