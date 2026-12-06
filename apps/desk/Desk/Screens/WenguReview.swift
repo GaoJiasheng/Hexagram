@@ -73,13 +73,15 @@ struct ReviewFace: View {
                         Text("读的时候长按正文划线；划下的句子从第二天起会回到这里，\n按 1、3、7、14、30 天的间隔一次次再见。")
                             .font(Fonts.sys(15)).foregroundStyle(Ink.soft).multilineTextAlignment(.center).lineSpacing(4)
                     }
-                    .frame(maxWidth: .infinity).padding(.top, 60)
+                    .frame(maxWidth: .infinity).padding(.top, 60).padding(.bottom, 20)
                 } else {
                     numbers(sp)
                     todayCard(queue.count, tomorrow: tomorrowN, ahead: aheadN)
                     spreadBar(sp)
                     rules
                 }
+                // 二期(设计稿 §4.5、§七 二期 2–3):本周学过的章、别处还没会的——只读来源,点进去是各自的界面
+                ElsewhereSection()
             }
             .frame(maxWidth: 640, alignment: .leading)
             .padding(.horizontal, 22).padding(.vertical, 12)

@@ -318,6 +318,19 @@ final class Stats {
         return idx.chapterChars[safe: no - 1]
     }
 
+    /// 站内坐标 → 书桌的书与书内章号(归不上本机任何一本书的 nil)。
+    func place(_ src: Src) -> (book: String, no: Int)? {
+        guard let b = bookOf[src], let no = books[b]?.srcNo[src] else { return nil }
+        return (b, no)
+    }
+
+    /// 本周(周一起)读过、且已学过的章(温故 · 温习二期的「本周学过的章」)。
+    func learnedThisWeek(now: Date = Date()) -> [Elsewhere.Chapter] {
+        _ = rev
+        return Elsewhere.chapters(days: ReadDaysStore.shared.days, since: Self.dayString(Self.monday(of: now)),
+                                  where: { self.place($0) }, learned: { self.learned($0) })
+    }
+
     /// 一本书的章数(摘要里的;没下的书为 nil)。
     func chapterCount(_ book: String) -> Int? { books[book]?.chapterChars.count }
 

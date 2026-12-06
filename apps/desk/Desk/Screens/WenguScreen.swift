@@ -677,6 +677,21 @@ enum WenguSeed {
             ("wg-sunzi-0", ReviewCard(level: 0, due: today, reps: 0, lapses: 0, last: nil, intro: today, off: true)),
         ]
         for (id, c) in states where ReviewStore.shared.card(id) == nil && made.contains(where: { $0.id == id }) { ReviewStore.shared.seedDemo(id, c) }
+        // 二期样张:本周读过几章(各 4 分钟,算学过);论语背诵与自测各留几条「还没会」
+        let dev = ReadDaysStore.shared.dev
+        var days: [String: ReadDay] = [:]
+        let todayKey = ReadDaysStore.day(Date())
+        for (id, no) in [("daodejing", 8), ("daodejing", 1), ("lunyu", 2), ("sunzi", 3)] {
+            guard let b = lib.book(id), let c = lib.pack(b)?.chapter(no) else { continue }
+            days["\(todayKey)|\(c.src.corpus)|\(c.src.slug)|\(c.src.ch)|\(dev)"] = ReadDay(sec: 240, n: 1, at: Date(), c: 0)
+        }
+        ReadDaysStore.shared.seedDemo(days)
+        if let s = StudyStore.pack("lunyu") {
+            if let g = s.recite.first {
+                for k in ["wg1", "wg2", "wg3"] { ReciteStore.shared.mark("lunyu", g.title, card: k, known: false) }
+            }
+            if let q = s.quiz.first { for k in ["wq1", "wq2"] { QuizStore.shared.mark("lunyu", q, item: k, known: false) } }
+        }
         print("[wengu] 划线 \(made.count) 条,温习卡 \(ReviewStore.shared.cards.count) 张,今日待温 \(ReviewStore.shared.queue(HighlightStore.shared.items).count)")
     }
 }
