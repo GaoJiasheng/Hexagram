@@ -74,6 +74,7 @@ struct TOCSheet: View {
         .presentationDetents(panel || UIDevice.current.userInterfaceIdiom == .pad ? [.large] : [.fraction(0.62), .large])
         .presentationDragIndicator(panel ? .hidden : .visible)
         .presentationBackground(Ink.paper)
+        .modifier(TallPadSheet(on: !panel))
     }
 
     private var closeButton: some View {
@@ -408,5 +409,18 @@ struct TOCSheet: View {
             out[c.no, default: Marks()].deep = BaihuaStore.shared.has(book, c.no)
         }
         return out
+    }
+}
+
+/// iPad 竖屏的目录表单:系统的表单(form)只有约 620 点高,竖屏一屏看不到十几章;iOS 18 起改用整页尺寸(page),
+/// 上下几乎占满、宽度照旧。iOS 17 没有这个口子,仍是表单(书桌部署目标 17,不为它抬版本)。手机不受影响。
+struct TallPadSheet: ViewModifier {
+    var on: Bool
+    func body(content: Content) -> some View {
+        if on, UIDevice.current.userInterfaceIdiom == .pad, #available(iOS 18.0, *) {
+            content.presentationSizing(.page)
+        } else {
+            content
+        }
     }
 }
