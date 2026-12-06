@@ -507,21 +507,25 @@ struct PackMissingView: View {
     let library: Library
     let onClose: () -> Void
     var body: some View {
-        let busy = library.downloading.contains(book.id)
+        let p = library.progress[book.id]
+        let busy = p != nil
         VStack(spacing: 18) {
             Image(systemName: "book.closed").font(.system(size: 34, weight: .light)).foregroundStyle(Ink.faint).accessibilityHidden(true)
             Text("《\(book.title)》的内容没取到").font(Fonts.song(20, bold: true)).foregroundStyle(Ink.text)
-            Text(library.failed.contains(book.id) ? "下载没成功。检查一下网络，再试一次。" : "这本书的内容包不在这台设备上，需要重新下载。")
+            Text(library.failed.contains(book.id) ? "\(library.failedWhy[book.id] ?? "下载没成功")。检查一下网络，再试一次。" : "这本书的内容包不在这台设备上，需要重新下载。")
                 .font(.system(size: 15)).foregroundStyle(Ink.soft).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             Button { Task { await library.add(book) } } label: {
-                HStack(spacing: 8) {
-                    if busy { ProgressView().tint(.white) }
-                    Text(busy ? "正在下载…" : "重新下载").font(.system(size: 16, weight: .semibold))
+                VStack(spacing: 7) {
+                    Text(busy ? "正在下载 \(Int((p ?? 0) * 100))%" : "重新下载").font(.system(size: 16, weight: .semibold))
+                    // 走查 U-12:细进度条,看得出下到哪
+                    if busy { ProgressView(value: p ?? 0).progressViewStyle(.linear).tint(.white).frame(maxWidth: 200) }
                 }
                 .frame(maxWidth: 260).padding(.vertical, 13)
                 .background(Ink.cinnabar, in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(.white)
             }
             .buttonStyle(.plain).disabled(busy)
+            .accessibilityLabel(busy ? "正在下载，\(Int((p ?? 0) * 100))%" : "重新下载")
+            if busy { Button("取消下载") { library.cancel(book.id) }.font(.system(size: 15)).foregroundStyle(Ink.soft) }
             Button("回书桌", action: onClose).font(.system(size: 15)).foregroundStyle(Ink.soft)
         }
         .padding(32)

@@ -245,7 +245,7 @@ private struct OutlineBody: View {
             ForEach(chs) { c in
                 let sec = Stats.shared.sec(c.src)
                 RoundedRectangle(cornerRadius: 1.5)
-                    .fill(accent.opacity(sec >= Stats.learnedSec ? 0.9 : sec > 0 ? 0.45 : 0.14))
+                    .fill(accent.opacity(Stats.shared.learned(c.src) ? 0.9 : sec > 0 ? 0.45 : 0.14))
                     .frame(height: c.no == current ? 7 : 5)
                     .frame(maxWidth: 22)
             }
@@ -258,6 +258,7 @@ private struct OutlineBody: View {
         let no = c.target
         let ch = no.flatMap { pack.chapter($0) }
         let sec = ch.map { Stats.shared.sec($0.src) } ?? 0
+        let goal = ch.map { Stats.shared.learnedSec($0.src) } ?? Stats.learnedCap
         let isCur = no != nil && no == current && !single      // 一章到底的书,每个节点都在第一章:不标「正在读」
         return HStack(alignment: .top, spacing: 8) {
             Button { go(c) } label: {
@@ -272,7 +273,7 @@ private struct OutlineBody: View {
                         if isCur { Text("正在读").font(.system(size: 11, weight: .semibold)).foregroundStyle(accent) }
                     }
                     Spacer(minLength: 4)
-                    ChapterMark(sec: sec, color: accent).padding(.top, 1)
+                    ChapterMark(sec: sec, goal: goal, color: accent).padding(.top, 1)
                 }
                 .padding(.vertical, 10)
                 .contentShape(Rectangle())
@@ -280,7 +281,7 @@ private struct OutlineBody: View {
             .buttonStyle(.plain)
             .contextMenu { cardMenu(c) }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(childSpoken(c, sec: sec, current: isCur))
+            .accessibilityLabel(childSpoken(c, sec: sec, learned: sec >= goal, current: isCur))
             .accessibilityAddTraits(.isButton)
             .modifier(CardAction(card: c.card, show: showCard))
             if let card = c.card { infoButton(card, name: c.title).padding(.top, 6) }
@@ -315,7 +316,7 @@ private struct OutlineBody: View {
         let no = n.target
         let ch = no.flatMap { pack.chapter($0) }
         let sec = ch.map { Stats.shared.sec($0.src) } ?? 0
-        let learned = sec >= Stats.learnedSec
+        let learned = ch.map { Stats.shared.learned($0.src) } ?? false
         let isCur = no != nil && no == current
         let gua = ch?.gua
         return Button { if let no { open(no) } } label: {
@@ -343,7 +344,7 @@ private struct OutlineBody: View {
         .buttonStyle(.plain)
         .contextMenu { cardMenu(n) }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(childSpoken(n, sec: sec, current: isCur, prefix: gua.map { _ in no.map { "第\(Numerals.chinese($0))卦，" } ?? "" } ?? ""))
+        .accessibilityLabel(childSpoken(n, sec: sec, learned: learned, current: isCur, prefix: gua.map { _ in no.map { "第\(Numerals.chinese($0))卦，" } ?? "" } ?? ""))
         .accessibilityAddTraits(.isButton)
         .modifier(CardAction(card: n.card, show: showCard))
     }
@@ -422,6 +423,7 @@ private struct OutlineBody: View {
         if let cell = outline.cell(row: r.key, col: c.key) {
             let ch = pack.chapter(cell.at.ch)
             let sec = ch.map { Stats.shared.sec($0.src) } ?? 0
+            let cellLearned = ch.map { Stats.shared.learned($0.src) } ?? false
             let title = cell.title ?? ch?.title ?? ""
             Button { goCell(cell) } label: {
                 VStack(alignment: big ? .center : .leading, spacing: 3) {
@@ -432,7 +434,7 @@ private struct OutlineBody: View {
                         HStack(spacing: 4) {
                             if let n = cell.n { Text("\(n)").font(Fonts.num(11, weight: .medium)).foregroundStyle(Ink.faint) }
                             Spacer(minLength: 0)
-                            ChapterMark(sec: sec, color: accent).scaleEffect(0.8)
+                            ChapterMark(sec: sec, goal: ch.map { Stats.shared.learnedSec($0.src) } ?? Stats.learnedCap, color: accent).scaleEffect(0.8)
                         }
                     }
                 }
@@ -442,13 +444,13 @@ private struct OutlineBody: View {
                 .overlay(RoundedRectangle(cornerRadius: big ? 8 : 10).stroke(Ink.line, lineWidth: 0.5))
                 // 大表格子小,学习小印放不下:读过的那一格右上角一个小点
                 .overlay(alignment: .topTrailing) {
-                    if big, sec > 0 { Circle().fill(accent.opacity(sec >= Stats.learnedSec ? 0.9 : 0.4)).frame(width: 5, height: 5).padding(4) }
+                    if big, sec > 0 { Circle().fill(accent.opacity(cellLearned ? 0.9 : 0.4)).frame(width: 5, height: 5).padding(4) }
                 }
                 .contentShape(RoundedRectangle(cornerRadius: 10))
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(r.title) · \(c.title):\(title)" + (cell.n.map { ",\($0)" } ?? "") + "," + status(sec))
+            .accessibilityLabel("\(r.title) · \(c.title):\(title)" + (cell.n.map { ",\($0)" } ?? "") + "," + status(sec, learned: cellLearned))
             .accessibilityAddTraits(.isButton)
         } else {
             // 空格(原文里没有这一格):一个淡淡的「—」,不可点
@@ -545,7 +547,7 @@ private struct OutlineBody: View {
         return lo == hi ? "第\(Numerals.chinese(lo))\(book.unit)" : "第\(Numerals.chinese(lo))至\(Numerals.chinese(hi))\(book.unit)"
     }
 
-    private func status(_ sec: Int) -> String { sec >= Stats.learnedSec ? "学过" : sec > 0 ? "读到一半" : "还没读" }
+    private func status(_ sec: Int, learned: Bool) -> String { learned ? "学过" : sec > 0 ? "读到一半" : "还没读" }
 
     private func blockSpoken(_ n: StudyPack.Node, span: ClosedRange<Int>?, learned: Int, total: Int) -> String {
         var s = n.title
@@ -555,10 +557,10 @@ private struct OutlineBody: View {
         return s
     }
 
-    private func childSpoken(_ n: StudyPack.Node, sec: Int, current: Bool, prefix: String = "") -> String {
+    private func childSpoken(_ n: StudyPack.Node, sec: Int, learned: Bool, current: Bool, prefix: String = "") -> String {
         var s = prefix + n.title
         if let note = n.note, !note.isEmpty { s += "。" + note }
-        s += "。" + status(sec)
+        s += "。" + status(sec, learned: learned)
         if current { s += ",正在读" }
         return s
     }

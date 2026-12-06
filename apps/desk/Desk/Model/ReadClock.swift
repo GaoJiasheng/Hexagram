@@ -24,7 +24,7 @@ final class ReadClock {
     }
     private var s: Session?
     private var timer: Timer?
-    /// 每拍(5 秒)走完之后调一次:阅读器据此判断这一章是不是刚满 3 分钟。
+    /// 每拍(5 秒)走完之后调一次:阅读器据此判断这一章是不是刚满它的读完时长(走查 U-16)。
     var tickHandler: (() -> Void)?
 
     /// 正在计的这一章,和还没存进日聚合的秒数(已存的在 ReadDaysStore 里)。

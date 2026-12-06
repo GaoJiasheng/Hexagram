@@ -234,13 +234,21 @@ struct CatalogSheet: View {
             if library.shelf.contains(b.id) {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(b.theme.accentColor).font(.system(size: 22))
                     .accessibilityLabel("已在书桌上")
-            } else if library.downloading.contains(b.id) {
-                ProgressView()
+            } else if let p = library.progress[b.id] {
+                // 走查 U-12:百分比 + 细进度条 + 取消(此前只有一个转圈,看不出下到哪、也停不下来)
+                VStack(alignment: .trailing, spacing: 5) {
+                    Text("\(Int(p * 100))%").font(Fonts.num(12.5, weight: .semibold)).foregroundStyle(Ink.soft)
+                    ProgressView(value: p).progressViewStyle(.linear).tint(b.theme.accentColor).frame(width: 66)
+                    Button("取消") { library.cancel(b.id) }
+                        .buttonStyle(.bordered).tint(Ink.soft).controlSize(.small)
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("正在下载，\(Int(p * 100))%")
             } else if library.failed.contains(b.id) {
                 VStack(alignment: .trailing, spacing: 4) {
                     Button("重试") { Task { await library.add(b) } }
                         .buttonStyle(.bordered).tint(b.theme.accentColor).controlSize(.small)
-                    Text("没下下来").font(.system(size: 11)).foregroundStyle(Ink.cinnabar)
+                    Text(library.failedWhy[b.id] ?? "没下下来").font(.system(size: 11)).foregroundStyle(Ink.cinnabar)
                 }
             } else {
                 Button("放上书桌") { Task { await library.add(b) } }

@@ -30,6 +30,22 @@ final class ReaderModel {
     private(set) var face: ReadingFont = .song
     @ObservationIgnored private var revealed: [Int: Set<Int>] = [:]   // 章 → 点开了译文的段
     var layoutVersion = 0
+    /// 正在分片排版(超大章展开全部译文)时的进度 0…1;nil = 没在排。排的时候页面上出「正在排版 N%」,
+    /// 可以取消、也可以直接返回书桌(走查 P-1 的尾巴)。
+    private(set) var building: Double?
+    @ObservationIgnored private var buildTask: Task<Void, Never>?
+    /// 取消这一次排版时怎么退回去(展开全部译文 → 收回去);没有就只能等或返回。
+    @ObservationIgnored private var revertBuild: (() -> Void)?
+    /// 进度条出不出来:转成分片排之后再等这么久才出,免得一两秒的章闪一下进度条(见 buildShowAfter)。
+    private(set) var buildVisible = false
+    /// 分片排版的三个数:
+    /// firstSlice —— 第一片在主线程上同步排。排得完的(绝大多数章)界面与此前一模一样,连一帧都不差;
+    /// slice / sliceGap —— 排不完的转成分片:每片排 30 毫秒、让出 6 毫秒,界面画得出进度、点得动取消;
+    /// buildShowAfter —— 转成分片之后再等 0.25 秒才出进度条。
+    static let firstSlice: TimeInterval = 0.7
+    static let slice: TimeInterval = 0.03
+    static let sliceGap: UInt64 = 6_000_000
+    static let buildShowAfter: TimeInterval = 0.25
     private(set) var pageSize: CGSize = .zero       // 整页正文区(双栏时含中缝)
     private(set) var columns = 1                      // iPad 横屏 2 栏,其余 1 栏
     @ObservationIgnored private var layouts: [Int: ChapterLayout] = [:]
@@ -62,9 +78,9 @@ final class ReaderModel {
     @ObservationIgnored let clock = ReadClock()
     @ObservationIgnored private var dwell: DispatchWorkItem?
     @ObservationIgnored private(set) var active = false
-    /// 刚学过(累计满 3 分钟)的那一章:页脚落一个小印,2 秒后淡去。
+    /// 刚学过(累计满这一章的读完时长)的那一章:页脚落一个小印,2 秒后淡去。
     var learnedFlash: Int?
-    /// 这一章打开时还没学过:计时满 3 分钟时要给反馈。已学过的章不再给。
+    /// 这一章打开时还没学过:计时满那个时长时要给反馈。已学过的章不再给。
     @ObservationIgnored private var armed: Src?
     @ObservationIgnored private var armedFrom: Src?
 
@@ -129,7 +145,7 @@ final class ReaderModel {
 
     /// 点开一处略掉的段:只展开这一处,落到它的第一段。
     func unfold(ch: Int, from: Int, to: Int) {
-        guard pageSize != .zero, from <= to else { return }
+        guard isLaidOut, from <= to else { return }
         if unfoldCh != ch { if let u = unfoldCh { layouts[u] = nil }; unfoldSegs = [] }
         unfoldCh = ch
         unfoldSegs.formUnion(from...to)
@@ -173,20 +189,27 @@ final class ReaderModel {
 
     func layout(_ ch: Int) -> ChapterLayout {
         if let l = layouts[ch] { return l }
-        var st = style
-        st.revealed = revealed[ch] ?? []
-        st.visible = plan?.visible(ch).map { unfoldCh == ch ? $0.union(unfoldSegs) : $0 }
-        let l = ChapterLayout(chapter: chapter(ch), unit: book.unit, pageSize: pageSize, columns: columns, style: st,
-                              highlights: HighlightStore.shared.inChapter(book: book.id, no: ch))
+        let l = makeLayout(ch)
         layouts[ch] = l
         if layouts.count > 6 { for k in layouts.keys where abs(k - current.ch) > 2 { layouts[k] = nil } }
         return l
     }
 
+    /// 建一章的排版对象(不进缓存)。lazyPaginate:只排文字流、分页交给外面分片推进(见 rebuild)。
+    private func makeLayout(_ ch: Int, lazyPaginate: Bool = false) -> ChapterLayout {
+        var st = style
+        st.revealed = revealed[ch] ?? []
+        st.visible = plan?.visible(ch).map { unfoldCh == ch ? $0.union(unfoldSegs) : $0 }
+        return ChapterLayout(chapter: chapter(ch), unit: book.unit, pageSize: pageSize, columns: columns, style: st,
+                             highlights: HighlightStore.shared.inChapter(book: book.id, no: ch), lazyPaginate: lazyPaginate)
+    }
+
     /// 正文页数 + 1 张章末页
     func pageCount(_ ch: Int) -> Int { layout(ch).pageCount + 1 }
     func isEndPage(_ r: PageRef) -> Bool { r.page >= layout(r.ch).pageCount }
-    var isEndPageSafe: Bool { pageSize != .zero && isEndPage(current) }
+    var isEndPageSafe: Bool { isLaidOut && isEndPage(current) }
+    /// 版面已经排好、可以问页数与页首段了(正在分片排版时不能问:问一句就会在主线程上整章排一遍)。
+    var isLaidOut: Bool { pageSize != .zero && building == nil }
 
     func after(_ r: PageRef) -> PageRef? {
         if r.page + 1 < pageCount(r.ch) { return PageRef(ch: r.ch, page: r.page + 1) }
@@ -201,7 +224,7 @@ final class ReaderModel {
     /// 页面大小、栏数(转屏)或「显示译文」变了:重排,落回原来那一段。
     func relayout(size: CGSize, fontSize: CGFloat, columns: Int = 1, face: ReadingFont = .song) {
         guard size.width > 50, size.height > 50 else { return }
-        if size == pageSize && fontSize == self.fontSize && columns == self.columns && face == self.face && !layouts.isEmpty { return }
+        if size == pageSize && fontSize == self.fontSize && columns == self.columns && face == self.face && (!layouts.isEmpty || building != nil) { return }
         pageSize = size
         self.fontSize = fontSize
         self.columns = columns
@@ -209,7 +232,18 @@ final class ReaderModel {
         rebuild()
     }
 
-    func toggleTranslation() { showTranslation.toggle(); revealed.removeAll(); rebuild() }
+    func toggleTranslation() {
+        showTranslation.toggle()
+        revealed.removeAll()
+        let was = !showTranslation
+        // 超大章展开全部译文要排几秒:排版中途可以取消,收回到展开之前
+        rebuild(revert: { [weak self] in
+            guard let self else { return }
+            self.showTranslation = was
+            self.revealed.removeAll()
+            self.rebuild()
+        })
+    }
 
     /// 这本书有没有格律层(读法包 prosody):没有的书工具条不出「格律」。
     var hasProsody: Bool { StudyStore.pack(book.id)?.prosody != nil }
@@ -231,30 +265,80 @@ final class ReaderModel {
         if s.contains(seg) { s.remove(seg) } else { s.insert(seg) }
         revealed[ch] = s
         anchorSeg = seg
-        rebuild()
-        guard let onPage, let oldStart, onPage > oldStart, current.ch == ch else { return }
-        // 译文排在这一段原文之后,段首之后的几页原文版面不变:照原来隔了几页落回去,
-        // 但不越过这一段的末页(收起时译文那几页没了)
-        let l = layout(ch)
-        let start = l.page(forSeg: seg)
-        let segCount = chapter(ch).segs.count
-        let last = seg + 1 < segCount ? l.page(forSeg: seg + 1) : l.pageCount - 1
-        let want = min(start + (onPage - oldStart), max(start, min(last, l.pageCount - 1)))
-        guard want != current.page else { return }
-        current = PageRef(ch: ch, page: want)
-        layoutVersion += 1
-        remember()
+        rebuild(then: { [weak self] in
+            guard let self, let onPage, let oldStart, onPage > oldStart, self.current.ch == ch else { return }
+            // 译文排在这一段原文之后,段首之后的几页原文版面不变:照原来隔了几页落回去,
+            // 但不越过这一段的末页(收起时译文那几页没了)
+            let l = self.layout(ch)
+            let start = l.page(forSeg: seg)
+            let segCount = self.chapter(ch).segs.count
+            let last = seg + 1 < segCount ? l.page(forSeg: seg + 1) : l.pageCount - 1
+            let want = min(start + (onPage - oldStart), max(start, min(last, l.pageCount - 1)))
+            guard want != self.current.page else { return }
+            self.current = PageRef(ch: ch, page: want)
+            self.layoutVersion += 1
+            self.remember()
+        })
     }
 
     /// 读法包换了(刚下好):按新包重排,留在原来那一段。
     func reloadStudy() { rebuild() }
 
-    private func rebuild() {
+    /// 重排当前这一章。第一片同步排完(短章就此结束,与此前一样);排不完的(超大章展开全部译文)转成分片排,
+    /// 页面上出进度、可取消——主线程不再被占着好几秒(走查 P-1 的尾巴)。
+    /// revert:取消时怎么退回去;then:排好以后还要做的事(轻点看译文落回原页)。
+    private func rebuild(revert: (() -> Void)? = nil, then: (() -> Void)? = nil) {
         guard pageSize != .zero else { return }
+        buildTask?.cancel(); buildTask = nil
+        building = nil; revertBuild = nil; buildVisible = false
         layouts.removeAll()
+        let ch = current.ch
+        let l = makeLayout(ch, lazyPaginate: true)
+        if l.paginateSlice(until: Date().addingTimeInterval(Self.firstSlice)) {
+            layouts[ch] = l
+            finishRebuild(then)
+            return
+        }
+        revertBuild = revert
+        building = l.layoutProgress
+        buildVisible = false
+        let t0 = Date()
+        buildTask = Task { @MainActor [weak self] in
+            while true {
+                try? await Task.sleep(nanoseconds: Self.sliceGap)
+                guard let self, !Task.isCancelled, self.building != nil else { return }
+                if l.paginateSlice(until: Date().addingTimeInterval(Self.slice)) { break }
+                self.building = l.layoutProgress
+                if !self.buildVisible, Date().timeIntervalSince(t0) >= Self.buildShowAfter { self.buildVisible = true }
+            }
+            guard let self, !Task.isCancelled else { return }
+            self.buildTask = nil
+            self.revertBuild = nil
+            self.layouts[ch] = l
+            self.building = nil
+            self.buildVisible = false
+            self.finishRebuild(then)
+        }
+    }
+
+    /// 这一次排版取消了有没有退路(展开全部译文 → 收回去);转屏、换字号一类没有退路,只能等或返回书桌。
+    var canCancelBuild: Bool { building != nil && revertBuild != nil }
+
+    /// 取消这一次分片排版:退回取消前的样子(展开全部译文 → 收回去)。
+    func cancelBuild() {
+        guard building != nil, let back = revertBuild else { return }     // 没有退路的(转屏、换字号)不给取消,只能等或返回书桌
+        buildTask?.cancel(); buildTask = nil
+        building = nil
+        revertBuild = nil
+        buildVisible = false
+        back()
+    }
+
+    private func finishRebuild(_ then: (() -> Void)? = nil) {
         current = PageRef(ch: current.ch, page: layout(current.ch).page(forSeg: anchorSeg))
         layoutVersion += 1
         remember()   // 一打开就算读到这里
+        then?()
         // 打开即跳(查本书、跨书互指):阅读页正从下面盖上来,闪晚一点,落定了才看得见
         if let s = initialSpot { initialSpot = nil; go(to: s, flashDelay: 0.8) }
         #if DEBUG
@@ -298,7 +382,7 @@ final class ReaderModel {
     /// 跳到某一处并让它闪两下。是译文层而那段译文没展开,先把它展开。
     /// keepReturn:记下现在的位置,阅读页左下角给「回到原处」。
     func go(to s: Spot, keepReturn: Bool = false, flashDelay: Double = 0.45) {
-        guard pageSize != .zero, (1...pack.chapters.count).contains(s.ch) else { initialSpot = s; return }
+        guard isLaidOut, (1...pack.chapters.count).contains(s.ch) else { initialSpot = s; return }
         if keepReturn {
             returnPoint = current; returnSeg = anchorSeg; returnLayout = layouts[current.ch]; turnsSinceJump = 0
         }
@@ -383,7 +467,7 @@ final class ReaderModel {
         if let u = unfoldCh, u != current.ch { unfoldCh = nil; unfoldSegs = []; layouts[u] = nil }
         ProgressStore.shared.set(book.id, ch: current.ch, seg: anchorSeg)
         // 结构图有 chain 的书:另记页首在段里的偏移(书首页判「读到哪一环」用,同一段里有几环时靠它分)
-        if pageSize != .zero, !isEndPage(current), StudyStore.pack(book.id)?.outlines.contains(where: { $0.kindValue == .chain }) == true,
+        if isLaidOut, !isEndPage(current), StudyStore.pack(book.id)?.outlines.contains(where: { $0.kindValue == .chain }) == true,
            let fp = layout(current.ch).firstPos(page: current.page) {
             ReadOffset.set(book.id, ch: current.ch, seg: anchorSeg, off: fp.seg == anchorSeg ? fp.off : 0)
         }
@@ -392,19 +476,25 @@ final class ReaderModel {
 
     // MARK: 学过
 
-    /// 换到一章:它还没学过就「上弦」,计时满 3 分钟那一拍给反馈。同一章在这次打开里只判一次。
+    /// 这一章已经存下的累计秒数:日聚合的合计与本机累计卷取较大(走查 U-7)。
+    /// 不读 Stats(它的更新晚 0.15 秒,计时这一拍要当下的数)。
+    private func storedSec(_ src: Src) -> Int {
+        ReadTotalsStore.shared.total(src, now: ReadDaysStore.shared.totalSec(src))
+    }
+
+    /// 换到一章:它还没学过就「上弦」,计时满这一章的读完时长那一拍给反馈。同一章在这次打开里只判一次。
     private func arm() {
         let src = chapter(current.ch).src
         guard armedFrom != src else { return }
         armedFrom = src
-        armed = ReadDaysStore.shared.totalSec(src) < Stats.learnedSec ? src : nil
+        armed = storedSec(src) < Stats.shared.learnedSec(src) ? src : nil
     }
 
-    /// 时钟每拍:已存的 + 还没存的 ≥ 180 秒,就是刚学过。
+    /// 时钟每拍:已存的 + 还没存的 ≥ 这一章的读完时长,就是刚学过。
     private func checkLearned() {
         guard let a = armed, let src = clock.src, src == a else { return }
-        let total = ReadDaysStore.shared.totalSec(src) + clock.unflushed
-        guard total >= Stats.learnedSec else { return }
+        let total = storedSec(src) + clock.unflushed
+        guard total >= Stats.shared.learnedSec(src) else { return }
         armed = nil
         guard let no = pack.chapters.first(where: { $0.src == src })?.no else { return }
         UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.8)
@@ -430,6 +520,8 @@ final class ReaderModel {
     func pause(leaving: Bool = false) {
         active = false
         dwell?.cancel(); dwell = nil
+        // 人已经走了就别再排:分片排版占的是主线程,书桌那边会跟着顿
+        if leaving { buildTask?.cancel(); buildTask = nil; building = nil; revertBuild = nil; buildVisible = false }
         if leaving { clock.stop() } else { clock.settle() }
     }
 
@@ -441,7 +533,7 @@ final class ReaderModel {
         dwell?.cancel()
         let r = current
         let item = DispatchWorkItem { [weak self] in
-            guard let self, self.active, self.current == r, self.pageSize != .zero, !self.isEndPage(r) else { return }
+            guard let self, self.active, self.current == r, self.isLaidOut, !self.isEndPage(r) else { return }
             let c = self.chapter(r.ch)
             let segs = self.layout(r.ch).segs(onPage: r.page).compactMap { i in c.segs[safe: i].map { (seg: i, chars: Self.charCount($0.o)) } }
             ReadDaysStore.shared.addChars(c.src, segs: segs)
@@ -462,7 +554,7 @@ final class ReaderModel {
         guard (1...pack.chapters.count).contains(ch) else { return }
         returnPoint = nil
         anchorSeg = seg
-        current = PageRef(ch: ch, page: pageSize == .zero ? 0 : layout(ch).page(forSeg: seg))
+        current = PageRef(ch: ch, page: isLaidOut ? layout(ch).page(forSeg: seg) : 0)
         layoutVersion += 1
         remember()
     }
@@ -519,7 +611,7 @@ final class ReaderModel {
     #if DEBUG
     /// 调试:跳到这一章的章末页(出样张)。
     func jumpToEnd() {
-        guard pageSize != .zero else { return }
+        guard isLaidOut else { return }
         current = PageRef(ch: current.ch, page: layout(current.ch).pageCount)
         layoutVersion += 1
     }
@@ -527,7 +619,7 @@ final class ReaderModel {
 
     /// 全书进度 0…1(按章 + 章内页)。
     var bookProgress: Double {
-        guard pageSize != .zero else { return 0 }
+        guard isLaidOut else { return 0 }
         let inCh = Double(current.page) / Double(max(pageCount(current.ch), 1))
         return (Double(current.ch - 1) + inCh) / Double(pack.chapters.count)
     }

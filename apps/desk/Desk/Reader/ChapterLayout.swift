@@ -407,7 +407,8 @@ final class ChapterLayout {
     let columnWidth: CGFloat
     let gutter: CGFloat
 
-    init(chapter: Chapter, unit: String, pageSize: CGSize, columns: Int = 1, gutter: CGFloat = 56, style: ReaderStyle, highlights: [Highlight] = []) {
+    /// lazyPaginate:只排好文字流、先不分页(分页由外面分片推进,见 paginateSlice)。默认 false = 照旧一口气排完。
+    init(chapter: Chapter, unit: String, pageSize: CGSize, columns: Int = 1, gutter: CGFloat = 56, style: ReaderStyle, highlights: [Highlight] = [], lazyPaginate: Bool = false) {
         self.chapter = chapter
         bookID = style.bookID
         accent = style.accent
@@ -416,6 +417,7 @@ final class ChapterLayout {
         self.gutter = self.columns > 1 ? gutter : 0
         columnWidth = floor((pageSize.width - self.gutter * CGFloat(self.columns - 1)) / CGFloat(self.columns))
         let colSize = CGSize(width: columnWidth, height: pageSize.height)
+        self.colSize = colSize
         var style = style
         style.pageWidth = colSize.width
         style.pageHeight = colSize.height
@@ -428,16 +430,7 @@ final class ChapterLayout {
         // 单栏时就是页缝),只要它不算长,就把那一栏的文字区截短到这一段的上沿,让它整段落到下一栏,再重排。
         // 用排版器自己的结果判断,不靠估算;特别长的段(超过大半栏)照旧自然跨栏。
         // 一遍走完:每接上一栏就看它和上一栏的栏缝,要截就把上一栏按截短的高度重排,再往下接(长章不再整章反复重排)
-        paginate(colSize)
-        // 页首字所属的段:按页(每页第一栏)取
-        firstSeg = stride(from: 0, to: containers.count, by: self.columns).map { colFirstSeg[$0] }
-        pageChars = (0..<pageCount).map { p in
-            let cols = columnIndices(ofPage: p)
-            let a = manager.glyphRange(for: containers[cols.lowerBound]), b = manager.glyphRange(for: containers[cols.upperBound - 1])
-            let c0 = manager.characterRange(forGlyphRange: a, actualGlyphRange: nil).location
-            let c1 = NSMaxRange(manager.characterRange(forGlyphRange: b, actualGlyphRange: nil))
-            return NSRange(location: c0, length: c1 - c0)
-        }
+        if !lazyPaginate { paginateSlice(until: nil) }
     }
 
     /// 每页覆盖的字(storage 下标,含两栏)。
@@ -759,46 +752,32 @@ final class ChapterLayout {
     /// 分页时一次预备多少栏(见 paginate)。
     static let columnBatch = 24
 
-    private func paginate(_ pageSize: CGSize) {
-        while !manager.textContainers.isEmpty { manager.removeTextContainer(at: manager.textContainers.count - 1) }
-        textViews.forEach { $0.removeFromSuperview() }
-        containers.removeAll(); colFirstSeg.removeAll(); textViews.removeAll()
-        let total = manager.numberOfGlyphs
-        var laid = 0
-        // 栏(文字容器 + 文本框)成批预备:每新接一栏文本框,系统都会把整章带链接的范围作废重排(建文本框一次、设链接样式又一次),
-        // 一栏一栏地接,前面排好的每次都得重来,栏越多越慢(平方级)——长短经第六卷 217 页曾经要排十几秒。
-        // 一次接一批,作废只在每批开头发生一次。备用栏按排版器里的次序排着,用的时候从前头取;栏缝要截时撤回前头。
-        var spareC: [NSTextContainer] = [], spareV: [UITextView] = []
-        func provision() {
-            for _ in 0..<Self.columnBatch {
-                let c = NSTextContainer(size: pageSize)
-                c.lineFragmentPadding = 0
-                manager.addTextContainer(c)
-                let tv = TightTextView(frame: CGRect(origin: .zero, size: c.size), textContainer: c)
-                tv.isEditable = false
-                tv.isScrollEnabled = false
-                tv.isSelectable = true
-                tv.backgroundColor = .clear
-                tv.textContainerInset = .zero
-                tv.contentInsetAdjustmentBehavior = .never
-                c.lineFragmentPadding = 0
-                c.size = pageSize
-                spareC.append(c); spareV.append(tv)
-            }
-        }
-        // 撤掉最后一栏(栏缝要截时,连上一栏一起撤掉重排):放回备用的最前头,它在排版器里的位置不动
-        func popLast() {
-            spareC.insert(containers.removeLast(), at: 0); spareV.insert(textViews.removeLast(), at: 0); colFirstSeg.removeLast()
-            laid = containers.last.map { NSMaxRange(manager.glyphRange(for: $0)) } ?? 0
-        }
-        defer {
-            // 没用上的备用栏从排版器里撤掉(都在末尾)
-            for _ in spareC { manager.removeTextContainer(at: manager.textContainers.count - 1) }
-        }
-        while laid < total && containers.count < 2000 {
+    // MARK: 分页(可分片)
+
+    /// 一栏的大小(分页按它切)。
+    private let colSize: CGSize
+    /// 排到哪一个字形了、一共多少字形(-1 = 还没开张)。
+    private var laid = 0
+    private var totalGlyphs = -1
+    /// 备用栏(成批预备的文字容器与文本框)。
+    private var spareC: [NSTextContainer] = []
+    private var spareV: [UITextView] = []
+    /// 分页排完了没有。没排完时 pageCount / firstSeg 还不作数,外面不该来问(见 ReaderModel.isLaidOut)。
+    private(set) var isReady = false
+    /// 分页进度 0…1(分片排时页面上显示「正在排版 N%」)。
+    var layoutProgress: Double { totalGlyphs > 0 ? min(1, Double(laid) / Double(totalGlyphs)) : 0 }
+
+    /// 排一片。deadline = 这一片排到什么时候为止(nil = 一口气排完);返回「排完了没有」。
+    /// **分片与一口气排走的是同一段代码、同一串动作**,只是中间让出 runloop——分页结果一个字不变(走查 P-1 的尾巴:
+    /// 超大章展开全部译文要几秒,此前主线程一直被占着,界面像卡死)。TextKit 1 不能在非主线程排版,只能这样分片。
+    @discardableResult
+    func paginateSlice(until deadline: Date?) -> Bool {
+        if isReady { return true }
+        if totalGlyphs < 0 { startPagination() }
+        while laid < totalGlyphs && containers.count < 2000 {
             if spareC.isEmpty { provision() }
             let c = spareC.removeFirst(), tv = spareV.removeFirst()
-            let size = CGSize(width: pageSize.width, height: cuts[containers.count] ?? pageSize.height)
+            let size = CGSize(width: colSize.width, height: cuts[containers.count] ?? colSize.height)
             if c.size != size { tv.frame.size = size; c.size = size }
             let r = manager.glyphRange(for: c)
             if r.length == 0 { spareC.insert(c, at: 0); spareV.insert(tv, at: 0); break }
@@ -807,11 +786,65 @@ final class ChapterLayout {
             laid = NSMaxRange(r)
             colFirstSeg.append(seg(atGlyph: r.location, upTo: NSMaxRange(r)))
             let p = containers.count - 2
-            if p >= 0, cuts[p] == nil, let h = straddle(pageSize, at: p) {
+            if p >= 0, cuts[p] == nil, let h = straddle(colSize, at: p) {
                 cuts[p] = h
                 popLast(); popLast()        // 下一圈按截短的高度重排第 p 栏
             }
+            if let deadline, Date() >= deadline { return false }       // 让出一拍,下次接着排(状态都在,接着往下走)
         }
+        finishPagination()
+        return true
+    }
+
+    private func startPagination() {
+        while !manager.textContainers.isEmpty { manager.removeTextContainer(at: manager.textContainers.count - 1) }
+        textViews.forEach { $0.removeFromSuperview() }
+        containers.removeAll(); colFirstSeg.removeAll(); textViews.removeAll()
+        totalGlyphs = manager.numberOfGlyphs
+        laid = 0
+    }
+
+    /// 栏(文字容器 + 文本框)成批预备:每新接一栏文本框,系统都会把整章带链接的范围作废重排(建文本框一次、设链接样式又一次),
+    /// 一栏一栏地接,前面排好的每次都得重来,栏越多越慢(平方级)——长短经第六卷 217 页曾经要排十几秒。
+    /// 一次接一批,作废只在每批开头发生一次。备用栏按排版器里的次序排着,用的时候从前头取;栏缝要截时撤回前头。
+    private func provision() {
+        for _ in 0..<Self.columnBatch {
+            let c = NSTextContainer(size: colSize)
+            c.lineFragmentPadding = 0
+            manager.addTextContainer(c)
+            let tv = TightTextView(frame: CGRect(origin: .zero, size: c.size), textContainer: c)
+            tv.isEditable = false
+            tv.isScrollEnabled = false
+            tv.isSelectable = true
+            tv.backgroundColor = .clear
+            tv.textContainerInset = .zero
+            tv.contentInsetAdjustmentBehavior = .never
+            c.lineFragmentPadding = 0
+            c.size = colSize
+            spareC.append(c); spareV.append(tv)
+        }
+    }
+
+    /// 撤掉最后一栏(栏缝要截时,连上一栏一起撤掉重排):放回备用的最前头,它在排版器里的位置不动。
+    private func popLast() {
+        spareC.insert(containers.removeLast(), at: 0); spareV.insert(textViews.removeLast(), at: 0); colFirstSeg.removeLast()
+        laid = containers.last.map { NSMaxRange(manager.glyphRange(for: $0)) } ?? 0
+    }
+
+    private func finishPagination() {
+        // 没用上的备用栏从排版器里撤掉(都在末尾)
+        for _ in spareC { manager.removeTextContainer(at: manager.textContainers.count - 1) }
+        spareC.removeAll(); spareV.removeAll()
+        // 页首字所属的段:按页(每页第一栏)取
+        firstSeg = stride(from: 0, to: containers.count, by: columns).map { colFirstSeg[$0] }
+        pageChars = (0..<pageCount).map { p in
+            let cols = columnIndices(ofPage: p)
+            let a = manager.glyphRange(for: containers[cols.lowerBound]), b = manager.glyphRange(for: containers[cols.upperBound - 1])
+            let c0 = manager.characterRange(forGlyphRange: a, actualGlyphRange: nil).location
+            let c1 = NSMaxRange(manager.characterRange(forGlyphRange: b, actualGlyphRange: nil))
+            return NSRange(location: c0, length: c1 - c0)
+        }
+        isReady = true
     }
 
     /// 第 p 栏与第 p+1 栏之间的栏缝:同一段被切开且这段不长(或诗题落在栏底),返回第 p 栏该截到的高度(这一段的上沿);不用截返回 nil。

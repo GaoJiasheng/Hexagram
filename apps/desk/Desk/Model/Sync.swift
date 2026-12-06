@@ -76,6 +76,7 @@ final class SyncEngine {
     func appBackground() {
         ReadClock.active?.settle()
         ReadDaysStore.shared.flush()          // 时长是合并写的:退到后台前落盘
+        ReadTotalsStore.shared.flush()        // 累计卷同样是合并写的(本机派生,不进同步)
         guard token != nil else { return }
         var bg = UIBackgroundTaskIdentifier.invalid
         bg = UIApplication.shared.beginBackgroundTask(withName: "desk.sync") { UIApplication.shared.endBackgroundTask(bg) }

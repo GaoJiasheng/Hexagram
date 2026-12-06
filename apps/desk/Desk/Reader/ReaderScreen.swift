@@ -88,6 +88,17 @@ struct ReaderScreen: View {
                     let size = CGSize(width: floor(w), height: floor(geo.size.height - 8))
                     let face = ReadingFont.resolve(fontRaw)
                     let curl = turnRaw == PageTurn.curl.rawValue && !reduceMotion     // 减弱动态效果:按滑动
+                    // 超大章分片排版时(走查 P-1 的尾巴):正文的位置先让给进度,排好再换回来。
+                    // 排版没完不碰 model.layout(…) —— 碰一下就会在主线程上整章排一遍,正是要治的那件事
+                    ZStack {
+                    if let p = model.building {
+                        // 头 0.25 秒先不出进度条(短章一晃就排完了,不必闪一下)
+                        if model.buildVisible {
+                            LayoutProgressView(progress: p, accent: theme.accentColor, cancel: model.canCancelBuild ? { model.cancelBuild() } : nil)
+                        } else {
+                            Color.clear
+                        }
+                    } else {
                     PagedReader(model: model, version: model.layoutVersion, curl: curl, backdrop: curl ? { r in pageBackdrop(r) } : nil,
                                 onNote: { n, at in if closePeek() { return }; model.touch(); sheet = .note(n, at) },
                                 onCard: { k in
@@ -125,6 +136,8 @@ struct ReaderScreen: View {
                                     withAnimation(.spring(duration: 0.3)) { peek = XrefPeek(tokens: [t]) }
                                 })
                         .id(curl)       // 换翻页方式:重建翻页控制器,停在同一页
+                    }
+                    }
                         .onAppear { model.relayout(size: size, fontSize: font, columns: cols, face: face) }
                         .onChange(of: size) { _, s in model.relayout(size: s, fontSize: font, columns: cols, face: face) }
                         .onChange(of: font) { _, f in model.relayout(size: size, fontSize: f, columns: cols, face: face) }   // 换字号:重排,落回同一段
@@ -227,7 +240,7 @@ struct ReaderScreen: View {
     /// 说明卡 / 汇读 / 第二目录的表单;点了一处:关表单、跳过去(记「回到原处」),从汇读来的进入顺着读。
     private func studyBrowser(_ r: StudyRoute) -> some View {
         // 按步分开显示的章:「在读」那一步按页首的 (段, 偏移) 判;别的章照旧按页首段
-        let head = model.isEndPageSafe || model.pageSize == .zero ? nil : model.layout(model.current.ch).stepStarts.flatMap { _ in model.layout(model.current.ch).firstPos(page: model.current.page) }
+        let head = !model.isLaidOut || model.isEndPageSafe ? nil : model.layout(model.current.ch).stepStarts.flatMap { _ in model.layout(model.current.ch).firstPos(page: model.current.page) }
         return StudyBrowser(book: model.book, pack: model.pack, start: r, accent: theme.accentColor, startDetent: .medium,
                      here: model.isEndPageSafe ? nil : StudyPack.Loc(ch: model.current.ch, seg: head?.seg ?? model.currentSeg), hereOff: head?.off ?? 0,
                      litHere: litLines) { loc, trail in
@@ -291,7 +304,7 @@ struct ReaderScreen: View {
     /// 周易:当前这一页上有哪几爻的爻辞 / 小象(页脚小卦画与卦画表单亮这几道)。章末页、卦辞 / 彖 / 大象 / 文言页是空集。
     private var litLines: Set<Int> {
         let r = model.current
-        guard model.pageSize != .zero, !model.isEndPageSafe else { return [] }
+        guard model.isLaidOut, !model.isEndPageSafe else { return [] }
         let c = model.chapter(r.ch)
         guard c.gua != nil else { return [] }
         return GuaPlace.lit(c, segs: model.layout(r.ch).segs(onPage: r.page))
@@ -299,7 +312,7 @@ struct ReaderScreen: View {
 
     /// 页脚左侧的小卦画(六十四卦各章;十翼不出)。筛读条、顺着读条占着页脚时不出(调用处只在通常的页脚里放它)。
     @ViewBuilder private var footerGua: some View {
-        if model.pageSize != .zero, let g = model.chapter(model.current.ch).gua, g.binary.count == 6 {
+        if model.isLaidOut, let g = model.chapter(model.current.ch).gua, g.binary.count == 6 {
             MiniGuaButton(binary: g.binary, name: g.name, lit: litLines, accent: theme.accentColor) {
                 model.touch(); sheet = .study(.gua(model.current.ch))
             }
@@ -607,7 +620,7 @@ struct ReaderScreen: View {
         let hasDeep = BaihuaStore.shared.has(model.book, model.current.ch)
         let hasArt = ArtStore.shared.has(model.book, .head(model.current.ch))
         let hasPaths = !(StudyStore.pack(model.book.id)?.paths.isEmpty ?? true)
-        return HStack(spacing: 10) {
+        return HStack(spacing: ReaderChrome.gap) {
             // 跨书进来的:返回键也是回原书原处(这一页叠在原书上面,收起即回)
             float("chevron.left", label: model.crossOrigin?.label ?? "返回书桌") { dismiss() }
             Spacer()
@@ -637,7 +650,7 @@ struct ReaderScreen: View {
                     }
                     Button { sheet = .marks } label: { Label("划线与批注", systemImage: "highlighter") }
                 } label: {
-                    Image(systemName: "ellipsis").font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+                    Image(systemName: "ellipsis").font(.system(size: 15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                         .foregroundStyle(Ink.text)
                         .background(.ultraThinMaterial, in: Circle())
                         .overlay(alignment: .topTrailing) {
@@ -646,6 +659,7 @@ struct ReaderScreen: View {
                                     .overlay(Circle().stroke(Ink.paper, lineWidth: 1.5)).offset(x: -1, y: 1)
                             }
                         }
+                        .floatHit()
                 }
                 .accessibilityLabel("更多")
                 .accessibilityValue(model.pathKey != nil ? "读法已生效" : "")
@@ -657,9 +671,10 @@ struct ReaderScreen: View {
 
     private var translateButton: some View {
         Button { model.toggleTranslation() } label: {
-            Text("译").font(Fonts.song(15, bold: true)).frame(width: 38, height: 38)
+            Text("译").font(Fonts.song(15, bold: true)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                 .foregroundStyle(model.showTranslation ? .white : Ink.text)
                 .background(model.showTranslation ? AnyShapeStyle(theme.accentColor) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+                .floatHit()
         }
         .accessibilityLabel(model.showTranslation ? "收起全部译文" : "展开全部译文")
     }
@@ -667,9 +682,10 @@ struct ReaderScreen: View {
     /// 「格律」开关(规格 §8.8 W1;只在读法包有 prosody 的书上出):开着时韵文段下排平仄与韵脚,样子同「译」。
     private var prosodyButton: some View {
         Button { model.touch(); UIImpactFeedbackGenerator(style: .light).impactOccurred(); model.toggleProsody() } label: {
-            Text("律").font(Fonts.song(15, bold: true)).frame(width: 38, height: 38)
+            Text("律").font(Fonts.song(15, bold: true)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                 .foregroundStyle(model.showProsody ? .white : Ink.text)
                 .background(model.showProsody ? AnyShapeStyle(theme.accentColor) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+                .floatHit()
         }
         .accessibilityLabel("格律")
         .accessibilityValue(model.showProsody ? "已显示平仄与韵脚" : "未显示")
@@ -679,9 +695,10 @@ struct ReaderScreen: View {
 
     private var settingsButton: some View {
         ReadingSettingsButton(onChange: { model.touch() }) {
-            Image(systemName: "textformat.size").font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+            Image(systemName: "textformat.size").font(.system(size: 15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                 .foregroundStyle(Ink.text)
                 .background(.ultraThinMaterial, in: Circle())
+                .floatHit()
         }
     }
 
@@ -699,9 +716,10 @@ struct ReaderScreen: View {
 
     private func float(_ icon: String, label: String, on: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: icon).font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+            Image(systemName: icon).font(.system(size: 15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                 .foregroundStyle(on ? theme.accentColor : Ink.text)
                 .background(.ultraThinMaterial, in: Circle())
+                .floatHit()
         }
         .accessibilityLabel(label)
     }
@@ -710,7 +728,7 @@ struct ReaderScreen: View {
     /// 文言有二十多段、一则故事跨几页,翻到中间时页面上没有别的东西说明自己在哪。读法包的 marks 决定(StudyPack.caption)。
     private var partCaption: String? {
         let r = model.current
-        guard r.page > 0, model.pageSize != .zero, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id) else { return nil }
+        guard r.page > 0, model.isLaidOut, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id) else { return nil }
         let first = model.layout(r.ch).firstSeg
         guard first.indices.contains(r.page) else { return nil }
         // 节名以章名起头的(孟子「梁惠王上一」接在章名「梁惠王上」后面):去掉重复的章名,页脚成「梁惠王上 · 一」
@@ -726,7 +744,7 @@ struct ReaderScreen: View {
     /// 诗经(读法包有 stanzas,规格 §5.1 L):这一页读到哪首诗——页首那一段所在的那首(诗题段也算)。没有 stanzas 的书是 nil。
     private var poemCaption: String? {
         let r = model.current
-        guard model.pageSize != .zero, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id) else { return nil }
+        guard model.isLaidOut, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id) else { return nil }
         let poems = study.poems(ch: r.ch)
         guard !poems.isEmpty else { return nil }
         let first = model.layout(r.ch).firstSeg
@@ -740,7 +758,7 @@ struct ReaderScreen: View {
     /// 论证类的书(读法包有 skeleton):这一页从骨架的第几步开始(「第 2 步 · 五事七计」),接在页脚上(规格 §2 I)。
     private var stepCaption: String? {
         let r = model.current
-        guard r.page > 0, model.pageSize != .zero, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id),
+        guard r.page > 0, model.isLaidOut, !model.isEndPageSafe, let study = StudyStore.pack(model.book.id),
               let steps = study.skeleton(ch: r.ch)?.steps else { return nil }
         let l = model.layout(r.ch)
         // 按步分开显示的章:按页首的 (段, 偏移) 判(同一段里有几步);别的章照旧按页首段
@@ -754,7 +772,7 @@ struct ReaderScreen: View {
     }
 
     private var footer: some View {
-        let n = model.pageSize == .zero ? 1 : model.pageCount(model.current.ch)
+        let n = model.isLaidOut ? model.pageCount(model.current.ch) : 1
         return HStack(spacing: 10) {
             // 跨书进来的:「↩ 回到《大学》」一直在页脚最前面,直到点了它或退出这本书
             if let o = model.crossOrigin { crossBack(o) }
@@ -803,6 +821,10 @@ struct ReaderScreen: View {
                 .foregroundStyle(theme.accentColor)
                 .lineLimit(1).fixedSize()
         }
+        // 旁白审计要可点区域 ≥ 44(走查 U-13):页脚自己是定高 20,这一层只把元素的框撑开,
+        // 不画东西、不接触摸,版面与分页都不受影响
+        .frame(height: ReaderChrome.hit)
+        .contentShape(.accessibility, Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("第 \(p + 1) 页，共 \(n) 页")
         .animation(.easeOut(duration: 0.2), value: page)
@@ -1064,13 +1086,15 @@ struct NoteContent: View {
 
 /// 说明卡的表单见 SetSheet.swift(StudyBrowser / StudyCardPage):卡、汇读、第二目录同一张表单里一层层点。
 
-/// 目录里一章的状态:学过(满 3 分钟)一枚小印;读到一半(有时长、不足 3 分钟)空心圈;没读不标。
+/// 目录里一章的状态:学过(满这一章的读完时长)一枚小印;读到一半(有时长、不满)空心圈;没读不标。
+/// goal 是这一章的门槛(Stats.learnedSec(src),走查 U-16:长章 3 分钟,短章按字数算、下限 45 秒)。
 struct ChapterMark: View {
     let sec: Int
+    var goal: Int = Stats.learnedCap
     let color: Color
     var body: some View {
         Group {
-            if sec >= Stats.learnedSec {
+            if sec >= goal {
                 Image(systemName: "checkmark").font(.system(size: 10, weight: .heavy)).foregroundStyle(.white)
                     .frame(width: 20, height: 20)
                     .background(color, in: RoundedRectangle(cornerRadius: 5))
@@ -1078,7 +1102,7 @@ struct ChapterMark: View {
                     .accessibilityLabel("学过")
             } else if sec > 0 {
                 Circle().stroke(color.opacity(0.6), lineWidth: 1.6).frame(width: 16, height: 16)
-                    .overlay(Circle().trim(from: 0, to: Double(sec) / Double(Stats.learnedSec)).stroke(color, style: StrokeStyle(lineWidth: 1.6, lineCap: .round)).rotationEffect(.degrees(-90)))
+                    .overlay(Circle().trim(from: 0, to: min(1, Double(sec) / Double(max(goal, 1)))).stroke(color, style: StrokeStyle(lineWidth: 1.6, lineCap: .round)).rotationEffect(.degrees(-90)))
                     .frame(width: 20, height: 20)
                     .accessibilityLabel("读到一半")
             } else {
@@ -1087,7 +1111,7 @@ struct ChapterMark: View {
         }
         // 对勾图标在旁白里会带出「已选」特征:整个标记只读一个词
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(sec >= Stats.learnedSec ? "学过" : sec > 0 ? "读到一半" : "")
+        .accessibilityLabel(sec >= goal ? "学过" : sec > 0 ? "读到一半" : "")
         .accessibilityHidden(sec <= 0)
     }
 }
@@ -1116,17 +1140,25 @@ struct FinishButton: View {
     }
 }
 
-/// 章末页右上:这一章学过了没有(学过 / 已读 N 分钟 · 满 3 分钟算学过)。单独成 View,随统计刷新。
+/// 章末页右上:这一章学过了没有(学过 / 已读 N 分钟 · 再读 N 分就算学过)。单独成 View,随统计刷新。
+/// 门槛按这一章的长短算(走查 U-16),所以这里报的是「还差多少」,不再写死「满 3 分钟」。
 struct ChapterLearnedTag: View {
     let src: Src
     let color: Color
     var body: some View {
         let sec = Stats.shared.sec(src)
-        if sec >= Stats.learnedSec {
+        let goal = Stats.shared.learnedSec(src)
+        if sec >= goal {
             LearnedStamp(color: color)
         } else if sec > 0 {
-            Text((sec < 60 ? "已读不到 1 分钟" : "已读 \(sec / 60) 分钟") + " · 满 3 分钟算学过").font(.system(size: 12)).foregroundStyle(Ink.faint)
+            Text((sec < 60 ? "已读不到 1 分钟" : "已读 \(sec / 60) 分钟") + " · " + Self.toGo(goal - sec)).font(.system(size: 12)).foregroundStyle(Ink.faint)
         }
+    }
+
+    /// 「再读 2 分钟就算学过」/「再读 40 秒就算学过」(不足 1 分钟按秒说,不写「0 分钟」)。
+    static func toGo(_ left: Int) -> String {
+        let n = max(left, 1)
+        return n >= 60 ? "再读 \(Int((Double(n) / 60).rounded(.up))) 分钟就算学过" : "再读 \(n) 秒就算学过"
     }
 }
 
@@ -1143,5 +1175,50 @@ struct LearnedStamp: View {
         .background(color, in: RoundedRectangle(cornerRadius: 4))
         .rotationEffect(.degrees(-6))
         .accessibilityLabel("这一章学过了")
+    }
+}
+
+/// 阅读页悬浮工具钮的尺寸(走查 U-13:可点区域 ≥ 44×44 点)。
+/// 圆面照旧 38 点(视觉不变),外面垫一圈透明热区到 44;并排时间距收到 4——
+/// 一个钮占 44 + 4,与此前 38 + 10 同宽,小屏上七个钮并排不至于挤坏或折行。
+enum ReaderChrome {
+    static let dot: CGFloat = 38
+    static let hit: CGFloat = 44
+    static let gap: CGFloat = 4
+}
+
+extension View {
+    /// 把一个工具钮的可点区域垫到 44×44(视觉大小不变)。
+    func floatHit() -> some View {
+        frame(width: ReaderChrome.hit, height: ReaderChrome.hit).contentShape(Rectangle())
+    }
+}
+
+
+/// 超大章分片排版时,正文位置上的占位:进度 + 一句交代 +(有退路时)取消。
+/// 此前这几秒里主线程被占着,界面像卡死(走查 P-1 的尾巴)。
+struct LayoutProgressView: View {
+    let progress: Double
+    let accent: Color
+    var cancel: (() -> Void)?
+    var body: some View {
+        VStack(spacing: 14) {
+            Text("正在排版 \(Int(progress * 100))%").font(Fonts.song(17)).foregroundStyle(Ink.soft)
+            ProgressView(value: progress).progressViewStyle(.linear).tint(accent).frame(maxWidth: 220)
+            Text("这一章很长，排好就能翻页").font(.system(size: 13)).foregroundStyle(Ink.faint)
+            if let cancel {
+                Button(action: cancel) {
+                    Text("取消").font(.system(size: 15, weight: .medium)).foregroundStyle(Ink.text)
+                        .padding(.horizontal, 22).frame(height: 44)
+                        .background(Ink.card, in: Capsule())
+                        .overlay(Capsule().stroke(Ink.line, lineWidth: 0.5))
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("正在排版，\(Int(progress * 100))%")
     }
 }

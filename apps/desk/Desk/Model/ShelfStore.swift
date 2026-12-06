@@ -204,11 +204,15 @@ final class ShelfStore {
 }
 
 /// 按区间续传的下载:本机有半截就带 Range 接着下(If-Range 核 ETag,包换了新版就整包重下)。进度回调 0…1。
+/// 书房的书包(带 token)与官方内容包(不带 token,走查 U-12)共用。
+/// expected:服务器不报长度时拿它当分母(清单里的字节数);timeout:单次请求多久没动静算断(慢网下的大书放宽)。
 final class RangeDownloader: NSObject, URLSessionDataDelegate, @unchecked Sendable {
     private let url: URL
-    private let token: String
+    private let token: String?
     private let file: URL
     private let etag: String?
+    private let expected: Int64
+    private let timeout: TimeInterval
     private var handle: FileHandle?
     private var have: Int64 = 0
     private var total: Int64 = 0
@@ -216,8 +220,8 @@ final class RangeDownloader: NSObject, URLSessionDataDelegate, @unchecked Sendab
     private var cont: CheckedContinuation<Void, Error>?
     private var failure: Error?
 
-    init(url: URL, token: String, file: URL, etag: String?) {
-        self.url = url; self.token = token; self.file = file; self.etag = etag
+    init(url: URL, token: String? = nil, file: URL, etag: String? = nil, expected: Int64 = 0, timeout: TimeInterval = 30) {
+        self.url = url; self.token = token; self.file = file; self.etag = etag; self.expected = expected; self.timeout = timeout
     }
 
     func run(progress: @escaping (Double) -> Void) async throws {
@@ -226,14 +230,16 @@ final class RangeDownloader: NSObject, URLSessionDataDelegate, @unchecked Sendab
         if !fm.fileExists(atPath: file.path) { fm.createFile(atPath: file.path, contents: nil) }
         have = (try? fm.attributesOfItem(atPath: file.path)[.size] as? Int64) ?? 0
         var req = URLRequest(url: url)
-        req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        req.setValue("native", forHTTPHeaderField: "X-Client")
+        if let token {
+            req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+            req.setValue("native", forHTTPHeaderField: "X-Client")
+        }
         if have > 0 {
             req.setValue("bytes=\(have)-", forHTTPHeaderField: "Range")
             if let etag { req.setValue(etag, forHTTPHeaderField: "If-Range") }
         }
         let cfg = URLSessionConfiguration.default
-        cfg.timeoutIntervalForRequest = 30
+        cfg.timeoutIntervalForRequest = timeout
         cfg.waitsForConnectivity = false
         let session = URLSession(configuration: cfg, delegate: self, delegateQueue: nil)
         defer { session.finishTasksAndInvalidate() }
@@ -255,7 +261,7 @@ final class RangeDownloader: NSObject, URLSessionDataDelegate, @unchecked Sendab
             have = 0
             try? FileManager.default.removeItem(at: file)
             FileManager.default.createFile(atPath: file.path, contents: nil)
-            total = response.expectedContentLength
+            total = response.expectedContentLength > 0 ? response.expectedContentLength : expected
         case 416:
             // 已经下全了(或服务器上的包变小了):交给上层核 sha256
             failure = nil

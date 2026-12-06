@@ -34,7 +34,11 @@ extension UIColor {
         UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) }
     }
     static let inkText = pair("#2A2623", "#EAE3D7")
-    static let inkSoft = pair("#6F675E", "#A9A195")
+    /// 次级字。走查 U-10 的后续:淡字提到 ≥ 4.5:1 之后,这两档在浅色下只差 0.2 个台阶、层级没了;
+    /// 淡字不许退回,所以把次级字往深里压一档(浅色 #6F675E → #5A5349,深色 #A9A195 → #B8B0A3)。
+    /// 三档在全部书的纸色与卡片色上都隔开 ≥ 1.5 个台阶(正文墨色 ~13 · 次级 ~6.6 · 淡字 ~4.6),
+    /// 闸见 DeskTests/ThemeContrastTests。
+    static let inkSoft = pair("#5A5349", "#B8B0A3")
     static let inkFaint = pair("#736A5F", "#948C80")
 
     /// 相对亮度(WCAG)。

@@ -94,14 +94,26 @@ struct DayTotals: Equatable {
 /// 走查 P-7:分三路——书目变了整体重算;划线变了只重扫划线;时长变了按 ReadDaysStore 的改动流水增量加减(此前每看满一页都整体重算,
 /// 2500 条时长约 40 ms)。
 /// 口径:
-/// - 学过:某一章(按站内坐标 Src)累计活跃秒数 ≥ 180,跨天、跨设备合计。
+/// - 学过:某一章(按站内坐标 Src)累计活跃秒数 ≥ 这一章的「读完时长」,跨天、跨设备合计,
+///   再与本机累计卷(ReadTotalsStore,走查 U-7:裁掉老日子以后印不消失)取较大。
+///   读完时长 = clamp(按原文字数估的时长, 45 秒, 180 秒),每分钟 300 字(走查 U-16):长章照旧 3 分钟,
+///   短章按它本来多长算,下限 45 秒免得一扫而过就算学过。
 /// - 书:日聚合的 corpus/slug/ch 用本机已下载内容包里各章的 `Chapter.src` 归到书桌的书与章;归不上的(网站上读的别的书)只进总数和「其他」一行。
 /// - 周:周一起。连续周数:从上周往回数连续达标的周,本周已达标再加一。过去的周按那一周生效的目标判(本机留目标改动史)。
 @MainActor
 @Observable
 final class Stats {
     static let shared = Stats()
-    static let learnedSec = 180
+    /// 「学过」的时长门槛(秒,走查 U-16):按原文字数估的读完时长,夹在 learnedFloor…learnedCap 之间。
+    /// 口径一行可改回「一律 3 分钟」:把 learnedFloor 改成 180(或让 learnedSec(chars:) 直接返回 learnedCap)。
+    nonisolated static let learnedCap = 180
+    nonisolated static let learnedFloor = 45
+    /// 估读速:每分钟多少字(原文字数,不含标点)。
+    nonisolated static let charsPerMinute = 300
+    nonisolated static func learnedSec(chars: Int) -> Int {
+        guard chars > 0 else { return learnedCap }
+        return min(learnedCap, max(learnedFloor, Int((Double(chars) * 60 / Double(charsPerMinute)).rounded())))
+    }
 
     struct Agg: Equatable { var sec = 0; var chars = 0 }
     private struct BookIndex { var srcNo: [Src: Int]; var chapterChars: [Int] }
@@ -164,8 +176,14 @@ final class Stats {
             let t0 = Date()
             #endif
             if n.contains(.days) {
-                if let j = ReadDaysStore.shared.drainJournal() { self.totals.apply(j, bookOf: self.bookOf) }
-                else { self.totals = .full(ReadDaysStore.shared.days, bookOf: self.bookOf) }
+                if let j = ReadDaysStore.shared.drainJournal() {
+                    self.totals.apply(j, bookOf: self.bookOf)
+                    // 累计卷(走查 U-7):只把这一轮动过的几章的当前合计报过去
+                    ReadTotalsStore.shared.observe(self.totals.bySrc, only: Set(j.compactMap { DayTotals.parse($0.key)?.src }))
+                } else {
+                    self.totals = .full(ReadDaysStore.shared.days, bookOf: self.bookOf)
+                    ReadTotalsStore.shared.observe(self.totals.bySrc)
+                }
             }
             if n.contains(.marks) { self.rebuildMarks() }
             self.windowCache = [:]
@@ -211,6 +229,8 @@ final class Stats {
         self.bookOf = bookOf
         _ = ReadDaysStore.shared.drainJournal()           // 整体算,此前的流水作废
         totals = .full(ReadDaysStore.shared.days, bookOf: bookOf)
+        // 累计卷(走查 U-7):整张报一遍——老用户第一次升到新版、盘上还没有这一卷时,这一遍就是从现有 days 现算的那一份
+        ReadTotalsStore.shared.observe(totals.bySrc)
         rebuildMarks()
         windowCache = [:]
         rev += 1
@@ -279,9 +299,18 @@ final class Stats {
         return s
     }
 
-    /// 某一章累计秒数。
-    func sec(_ src: Src) -> Int { secBySrc[src] ?? 0 }
-    func learned(_ src: Src) -> Bool { sec(src) >= Self.learnedSec }
+    /// 某一章累计秒数:当前日聚合的合计与本机累计卷取较大(走查 U-7)。
+    func sec(_ src: Src) -> Int { ReadTotalsStore.shared.total(src, now: secBySrc[src] ?? 0) }
+    func learned(_ src: Src) -> Bool { sec(src) >= learnedSec(src) }
+
+    /// 这一章算「学过」要读多久(秒,走查 U-16)。字数取内容包摘要里的原文字数;书没下、算不出字数的按上限。
+    func learnedSec(_ src: Src) -> Int { Self.learnedSec(chars: chapterChars(src) ?? 0) }
+
+    /// 这一章的原文字数(摘要里的);归不到本机任何一本书时 nil。
+    func chapterChars(_ src: Src) -> Int? {
+        guard let b = bookOf[src], let idx = books[b], let no = idx.srcNo[src] else { return nil }
+        return idx.chapterChars[safe: no - 1]
+    }
 
     /// 一本书的章数(摘要里的;没下的书为 nil)。
     func chapterCount(_ book: String) -> Int? { books[book]?.chapterChars.count }

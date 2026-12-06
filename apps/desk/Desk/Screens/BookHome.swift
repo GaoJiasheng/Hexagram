@@ -36,7 +36,7 @@ struct OverviewProgress {
         let sec = Stats.shared.sec(o.src)
         fraction = min(1, Double(at) / Double(max(n - 1, 1)))
         started = sec > 0 || at > 0
-        done = sec >= Stats.learnedSec || fraction >= 0.9
+        done = Stats.shared.learned(o.src) || fraction >= 0.9
         minutes = o.meta?.minutes ?? max(1, (art?.charCount ?? o.meta?.chars ?? 0) / 450)      // 与文章题头同一个算法
     }
 }
@@ -106,7 +106,7 @@ struct DeskbookChapterRow: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(marks) 条划线")
             }
-            ChapterMark(sec: Stats.shared.sec(c.src), color: accent).padding(.top, 1)
+            ChapterMark(sec: Stats.shared.sec(c.src), goal: Stats.shared.learnedSec(c.src), color: accent).padding(.top, 1)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
@@ -810,7 +810,7 @@ struct BookHomeScreen: View {
                 let sec = Stats.shared.sec(c.src)
                 let col = colors[c.no] ?? accent
                 VStack(spacing: 3) {
-                    RoundedRectangle(cornerRadius: 2).fill(col.opacity(sec >= Stats.learnedSec ? 0.95 : sec > 0 ? 0.5 : 0.18)).frame(height: 7)
+                    RoundedRectangle(cornerRadius: 2).fill(col.opacity(Stats.shared.learned(c.src) ? 0.95 : sec > 0 ? 0.5 : 0.18)).frame(height: 7)
                     Circle().fill(c.no == current ? Ink.text.opacity(0.7) : .clear).frame(width: 4, height: 4)
                 }
             }

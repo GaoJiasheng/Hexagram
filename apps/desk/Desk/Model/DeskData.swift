@@ -15,8 +15,11 @@ struct ReadDay: Codable, Equatable {
 @MainActor
 @Observable
 final class ReadDaysStore {
-    static let shared = ReadDaysStore()
+    static let shared = ReadDaysStore(totals: .shared)
     private(set) var days: [String: ReadDay] = [:]
+    /// 时长累计卷(走查 U-7):裁掉老日子以后「学过」不消失。纯本机派生,与这里的记录增删同步清理。
+    /// 单测里构造的 store 不带它(不碰 App 的真文件)。
+    @ObservationIgnored private let totals: ReadTotalsStore?
     @ObservationIgnored private(set) var dirty = DirtySet()
     /// 今天已计过字数的段(`slug|ch|seg`),同一天同一段不重复计。只留当天。
     @ObservationIgnored private var counted: [String: Set<String>] = [:]
@@ -56,8 +59,9 @@ final class ReadDaysStore {
     /// 写过几次盘(调试与单测看合并写有没有起作用)。
     @ObservationIgnored private(set) var writes = 0
 
-    init(file: URL = ReadDaysStore.defaultFile, dev fixedDev: String? = nil) {
+    init(file: URL = ReadDaysStore.defaultFile, dev fixedDev: String? = nil, totals: ReadTotalsStore? = nil) {
         self.file = file
+        self.totals = totals
         if let fixedDev { dev = fixedDev }
         else if let d = UserDefaults.standard.string(forKey: "desk.dev"), d.count == 16 { dev = d }
         else {
@@ -244,6 +248,7 @@ final class ReadDaysStore {
     /// 删书时连记录一起删:这本书各章的时长与字数清零(不删键:云端按并集合并,删键会被拉回来;清零的记录推上去,别的设备也跟着清零)。
     func zero(corpus: String, slug: String) {
         retryHeld()
+        totals?.zero(corpus: corpus, slug: slug)      // 累计卷也清掉,否则「学过」在删了记录之后还留着(走查 U-7)
         let needle = "|\(corpus)|\(slug)|"
         var any = false
         for (k, e) in days where k.dropFirst(10).hasPrefix(needle) && (e.sec > 0 || e.c > 0 || e.n > 0) {
@@ -255,6 +260,7 @@ final class ReadDaysStore {
     /// 书包换了版式(章号整体挪位):本机这台设备记下的这本书的时长与字数搬到新章号上,旧键清零(清零的推上云,别处跟着清)。
     /// 只搬本机设备号的键——别的设备的键由那台设备装上新版时自己搬,免得同一笔被搬两次。
     func remapOwn(corpus: String, slug: String, _ f: (Int) -> Int) {
+        totals?.remap(corpus: corpus, slug: slug, f)
         let needle = "|\(corpus)|\(slug)|"
         let now = Date()
         var moved: [String: ReadDay] = [:]
@@ -279,6 +285,7 @@ final class ReadDaysStore {
     /// 换账号时选了「不并入」:本机的时长记录全部清掉(设备号不变)。
     func resetAll() {
         held = false                      // 用户要清空:盘上那份不再并回来
+        totals?.resetAll()
         days = [:]; dirty.removeAll(); counted = [:]
         journal = []; journalValid = false
         bump(); flush()

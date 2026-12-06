@@ -5,18 +5,19 @@ struct HLColorRow: View {
     let selected: Int
     let pick: (Int) -> Void
     var body: some View {
-        HStack(spacing: 14) {
+        // 色点视觉仍是 26,可点区域垫到 44×44(走查 U-13);间距因此收到 0,点与点之间的空当反而宽了一点
+        HStack(spacing: 0) {
             ForEach(0..<4, id: \.self) { c in
                 Button { pick(c) } label: {
                     Circle().fill(HLColor.markColor(c)).frame(width: 26, height: 26)
                         .overlay(Circle().stroke(Ink.text.opacity(selected == c ? 0.7 : 0), lineWidth: 2).padding(-4))
+                        .floatHit()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("\(HLColor.names[c])色")
                 .accessibilityAddTraits(selected == c ? .isSelected : [])
             }
         }
-        .padding(.horizontal, 4)
     }
 }
 

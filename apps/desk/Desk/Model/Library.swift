@@ -9,9 +9,16 @@ final class Library {
 
     var manifest: Manifest?
     var shelf: [String] = []                 // 我订的书(按加入次序)
-    var downloading: Set<String> = []
+    /// 正在下的书 → 进度 0…1(走查 U-12:此前只有一个转圈,看不出下到哪、也停不下来)。
+    /// 服务器不报长度时按清单里的字节数当分母。
+    private(set) var progress: [String: Double] = [:]
+    /// 正在下的书(界面照旧按它判「忙」)。
+    var downloading: Set<String> { Set(progress.keys) }
+    @ObservationIgnored private var tasks: [String: Task<Void, Never>] = [:]
     /// 下载失败的书(书目里那一行显示「没下下来 · 重试」)。
     var failed: Set<String> = []
+    /// 失败的缘由(有就代替「没下下来」显示;「网络断了」之类)。
+    private(set) var failedWhy: [String: String] = [:]
     var loadError: String?
     /// 正在拉书目(没有缓存的书目时,书目页显示转圈而不是空白)。
     var refreshing = false
@@ -91,6 +98,17 @@ final class Library {
         return URLSession(configuration: c)
     }()
 
+    /// 下核心包用(走查 U-12):上面那套 20 秒 / 120 秒是为「取一小份 JSON」定的,
+    /// 慢网下几 MB 的大书常在 120 秒的总时限上断掉。这里按「60 秒没动静才算断」算,总时限放到一小时;
+    /// 断了由界面给「重试」,不静默失败。
+    static let packSession: URLSession = {
+        let c = URLSessionConfiguration.default
+        c.timeoutIntervalForRequest = 60
+        c.timeoutIntervalForResource = 3600
+        c.waitsForConnectivity = false
+        return URLSession(configuration: c)
+    }()
+
     func isDownloaded(_ b: BookInfo) -> Bool {
         if b.isDeskbook { return DeskbookStore.shared.info(b.id) != nil }
         return FileManager.default.fileExists(atPath: dir.appendingPathComponent(b.file).path) || bundledFile(b) != nil
@@ -142,6 +160,11 @@ final class Library {
         for u in all where u.lastPathComponent != keepURL?.lastPathComponent {
             if (try? FileManager.default.removeItem(at: u)) != nil { n += 1 }
         }
+        // 下到一半、又换了新包的半截文件(<包名>.part):对不上现在这一版的删掉
+        for name in (try? FileManager.default.contentsOfDirectory(atPath: d.path)) ?? []
+        where name.hasPrefix("\(id).") && name.hasSuffix(".json.part") && name != keep + ".part" {
+            if (try? FileManager.default.removeItem(at: d.appendingPathComponent(name))) != nil { n += 1 }
+        }
         return n
     }
 
@@ -159,6 +182,8 @@ final class Library {
 
     /// 内存里那份是「上一版」(书目已换新包、新包还没下好)时,记下它是替哪个版本顶着的——免得每次要包都把旧包重读一遍。
     @ObservationIgnored private var staleFor: [String: String] = [:]
+    /// 正在后台补下新包的书(不进 progress:界面上不显示,也不与用户点的下载抢)。
+    @ObservationIgnored private var refreshingPacks: Set<String> = []
 
     /// 放上书桌(已在书桌上不动)。
     func putOnShelf(_ id: String) {
@@ -167,21 +192,69 @@ final class Library {
     }
 
     /// 加到书桌:下载这本书的内容包(已有就不再下)。书包已在本机,直接放上去。
+    /// 同一本书重复点不叠任务(走查 U-12);下载带进度、可取消。
     func add(_ b: BookInfo) async {
         if b.isDeskbook { putOnShelf(b.id); return }
-        guard !downloading.contains(b.id) else { return }
-        downloading.insert(b.id)
-        failed.remove(b.id)
-        defer { downloading.remove(b.id) }
-        if !isDownloaded(b) {
-            do {
-                let (data, resp) = try await Self.session.data(from: Self.base.appendingPathComponent(b.file))
-                guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-                _ = try JSONDecoder().decode(BookPack.self, from: data)   // 坏包不落盘
-                try data.write(to: dir.appendingPathComponent(b.file), options: .atomic)
-                Self.pruneOldPacks(id: b.id, keep: b.file, in: dir)
-            } catch { failed.insert(b.id); return }
+        if let t = tasks[b.id] { await t.value; return }
+        failed.remove(b.id); failedWhy[b.id] = nil
+        if isDownloaded(b) { shelve(b); return }
+        progress[b.id] = 0
+        let t = Task { [weak self] in await self?.fetchPack(b) ?? () }
+        tasks[b.id] = t
+        await t.value
+        guard tasks[b.id] == t else { return }       // 这期间取消过、又点了一次:那一轮的状态归那一轮管
+        tasks[b.id] = nil
+        progress[b.id] = nil
+    }
+
+    /// 取消正在下的这一本:任务停掉,半截文件删掉,状态清干净,界面回到「放上书桌」,
+    /// 不留「没下下来」的红字、也不自己再弹什么出来(不回退走查 U-5)。
+    func cancel(_ id: String) {
+        tasks[id]?.cancel()
+        tasks[id] = nil
+        progress[id] = nil
+        failed.remove(id); failedWhy[id] = nil
+    }
+
+    /// 真正去下一份核心包:写进自己的半截文件(`<包名>.part`),带进度、可取消、断了下次接着下。
+    /// 分母取响应里的长度,服务器不报就用清单里的 bytes。核得开才写进书包目录(坏包不落盘)。
+    private func fetchPack(_ b: BookInfo) async {
+        let part = dir.appendingPathComponent(b.file + ".part")
+        do {
+            let dl = RangeDownloader(url: Self.base.appendingPathComponent(b.file), file: part, expected: Int64(b.bytes), timeout: 60)
+            try await dl.run { p in Task { @MainActor in if self.progress[b.id] != nil { self.progress[b.id] = p } } }
+            try Task.checkCancellation()
+            let data = try Data(contentsOf: part)
+            _ = try JSONDecoder().decode(BookPack.self, from: data)   // 坏包不落盘
+            try data.write(to: dir.appendingPathComponent(b.file), options: .atomic)
+            try? FileManager.default.removeItem(at: part)
+            Self.pruneOldPacks(id: b.id, keep: b.file, in: dir)
+        } catch is CancellationError {
+            try? FileManager.default.removeItem(at: part)      // 取消:半截文件不留
+            return
+        } catch {
+            if (error as? URLError)?.code == .cancelled { try? FileManager.default.removeItem(at: part); return }
+            // 断了 / 坏包:半截文件留着,「重试」时接着下(坏包那一份下次会被服务器整份重发)
+            failed.insert(b.id)
+            failedWhy[b.id] = Self.why(error)
+            return
         }
+        shelve(b)
+    }
+
+    /// 下载失败的一句话:断网 / 超时分开说,别的照旧「没下下来」。
+    nonisolated static func why(_ error: Error) -> String {
+        if let d = error as? DeskbookError { return d.errorDescription ?? "没下下来" }
+        guard let e = error as? URLError else { return "没下下来" }
+        switch e.code {
+        case .notConnectedToInternet, .networkConnectionLost, .cannotConnectToHost, .cannotFindHost, .dnsLookupFailed: return "网络断了"
+        case .timedOut: return "网慢，超时了"
+        default: return "没下下来"
+        }
+    }
+
+    /// 包已在本机:放上书桌,顺手把白话、读法、组包拉下来。
+    private func shelve(_ b: BookInfo) {
         if !shelf.contains(b.id) { shelf.append(b.id); UserDefaults.standard.set(shelf, forKey: "desk.shelf") }
         Task { await BaihuaStore.shared.prefetch(b) }     // 白话深读包随书拉;没拉到不碍事,第一次打开时再补
         Task { await StudyStore.ensure(b) }               // 读法包同理(清单有 study 才拉)
@@ -241,7 +314,7 @@ final class Library {
             url = anyPack(b, in: dir) ?? anyPack(b, in: Self.bundled)
             if url != nil {
                 staleFor[b.id] = b.version
-                if !downloading.contains(b.id) { Task { await self.refreshPack(b) } }
+                if tasks[b.id] == nil, !refreshingPacks.contains(b.id) { Task { await self.refreshPack(b) } }
             }
         }
         guard let url, let d = try? Data(contentsOf: url), let p = try? JSONDecoder().decode(BookPack.self, from: d) else { staleFor[b.id] = nil; return nil }
@@ -250,10 +323,10 @@ final class Library {
 
     /// 后台补下清单上的新包(下好才换,换完重读)。
     private func refreshPack(_ b: BookInfo) async {
-        guard !downloading.contains(b.id) else { return }
-        downloading.insert(b.id)
-        defer { downloading.remove(b.id) }
-        guard let (data, resp) = try? await Self.session.data(from: Self.base.appendingPathComponent(b.file)),
+        guard tasks[b.id] == nil, !refreshingPacks.contains(b.id) else { return }
+        refreshingPacks.insert(b.id)
+        defer { refreshingPacks.remove(b.id) }
+        guard let (data, resp) = try? await Self.packSession.data(from: Self.base.appendingPathComponent(b.file)),
               (resp as? HTTPURLResponse)?.statusCode == 200, (try? JSONDecoder().decode(BookPack.self, from: data)) != nil else { return }
         guard (try? data.write(to: dir.appendingPathComponent(b.file), options: .atomic)) != nil else { return }
         Self.pruneOldPacks(id: b.id, keep: b.file, in: dir)
