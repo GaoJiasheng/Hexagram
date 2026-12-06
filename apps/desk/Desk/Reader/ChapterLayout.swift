@@ -1354,6 +1354,8 @@ final class ChapterLayout {
                 pillarEnds[p.seg, default: []].append((pi, NSMaxRange(r)))
             }
         }
+        // 这一章排出来的第一段还没排(从前一章接过来的节,节头「接上 · 节名」排在它前面)
+        var firstShown = true
         for (i, s) in ch.segs.enumerated() {
             // 筛读:不在路径上的段不排;连着的几段在第一段处收成一行小字(同段名行的字号与颜色),点了展开这一处。
             // 这一行不属于任何段(.deskSeg -1),页首段、续读都落在路径上的段上;段号照旧,划线、注释坐标不受影响
@@ -1453,6 +1455,16 @@ final class ChapterLayout {
                 if let ck { h.addAttribute(.deskCard, value: ck, range: NSRange(location: 0, length: h.length - 1)) }
                 return h
             }
+            // 从前一章接过来、到这一章才收的节(周易系辞下《本义》第九章跨底本第七、八两章):章里排出来的第一段前面
+            // 出「接上 · 节名」(同网站阅读页屏首的续节头),免得这一章开头读者不知道还在哪一节里。只有节跨章的书才有,别的书一个字节不变
+            if firstShown {
+                for sec in secs where sec.from.ch < ch.no && study?.sectionHeaded(sec) == true {
+                    guard let h = secHead(sec) else { continue }
+                    h.replaceCharacters(in: NSRange(location: 0, length: 0), with: "接上 · ")      // 沿用后面字的样式与可点的卡
+                    block.append(h)
+                }
+            }
+            firstShown = false
             let inlineHeads = Set(exPieces.dropFirst().flatMap(\.heads).map(\.key))
             for sec in secs where sec.from.ch == ch.no && sec.from.seg == i && study?.sectionHeaded(sec) == true && !inlineHeads.contains(sec.key) {
                 guard let h = secHead(sec) else { continue }
