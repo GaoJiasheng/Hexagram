@@ -138,7 +138,7 @@ function yijingMarks(book, wenyanSrc, cards, err) {
 
 // —— 合并:人写的为底,派生片段补进来;同一个键两边都写了算错(免得静默覆盖人核过的字)——
 const MAP_KEYS = ['layers', 'cards', 'sets', 'speakers', 'skeleton', 'stanzas', 'dissect']
-const SCALAR_KEYS = ['kind', 'source']   // 整份照搬(不拆不拼)
+const SCALAR_KEYS = ['kind', 'source', 'prosody']   // 整份照搬(不拆不拼);prosody 是第二轮诗词曲的机算格律(study-apply 拼进暂存,§8.1b)
 const LIST_KEYS = ['xrefs', 'recite', 'quiz', 'paths', 'indexes', 'parallel', 'flaws']
 function merge(base, part, where, err) {
   for (const [k, v] of Object.entries(part)) {

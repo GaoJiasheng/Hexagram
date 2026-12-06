@@ -283,14 +283,16 @@ export function collectOne(id, pack, opts = {}) {
   stats.skippedSets = skippedSets
 
   // —— 论证骨架
-  const skel = Object.entries(pack.skeleton || {}).sort((a, b) => a[0] - b[0]).map(([ch, sk]) => {
+  const onlyHref = (a) => (a ? { h: a.h, t: a.t } : a)
+  const skel =Object.entries(pack.skeleton || {}).sort((a, b) => a[0] - b[0]).map(([ch, sk]) => {
     const c = CH(`skeleton.${ch}`, Number(ch))
     return strip({
       ch: Number(ch), t: c?.ct || c?.t, h: c?.h, thesis: sk.thesis,
       steps: (sk.steps || []).map((st, i) => strip({
         // 步上没写 gist 的(孙子五十来步):回落到它起头那一段的段旨(marks[章][段].gist);两样都没有就不出
         title: st.title, gist: st.gist || pack.marks?.[ch]?.[st.from]?.gist,
-        at: R(`skeleton.${ch}.steps[${i}]「${st.title}」`, { ch: Number(ch), seg: st.from, ...(st.k ? { k: st.k } : {}) }),
+        // 读法页步名只用 at.h 成链接(DufaPage skeleton),原文片段 x 不显示:不带 x(古文观止 187 章 903 步,带上 x 分片 441 KB 过线)
+        at: onlyHref(R(`skeleton.${ch}.steps[${i}]「${st.title}」`, { ch: Number(ch), seg: st.from, ...(st.k ? { k: st.k } : {}) })),
         lists: (st.lists || []).map((l, li) => ({
           title: l.title,
           items: l.items.map((x, xi) => strip({ k: x.k, at: x.at ? R(`skeleton.${ch}.steps[${i}].lists[${li}][${xi}]「${x.k}」`, x.at) : undefined })),
