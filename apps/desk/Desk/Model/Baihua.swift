@@ -594,6 +594,20 @@ final class BaihuaStore {
     /// 最近一次没取到白话包的书(白话深读页据此给「没取到 · 重试」,不一直转圈)。
     private(set) var failed: Set<String> = []
     @ObservationIgnored private var files: [String: (name: String, file: BHFile)] = [:]
+    /// 最近用过的几本留在内存里,多了放掉最久没用的(走查 P-10:此前读过的白话包一直不放,一本大书约 20 MB)。
+    /// 放掉的再用到时照旧后台重读(解包在后台线程)。只放掉一分钟内没人问过的:几本书的阅读页叠着开时(跨书互指),
+    /// 底下那几页重画还要用,放了又读、读了又放会来回折腾。
+    @ObservationIgnored private var lastUse: [String: Date] = [:]
+    static let keep = 3
+    private func touch(_ id: String) { lastUse[id] = Date() }
+    private func evict() {
+        let idle = Date().addingTimeInterval(-60)
+        while files.count > Self.keep,
+              let old = files.keys.min(by: { (lastUse[$0] ?? .distantPast) < (lastUse[$1] ?? .distantPast) }),
+              (lastUse[old] ?? .distantPast) < idle {
+            files[old] = nil; lastUse[old] = nil
+        }
+    }
 
     private let dir: URL = {
         let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("packs", isDirectory: true)
@@ -609,7 +623,7 @@ final class BaihuaStore {
     /// 内存里有的那一份(没载入返回 nil,并在后台载入)。
     func file(_ b: BookInfo) -> BHFile? {
         _ = version
-        if let f = files[b.id] { if f.name != b.baihua?.file { Task { await ensure(b) } }; return f.file }
+        if let f = files[b.id] { touch(b.id); if f.name != b.baihua?.file { Task { await ensure(b) } }; return f.file }
         if !failed.contains(b.id) { Task { await ensure(b) } }     // 失败过的等用户点重试(或下次启动),免得每次重画都去连
         return nil
     }
@@ -658,6 +672,8 @@ final class BaihuaStore {
 
     private func adopt(_ id: String, _ name: String, _ f: BHFile) {
         files[id] = (name, f)
+        touch(id)
+        evict()
         if lastGood(id) != name { UserDefaults.standard.set(name, forKey: "desk.baihua.\(id)"); cleanup(id, keep: name) }
         version += 1
     }
