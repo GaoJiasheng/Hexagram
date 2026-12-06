@@ -227,10 +227,10 @@ function extrasG(id, book, notes) {
       if (!cols.includes(m[1])) cols.push(m[1])
       cells[`${m[2]}|${m[1]}`] = { title: c.title, at: { ch: c.no }, n: c.segs.length }
     }
-    x.outline = { kind: 'matrix', title: '三品 × 六部', note: '照原书篇目排；格内是这一篇收的药数', rows: rows.map((r) => ({ key: r, title: `${r}品` })), cols: cols.map((c) => ({ key: c, title: c })), cells }
+    x.outline = { kind: 'matrix', title: '三品 × 六部', note: '照本站底本篇目排；格内是这一篇收的药数', rows: rows.map((r) => ({ key: r, title: `${r}品` })), cols: cols.map((c) => ({ key: c, title: c })), cells }
     const items = []
     for (const c of book.chapters) c.segs.forEach((s, i) => { const name = /^([^　\s，。]{1,8})　/.exec(s.o || '')?.[1]; if (name) items.push({ title: name, at: { ch: c.no, seg: i, k: name }, note: c.title }) })
-    x.indexes.push({ key: 'herbs', title: '药名', note: '按原书次序；只列出处', items })
+    x.indexes.push({ key: 'herbs', title: '药名', note: '按本站底本次序；只列出处', items })
   }
   return x
 }
@@ -295,7 +295,7 @@ function extrasH(id, book, notes, spread) {
   const x = { recite: [], paths: [] }
   if (id === 'ditiansui') {
     // 原文(歌诀)· 原注 · 任氏曰(连同其后的续段与命例):原文段 = 章首段,或下一段以「原注」起
-    x.layers = { jing: { name: '原文', style: 'flush-bold', note: '旧题京图撰、刘基注的歌诀本文', toc: '歌诀本文' }, zhu: { name: '原注', style: 'indent', toc: '旧注' }, ren: { name: '任氏曰', style: 'flush', toc: '任铁樵的阐微与命例' } }
+    x.layers = { jing: { name: '原文', style: 'flush-bold', note: '旧题京图撰的歌诀本文', toc: '歌诀本文' }, zhu: { name: '原注', style: 'indent', note: '旧题刘基所注', toc: '旧注' }, ren: { name: '任氏曰', style: 'flush', toc: '任铁樵的阐微与命例' } }
     x.marks = {}
     const jing = []
     for (const c of book.chapters) c.segs.forEach((s, i) => {
