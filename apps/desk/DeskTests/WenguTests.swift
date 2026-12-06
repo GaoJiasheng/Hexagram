@@ -95,10 +95,14 @@ final class WenguTests: XCTestCase {
             "off": ReviewCard(level: 0, due: "2026-12-01", intro: "x", off: true),
             "later": ReviewCard(level: 2, due: "2026-12-09", intro: "x"),
         ]
-        // 到期的:逾期最久在先,同日低级在先;然后新卡按划线先后(d、e);「道」一个字不进;删了的、不温的不进
-        XCTAssertEqual(ReviewRule.queue(hs, cards: cards, today: t, remaining: 20, newLeft: 5), ["a", "c", "b", "d", "e"])
+        // 到期的:逾期最久在先,同日低级在先;然后新卡新划的先(e、d);「道」一个字不进;删了的、不温的不进
+        XCTAssertEqual(ReviewRule.queue(hs, cards: cards, today: t, remaining: 20, newLeft: 5), ["a", "c", "b", "e", "d"])
         // 新卡额度 1
-        XCTAssertEqual(ReviewRule.queue(hs, cards: cards, today: t, remaining: 20, newLeft: 1), ["a", "c", "b", "d"])
+        XCTAssertEqual(ReviewRule.queue(hs, cards: cards, today: t, remaining: 20, newLeft: 1), ["a", "c", "b", "e"])
+        // 当天划的第二天起才进
+        let made = ReviewDay.local(hs[4].at)
+        XCTAssertFalse(ReviewRule.queue(hs, cards: [:], today: made, remaining: 20, newLeft: 20).contains("e"))
+        XCTAssertTrue(ReviewRule.queue(hs, cards: [:], today: ReviewDay.add(1, to: made), remaining: 20, newLeft: 20).contains("e"))
         // 总额度 2
         XCTAssertEqual(ReviewRule.queue(hs, cards: cards, today: t, remaining: 2, newLeft: 5), ["a", "c"])
         XCTAssertEqual(ReviewRule.queue(hs, cards: cards, today: t, remaining: 0, newLeft: 5), [])
@@ -112,7 +116,7 @@ final class WenguTests: XCTestCase {
         let s = ReviewStore(file: file, defaults: defaults)
         XCTAssertEqual(s.daily, 20)
         let hs = [h("a", at: 1), h("b", at: 2)]
-        XCTAssertEqual(s.queue(hs, today: "2026-12-07"), ["a", "b"])
+        XCTAssertEqual(s.queue(hs, today: "2026-12-07"), ["b", "a"], "新划的先")
         s.answer("a", .remembered, today: "2026-12-07")
         s.answer("b", .forgot, today: "2026-12-07")
         XCTAssertEqual(s.doneToday("2026-12-07"), 2)

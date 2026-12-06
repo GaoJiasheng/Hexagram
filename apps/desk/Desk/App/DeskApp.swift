@@ -14,7 +14,8 @@ struct DeskApp: App {
                 .tint(Ink.cinnabar)
                 .environment(\.locale, Locale(identifier: "zh_CN"))
                 // 「用书桌打开」(隔空投送、文件、分享菜单):书包先过一遍确认卡片
-                .onOpenURL { url in if url.isFileURL { ImportCenter.shared.open(url) } }
+                // 深链 guanxiangdesk://wengu[/review]:打开温故(札记 / 温习)
+                .onOpenURL { url in if url.isFileURL { ImportCenter.shared.open(url) } else { WenguRouter.shared.handle(url) } }
                 .task {
                     // 文章里的动图静音循环播、不打断别的 App 正放的声音:音频会话的设置挪到第一次放动图时(AmbientAudio,
                     // 走查 P-3:启动时设它要占主线程约 90 毫秒)
@@ -158,6 +159,7 @@ private struct Root: View {
             if env("DESK_PERF", "") == "1" { ReadDaysStore.shared.debugBenchWrite(); Stats.shared.debugBenchFull() }
             if env("DESK_STATS", "") == "1" { await StatsSeed.run() }
             if env("DESK_SEEDMIG", "") == "1" { seedMigration() }
+            if env("DESK_WENGU_SEED", "") == "1" { await WenguSeed.run() }
             // DESK_ADD_N=15:把书目里前 15 本官方典籍下到本机(量内存用);DESK_PACKS_ALL=1:照改之前的统计把下过的书整本读进内存
             if let n = Int(env("DESK_ADD_N", "")) {
                 await Library.shared.refresh()

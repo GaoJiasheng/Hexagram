@@ -47,14 +47,15 @@ struct ArticleBookScreen: View {
     let pack: BookPack
     @State private var cur: BaihuaTarget
 
-    init(book: BookInfo, pack: BookPack, start: ReadPos?) {
+    /// flash:打开就闪这条划线(从「温故 · 札记」点回原处)。
+    init(book: BookInfo, pack: BookPack, start: ReadPos?, flash: String? = nil) {
         self.book = book
         self.pack = pack
         // 第 0 章 = 全书总览(书包有 overview.json 时);其余夹在 1…章数
         let want = start?.ch ?? 1
         let no = want == 0 && pack.overview != nil ? 0 : min(max(want, 1), max(pack.chapters.count, 1))
         let block = (start?.seg ?? 0) > 0 ? start?.seg : nil      // 续读:落到上次读到的那一块
-        _cur = State(initialValue: BaihuaTarget(book: book, chapter: pack.chapter(no) ?? pack.chapters[0], block: block, flash: nil, bookMode: true))
+        _cur = State(initialValue: BaihuaTarget(book: book, chapter: pack.chapter(no) ?? pack.chapters[0], block: block, flash: flash, bookMode: true))
     }
 
     var body: some View {

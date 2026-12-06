@@ -10,6 +10,9 @@ struct DeskHome: View {
     @State private var showAccount = false
     @State private var showStats = false
     @State private var showGoal = false
+    /// 正开着的「温故」(札记 / 温习):与统计一样 push 进来。
+    @State private var wengu: WenguFace?
+    @State private var router = WenguRouter.shared
     /// 书包的首页(第一次打开、长按「这本书」、书目里点书包那一行)。
     @State private var home: BookInfo?
     @State private var catalogFocus: String?
@@ -32,6 +35,7 @@ struct DeskHome: View {
             page
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(isPresented: $showStats) { StatsScreen() }
+                .navigationDestination(item: $wengu) { WenguScreen(face: $0) }
         }
     }
 
@@ -56,6 +60,7 @@ struct DeskHome: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             if !library.shelf.isEmpty {
                                 VStack(alignment: .leading, spacing: 30) {
+                                    WenguHomeCard { wengu = $0 }
                                     week(wide: false)
                                     today
                                 }
@@ -65,6 +70,7 @@ struct DeskHome: View {
                     } else {
                         if let b = recent { resumeCard(b) }
                         if library.shelf.isEmpty { emptyDesk; addButton } else {
+                            WenguHomeCard { wengu = $0 }
                             week(wide: pad && contentW >= 720)      // iPad mini 竖屏放不下右边三句(会截成「1 小时 2…」)
                             shelf
                             today
@@ -101,12 +107,25 @@ struct DeskHome: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + (busy ? 0.6 : 0)) { if r.home { home = b } else { read(b, chapter: r.ch) } }
         }
         .sheet(isPresented: $showAccount) { AccountSheet() }
+        // 深链 guanxiangdesk://wengu[/review]:先收起正开着的面板,再打开温故(已开着的由温故自己换面)
+        .onChange(of: router.request) { _, r in
+            guard let r, wengu == nil else { return }
+            router.request = nil
+            let busy = showCatalog || showAccount || showGoal || home != nil || reading != nil || showStats
+            showCatalog = false; showAccount = false; showGoal = false; home = nil; reading = nil; showStats = false
+            DispatchQueue.main.asyncAfter(deadline: .now() + (busy ? 0.6 : 0)) { wengu = r }
+        }
         .sheet(isPresented: $showGoal) { GoalSheet() }
         #if DEBUG
         .task { if ProcessInfo.processInfo.environment["DESK_ACCOUNT"] == "1" { try? await Task.sleep(nanoseconds: 800_000_000); showAccount = true } }
         // DESK_OPEN=bookhome DESK_BOOK=…:走真实的弹出方式打开书首页(iPad 全屏、手机页卡)
         .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "bookhome", let b = library.book(ProcessInfo.processInfo.environment["DESK_BOOK"] ?? "") { try? await Task.sleep(nanoseconds: 1_200_000_000); home = b } }
         .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "stats" { try? await Task.sleep(nanoseconds: 900_000_000); showStats = true } }
+        // DESK_OPEN=wengu / review:直接打开温故的札记 / 温习
+        .task {
+            let o = ProcessInfo.processInfo.environment["DESK_OPEN"]
+            if o == "wengu" || o == "review" { try? await Task.sleep(nanoseconds: 1_200_000_000); wengu = o == "review" ? .review : .notes }
+        }
         .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "catalog" { try? await Task.sleep(nanoseconds: 900_000_000); catalogFocus = ProcessInfo.processInfo.environment["DESK_FOCUS"]; showCatalog = true } }
         #endif
         .fullScreenCover(item: $reading) { o in
@@ -150,7 +169,11 @@ struct DeskHome: View {
                 Text("书桌").font(Fonts.song(34 * k, bold: true)).foregroundStyle(Ink.text)
             }
             Spacer()
-            AccountButton(scale: pad ? 1.15 : 1) { showAccount = true }.padding(.top, 4)
+            HStack(spacing: 10) {
+                WenguButton(scale: pad ? 1.15 : 1) { wengu = .notes }
+                AccountButton(scale: pad ? 1.15 : 1) { showAccount = true }
+            }
+            .padding(.top, 4)
         }
     }
 

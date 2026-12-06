@@ -59,8 +59,13 @@ enum ReviewDay {
         return c
     }()
 
-    /// 今天(本地日)。
-    static var today: String { local(Date()) }
+    /// 今天(本地日)。调试版可用 DESK_TODAY_OFFSET=n 把「今天」往后挪 n 天(验调度推后用)。
+    static var today: String {
+        #if DEBUG
+        if let o = ProcessInfo.processInfo.environment["DESK_TODAY_OFFSET"], let n = Int(o) { return add(n, to: local(Date())) }
+        #endif
+        return local(Date())
+    }
 
     /// 某一刻的本地日(与 ReadDaysStore.day 同一算法)。
     static func local(_ d: Date, calendar: Calendar = .current) -> String {
@@ -162,7 +167,8 @@ enum ReviewRule {
     /// 进不进温习:活的、去掉标点后至少 2 个字。
     static func eligible(_ h: Highlight) -> Bool { !h.deleted && meaningfulCount(h.text) >= 2 }
 
-    /// 今天的队列(划线 id):到期的旧卡(逾期最久的先,同日低级在先)→ 可引入的新卡(按划线先后,旧的先)。
+    /// 今天的队列(划线 id):到期的旧卡(逾期最久的先,同日低级在先)→ 可引入的新卡。
+    /// 新卡:今天以前划的(当天划的第二天起才来),新划的先(趁热);每天限量,积压的旧划线慢慢补进来。
     /// remaining = 今天还能温几条;newLeft = 今天还能引入几条新卡。
     static func queue(_ hs: [Highlight], cards: [String: ReviewCard], today: String, remaining: Int, newLeft: Int) -> [String] {
         guard remaining > 0 else { return [] }
@@ -171,7 +177,7 @@ enum ReviewRule {
         for h in hs where eligible(h) {
             if let c = cards[h.id] {
                 if !c.off && c.due <= today { due.append((h, c)) }
-            } else {
+            } else if ReviewDay.local(h.at) < today {
                 fresh.append(h)
             }
         }
@@ -180,7 +186,7 @@ enum ReviewRule {
             if a.1.level != b.1.level { return a.1.level < b.1.level }
             return a.0.id < b.0.id
         }
-        fresh.sort { $0.at != $1.at ? $0.at < $1.at : $0.id < $1.id }
+        fresh.sort { $0.at != $1.at ? $0.at > $1.at : $0.id < $1.id }
         let ids = due.map(\.0.id) + fresh.prefix(max(0, newLeft)).map(\.id)
         return Array(ids.prefix(remaining))
     }
