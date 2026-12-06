@@ -1962,7 +1962,7 @@
    },
    {
     "type": "figure",
-    "caption": "讼卦卦画：六爻自下而上读。阳爻(—)画一条实心长横，阴爻(--)画中间断开的两段。下三爻是 ☵ 坎（水/险），上三爻是 ☰ 乾（天/健）。出处：hexagrams.json 讼卦 binary 010111（下标0=初爻）。",
+    "caption": "讼卦卦画：六爻自下而上读。阳爻（—）画一条实心长横，阴爻（--）画中间断开的两段。下三爻是 ☵ 坎（水/险），上三爻是 ☰ 乾（天/健）。出处：hexagrams.json 讼卦 binary 010111（下标0=初爻）。",
     "svg": "<svg viewBox=\"0 0 360 300\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"180\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"18\">天水讼 · 卦画</text><g stroke-width=\"0\"><rect x=\"110\" y=\"50\" width=\"140\" height=\"16\" style=\"fill:var(--ink)\"/><rect x=\"110\" y=\"86\" width=\"140\" height=\"16\" style=\"fill:var(--ink)\"/><rect x=\"110\" y=\"122\" width=\"140\" height=\"16\" style=\"fill:var(--ink)\"/><rect x=\"110\" y=\"158\" width=\"60\" height=\"16\" style=\"fill:var(--ink)\"/><rect x=\"190\" y=\"158\" width=\"60\" height=\"16\" style=\"fill:var(--ink)\"/><rect x=\"110\" y=\"194\" width=\"140\" height=\"16\" style=\"fill:var(--ink)\"/><rect x=\"110\" y=\"230\" width=\"60\" height=\"16\" style=\"fill:var(--ink)\"/><rect x=\"190\" y=\"230\" width=\"60\" height=\"16\" style=\"fill:var(--ink)\"/></g><g font-size=\"13\" style=\"fill:var(--cinnabar)\" text-anchor=\"start\"><text x=\"262\" y=\"63\">上九</text><text x=\"262\" y=\"99\">九五</text><text x=\"262\" y=\"135\">九四</text><text x=\"262\" y=\"171\">六三</text><text x=\"262\" y=\"207\">九二</text><text x=\"262\" y=\"243\">初六</text></g><g font-size=\"13\" style=\"fill:var(--ink)\" text-anchor=\"end\"><text x=\"96\" y=\"99\">☰ 乾(天·健)</text><text x=\"96\" y=\"207\">☵ 坎(水·险)</text></g><line x1=\"105\" y1=\"146\" x2=\"255\" y2=\"146\" style=\"stroke:var(--line)\" stroke-dasharray=\"4 4\"/></svg>"
    },
    {
@@ -3584,7 +3584,7 @@
    },
    {
     "type": "p",
-    "text": "先看这卦长什么样。泰卦叫「地天泰」，上半截是坤（☷,代表地），下半截是乾（☰,代表天）。一个普通人第一反应肯定是：天不该在上、地不该在下吗？怎么反过来了，还说是好卦？"
+    "text": "先看这卦长什么样。泰卦叫「地天泰」，上半截是坤（☷，代表地），下半截是乾（☰，代表天）。一个普通人第一反应肯定是：天不该在上、地不该在下吗？怎么反过来了，还说是好卦？"
    },
    {
     "type": "p",
@@ -4658,7 +4658,7 @@
    },
    {
     "type": "figure",
-    "caption": "上下两经卦分解：下卦乾(☰)三阳爻为「天」，上卦离(☲)中间断、外两实为「火/日」。火高悬于天，光无所不照——这就是「大有」之象。出处：hexagrams.json upperTrigram=li、lowerTrigram=qian，imagery「火在天上，大有」。",
+    "caption": "上下两经卦分解：下卦乾（☰）三阳爻为「天」，上卦离（☲）中间断、外两实为「火/日」。火高悬于天，光无所不照——这就是「大有」之象。出处：hexagrams.json upperTrigram=li、lowerTrigram=qian，imagery「火在天上，大有」。",
     "svg": "<svg width=\"100%\" viewBox=\"0 0 680 300\" role=\"img\" style=\"font-family:var(--font-serif)\"><title>大有上下经卦分解</title><desc>上卦离为火为日，下卦乾为天。</desc><rect x=\"90\" y=\"40\" width=\"500\" height=\"110\" rx=\"8\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"0.5\"/><text x=\"130\" y=\"75\" style=\"fill:var(--cinnabar)\" font-size=\"34\">☲</text><text x=\"185\" y=\"72\" style=\"fill:var(--ink)\" font-size=\"17\">上卦 · 离</text><text x=\"185\" y=\"96\" style=\"fill:var(--line)\" font-size=\"13\">为火、为日、为光明</text><text x=\"185\" y=\"120\" style=\"fill:var(--line)\" font-size=\"13\">挂得越高，照得越广</text><rect x=\"90\" y=\"165\" width=\"500\" height=\"110\" rx=\"8\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"0.5\"/><text x=\"130\" y=\"200\" style=\"fill:var(--ink)\" font-size=\"34\">☰</text><text x=\"185\" y=\"197\" style=\"fill:var(--ink)\" font-size=\"17\">下卦 · 乾</text><text x=\"185\" y=\"221\" style=\"fill:var(--line)\" font-size=\"13\">为天、为刚健、为根基</text><text x=\"185\" y=\"245\" style=\"fill:var(--line)\" font-size=\"13\">三阳实在，底子够硬</text></svg>"
    },
    {
@@ -5321,7 +5321,7 @@
    },
    {
     "type": "p",
-    "text": "《易经》每一卦都是六条横线（爻）摞起来的，而这六条，又能拆成上下两个「三条一组」的小积木，叫「经卦」，一共就八种（乾坤震巽坎离艮兑），各自代表一样自然界的东西。豫卦的搭法是：下面三爻是「坤」(☷)，上面三爻是「震」(☳)。坤是地、是「顺」（柔顺、跟着走）；震是雷、是「动」（发动、振奋起来）。所以这卦的全名叫「雷地豫」——雷在地上面。"
+    "text": "《易经》每一卦都是六条横线（爻）摞起来的，而这六条，又能拆成上下两个「三条一组」的小积木，叫「经卦」，一共就八种（乾坤震巽坎离艮兑），各自代表一样自然界的东西。豫卦的搭法是：下面三爻是「坤」（☷），上面三爻是「震」（☳）。坤是地、是「顺」（柔顺、跟着走）；震是雷、是「动」（发动、振奋起来）。所以这卦的全名叫「雷地豫」——雷在地上面。"
    },
    {
     "type": "p",
@@ -5351,7 +5351,7 @@
    },
    {
     "type": "figure",
-    "caption": "上下两个经卦的分解：下卦坤(☷)是地、性子「顺」；上卦震(☳)是雷、性子「动」。合起来——先顺、再动，顺着情理去发动，就是豫。彖传那句「顺以动」，讲的就是这个上下结构。这也是豫卦快乐的「正确打开方式」：不是瞎冲，是踩着势头冲。",
+    "caption": "上下两个经卦的分解：下卦坤（☷）是地、性子「顺」；上卦震（☳）是雷、性子「动」。合起来——先顺、再动，顺着情理去发动，就是豫。彖传那句「顺以动」，讲的就是这个上下结构。这也是豫卦快乐的「正确打开方式」：不是瞎冲，是踩着势头冲。",
     "svg": "<svg viewBox='0 0 560 300' xmlns='http://www.w3.org/2000/svg' role='img' style='width:100%;height:auto;font-family:var(--font-serif)'><g font-size='15'><text x='280' y='30' text-anchor='middle' font-size='17' style='fill:var(--ink)'>雷地豫 = 上震(雷·动) + 下坤(地·顺)</text><text x='150' y='80' text-anchor='middle' font-size='40' style='fill:var(--ink)'>☳</text><text x='150' y='118' text-anchor='middle' style='fill:var(--cinnabar)'>上卦 · 震为雷</text><text x='150' y='142' text-anchor='middle' font-size='13' style='fill:var(--ink)'>取象:雷 · 性情:动(振奋发动)</text><text x='150' y='162' text-anchor='middle' font-size='13' style='fill:var(--ink)'>家中排行:长男</text><text x='410' y='80' text-anchor='middle' font-size='40' style='fill:var(--ink)'>☷</text><text x='410' y='118' text-anchor='middle' style='fill:var(--cinnabar)'>下卦 · 坤为地</text><text x='410' y='142' text-anchor='middle' font-size='13' style='fill:var(--ink)'>取象:地 · 性情:顺(柔顺随和)</text><text x='410' y='162' text-anchor='middle' font-size='13' style='fill:var(--ink)'>家中排行:母</text><line x1='120' y1='210' x2='440' y2='210' stroke-width='1' style='stroke:var(--line)'/><text x='280' y='240' text-anchor='middle' font-size='15' style='fill:var(--ink)'>先「顺」后「动」= 顺着情理去发动 = 豫</text><text x='280' y='268' text-anchor='middle' font-size='13' style='fill:var(--line)'>坤母在下、震长男在上:家道兴而生乐</text></g></svg>"
    },
    {
@@ -5976,7 +5976,7 @@
    },
    {
     "type": "p",
-    "text": "先看「蛊」长什么样。它由上下两个「经卦」（三画的小卦）叠成：下面是「巽」(☴)，上面是「艮」(☶)。巽是风、是逊顺、是钻进去（攻入）；艮是山、是停止、是不动。所以这卦的画面是：山下面起了一阵风。"
+    "text": "先看「蛊」长什么样。它由上下两个「经卦」（三画的小卦）叠成：下面是「巽」（☴），上面是「艮」（☶）。巽是风、是逊顺、是钻进去（攻入）；艮是山、是停止、是不动。所以这卦的画面是：山下面起了一阵风。"
    },
    {
     "type": "figure",
@@ -5989,7 +5989,7 @@
    },
    {
     "type": "figure",
-    "caption": "上下经卦分解。下卦巽（☴,风/逊顺/长女），上卦艮（☶,山/静止/少男）。两者叠加，「风遇山而郁结、山经风而剥蚀」，就是「积弊成蛊」的象。出处：卦象由 binary 011001 拆分，取象据《说卦》通行训。",
+    "caption": "上下经卦分解。下卦巽（☴，风/逊顺/长女），上卦艮（☶，山/静止/少男）。两者叠加，「风遇山而郁结、山经风而剥蚀」，就是「积弊成蛊」的象。出处：卦象由 binary 011001 拆分，取象据《说卦》通行训。",
     "svg": "<svg viewBox=\"0 0 360 230\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><g><text x=\"90\" y=\"40\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"32\">☶</text><text x=\"90\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">上卦 · 艮</text><text x=\"90\" y=\"92\" text-anchor=\"middle\" style=\"fill:var(--line)\" font-size=\"12\">山 · 止 · 少男</text></g><g><text x=\"90\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"32\">☴</text><text x=\"90\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">下卦 · 巽</text><text x=\"90\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--line)\" font-size=\"12\">风 · 入 · 长女</text></g><line x1=\"185\" y1=\"30\" x2=\"185\" y2=\"200\" style=\"stroke:var(--line)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"275\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">风郁于山下</text><text x=\"275\" y=\"120\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">不通则坏</text><text x=\"275\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">蛊 = 积弊待治</text></svg>"
    },
    {
@@ -9424,7 +9424,7 @@
    },
    {
     "type": "figure",
-    "caption": "坎卦六爻图：自下而上读，初爻在最下。阴爻(--)断开、阳爻(—)连通。本卦 binary 为 010010，故初六阴、九二阳、六三阴、六四阴、九五阳、上六阴。坎卦是两个☵坎相叠，每个☵都是「中间一根阳、上下两根阴」——像一道河谷：两岸是土（阴），中间一股水（阳）在流。",
+    "caption": "坎卦六爻图：自下而上读，初爻在最下。阴爻（--）断开、阳爻（—）连通。本卦 binary 为 010010，故初六阴、九二阳、六三阴、六四阴、九五阳、上六阴。坎卦是两个☵坎相叠，每个☵都是「中间一根阳、上下两根阴」——像一道河谷：两岸是土（阴），中间一股水（阳）在流。",
     "svg": "<svg viewBox=\"0 0 360 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"180\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">坎为水 ䷜</text><g><rect x=\"100\" y=\"50\" width=\"70\" height=\"12\" style=\"fill:var(--ink)\"/><rect x=\"190\" y=\"50\" width=\"70\" height=\"12\" style=\"fill:var(--ink)\"/><text x=\"300\" y=\"61\" style=\"fill:var(--ink-soft)\" font-size=\"13\">上六 阴</text><rect x=\"100\" y=\"85\" width=\"160\" height=\"12\" style=\"fill:var(--cinnabar)\"/><text x=\"300\" y=\"96\" style=\"fill:var(--cinnabar)\" font-size=\"13\">九五 阳·尊位</text><rect x=\"100\" y=\"120\" width=\"70\" height=\"12\" style=\"fill:var(--ink)\"/><rect x=\"190\" y=\"120\" width=\"70\" height=\"12\" style=\"fill:var(--ink)\"/><text x=\"300\" y=\"131\" style=\"fill:var(--ink-soft)\" font-size=\"13\">六四 阴</text><rect x=\"100\" y=\"170\" width=\"70\" height=\"12\" style=\"fill:var(--ink)\"/><rect x=\"190\" y=\"170\" width=\"70\" height=\"12\" style=\"fill:var(--ink)\"/><text x=\"300\" y=\"181\" style=\"fill:var(--ink-soft)\" font-size=\"13\">六三 阴</text><rect x=\"100\" y=\"205\" width=\"160\" height=\"12\" style=\"fill:var(--cinnabar)\"/><text x=\"300\" y=\"216\" style=\"fill:var(--cinnabar)\" font-size=\"13\">九二 阳·下卦中</text><rect x=\"100\" y=\"240\" width=\"70\" height=\"12\" style=\"fill:var(--ink)\"/><rect x=\"190\" y=\"240\" width=\"70\" height=\"12\" style=\"fill:var(--ink)\"/><text x=\"300\" y=\"251\" style=\"fill:var(--ink-soft)\" font-size=\"13\">初六 阴</text></g><line x1=\"30\" y1=\"145\" x2=\"275\" y2=\"145\" style=\"stroke:var(--line)\" stroke-dasharray=\"4 4\"/><text x=\"30\" y=\"160\" style=\"fill:var(--ink-faint)\" font-size=\"11\">上下分界</text><text x=\"30\" y=\"96\" style=\"fill:var(--ink-faint)\" font-size=\"11\">上坎☵</text><text x=\"30\" y=\"216\" style=\"fill:var(--ink-faint)\" font-size=\"11\">下坎☵</text></svg>"
    },
    {
@@ -9704,7 +9704,7 @@
    },
    {
     "type": "p",
-    "text": "先认这个卦长什么样。离卦是六根爻从下往上摞起来的，样子是「阳—阴—阳，阳—阴—阳」。它由两个一模一样的小三爻卦叠成，上面一个☲、下面一个☲,这个三爻卦就叫「离」，在八卦里代表「火」。所以全卦叫「离为火」——上下都是火，火上加火，光明叠着光明。"
+    "text": "先认这个卦长什么样。离卦是六根爻从下往上摞起来的，样子是「阳—阴—阳，阳—阴—阳」。它由两个一模一样的小三爻卦叠成，上面一个☲、下面一个☲，这个三爻卦就叫「离」，在八卦里代表「火」。所以全卦叫「离为火」——上下都是火，火上加火，光明叠着光明。"
    },
    {
     "type": "p",
@@ -13712,7 +13712,7 @@
    },
    {
     "type": "figure",
-    "caption": "损益相综图：把损卦(#41)整个上下颠倒，就得到益卦(#42)。损卦自下而上是 阳阳阴阴阴阳、益卦是 阳阴阴阴阳阳，两卦像一对倒影，在《易经》里紧挨着。损是「损下益上」、益是「损上益下」，正好反着来——所以它俩是「盛衰之始」。",
+    "caption": "损益相综图：把损卦（#41）整个上下颠倒，就得到益卦（#42）。损卦自下而上是 阳阳阴阴阴阳、益卦是 阳阴阴阴阳阳，两卦像一对倒影，在《易经》里紧挨着。损是「损下益上」、益是「损上益下」，正好反着来——所以它俩是「盛衰之始」。",
     "svg": "<svg viewBox=\"0 0 400 280\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"200\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"18\">损 ⇄ 益(综卦:上下颠倒)</text><text x=\"95\" y=\"54\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">损 · 山泽损 #41</text><g stroke-width=\"0\"><rect x=\"45\" y=\"70\" width=\"100\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"45\" y=\"92\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"103\" y=\"92\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"45\" y=\"114\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"103\" y=\"114\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"45\" y=\"136\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"103\" y=\"136\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"45\" y=\"158\" width=\"100\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"45\" y=\"180\" width=\"100\" height=\"11\" style=\"fill:var(--ink)\"/></g><text x=\"305\" y=\"54\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">益 · 风雷益 #42</text><g stroke-width=\"0\"><rect x=\"255\" y=\"70\" width=\"100\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"255\" y=\"92\" width=\"100\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"255\" y=\"114\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"313\" y=\"114\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"255\" y=\"136\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"313\" y=\"136\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"255\" y=\"158\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"313\" y=\"158\" width=\"42\" height=\"11\" style=\"fill:var(--ink)\"/><rect x=\"255\" y=\"180\" width=\"100\" height=\"11\" style=\"fill:var(--ink)\"/></g><path d=\"M 165 130 C 195 130 205 130 235 130\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><path d=\"M 235 130 l -9 -5 l 0 10 z\" style=\"fill:var(--cinnabar)\"/><path d=\"M 235 145 C 205 145 195 145 165 145\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><path d=\"M 165 145 l 9 -5 l 0 10 z\" style=\"fill:var(--cinnabar)\"/><text x=\"200\" y=\"232\" text-anchor=\"middle\" style=\"fill:var(--line)\" font-size=\"12\">损:损下益上 / 益:损上益下</text><text x=\"200\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--line)\" font-size=\"12\">「损、益,盛衰之始也」</text></svg>"
    },
    {
@@ -16010,7 +16010,7 @@
    },
    {
     "type": "p",
-    "text": "先认一下这一卦长什么样。易经每一卦由六根「爻」搭成，从下往上数：实心一长横是「阳爻」(——)，中间断开的两短横是「阴爻」(— —)。鼎卦六爻自下而上是：阴、阳、阳、阳、阴、阳。"
+    "text": "先认一下这一卦长什么样。易经每一卦由六根「爻」搭成，从下往上数：实心一长横是「阳爻」（——），中间断开的两短横是「阴爻」（— —）。鼎卦六爻自下而上是：阴、阳、阳、阳、阴、阳。"
    },
    {
     "type": "p",
@@ -16829,7 +16829,7 @@
    },
    {
     "type": "p",
-    "text": "六五是君位（第五位是一卦的尊位，相当于领导），又居上卦正中（「中」)。它「止」的对象很精准——不是别的，是「话」。这特别耐人寻味：**一个有地位的人，最该「止」住的，往往是自己的嘴**。话一旦说出去就收不回，多少懊悔都是「嘴快」惹的。「言有序」三个字尤其妙：它不是让你闭嘴当哑巴，而是让你「想清楚再说、一句一句说在点上」——**又一次印证「止不是不动，是不乱动」**。\n\n搁今天，这就是开会发言、跟人沟通、发朋友圈之前那「三秒钟的停顿」。情绪上头时先把话咽回去，等脑子理顺了再开口，那条差点发出去的冲动消息、那句差点脱口的气话，「悔」就这么「亡」掉了。六五是阴爻坐阳位，论「当位」其实是不当的，可它有一个「中」字保底——做人做事守住「适中、不偏激」，比死抠对错位置更要紧。这是艮卦给的一个温柔提醒：位置不完美不要紧，守住一个「中」，照样能把事办成。"
+    "text": "六五是君位（第五位是一卦的尊位，相当于领导），又居上卦正中（「中」）。它「止」的对象很精准——不是别的，是「话」。这特别耐人寻味：**一个有地位的人，最该「止」住的，往往是自己的嘴**。话一旦说出去就收不回，多少懊悔都是「嘴快」惹的。「言有序」三个字尤其妙：它不是让你闭嘴当哑巴，而是让你「想清楚再说、一句一句说在点上」——**又一次印证「止不是不动，是不乱动」**。\n\n搁今天，这就是开会发言、跟人沟通、发朋友圈之前那「三秒钟的停顿」。情绪上头时先把话咽回去，等脑子理顺了再开口，那条差点发出去的冲动消息、那句差点脱口的气话，「悔」就这么「亡」掉了。六五是阴爻坐阳位，论「当位」其实是不当的，可它有一个「中」字保底——做人做事守住「适中、不偏激」，比死抠对错位置更要紧。这是艮卦给的一个温柔提醒：位置不完美不要紧，守住一个「中」，照样能把事办成。"
    },
    {
     "type": "p",
@@ -17676,7 +17676,7 @@
    },
    {
     "type": "p",
-    "text": "先看它的长相。一卦六条横线，从下往上数。实心一长横是阳爻（叫「九」），中间断开的两短横是阴爻（叫「六」）。丰卦从下到上是：阳、阴、阳、阳、阴、阴。下面三爻（阳阴阳）合起来是『离』☲,离为火、为光明、为太阳；上面三爻（阳阴阴）合起来是『震』☳,震为雷、为动、为行动。所以丰卦的全名叫『雷火丰』，上是雷、下是火。"
+    "text": "先看它的长相。一卦六条横线，从下往上数。实心一长横是阳爻（叫「九」），中间断开的两短横是阴爻（叫「六」）。丰卦从下到上是：阳、阴、阳、阳、阴、阴。下面三爻（阳阴阳）合起来是『离』☲，离为火、为光明、为太阳；上面三爻（阳阴阴）合起来是『震』☳，震为雷、为动、为行动。所以丰卦的全名叫『雷火丰』，上是雷、下是火。"
    },
    {
     "type": "figure",
@@ -17788,7 +17788,7 @@
    },
    {
     "type": "figure",
-    "caption": "爻位身份图——六爻的位置与身份。二、五居上下卦之『中』（最稳之位），奇位（初三五）宜阳、偶位（二四上）宜阴为『当位』。六五虽是阴爻居阳位、却得『中』，又能招贤纳才，是全卦卦主(★)。出处：依爻位通例与站内本卦卦主标注。",
+    "caption": "爻位身份图——六爻的位置与身份。二、五居上下卦之『中』（最稳之位），奇位（初三五）宜阳、偶位（二四上）宜阴为『当位』。六五虽是阴爻居阳位、却得『中』，又能招贤纳才，是全卦卦主（★）。出处：依爻位通例与站内本卦卦主标注。",
     "svg": "<svg viewBox=\"0 0 460 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" role=\"img\"><title>爻位身份图</title><desc>当位中正与卦主</desc><g font-size=\"13\"><rect x=\"120\" y=\"40\" width=\"55\" height=\"12\" style=\"fill:var(--ink)\"/><rect x=\"185\" y=\"40\" width=\"55\" height=\"12\" style=\"fill:var(--ink)\"/><text x=\"75\" y=\"50\" style=\"fill:var(--cinnabar)\">上六</text><text x=\"260\" y=\"50\" style=\"fill:var(--ink)\">偶位·阴爻 → 当位</text></g><g font-size=\"13\"><rect x=\"120\" y=\"76\" width=\"55\" height=\"12\" style=\"fill:var(--ink)\"/><rect x=\"185\" y=\"76\" width=\"55\" height=\"12\" style=\"fill:var(--ink)\"/><text x=\"75\" y=\"86\" style=\"fill:var(--cinnabar)\">六五 ★</text><text x=\"260\" y=\"86\" style=\"fill:var(--ink)\">居上卦中·卦主</text></g><g font-size=\"13\"><rect x=\"120\" y=\"112\" width=\"120\" height=\"12\" style=\"fill:var(--ink)\"/><text x=\"75\" y=\"122\" style=\"fill:var(--cinnabar)\">九四</text><text x=\"260\" y=\"122\" style=\"fill:var(--ink)\">偶位·阳爻 → 不当位</text></g><g font-size=\"13\"><rect x=\"120\" y=\"148\" width=\"120\" height=\"12\" style=\"fill:var(--ink)\"/><text x=\"75\" y=\"158\" style=\"fill:var(--cinnabar)\">九三</text><text x=\"260\" y=\"158\" style=\"fill:var(--ink)\">奇位·阳爻 → 当位</text></g><g font-size=\"13\"><rect x=\"120\" y=\"184\" width=\"55\" height=\"12\" style=\"fill:var(--ink)\"/><rect x=\"185\" y=\"184\" width=\"55\" height=\"12\" style=\"fill:var(--ink)\"/><text x=\"75\" y=\"194\" style=\"fill:var(--cinnabar)\">六二</text><text x=\"260\" y=\"194\" style=\"fill:var(--ink)\">居下卦中·中正</text></g><g font-size=\"13\"><rect x=\"120\" y=\"220\" width=\"120\" height=\"12\" style=\"fill:var(--ink)\"/><text x=\"75\" y=\"230\" style=\"fill:var(--cinnabar)\">初九</text><text x=\"260\" y=\"230\" style=\"fill:var(--ink)\">奇位·阳爻 → 当位</text></g><line x1=\"110\" y1=\"128\" x2=\"110\" y2=\"206\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"30\" y=\"170\" style=\"fill:var(--cinnabar)\" font-size=\"12\">中</text><line x1=\"30\" y1=\"258\" x2=\"440\" y2=\"258\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"30\" y=\"280\" style=\"fill:var(--ink)\" font-size=\"12\" opacity=\"0.75\">『当位』=爻的阴阳与位置的奇偶相合；『中』=居上/下卦正中，最稳。</text><text x=\"30\" y=\"296\" style=\"fill:var(--ink)\" font-size=\"12\" opacity=\"0.75\">六二居中又当位为『中正』；六五居中、能纳贤，故为本卦卦主。</text></svg>"
    },
    {
