@@ -1124,6 +1124,7 @@ struct NoteSheet: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured = $0 + 12 }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .modifier(SheetEdgeFade())       // 上滚时字不从表单上下沿漏出去(见 EdgeFadeMask)
         .background(Ink.paper)
         .modifier(FitDetent(height: measured, fallback: note.x == nil ? 200 : 380, cap: 560))
     }

@@ -317,6 +317,7 @@ struct StudyBrowser: View {
             }
         }
         .id(top)        // 换层时各页自己的滚动、筛选重新来
+        .modifier(SheetEdgeFade())       // 上滚时字不从表单上下沿、圆角处漏出去(见 EdgeFadeMask)
         .background(Ink.paper)
         .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent,
                                cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept, .conceptAt, .allusion: return 700; case .pillar: return 760; default: return 620 } }()))
@@ -1159,5 +1160,30 @@ struct StudySetsEntry: View {
             let fa = first(a.set), fb = first(b.set)
             return fa != fb ? fa < fb : a.key < b.key
         }
+    }
+}
+
+
+/// 表单上下沿各一小段(14 点)把滚动内容淡掉。
+/// iOS 26 的表单(iPad 上的浮动表单最明显)在上下沿、两个圆角外侧约 10 点宽的一圈里,还会把贴边的滚动内容再画一遍
+/// (表单视图、滚动视图都裁边,`.clipped()`、关滚动边缘效果、换不透明表单底都挡不住,像是玻璃边沿取样内容):
+/// 上滚时一行字从表单上沿、圆角处露出半截,长卡的下沿也露。贴边那一小段内容先淡掉,就没有东西可漏。
+/// 静止时卡顶留白(22 点)、卡底留白(20 点)都比这一段宽,看不出变化;只在滚动时字贴着上下沿淡入淡出。
+/// 只在 iPad 上加(SheetEdgeFade):手机的表单不漏,而且滚动内容要铺进底部安全区,遮罩会把那一截一并遮掉。
+struct EdgeFadeMask: View {
+    static let fade: CGFloat = 14
+    var body: some View {
+        VStack(spacing: 0) {
+            LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: Self.fade)
+            Color.black
+            LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: Self.fade)
+        }
+    }
+}
+
+/// 见 EdgeFadeMask:iPad 上给表单内容加上下沿淡出,手机原样。
+struct SheetEdgeFade: ViewModifier {
+    func body(content: Content) -> some View {
+        if UIDevice.current.userInterfaceIdiom == .pad { content.mask(EdgeFadeMask()) } else { content }
     }
 }
