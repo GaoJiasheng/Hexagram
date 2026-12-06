@@ -9903,6 +9903,591 @@
  "backrefs": [
   {
    "at": {
+    "ch": 3
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 1,
+    "seg": 0,
+    "k": "屯直事"
+   },
+   "kind": "quote",
+   "note": "借屯卦之象"
+  },
+  {
+   "at": {
+    "ch": 1
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 1,
+    "seg": 0,
+    "k": "乾"
+   },
+   "kind": "quote",
+   "note": "借乾卦之象"
+  },
+  {
+   "at": {
+    "ch": 2
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 1,
+    "seg": 0,
+    "k": "坤"
+   },
+   "kind": "quote",
+   "note": "借坤卦之象"
+  },
+  {
+   "at": {
+    "ch": 29
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 1,
+    "seg": 0,
+    "k": "坎"
+   },
+   "kind": "quote",
+   "note": "借坎卦之象"
+  },
+  {
+   "at": {
+    "ch": 30
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 1,
+    "seg": 0,
+    "k": "离"
+   },
+   "kind": "quote",
+   "note": "借离卦之象"
+  },
+  {
+   "at": {
+    "ch": 4
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 1,
+    "seg": 0,
+    "k": "蒙"
+   },
+   "kind": "quote",
+   "note": "借蒙卦之象"
+  },
+  {
+   "at": {
+    "ch": 29
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 2,
+    "seg": 0,
+    "k": "坎"
+   },
+   "kind": "quote",
+   "note": "借坎卦之象"
+  },
+  {
+   "at": {
+    "ch": 30
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 2,
+    "seg": 0,
+    "k": "离"
+   },
+   "kind": "quote",
+   "note": "借离卦之象"
+  },
+  {
+   "at": {
+    "ch": 51
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 3,
+    "seg": 0,
+    "k": "震来受符"
+   },
+   "kind": "quote",
+   "note": "借震卦之象"
+  },
+  {
+   "at": {
+    "ch": 24
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 4,
+    "seg": 0,
+    "k": "复"
+   },
+   "kind": "quote",
+   "note": "借复卦之象"
+  },
+  {
+   "at": {
+    "ch": 51
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 4,
+    "seg": 0,
+    "k": "震"
+   },
+   "kind": "quote",
+   "note": "借震卦之象"
+  },
+  {
+   "at": {
+    "ch": 58
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 4,
+    "seg": 0,
+    "k": "兑"
+   },
+   "kind": "quote",
+   "note": "借兑卦之象"
+  },
+  {
+   "at": {
+    "ch": 1
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 4,
+    "seg": 0,
+    "k": "乾"
+   },
+   "kind": "quote",
+   "note": "借乾卦之象"
+  },
+  {
+   "at": {
+    "ch": 57
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 4,
+    "seg": 0,
+    "k": "巽"
+   },
+   "kind": "quote",
+   "note": "借巽卦之象"
+  },
+  {
+   "at": {
+    "ch": 52
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 4,
+    "seg": 0,
+    "k": "艮"
+   },
+   "kind": "quote",
+   "note": "借艮卦之象"
+  },
+  {
+   "at": {
+    "ch": 2
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 4,
+    "seg": 0,
+    "k": "坤"
+   },
+   "kind": "quote",
+   "note": "借坤卦之象"
+  },
+  {
+   "at": {
+    "ch": 58
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 9,
+    "seg": 0,
+    "k": "兑"
+   },
+   "kind": "quote",
+   "note": "借兑卦之象"
+  },
+  {
+   "at": {
+    "ch": 52
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 9,
+    "seg": 0,
+    "k": "艮"
+   },
+   "kind": "quote",
+   "note": "借艮卦之象"
+  },
+  {
+   "at": {
+    "ch": 1
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 9,
+    "seg": 0,
+    "k": "乾"
+   },
+   "kind": "quote",
+   "note": "借乾卦之象"
+  },
+  {
+   "at": {
+    "ch": 2
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 9,
+    "seg": 0,
+    "k": "坤"
+   },
+   "kind": "quote",
+   "note": "借坤卦之象"
+  },
+  {
+   "at": {
+    "ch": 1
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 16,
+    "seg": 0,
+    "k": "乾"
+   },
+   "kind": "quote",
+   "note": "借乾卦之象"
+  },
+  {
+   "at": {
+    "ch": 2
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 16,
+    "seg": 0,
+    "k": "坤"
+   },
+   "kind": "quote",
+   "note": "借坤卦之象"
+  },
+  {
+   "at": {
+    "ch": 29
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 16,
+    "seg": 0,
+    "k": "坎"
+   },
+   "kind": "quote",
+   "note": "借坎卦之象"
+  },
+  {
+   "at": {
+    "ch": 30
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 16,
+    "seg": 0,
+    "k": "离"
+   },
+   "kind": "quote",
+   "note": "借离卦之象"
+  },
+  {
+   "at": {
+    "ch": 51
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 18,
+    "seg": 0,
+    "k": "震"
+   },
+   "kind": "quote",
+   "note": "借震卦之象"
+  },
+  {
+   "at": {
+    "ch": 58
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 18,
+    "seg": 0,
+    "k": "兑"
+   },
+   "kind": "quote",
+   "note": "借兑卦之象"
+  },
+  {
+   "at": {
+    "ch": 1
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 18,
+    "seg": 0,
+    "k": "乾"
+   },
+   "kind": "quote",
+   "note": "借乾卦之象"
+  },
+  {
+   "at": {
+    "ch": 57
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 18,
+    "seg": 0,
+    "k": "巽"
+   },
+   "kind": "quote",
+   "note": "借巽卦之象"
+  },
+  {
+   "at": {
+    "ch": 52
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 18,
+    "seg": 0,
+    "k": "艮"
+   },
+   "kind": "quote",
+   "note": "借艮卦之象"
+  },
+  {
+   "at": {
+    "ch": 2
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 18,
+    "seg": 0,
+    "k": "坤"
+   },
+   "kind": "quote",
+   "note": "借坤卦之象"
+  },
+  {
+   "at": {
+    "ch": 24
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "复"
+   },
+   "kind": "quote",
+   "note": "借复卦之象"
+  },
+  {
+   "at": {
+    "ch": 19
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "临"
+   },
+   "kind": "quote",
+   "note": "借临卦之象"
+  },
+  {
+   "at": {
+    "ch": 11
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "泰"
+   },
+   "kind": "quote",
+   "note": "借泰卦之象"
+  },
+  {
+   "at": {
+    "ch": 34
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "大壮"
+   },
+   "kind": "quote",
+   "note": "借大壮卦之象"
+  },
+  {
+   "at": {
+    "ch": 43
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "夬"
+   },
+   "kind": "quote",
+   "note": "借夬卦之象"
+  },
+  {
+   "at": {
+    "ch": 1
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "乾"
+   },
+   "kind": "quote",
+   "note": "借乾卦之象"
+  },
+  {
+   "at": {
+    "ch": 33
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "遁"
+   },
+   "kind": "quote",
+   "note": "借遁卦之象"
+  },
+  {
+   "at": {
+    "ch": 12
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "否"
+   },
+   "kind": "quote",
+   "note": "借否卦之象"
+  },
+  {
+   "at": {
+    "ch": 20
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "观"
+   },
+   "kind": "quote",
+   "note": "借观卦之象"
+  },
+  {
+   "at": {
+    "ch": 23
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "剥"
+   },
+   "kind": "quote",
+   "note": "借剥卦之象"
+  },
+  {
+   "at": {
+    "ch": 2
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "坤"
+   },
+   "kind": "quote",
+   "note": "借坤卦之象"
+  },
+  {
+   "at": {
+    "ch": 44
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 19,
+    "seg": 0,
+    "k": "媾"
+   },
+   "kind": "quote",
+   "note": "借姤卦之象"
+  },
+  {
+   "at": {
+    "ch": 29
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 27,
+    "seg": 0,
+    "k": "坎"
+   },
+   "kind": "quote",
+   "note": "借坎卦之象"
+  },
+  {
+   "at": {
+    "ch": 30
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 27,
+    "seg": 0,
+    "k": "离"
+   },
+   "kind": "quote",
+   "note": "借离卦之象"
+  },
+  {
+   "at": {
+    "ch": 30
+   },
+   "from": {
+    "book": "cantongqi",
+    "ch": 28,
+    "seg": 0,
+    "k": "离"
+   },
+   "kind": "quote",
+   "note": "借离卦之象"
+  },
+  {
+   "at": {
     "ch": 1,
     "seg": 3,
     "k": "潜龙勿用"

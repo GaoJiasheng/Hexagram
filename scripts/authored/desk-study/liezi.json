@@ -1,0 +1,8500 @@
+{
+  "book": "liezi",
+  "v": 1,
+  "layers": {
+    "story": {
+      "name": "故事",
+      "style": "rule",
+      "note": "书里的寓言、史事与说辞里的譬喻。一则有起有止，左侧一道细线标出范围，线头写故事名。",
+      "toc": "106 则"
+    }
+  },
+  "marks": {
+    "1": {
+      "0": {
+        "gist": "列子转述壶子之言：不生不化者能生生化化，万物自生自化。",
+        "says": [
+          {
+            "k": "弟子曰",
+            "who": "dizi"
+          },
+          {
+            "k": "子列子笑曰",
+            "who": "liezi"
+          },
+          {
+            "k": "其言曰",
+            "who": "huzi"
+          },
+          {
+            "k": "《黄帝书》曰",
+            "who": "huangdishu"
+          }
+        ]
+      },
+      "1": {
+        "gist": "由太易、太初、太始、太素说天地出于无形，清浊冲和分为天地人。",
+        "says": [
+          {
+            "k": "子列子曰",
+            "who": "liezi"
+          }
+        ]
+      },
+      "2": {
+        "gist": "天地圣人万物各有职分而无全功，生生形形者无为而无不能。",
+        "says": [
+          {
+            "k": "子列子曰",
+            "who": "liezi"
+          }
+        ]
+      },
+      "3": {
+        "gist": "列子指百岁髑髅，历数物类相化，归结万物出于机、入于机。",
+        "says": [
+          {
+            "k": "顾谓弟子百丰曰",
+            "who": "liezi"
+          }
+        ],
+        "open": "story:bailoudulou",
+        "close": "story:bailoudulou"
+      },
+      "4": {
+        "gist": "有生必终，精神归天、骨骸归地，想让生命长存是惑于数。",
+        "says": [
+          {
+            "k": "《黄帝书》曰",
+            "who": "huangdishu"
+          },
+          {
+            "k": "黄帝曰",
+            "who": "huangdi"
+          }
+        ]
+      },
+      "5": {
+        "gist": "人一生有婴孩、少壮、老耄、死亡四变，婴孩时和气最全。"
+      },
+      "6": {
+        "gist": "荣启期鹿裘鼓琴，答孔子以为人、为男、年过九十为三乐",
+        "says": [
+          {
+            "k": "孔子问曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "对曰",
+            "who": "rongqiqi"
+          },
+          {
+            "k": "孔子曰",
+            "who": "kongzi"
+          }
+        ],
+        "open": "story:rongqiqi",
+        "close": "story:rongqiqi"
+      },
+      "7": {
+        "gist": "林类近百岁行歌拾穗，答子贡以死生往反，孔子说他得之未尽。",
+        "says": [
+          {
+            "k": "顾谓弟子曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "面之而叹曰",
+            "who": "zigong"
+          },
+          {
+            "k": "乃仰而应曰",
+            "who": "linlei"
+          },
+          {
+            "k": "子贡曰",
+            "who": "zigong",
+            "n": 1
+          },
+          {
+            "k": "林类笑曰",
+            "who": "linlei"
+          },
+          {
+            "k": "子贡曰",
+            "who": "zigong",
+            "n": 2
+          },
+          {
+            "k": "林类曰",
+            "who": "linlei"
+          },
+          {
+            "k": "夫子曰",
+            "who": "kongzi"
+          }
+        ],
+        "open": "story:linlei",
+        "close": "story:linlei"
+      },
+      "8": {
+        "gist": "子贡倦学求息，孔子以死人为归人、生人为行人，说世人失家而不知",
+        "says": [
+          {
+            "k": "告仲尼曰",
+            "who": "zigong"
+          },
+          {
+            "k": "仲尼曰",
+            "who": "kongzi",
+            "n": 2
+          },
+          {
+            "k": "子贡曰",
+            "who": "zigong",
+            "n": 1
+          },
+          {
+            "k": "仲尼曰",
+            "who": "kongzi",
+            "n": 3
+          },
+          {
+            "k": "子贡曰",
+            "who": "zigong",
+            "n": 2
+          },
+          {
+            "k": "仲尼曰",
+            "who": "kongzi",
+            "n": 4
+          },
+          {
+            "k": "晏子曰",
+            "who": "yanzi"
+          }
+        ],
+        "open": "story:zigongjuanxue",
+        "close": "story:zigongjuanxue"
+      },
+      "9": {
+        "gist": "列子答人问何以贵虚：要在静与虚，有取有与便失其所",
+        "says": [
+          {
+            "k": "或谓子列子曰",
+            "who": "huozhe"
+          },
+          {
+            "k": "列子曰",
+            "who": "liezi",
+            "n": 2
+          },
+          {
+            "k": "子列子曰",
+            "who": "liezi",
+            "n": 2
+          }
+        ]
+      },
+      "10": {
+        "gist": "粥熊说天地密移、损盈成亏相续，人从生到老日日在变而不觉",
+        "says": [
+          {
+            "k": "粥熊曰",
+            "who": "yuxiong"
+          }
+        ]
+      },
+      "11": {
+        "gist": "杞人忧天地崩坠，晓者劝解，长庐子说终会坏，列子说坏否不容心",
+        "says": [
+          {
+            "k": "因往晓之，曰",
+            "who": "xiaozhe"
+          },
+          {
+            "k": "其人曰",
+            "who": "qiren",
+            "n": 1
+          },
+          {
+            "k": "晓之者曰",
+            "who": "xiaozhe"
+          },
+          {
+            "k": "其人曰",
+            "who": "qiren",
+            "n": 2
+          },
+          {
+            "k": "晓者曰",
+            "who": "xiaozhe"
+          },
+          {
+            "k": "长庐子闻而笑之曰",
+            "who": "changluzi"
+          },
+          {
+            "k": "子列子闻而笑曰",
+            "who": "liezi"
+          }
+        ],
+        "open": "story:qirenyoutian",
+        "close": "story:qirenyoutian"
+      },
+      "12": {
+        "gist": "舜问道可否得而有，烝答身、生、性命、子孙都是天地所委",
+        "says": [
+          {
+            "k": "舜问乎烝曰",
+            "who": "shun"
+          },
+          {
+            "k": "？」曰",
+            "who": "zheng",
+            "n": 1
+          },
+          {
+            "k": "舜曰",
+            "who": "shun"
+          },
+          {
+            "k": "？」曰",
+            "who": "zheng",
+            "n": 2
+          }
+        ]
+      },
+      "13": {
+        "gist": "向氏误学国氏「为盗」而获罪，东郭先生辨盗天地之公与盗人之私",
+        "says": [
+          {
+            "k": "国氏告之曰",
+            "who": "guoshi"
+          },
+          {
+            "k": "国氏曰",
+            "who": "guoshi",
+            "n": 1
+          },
+          {
+            "k": "国氏曰",
+            "who": "guoshi",
+            "n": 2
+          },
+          {
+            "k": "东郭先生曰",
+            "who": "dongguo"
+          }
+        ],
+        "open": "story:xiangshixuedao",
+        "close": "story:xiangshixuedao"
+      }
+    },
+    "2": {
+      "0": {
+        "gist": "黄帝治身治国皆劳而昏，昼梦华胥之国，醒后悟至道不可情求",
+        "says": [
+          {
+            "k": "黄帝乃喟然赞曰",
+            "who": "huangdi"
+          },
+          {
+            "k": "告之曰",
+            "who": "huangdi"
+          }
+        ],
+        "open": "story:huaxu",
+        "close": "story:huaxu"
+      },
+      "1": {
+        "gist": "列姑射山神人吸风饮露、心形清静，所在阴阳调和、物无疵厉"
+      },
+      "2": {
+        "gist": "尹生求术不得而怼，列子自叙九年进境，至于乘风不知彼我",
+        "says": [
+          {
+            "k": "列子曰",
+            "who": "liezi",
+            "n": 1
+          },
+          {
+            "k": "尹生曰",
+            "who": "yinsheng"
+          },
+          {
+            "k": "列子曰",
+            "who": "liezi",
+            "n": 2
+          }
+        ],
+        "open": "story:yinsheng",
+        "close": "story:yinsheng"
+      },
+      "3": {
+        "gist": "关尹答至人何以不伤：守纯气、神全，举醉者坠车为证",
+        "says": [
+          {
+            "k": "列子问关尹曰",
+            "who": "liezi"
+          },
+          {
+            "k": "关尹曰",
+            "who": "guanyin",
+            "n": 2
+          }
+        ],
+        "open": "story:zuizhe",
+        "close": "story:zuizhe"
+      },
+      "4": {
+        "gist": "列子平地能射，临深渊则伏地汗流，伯昏无人以至人神气不变相责",
+        "says": [
+          {
+            "k": "伯昏无人曰",
+            "who": "bohun",
+            "n": 1
+          },
+          {
+            "k": "伯昏无人曰",
+            "who": "bohun",
+            "n": 2
+          }
+        ],
+        "open": "story:linyuanshe",
+        "close": "story:linyuanshe"
+      },
+      "5": {
+        "gist": "商丘开信戏言，投台入水火无伤，知受骗后生畏；仲尼称至信感物",
+        "says": [
+          {
+            "k": "于众中漫言曰",
+            "who": "fanshidang"
+          },
+          {
+            "k": "因复指河曲之淫隈曰",
+            "who": "fanshidang"
+          },
+          {
+            "k": "子华曰",
+            "who": "zihua"
+          },
+          {
+            "k": "乃共谢之曰",
+            "who": "fanshidang"
+          },
+          {
+            "k": "商丘开曰",
+            "who": "shangqiukai"
+          },
+          {
+            "k": "仲尼曰",
+            "who": "kongzi"
+          }
+        ],
+        "open": "story:shangqiukai",
+        "close": "story:shangqiukai"
+      },
+      "6": {
+        "gist": "梁鸯养禽兽皆驯，自道养虎之法：时其饥饱，心无逆顺",
+        "says": [
+          {
+            "k": "梁鸯曰",
+            "who": "liangyang"
+          }
+        ],
+        "open": "story:liangyang",
+        "close": "story:liangyang"
+      },
+      "7": {
+        "gist": "颜回问津人操舟之说，仲尼答以忘水则覆舟不入其心，重外者拙内",
+        "says": [
+          {
+            "k": "颜回问乎仲尼曰",
+            "who": "yanhui"
+          },
+          {
+            "k": "仲尼曰",
+            "who": "kongzi",
+            "n": 2
+          }
+        ],
+        "open": "story:jinren",
+        "close": "story:jinren"
+      },
+      "8": {
+        "gist": "孔子观吕梁丈夫蹈水，丈夫答以始乎故、长乎性、成乎命",
+        "says": [
+          {
+            "k": "孔子从而问之，曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "孔子曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "？」曰",
+            "who": "lvliang",
+            "n": 1
+          },
+          {
+            "k": "？」曰",
+            "who": "lvliang",
+            "n": 2
+          }
+        ],
+        "open": "story:lvliang",
+        "close": "story:lvliang"
+      },
+      "9": {
+        "gist": "痀偻丈人承蜩如拾，自道练法与专心，孔子叹用志不分",
+        "says": [
+          {
+            "k": "仲尼曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "有道邪？」曰",
+            "who": "goulou"
+          },
+          {
+            "k": "孔子顾谓弟子曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "丈人曰",
+            "who": "goulou"
+          }
+        ],
+        "open": "story:chengtiao",
+        "close": "story:chengtiao"
+      },
+      "10": {
+        "gist": "海上人起了捉鸥之心，鸥鸟便舞而不下，以证至为无为。",
+        "says": [
+          {
+            "k": "其父曰",
+            "who": "oufu"
+          }
+        ],
+        "open": "story:ouniao",
+        "close": "story:ouniao"
+      },
+      "11": {
+        "gist": "石壁中人出入烟火而不知石火，子夏引孔子说和者物莫能伤。",
+        "says": [
+          {
+            "k": "问：",
+            "who": "xiangzi"
+          },
+          {
+            "k": "其人曰",
+            "who": "shibiren",
+            "n": 1
+          },
+          {
+            "k": "襄子曰",
+            "who": "xiangzi"
+          },
+          {
+            "k": "其人曰",
+            "who": "shibiren",
+            "n": 2
+          },
+          {
+            "k": "问子夏曰",
+            "who": "wenhou"
+          },
+          {
+            "k": "子夏曰",
+            "who": "zixia",
+            "n": 2
+          },
+          {
+            "k": "文侯曰",
+            "who": "wenhou",
+            "n": 1
+          },
+          {
+            "k": "子夏曰",
+            "who": "zixia",
+            "n": 3
+          },
+          {
+            "k": "文侯曰",
+            "who": "wenhou",
+            "n": 2
+          },
+          {
+            "k": "子夏曰",
+            "who": "zixia",
+            "n": 4
+          }
+        ],
+        "open": "story:shibiren",
+        "close": "story:shibiren"
+      },
+      "12": {
+        "gist": "神巫季咸四次相壶子，所见各异，终自失而逃，列子归而返朴。",
+        "says": [
+          {
+            "k": "归以告壶丘子，曰",
+            "who": "liezi"
+          },
+          {
+            "k": "壶子曰",
+            "who": "huzi",
+            "n": 1
+          },
+          {
+            "k": "出而谓列子曰",
+            "who": "jixian",
+            "n": 1
+          },
+          {
+            "k": "壶子曰",
+            "who": "huzi",
+            "n": 2
+          },
+          {
+            "k": "出而谓列子曰",
+            "who": "jixian",
+            "n": 2
+          },
+          {
+            "k": "壶子曰",
+            "who": "huzi",
+            "n": 3
+          },
+          {
+            "k": "出而谓列子曰",
+            "who": "jixian",
+            "n": 3
+          },
+          {
+            "k": "壶子曰",
+            "who": "huzi",
+            "n": 4
+          },
+          {
+            "k": "壶子曰",
+            "who": "huzi",
+            "n": 5
+          },
+          {
+            "k": "反以报壶子，曰",
+            "who": "liezi"
+          },
+          {
+            "k": "壶子曰",
+            "who": "huzi",
+            "n": 6
+          }
+        ],
+        "open": "story:jixian",
+        "close": "story:jixian"
+      },
+      "13": {
+        "gist": "列子因卖浆者先馈而惊，伯昏瞀人责他不能藏形，招人追随。",
+        "says": [
+          {
+            "k": "伯昏瞀人曰",
+            "who": "bohun",
+            "n": 1
+          },
+          {
+            "k": "曰：「吾惊焉",
+            "who": "liezi"
+          },
+          {
+            "k": "伯昏瞀人曰",
+            "who": "bohun",
+            "n": 2
+          },
+          {
+            "k": "曰：「夫内诚不解",
+            "who": "liezi"
+          },
+          {
+            "k": "伯昏瞀人曰",
+            "who": "bohun",
+            "n": 3
+          },
+          {
+            "k": "问曰",
+            "who": "liezi"
+          },
+          {
+            "k": "曰：「已矣",
+            "who": "bohun"
+          }
+        ],
+        "open": "story:shijiang",
+        "close": "story:shijiang"
+      },
+      "14": {
+        "gist": "老子斥杨朱神态傲睨，杨朱改容受教，归时舍者已与他争席。",
+        "says": [
+          {
+            "k": "老子中道仰天而叹曰",
+            "who": "laozi"
+          },
+          {
+            "k": "膝行而前，曰",
+            "who": "yangzhu"
+          },
+          {
+            "k": "老子曰",
+            "who": "laozi"
+          },
+          {
+            "k": "杨朱蹵然变容曰",
+            "who": "yangzhu"
+          }
+        ],
+        "open": "story:zhengxi",
+        "close": "story:zhengxi"
+      },
+      "15": {
+        "gist": "逆旅中丑妾贵、美妾贱，杨朱借此诫弟子行贤而去自贤。",
+        "says": [
+          {
+            "k": "逆旅小子对曰",
+            "who": "nilvxiaozi"
+          },
+          {
+            "k": "杨子曰",
+            "who": "yangzhu"
+          }
+        ],
+        "open": "story:nilvqie",
+        "close": "story:nilvqie"
+      },
+      "16": {
+        "gist": "常胜之道曰柔，引粥子、老聃之言说积柔必刚、坚彊者死。",
+        "says": [
+          {
+            "k": "粥子曰",
+            "who": "yuxiong"
+          },
+          {
+            "k": "老聃曰",
+            "who": "laozi"
+          }
+        ]
+      },
+      "17": {
+        "gist": "不可凭形貌定智愚，禽兽心智与人相去不远，圣人能通而使之。"
+      },
+      "18": {
+        "gist": "狙公以朝三暮四哄得众狙转怒为喜，以比圣人以智笼群愚。",
+        "says": [
+          {
+            "k": "先诳之曰",
+            "who": "jugong"
+          },
+          {
+            "k": "俄而曰",
+            "who": "jugong"
+          }
+        ],
+        "open": "story:zhaosanmusi",
+        "close": "story:zhaosanmusi"
+      },
+      "19": {
+        "gist": "纪渻子为宣王养鬭鸡四十日，养到望之似木鸡，异鸡不敢应。",
+        "says": [
+          {
+            "k": "十日而问",
+            "who": "zhouxuanwang"
+          },
+          {
+            "k": "曰：「未也",
+            "who": "jishengzi",
+            "n": 1
+          },
+          {
+            "k": "十日又问",
+            "who": "zhouxuanwang",
+            "n": 1
+          },
+          {
+            "k": "曰：「未也",
+            "who": "jishengzi",
+            "n": 2
+          },
+          {
+            "k": "十日又问",
+            "who": "zhouxuanwang",
+            "n": 2
+          },
+          {
+            "k": "曰：「未也",
+            "who": "jishengzi",
+            "n": 3
+          },
+          {
+            "k": "十日又问",
+            "who": "zhouxuanwang",
+            "n": 3
+          },
+          {
+            "k": "曰：「几矣",
+            "who": "jishengzi"
+          }
+        ],
+        "open": "story:muji",
+        "close": "story:muji"
+      },
+      "20": {
+        "gist": "惠盎逐层进说宋康王，由刺之不入推到孔墨之道，宋王无以应。",
+        "says": [
+          {
+            "k": "疾言曰",
+            "who": "songwang"
+          },
+          {
+            "k": "惠盎对曰",
+            "who": "huiang",
+            "n": 1
+          },
+          {
+            "k": "宋王曰",
+            "who": "songwang",
+            "n": 1
+          },
+          {
+            "k": "惠盎曰",
+            "who": "huiang"
+          },
+          {
+            "k": "宋王曰",
+            "who": "songwang",
+            "n": 2
+          },
+          {
+            "k": "惠盎对曰",
+            "who": "huiang",
+            "n": 2
+          },
+          {
+            "k": "宋王谓左右曰",
+            "who": "songwang"
+          }
+        ],
+        "open": "story:huiang",
+        "close": "story:huiang"
+      }
+    },
+    "3": {
+      "0": {
+        "gist": "西极化人携穆王神游，穆王醒后肆意远游，至昆仑、会西王母",
+        "says": [
+          {
+            "k": "左右曰",
+            "who": "zuoyou"
+          },
+          {
+            "k": "化人曰",
+            "who": "huaren"
+          },
+          {
+            "k": "王乃叹曰",
+            "who": "muwang"
+          }
+        ],
+        "open": "story:muwang",
+        "close": "story:muwang"
+      },
+      "1": {
+        "gist": "尹文先生转述老聃：幻化与生死无异，老成子深思而能幻",
+        "says": [
+          {
+            "k": "与之言曰",
+            "who": "yinwen"
+          },
+          {
+            "k": "顾而告予曰",
+            "who": "laozi"
+          },
+          {
+            "k": "子列子曰",
+            "who": "liezi"
+          }
+        ],
+        "open": "story:laocheng",
+        "close": "story:laocheng"
+      },
+      "2": {
+        "gist": "觉有八征、梦有六候，梦随体气所感而生，神凝者想梦自消",
+        "says": [
+          {
+            "k": "子列子曰",
+            "who": "liezi"
+          }
+        ]
+      },
+      "3": {
+        "gist": "古莽之国以梦为实，中央之国以觉为实，阜落之国常觉不眠"
+      },
+      "4": {
+        "gist": "役夫昼苦而夜梦为君，尹氏昼荣而夜梦为仆，友说苦逸相复",
+        "says": [
+          {
+            "k": "役夫曰",
+            "who": "yifu"
+          },
+          {
+            "k": "友曰",
+            "who": "yinshiyou"
+          }
+        ],
+        "open": "story:yifu",
+        "close": "story:yifu"
+      },
+      "5": {
+        "gist": "薪者得鹿疑为梦，旁人依言取鹿，梦觉真假争讼而难辨",
+        "says": [
+          {
+            "k": "告其室人曰",
+            "who": "quluzhe"
+          },
+          {
+            "k": "室人曰：「若",
+            "who": "shiren"
+          },
+          {
+            "k": "夫曰",
+            "who": "quluzhe"
+          },
+          {
+            "k": "士师曰",
+            "who": "shishi"
+          },
+          {
+            "k": "郑君曰",
+            "who": "zhengjun"
+          },
+          {
+            "k": "国相曰",
+            "who": "guoxiang"
+          }
+        ],
+        "open": "story:jiaolu",
+        "close": "story:jiaolu"
+      },
+      "6": {
+        "gist": "华子病忘，儒生治愈后华子反怒，以为忘时心无纷扰",
+        "says": [
+          {
+            "k": "儒生曰",
+            "who": "rusheng"
+          },
+          {
+            "k": "儒生欣然告其子曰",
+            "who": "rusheng"
+          },
+          {
+            "k": "华子曰",
+            "who": "huazi"
+          },
+          {
+            "k": "孔子曰",
+            "who": "kongzi"
+          }
+        ],
+        "open": "story:huazi",
+        "close": "story:huazi"
+      },
+      "7": {
+        "gist": "逢氏子颠倒是非，老聃说天下尽迷，谁能正之，劝其父速归",
+        "says": [
+          {
+            "k": "杨氏告其父曰",
+            "who": "yangshi"
+          },
+          {
+            "k": "老聃曰",
+            "who": "laozi"
+          }
+        ],
+        "open": "story:fengshi",
+        "close": "story:fengshi"
+      },
+      "8": {
+        "gist": "燕人过晋被诳为故国而痛哭，真到燕国反倒悲心更微",
+        "says": [
+          {
+            "k": "指城曰",
+            "who": "tongxing"
+          },
+          {
+            "k": "指社曰",
+            "who": "tongxing"
+          },
+          {
+            "k": "指舍曰",
+            "who": "tongxing"
+          },
+          {
+            "k": "指垅曰",
+            "who": "tongxing"
+          },
+          {
+            "k": "同行者哑然大笑",
+            "who": "tongxing"
+          }
+        ],
+        "open": "story:yanren",
+        "close": "story:yanren"
+      }
+    },
+    "4": {
+      "0": {
+        "gist": "孔子告颜回乐天知命亦有大忧，终以无乐无知为真乐真知",
+        "says": [
+          {
+            "k": "问曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "回曰",
+            "who": "yanhui"
+          },
+          {
+            "k": "孔子曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "曰：「吾昔闻之",
+            "who": "yanhui"
+          },
+          {
+            "k": "孔子愀然有闲，曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "颜回北面拜手曰",
+            "who": "yanhui"
+          }
+        ],
+        "open": "story:zhongniyou",
+        "close": "story:zhongniyou"
+      },
+      "1": {
+        "gist": "陈大夫称亢仓子耳视目听，亢仓子自言视听不用耳目",
+        "says": [
+          {
+            "k": "叔孙氏曰",
+            "who": "shusun",
+            "n": 1
+          },
+          {
+            "k": "曰：「非孔丘邪",
+            "who": "chendafu"
+          },
+          {
+            "k": "曰：「是也",
+            "who": "shusun"
+          },
+          {
+            "k": "叔孙氏曰",
+            "who": "shusun",
+            "n": 2
+          },
+          {
+            "k": "陈大夫曰",
+            "who": "chendafu"
+          },
+          {
+            "k": "曰：「圣人孰谓",
+            "who": "shusun"
+          },
+          {
+            "k": "曰：「老聃之弟子",
+            "who": "chendafu"
+          },
+          {
+            "k": "亢仓子曰",
+            "who": "kangcangzi",
+            "n": 1
+          },
+          {
+            "k": "鲁侯曰",
+            "who": "luhou"
+          },
+          {
+            "k": "亢仓子曰",
+            "who": "kangcangzi",
+            "n": 2
+          }
+        ],
+        "open": "story:kangcangzi",
+        "close": "story:kangcangzi"
+      },
+      "2": {
+        "gist": "商太宰问谁为圣，孔子于三王五帝三皇皆称弗知，只疑西方有圣者",
+        "says": [
+          {
+            "k": "商太宰见孔子曰",
+            "who": "shangtaizai"
+          },
+          {
+            "k": "孔子曰：「圣则",
+            "who": "kongzi"
+          },
+          {
+            "k": "商太宰曰",
+            "who": "shangtaizai"
+          },
+          {
+            "k": "孔子曰：「三王",
+            "who": "kongzi"
+          },
+          {
+            "k": "曰：「五帝圣者欤",
+            "who": "shangtaizai"
+          },
+          {
+            "k": "孔子曰：「五帝",
+            "who": "kongzi"
+          },
+          {
+            "k": "曰：「三皇圣者欤",
+            "who": "shangtaizai"
+          },
+          {
+            "k": "孔子曰：「三皇",
+            "who": "kongzi"
+          },
+          {
+            "k": "商太宰大骇，曰",
+            "who": "shangtaizai"
+          },
+          {
+            "k": "孔子动容有闲，曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "商太宰嘿然心计曰",
+            "who": "shangtaizai"
+          }
+        ],
+        "open": "story:shangtaizai",
+        "close": "story:shangtaizai"
+      },
+      "3": {
+        "gist": "孔子称四弟子各有胜己之长，又各有所偏，故事己不贰",
+        "says": [
+          {
+            "k": "子夏问孔子曰",
+            "who": "zixia"
+          },
+          {
+            "k": "子曰：「回之仁",
+            "who": "kongzi"
+          },
+          {
+            "k": "曰：「子贡之为人",
+            "who": "zixia"
+          },
+          {
+            "k": "子曰：「赐之辩",
+            "who": "kongzi"
+          },
+          {
+            "k": "曰：「子路之为人",
+            "who": "zixia"
+          },
+          {
+            "k": "子曰：「由之勇",
+            "who": "kongzi"
+          },
+          {
+            "k": "曰：「子张之为人",
+            "who": "zixia"
+          },
+          {
+            "k": "子曰：「师之庄",
+            "who": "kongzi"
+          },
+          {
+            "k": "子夏避席而问曰",
+            "who": "zixia"
+          },
+          {
+            "k": "曰：「居！",
+            "who": "kongzi"
+          }
+        ],
+        "open": "story:sizi",
+        "close": "story:sizi"
+      },
+      "4": {
+        "gist": "列子率弟子见南郭子，归后论无言无知亦言亦知",
+        "says": [
+          {
+            "k": "问子列子曰",
+            "who": "chuke"
+          },
+          {
+            "k": "子列子曰：「南郭子",
+            "who": "liezi"
+          },
+          {
+            "k": "子列子曰：「得意者",
+            "who": "liezi"
+          }
+        ],
+        "open": "story:nanguozi",
+        "close": "story:nanguozi"
+      },
+      "5": {
+        "gist": "列子从老商学九年，由不敢念是非到心凝形释、内外通透",
+        "open": "story:laoshang",
+        "close": "story:laoshang"
+      },
+      "6": {
+        "gist": "壶丘子告列子：外游求备于物，不如内观取足于身",
+        "says": [
+          {
+            "k": "壶丘子曰：「御寇好游",
+            "who": "huzi"
+          },
+          {
+            "k": "列子曰",
+            "who": "liezi"
+          },
+          {
+            "k": "壶丘子曰：「御寇之游",
+            "who": "huzi"
+          },
+          {
+            "k": "壶丘子曰：「游其至",
+            "who": "huzi"
+          }
+        ],
+        "open": "story:haoyou",
+        "close": "story:haoyou"
+      },
+      "7": {
+        "gist": "龙叔自陈荣辱得失皆不动心，文挚望其心近乎圣人，非医术能治。",
+        "says": [
+          {
+            "k": "龙叔谓文挚曰",
+            "who": "longshu"
+          },
+          {
+            "k": "文挚曰",
+            "who": "wenzhi",
+            "n": 2
+          },
+          {
+            "k": "龙叔曰",
+            "who": "longshu"
+          },
+          {
+            "k": "既而曰",
+            "who": "wenzhi"
+          }
+        ],
+        "open": "story:longshuwenji",
+        "close": "story:longshuwenji"
+      },
+      "8": {
+        "gist": "以由生、由死分说道与常，并举杨朱对季梁之死歌、对随梧之死哭。"
+      },
+      "9": {
+        "gist": "感官将衰先变得极敏锐，心将迷先识是非，物不到极点就不返。"
+      },
+      "10": {
+        "gist": "邓析讥圃泽役徒如犬豕，伯丰子从者反说执政为群才所使。",
+        "says": [
+          {
+            "k": "邓析顾其徒而笑曰",
+            "who": "dengxi"
+          },
+          {
+            "k": "其徒曰",
+            "who": "dengxitu"
+          },
+          {
+            "k": "邓析谓伯丰子曰",
+            "who": "dengxi"
+          },
+          {
+            "k": "伯丰子之从者越次而进曰",
+            "who": "congzhe"
+          }
+        ],
+        "open": "story:bofengzi",
+        "close": "story:bofengzi"
+      },
+      "11": {
+        "gist": "公仪伯自称力只能折春螽之股，引师商丘子之教，说其名在能用力。",
+        "says": [
+          {
+            "k": "宣王心惑而疑曰",
+            "who": "zhouxuanwang"
+          },
+          {
+            "k": "公仪伯曰",
+            "who": "gongyibo"
+          },
+          {
+            "k": "王作色曰",
+            "who": "zhouxuanwang"
+          },
+          {
+            "k": "长息退席，曰",
+            "who": "gongyibo"
+          },
+          {
+            "k": "乃告臣曰",
+            "who": "shangqiuzi"
+          }
+        ],
+        "open": "story:gongyibo",
+        "close": "story:gongyibo"
+      },
+      "12": {
+        "gist": "乐正子舆举公孙龙诸说讥其妄言，公子牟逐条辩解，终默然告退。",
+        "says": [
+          {
+            "k": "公子牟曰",
+            "who": "gongzimou",
+            "n": 1
+          },
+          {
+            "k": "子舆曰",
+            "who": "ziyu",
+            "n": 1
+          },
+          {
+            "k": "公子牟变容曰",
+            "who": "gongzimou"
+          },
+          {
+            "k": "子舆曰",
+            "who": "ziyu",
+            "n": 2
+          },
+          {
+            "k": "龙曰",
+            "who": "gongsunlong"
+          },
+          {
+            "k": "公子牟曰",
+            "who": "gongzimou",
+            "n": 2
+          },
+          {
+            "k": "乐正子舆曰",
+            "who": "ziyu",
+            "n": 1
+          },
+          {
+            "k": "龙诳魏王曰",
+            "who": "gongsunlong"
+          },
+          {
+            "k": "公子牟曰",
+            "who": "gongzimou",
+            "n": 3
+          },
+          {
+            "k": "乐正子舆曰",
+            "who": "ziyu",
+            "n": 2
+          },
+          {
+            "k": "告退，曰",
+            "who": "gongzimou"
+          }
+        ],
+        "open": "story:gongsunlong",
+        "close": "story:gongsunlong"
+      },
+      "13": {
+        "gist": "尧治天下五十年不知治否，微服闻童谣，还宫后禅位于舜。",
+        "says": [
+          {
+            "k": "闻儿童谣曰",
+            "who": "ertong"
+          },
+          {
+            "k": "尧喜问曰",
+            "who": "yao"
+          },
+          {
+            "k": "童儿曰",
+            "who": "ertong"
+          },
+          {
+            "k": "大夫曰",
+            "who": "dafu"
+          }
+        ],
+        "open": "story:kangqu",
+        "close": "story:kangqu"
+      },
+      "14": {
+        "gist": "关尹喜论道顺物而不违物，不用耳目心力，唯默而得之者得之。",
+        "says": [
+          {
+            "k": "关尹喜曰",
+            "who": "guanyin"
+          }
+        ]
+      }
+    },
+    "5": {
+      "0": {
+        "gist": "殷汤问物的始终、八方极尽与巨细同异，夏革答以无穷、物各自足",
+        "says": [
+          {
+            "k": "殷汤问于夏革曰",
+            "who": "tang"
+          },
+          {
+            "k": "夏革曰",
+            "who": "xiage",
+            "n": 2
+          },
+          {
+            "k": "殷汤曰",
+            "who": "tang",
+            "n": 1
+          },
+          {
+            "k": "夏革曰",
+            "who": "xiage",
+            "n": 3
+          },
+          {
+            "k": "殷汤曰",
+            "who": "tang",
+            "n": 2
+          },
+          {
+            "k": "革曰",
+            "who": "xiage",
+            "n": 4
+          },
+          {
+            "k": "革曰",
+            "who": "xiage",
+            "n": 5
+          },
+          {
+            "k": "汤又问曰",
+            "who": "tang"
+          },
+          {
+            "k": "革曰",
+            "who": "xiage",
+            "n": 6
+          },
+          {
+            "k": "汤曰",
+            "who": "tang",
+            "n": 3
+          },
+          {
+            "k": "革曰",
+            "who": "xiage",
+            "n": 7
+          },
+          {
+            "k": "汤又问",
+            "who": "tang",
+            "n": 2
+          },
+          {
+            "k": "革曰",
+            "who": "xiage",
+            "n": 8
+          }
+        ],
+        "open": [
+          "story:nvwa",
+          "story:longbo",
+          "story:jiaoming"
+        ],
+        "close": [
+          "story:nvwa",
+          "story:longbo",
+          "story:jiaoming"
+        ]
+      },
+      "1": {
+        "gist": "愚公率子孙挖山，驳倒智叟，天帝感其诚命夸蛾氏二子负山而去",
+        "says": [
+          {
+            "k": "聚室而谋曰",
+            "who": "yugong"
+          },
+          {
+            "k": "其妻献疑曰",
+            "who": "yugongqi"
+          },
+          {
+            "k": "杂曰",
+            "who": "jiaren"
+          },
+          {
+            "k": "河曲智叟笑而止之，曰",
+            "who": "zhisou"
+          },
+          {
+            "k": "北山愚公长息曰",
+            "who": "yugong"
+          }
+        ],
+        "open": "story:yugong",
+        "close": "story:yugong"
+      },
+      "2": {
+        "gist": "夸父追日影，渴饮河渭不足，未至大泽渴死，弃杖生邓林",
+        "open": "story:kuafu",
+        "close": "story:kuafu"
+      },
+      "3": {
+        "gist": "大禹说唯圣人能通万物之道，夏革说另有自然而成、非圣人所通者",
+        "says": [
+          {
+            "k": "大禹曰",
+            "who": "dayu"
+          },
+          {
+            "k": "夏革曰",
+            "who": "xiage"
+          }
+        ]
+      },
+      "4": {
+        "gist": "终北国不争不病，穆王游后忘归，齐桓公欲往被隰朋谏止",
+        "says": [
+          {
+            "k": "隰朋谏曰",
+            "who": "xipeng"
+          },
+          {
+            "k": "仲曰",
+            "who": "guanyiwu"
+          }
+        ],
+        "open": "story:zhongbei",
+        "close": "story:zhongbei"
+      },
+      "5": {
+        "gist": "四方风俗各异，有食长子、弃祖母、剔肉焚尸为孝者，皆不足为异",
+        "says": [
+          {
+            "k": "而弃之，曰",
+            "who": "zhemuren"
+          }
+        ]
+      },
+      "6": {
+        "gist": "两小儿争日出与日中谁近，各执一理，孔子不能决",
+        "says": [
+          {
+            "k": "一儿曰",
+            "who": "xiaoer",
+            "n": 1
+          },
+          {
+            "k": "一儿曰",
+            "who": "xiaoer",
+            "n": 2
+          },
+          {
+            "k": "一儿曰",
+            "who": "xiaoer",
+            "n": 3
+          },
+          {
+            "k": "两小儿笑曰",
+            "who": "xiaoer"
+          }
+        ],
+        "open": "story:bianri",
+        "close": "story:bianri"
+      },
+      "7": {
+        "gist": "以均为至理，詹何以丝钓巨鱼，说用心专、动手均，转以喻治国",
+        "says": [
+          {
+            "k": "詹何曰",
+            "who": "zhanhe"
+          },
+          {
+            "k": "楚王曰",
+            "who": "chuwang"
+          }
+        ],
+        "open": "story:zhanhe",
+        "close": "story:zhanhe"
+      },
+      "8": {
+        "gist": "扁鹊为公扈、齐婴互换其心以均志气，二人醒后各归对方家而致争讼",
+        "says": [
+          {
+            "k": "谓公扈、齐婴曰",
+            "who": "bianque"
+          },
+          {
+            "k": "二人曰",
+            "who": "gonghuqiying"
+          },
+          {
+            "k": "扁鹊谓公扈曰",
+            "who": "bianque"
+          }
+        ],
+        "open": "story:huanxin",
+        "close": "story:huanxin"
+      },
+      "9": {
+        "gist": "师文学琴三年不成，自知所求在心不在弦，复弹时四季随弦而变",
+        "says": [
+          {
+            "k": "师襄曰",
+            "who": "shixiang",
+            "n": 1
+          },
+          {
+            "k": "叹曰",
+            "who": "shiwen"
+          },
+          {
+            "k": "师襄曰",
+            "who": "shixiang",
+            "n": 2
+          },
+          {
+            "k": "师文曰",
+            "who": "shiwen"
+          },
+          {
+            "k": "师襄乃抚心高蹈曰",
+            "who": "shixiang"
+          }
+        ],
+        "open": "story:shiwen",
+        "close": "story:shiwen"
+      },
+      "10": {
+        "gist": "薛谭闻秦青悲歌而终身不敢言归，秦青又讲韩娥鬻歌善哭之事",
+        "says": [
+          {
+            "k": "秦青顾谓其友曰",
+            "who": "qinqing"
+          }
+        ],
+        "open": [
+          "story:xuetan",
+          "story:hane"
+        ],
+        "close": [
+          "story:xuetan",
+          "story:hane"
+        ]
+      },
+      "11": {
+        "gist": "伯牙鼓琴心有所念，钟子期每能听出，伯牙叹其听如己心",
+        "says": [
+          {
+            "k": "钟子期曰",
+            "who": "zhongziqi",
+            "n": 1
+          },
+          {
+            "k": "钟子期曰",
+            "who": "zhongziqi",
+            "n": 2
+          },
+          {
+            "k": "伯牙乃舍琴而叹曰",
+            "who": "boya"
+          }
+        ],
+        "open": "story:zhiyin",
+        "close": "story:zhiyin"
+      },
+      "12": {
+        "gist": "偃师献能歌舞的倡者，剖开皆革木所造，穆王叹人巧可同造化",
+        "says": [
+          {
+            "k": "问曰",
+            "who": "zhoumuwang"
+          },
+          {
+            "k": "偃师曰",
+            "who": "yanshi"
+          },
+          {
+            "k": "穆王曰",
+            "who": "zhoumuwang"
+          },
+          {
+            "k": "王荐之，曰",
+            "who": "zhoumuwang"
+          },
+          {
+            "k": "对曰",
+            "who": "yanshi"
+          },
+          {
+            "k": "穆王始悦而叹曰",
+            "who": "zhoumuwang"
+          }
+        ],
+        "open": "story:yanshi",
+        "close": "story:yanshi"
+      },
+      "13": {
+        "gist": "纪昌先学不瞬、再学视微如著，射术成后谋杀飞卫，终相拜为父子",
+        "says": [
+          {
+            "k": "飞卫曰",
+            "who": "feiwei",
+            "n": 1
+          },
+          {
+            "k": "飞卫曰",
+            "who": "feiwei",
+            "n": 2
+          },
+          {
+            "k": "飞卫高蹈拊膺曰",
+            "who": "feiwei"
+          }
+        ],
+        "open": "story:jichang",
+        "close": "story:jichang"
+      },
+      "14": {
+        "gist": "泰豆令造父先学走木桩，讲御车要内得于心、外合于马志",
+        "says": [
+          {
+            "k": "乃告之曰",
+            "who": "taidou"
+          },
+          {
+            "k": "古诗言",
+            "who": "gushi"
+          },
+          {
+            "k": "造父曰",
+            "who": "zaofu"
+          },
+          {
+            "k": "泰豆叹曰",
+            "who": "taidou"
+          }
+        ],
+        "open": "story:zaofu",
+        "close": "story:zaofu"
+      },
+      "15": {
+        "gist": "来丹借孔周不能杀人的宝剑报父仇，斩黑卵父子只令其体疾",
+        "says": [
+          {
+            "k": "申他曰",
+            "who": "shentuo",
+            "n": 1
+          },
+          {
+            "k": "来丹垂涕曰",
+            "who": "laidan"
+          },
+          {
+            "k": "申他曰",
+            "who": "shentuo",
+            "n": 2
+          },
+          {
+            "k": "孔周曰",
+            "who": "kongzhou"
+          },
+          {
+            "k": "来丹曰",
+            "who": "laidan"
+          },
+          {
+            "k": "黑卵之子方笑曰",
+            "who": "heiluanzi"
+          },
+          {
+            "k": "怒其妻曰",
+            "who": "heiluan"
+          },
+          {
+            "k": "其子曰",
+            "who": "heiluanzi"
+          }
+        ],
+        "open": "story:laidan",
+        "close": "story:laidan"
+      },
+      "16": {
+        "gist": "西戎献锟铻剑与火浣布，皇子以为无此物，萧叔讥其果于自信",
+        "says": [
+          {
+            "k": "萧叔曰",
+            "who": "xiaoshu"
+          }
+        ],
+        "open": "story:huohuan",
+        "close": "story:huohuan"
+      }
+    },
+    "6": {
+      "0": {
+        "gist": "力与命争功，命举寿夭穷达不由才德之例，自称亦不知其所以然",
+        "says": [
+          {
+            "k": "力谓命曰",
+            "who": "li"
+          },
+          {
+            "k": "命曰",
+            "who": "ming",
+            "n": 2
+          },
+          {
+            "k": "力曰",
+            "who": "li",
+            "n": 1
+          },
+          {
+            "k": "命曰",
+            "who": "ming",
+            "n": 3
+          },
+          {
+            "k": "力曰",
+            "who": "li",
+            "n": 2
+          },
+          {
+            "k": "命曰",
+            "who": "ming",
+            "n": 4
+          }
+        ],
+        "open": "story:lizhengming",
+        "close": "story:lizhengming"
+      },
+      "1": {
+        "gist": "北宫子与西门子才德相当而穷达悬殊，东郭先生说厚薄在命",
+        "says": [
+          {
+            "k": "北宫子谓西门子曰",
+            "who": "beigongzi"
+          },
+          {
+            "k": "西门子曰",
+            "who": "ximenzi",
+            "n": 2
+          },
+          {
+            "k": "先生曰",
+            "who": "dongguo",
+            "n": 1
+          },
+          {
+            "k": "东郭先生曰",
+            "who": "dongguo",
+            "n": 1
+          },
+          {
+            "k": "西门子曰",
+            "who": "ximenzi",
+            "n": 3
+          },
+          {
+            "k": "东郭先生曰",
+            "who": "dongguo",
+            "n": 2
+          },
+          {
+            "k": "西门子曰",
+            "who": "ximenzi",
+            "n": 4
+          },
+          {
+            "k": "东郭先生闻之曰",
+            "who": "dongguo"
+          }
+        ],
+        "open": "story:beigong",
+        "close": "story:beigong"
+      },
+      "2": {
+        "gist": "管鲍相知、桓公用管仲、管仲荐隰朋，皆归于不得不然",
+        "says": [
+          {
+            "k": "鲍叔牙谓桓公曰",
+            "who": "baoshuya"
+          },
+          {
+            "k": "桓公曰",
+            "who": "huangong",
+            "n": 2
+          },
+          {
+            "k": "鲍叔牙曰",
+            "who": "baoshuya"
+          },
+          {
+            "k": "管仲尝叹曰",
+            "who": "guanyiwu"
+          },
+          {
+            "k": "小白问之，曰",
+            "who": "huangong"
+          },
+          {
+            "k": "夷吾曰",
+            "who": "guanyiwu"
+          },
+          {
+            "k": "小白曰",
+            "who": "huangong",
+            "n": 1
+          },
+          {
+            "k": "小白曰",
+            "who": "huangong",
+            "n": 2
+          },
+          {
+            "k": "对曰",
+            "who": "guanyiwu"
+          }
+        ],
+        "open": [
+          "story:guanbao",
+          "story:xipeng"
+        ],
+        "close": [
+          "story:guanbao",
+          "story:xipeng"
+        ]
+      },
+      "3": {
+        "gist": "邓析屡难子产终被诛，子产与邓析所为都是不得不然",
+        "open": "story:dengxi",
+        "close": "story:dengxi"
+      },
+      "4": {
+        "gist": "生死得失非物非我，皆由命定，智力对它无可奈何"
+      },
+      "5": {
+        "gist": "季梁病重，三医各论病因，季梁斥众医留良医谢神医，后病自愈",
+        "says": [
+          {
+            "k": "季梁谓杨朱曰",
+            "who": "jiliang"
+          },
+          {
+            "k": "杨朱歌曰",
+            "who": "yangzhu"
+          },
+          {
+            "k": "矫氏谓季梁曰",
+            "who": "jiaoshi"
+          },
+          {
+            "k": "季梁曰：「众医也",
+            "who": "jiliang"
+          },
+          {
+            "k": "俞氏曰",
+            "who": "yushi"
+          },
+          {
+            "k": "季梁曰：「良医也",
+            "who": "jiliang"
+          },
+          {
+            "k": "卢氏曰",
+            "who": "lushi"
+          },
+          {
+            "k": "季梁曰：「神医也",
+            "who": "jiliang"
+          }
+        ],
+        "open": "story:jiliangbing",
+        "close": "story:jiliangbing"
+      },
+      "6": {
+        "gist": "生死厚薄自生自成，贵爱轻贱都左右不了，揣度天意不如作罢",
+        "says": [
+          {
+            "k": "鬻熊语文王曰",
+            "who": "yuxiong"
+          },
+          {
+            "k": "老聃语关尹曰",
+            "who": "laozi"
+          }
+        ]
+      },
+      "7": {
+        "gist": "杨布问才貌相当者何以寿夭贵贱悬殊，杨朱答以皆是命",
+        "says": [
+          {
+            "k": "杨布问曰",
+            "who": "yangbu"
+          },
+          {
+            "k": "杨子曰",
+            "who": "yangzhu"
+          },
+          {
+            "k": "黄帝之书云",
+            "who": "huangdishu"
+          }
+        ]
+      },
+      "8": {
+        "gist": "二十种性情的人各顺其志共游于世，形态不一而同归于命"
+      },
+      "9": {
+        "gist": "成败似是而非，知命安时则不惧不戚，多智少智得失一样"
+      },
+      "10": {
+        "gist": "景公游牛山悲死、二臣随泣，晏子笑其不仁谄谀，景公自罚",
+        "says": [
+          {
+            "k": "北临其国城而流涕曰",
+            "who": "jinggong"
+          },
+          {
+            "k": "梁丘据皆从而泣曰",
+            "who": "erchen"
+          },
+          {
+            "k": "公雪涕而顾晏子曰",
+            "who": "jinggong"
+          },
+          {
+            "k": "晏子对曰",
+            "who": "yanzi"
+          }
+        ],
+        "open": "story:niushan",
+        "close": "story:niushan"
+      },
+      "11": {
+        "gist": "东门吴子死不忧，说如今与从前无子时一样",
+        "says": [
+          {
+            "k": "其相室曰",
+            "who": "xiangshi"
+          },
+          {
+            "k": "东门吴曰",
+            "who": "dongmenwu"
+          }
+        ],
+        "open": "story:dongmenwu",
+        "close": "story:dongmenwu"
+      },
+      "12": {
+        "gist": "农商工仕各有所逐是势所使，水旱得失成败遇否是命所使"
+      }
+    },
+    "7": {
+      "0": {
+        "gist": "孟氏连问求名何益，杨朱答以名可荫及子孙，并举实伪之名对比",
+        "says": [
+          {
+            "k": "孟氏问曰",
+            "who": "mengshi"
+          },
+          {
+            "k": "曰",
+            "who": "yangzhu",
+            "n": 2
+          },
+          {
+            "k": "曰",
+            "who": "yangzhu",
+            "n": 3
+          },
+          {
+            "k": "曰",
+            "who": "yangzhu",
+            "n": 4
+          },
+          {
+            "k": "曰",
+            "who": "yangzhu",
+            "n": 5
+          },
+          {
+            "k": "曰",
+            "who": "yangzhu",
+            "n": 6
+          },
+          {
+            "k": "曰",
+            "who": "yangzhu",
+            "n": 7
+          },
+          {
+            "k": "曰",
+            "who": "yangzhu",
+            "n": 8
+          }
+        ]
+      },
+      "1": {
+        "gist": "人生百年除去幼老睡病所余无几，太古之人故从心而动不为名刑所拘",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          }
+        ]
+      },
+      "2": {
+        "gist": "万物生时贤愚贵贱各异，死则同为腐骨，故当趁生之时",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          }
+        ]
+      },
+      "3": {
+        "gist": "伯夷矜清而饿死，展季矜贞而寡宗，清贞之名反误其身",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          }
+        ]
+      },
+      "4": {
+        "gist": "原宪之贫损生、子贡之富累身，可取的在乐生与逸身",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          }
+        ]
+      },
+      "5": {
+        "gist": "引古语生相怜死相捐，借管夷吾与晏平仲论养生纵欲、送死随遇",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          },
+          {
+            "k": "管夷吾曰",
+            "who": "guanyiwu",
+            "n": 1
+          },
+          {
+            "k": "晏平仲曰",
+            "who": "yanzi",
+            "n": 1
+          },
+          {
+            "k": "夷吾曰",
+            "who": "guanyiwu",
+            "n": 2
+          },
+          {
+            "k": "管夷吾曰",
+            "who": "guanyiwu",
+            "n": 2
+          },
+          {
+            "k": "晏平仲曰",
+            "who": "yanzi",
+            "n": 2
+          },
+          {
+            "k": "管夷吾曰",
+            "who": "guanyiwu",
+            "n": 3
+          },
+          {
+            "k": "平仲曰",
+            "who": "yanzi",
+            "n": 3
+          },
+          {
+            "k": "管夷吾顾谓鲍叔黄子曰",
+            "who": "guanyiwu"
+          }
+        ],
+        "open": "story:guanyan",
+        "close": "story:guanyan"
+      },
+      "6": {
+        "gist": "子产治国而兄弟纵酒色，劝以礼义反被二人以治内之说驳倒",
+        "says": [
+          {
+            "k": "谋之，曰",
+            "who": "zichan"
+          },
+          {
+            "k": "邓析曰",
+            "who": "dengxi",
+            "n": 1
+          },
+          {
+            "k": "而告之曰",
+            "who": "zichan"
+          },
+          {
+            "k": "朝穆曰",
+            "who": "chaomu"
+          },
+          {
+            "k": "邓析曰",
+            "who": "dengxi",
+            "n": 2
+          }
+        ],
+        "open": "story:chaomu",
+        "close": "story:chaomu"
+      },
+      "7": {
+        "gist": "端木叔散尽万金、死无葬资，禽骨厘斥为狂人，段干生称为达人",
+        "says": [
+          {
+            "k": "禽骨厘闻之，曰",
+            "who": "qinzi"
+          },
+          {
+            "k": "段干生闻之，曰",
+            "who": "duangan"
+          }
+        ],
+        "open": "story:duanmushu",
+        "close": "story:duanmushu"
+      },
+      "8": {
+        "gist": "孟孙阳问求不死、求久生，杨朱答理无不死，生死都当废而任之",
+        "says": [
+          {
+            "k": "孟孙阳问杨朱曰",
+            "who": "mengsunyang"
+          },
+          {
+            "k": "孟孙阳曰",
+            "who": "mengsunyang"
+          },
+          {
+            "k": "杨子曰",
+            "who": "yangzhu"
+          }
+        ]
+      },
+      "9": {
+        "gist": "杨朱称损一毫利天下不与；禽子问拔一毛济世，孟孙阳代为申说",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu",
+            "n": 1
+          },
+          {
+            "k": "禽子问杨朱曰",
+            "who": "qinzi"
+          },
+          {
+            "k": "杨子曰",
+            "who": "yangzhu"
+          },
+          {
+            "k": "禽子曰",
+            "who": "qinzi",
+            "n": 1
+          },
+          {
+            "k": "孟孙阳曰",
+            "who": "mengsunyang",
+            "n": 1
+          },
+          {
+            "k": "孟孙阳曰",
+            "who": "mengsunyang",
+            "n": 2
+          },
+          {
+            "k": "孟孙阳曰",
+            "who": "mengsunyang",
+            "n": 3
+          },
+          {
+            "k": "禽子曰",
+            "who": "qinzi",
+            "n": 2
+          }
+        ],
+        "open": "story:yimao",
+        "close": "story:yimao"
+      },
+      "10": {
+        "gist": "四圣生前忧苦、死有美名，桀纣生前纵乐、死被恶名，同归于死",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          }
+        ]
+      },
+      "11": {
+        "gist": "梁王讥杨朱家事不治而言治天下，杨朱以牧羊等喻答治大不治细",
+        "says": [
+          {
+            "k": "梁王曰",
+            "who": "liangwang"
+          },
+          {
+            "k": "对曰",
+            "who": "yangzhu"
+          }
+        ],
+        "open": "story:liangwang",
+        "close": "story:liangwang"
+      },
+      "12": {
+        "gist": "古今之事终归湮灭，矜毁誉求身后余名，不足以润枯骨",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          }
+        ]
+      },
+      "13": {
+        "gist": "人资物以养、任智不恃力，身与物都不可据为私有",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          }
+        ]
+      },
+      "14": {
+        "gist": "人为寿名位货不得休息；野人以所安为至美，如宋田夫献曝",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          },
+          {
+            "k": "故语有之曰",
+            "who": "yu"
+          },
+          {
+            "k": "周谚曰",
+            "who": "zhouyan"
+          },
+          {
+            "k": "顾谓其妻曰",
+            "who": "tianfu"
+          },
+          {
+            "k": "里之富室告之曰",
+            "who": "fushi"
+          }
+        ],
+        "open": "story:xianpu",
+        "close": "story:xianpu"
+      },
+      "15": {
+        "gist": "有屋服味色便不必外求；名不可去，只是厌恶守名而累实",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          },
+          {
+            "k": "鬻子曰",
+            "who": "yuxiong"
+          },
+          {
+            "k": "老子曰",
+            "who": "laozi"
+          }
+        ]
+      }
+    },
+    "8": {
+      "0": {
+        "gist": "壶丘子林以影教持后，关尹以响影喻名身，列子斥严恢求富",
+        "says": [
+          {
+            "k": "壶丘子林曰",
+            "who": "huzi"
+          },
+          {
+            "k": "列子曰",
+            "who": "liezi",
+            "n": 1
+          },
+          {
+            "k": "」曰",
+            "who": "huzi"
+          },
+          {
+            "k": "关尹谓子列子曰",
+            "who": "guanyin"
+          },
+          {
+            "k": "严恢曰",
+            "who": "yanhuai"
+          },
+          {
+            "k": "」子列子曰",
+            "who": "liezi"
+          }
+        ],
+        "open": "story:guyingchihou",
+        "close": "story:guyingchihou"
+      },
+      "1": {
+        "gist": "列子学射三年知所以中，关尹谓治国修身当察其所以然",
+        "says": [
+          {
+            "k": "尹子曰",
+            "who": "guanyin",
+            "n": 1
+          },
+          {
+            "k": "对曰",
+            "who": "liezi"
+          },
+          {
+            "k": "尹子曰",
+            "who": "guanyin",
+            "n": 2
+          },
+          {
+            "k": "尹子曰",
+            "who": "guanyin",
+            "n": 3
+          },
+          {
+            "k": "列子曰",
+            "who": "liezi"
+          },
+          {
+            "k": "尹子曰",
+            "who": "guanyin",
+            "n": 4
+          }
+        ],
+        "open": "story:liezixueshe",
+        "close": "story:liezixueshe"
+      },
+      "2": {
+        "gist": "色盛力盛者不可语道，治国之难在知贤不在自贤",
+        "says": [
+          {
+            "k": "列子曰",
+            "who": "liezi"
+          }
+        ]
+      },
+      "3": {
+        "gist": "宋人三年以玉雕成楮叶，列子说圣人恃道化不恃智巧",
+        "says": [
+          {
+            "k": "子列子闻之，曰",
+            "who": "liezi"
+          }
+        ],
+        "open": "story:yuchuye",
+        "close": "story:yuchuye"
+      },
+      "4": {
+        "gist": "列子以子阳凭人言赠粟而辞之，后子阳果为民所杀",
+        "says": [
+          {
+            "k": "客有言之郑子阳者曰",
+            "who": "ke"
+          },
+          {
+            "k": "其妻望之而拊心曰",
+            "who": "liziqi"
+          },
+          {
+            "k": "子列子笑谓之曰",
+            "who": "liezi"
+          }
+        ],
+        "open": "story:liezicisu",
+        "close": "story:liezicisu"
+      },
+      "5": {
+        "gist": "施氏二子得时而显，孟氏二子学同而受刑，施氏论得时失时",
+        "says": [
+          {
+            "k": "秦王曰",
+            "who": "qinwang"
+          },
+          {
+            "k": "卫侯曰",
+            "who": "weihou"
+          },
+          {
+            "k": "施氏曰",
+            "who": "shiyi"
+          },
+          {
+            "k": "无愠容，曰",
+            "who": "mengshifz"
+          }
+        ],
+        "open": "story:shimeng",
+        "close": "story:shimeng"
+      },
+      "6": {
+        "gist": "公子锄以邻人送妻之笑谏晋文公，文公止伐卫而北鄙遇伐",
+        "says": [
+          {
+            "k": "公问",
+            "who": "jinwengong"
+          },
+          {
+            "k": "曰",
+            "who": "gongzichu"
+          }
+        ],
+        "open": "story:gongzichu",
+        "close": "story:gongzichu"
+      },
+      "7": {
+        "gist": "郄雍察盗而被群盗所杀，赵文子劝晋侯举贤化民以止盗",
+        "says": [
+          {
+            "k": "告赵文子曰",
+            "who": "jinhou"
+          },
+          {
+            "k": "」文子曰",
+            "who": "zhaowenzi",
+            "n": 1
+          },
+          {
+            "k": "群盗谋曰",
+            "who": "qundao"
+          },
+          {
+            "k": "立召文子而告之曰",
+            "who": "jinhou"
+          },
+          {
+            "k": "」文子曰",
+            "who": "zhaowenzi",
+            "n": 2
+          }
+        ],
+        "open": "story:xiyongchadao",
+        "close": "story:xiyongchadao"
+      },
+      "8": {
+        "gist": "丈夫凭忠信渡过悬水，孔子教弟子以忠信诚身亲人",
+        "says": [
+          {
+            "k": "孔子使人并涯止之，曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "孔子问之曰",
+            "who": "kongzi"
+          },
+          {
+            "k": "丈夫对曰",
+            "who": "zhangfu"
+          },
+          {
+            "k": "孔子谓弟子曰",
+            "who": "kongzi"
+          }
+        ],
+        "open": "story:zhangfudushui",
+        "close": "story:zhangfudushui"
+      },
+      "9": {
+        "gist": "白公问可否与人微言，孔子答至言去言、至为无为",
+        "says": [
+          {
+            "k": "白公问孔子曰",
+            "who": "baigong"
+          },
+          {
+            "k": "白公问曰",
+            "who": "baigong"
+          },
+          {
+            "k": "」孔子曰",
+            "who": "kongzi",
+            "n": 1
+          },
+          {
+            "k": "」曰",
+            "who": "baigong"
+          },
+          {
+            "k": "」孔子曰",
+            "who": "kongzi",
+            "n": 2
+          },
+          {
+            "k": "白公曰",
+            "who": "baigong"
+          },
+          {
+            "k": "」孔子曰",
+            "who": "kongzi",
+            "n": 3
+          }
+        ],
+        "open": "story:baigongweiyan",
+        "close": "story:baigongweiyan"
+      },
+      "10": {
+        "gist": "赵襄子一朝下两城而忧，孔子称其能持胜，善持胜者以强为弱",
+        "says": [
+          {
+            "k": "左右曰",
+            "who": "zuoyou"
+          },
+          {
+            "k": "襄子曰",
+            "who": "xiangzi"
+          },
+          {
+            "k": "孔子闻之曰",
+            "who": "kongzi"
+          }
+        ],
+        "open": "story:xiangziyousheng",
+        "close": "story:xiangziyousheng"
+      },
+      "11": {
+        "gist": "宋人父子依孔子之言祭白犊而相继失明，楚围宋时因疾得免",
+        "says": [
+          {
+            "k": "孔子曰",
+            "who": "kongzi",
+            "n": 1
+          },
+          {
+            "k": "其子曰",
+            "who": "songzi"
+          },
+          {
+            "k": "父曰",
+            "who": "songfu",
+            "n": 1
+          },
+          {
+            "k": "孔子曰",
+            "who": "kongzi",
+            "n": 2
+          },
+          {
+            "k": "父曰",
+            "who": "songfu",
+            "n": 2
+          }
+        ],
+        "open": "story:heiniubaidu",
+        "close": "story:heiniubaidu"
+      },
+      "12": {
+        "gist": "兰子以奇技得宋元君赏赐，后来献燕戏者反被拘押",
+        "says": [
+          {
+            "k": "元君大怒曰",
+            "who": "songyuanjun"
+          }
+        ],
+        "open": "story:lanzixianji",
+        "close": "story:lanzixianji"
+      },
+      "13": {
+        "gist": "伯乐荐九方皋求马，皋不辨牝牡毛色而得天下之马",
+        "says": [
+          {
+            "k": "秦穆公谓伯乐曰",
+            "who": "qinmugong"
+          },
+          {
+            "k": "伯乐对曰",
+            "who": "bole"
+          },
+          {
+            "k": "三月而反报曰",
+            "who": "jiufanggao"
+          },
+          {
+            "k": "穆公曰",
+            "who": "qinmugong"
+          },
+          {
+            "k": "」对曰",
+            "who": "jiufanggao"
+          },
+          {
+            "k": "召伯乐而谓之曰",
+            "who": "qinmugong"
+          },
+          {
+            "k": "伯乐喟然太息曰",
+            "who": "bole"
+          }
+        ],
+        "open": "story:jiufanggao",
+        "close": "story:jiufanggao"
+      },
+      "14": {
+        "gist": "楚庄王问治国，詹何答以身为本、国为末，不敢以末对",
+        "says": [
+          {
+            "k": "楚庄王问詹何曰",
+            "who": "chuzhuangwang"
+          },
+          {
+            "k": "詹何对曰",
+            "who": "zhanhe",
+            "n": 1
+          },
+          {
+            "k": "楚庄王曰",
+            "who": "chuzhuangwang"
+          },
+          {
+            "k": "詹何对曰",
+            "who": "zhanhe",
+            "n": 2
+          },
+          {
+            "k": "楚王曰",
+            "who": "chuzhuangwang"
+          }
+        ],
+        "open": "story:zhanhezhishen",
+        "close": "story:zhanhezhishen"
+      },
+      "15": {
+        "gist": "狐丘丈人举爵高、官大、禄厚三怨，孙叔敖以愈高愈谦下作答",
+        "says": [
+          {
+            "k": "狐丘丈人谓孙叔敖曰",
+            "who": "huqiuzhangren"
+          },
+          {
+            "k": "孙叔敖曰",
+            "who": "sunshuao",
+            "n": 2
+          },
+          {
+            "k": "对曰",
+            "who": "huqiuzhangren"
+          },
+          {
+            "k": "孙叔敖曰",
+            "who": "sunshuao",
+            "n": 3
+          }
+        ],
+        "open": "story:sanyuan",
+        "close": "story:sanyuan"
+      },
+      "16": {
+        "gist": "孙叔敖临终嘱子辞美地、请名恶地薄的寝丘，其子得以长保",
+        "says": [
+          {
+            "k": "戒其子曰",
+            "who": "sunshuao"
+          }
+        ],
+        "open": "story:qinqiu",
+        "close": "story:qinqiu"
+      },
+      "17": {
+        "gist": "牛缺遇盗不惜财物反被杀；燕人以为戒，其弟力争亦死",
+        "says": [
+          {
+            "k": "曰",
+            "who": "niuque",
+            "n": 1
+          },
+          {
+            "k": "盗曰",
+            "who": "dao"
+          },
+          {
+            "k": "相谓曰",
+            "who": "dao"
+          },
+          {
+            "k": "聚族相戒，曰",
+            "who": "yanren"
+          },
+          {
+            "k": "盗怒曰",
+            "who": "dao"
+          }
+        ],
+        "open": "story:niuque",
+        "close": "story:niuque"
+      },
+      "18": {
+        "gist": "富人虞氏楼上博戏，腐鼠恰中侠客，侠客以为受辱而灭其家",
+        "says": [
+          {
+            "k": "侠客相与言曰",
+            "who": "xiake"
+          }
+        ],
+        "open": "story:yushi",
+        "close": "story:yushi"
+      },
+      "19": {
+        "gist": "爰旌目饿倒受盗丘喂食，知其为盗呕食而死，被评为失名实",
+        "says": [
+          {
+            "k": "能视，曰",
+            "who": "yuanjingmu"
+          },
+          {
+            "k": "曰",
+            "who": "hufuqiu",
+            "n": 4
+          },
+          {
+            "k": "爰旌目曰",
+            "who": "yuanjingmu"
+          }
+        ],
+        "open": "story:yuanjingmu",
+        "close": "story:yuanjingmu"
+      },
+      "20": {
+        "gist": "柱厉叔自以不被知而去，君有难仍往死之，以羞不知臣之君",
+        "says": [
+          {
+            "k": "其友曰",
+            "who": "zhulishuyou"
+          },
+          {
+            "k": "柱厉叔曰",
+            "who": "zhulishu"
+          }
+        ],
+        "open": "story:zhulishu",
+        "close": "story:zhulishu"
+      },
+      "21": {
+        "gist": "杨朱说施利得实、施怨招害，贤者当慎其所出",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          }
+        ]
+      },
+      "22": {
+        "gist": "邻人因歧路多而亡羊，杨子为之不乐，心都子点明学以多方丧生",
+        "says": [
+          {
+            "k": "杨子曰",
+            "who": "yangzhu",
+            "n": 1
+          },
+          {
+            "k": "邻人曰",
+            "who": "linren"
+          },
+          {
+            "k": "既反，问",
+            "who": "yangzhu"
+          },
+          {
+            "k": "曰",
+            "who": "linren",
+            "n": 3
+          },
+          {
+            "k": "曰",
+            "who": "yangzhu",
+            "n": 4
+          },
+          {
+            "k": "曰",
+            "who": "linren",
+            "n": 5
+          },
+          {
+            "k": "请曰",
+            "who": "menren"
+          },
+          {
+            "k": "而问曰",
+            "who": "xinduzi"
+          },
+          {
+            "k": "其父曰",
+            "who": "kundifu"
+          },
+          {
+            "k": "伯曰",
+            "who": "kundi"
+          },
+          {
+            "k": "仲曰",
+            "who": "kundi"
+          },
+          {
+            "k": "叔曰",
+            "who": "kundi"
+          },
+          {
+            "k": "杨子曰",
+            "who": "yangzhu",
+            "n": 2
+          },
+          {
+            "k": "让之曰",
+            "who": "mengsunyang"
+          },
+          {
+            "k": "心都子曰",
+            "who": "xinduzi"
+          }
+        ],
+        "open": "story:qiluwangyang",
+        "close": "story:qiluwangyang"
+      },
+      "23": {
+        "gist": "杨布换衣归家被狗吠而欲打狗，杨朱说换作是他也会生疑",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          }
+        ],
+        "open": "story:yangbudagou",
+        "close": "story:yangbudagou"
+      },
+      "24": {
+        "gist": "杨朱说善招名、名招利、利招争，故君子行善须谨慎",
+        "says": [
+          {
+            "k": "杨朱曰",
+            "who": "yangzhu"
+          }
+        ]
+      },
+      "25": {
+        "gist": "燕君求不死之道而言者先死，富子笑学者，胡子驳以术与行可分",
+        "says": [
+          {
+            "k": "幸臣谏曰",
+            "who": "xingchen"
+          },
+          {
+            "k": "富子闻而笑之曰",
+            "who": "fuzi"
+          },
+          {
+            "k": "胡子曰",
+            "who": "huzihu"
+          }
+        ],
+        "open": "story:busizhidao",
+        "close": "story:busizhidao"
+      },
+      "26": {
+        "gist": "赵简子正旦放鸠示恩，客指出民竞捕多死，不如禁捕",
+        "says": [
+          {
+            "k": "简子曰",
+            "who": "jianzi",
+            "n": 1
+          },
+          {
+            "k": "客曰",
+            "who": "ke"
+          },
+          {
+            "k": "简子曰",
+            "who": "jianzi",
+            "n": 2
+          }
+        ],
+        "open": "story:zhengdanfangjiu",
+        "close": "story:zhengdanfangjiu"
+      },
+      "27": {
+        "gist": "田氏叹天生万物为人所用，鲍氏十二岁之子驳以万物并生无贵贱",
+        "says": [
+          {
+            "k": "乃叹曰",
+            "who": "tianshi"
+          },
+          {
+            "k": "进曰",
+            "who": "baoshizi"
+          }
+        ],
+        "open": "story:baoshizi",
+        "close": "story:baoshizi"
+      },
+      "28": {
+        "gist": "乞儿随马医做工求食，被笑受辱，答以乞讨尚且不辱",
+        "says": [
+          {
+            "k": "郭中人戏之曰",
+            "who": "guozhongren"
+          },
+          {
+            "k": "乞儿曰",
+            "who": "qier"
+          }
+        ],
+        "open": "story:qieryima",
+        "close": "story:qieryima"
+      },
+      "29": {
+        "gist": "宋人拾得别人遗失的契券，暗数其齿，以为发财可待",
+        "says": [
+          {
+            "k": "告邻人曰",
+            "who": "songren"
+          }
+        ],
+        "open": "story:songrenyiqi",
+        "close": "story:songrenyiqi"
+      },
+      "30": {
+        "gist": "邻父说枯梧不祥劝伐，又讨去作柴，树主便疑他阴险",
+        "says": [
+          {
+            "k": "乃不悦，曰",
+            "who": "wuzhu"
+          }
+        ],
+        "open": "story:kuwu",
+        "close": "story:kuwu"
+      },
+      "31": {
+        "gist": "失斧者疑邻子，看他处处像贼；寻回斧后再看，全不像了",
+        "open": "story:yilindaofu",
+        "close": "story:yilindaofu"
+      },
+      "32": {
+        "gist": "白公胜谋乱出神，杖锥穿颐血流而不觉，心有所注便忘外物",
+        "says": [
+          {
+            "k": "郑人闻之曰",
+            "who": "zhengren"
+          }
+        ],
+        "open": "story:baigongsheng",
+        "close": "story:baigongsheng"
+      },
+      "33": {
+        "gist": "齐人当市攫金，被捕后说取金时只见金不见人",
+        "says": [
+          {
+            "k": "问曰",
+            "who": "buli"
+          },
+          {
+            "k": "对曰",
+            "who": "juejinren"
+          }
+        ],
+        "open": "story:qirenjuejin",
+        "close": "story:qirenjuejin"
+      }
+    }
+  },
+  "cards": {
+    "how": {
+      "name": "怎么读《列子》",
+      "kicker": "读法",
+      "brief": "以故事为单位读：先看这一则讲了什么，再看它在这一篇里要证什么，同一母题在别篇怎么换着讲。",
+      "body": [
+        "全书八篇，说理多靠故事。故事常先铺开场景、让人物自己说话；结尾有的点出一句断语（沤鸟一则收在「至言去言，至为无为」，狙公一则直说「圣人以智笼群愚」），有的不点破——两小儿笑孔子「孰为汝多知乎」就此打住。",
+        "全书的调子大致是：万物自生自化，不由谁主宰；有生必终，死生一往一反；人的所见随心境而变；成败多由命，强求无益。这一路比《庄子》更平实、更近日常。",
+        "从哪读起：先读汤问，愚公移山、两小儿辩日、纪昌学射都在这一篇；再读说符；周穆王讲梦与觉；杨朱放在后面读，带着关于这一篇的提醒。"
+      ],
+      "see": [
+        "chengshu",
+        "p-yangzhu",
+        "zhangzhu"
+      ]
+    },
+    "chengshu": {
+      "name": "成书与真伪",
+      "kicker": "读法 · 成书",
+      "brief": "西汉刘向定为八篇，此后约四百年几乎不见称引；东晋张湛作注才重新出现。真伪历来存疑，各说并陈。",
+      "body": [
+        "今天所有人读到的《列子》，就是张湛注本。张湛在序里说，这部书是他家几代人在战乱中辗转保存的残卷，又从亲友处补足，才凑成八篇；这段来历无法核验。",
+        "唐代柳宗元起疑，宋明清学者续有讨论。较集中的疑点有：传承有断层，语言带晋人气息，杨朱篇调子过于极端，有些说法与佛教传入后的观念接近，多处与《庄子》《吕氏春秋》《淮南子》相合。",
+        "也有学者主张今本是先秦旧文经魏晋人重编增补，底子是真的、形态是后来的；与「全书伪造」之间的界线至今没有一致的划法。依据只能看当时拿得到的文献，书至今没有出土竹简可资比对，这里只标「成书存疑」，不把话说死。"
+      ],
+      "see": [
+        "zhangzhu",
+        "p-liezi",
+        "how"
+      ]
+    },
+    "zhangzhu": {
+      "name": "张湛注",
+      "kicker": "读法 · 注本",
+      "brief": "今本即张湛注本。注里大量引用当时人的说法，记录异文，本身就是研究魏晋思想的一手文献。",
+      "body": [
+        "讨论真伪时张湛常被当作嫌疑人，但他的注大量引用当时人的说法，其中不少书今天已经失传；他也常记「或曰」如何、「一本作」如何，保存了今本之外的异文。",
+        "注中反复出现的几个观念——万物自生、生死为一气之聚散、命定而不可强求——正是魏晋玄学关心的问题。正文与注合起来读，看到的是魏晋人借一部古书讨论自己时代的困惑。",
+        "唐代以后，书被尊为《冲虚真经》，宋代又称《冲虚至德真经》；除张湛外，历代还有卢重玄、江遹等注家。"
+      ],
+      "see": [
+        "chengshu",
+        "how"
+      ]
+    },
+    "p-liezi": {
+      "name": "列子",
+      "short": "列子",
+      "kicker": "人物",
+      "brief": "列御寇，书里称子列子。生卒无考、行事无据，事迹几乎全靠《庄子》等书记载。",
+      "body": [
+        "《史记》没有为他立传。《庄子》说他御风而行，又记他为神巫季咸心醉、引季咸去相老师壶子，终被壶子折服、回家三年不出的事；而《庄子》多借人物说理，这些记载难作史料。",
+        "较为通行的看法是：他大约是战国早期郑国人，早于庄子，属道家一系。这部以他为名的书，与其说是他写的，不如说是后人以他为旗号编集的。"
+      ],
+      "see": [
+        "p-huzi",
+        "chengshu"
+      ],
+      "set": "person:liezi"
+    },
+    "p-huzi": {
+      "name": "壶子",
+      "short": "壶子",
+      "kicker": "人物",
+      "brief": "列子的老师，书里又称壶丘子。神巫季咸来相面，他四次示相，季咸自失而逃，列子由此折服。",
+      "body": [
+        "壶子示相一事也见于《庄子·应帝王》。书里的壶子多在列子问学处出现，是点拨列子的人。"
+      ],
+      "see": [
+        "p-liezi"
+      ],
+      "set": "person:huzi"
+    },
+    "p-yangzhu": {
+      "name": "杨朱",
+      "short": "杨朱",
+      "kicker": "人物",
+      "brief": "战国人，声势曾与墨家相当，著作无一传世。杨朱篇是今天所见最集中的一份转述，也是全书最受质疑的一篇。",
+      "body": [
+        "孟子说当时「天下之言，不归杨则归墨」，概括杨朱是「为我」，重点在不肯为外物损己。",
+        "杨朱篇的调子远比这激烈：人生短促、当及时行乐，名教是给活人上的枷锁。这种语气更像魏晋名士的口吻，通行的处理是用它了解魏晋人心中的杨朱，不径直当作杨朱本人的主张。"
+      ],
+      "see": [
+        "chengshu",
+        "how"
+      ],
+      "set": "person:yangzhu"
+    },
+    "p-kongzi": {
+      "name": "孔子",
+      "short": "孔子",
+      "kicker": "人物",
+      "brief": "书里又称仲尼。像《庄子》一样，孔子在这里常被借作角色，说的话未必是儒家的口径。",
+      "body": [
+        "仲尼篇多借孔子与弟子的问答立论；汤问篇两小儿辩日，孔子在其中是「不能决」的角色。读这些段，看的是书里借孔子说了什么，不宜当作孔子言行的记录。"
+      ],
+      "see": [
+        "how"
+      ],
+      "set": "person:kongzi"
+    },
+    "c-ming": {
+      "name": "命",
+      "kicker": "概念",
+      "brief": "成败寿夭多由命定，人力强求无益。力命篇让「力」与「命」对辩，是全书讲命最集中的一篇。",
+      "body": [
+        "力命篇开头，力与命各夸其功，命举出寿夭穷达不由德行才能的例子来反驳；篇中其余故事多是同一个意思换着讲。张湛注也反复讲命定、不可强求，这是魏晋玄学关心的问题之一。"
+      ],
+      "see": [
+        "c-sisheng"
+      ],
+      "eg": {
+        "q": "性命非汝有",
+        "from": "天瑞篇",
+        "at": {
+          "ch": 1,
+          "seg": 12
+        }
+      },
+      "set": "concept:ming"
+    },
+    "c-meng": {
+      "name": "梦",
+      "kicker": "概念",
+      "brief": "梦与觉孰真孰假，是周穆王篇的主题；黄帝篇也有梦游华胥之国。",
+      "body": [
+        "周穆王随化人游历，醒来酒未清、肴未干，常被举为「人生如梦」一类故事的早期例子，后世黄粱、南柯诸梦也常拿来与它并读。同篇还有几则讲觉与梦、真与幻难辨的故事。"
+      ],
+      "see": [
+        "c-sisheng"
+      ],
+      "eg": {
+        "q": "昼寝而梦",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 0
+        }
+      },
+      "set": "concept:meng"
+    },
+    "c-sisheng": {
+      "name": "死生",
+      "kicker": "概念",
+      "brief": "有生必终，精神归天、骨骸归地，死生一往一反，无须惊惧。天瑞篇讲得最多，杨朱篇则由人生短促转出另一种态度。",
+      "body": [
+        "天瑞篇多处讲生死相续、来去如一；杨朱篇同样从生死说起，却得出及时行乐的结论。两处同说死生，落点不同，可以对照着读。"
+      ],
+      "see": [
+        "c-zisheng",
+        "c-ming",
+        "p-yangzhu"
+      ],
+      "eg": {
+        "q": "死生惊惧不入乎其胸",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 3
+        }
+      },
+      "set": "concept:sisheng"
+    },
+    "c-zisheng": {
+      "name": "自生",
+      "kicker": "概念",
+      "brief": "万物自生自化，不由谁主宰。天瑞篇开头一段即讲生物者不生、化物者不化。",
+      "body": [
+        "「万物自生」是全书的底调之一，也是张湛注反复发挥的观念。读天瑞篇时可以留意，书里怎样把「生」与「化」归到万物自身。"
+      ],
+      "see": [
+        "c-sisheng",
+        "zhangzhu"
+      ],
+      "eg": {
+        "q": "自生自化",
+        "from": "天瑞篇",
+        "at": {
+          "ch": 1,
+          "seg": 0
+        }
+      },
+      "set": "concept:zisheng"
+    },
+    "story:bailoudulou": {
+      "name": "列子见百岁髑髅",
+      "short": "髑髅",
+      "layer": "story",
+      "kicker": "故事 · 天瑞篇",
+      "brief": "列子往卫途中见百岁髑髅，对弟子百丰说只有自己与它知道未尝生、未尝死，又历数物类相化。",
+      "eg": {
+        "q": "子列子适卫",
+        "from": "天瑞篇",
+        "at": {
+          "ch": 1,
+          "seg": 3,
+          "k": "子列子适卫"
+        }
+      }
+    },
+    "story:rongqiqi": {
+      "name": "荣启期三乐",
+      "short": "荣启期",
+      "layer": "story",
+      "kicker": "故事 · 天瑞篇",
+      "brief": "孔子游泰山，遇荣启期鹿裘带索鼓琴而歌，问其所乐，答以三乐，孔子称他能自宽。",
+      "eg": {
+        "q": "孔子游于太山",
+        "from": "天瑞篇",
+        "at": {
+          "ch": 1,
+          "seg": 6,
+          "k": "孔子游于太山"
+        }
+      }
+    },
+    "story:linlei": {
+      "name": "林类拾穗",
+      "short": "林类",
+      "layer": "story",
+      "kicker": "故事 · 天瑞篇",
+      "brief": "林类近百岁行歌拾穗，子贡问他何乐，林类答以死生一往一反，孔子说他得之而不尽。",
+      "eg": {
+        "q": "林类年且百岁",
+        "from": "天瑞篇",
+        "at": {
+          "ch": 1,
+          "seg": 7,
+          "k": "林类年且百岁"
+        }
+      }
+    },
+    "story:zigongjuanxue": {
+      "name": "子贡倦学",
+      "short": "子贡",
+      "layer": "story",
+      "kicker": "故事 · 天瑞篇",
+      "brief": "子贡倦学想歇息，孔子说生无所息，望见坟墓便知息处，进而说死人是归人、生人是行人。",
+      "eg": {
+        "q": "子贡倦于学",
+        "from": "天瑞篇",
+        "at": {
+          "ch": 1,
+          "seg": 8
+        }
+      }
+    },
+    "story:qirenyoutian": {
+      "name": "杞人忧天",
+      "short": "杞人",
+      "layer": "story",
+      "kicker": "故事 · 天瑞篇",
+      "brief": "杞人怕天塌地陷而废寝食，有人以积气积块开解；长庐子说终会坏，列子说坏与不坏不必挂心。",
+      "eg": {
+        "q": "杞国有人忧天地崩坠",
+        "from": "天瑞篇",
+        "at": {
+          "ch": 1,
+          "seg": 11
+        }
+      },
+      "chengyu": [
+        {
+          "text": "杞人忧天",
+          "from": "杞国有人忧天地崩坠",
+          "later": true,
+          "at": {
+            "ch": 1,
+            "seg": 11
+          }
+        }
+      ]
+    },
+    "story:xiangshixuedao": {
+      "name": "向氏学盗",
+      "short": "向氏",
+      "layer": "story",
+      "kicker": "故事 · 天瑞篇",
+      "brief": "向氏向富人国氏讨教，听说善为盗便去偷人财物获罪；国氏说自己盗的是天地时利，东郭先生辨公私之盗。",
+      "eg": {
+        "q": "齐之国氏大富",
+        "from": "天瑞篇",
+        "at": {
+          "ch": 1,
+          "seg": 13
+        }
+      }
+    },
+    "story:huaxu": {
+      "name": "黄帝梦游华胥",
+      "short": "华胥",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "黄帝治身治国皆劳而昏，闲居斋心，昼梦游华胥氏之国，其民无嗜欲、不知乐生恶死，醒后悟至道不可以情求。",
+      "eg": {
+        "q": "黄帝即位十有五年",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 0
+        }
+      },
+      "chengyu": [
+        {
+          "text": "华胥之梦",
+          "from": "昼寝而梦，游于华胥氏之国",
+          "later": true,
+          "at": {
+            "ch": 2,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    "story:yinsheng": {
+      "name": "尹生求乘风之术",
+      "short": "尹生",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "尹生从列子学乘风之术，屡请不得而怨，列子自叙从师九年心无是非、随风东西，尹生惭愧不敢再言。",
+      "eg": {
+        "q": "列子师老商氏",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 2
+        }
+      }
+    },
+    "story:zuizhe": {
+      "name": "醉者坠车",
+      "short": "醉者",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "醉汉从车上摔下，虽疾不死，骨节与人同而受害不同，因其神全，死生惊惧不入胸中。",
+      "eg": {
+        "q": "夫醉者之坠于车也",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 3,
+          "k": "夫醉者之坠于车也"
+        }
+      }
+    },
+    "story:linyuanshe": {
+      "name": "列子临渊而射",
+      "short": "临渊射",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "列子为伯昏无人射，肘上置杯水连发而身如木偶；伯昏无人登高临百仞之渊请他射，列子伏地汗流至踵。",
+      "eg": {
+        "q": "列御寇为伯昏无人射",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 4
+        }
+      },
+      "chengyu": [
+        {
+          "text": "不射之射",
+          "from": "是射之射，非不射之射也",
+          "at": {
+            "ch": 2,
+            "seg": 4
+          }
+        }
+      ]
+    },
+    "story:shangqiukai": {
+      "name": "商丘开信诚",
+      "short": "商丘开",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "商丘开信范氏门客戏言，投台、入水取珠、入火取锦皆无伤；知被欺后再不敢近水火，仲尼称至信可以感物。",
+      "eg": {
+        "q": "范氏有子曰子华",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 5
+        }
+      }
+    },
+    "story:liangyang": {
+      "name": "梁鸯养虎",
+      "short": "梁鸯",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "周宣王役人梁鸯善养禽兽，虎狼雕鹗皆驯；王令传其术，他说养虎只在时其饥饱、不逆不顺。",
+      "eg": {
+        "q": "周宣王之牧正有役人梁鸯者",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 6
+        }
+      }
+    },
+    "story:jinren": {
+      "name": "津人操舟",
+      "short": "操舟",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "颜回见津人操舟若神，问可学否，答善游者数能、没人未见舟即能操；仲尼解为忘水，重外者拙内。",
+      "eg": {
+        "q": "颜回问乎仲尼曰",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 7
+        }
+      }
+    },
+    "story:lvliang": {
+      "name": "吕梁丈夫蹈水",
+      "short": "吕梁",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "孔子观吕梁悬水，见一丈夫游于鼋鼍不能游处，问其道，答以始乎故、长乎性、成乎命，从水之道而不为私。",
+      "eg": {
+        "q": "孔子观于吕梁",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 8
+        }
+      }
+    },
+    "story:chengtiao": {
+      "name": "痀偻承蜩",
+      "short": "承蜩",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "仲尼适楚见驼背老人粘蝉如拾，老人说累丸练手、心中唯知蜩翼；孔子对弟子叹用志不分。",
+      "eg": {
+        "q": "仲尼适楚",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 9
+        }
+      },
+      "chengyu": [
+        {
+          "text": "用志不分",
+          "from": "用志不分，乃疑于神",
+          "at": {
+            "ch": 2,
+            "seg": 9
+          }
+        },
+        {
+          "text": "痀偻承蜩",
+          "from": "见痀偻者承蜩",
+          "later": true,
+          "at": {
+            "ch": 2,
+            "seg": 9
+          }
+        }
+      ]
+    },
+    "story:ouniao": {
+      "name": "海上沤鸟",
+      "short": "沤鸟",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "海上人每日与沤鸟同游，其父要他捉一只来玩，次日沤鸟只在空中飞舞，不肯落下。",
+      "eg": {
+        "q": "海上之人有好沤鸟者",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 10
+        }
+      },
+      "chengyu": [
+        {
+          "text": "鸥鹭忘机",
+          "from": "沤鸟舞而不下也",
+          "later": true,
+          "at": {
+            "ch": 2,
+            "seg": 10
+          }
+        }
+      ]
+    },
+    "story:shibiren": {
+      "name": "石壁人入火",
+      "short": "石壁人",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "赵襄子烧林围猎，有人自石壁出、随烟火上下而无伤，问他却不知何为石何为火。",
+      "eg": {
+        "q": "赵襄子率徒十万狩于中山",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 11
+        }
+      }
+    },
+    "story:jixian": {
+      "name": "季咸相壶子",
+      "short": "季咸",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "神巫季咸能断人生死，列子引他四相壶子，壶子每次示以不同之象，季咸终于自失而逃。",
+      "eg": {
+        "q": "有神巫自齐来处于郑",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 12
+        }
+      }
+    },
+    "story:shijiang": {
+      "name": "列子惊于十浆",
+      "short": "十浆",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "列子见十家卖浆有五家先送浆来，惊于自己形露于外；不久门外鞋满，伯昏瞀人责他不能使人不追随。",
+      "eg": {
+        "q": "子列子之齐",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 13
+        }
+      }
+    },
+    "story:zhengxi": {
+      "name": "杨朱争席",
+      "short": "争席",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "老子叹杨朱不可教，杨朱跪请其过，老子说大白若辱；杨朱去时众人让席，归时舍者与他争席。",
+      "eg": {
+        "q": "杨朱南之沛",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 14
+        }
+      }
+    },
+    "story:nilvqie": {
+      "name": "逆旅二妾",
+      "short": "二妾",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "逆旅主人二妾，丑者贵、美者贱，因美者自以为美、丑者自知其丑；杨朱以此诫弟子。",
+      "eg": {
+        "q": "杨朱过宋",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 15
+        }
+      }
+    },
+    "story:zhaosanmusi": {
+      "name": "朝三暮四",
+      "short": "狙公",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "狙公缺粮要减猴食，说朝三暮四众狙皆怒，改说朝四暮三众狙皆喜。",
+      "eg": {
+        "q": "宋有狙公者",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 18
+        }
+      },
+      "chengyu": [
+        {
+          "text": "朝三暮四",
+          "from": "与若芧，朝三而暮四，足乎",
+          "later": true,
+          "at": {
+            "ch": 2,
+            "seg": 18
+          }
+        }
+      ]
+    },
+    "story:muji": {
+      "name": "呆若木鸡",
+      "short": "木鸡",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "纪渻子为周宣王养鬭鸡，四十日由虚骄恃气养到望之似木鸡，别的鸡见了不敢应战而走。",
+      "eg": {
+        "q": "纪渻子为周宣王养鬭鸡",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 19
+        }
+      },
+      "chengyu": [
+        {
+          "text": "呆若木鸡",
+          "from": "望之似木鸡矣",
+          "later": true,
+          "at": {
+            "ch": 2,
+            "seg": 19
+          }
+        }
+      ]
+    },
+    "story:huiang": {
+      "name": "惠盎说宋王",
+      "short": "惠盎",
+      "layer": "story",
+      "kicker": "故事 · 黄帝篇",
+      "brief": "宋康王只喜勇力，惠盎由刺之不入、弗敢刺、无其志层层推进，归到孔墨，宋王无以应。",
+      "eg": {
+        "q": "惠盎见宋康王",
+        "from": "黄帝篇",
+        "at": {
+          "ch": 2,
+          "seg": 20
+        }
+      }
+    },
+    "story:muwang": {
+      "name": "穆王神游",
+      "short": "穆王",
+      "layer": "story",
+      "kicker": "故事 · 周穆王篇",
+      "brief": "西极化人携穆王登化人之宫，醒来酒肴犹在原处；穆王从此驾八骏远游，宾于西王母，觞于瑶池。",
+      "eg": {
+        "q": "周穆王时",
+        "from": "周穆王篇",
+        "at": {
+          "ch": 3,
+          "seg": 0
+        }
+      }
+    },
+    "story:laocheng": {
+      "name": "老成子学幻",
+      "short": "老成子",
+      "layer": "story",
+      "kicker": "故事 · 周穆王篇",
+      "brief": "老成子学幻三年不得传，尹文先生转述老聃所说有生有形尽幻，老成子深思三月，遂能存亡自在。",
+      "eg": {
+        "q": "老成子学幻于尹文先生",
+        "from": "周穆王篇",
+        "at": {
+          "ch": 3,
+          "seg": 1
+        }
+      }
+    },
+    "story:yifu": {
+      "name": "役夫梦君",
+      "short": "役夫",
+      "layer": "story",
+      "kicker": "故事 · 周穆王篇",
+      "brief": "老役夫昼为仆、夜夜梦为国君而不怨；尹氏昼为主、夜夜梦为人仆，听友劝后宽役减虑，病皆稍减。",
+      "eg": {
+        "q": "周之尹氏大治产",
+        "from": "周穆王篇",
+        "at": {
+          "ch": 3,
+          "seg": 4
+        }
+      }
+    },
+    "story:jiaolu": {
+      "name": "蕉鹿之梦",
+      "short": "蕉鹿",
+      "layer": "story",
+      "kicker": "故事 · 周穆王篇",
+      "brief": "郑人打死一鹿藏于隍中、覆以蕉，忘其处以为是梦；旁人依言取鹿，二人梦觉相争，士师判分其鹿。",
+      "eg": {
+        "q": "郑人有薪于野者",
+        "from": "周穆王篇",
+        "at": {
+          "ch": 3,
+          "seg": 5
+        }
+      },
+      "chengyu": [
+        {
+          "text": "蕉鹿之梦",
+          "from": "覆之以蕉",
+          "later": true,
+          "at": {
+            "ch": 3,
+            "seg": 5
+          }
+        }
+      ]
+    },
+    "story:huazi": {
+      "name": "华子病忘",
+      "short": "华子",
+      "layer": "story",
+      "kicker": "故事 · 周穆王篇",
+      "brief": "宋华子中年病忘，鲁儒生独处七日治愈；华子醒后大怒逐儒生，说忘时荡然无扰，片刻之忘不可复得。",
+      "eg": {
+        "q": "宋阳里华子中年病忘",
+        "from": "周穆王篇",
+        "at": {
+          "ch": 3,
+          "seg": 6
+        }
+      }
+    },
+    "story:fengshi": {
+      "name": "逢氏子迷罔",
+      "short": "逢氏子",
+      "layer": "story",
+      "kicker": "故事 · 周穆王篇",
+      "brief": "逢氏子壮年迷罔，颠倒黑白甘苦是非；其父往鲁求治，途遇老聃，老聃说天下尽迷、谁能正之，劝其速归。",
+      "eg": {
+        "q": "秦人逢氏有子",
+        "from": "周穆王篇",
+        "at": {
+          "ch": 3,
+          "seg": 7
+        }
+      }
+    },
+    "story:yanren": {
+      "name": "燕人还乡",
+      "short": "燕人",
+      "layer": "story",
+      "kicker": "故事 · 周穆王篇",
+      "brief": "燕人老而还乡，过晋时被同行者诳称是燕而痛哭；被说破后，真到燕国见城社庐冢，悲心反倒更微。",
+      "eg": {
+        "q": "燕人生于燕",
+        "from": "周穆王篇",
+        "at": {
+          "ch": 3,
+          "seg": 8
+        }
+      }
+    },
+    "story:zhongniyou": {
+      "name": "仲尼闲居有忧",
+      "short": "仲尼之忧",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "孔子见颜回独乐，告以乐天知命亦有忧，礼乐无救于治乱；后悟无乐无知为真乐，颜回拜受，子贡苦思七日。",
+      "eg": {
+        "q": "仲尼闲居",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 0
+        }
+      }
+    },
+    "story:kangcangzi": {
+      "name": "亢仓子耳视目听",
+      "short": "亢仓子",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "陈大夫称亢仓子能耳视目听，鲁侯厚礼请来；亢仓子说视听不用耳目，体合心、心合气、气合神、神合无。",
+      "eg": {
+        "q": "陈大夫聘鲁",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 1
+        }
+      },
+      "chengyu": [
+        {
+          "text": "耳视目听",
+          "from": "能以耳视而目听",
+          "later": true,
+          "at": {
+            "ch": 4,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    "story:shangtaizai": {
+      "name": "商太宰问圣",
+      "short": "问圣",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "商太宰逐一问孔子、三王、五帝、三皇是否圣人，孔子自称不敢、于余皆称弗知，只说疑西方有圣者；太宰心想孔丘欺我。",
+      "eg": {
+        "q": "商太宰见孔子曰",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 2
+        }
+      }
+    },
+    "story:sizi": {
+      "name": "四子事孔子",
+      "short": "四子",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "子夏问四弟子为人，孔子说其仁辩勇庄皆胜于己，但各不能反、讷、怯、同，故事己不贰。",
+      "eg": {
+        "q": "子夏问孔子曰",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 3
+        }
+      }
+    },
+    "story:nanguozi": {
+      "name": "列子见南郭子",
+      "short": "南郭子",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "列子与南郭子比邻二十年不相往来，带弟子往见，南郭子形如偶人，却与末行弟子侃侃而谈；列子论无言亦言。",
+      "eg": {
+        "q": "子列子既师壶丘子林",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 4
+        }
+      }
+    },
+    "story:laoshang": {
+      "name": "列子学于老商",
+      "short": "九年之学",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "列子学道三年得老商一眄，五年一笑，七年并席，九年不知彼我是非利害，心凝形释。",
+      "eg": {
+        "q": "子列子学也",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 5
+        }
+      }
+    },
+    "story:haoyou": {
+      "name": "列子好游",
+      "short": "好游",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "列子好游，自谓观物之变；壶丘子说他不知我亦变，外游不如内观；列子终身不出，壶丘子说至游不知所适。",
+      "eg": {
+        "q": "初",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 6
+        }
+      }
+    },
+    "story:longshuwenji": {
+      "name": "龙叔问疾",
+      "short": "龙叔",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "龙叔荣辱得失都不动心，以为是病向文挚求治；文挚令他背明而立、自后望之，说方寸已虚近乎圣人，非医术能已。",
+      "eg": {
+        "q": "龙叔谓文挚曰",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 7
+        }
+      }
+    },
+    "story:bofengzi": {
+      "name": "从者折邓析",
+      "short": "邓析",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "邓析讥伯丰子一班受执政之养如犬豕；伯丰子不应，其从者说执政无知无能、反为群才所使，邓析无以应而退。",
+      "eg": {
+        "q": "郑之圃泽多贤",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 10
+        }
+      }
+    },
+    "story:gongyibo": {
+      "name": "公仪伯论力",
+      "short": "公仪伯",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "公仪伯以力闻名，见周宣王却自称只能折春螽之股；引师商丘子不用其力之教，说其名在能用力而不在恃力。",
+      "eg": {
+        "q": "公仪伯以力闻诸侯",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 11
+        }
+      }
+    },
+    "story:gongsunlong": {
+      "name": "公子牟悦公孙龙",
+      "short": "公孙龙",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "乐正子舆举公孙龙诳孔穿、诳魏王之说讥其妄言；公子牟逐条辩解，子舆说他什么话都照单全收，公子牟默然告退。",
+      "eg": {
+        "q": "中山公子牟者",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 12
+        }
+      },
+      "chengyu": []
+    },
+    "story:kangqu": {
+      "name": "康衢童谣",
+      "short": "尧",
+      "layer": "story",
+      "kicker": "故事 · 仲尼篇",
+      "brief": "尧治天下五十年不知治否，问左右朝野皆不知；微服游康衢闻童谣，问知是古诗，还宫禅位于舜。",
+      "eg": {
+        "q": "尧治天下五十年",
+        "from": "仲尼篇",
+        "at": {
+          "ch": 4,
+          "seg": 13
+        }
+      }
+    },
+    "story:nvwa": {
+      "name": "女娲补天",
+      "short": "女娲",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "天地也是物，有不足：女娲炼五色石补天、断鼇足立四极；共工与颛顼争帝触不周山，天倾西北、地不满东南。",
+      "eg": {
+        "q": "昔者女娲氏练五色石",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 0,
+          "k": "昔者女娲氏练五色石"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "女娲补天",
+          "from": "昔者女娲氏练五色石以补其阙",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 0
+          }
+        }
+      ]
+    },
+    "story:longbo": {
+      "name": "龙伯钓鼇",
+      "short": "龙伯",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "归墟五山随波漂动，帝命巨鼇十五戴之；龙伯国大人一钓连六鼇，二山流沉北极，帝怒缩小其国其民。",
+      "eg": {
+        "q": "渤海之东不知几亿万里",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 0,
+          "k": "渤海之东不知几亿万里"
+        }
+      }
+    },
+    "story:jiaoming": {
+      "name": "焦螟集蚊睫",
+      "short": "焦螟",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "焦螟群集蚊睫，离朱、师旷看不见听不到；黄帝与容成子斋三月，以神视、以气听方见其形闻其声。",
+      "eg": {
+        "q": "江浦之间生么虫",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 0,
+          "k": "江浦之间生么虫"
+        }
+      }
+    },
+    "story:yugong": {
+      "name": "愚公移山",
+      "short": "愚公",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "九十岁的愚公率子孙挖太行、王屋，智叟笑之，愚公说子孙无穷而山不增；天帝感其诚，命神负山移走。",
+      "eg": {
+        "q": "太行、王屋二山",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 1
+        }
+      },
+      "chengyu": [
+        {
+          "text": "愚公移山",
+          "from": "北山愚公者，年且九十，面山而居",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 1
+          }
+        }
+      ]
+    },
+    "story:kuafu": {
+      "name": "夸父追日",
+      "short": "夸父",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "夸父追日影，渴饮河渭不足，北去大泽未至而渴死，所弃之杖与尸身化生邓林。",
+      "eg": {
+        "q": "夸父不量力",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 2
+        }
+      },
+      "chengyu": [
+        {
+          "text": "夸父逐日",
+          "from": "夸父不量力，欲追日影",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 2
+          }
+        }
+      ]
+    },
+    "story:zhongbei": {
+      "name": "终北之国",
+      "short": "终北",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "禹迷途至终北国，其民饮神瀵、不争不病；穆王游此三年忘归，桓公欲往，被隰朋以齐国之盛谏止。",
+      "eg": {
+        "q": "禹之治水土也",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 4
+        }
+      }
+    },
+    "story:bianri": {
+      "name": "两小儿辩日",
+      "short": "辩日",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "两小儿争论日出与日中谁离人近，一以大小为据，一以冷热为据，孔子不能裁决，被小儿笑。",
+      "eg": {
+        "q": "孔子东游",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 6
+        }
+      },
+      "chengyu": [
+        {
+          "text": "两小儿辩日",
+          "from": "见两小儿辩鬬",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 6
+          }
+        }
+      ]
+    },
+    "story:zhanhe": {
+      "name": "詹何钓鱼",
+      "short": "詹何",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "詹何以蚕丝为线、芒针为钩钓起满车大鱼，对楚王说是学蒲且子之弋，心专手均，可以弱制强。",
+      "eg": {
+        "q": "詹何以独茧丝为纶",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 7,
+          "k": "詹何以独茧丝为纶"
+        }
+      }
+    },
+    "story:huanxin": {
+      "name": "扁鹊换心",
+      "short": "换心",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "扁鹊见公扈志强气弱、齐婴志弱气强，饮以毒酒剖胸换心；二人醒后各回对方家中，两家争讼，扁鹊说明原委才罢。",
+      "eg": {
+        "q": "鲁公扈、赵齐婴二人有疾",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 8
+        }
+      }
+    },
+    "story:shiwen": {
+      "name": "师文学琴",
+      "short": "师文",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "师文随师襄学琴三年不成章，自言所存不在弦、所志不在声；不久再弹，春叩商弦而秋风至，四季随弦变换，师襄叹服。",
+      "eg": {
+        "q": "匏巴鼓琴而鸟舞鱼跃",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 9
+        }
+      }
+    },
+    "story:xuetan": {
+      "name": "薛谭学讴",
+      "short": "薛谭",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "薛谭未学尽秦青之技便辞归，秦青饯别时抚节悲歌，声振林木，薛谭谢罪求回，终身不敢言归。",
+      "eg": {
+        "q": "薛谭学讴于秦青",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 10,
+          "k": "薛谭学讴于秦青"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "响遏行云",
+          "from": "声振林木，响遏行云",
+          "at": {
+            "ch": 5,
+            "seg": 10
+          }
+        }
+      ]
+    },
+    "story:hane": {
+      "name": "韩娥鬻歌",
+      "short": "韩娥",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "韩娥过雍门卖唱求食，余音三日不绝；受逆旅人羞辱后曼声哀哭，一里悲愁，又长歌使众人喜跃，雍门人遂善歌哭。",
+      "eg": {
+        "q": "昔韩娥东之齐",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 10,
+          "k": "昔韩娥东之齐"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "余音绕梁",
+          "from": "既去而余音绕梁欐，三日不绝",
+          "at": {
+            "ch": 5,
+            "seg": 10
+          }
+        },
+        {
+          "text": "绕梁三日",
+          "from": "既去而余音绕梁欐，三日不绝",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 10
+          }
+        }
+      ]
+    },
+    "story:zhiyin": {
+      "name": "伯牙鼓琴",
+      "short": "伯牙",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "伯牙鼓琴志在高山流水，钟子期都能听出；伯牙在泰山北避雨时奏霖雨、崩山之曲，子期也穷其意趣，伯牙叹无处逃声。",
+      "eg": {
+        "q": "伯牙善鼓琴",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 11
+        }
+      },
+      "chengyu": [
+        {
+          "text": "高山流水",
+          "from": "志在登高山",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 11
+          }
+        },
+        {
+          "text": "知音",
+          "from": "伯牙所念，钟子期必得之",
+          "later": true,
+          "at": {
+            "ch": 5,
+            "seg": 11
+          }
+        }
+      ]
+    },
+    "story:yanshi": {
+      "name": "偃师造人",
+      "short": "偃师",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "偃师向周穆王献能歌善舞的倡者，倡者向侍妾眨眼，王怒欲杀之；偃师剖开示王，全是革木胶漆所造，王叹人巧同于造化。",
+      "eg": {
+        "q": "周穆王西巡狩",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 12
+        }
+      }
+    },
+    "story:jichang": {
+      "name": "纪昌学射",
+      "short": "纪昌",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "纪昌从飞卫学射，先练不眨眼，再练视虱如车轮、射穿虱心；技成谋杀师，对射矢锋相触，飞卫以棘刺挡下末矢，终相拜为父子。",
+      "eg": {
+        "q": "甘蝇，古之善射者",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 13,
+          "k": "甘蝇，古之善射者"
+        }
+      }
+    },
+    "story:zaofu": {
+      "name": "造父学御",
+      "short": "造父",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "泰豆让造父先在只容一足的木桩上来回疾走，造父三日学成；泰豆说御车也是如此，得之于手而应之于心。",
+      "eg": {
+        "q": "造父之师曰泰豆氏",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 14
+        }
+      }
+    },
+    "story:laidan": {
+      "name": "来丹报仇",
+      "short": "来丹",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "来丹为父报仇，向孔周求得三剑中最下的宵练，斩醉卧的黑卵三下、击其子三下，皆不能杀人，只令父子身体不适。",
+      "eg": {
+        "q": "魏黑卵以暱嫌杀丘邴章",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 15
+        }
+      }
+    },
+    "story:huohuan": {
+      "name": "火浣之布",
+      "short": "火浣布",
+      "layer": "story",
+      "kicker": "故事 · 汤问篇",
+      "brief": "周穆王征西戎，得切玉如泥的锟铻剑与投火即洁的火浣布；皇子认为没有此物，萧叔讥他过于自信。",
+      "eg": {
+        "q": "周穆王大征西戎",
+        "from": "汤问篇",
+        "at": {
+          "ch": 5,
+          "seg": 16
+        }
+      }
+    },
+    "story:lizhengming": {
+      "name": "力命相争",
+      "short": "力命",
+      "layer": "story",
+      "kicker": "故事 · 力命篇",
+      "brief": "力自夸能定寿夭穷达，命举彭祖颜渊、仲尼殷纣等例反驳，又说自己只是顺而任之，并不知其所以然。",
+      "eg": {
+        "q": "力谓命曰",
+        "from": "力命篇",
+        "at": {
+          "ch": 6,
+          "seg": 0
+        }
+      }
+    },
+    "story:beigong": {
+      "name": "北宫子问西门子",
+      "short": "北宫子",
+      "layer": "story",
+      "kicker": "故事 · 力命篇",
+      "brief": "北宫子才德与西门子相当而穷达悬殊，反受讥讽；东郭先生说一厚于德一厚于命，北宫子从此安于贫贱。",
+      "eg": {
+        "q": "北宫子谓西门子曰",
+        "from": "力命篇",
+        "at": {
+          "ch": 6,
+          "seg": 1
+        }
+      }
+    },
+    "story:guanbao": {
+      "name": "管鲍之交",
+      "short": "管鲍",
+      "layer": "story",
+      "kicker": "故事 · 力命篇",
+      "brief": "管仲射中小白带钩被囚，鲍叔牙力荐，桓公任为仲父而霸；管仲叹知我者鲍叔。书里说这都是不得不然。",
+      "eg": {
+        "q": "管夷吾、鲍叔牙二人",
+        "from": "力命篇",
+        "at": {
+          "ch": 6,
+          "seg": 2,
+          "k": "管夷吾、鲍叔牙二人"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "管鲍之交",
+          "from": "此世称管鲍善交者",
+          "later": true,
+          "at": {
+            "ch": 6,
+            "seg": 2
+          }
+        }
+      ]
+    },
+    "story:xipeng": {
+      "name": "管仲荐隰朋",
+      "short": "隰朋",
+      "layer": "story",
+      "kicker": "故事 · 力命篇",
+      "brief": "管仲病重，桓公问托国于谁；管仲说鲍叔牙记人过不可，不得已则隰朋可。书里说厚薄去来不由我。",
+      "eg": {
+        "q": "及管夷吾有病",
+        "from": "力命篇",
+        "at": {
+          "ch": 6,
+          "seg": 2,
+          "k": "及管夷吾有病"
+        }
+      }
+    },
+    "story:dengxi": {
+      "name": "子产诛邓析",
+      "short": "邓析",
+      "layer": "story",
+      "kicker": "故事 · 力命篇",
+      "brief": "邓析操两可之说、作《竹刑》，屡难子产之治，子产驳倒并诛杀他；书里说双方都是不得不然。",
+      "eg": {
+        "q": "邓析操两可之说",
+        "from": "力命篇",
+        "at": {
+          "ch": 6,
+          "seg": 3
+        }
+      }
+    },
+    "story:jiliangbing": {
+      "name": "季梁得病",
+      "short": "季梁",
+      "layer": "story",
+      "kicker": "故事 · 力命篇",
+      "brief": "季梁病重，子请三医：矫氏说可攻，被斥为众医；俞氏说治不好，称良医；卢氏说药石无用，称神医。不久病自愈。",
+      "eg": {
+        "q": "杨朱之友曰季梁",
+        "from": "力命篇",
+        "at": {
+          "ch": 6,
+          "seg": 5
+        }
+      }
+    },
+    "story:niushan": {
+      "name": "景公牛山泣",
+      "short": "牛山",
+      "layer": "story",
+      "kicker": "故事 · 力命篇",
+      "brief": "齐景公游牛山，悲叹不能久有其国而流泪，二臣随泣；晏子独笑，说先君若不死哪轮到您，景公惭而罚酒。",
+      "eg": {
+        "q": "齐景公游于牛山",
+        "from": "力命篇",
+        "at": {
+          "ch": 6,
+          "seg": 10
+        }
+      }
+    },
+    "story:dongmenwu": {
+      "name": "东门吴丧子",
+      "short": "东门吴",
+      "layer": "story",
+      "kicker": "故事 · 力命篇",
+      "brief": "东门吴爱子，子死却不忧；家相问故，他说从前没儿子时不忧，如今儿子死了，与从前无子一样。",
+      "eg": {
+        "q": "魏人有东门吴者",
+        "from": "力命篇",
+        "at": {
+          "ch": 6,
+          "seg": 11
+        }
+      }
+    },
+    "story:guanyan": {
+      "name": "管晏论养生送死",
+      "short": "管晏",
+      "layer": "story",
+      "kicker": "故事 · 杨朱篇",
+      "brief": "晏平仲问养生，管夷吾答以放任耳目口鼻体意、勿加阻塞；管夷吾问送死，平仲答焚沉埋露皆可。",
+      "eg": {
+        "q": "晏平仲问养生于管夷吾",
+        "from": "杨朱篇",
+        "at": {
+          "ch": 7,
+          "seg": 5,
+          "k": "晏平仲问养生于管夷吾"
+        }
+      }
+    },
+    "story:chaomu": {
+      "name": "子产兄弟",
+      "short": "朝穆",
+      "layer": "story",
+      "kicker": "故事 · 杨朱篇",
+      "brief": "子产治郑有成，兄朝嗜酒、弟穆好色；子产劝以礼义，反被二人以治内之说驳倒，邓析说他与真人居而不知。",
+      "eg": {
+        "q": "子产相郑",
+        "from": "杨朱篇",
+        "at": {
+          "ch": 7,
+          "seg": 6
+        }
+      }
+    },
+    "story:duanmushu": {
+      "name": "端木叔散财",
+      "short": "端木叔",
+      "layer": "story",
+      "kicker": "故事 · 杨朱篇",
+      "brief": "子贡后人端木叔家累万金、纵意所好，六十后散尽家财，死无葬资，受施者合葬之；禽骨厘斥狂，段干生称达。",
+      "eg": {
+        "q": "卫端木叔者",
+        "from": "杨朱篇",
+        "at": {
+          "ch": 7,
+          "seg": 7
+        }
+      }
+    },
+    "story:yimao": {
+      "name": "禽子问一毛",
+      "short": "一毛",
+      "layer": "story",
+      "kicker": "故事 · 杨朱篇",
+      "brief": "禽子问杨朱肯否拔一毛济世，杨朱不应；孟孙阳以侵肌肤、断一节设问，禽子无以答。",
+      "eg": {
+        "q": "禽子问杨朱曰",
+        "from": "杨朱篇",
+        "at": {
+          "ch": 7,
+          "seg": 9,
+          "k": "禽子问杨朱曰"
+        }
+      },
+      "chengyu": []
+    },
+    "story:liangwang": {
+      "name": "杨朱见梁王",
+      "short": "梁王",
+      "layer": "story",
+      "kicker": "故事 · 杨朱篇",
+      "brief": "杨朱称治天下如运诸掌，梁王讥他妻妾园圃都治不好；杨朱以童子牧羊、尧舜牵羊反不能前作答。",
+      "eg": {
+        "q": "杨朱见梁王",
+        "from": "杨朱篇",
+        "at": {
+          "ch": 7,
+          "seg": 11,
+          "k": "杨朱见梁王"
+        }
+      }
+    },
+    "story:xianpu": {
+      "name": "宋人献曝",
+      "short": "献曝",
+      "layer": "story",
+      "kicker": "故事 · 杨朱篇",
+      "brief": "宋国田夫春日晒太阳，以为人莫知其暖，欲献国君求赏；富室举献戎菽芹萍反遭哂怨之事相比。",
+      "eg": {
+        "q": "昔者宋国有田夫",
+        "from": "杨朱篇",
+        "at": {
+          "ch": 7,
+          "seg": 14,
+          "k": "昔者宋国有田夫"
+        }
+      },
+      "chengyu": [
+        {
+          "text": "野人献曝",
+          "from": "以献吾君，将有重赏",
+          "later": true,
+          "at": {
+            "ch": 7,
+            "seg": 14
+          }
+        },
+        {
+          "text": "献芹",
+          "from": "甘枲茎芹萍子者",
+          "later": true,
+          "at": {
+            "ch": 7,
+            "seg": 14
+          }
+        }
+      ]
+    },
+    "story:guyingchihou": {
+      "name": "顾影持后",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "列子从学壶丘子林，回头看影：形曲则影曲、形直则影正，可见曲直随形不在影，这就叫持后而处先。",
+      "eg": {
+        "q": "子列子学于壶丘子林",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 0,
+          "k": "子列子学于壶丘子林"
+        }
+      }
+    },
+    "story:liezixueshe": {
+      "name": "列子学射",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "列子学射能中，关尹子问他知不知所以中；他答不知，退而习之三年，答知之，关尹子才许可，嘱守而勿失。",
+      "eg": {
+        "q": "列子学射",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 1
+        }
+      }
+    },
+    "story:yuchuye": {
+      "name": "玉刻楮叶",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "宋人替国君用玉刻楮叶，三年刻成，混在真叶中难辨；列子说若天地三年才生一叶，有叶之物就少了。",
+      "eg": {
+        "q": "宋人有为其君以玉为楮叶者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 3
+        }
+      }
+    },
+    "story:liezicisu": {
+      "name": "列子辞粟",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "列子穷困，郑子阳听客言送粟，列子辞而不受，说子阳凭人言送粟，也会凭人言加罪；后子阳果为民所杀。",
+      "eg": {
+        "q": "子列子穷",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 4
+        }
+      }
+    },
+    "story:shimeng": {
+      "name": "施氏孟氏",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "施氏二子以学、以兵分仕齐楚而显；孟氏二子照样投秦投卫，一受宫刑、一受刖刑。施氏说是失时，非行之谬。",
+      "eg": {
+        "q": "鲁施氏有二子",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 5
+        }
+      }
+    },
+    "story:gongzichu": {
+      "name": "公子锄笑",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "晋文公欲伐卫，公子锄笑说邻人路遇桑妇搭话，回头见自己妻子也有人招；文公醒悟回师，北境已有人来伐。",
+      "eg": {
+        "q": "晋文公出会",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 6
+        }
+      }
+    },
+    "story:xiyongchadao": {
+      "name": "郄雍察盗",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "郄雍看眉睫能辨盗，晋侯倚重他；赵文子料他不得其死，果被群盗所杀。文子劝举贤任之，用随会后群盗奔秦。",
+      "eg": {
+        "q": "晋国苦盗",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 7
+        }
+      },
+      "chengyu": [
+        {
+          "text": "察见渊鱼",
+          "from": "察见渊鱼者不祥",
+          "at": {
+            "ch": 8,
+            "seg": 7
+          }
+        }
+      ]
+    },
+    "story:zhangfudushui": {
+      "name": "丈夫渡悬水",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "孔子见悬水三十仞处有男子要渡，派人劝止，那人渡过而出，说入水出水全凭忠信、不敢用私。",
+      "eg": {
+        "q": "孔子自卫反鲁",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 8
+        }
+      }
+    },
+    "story:baigongweiyan": {
+      "name": "白公问微言",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "白公以石投水、以水投水设问，问人可否与微言；孔子答知言之谓者不以言言。白公不得已，死于浴室。",
+      "eg": {
+        "q": "白公问孔子曰",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 9
+        }
+      }
+    },
+    "story:xiangziyousheng": {
+      "name": "襄子忧胜",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "赵襄子一朝攻下两城，进食时反有忧色，说德行未积而骤胜，恐亡将及身；孔子闻之，说赵氏将昌。",
+      "eg": {
+        "q": "赵襄子使新穉穆子攻翟",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 10
+        }
+      }
+    },
+    "story:heiniubaidu": {
+      "name": "黑牛生白犊",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "宋人家黑牛两生白犊，两问孔子都说吉祥，父子却先后失明；楚围宋时丁壮多死，二人因疾免战，围解病愈。",
+      "eg": {
+        "q": "宋人有好行仁义者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 11
+        }
+      }
+    },
+    "story:lanzixianji": {
+      "name": "兰子献技",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "宋国兰子腿缚双枝弄七剑，得元君赏金帛；另一兰子闻讯来献燕戏，元君怒其望赏，拘押一月才放。",
+      "eg": {
+        "q": "宋有兰子者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 12
+        }
+      }
+    },
+    "story:jiufanggao": {
+      "name": "九方皋相马",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "伯乐荐九方皋替秦穆公求马，皋报说是黄色母马，取来却是黑色公马；伯乐说皋观的是天机，马至果然是天下之马。",
+      "eg": {
+        "q": "秦穆公谓伯乐曰",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 13
+        }
+      },
+      "chengyu": [
+        {
+          "text": "牝牡骊黄",
+          "from": "牝而黄",
+          "later": true,
+          "at": {
+            "ch": 8,
+            "seg": 13
+          }
+        }
+      ]
+    },
+    "story:zhanhezhishen": {
+      "name": "詹何论治身",
+      "short": "詹何",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "楚庄王问治国，詹何说只懂治身：未闻身治而国乱、身乱而国治，根本在身。",
+      "eg": {
+        "q": "楚庄王问詹何曰",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 14
+        }
+      }
+    },
+    "story:sanyuan": {
+      "name": "孙叔敖免三怨",
+      "short": "三怨",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "狐丘丈人说爵高招妒、官大招主恶、禄厚招怨；孙叔敖答以爵愈高志愈下，以此免怨。",
+      "eg": {
+        "q": "狐丘丈人谓孙叔敖曰",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 15
+        }
+      }
+    },
+    "story:qinqiu": {
+      "name": "孙叔敖请寝丘",
+      "short": "寝丘",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "孙叔敖临死嘱子勿受肥地，只请地薄名恶的寝丘；其子照办，封地至今不失。",
+      "eg": {
+        "q": "孙叔敖疾",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 16
+        }
+      }
+    },
+    "story:niuque": {
+      "name": "牛缺遇盗",
+      "short": "牛缺",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "牛缺遇盗不惜财物，盗怕他贤能而杀之；燕人之弟以此为戒与盗力争、追讨，也被杀。",
+      "eg": {
+        "q": "牛缺者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 17
+        }
+      }
+    },
+    "story:yushi": {
+      "name": "虞氏灭家",
+      "short": "虞氏",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "富人虞氏楼上博戏大笑，飞鸢坠腐鼠恰中侠客，侠客认作受辱，夜聚众灭其家。",
+      "eg": {
+        "q": "虞氏者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 18
+        }
+      }
+    },
+    "story:yuanjingmu": {
+      "name": "爰旌目不食盗食",
+      "short": "爰旌目",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "爰旌目饿倒，盗丘喂他；得知喂者是盗，便两手据地呕食，呕不出而死。",
+      "eg": {
+        "q": "东方有人焉",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 19
+        }
+      }
+    },
+    "story:zhulishu": {
+      "name": "柱厉叔死君难",
+      "short": "柱厉叔",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "柱厉叔自以不被莒敖公所知而去，敖公有难却往死之，说要以此羞后世不知其臣的君主。",
+      "eg": {
+        "q": "柱厉叔事莒敖公",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 20
+        }
+      }
+    },
+    "story:qiluwangyang": {
+      "name": "歧路亡羊",
+      "short": "亡羊",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "邻人因歧路中又有歧路而亡羊，杨子终日不笑；心都子悟出学者以多方丧生、唯归同反一。",
+      "eg": {
+        "q": "杨子之邻人亡羊",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 22
+        }
+      },
+      "chengyu": [
+        {
+          "text": "歧路亡羊",
+          "from": "大道以多歧亡羊",
+          "later": true,
+          "at": {
+            "ch": 8,
+            "seg": 22
+          }
+        },
+        {
+          "text": "多歧亡羊",
+          "from": "大道以多歧亡羊",
+          "at": {
+            "ch": 8,
+            "seg": 22
+          }
+        }
+      ]
+    },
+    "story:yangbudagou": {
+      "name": "杨布打狗",
+      "short": "杨布",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "杨布白衣出、黑衣归，家狗不识而吠；他要打狗，杨朱说狗白往黑来你也会奇怪。",
+      "eg": {
+        "q": "杨朱之弟曰布",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 23
+        }
+      },
+      "chengyu": [
+        {
+          "text": "杨布打狗",
+          "from": "杨布怒，将扑之",
+          "later": true,
+          "at": {
+            "ch": 8,
+            "seg": 23
+          }
+        }
+      ]
+    },
+    "story:busizhidao": {
+      "name": "学不死之道",
+      "short": "不死",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "言不死之道者先死，燕君欲诛使者；富子笑学者仍恨，胡子以卫人传算术说有术者不必能行。",
+      "eg": {
+        "q": "昔人言有知不死之道者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 25
+        }
+      }
+    },
+    "story:zhengdanfangjiu": {
+      "name": "正旦放鸠",
+      "short": "放鸠",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "赵简子正旦受鸠放生以示恩，客说民竞相捕捉死者甚多，不如禁捕，简子称是。",
+      "eg": {
+        "q": "邯郸之民以正月之旦献鸠于简子",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 26
+        }
+      }
+    },
+    "story:baoshizi": {
+      "name": "鲍氏之子驳田氏",
+      "short": "鲍氏子",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "田氏叹天生五谷鱼鸟为人所用，鲍氏十二岁之子驳说万物并生、相制相食，非天为人而生。",
+      "eg": {
+        "q": "齐田氏祖于庭",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 27
+        }
+      }
+    },
+    "story:qieryima": {
+      "name": "乞儿从马医",
+      "short": "乞儿",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "齐国乞儿在市上讨不到食，去随马医做工；有人笑他受辱，他说乞讨尚不辱，何辱马医。",
+      "eg": {
+        "q": "齐有贫者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 28
+        }
+      }
+    },
+    "story:songrenyiqi": {
+      "name": "宋人得遗契",
+      "short": "遗契",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "宋人路上拾得别人遗失的契券，藏起来暗数契齿，告诉邻人说自己快要富了。",
+      "eg": {
+        "q": "宋人有游于道、得人遗契者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 29
+        }
+      }
+    },
+    "story:kuwu": {
+      "name": "邻父伐梧",
+      "short": "枯梧",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "邻父说枯梧不祥，主人急忙砍了；邻父随即讨去当柴，主人便怪他为得柴而教人伐树。",
+      "eg": {
+        "q": "人有枯梧树者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 30
+        }
+      }
+    },
+    "story:yilindaofu": {
+      "name": "疑邻盗斧",
+      "short": "亡鈇",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "丢斧者疑邻家之子，看他走路、脸色、言语无不像贼；后来找回斧子，再看便全不像了。",
+      "eg": {
+        "q": "人有亡鈇者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 31
+        }
+      },
+      "chengyu": [
+        {
+          "text": "疑邻盗斧",
+          "from": "人有亡鈇者，意其邻之子",
+          "later": true,
+          "at": {
+            "ch": 8,
+            "seg": 31
+          }
+        }
+      ]
+    },
+    "story:baigongsheng": {
+      "name": "白公胜倒杖",
+      "short": "白公",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "白公胜谋乱出神，倒拿马鞭，锥尖穿颐血流到地而不觉；郑人说连下巴都忘了，还有何不忘。",
+      "eg": {
+        "q": "白公胜虑乱",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 32
+        }
+      }
+    },
+    "story:qirenjuejin": {
+      "name": "齐人攫金",
+      "short": "攫金",
+      "layer": "story",
+      "kicker": "故事 · 说符篇",
+      "brief": "齐人清晨到卖金处抓金就走，被吏捉住问为何当众抢金，答说取金时只见金不见人。",
+      "eg": {
+        "q": "昔齐人有欲金者",
+        "from": "说符篇",
+        "at": {
+          "ch": 8,
+          "seg": 33
+        }
+      }
+    }
+  },
+  "outline": {
+    "kind": "tree",
+    "title": "八篇怎么组成",
+    "note": "八篇是张湛注本的原次；各篇所记只举要",
+    "nodes": [
+      {
+        "title": "天瑞",
+        "note": "万物自生自化，死生一往一反；杞人忧天在此",
+        "from": 1,
+        "to": 1,
+        "card": "c-zisheng"
+      },
+      {
+        "title": "黄帝",
+        "note": "黄帝梦游华胥起笔；列子乘风、壶子示相、朝三暮四",
+        "from": 2,
+        "to": 2,
+        "card": "p-huzi"
+      },
+      {
+        "title": "周穆王",
+        "note": "穆王随化人神游，醒来只是一瞬；讲梦与觉",
+        "from": 3,
+        "to": 3,
+        "card": "c-meng"
+      },
+      {
+        "title": "仲尼",
+        "note": "多借孔子与弟子问答立论，兼记公子牟论公孙龙",
+        "from": 4,
+        "to": 4,
+        "card": "p-kongzi"
+      },
+      {
+        "title": "汤问",
+        "note": "殷汤问夏革起笔；愚公移山、两小儿辩日、纪昌学射",
+        "from": 5,
+        "to": 5
+      },
+      {
+        "title": "力命",
+        "note": "力与命对辩，成败多由命；管鲍之交在此",
+        "from": 6,
+        "to": 6,
+        "card": "c-ming"
+      },
+      {
+        "title": "杨朱",
+        "note": "人生短促、当及时行乐；全书最受质疑的一篇",
+        "from": 7,
+        "to": 7,
+        "card": "p-yangzhu"
+      },
+      {
+        "title": "说符",
+        "note": "歧路亡羊、疑邻盗斧等短章，多借一事证一理",
+        "from": 8,
+        "to": 8
+      }
+    ]
+  },
+  "indexes": [
+    {
+      "key": "fables",
+      "title": "寓言目录",
+      "note": "106 则，按篇次排",
+      "items": [
+        {
+          "title": "列子见百岁髑髅",
+          "at": {
+            "ch": 1,
+            "seg": 3
+          },
+          "card": "story:bailoudulou",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "荣启期三乐",
+          "at": {
+            "ch": 1,
+            "seg": 6
+          },
+          "card": "story:rongqiqi",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "林类拾穗",
+          "at": {
+            "ch": 1,
+            "seg": 7
+          },
+          "card": "story:linlei",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "子贡倦学",
+          "at": {
+            "ch": 1,
+            "seg": 8
+          },
+          "card": "story:zigongjuanxue",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "杞人忧天",
+          "at": {
+            "ch": 1,
+            "seg": 11
+          },
+          "card": "story:qirenyoutian"
+        },
+        {
+          "title": "向氏学盗",
+          "at": {
+            "ch": 1,
+            "seg": 13
+          },
+          "card": "story:xiangshixuedao"
+        },
+        {
+          "title": "黄帝梦游华胥",
+          "at": {
+            "ch": 2,
+            "seg": 0
+          },
+          "card": "story:huaxu",
+          "tags": [
+            "motif:mengjue"
+          ]
+        },
+        {
+          "title": "尹生求乘风之术",
+          "at": {
+            "ch": 2,
+            "seg": 2
+          },
+          "card": "story:yinsheng"
+        },
+        {
+          "title": "醉者坠车",
+          "at": {
+            "ch": 2,
+            "seg": 3
+          },
+          "card": "story:zuizhe",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "列子临渊而射",
+          "at": {
+            "ch": 2,
+            "seg": 4
+          },
+          "card": "story:linyuanshe",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "商丘开信诚",
+          "at": {
+            "ch": 2,
+            "seg": 5
+          },
+          "card": "story:shangqiukai"
+        },
+        {
+          "title": "梁鸯养虎",
+          "at": {
+            "ch": 2,
+            "seg": 6
+          },
+          "card": "story:liangyang",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "津人操舟",
+          "at": {
+            "ch": 2,
+            "seg": 7
+          },
+          "card": "story:jinren",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "吕梁丈夫蹈水",
+          "at": {
+            "ch": 2,
+            "seg": 8
+          },
+          "card": "story:lvliang",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "痀偻承蜩",
+          "at": {
+            "ch": 2,
+            "seg": 9
+          },
+          "card": "story:chengtiao",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "海上沤鸟",
+          "at": {
+            "ch": 2,
+            "seg": 10
+          },
+          "card": "story:ouniao"
+        },
+        {
+          "title": "石壁人入火",
+          "at": {
+            "ch": 2,
+            "seg": 11
+          },
+          "card": "story:shibiren"
+        },
+        {
+          "title": "季咸相壶子",
+          "at": {
+            "ch": 2,
+            "seg": 12
+          },
+          "card": "story:jixian"
+        },
+        {
+          "title": "列子惊于十浆",
+          "at": {
+            "ch": 2,
+            "seg": 13
+          },
+          "card": "story:shijiang"
+        },
+        {
+          "title": "杨朱争席",
+          "at": {
+            "ch": 2,
+            "seg": 14
+          },
+          "card": "story:zhengxi"
+        },
+        {
+          "title": "逆旅二妾",
+          "at": {
+            "ch": 2,
+            "seg": 15
+          },
+          "card": "story:nilvqie",
+          "tags": [
+            "motif:xinjian"
+          ]
+        },
+        {
+          "title": "朝三暮四",
+          "at": {
+            "ch": 2,
+            "seg": 18
+          },
+          "card": "story:zhaosanmusi",
+          "tags": [
+            "motif:yuzhi"
+          ]
+        },
+        {
+          "title": "呆若木鸡",
+          "at": {
+            "ch": 2,
+            "seg": 19
+          },
+          "card": "story:muji",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "惠盎说宋王",
+          "at": {
+            "ch": 2,
+            "seg": 20
+          },
+          "card": "story:huiang"
+        },
+        {
+          "title": "穆王神游",
+          "at": {
+            "ch": 3,
+            "seg": 0
+          },
+          "card": "story:muwang",
+          "tags": [
+            "motif:mengjue"
+          ]
+        },
+        {
+          "title": "老成子学幻",
+          "at": {
+            "ch": 3,
+            "seg": 1
+          },
+          "card": "story:laocheng",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "役夫梦君",
+          "at": {
+            "ch": 3,
+            "seg": 4
+          },
+          "card": "story:yifu",
+          "tags": [
+            "motif:mengjue"
+          ]
+        },
+        {
+          "title": "蕉鹿之梦",
+          "at": {
+            "ch": 3,
+            "seg": 5
+          },
+          "card": "story:jiaolu",
+          "tags": [
+            "motif:mengjue"
+          ]
+        },
+        {
+          "title": "华子病忘",
+          "at": {
+            "ch": 3,
+            "seg": 6
+          },
+          "card": "story:huazi"
+        },
+        {
+          "title": "逢氏子迷罔",
+          "at": {
+            "ch": 3,
+            "seg": 7
+          },
+          "card": "story:fengshi",
+          "tags": [
+            "motif:xinjian"
+          ]
+        },
+        {
+          "title": "燕人还乡",
+          "at": {
+            "ch": 3,
+            "seg": 8
+          },
+          "card": "story:yanren",
+          "tags": [
+            "motif:xinjian"
+          ]
+        },
+        {
+          "title": "仲尼闲居有忧",
+          "at": {
+            "ch": 4,
+            "seg": 0
+          },
+          "card": "story:zhongniyou"
+        },
+        {
+          "title": "亢仓子耳视目听",
+          "at": {
+            "ch": 4,
+            "seg": 1
+          },
+          "card": "story:kangcangzi"
+        },
+        {
+          "title": "商太宰问圣",
+          "at": {
+            "ch": 4,
+            "seg": 2
+          },
+          "card": "story:shangtaizai"
+        },
+        {
+          "title": "四子事孔子",
+          "at": {
+            "ch": 4,
+            "seg": 3
+          },
+          "card": "story:sizi"
+        },
+        {
+          "title": "列子见南郭子",
+          "at": {
+            "ch": 4,
+            "seg": 4
+          },
+          "card": "story:nanguozi"
+        },
+        {
+          "title": "列子学于老商",
+          "at": {
+            "ch": 4,
+            "seg": 5
+          },
+          "card": "story:laoshang"
+        },
+        {
+          "title": "列子好游",
+          "at": {
+            "ch": 4,
+            "seg": 6
+          },
+          "card": "story:haoyou"
+        },
+        {
+          "title": "龙叔问疾",
+          "at": {
+            "ch": 4,
+            "seg": 7
+          },
+          "card": "story:longshuwenji"
+        },
+        {
+          "title": "从者折邓析",
+          "at": {
+            "ch": 4,
+            "seg": 10
+          },
+          "card": "story:bofengzi",
+          "tags": [
+            "motif:yuzhi"
+          ]
+        },
+        {
+          "title": "公仪伯论力",
+          "at": {
+            "ch": 4,
+            "seg": 11
+          },
+          "card": "story:gongyibo"
+        },
+        {
+          "title": "公子牟悦公孙龙",
+          "at": {
+            "ch": 4,
+            "seg": 12
+          },
+          "card": "story:gongsunlong",
+          "tags": [
+            "motif:yuzhi"
+          ]
+        },
+        {
+          "title": "康衢童谣",
+          "at": {
+            "ch": 4,
+            "seg": 13
+          },
+          "card": "story:kangqu"
+        },
+        {
+          "title": "女娲补天",
+          "at": {
+            "ch": 5,
+            "seg": 0
+          },
+          "card": "story:nvwa"
+        },
+        {
+          "title": "龙伯钓鼇",
+          "at": {
+            "ch": 5,
+            "seg": 0
+          },
+          "card": "story:longbo"
+        },
+        {
+          "title": "焦螟集蚊睫",
+          "at": {
+            "ch": 5,
+            "seg": 0
+          },
+          "card": "story:jiaoming"
+        },
+        {
+          "title": "愚公移山",
+          "at": {
+            "ch": 5,
+            "seg": 1
+          },
+          "card": "story:yugong",
+          "tags": [
+            "motif:yuzhi"
+          ]
+        },
+        {
+          "title": "夸父追日",
+          "at": {
+            "ch": 5,
+            "seg": 2
+          },
+          "card": "story:kuafu"
+        },
+        {
+          "title": "终北之国",
+          "at": {
+            "ch": 5,
+            "seg": 4
+          },
+          "card": "story:zhongbei"
+        },
+        {
+          "title": "两小儿辩日",
+          "at": {
+            "ch": 5,
+            "seg": 6
+          },
+          "card": "story:bianri",
+          "tags": [
+            "motif:yuzhi"
+          ]
+        },
+        {
+          "title": "詹何钓鱼",
+          "at": {
+            "ch": 5,
+            "seg": 7
+          },
+          "card": "story:zhanhe",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "扁鹊换心",
+          "at": {
+            "ch": 5,
+            "seg": 8
+          },
+          "card": "story:huanxin",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "师文学琴",
+          "at": {
+            "ch": 5,
+            "seg": 9
+          },
+          "card": "story:shiwen",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "薛谭学讴",
+          "at": {
+            "ch": 5,
+            "seg": 10
+          },
+          "card": "story:xuetan",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "韩娥鬻歌",
+          "at": {
+            "ch": 5,
+            "seg": 10
+          },
+          "card": "story:hane",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "伯牙鼓琴",
+          "at": {
+            "ch": 5,
+            "seg": 11
+          },
+          "card": "story:zhiyin",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "偃师造人",
+          "at": {
+            "ch": 5,
+            "seg": 12
+          },
+          "card": "story:yanshi",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "纪昌学射",
+          "at": {
+            "ch": 5,
+            "seg": 13
+          },
+          "card": "story:jichang",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "造父学御",
+          "at": {
+            "ch": 5,
+            "seg": 14
+          },
+          "card": "story:zaofu",
+          "tags": [
+            "motif:jishen"
+          ]
+        },
+        {
+          "title": "来丹报仇",
+          "at": {
+            "ch": 5,
+            "seg": 15
+          },
+          "card": "story:laidan"
+        },
+        {
+          "title": "火浣之布",
+          "at": {
+            "ch": 5,
+            "seg": 16
+          },
+          "card": "story:huohuan"
+        },
+        {
+          "title": "力命相争",
+          "at": {
+            "ch": 6,
+            "seg": 0
+          },
+          "card": "story:lizhengming",
+          "tags": [
+            "motif:liming"
+          ]
+        },
+        {
+          "title": "北宫子问西门子",
+          "at": {
+            "ch": 6,
+            "seg": 1
+          },
+          "card": "story:beigong",
+          "tags": [
+            "motif:liming"
+          ]
+        },
+        {
+          "title": "管鲍之交",
+          "at": {
+            "ch": 6,
+            "seg": 2
+          },
+          "card": "story:guanbao",
+          "tags": [
+            "motif:liming"
+          ]
+        },
+        {
+          "title": "管仲荐隰朋",
+          "at": {
+            "ch": 6,
+            "seg": 2
+          },
+          "card": "story:xipeng",
+          "tags": [
+            "motif:liming"
+          ]
+        },
+        {
+          "title": "子产诛邓析",
+          "at": {
+            "ch": 6,
+            "seg": 3
+          },
+          "card": "story:dengxi",
+          "tags": [
+            "motif:liming"
+          ]
+        },
+        {
+          "title": "季梁得病",
+          "at": {
+            "ch": 6,
+            "seg": 5
+          },
+          "card": "story:jiliangbing",
+          "tags": [
+            "motif:liming",
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "景公牛山泣",
+          "at": {
+            "ch": 6,
+            "seg": 10
+          },
+          "card": "story:niushan",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "东门吴丧子",
+          "at": {
+            "ch": 6,
+            "seg": 11
+          },
+          "card": "story:dongmenwu",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "管晏论养生送死",
+          "at": {
+            "ch": 7,
+            "seg": 5
+          },
+          "card": "story:guanyan",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "子产兄弟",
+          "at": {
+            "ch": 7,
+            "seg": 6
+          },
+          "card": "story:chaomu",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "端木叔散财",
+          "at": {
+            "ch": 7,
+            "seg": 7
+          },
+          "card": "story:duanmushu"
+        },
+        {
+          "title": "禽子问一毛",
+          "at": {
+            "ch": 7,
+            "seg": 9
+          },
+          "card": "story:yimao"
+        },
+        {
+          "title": "杨朱见梁王",
+          "at": {
+            "ch": 7,
+            "seg": 11
+          },
+          "card": "story:liangwang"
+        },
+        {
+          "title": "宋人献曝",
+          "at": {
+            "ch": 7,
+            "seg": 14
+          },
+          "card": "story:xianpu",
+          "tags": [
+            "motif:xinjian"
+          ]
+        },
+        {
+          "title": "顾影持后",
+          "at": {
+            "ch": 8,
+            "seg": 0
+          },
+          "card": "story:guyingchihou"
+        },
+        {
+          "title": "列子学射",
+          "at": {
+            "ch": 8,
+            "seg": 1
+          },
+          "card": "story:liezixueshe"
+        },
+        {
+          "title": "玉刻楮叶",
+          "at": {
+            "ch": 8,
+            "seg": 3
+          },
+          "card": "story:yuchuye"
+        },
+        {
+          "title": "列子辞粟",
+          "at": {
+            "ch": 8,
+            "seg": 4
+          },
+          "card": "story:liezicisu"
+        },
+        {
+          "title": "施氏孟氏",
+          "at": {
+            "ch": 8,
+            "seg": 5
+          },
+          "card": "story:shimeng"
+        },
+        {
+          "title": "公子锄笑",
+          "at": {
+            "ch": 8,
+            "seg": 6
+          },
+          "card": "story:gongzichu"
+        },
+        {
+          "title": "郄雍察盗",
+          "at": {
+            "ch": 8,
+            "seg": 7
+          },
+          "card": "story:xiyongchadao",
+          "tags": [
+            "motif:yuzhi"
+          ]
+        },
+        {
+          "title": "丈夫渡悬水",
+          "at": {
+            "ch": 8,
+            "seg": 8
+          },
+          "card": "story:zhangfudushui"
+        },
+        {
+          "title": "白公问微言",
+          "at": {
+            "ch": 8,
+            "seg": 9
+          },
+          "card": "story:baigongweiyan"
+        },
+        {
+          "title": "襄子忧胜",
+          "at": {
+            "ch": 8,
+            "seg": 10
+          },
+          "card": "story:xiangziyousheng"
+        },
+        {
+          "title": "黑牛生白犊",
+          "at": {
+            "ch": 8,
+            "seg": 11
+          },
+          "card": "story:heiniubaidu"
+        },
+        {
+          "title": "兰子献技",
+          "at": {
+            "ch": 8,
+            "seg": 12
+          },
+          "card": "story:lanzixianji"
+        },
+        {
+          "title": "九方皋相马",
+          "at": {
+            "ch": 8,
+            "seg": 13
+          },
+          "card": "story:jiufanggao",
+          "tags": [
+            "motif:xinjian"
+          ]
+        },
+        {
+          "title": "詹何论治身",
+          "at": {
+            "ch": 8,
+            "seg": 14
+          },
+          "card": "story:zhanhezhishen"
+        },
+        {
+          "title": "孙叔敖免三怨",
+          "at": {
+            "ch": 8,
+            "seg": 15
+          },
+          "card": "story:sanyuan"
+        },
+        {
+          "title": "孙叔敖请寝丘",
+          "at": {
+            "ch": 8,
+            "seg": 16
+          },
+          "card": "story:qinqiu"
+        },
+        {
+          "title": "牛缺遇盗",
+          "at": {
+            "ch": 8,
+            "seg": 17
+          },
+          "card": "story:niuque"
+        },
+        {
+          "title": "虞氏灭家",
+          "at": {
+            "ch": 8,
+            "seg": 18
+          },
+          "card": "story:yushi"
+        },
+        {
+          "title": "爰旌目不食盗食",
+          "at": {
+            "ch": 8,
+            "seg": 19
+          },
+          "card": "story:yuanjingmu"
+        },
+        {
+          "title": "柱厉叔死君难",
+          "at": {
+            "ch": 8,
+            "seg": 20
+          },
+          "card": "story:zhulishu"
+        },
+        {
+          "title": "歧路亡羊",
+          "at": {
+            "ch": 8,
+            "seg": 22
+          },
+          "card": "story:qiluwangyang",
+          "tags": [
+            "motif:xinjian"
+          ]
+        },
+        {
+          "title": "杨布打狗",
+          "at": {
+            "ch": 8,
+            "seg": 23
+          },
+          "card": "story:yangbudagou",
+          "tags": [
+            "motif:xinjian"
+          ]
+        },
+        {
+          "title": "学不死之道",
+          "at": {
+            "ch": 8,
+            "seg": 25
+          },
+          "card": "story:busizhidao",
+          "tags": [
+            "motif:sisheng"
+          ]
+        },
+        {
+          "title": "正旦放鸠",
+          "at": {
+            "ch": 8,
+            "seg": 26
+          },
+          "card": "story:zhengdanfangjiu"
+        },
+        {
+          "title": "鲍氏之子驳田氏",
+          "at": {
+            "ch": 8,
+            "seg": 27
+          },
+          "card": "story:baoshizi"
+        },
+        {
+          "title": "乞儿从马医",
+          "at": {
+            "ch": 8,
+            "seg": 28
+          },
+          "card": "story:qieryima"
+        },
+        {
+          "title": "宋人得遗契",
+          "at": {
+            "ch": 8,
+            "seg": 29
+          },
+          "card": "story:songrenyiqi"
+        },
+        {
+          "title": "邻父伐梧",
+          "at": {
+            "ch": 8,
+            "seg": 30
+          },
+          "card": "story:kuwu",
+          "tags": [
+            "motif:xinjian"
+          ]
+        },
+        {
+          "title": "疑邻盗斧",
+          "at": {
+            "ch": 8,
+            "seg": 31
+          },
+          "card": "story:yilindaofu",
+          "tags": [
+            "motif:xinjian"
+          ]
+        },
+        {
+          "title": "白公胜倒杖",
+          "at": {
+            "ch": 8,
+            "seg": 32
+          },
+          "card": "story:baigongsheng",
+          "tags": [
+            "motif:xinjian"
+          ]
+        },
+        {
+          "title": "齐人攫金",
+          "at": {
+            "ch": 8,
+            "seg": 33
+          },
+          "card": "story:qirenjuejin",
+          "tags": [
+            "motif:xinjian"
+          ]
+        }
+      ]
+    }
+  ],
+  "xrefs": [
+    {
+      "from": {
+        "ch": 2,
+        "seg": 2,
+        "k": "无利害，夫子始一引吾并席而坐。九年之后，横心之所念，横口之所言，亦不知我之是非利害欤，亦不知彼之是非利害欤"
+      },
+      "to": {
+        "ch": 4,
+        "seg": 5,
+        "k": "无利害，夫子始一引吾并席而坐。九年之后，横心之所念，横口之所言，亦不知我之是非利害欤，亦不知彼之是非利害欤"
+      },
+      "kind": "echo",
+      "note": "列子自叙从师九年、内外俱忘的一段，在黄帝篇与仲尼篇两处重出，字句略异。"
+    },
+    {
+      "from": {
+        "ch": 6,
+        "seg": 6,
+        "k": "生非贵之所能存，身非爱之所能厚"
+      },
+      "to": {
+        "ch": 7,
+        "seg": 8,
+        "k": "生非贵之所能存，身非爱之所能厚"
+      },
+      "kind": "echo",
+      "note": "力命篇以此句论生死不由贵爱，杨朱篇借杨朱答孟孙阳再用，转向不求久生。"
+    },
+    {
+      "from": {
+        "ch": 2,
+        "seg": 10,
+        "k": "至言去言，至为无为"
+      },
+      "to": {
+        "ch": 8,
+        "seg": 9,
+        "k": "至言去言，至为无为"
+      },
+      "kind": "echo",
+      "note": "同一句格言收束两则故事：黄帝篇的沤鸟不下，说符篇的白公问微言。"
+    }
+  ],
+  "sets": {
+    "person:liezi": {
+      "kind": "person",
+      "name": "列御寇",
+      "aliases": [
+        "子列子",
+        "列子"
+      ],
+      "card": "p-liezi",
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 0,
+            "k": "子列子笑曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 1,
+            "k": "子列子曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 2,
+            "k": "子列子曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 3,
+            "k": "顾谓弟子百丰曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 9,
+            "k": "列子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 11,
+            "k": "子列子闻而笑曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 2,
+            "k": "列子曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 3,
+            "k": "列子问关尹曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 12,
+            "k": "归以告壶丘子，曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 13,
+            "k": "曰：「吾惊焉"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 1,
+            "k": "子列子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 2,
+            "k": "子列子曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 4,
+            "k": "子列子曰：「南郭子"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 6,
+            "k": "列子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 0,
+            "k": "列子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 1,
+            "k": "对曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 2,
+            "k": "列子曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 3,
+            "k": "子列子闻之，曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 4,
+            "k": "子列子笑谓之曰"
+          },
+          "note": "答"
+        }
+      ]
+    },
+    "person:huzi": {
+      "kind": "person",
+      "name": "壶丘子",
+      "aliases": [
+        "壶子"
+      ],
+      "card": "p-huzi",
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 0,
+            "k": "其言曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 12,
+            "k": "壶子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 6,
+            "k": "壶丘子曰：「御寇好游"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 0,
+            "k": "壶丘子林曰"
+          },
+          "note": "问"
+        }
+      ]
+    },
+    "person:kongzi": {
+      "kind": "person",
+      "name": "孔子",
+      "aliases": [
+        "仲尼"
+      ],
+      "card": "p-kongzi",
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 6,
+            "k": "孔子问曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 7,
+            "k": "顾谓弟子曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 8,
+            "k": "仲尼曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 5,
+            "k": "仲尼曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 7,
+            "k": "仲尼曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 8,
+            "k": "孔子从而问之，曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 9,
+            "k": "仲尼曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 6,
+            "k": "孔子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 0,
+            "k": "问曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 2,
+            "k": "孔子曰：「圣则"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 3,
+            "k": "子曰：「回之仁"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 8,
+            "k": "孔子使人并涯止之，曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 9,
+            "k": "」孔子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 10,
+            "k": "孔子闻之曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 11,
+            "k": "孔子曰"
+          },
+          "note": "问"
+        }
+      ]
+    },
+    "person:yanzi": {
+      "kind": "person",
+      "name": "晏子",
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 8,
+            "k": "晏子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 10,
+            "k": "晏子对曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 5,
+            "k": "晏平仲曰"
+          },
+          "note": "答"
+        }
+      ]
+    },
+    "person:yuxiong": {
+      "kind": "person",
+      "name": "鬻熊",
+      "aliases": [
+        "粥熊",
+        "粥子",
+        "鬻子"
+      ],
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 10,
+            "k": "粥熊曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 16,
+            "k": "粥子曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 6,
+            "k": "鬻熊语文王曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 15,
+            "k": "鬻子曰"
+          },
+          "note": "答"
+        }
+      ]
+    },
+    "person:guanyin": {
+      "kind": "person",
+      "name": "关尹",
+      "aliases": [
+        "关尹喜"
+      ],
+      "items": [
+        {
+          "at": {
+            "ch": 2,
+            "seg": 3,
+            "k": "关尹曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 14,
+            "k": "关尹喜曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 0,
+            "k": "关尹谓子列子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 1,
+            "k": "尹子曰"
+          },
+          "note": "问"
+        }
+      ]
+    },
+    "person:laozi": {
+      "kind": "person",
+      "name": "老聃",
+      "aliases": [
+        "老子"
+      ],
+      "items": [
+        {
+          "at": {
+            "ch": 2,
+            "seg": 14,
+            "k": "老子中道仰天而叹曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 16,
+            "k": "老聃曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 1,
+            "k": "顾而告予曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 7,
+            "k": "老聃曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 6,
+            "k": "老聃语关尹曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 15,
+            "k": "老子曰"
+          },
+          "note": "答"
+        }
+      ]
+    },
+    "person:yangzhu": {
+      "kind": "person",
+      "name": "杨朱",
+      "aliases": [
+        "杨子"
+      ],
+      "card": "p-yangzhu",
+      "items": [
+        {
+          "at": {
+            "ch": 2,
+            "seg": 14,
+            "k": "膝行而前，曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 15,
+            "k": "杨子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 5,
+            "k": "杨朱歌曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 7,
+            "k": "杨子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 0,
+            "k": "曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 1,
+            "k": "杨朱曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 2,
+            "k": "杨朱曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 3,
+            "k": "杨朱曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 4,
+            "k": "杨朱曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 5,
+            "k": "杨朱曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 8,
+            "k": "杨子曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 9,
+            "k": "杨朱曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 10,
+            "k": "杨朱曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 11,
+            "k": "对曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 12,
+            "k": "杨朱曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 13,
+            "k": "杨朱曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 14,
+            "k": "杨朱曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 15,
+            "k": "杨朱曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 21,
+            "k": "杨朱曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 22,
+            "k": "杨子曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 23,
+            "k": "杨朱曰"
+          },
+          "note": "言"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 24,
+            "k": "杨朱曰"
+          },
+          "note": "言"
+        }
+      ]
+    },
+    "person:guanyiwu": {
+      "kind": "person",
+      "name": "管夷吾",
+      "items": [
+        {
+          "at": {
+            "ch": 5,
+            "seg": 4,
+            "k": "仲曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 2,
+            "k": "管仲尝叹曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 5,
+            "k": "管夷吾曰"
+          },
+          "note": "答"
+        }
+      ]
+    },
+    "person:mengsunyang": {
+      "kind": "person",
+      "name": "孟孙阳",
+      "items": [
+        {
+          "at": {
+            "ch": 7,
+            "seg": 8,
+            "k": "孟孙阳问杨朱曰"
+          },
+          "note": "问"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 9,
+            "k": "孟孙阳曰"
+          },
+          "note": "答"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 22,
+            "k": "让之曰"
+          },
+          "note": "答"
+        }
+      ]
+    },
+    "concept:ming": {
+      "kind": "concept",
+      "name": "命",
+      "card": "c-ming",
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 12,
+            "k": "性命非汝有"
+          },
+          "note": "舜问道可否得而有，烝答身、生、性命、子孙都是天地所委"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 8,
+            "k": "成乎命"
+          },
+          "note": "孔子观吕梁丈夫蹈水，丈夫答以始乎故、长乎性、成乎命"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 0,
+            "k": "乐天知命故不忧"
+          },
+          "note": "孔子告颜回乐天知命亦有大忧，终以无乐无知为真乐真知"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 0,
+            "k": "力谓命曰"
+          },
+          "note": "力与命争功，命举寿夭穷达不由才德之例，自称亦不知其所以然"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 1,
+            "k": "薄于命"
+          },
+          "note": "北宫子与西门子才德相当而穷达悬殊，东郭先生说厚薄在命"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 4,
+            "k": "皆命也"
+          },
+          "note": "生死得失非物非我，皆由命定，智力对它无可奈何"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 7,
+            "k": "命也"
+          },
+          "note": "杨布问才貌相当者何以寿夭贵贱悬殊，杨朱答以皆是命"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 8,
+            "k": "命所归也"
+          },
+          "note": "二十种性情的人各顺其志共游于世，形态不一而同归于命"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 9,
+            "k": "死生自命也"
+          },
+          "note": "成败似是而非，知命安时则不惧不戚，多智少智得失一样"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 12,
+            "k": "命使然也"
+          },
+          "note": "农商工仕各有所逐是势所使，水旱得失成败遇否是命所使"
+        }
+      ]
+    },
+    "concept:meng": {
+      "kind": "concept",
+      "name": "梦",
+      "card": "c-meng",
+      "items": [
+        {
+          "at": {
+            "ch": 2,
+            "seg": 0,
+            "k": "昼寝而梦"
+          },
+          "note": "黄帝治身治国皆劳而昏，昼梦华胥之国，醒后悟至道不可情求"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 2,
+            "k": "梦有六候"
+          },
+          "note": "觉有八征、梦有六候，梦随体气所感而生，神凝者想梦自消"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 3,
+            "k": "以梦中所为者实"
+          },
+          "note": "古莽之国以梦为实，中央之国以觉为实，阜落之国常觉不眠"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 4,
+            "k": "昔昔梦为国君"
+          },
+          "note": "役夫昼苦而夜梦为君，尹氏昼荣而夜梦为仆，友说苦逸相复"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 5,
+            "k": "遂以为梦焉"
+          },
+          "note": "薪者得鹿疑为梦，旁人依言取鹿，梦觉真假争讼而难辨"
+        }
+      ]
+    },
+    "concept:sisheng": {
+      "kind": "concept",
+      "name": "死生",
+      "card": "c-sisheng",
+      "items": [
+        {
+          "at": {
+            "ch": 2,
+            "seg": 3,
+            "k": "死生惊惧不入乎其胸"
+          },
+          "note": "关尹答至人何以不伤：守纯气、神全，举醉者坠车为证"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 12,
+            "k": "知人死生、存亡、祸福、寿夭"
+          },
+          "note": "神巫季咸四次相壶子，所见各异，终自失而逃，列子归而返朴。"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 1,
+            "k": "知幻化之不异生死也"
+          },
+          "note": "尹文先生转述老聃：幻化与生死无异，老成子深思而能幻"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 4,
+            "k": "然而生生死死"
+          },
+          "note": "生死得失非物非我，皆由命定，智力对它无可奈何"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 9,
+            "k": "死生自命也"
+          },
+          "note": "成败似是而非，知命安时则不惧不戚，多智少智得失一样"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 5,
+            "k": "生死之道"
+          },
+          "note": "引古语生相怜死相捐，借管夷吾与晏平仲论养生纵欲、送死随遇"
+        }
+      ]
+    },
+    "concept:zisheng": {
+      "kind": "concept",
+      "name": "自生",
+      "card": "c-zisheng",
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 0,
+            "k": "自生自化"
+          },
+          "note": "列子转述壶子之言：不生不化者能生生化化，万物自生自化。"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 5,
+            "k": "人自生至终"
+          },
+          "note": "人一生有婴孩、少壮、老耄、死亡四变，婴孩时和气最全。"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 6,
+            "k": "此自生自死"
+          },
+          "note": "生死厚薄自生自成，贵爱轻贱都左右不了，揣度天意不如作罢"
+        }
+      ]
+    },
+    "motif:mengjue": {
+      "kind": "motif",
+      "name": "梦与觉",
+      "items": [
+        {
+          "at": {
+            "ch": 2,
+            "seg": 0
+          },
+          "story": "story:huaxu",
+          "note": "黄帝梦游华胥"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 0
+          },
+          "story": "story:muwang",
+          "note": "穆王神游"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 4
+          },
+          "story": "story:yifu",
+          "note": "役夫梦君"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 5
+          },
+          "story": "story:jiaolu",
+          "note": "蕉鹿之梦"
+        }
+      ]
+    },
+    "motif:sisheng": {
+      "kind": "motif",
+      "name": "生与死",
+      "items": [
+        {
+          "at": {
+            "ch": 1,
+            "seg": 3
+          },
+          "story": "story:bailoudulou",
+          "note": "列子见百岁髑髅"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 6
+          },
+          "story": "story:rongqiqi",
+          "note": "荣启期三乐"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 7
+          },
+          "story": "story:linlei",
+          "note": "林类拾穗"
+        },
+        {
+          "at": {
+            "ch": 1,
+            "seg": 8
+          },
+          "story": "story:zigongjuanxue",
+          "note": "子贡倦学"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 3
+          },
+          "story": "story:zuizhe",
+          "note": "醉者坠车"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 1
+          },
+          "story": "story:laocheng",
+          "note": "老成子学幻"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 5
+          },
+          "story": "story:jiliangbing",
+          "note": "季梁得病"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 10
+          },
+          "story": "story:niushan",
+          "note": "景公牛山泣"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 11
+          },
+          "story": "story:dongmenwu",
+          "note": "东门吴丧子"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 5
+          },
+          "story": "story:guanyan",
+          "note": "管晏论养生送死"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 6
+          },
+          "story": "story:chaomu",
+          "note": "子产兄弟"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 25
+          },
+          "story": "story:busizhidao",
+          "note": "学不死之道"
+        }
+      ]
+    },
+    "motif:jishen": {
+      "kind": "motif",
+      "name": "技与神",
+      "items": [
+        {
+          "at": {
+            "ch": 2,
+            "seg": 4
+          },
+          "story": "story:linyuanshe",
+          "note": "列子临渊而射"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 6
+          },
+          "story": "story:liangyang",
+          "note": "梁鸯养虎"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 7
+          },
+          "story": "story:jinren",
+          "note": "津人操舟"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 8
+          },
+          "story": "story:lvliang",
+          "note": "吕梁丈夫蹈水"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 9
+          },
+          "story": "story:chengtiao",
+          "note": "痀偻承蜩"
+        },
+        {
+          "at": {
+            "ch": 2,
+            "seg": 19
+          },
+          "story": "story:muji",
+          "note": "呆若木鸡"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 7
+          },
+          "story": "story:zhanhe",
+          "note": "詹何钓鱼"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 8
+          },
+          "story": "story:huanxin",
+          "note": "扁鹊换心"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 9
+          },
+          "story": "story:shiwen",
+          "note": "师文学琴"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 10
+          },
+          "story": "story:xuetan",
+          "note": "薛谭学讴"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 10
+          },
+          "story": "story:hane",
+          "note": "韩娥鬻歌"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 11
+          },
+          "story": "story:zhiyin",
+          "note": "伯牙鼓琴"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 12
+          },
+          "story": "story:yanshi",
+          "note": "偃师造人"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 13
+          },
+          "story": "story:jichang",
+          "note": "纪昌学射"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 14
+          },
+          "story": "story:zaofu",
+          "note": "造父学御"
+        }
+      ]
+    },
+    "motif:yuzhi": {
+      "kind": "motif",
+      "name": "愚与智",
+      "items": [
+        {
+          "at": {
+            "ch": 2,
+            "seg": 18
+          },
+          "story": "story:zhaosanmusi",
+          "note": "朝三暮四"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 10
+          },
+          "story": "story:bofengzi",
+          "note": "从者折邓析"
+        },
+        {
+          "at": {
+            "ch": 4,
+            "seg": 12
+          },
+          "story": "story:gongsunlong",
+          "note": "公子牟悦公孙龙"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 1
+          },
+          "story": "story:yugong",
+          "note": "愚公移山"
+        },
+        {
+          "at": {
+            "ch": 5,
+            "seg": 6
+          },
+          "story": "story:bianri",
+          "note": "两小儿辩日"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 7
+          },
+          "story": "story:xiyongchadao",
+          "note": "郄雍察盗"
+        }
+      ]
+    },
+    "motif:xinjian": {
+      "kind": "motif",
+      "name": "所见随心",
+      "items": [
+        {
+          "at": {
+            "ch": 2,
+            "seg": 15
+          },
+          "story": "story:nilvqie",
+          "note": "逆旅二妾"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 7
+          },
+          "story": "story:fengshi",
+          "note": "逢氏子迷罔"
+        },
+        {
+          "at": {
+            "ch": 3,
+            "seg": 8
+          },
+          "story": "story:yanren",
+          "note": "燕人还乡"
+        },
+        {
+          "at": {
+            "ch": 7,
+            "seg": 14
+          },
+          "story": "story:xianpu",
+          "note": "宋人献曝"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 13
+          },
+          "story": "story:jiufanggao",
+          "note": "九方皋相马"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 22
+          },
+          "story": "story:qiluwangyang",
+          "note": "歧路亡羊"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 23
+          },
+          "story": "story:yangbudagou",
+          "note": "杨布打狗"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 30
+          },
+          "story": "story:kuwu",
+          "note": "邻父伐梧"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 31
+          },
+          "story": "story:yilindaofu",
+          "note": "疑邻盗斧"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 32
+          },
+          "story": "story:baigongsheng",
+          "note": "白公胜倒杖"
+        },
+        {
+          "at": {
+            "ch": 8,
+            "seg": 33
+          },
+          "story": "story:qirenjuejin",
+          "note": "齐人攫金"
+        }
+      ]
+    },
+    "motif:liming": {
+      "kind": "motif",
+      "name": "力与命",
+      "items": [
+        {
+          "at": {
+            "ch": 6,
+            "seg": 0
+          },
+          "story": "story:lizhengming",
+          "note": "力命相争"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 1
+          },
+          "story": "story:beigong",
+          "note": "北宫子问西门子"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 2
+          },
+          "story": "story:guanbao",
+          "note": "管鲍之交"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 2
+          },
+          "story": "story:xipeng",
+          "note": "管仲荐隰朋"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 3
+          },
+          "story": "story:dengxi",
+          "note": "子产诛邓析"
+        },
+        {
+          "at": {
+            "ch": 6,
+            "seg": 5
+          },
+          "story": "story:jiliangbing",
+          "note": "季梁得病"
+        }
+      ]
+    }
+  },
+  "speakers": {
+    "dizi": {
+      "name": "弟子",
+      "kind": "role"
+    },
+    "liezi": {
+      "name": "列御寇",
+      "short": "列子",
+      "set": "person:liezi",
+      "card": "p-liezi"
+    },
+    "huzi": {
+      "name": "壶丘子",
+      "short": "壶子",
+      "set": "person:huzi",
+      "card": "p-huzi"
+    },
+    "huangdishu": {
+      "name": "黄帝书",
+      "short": "黄帝书",
+      "kind": "book"
+    },
+    "huangdi": {
+      "name": "黄帝"
+    },
+    "kongzi": {
+      "name": "孔子",
+      "short": "孔子",
+      "set": "person:kongzi",
+      "card": "p-kongzi"
+    },
+    "rongqiqi": {
+      "name": "荣启期"
+    },
+    "zigong": {
+      "name": "子贡",
+      "short": "子贡"
+    },
+    "linlei": {
+      "name": "林类",
+      "short": "林类"
+    },
+    "yanzi": {
+      "name": "晏子",
+      "short": "晏子",
+      "set": "person:yanzi"
+    },
+    "huozhe": {
+      "name": "或人",
+      "kind": "role"
+    },
+    "yuxiong": {
+      "name": "鬻熊",
+      "short": "鬻子",
+      "set": "person:yuxiong"
+    },
+    "xiaozhe": {
+      "name": "晓之者",
+      "kind": "role"
+    },
+    "qiren": {
+      "name": "杞人",
+      "kind": "role"
+    },
+    "changluzi": {
+      "name": "长庐子"
+    },
+    "shun": {
+      "name": "舜"
+    },
+    "zheng": {
+      "name": "烝"
+    },
+    "guoshi": {
+      "name": "国氏",
+      "short": "国氏"
+    },
+    "dongguo": {
+      "name": "东郭先生",
+      "short": "东郭"
+    },
+    "yinsheng": {
+      "name": "尹生"
+    },
+    "guanyin": {
+      "name": "关尹",
+      "short": "关尹",
+      "set": "person:guanyin"
+    },
+    "bohun": {
+      "name": "伯昏无人",
+      "short": "伯昏"
+    },
+    "fanshidang": {
+      "name": "范氏之党",
+      "kind": "role"
+    },
+    "zihua": {
+      "name": "子华"
+    },
+    "shangqiukai": {
+      "name": "商丘开"
+    },
+    "liangyang": {
+      "name": "梁鸯"
+    },
+    "yanhui": {
+      "name": "颜回"
+    },
+    "lvliang": {
+      "name": "吕梁丈夫",
+      "kind": "role"
+    },
+    "goulou": {
+      "name": "痀偻丈人"
+    },
+    "oufu": {
+      "name": "好沤鸟者之父",
+      "kind": "role"
+    },
+    "xiangzi": {
+      "name": "赵襄子",
+      "short": "襄子"
+    },
+    "shibiren": {
+      "name": "石壁中人",
+      "kind": "role"
+    },
+    "wenhou": {
+      "name": "魏文侯",
+      "short": "文侯"
+    },
+    "zixia": {
+      "name": "子夏",
+      "short": "子夏"
+    },
+    "jixian": {
+      "name": "季咸"
+    },
+    "laozi": {
+      "name": "老聃",
+      "short": "老子",
+      "set": "person:laozi"
+    },
+    "yangzhu": {
+      "name": "杨朱",
+      "short": "杨朱",
+      "set": "person:yangzhu",
+      "card": "p-yangzhu"
+    },
+    "nilvxiaozi": {
+      "name": "逆旅小子",
+      "kind": "role"
+    },
+    "jugong": {
+      "name": "狙公"
+    },
+    "zhouxuanwang": {
+      "name": "周宣王"
+    },
+    "jishengzi": {
+      "name": "纪渻子"
+    },
+    "songwang": {
+      "name": "宋王",
+      "short": "宋王"
+    },
+    "huiang": {
+      "name": "惠盎",
+      "short": "惠盎"
+    },
+    "zuoyou": {
+      "name": "左右",
+      "kind": "role"
+    },
+    "huaren": {
+      "name": "化人",
+      "kind": "role"
+    },
+    "muwang": {
+      "name": "周穆王"
+    },
+    "yinwen": {
+      "name": "尹文先生"
+    },
+    "yifu": {
+      "name": "老役夫",
+      "kind": "role"
+    },
+    "yinshiyou": {
+      "name": "尹氏之友",
+      "kind": "role"
+    },
+    "quluzhe": {
+      "name": "取鹿者",
+      "kind": "role"
+    },
+    "shiren": {
+      "name": "室人",
+      "kind": "role"
+    },
+    "shishi": {
+      "name": "士师",
+      "kind": "role"
+    },
+    "zhengjun": {
+      "name": "郑君",
+      "kind": "role"
+    },
+    "guoxiang": {
+      "name": "国相",
+      "kind": "role"
+    },
+    "rusheng": {
+      "name": "鲁儒生",
+      "kind": "role"
+    },
+    "huazi": {
+      "name": "华子"
+    },
+    "yangshi": {
+      "name": "杨氏",
+      "kind": "role"
+    },
+    "tongxing": {
+      "name": "同行者",
+      "kind": "role"
+    },
+    "shusun": {
+      "name": "叔孙氏"
+    },
+    "chendafu": {
+      "name": "陈大夫"
+    },
+    "kangcangzi": {
+      "name": "亢仓子"
+    },
+    "luhou": {
+      "name": "鲁侯"
+    },
+    "shangtaizai": {
+      "name": "商太宰"
+    },
+    "chuke": {
+      "name": "自楚来者",
+      "kind": "role"
+    },
+    "longshu": {
+      "name": "龙叔"
+    },
+    "wenzhi": {
+      "name": "文挚"
+    },
+    "dengxi": {
+      "name": "邓析"
+    },
+    "dengxitu": {
+      "name": "邓析之徒",
+      "kind": "role"
+    },
+    "congzhe": {
+      "name": "伯丰子之从者",
+      "kind": "role"
+    },
+    "gongyibo": {
+      "name": "公仪伯"
+    },
+    "shangqiuzi": {
+      "name": "商丘子"
+    },
+    "gongzimou": {
+      "name": "公子牟",
+      "short": "公子牟"
+    },
+    "ziyu": {
+      "name": "乐正子舆"
+    },
+    "gongsunlong": {
+      "name": "公孙龙"
+    },
+    "ertong": {
+      "name": "儿童",
+      "kind": "role"
+    },
+    "yao": {
+      "name": "尧"
+    },
+    "dafu": {
+      "name": "大夫",
+      "kind": "role"
+    },
+    "tang": {
+      "name": "殷汤"
+    },
+    "xiage": {
+      "name": "夏革",
+      "short": "夏革"
+    },
+    "yugong": {
+      "name": "北山愚公"
+    },
+    "yugongqi": {
+      "name": "愚公之妻",
+      "kind": "role"
+    },
+    "jiaren": {
+      "name": "愚公家人",
+      "kind": "role"
+    },
+    "zhisou": {
+      "name": "河曲智叟"
+    },
+    "dayu": {
+      "name": "大禹"
+    },
+    "xipeng": {
+      "name": "隰朋"
+    },
+    "guanyiwu": {
+      "name": "管夷吾",
+      "short": "管仲",
+      "set": "person:guanyiwu"
+    },
+    "zhemuren": {
+      "name": "辄沐国人",
+      "kind": "role"
+    },
+    "xiaoer": {
+      "name": "两小儿",
+      "short": "小儿",
+      "kind": "role"
+    },
+    "zhanhe": {
+      "name": "詹何",
+      "short": "詹何"
+    },
+    "chuwang": {
+      "name": "楚王"
+    },
+    "bianque": {
+      "name": "扁鹊"
+    },
+    "gonghuqiying": {
+      "name": "公扈、齐婴"
+    },
+    "shixiang": {
+      "name": "师襄"
+    },
+    "shiwen": {
+      "name": "师文"
+    },
+    "qinqing": {
+      "name": "秦青"
+    },
+    "zhongziqi": {
+      "name": "钟子期"
+    },
+    "boya": {
+      "name": "伯牙"
+    },
+    "zhoumuwang": {
+      "name": "周穆王"
+    },
+    "yanshi": {
+      "name": "偃师"
+    },
+    "feiwei": {
+      "name": "飞卫"
+    },
+    "taidou": {
+      "name": "泰豆氏"
+    },
+    "gushi": {
+      "name": "古诗",
+      "kind": "book"
+    },
+    "zaofu": {
+      "name": "造父"
+    },
+    "shentuo": {
+      "name": "申他"
+    },
+    "laidan": {
+      "name": "来丹"
+    },
+    "kongzhou": {
+      "name": "孔周"
+    },
+    "heiluanzi": {
+      "name": "黑卵之子"
+    },
+    "heiluan": {
+      "name": "魏黑卵"
+    },
+    "xiaoshu": {
+      "name": "萧叔"
+    },
+    "li": {
+      "name": "力",
+      "short": "力",
+      "kind": "role"
+    },
+    "ming": {
+      "name": "命",
+      "short": "命",
+      "kind": "role"
+    },
+    "beigongzi": {
+      "name": "北宫子"
+    },
+    "ximenzi": {
+      "name": "西门子",
+      "short": "西门子"
+    },
+    "baoshuya": {
+      "name": "鲍叔牙"
+    },
+    "huangong": {
+      "name": "齐桓公"
+    },
+    "jiliang": {
+      "name": "季梁",
+      "short": "季梁"
+    },
+    "jiaoshi": {
+      "name": "矫氏"
+    },
+    "yushi": {
+      "name": "俞氏"
+    },
+    "lushi": {
+      "name": "卢氏"
+    },
+    "yangbu": {
+      "name": "杨布"
+    },
+    "jinggong": {
+      "name": "齐景公"
+    },
+    "erchen": {
+      "name": "史孔、梁丘据"
+    },
+    "xiangshi": {
+      "name": "相室",
+      "kind": "role"
+    },
+    "dongmenwu": {
+      "name": "东门吴"
+    },
+    "mengshi": {
+      "name": "孟氏"
+    },
+    "zichan": {
+      "name": "子产"
+    },
+    "chaomu": {
+      "name": "公孙朝、公孙穆"
+    },
+    "qinzi": {
+      "name": "禽子",
+      "short": "禽子"
+    },
+    "duangan": {
+      "name": "段干生"
+    },
+    "mengsunyang": {
+      "name": "孟孙阳",
+      "short": "孟孙阳",
+      "set": "person:mengsunyang"
+    },
+    "liangwang": {
+      "name": "梁王"
+    },
+    "yu": {
+      "name": "俗语",
+      "kind": "book"
+    },
+    "zhouyan": {
+      "name": "周谚",
+      "kind": "book"
+    },
+    "tianfu": {
+      "name": "宋国田夫",
+      "kind": "role"
+    },
+    "fushi": {
+      "name": "里之富室",
+      "kind": "role"
+    },
+    "yanhuai": {
+      "name": "严恢"
+    },
+    "ke": {
+      "name": "客",
+      "kind": "role"
+    },
+    "liziqi": {
+      "name": "列子之妻",
+      "kind": "role"
+    },
+    "qinwang": {
+      "name": "秦王"
+    },
+    "weihou": {
+      "name": "卫侯"
+    },
+    "shiyi": {
+      "name": "施氏"
+    },
+    "mengshifz": {
+      "name": "孟氏父子"
+    },
+    "jinwengong": {
+      "name": "晋文公"
+    },
+    "gongzichu": {
+      "name": "公子锄"
+    },
+    "jinhou": {
+      "name": "晋侯"
+    },
+    "zhaowenzi": {
+      "name": "赵文子"
+    },
+    "qundao": {
+      "name": "群盗",
+      "kind": "role"
+    },
+    "zhangfu": {
+      "name": "渡水丈夫",
+      "kind": "role"
+    },
+    "baigong": {
+      "name": "白公"
+    },
+    "songzi": {
+      "name": "宋人之子",
+      "kind": "role"
+    },
+    "songfu": {
+      "name": "宋人之父",
+      "kind": "role"
+    },
+    "songyuanjun": {
+      "name": "宋元君"
+    },
+    "qinmugong": {
+      "name": "秦穆公"
+    },
+    "bole": {
+      "name": "伯乐"
+    },
+    "jiufanggao": {
+      "name": "九方皋"
+    },
+    "chuzhuangwang": {
+      "name": "楚庄王"
+    },
+    "huqiuzhangren": {
+      "name": "狐丘丈人"
+    },
+    "sunshuao": {
+      "name": "孙叔敖"
+    },
+    "niuque": {
+      "name": "牛缺"
+    },
+    "dao": {
+      "name": "盗",
+      "kind": "role"
+    },
+    "yanren": {
+      "name": "燕人",
+      "kind": "role"
+    },
+    "xiake": {
+      "name": "侠客",
+      "kind": "role"
+    },
+    "yuanjingmu": {
+      "name": "爰旌目"
+    },
+    "hufuqiu": {
+      "name": "狐父之盗丘"
+    },
+    "zhulishuyou": {
+      "name": "柱厉叔之友",
+      "kind": "role"
+    },
+    "zhulishu": {
+      "name": "柱厉叔"
+    },
+    "linren": {
+      "name": "邻人",
+      "kind": "role"
+    },
+    "menren": {
+      "name": "门人",
+      "kind": "role"
+    },
+    "xinduzi": {
+      "name": "心都子"
+    },
+    "kundifu": {
+      "name": "昆弟之父",
+      "kind": "role"
+    },
+    "kundi": {
+      "name": "昆弟三人",
+      "kind": "role"
+    },
+    "xingchen": {
+      "name": "幸臣",
+      "kind": "role"
+    },
+    "fuzi": {
+      "name": "富子"
+    },
+    "huzihu": {
+      "name": "胡子"
+    },
+    "jianzi": {
+      "name": "赵简子"
+    },
+    "tianshi": {
+      "name": "田氏"
+    },
+    "baoshizi": {
+      "name": "鲍氏之子"
+    },
+    "guozhongren": {
+      "name": "郭中人",
+      "kind": "role"
+    },
+    "qier": {
+      "name": "乞儿",
+      "kind": "role"
+    },
+    "songren": {
+      "name": "宋人",
+      "kind": "role"
+    },
+    "wuzhu": {
+      "name": "枯梧之主",
+      "kind": "role"
+    },
+    "zhengren": {
+      "name": "郑人",
+      "kind": "role"
+    },
+    "buli": {
+      "name": "捕人的吏",
+      "kind": "role"
+    },
+    "juejinren": {
+      "name": "攫金的齐人",
+      "kind": "role"
+    }
+  },
+  "recite": [
+    {
+      "title": "名句",
+      "items": [
+        {
+          "ch": 1,
+          "seg": 0,
+          "k": "有生不生，有化不化。"
+        },
+        {
+          "ch": 1,
+          "seg": 7,
+          "k": "死之与生，一往一反。故死于是者，安知不生于彼？"
+        },
+        {
+          "ch": 1,
+          "seg": 9,
+          "k": "非其名也，莫如静，莫如虚。"
+        },
+        {
+          "ch": 2,
+          "seg": 9,
+          "k": "用志不分，乃疑于神"
+        },
+        {
+          "ch": 2,
+          "seg": 10,
+          "k": "至言去言，至为无为"
+        },
+        {
+          "ch": 2,
+          "seg": 16,
+          "k": "柔弱者生之徒，坚彊者死之徒"
+        },
+        {
+          "ch": 3,
+          "seg": 2,
+          "k": "神遇为梦，形接为事。故昼想夜梦，神形所遇"
+        },
+        {
+          "ch": 3,
+          "seg": 4,
+          "k": "人生百年，昼夜各分"
+        },
+        {
+          "ch": 3,
+          "seg": 7,
+          "k": "天下尽迷，孰倾之哉"
+        },
+        {
+          "ch": 4,
+          "seg": 4,
+          "k": "得意者无言，进知者亦无言"
+        },
+        {
+          "ch": 4,
+          "seg": 9,
+          "k": "目将眇者，先睹秋毫；耳将聋者，先闻蚋飞"
+        },
+        {
+          "ch": 4,
+          "seg": 14,
+          "k": "其动若水，其静若镜，其应若响"
+        },
+        {
+          "ch": 5,
+          "seg": 1,
+          "k": "子子孙孙无穷匮也，而山不加增，何苦而不平"
+        },
+        {
+          "ch": 5,
+          "seg": 10,
+          "k": "声振林木，响遏行云"
+        },
+        {
+          "ch": 5,
+          "seg": 11,
+          "k": "伯牙所念，钟子期必得之"
+        },
+        {
+          "ch": 6,
+          "seg": 2,
+          "k": "生我者父母，知我者鲍叔也"
+        },
+        {
+          "ch": 6,
+          "seg": 7,
+          "k": "不知所以然而然，命也"
+        },
+        {
+          "ch": 6,
+          "seg": 9,
+          "k": "当死不惧，在穷不戚，知命安时也"
+        },
+        {
+          "ch": 7,
+          "seg": 2,
+          "k": "生则尧舜，死则腐骨；生则桀纣，死则腐骨。"
+        },
+        {
+          "ch": 7,
+          "seg": 9,
+          "k": "古之人损一毫利天下不与也，悉天下奉一身不取也"
+        },
+        {
+          "ch": 7,
+          "seg": 11,
+          "k": "将治大者不治细，成大功者不成小"
+        },
+        {
+          "ch": 8,
+          "seg": 15,
+          "k": "吾爵益高，吾志益下；吾官益大，吾心益小；吾禄益厚，吾施益博"
+        },
+        {
+          "ch": 8,
+          "seg": 22,
+          "k": "大道以多歧亡羊，学者以多方丧生"
+        },
+        {
+          "ch": 8,
+          "seg": 33,
+          "k": "取金之时，不见人，徒见金"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "kind": "next-line",
+      "title": "接下句 · 名句",
+      "recite": "名句"
+    },
+    {
+      "kind": "who-said",
+      "title": "这是谁说的"
+    },
+    {
+      "kind": "chengyu-source",
+      "title": "成语出自哪一则"
+    }
+  ],
+  "paths": [
+    {
+      "key": "first4",
+      "title": "先读四篇",
+      "note": "汤问、说符、周穆王，杨朱放在最后读",
+      "items": [
+        {
+          "ch": 5
+        },
+        {
+          "ch": 8
+        },
+        {
+          "ch": 3
+        },
+        {
+          "ch": 7
+        }
+      ]
+    },
+    {
+      "key": "stories",
+      "title": "只读故事",
+      "note": "只排故事起止之内的段，议论收起",
+      "rule": "story"
+    }
+  ]
+}
