@@ -1,6 +1,1575 @@
 {
   "book": "yuzhao",
   "v": 1,
+  "layers": {
+    "jing": {
+      "name": "经",
+      "style": "flush-bold",
+      "note": "旧题郭璞撰的经文，四言六言相间，卷末七言《正道歌》",
+      "toc": "经文断语"
+    },
+    "zhu": {
+      "name": "注",
+      "style": "indent",
+      "note": "旧题张顒注，逐句随经",
+      "toc": "随句之注"
+    }
+  },
+  "marks": {
+    "1": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "jing"
+      },
+      "3": {
+        "layer": "zhu"
+      },
+      "4": {
+        "layer": "jing"
+      },
+      "5": {
+        "layer": "zhu"
+      },
+      "6": {
+        "layer": "jing"
+      },
+      "7": {
+        "layer": "zhu"
+      },
+      "8": {
+        "layer": "jing"
+      },
+      "9": {
+        "layer": "zhu"
+      },
+      "10": {
+        "layer": "jing"
+      },
+      "11": {
+        "layer": "zhu"
+      },
+      "12": {
+        "layer": "jing"
+      },
+      "13": {
+        "layer": "zhu"
+      },
+      "14": {
+        "layer": "jing"
+      },
+      "15": {
+        "layer": "zhu"
+      },
+      "16": {
+        "layer": "jing"
+      },
+      "17": {
+        "layer": "zhu"
+      },
+      "18": {
+        "layer": "jing"
+      },
+      "19": {
+        "layer": "zhu"
+      },
+      "20": {
+        "layer": "jing"
+      },
+      "21": {
+        "layer": "zhu"
+      },
+      "22": {
+        "layer": "jing"
+      },
+      "23": {
+        "layer": "zhu"
+      },
+      "24": {
+        "layer": "jing"
+      },
+      "25": {
+        "layer": "zhu"
+      },
+      "26": {
+        "layer": "jing"
+      },
+      "27": {
+        "layer": "zhu"
+      },
+      "28": {
+        "layer": "jing"
+      },
+      "29": {
+        "layer": "zhu"
+      },
+      "30": {
+        "layer": "jing"
+      },
+      "31": {
+        "layer": "zhu"
+      },
+      "32": {
+        "layer": "jing"
+      },
+      "33": {
+        "layer": "zhu"
+      },
+      "34": {
+        "layer": "jing"
+      },
+      "35": {
+        "layer": "zhu"
+      },
+      "36": {
+        "layer": "jing"
+      },
+      "37": {
+        "layer": "zhu"
+      },
+      "38": {
+        "layer": "jing"
+      },
+      "39": {
+        "layer": "zhu"
+      },
+      "40": {
+        "layer": "jing"
+      },
+      "41": {
+        "layer": "zhu"
+      },
+      "42": {
+        "layer": "jing"
+      },
+      "43": {
+        "layer": "zhu"
+      },
+      "44": {
+        "layer": "jing"
+      },
+      "45": {
+        "layer": "zhu"
+      },
+      "46": {
+        "layer": "jing"
+      },
+      "47": {
+        "layer": "zhu"
+      },
+      "48": {
+        "layer": "jing"
+      },
+      "49": {
+        "layer": "zhu"
+      },
+      "50": {
+        "layer": "jing"
+      },
+      "51": {
+        "layer": "zhu"
+      },
+      "52": {
+        "layer": "jing"
+      },
+      "53": {
+        "layer": "zhu"
+      },
+      "54": {
+        "layer": "jing"
+      },
+      "55": {
+        "layer": "zhu"
+      },
+      "56": {
+        "layer": "jing"
+      },
+      "57": {
+        "layer": "zhu"
+      },
+      "58": {
+        "layer": "jing"
+      },
+      "59": {
+        "layer": "zhu"
+      },
+      "60": {
+        "layer": "jing"
+      },
+      "61": {
+        "layer": "zhu"
+      },
+      "62": {
+        "layer": "jing"
+      },
+      "63": {
+        "layer": "zhu"
+      },
+      "64": {
+        "layer": "jing"
+      },
+      "65": {
+        "layer": "zhu"
+      },
+      "66": {
+        "layer": "jing"
+      },
+      "67": {
+        "layer": "zhu"
+      },
+      "68": {
+        "layer": "jing"
+      },
+      "69": {
+        "layer": "zhu"
+      },
+      "70": {
+        "layer": "jing"
+      },
+      "71": {
+        "layer": "zhu"
+      },
+      "72": {
+        "layer": "jing"
+      },
+      "73": {
+        "layer": "zhu"
+      },
+      "74": {
+        "layer": "jing"
+      },
+      "75": {
+        "layer": "zhu"
+      },
+      "76": {
+        "layer": "jing"
+      },
+      "77": {
+        "layer": "zhu"
+      },
+      "78": {
+        "layer": "jing"
+      },
+      "79": {
+        "layer": "zhu"
+      },
+      "80": {
+        "layer": "jing"
+      },
+      "81": {
+        "layer": "zhu"
+      },
+      "82": {
+        "layer": "jing"
+      },
+      "83": {
+        "layer": "zhu"
+      },
+      "84": {
+        "layer": "jing"
+      },
+      "85": {
+        "layer": "zhu"
+      },
+      "86": {
+        "layer": "jing"
+      },
+      "87": {
+        "layer": "zhu"
+      },
+      "88": {
+        "layer": "jing"
+      },
+      "89": {
+        "layer": "zhu"
+      },
+      "90": {
+        "layer": "jing"
+      },
+      "91": {
+        "layer": "zhu"
+      },
+      "92": {
+        "layer": "jing"
+      },
+      "93": {
+        "layer": "zhu"
+      },
+      "94": {
+        "layer": "jing"
+      },
+      "95": {
+        "layer": "zhu"
+      },
+      "96": {
+        "layer": "jing"
+      },
+      "97": {
+        "layer": "zhu"
+      },
+      "98": {
+        "layer": "jing"
+      },
+      "99": {
+        "layer": "zhu"
+      },
+      "100": {
+        "layer": "jing"
+      },
+      "101": {
+        "layer": "zhu"
+      },
+      "102": {
+        "layer": "jing"
+      },
+      "103": {
+        "layer": "zhu"
+      },
+      "104": {
+        "layer": "jing"
+      },
+      "105": {
+        "layer": "zhu"
+      },
+      "106": {
+        "layer": "jing"
+      },
+      "107": {
+        "layer": "zhu"
+      },
+      "108": {
+        "layer": "jing"
+      },
+      "109": {
+        "layer": "zhu"
+      },
+      "110": {
+        "layer": "jing"
+      },
+      "111": {
+        "layer": "zhu"
+      },
+      "112": {
+        "layer": "jing"
+      },
+      "113": {
+        "layer": "zhu"
+      },
+      "114": {
+        "layer": "jing"
+      },
+      "115": {
+        "layer": "zhu"
+      },
+      "116": {
+        "layer": "jing"
+      },
+      "117": {
+        "layer": "zhu"
+      },
+      "118": {
+        "layer": "jing"
+      },
+      "119": {
+        "layer": "zhu"
+      },
+      "120": {
+        "layer": "jing"
+      },
+      "121": {
+        "layer": "zhu"
+      },
+      "122": {
+        "layer": "jing"
+      },
+      "123": {
+        "layer": "zhu"
+      },
+      "124": {
+        "layer": "jing"
+      },
+      "125": {
+        "layer": "zhu"
+      },
+      "126": {
+        "layer": "jing"
+      },
+      "127": {
+        "layer": "zhu"
+      },
+      "128": {
+        "layer": "jing"
+      },
+      "129": {
+        "layer": "zhu"
+      },
+      "130": {
+        "layer": "jing"
+      },
+      "131": {
+        "layer": "zhu"
+      },
+      "132": {
+        "layer": "jing"
+      },
+      "133": {
+        "layer": "zhu"
+      },
+      "134": {
+        "layer": "jing"
+      },
+      "135": {
+        "layer": "zhu"
+      },
+      "136": {
+        "layer": "jing"
+      },
+      "137": {
+        "layer": "zhu"
+      },
+      "138": {
+        "layer": "jing"
+      },
+      "139": {
+        "layer": "zhu"
+      },
+      "140": {
+        "layer": "jing"
+      },
+      "141": {
+        "layer": "zhu"
+      },
+      "142": {
+        "layer": "jing"
+      },
+      "143": {
+        "layer": "zhu"
+      },
+      "144": {
+        "layer": "jing"
+      },
+      "145": {
+        "layer": "zhu"
+      },
+      "146": {
+        "layer": "jing"
+      },
+      "147": {
+        "layer": "zhu"
+      },
+      "148": {
+        "layer": "jing"
+      },
+      "149": {
+        "layer": "zhu"
+      },
+      "150": {
+        "layer": "jing"
+      },
+      "151": {
+        "layer": "zhu"
+      },
+      "152": {
+        "layer": "jing"
+      },
+      "153": {
+        "layer": "zhu"
+      },
+      "154": {
+        "layer": "jing"
+      },
+      "155": {
+        "layer": "zhu"
+      },
+      "156": {
+        "layer": "jing"
+      },
+      "157": {
+        "layer": "zhu"
+      },
+      "158": {
+        "layer": "jing"
+      },
+      "159": {
+        "layer": "zhu"
+      },
+      "160": {
+        "layer": "jing"
+      },
+      "161": {
+        "layer": "zhu"
+      },
+      "162": {
+        "layer": "jing"
+      },
+      "163": {
+        "layer": "zhu"
+      },
+      "164": {
+        "layer": "jing"
+      },
+      "165": {
+        "layer": "zhu"
+      },
+      "166": {
+        "layer": "jing"
+      },
+      "167": {
+        "layer": "zhu"
+      },
+      "168": {
+        "layer": "jing"
+      },
+      "169": {
+        "layer": "zhu"
+      },
+      "170": {
+        "layer": "jing"
+      },
+      "171": {
+        "layer": "zhu"
+      },
+      "172": {
+        "layer": "jing"
+      },
+      "173": {
+        "layer": "zhu"
+      },
+      "174": {
+        "layer": "jing"
+      },
+      "175": {
+        "layer": "zhu"
+      },
+      "176": {
+        "layer": "jing"
+      },
+      "177": {
+        "layer": "zhu"
+      },
+      "178": {
+        "layer": "jing"
+      },
+      "179": {
+        "layer": "zhu"
+      },
+      "180": {
+        "layer": "jing"
+      },
+      "181": {
+        "layer": "zhu"
+      },
+      "182": {
+        "layer": "jing"
+      },
+      "183": {
+        "layer": "zhu"
+      },
+      "184": {
+        "layer": "jing"
+      },
+      "185": {
+        "layer": "zhu"
+      },
+      "186": {
+        "layer": "jing"
+      },
+      "187": {
+        "layer": "zhu"
+      },
+      "188": {
+        "layer": "jing"
+      },
+      "189": {
+        "layer": "zhu"
+      },
+      "190": {
+        "layer": "jing"
+      },
+      "191": {
+        "layer": "zhu"
+      },
+      "192": {
+        "layer": "jing"
+      },
+      "193": {
+        "layer": "zhu"
+      },
+      "194": {
+        "layer": "jing"
+      },
+      "195": {
+        "layer": "zhu"
+      },
+      "196": {
+        "layer": "jing"
+      },
+      "197": {
+        "layer": "zhu"
+      },
+      "198": {
+        "layer": "jing"
+      },
+      "199": {
+        "layer": "zhu"
+      },
+      "200": {
+        "layer": "jing"
+      },
+      "201": {
+        "layer": "zhu"
+      },
+      "202": {
+        "layer": "jing"
+      },
+      "203": {
+        "layer": "zhu"
+      },
+      "204": {
+        "layer": "jing"
+      },
+      "205": {
+        "layer": "zhu"
+      },
+      "206": {
+        "layer": "jing"
+      },
+      "207": {
+        "layer": "zhu"
+      },
+      "208": {
+        "layer": "jing"
+      },
+      "209": {
+        "layer": "zhu"
+      },
+      "210": {
+        "layer": "jing"
+      },
+      "211": {
+        "layer": "zhu"
+      },
+      "212": {
+        "layer": "jing"
+      },
+      "213": {
+        "layer": "zhu"
+      },
+      "214": {
+        "layer": "jing"
+      },
+      "215": {
+        "layer": "zhu"
+      },
+      "216": {
+        "layer": "jing"
+      },
+      "217": {
+        "layer": "zhu"
+      },
+      "218": {
+        "layer": "jing"
+      },
+      "219": {
+        "layer": "zhu"
+      },
+      "220": {
+        "layer": "jing"
+      },
+      "221": {
+        "layer": "zhu"
+      },
+      "222": {
+        "layer": "jing"
+      },
+      "223": {
+        "layer": "zhu"
+      },
+      "224": {
+        "layer": "jing"
+      },
+      "225": {
+        "layer": "zhu"
+      },
+      "226": {
+        "layer": "jing"
+      },
+      "227": {
+        "layer": "zhu"
+      },
+      "228": {
+        "layer": "jing"
+      },
+      "229": {
+        "layer": "zhu"
+      },
+      "230": {
+        "layer": "jing"
+      },
+      "231": {
+        "layer": "zhu"
+      },
+      "232": {
+        "layer": "jing"
+      },
+      "233": {
+        "layer": "zhu"
+      },
+      "234": {
+        "layer": "jing"
+      },
+      "235": {
+        "layer": "zhu"
+      },
+      "236": {
+        "layer": "jing"
+      },
+      "237": {
+        "layer": "zhu"
+      },
+      "238": {
+        "layer": "jing"
+      },
+      "239": {
+        "layer": "zhu"
+      },
+      "240": {
+        "layer": "jing"
+      },
+      "241": {
+        "layer": "zhu"
+      },
+      "242": {
+        "layer": "jing"
+      },
+      "243": {
+        "layer": "zhu"
+      },
+      "244": {
+        "layer": "jing"
+      },
+      "245": {
+        "layer": "zhu"
+      },
+      "246": {
+        "layer": "jing"
+      },
+      "247": {
+        "layer": "zhu"
+      },
+      "248": {
+        "layer": "jing"
+      },
+      "249": {
+        "layer": "zhu"
+      },
+      "250": {
+        "layer": "jing"
+      },
+      "251": {
+        "layer": "zhu"
+      },
+      "252": {
+        "layer": "jing"
+      },
+      "253": {
+        "layer": "zhu"
+      },
+      "254": {
+        "layer": "jing"
+      },
+      "255": {
+        "layer": "zhu"
+      },
+      "256": {
+        "layer": "jing"
+      },
+      "257": {
+        "layer": "zhu"
+      },
+      "258": {
+        "layer": "jing"
+      },
+      "259": {
+        "layer": "zhu"
+      },
+      "260": {
+        "layer": "jing"
+      },
+      "261": {
+        "layer": "zhu"
+      },
+      "262": {
+        "layer": "jing"
+      },
+      "263": {
+        "layer": "zhu"
+      },
+      "264": {
+        "layer": "jing"
+      },
+      "265": {
+        "layer": "zhu"
+      },
+      "266": {
+        "layer": "jing"
+      },
+      "267": {
+        "layer": "zhu"
+      },
+      "268": {
+        "layer": "jing"
+      },
+      "269": {
+        "layer": "zhu"
+      },
+      "270": {
+        "layer": "jing"
+      },
+      "271": {
+        "layer": "zhu"
+      },
+      "272": {
+        "layer": "jing"
+      },
+      "273": {
+        "layer": "zhu"
+      },
+      "274": {
+        "layer": "jing"
+      },
+      "275": {
+        "layer": "zhu"
+      },
+      "276": {
+        "layer": "jing"
+      },
+      "277": {
+        "layer": "zhu"
+      },
+      "278": {
+        "layer": "jing"
+      },
+      "279": {
+        "layer": "zhu"
+      },
+      "280": {
+        "layer": "jing"
+      },
+      "281": {
+        "layer": "zhu"
+      },
+      "282": {
+        "layer": "jing"
+      },
+      "283": {
+        "layer": "zhu"
+      },
+      "284": {
+        "layer": "jing"
+      },
+      "285": {
+        "layer": "zhu"
+      },
+      "286": {
+        "layer": "jing"
+      },
+      "287": {
+        "layer": "zhu"
+      },
+      "288": {
+        "layer": "jing"
+      },
+      "289": {
+        "layer": "zhu"
+      },
+      "290": {
+        "layer": "jing"
+      },
+      "291": {
+        "layer": "zhu"
+      },
+      "292": {
+        "layer": "jing"
+      },
+      "293": {
+        "layer": "zhu"
+      },
+      "294": {
+        "layer": "jing"
+      },
+      "295": {
+        "layer": "zhu"
+      },
+      "296": {
+        "layer": "jing"
+      },
+      "297": {
+        "layer": "zhu"
+      },
+      "298": {
+        "layer": "jing"
+      },
+      "299": {
+        "layer": "zhu"
+      },
+      "300": {
+        "layer": "jing"
+      },
+      "301": {
+        "layer": "zhu"
+      },
+      "302": {
+        "layer": "jing"
+      },
+      "303": {
+        "layer": "zhu"
+      },
+      "304": {
+        "layer": "jing"
+      },
+      "305": {
+        "layer": "zhu"
+      },
+      "306": {
+        "layer": "jing"
+      },
+      "307": {
+        "layer": "zhu"
+      },
+      "308": {
+        "layer": "jing"
+      },
+      "309": {
+        "layer": "zhu"
+      },
+      "310": {
+        "layer": "jing"
+      },
+      "311": {
+        "layer": "zhu"
+      },
+      "312": {
+        "layer": "jing"
+      },
+      "313": {
+        "layer": "zhu"
+      },
+      "314": {
+        "layer": "jing"
+      },
+      "315": {
+        "layer": "zhu"
+      },
+      "316": {
+        "layer": "jing"
+      },
+      "317": {
+        "layer": "zhu"
+      },
+      "318": {
+        "layer": "jing"
+      },
+      "319": {
+        "layer": "zhu"
+      },
+      "320": {
+        "layer": "jing"
+      },
+      "321": {
+        "layer": "zhu"
+      },
+      "322": {
+        "layer": "jing"
+      },
+      "323": {
+        "layer": "zhu"
+      },
+      "324": {
+        "layer": "jing"
+      },
+      "325": {
+        "layer": "zhu"
+      },
+      "326": {
+        "layer": "jing"
+      },
+      "327": {
+        "layer": "zhu"
+      },
+      "328": {
+        "layer": "jing"
+      },
+      "329": {
+        "layer": "zhu"
+      },
+      "330": {
+        "layer": "jing"
+      },
+      "331": {
+        "layer": "zhu"
+      },
+      "332": {
+        "layer": "jing"
+      },
+      "333": {
+        "layer": "zhu"
+      },
+      "334": {
+        "layer": "jing"
+      },
+      "335": {
+        "layer": "zhu"
+      },
+      "336": {
+        "layer": "jing"
+      },
+      "337": {
+        "layer": "zhu"
+      },
+      "338": {
+        "layer": "jing"
+      },
+      "339": {
+        "layer": "zhu"
+      },
+      "340": {
+        "layer": "jing"
+      },
+      "341": {
+        "layer": "zhu"
+      },
+      "342": {
+        "layer": "jing"
+      },
+      "343": {
+        "layer": "zhu"
+      },
+      "344": {
+        "layer": "jing"
+      },
+      "345": {
+        "layer": "zhu"
+      },
+      "346": {
+        "layer": "jing"
+      },
+      "347": {
+        "layer": "zhu"
+      },
+      "348": {
+        "layer": "jing"
+      },
+      "349": {
+        "layer": "zhu"
+      },
+      "350": {
+        "layer": "jing"
+      },
+      "351": {
+        "layer": "zhu"
+      },
+      "352": {
+        "layer": "jing"
+      },
+      "353": {
+        "layer": "zhu"
+      },
+      "354": {
+        "layer": "jing"
+      },
+      "355": {
+        "layer": "zhu"
+      },
+      "356": {
+        "layer": "jing"
+      },
+      "357": {
+        "layer": "zhu"
+      },
+      "358": {
+        "layer": "jing"
+      },
+      "359": {
+        "layer": "zhu"
+      },
+      "360": {
+        "layer": "jing"
+      },
+      "361": {
+        "layer": "zhu"
+      },
+      "362": {
+        "layer": "jing"
+      },
+      "363": {
+        "layer": "zhu"
+      },
+      "364": {
+        "layer": "jing"
+      },
+      "365": {
+        "layer": "zhu"
+      },
+      "366": {
+        "layer": "jing"
+      },
+      "367": {
+        "layer": "zhu"
+      },
+      "368": {
+        "layer": "jing"
+      },
+      "369": {
+        "layer": "zhu"
+      },
+      "370": {
+        "layer": "jing"
+      },
+      "371": {
+        "layer": "zhu"
+      },
+      "372": {
+        "layer": "jing"
+      },
+      "373": {
+        "layer": "zhu"
+      },
+      "374": {
+        "layer": "jing"
+      },
+      "375": {
+        "layer": "zhu"
+      },
+      "376": {
+        "layer": "jing"
+      },
+      "377": {
+        "layer": "zhu"
+      },
+      "378": {
+        "layer": "jing"
+      },
+      "379": {
+        "layer": "zhu"
+      },
+      "380": {
+        "layer": "jing"
+      },
+      "381": {
+        "layer": "zhu"
+      },
+      "382": {
+        "layer": "jing"
+      },
+      "383": {
+        "layer": "zhu"
+      },
+      "384": {
+        "layer": "jing"
+      },
+      "385": {
+        "layer": "zhu"
+      },
+      "386": {
+        "layer": "jing"
+      },
+      "387": {
+        "layer": "zhu"
+      },
+      "388": {
+        "layer": "jing"
+      },
+      "389": {
+        "layer": "zhu"
+      },
+      "390": {
+        "layer": "jing"
+      },
+      "391": {
+        "layer": "zhu"
+      },
+      "392": {
+        "layer": "jing"
+      },
+      "393": {
+        "layer": "zhu"
+      },
+      "394": {
+        "layer": "jing"
+      },
+      "395": {
+        "layer": "zhu"
+      },
+      "396": {
+        "layer": "jing"
+      },
+      "397": {
+        "layer": "zhu"
+      },
+      "398": {
+        "layer": "jing"
+      },
+      "399": {
+        "layer": "zhu"
+      },
+      "400": {
+        "layer": "jing"
+      },
+      "401": {
+        "layer": "zhu"
+      },
+      "402": {
+        "layer": "jing"
+      },
+      "403": {
+        "layer": "zhu"
+      },
+      "404": {
+        "layer": "jing"
+      },
+      "405": {
+        "layer": "zhu"
+      },
+      "406": {
+        "layer": "jing"
+      },
+      "407": {
+        "layer": "zhu"
+      },
+      "408": {
+        "layer": "jing"
+      },
+      "409": {
+        "layer": "zhu"
+      },
+      "410": {
+        "layer": "jing"
+      },
+      "411": {
+        "layer": "zhu"
+      },
+      "412": {
+        "layer": "jing"
+      },
+      "413": {
+        "layer": "zhu"
+      },
+      "414": {
+        "layer": "jing"
+      },
+      "415": {
+        "layer": "zhu"
+      },
+      "416": {
+        "layer": "jing"
+      },
+      "417": {
+        "layer": "zhu"
+      },
+      "418": {
+        "layer": "jing"
+      },
+      "419": {
+        "layer": "zhu"
+      },
+      "420": {
+        "layer": "jing"
+      },
+      "421": {
+        "layer": "zhu"
+      },
+      "422": {
+        "layer": "jing"
+      },
+      "423": {
+        "layer": "zhu"
+      },
+      "424": {
+        "layer": "jing"
+      },
+      "425": {
+        "layer": "zhu"
+      },
+      "426": {
+        "layer": "jing"
+      },
+      "427": {
+        "layer": "zhu"
+      },
+      "428": {
+        "layer": "jing"
+      },
+      "429": {
+        "layer": "zhu"
+      },
+      "430": {
+        "layer": "jing"
+      },
+      "431": {
+        "layer": "zhu"
+      },
+      "432": {
+        "layer": "jing"
+      },
+      "433": {
+        "layer": "zhu"
+      },
+      "434": {
+        "layer": "jing"
+      },
+      "435": {
+        "layer": "zhu"
+      },
+      "436": {
+        "layer": "jing"
+      },
+      "437": {
+        "layer": "zhu"
+      },
+      "438": {
+        "layer": "jing"
+      },
+      "439": {
+        "layer": "zhu"
+      },
+      "440": {
+        "layer": "jing"
+      },
+      "441": {
+        "layer": "zhu"
+      },
+      "442": {
+        "layer": "jing"
+      },
+      "443": {
+        "layer": "zhu"
+      },
+      "444": {
+        "layer": "jing"
+      },
+      "445": {
+        "layer": "zhu"
+      },
+      "446": {
+        "layer": "jing"
+      },
+      "447": {
+        "layer": "zhu"
+      },
+      "448": {
+        "layer": "jing"
+      },
+      "449": {
+        "layer": "zhu"
+      },
+      "450": {
+        "layer": "jing"
+      },
+      "451": {
+        "layer": "zhu"
+      },
+      "452": {
+        "layer": "jing"
+      },
+      "453": {
+        "layer": "zhu"
+      },
+      "454": {
+        "layer": "jing"
+      },
+      "455": {
+        "layer": "zhu"
+      },
+      "456": {
+        "layer": "jing"
+      },
+      "457": {
+        "layer": "zhu"
+      },
+      "458": {
+        "layer": "jing"
+      },
+      "459": {
+        "layer": "zhu"
+      },
+      "460": {
+        "layer": "jing"
+      },
+      "461": {
+        "layer": "zhu"
+      },
+      "462": {
+        "layer": "jing"
+      },
+      "463": {
+        "layer": "zhu"
+      },
+      "464": {
+        "layer": "jing"
+      },
+      "465": {
+        "layer": "zhu"
+      },
+      "466": {
+        "layer": "jing"
+      },
+      "467": {
+        "layer": "zhu"
+      },
+      "468": {
+        "layer": "jing"
+      },
+      "469": {
+        "layer": "zhu"
+      },
+      "470": {
+        "layer": "jing"
+      },
+      "471": {
+        "layer": "zhu"
+      },
+      "472": {
+        "layer": "jing"
+      },
+      "473": {
+        "layer": "zhu"
+      },
+      "474": {
+        "layer": "jing"
+      },
+      "475": {
+        "layer": "zhu"
+      },
+      "476": {
+        "layer": "jing"
+      },
+      "477": {
+        "layer": "zhu"
+      },
+      "478": {
+        "layer": "jing"
+      },
+      "479": {
+        "layer": "zhu"
+      },
+      "480": {
+        "layer": "jing"
+      },
+      "481": {
+        "layer": "zhu"
+      },
+      "482": {
+        "layer": "jing"
+      },
+      "483": {
+        "layer": "zhu"
+      },
+      "484": {
+        "layer": "jing"
+      },
+      "485": {
+        "layer": "zhu"
+      },
+      "486": {
+        "layer": "jing"
+      },
+      "487": {
+        "layer": "zhu"
+      },
+      "488": {
+        "layer": "jing"
+      },
+      "489": {
+        "layer": "zhu"
+      },
+      "490": {
+        "layer": "jing"
+      },
+      "491": {
+        "layer": "zhu"
+      },
+      "492": {
+        "layer": "jing"
+      },
+      "493": {
+        "layer": "zhu"
+      },
+      "494": {
+        "layer": "jing"
+      },
+      "495": {
+        "layer": "zhu"
+      },
+      "496": {
+        "layer": "jing"
+      },
+      "497": {
+        "layer": "zhu"
+      },
+      "498": {
+        "layer": "jing"
+      },
+      "499": {
+        "layer": "zhu"
+      },
+      "500": {
+        "layer": "jing"
+      },
+      "501": {
+        "layer": "zhu"
+      },
+      "502": {
+        "layer": "jing"
+      },
+      "503": {
+        "layer": "zhu"
+      },
+      "504": {
+        "layer": "jing"
+      },
+      "505": {
+        "layer": "zhu"
+      },
+      "506": {
+        "layer": "jing"
+      },
+      "507": {
+        "layer": "zhu"
+      },
+      "508": {
+        "layer": "jing"
+      },
+      "509": {
+        "layer": "zhu"
+      },
+      "510": {
+        "layer": "jing"
+      },
+      "511": {
+        "layer": "zhu"
+      },
+      "512": {
+        "layer": "jing"
+      },
+      "513": {
+        "layer": "zhu"
+      },
+      "514": {
+        "layer": "jing"
+      },
+      "515": {
+        "layer": "zhu"
+      },
+      "516": {
+        "layer": "jing"
+      }
+    }
+  },
   "cards": {
     "howto": {
       "name": "这一卷怎么读",
@@ -301,6 +1870,14 @@
       "kind": "next-line",
       "title": "接下句 · 歌诀",
       "recite": "歌诀"
+    }
+  ],
+  "paths": [
+    {
+      "key": "jing-only",
+      "title": "只读经文",
+      "note": "先把经文通读一遍",
+      "layer": "jing"
     }
   ]
 }

@@ -291,6 +291,33 @@ export function isGejue(o) {
   const cl = t.split(/[，。；！？、]/).map((x) => [...x].filter((c) => HAN.test(c)).length).filter((n) => n > 0)
   return cl.length >= 2 && cl.length <= 8 && cl.every((n) => n >= 4 && n <= 7) && new Set(cl).size <= 2
 }
+/**
+ * 玉照定真经:四库页经文与张注(`{{SK notes}}` 小字)逐句相间,管线把注落成独立段,故全卷偶数段是经、奇数段是注
+ * (2026-12-07 对四库页 264 处小字注逐段核过;「注云：」起首的只是其中 7 条)。版式核不过(偶数段出现长段或「注云」)就不出层。
+ */
+export function yuzhaoLayers(book) {
+  const marks = {}
+  for (const c of book.chapters || []) {
+    for (const [i, s] of (c.segs || []).entries()) {
+      const o = s.o || ''
+      if (i % 2 === 0 && (len(o) > 30 || /^注云/.test(o))) return null
+      ;(marks[c.no] ??= {})[i] = { layer: i % 2 ? 'zhu' : 'jing' }
+    }
+  }
+  return Object.keys(marks).length ? { marks } : null
+}
+
+/** 穷通宝鉴各干章里的小题段(「三春乙木总论」「三春乙木」「春月之土」「论壬水」「五行总论」):段短、无句读,标成小题层。 */
+export const QIONGTONG_HEAD = /^(?:三[春夏秋冬][甲乙丙丁戊己庚辛壬癸][木火土金水](?:总论)?|[春夏秋冬]月之[木火土金水]|论[甲乙丙丁戊己庚辛壬癸]?[木火土金水]|五行总论)$/
+export function qiongtongHeads(book) {
+  const marks = {}
+  for (const c of book.chapters || []) {
+    for (const [i, s] of (c.segs || []).entries()) if (QIONGTONG_HEAD.test((s.o || '').trim())) (marks[c.no] ??= {})[i] = { layer: 'ti' }
+  }
+  if (!Object.keys(marks).length) return null
+  return { layers: { ti: { name: '小题', style: 'flush-bold', note: '原书各干章内按季、按月分节的小题', toc: '各干章内的分节小题' } }, marks }
+}
+
 function extrasH(id, book, notes, spread) {
   const x = { recite: [], paths: [] }
   if (id === 'ditiansui') {
@@ -313,7 +340,17 @@ function extrasH(id, book, notes, spread) {
     if (pick.length >= 8) x.recite.push({ title: '歌诀', note: `句式整齐的韵语，全书 ${cand.length} 条里摊开取`, items: pick })
     else notes.push(`歌诀形状的段只有 ${cand.length} 条,不出背诵组`)
   }
+  if (id === 'yuzhao') {
+    const ly = yuzhaoLayers(book)
+    if (ly) {
+      x.layers = { jing: { name: '经', style: 'flush-bold', note: '旧题郭璞撰的经文，四言六言相间，卷末七言《正道歌》', toc: '经文断语' }, zhu: { name: '注', style: 'indent', note: '旧题张顒注，逐句随经', toc: '随句之注' } }
+      x.marks = ly.marks
+      x.paths.push({ key: 'jing-only', title: '只读经文', note: '先把经文通读一遍', layer: 'jing' })
+    } else notes.push('玉照定真经经注相间的版式对不上(偶数段过长或「注云」落在偶数段),不出经 / 注两层')
+  }
   if (id === 'qiongtong') {
+    const ly = qiongtongHeads(book)
+    if (ly) { x.layers = ly.layers; x.marks = ly.marks }
     const m = tryJson('src/data/mingli/matrix/qiongtong.json')
     const GAN = [...'甲乙丙丁戊己庚辛壬癸']
     const chOf = Object.fromEntries(GAN.map((g) => [g, book.chapters.find((c) => (c.title || '').includes(`论${g}`))?.no]))
