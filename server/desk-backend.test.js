@@ -129,6 +129,36 @@ describe('/sync 新键与形状', () => {
     expect(data.readDays.value).toEqual(readDays)
   })
 
+  it('reviews 逐条按 at 合并、默认值为 {}(书桌温习进度,2026-12-07)', async () => {
+    const token = await registerNative()
+    let data = (await (await sync(token, {})).json()).data
+    expect(data.reviews).toEqual({ value: {}, at: 0 })
+
+    const cardA = { level: 1, due: '2026-12-10', reps: 1, lapses: 0, intro: '2026-12-07', off: false, at: '2026-12-07T01:00:00.000Z' }
+    const logA = { r: 3, m: 1, f: 0, n: 2, at: '2026-12-07T01:00:00.000Z' }
+    await sync(token, { reviews: { value: { h1: cardA, 'log|2026-12-07|ipad': logA }, at: 1 } })
+    // 另一台设备:h1 评得更晚(新者胜)、自己那天的记账另起一键(两台各记各的,不互相盖)
+    const cardB = { ...cardA, level: 2, due: '2026-12-14', reps: 2, at: '2026-12-07T05:00:00.000Z' }
+    const logB = { r: 1, m: 0, f: 0, n: 0, at: '2026-12-07T05:00:00.000Z' }
+    const stale = { ...cardA, level: 0, at: '2026-12-01T00:00:00.000Z' }
+    let res = await sync(token, { reviews: { value: { h1: cardB, 'log|2026-12-07|phone': logB }, at: 2 } })
+    data = (await res.json()).data
+    expect(data.reviews.value).toEqual({ h1: cardB, 'log|2026-12-07|ipad': logA, 'log|2026-12-07|phone': logB })
+    // 旧的一份推上来不会盖掉新的
+    res = await sync(token, { reviews: { value: { h1: stale }, at: 3 } })
+    expect((await res.json()).data.reviews.value.h1).toEqual(cardB)
+    // 网页端原样发回空 {} 不抹掉
+    res = await sync(token, { reviews: { value: {}, at: 0 } })
+    expect(Object.keys((await res.json()).data.reviews.value).sort()).toEqual(['h1', 'log|2026-12-07|ipad', 'log|2026-12-07|phone'])
+  })
+
+  it('reviews 单键上限 1MB', async () => {
+    const token = await registerNative()
+    const big = (bytes) => ({ x: { due: 'a'.repeat(bytes), at: '2026-12-07T00:00:00.000Z' } })
+    expect((await sync(token, { reviews: { value: big(500_000), at: 1 } })).status).toBe(200)
+    expect((await sync(token, { reviews: { value: big(1_100_000), at: 2 } })).status).toBe(400)
+  })
+
   it('未知键仍整包 400', async () => {
     const token = await registerNative()
     const res = await sync(token, { highlights: { value: {}, at: 1 }, nope: { value: 1, at: 1 } })

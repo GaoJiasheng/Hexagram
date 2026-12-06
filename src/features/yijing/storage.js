@@ -4,7 +4,7 @@ const PREFIX = 'guanxiang.v1.'
 
 // Keep this client list in sync with the independent backend allow-list in
 // functions/api/[[route]].js.
-export const DATA_KEYS = ['settings', 'quoteTheme', 'bookmarks', 'notes', 'divinations', 'reading', 'readPos', 'recentHexagrams', 'progress', 'corpusMarks', 'corpusNotes', 'readDays', 'highlights', 'finished']
+export const DATA_KEYS = ['settings', 'quoteTheme', 'bookmarks', 'notes', 'divinations', 'reading', 'readPos', 'recentHexagrams', 'progress', 'corpusMarks', 'corpusNotes', 'readDays', 'highlights', 'finished', 'reviews']
 const DATA_KEY_SET = new Set(DATA_KEYS)
 const SYNC_DEFAULTS = {
   settings: null,
@@ -22,6 +22,7 @@ const SYNC_DEFAULTS = {
   // 以下两键由原生 App「观象 · 书桌」写入(2026-11-22);网页端暂不使用,只原样收发、保住云端那份
   highlights: {}, // 划线与批注:记录 id(UUID) → {book, corpus, slug, ch, no, layer, seg, start, end, text, color, note?, at} 或 {deleted:true, at}
   finished: {},   // 学完的书:'corpus:slug' → {at} 或 {deleted:true, at}
+  reviews: {},    // 书桌「温故 · 温习」进度(2026-12-07):划线 id → 温习卡;'log|日|设备' → 记账。网页端同样只原样收发
 }
 let applyingSyncResult = false
 

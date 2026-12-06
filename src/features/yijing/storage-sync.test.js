@@ -122,4 +122,17 @@ describe('storage sync metadata', () => {
     )
     expect(getLastSyncAt()).toBe(999999)
   })
+
+  it('原样收发书桌的温习进度 reviews(网页端不用,只保住云端那份)', () => {
+    const reviews = {
+      h1: { level: 2, due: '2026-12-14', reps: 2, lapses: 0, intro: '2026-12-07', off: false, at: '2026-12-07T05:00:00.000Z' },
+      'log|2026-12-07|ipad': { r: 3, m: 1, f: 0, n: 2, at: '2026-12-07T01:00:00.000Z' },
+    }
+    expect(DATA_KEYS).toContain('reviews')
+    expect(getSyncSnapshot(5000).reviews).toEqual({ value: {}, at: 0 })
+    expect(applySyncSnapshot(mergedResponse({ reviews }), 9000)).toBe(true)
+    const snap = getSyncSnapshot(10000).reviews
+    expect(snap.value).toEqual(reviews)
+    expect(snap.at).toBe(1000 + DATA_KEYS.indexOf('reviews'))
+  })
 })
