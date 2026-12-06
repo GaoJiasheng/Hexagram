@@ -28,11 +28,11 @@
       "type": "figure",
       "ftype": "年代",
       "caption": "四段记载分散在三百多年里。这不是《史记》记错了年份，而是这个名字本身可能不专属于一个人。",
-      "svg": "<svg viewBox=\"0 0 640 268\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">《史记》所记扁鹊事迹的年代跨度</text>\n<text x=\"320\" y=\"48\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">同一个名字，出现在相隔三百多年的四段记载里</text>\n<line x1=\"60\" y1=\"120\" x2=\"600\" y2=\"120\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"60\" y=\"140\" style=\"fill:var(--ink-faint)\" font-size=\"11\">← 春秋前期</text>\n<text x=\"600\" y=\"140\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"11\">战国后期 →</text>\n<circle cx=\"110\" cy=\"120\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"110\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">春秋前期</text>\n<text x=\"110\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">虢太子</text>\n<circle cx=\"265\" cy=\"120\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"265\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">说者不一</text>\n<text x=\"265\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">齐桓侯</text>\n<text x=\"265\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">《韩非子》作蔡桓公</text>\n<circle cx=\"410\" cy=\"120\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"410\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">春秋末</text>\n<text x=\"410\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">赵简子</text>\n<circle cx=\"545\" cy=\"120\" r=\"6\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"545\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"11\">战国后期</text>\n<text x=\"545\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">秦太医令李醯</text>\n<text x=\"320\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">若这些记载都指同一个人，此人须活三百余年</text>\n<text x=\"320\" y=\"246\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">故学界多认为「扁鹊」是古代良医的通称，未必专指一人</text></svg>"
+      "svg": "<svg viewBox=\"0 0 640 268\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">《史记》所记扁鹊事迹的年代跨度</text>\n<text x=\"320\" y=\"48\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">同一个名字，出现在相隔三百多年的四段记载里</text>\n<line x1=\"60\" y1=\"120\" x2=\"600\" y2=\"120\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"60\" y=\"140\" style=\"fill:var(--ink-faint)\" font-size=\"11\">← 春秋前期</text>\n<text x=\"600\" y=\"140\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"11\">战国后期 →</text>\n<circle cx=\"110\" cy=\"120\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"110\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">春秋前期</text>\n<text x=\"110\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">虢太子</text>\n<circle cx=\"265\" cy=\"120\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"265\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">说者不一</text>\n<text x=\"265\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">齐桓侯</text>\n<text x=\"265\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">《韩非子》作蔡桓公</text>\n<circle cx=\"410\" cy=\"120\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"410\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">春秋末</text>\n<text x=\"410\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">赵简子</text>\n<circle cx=\"545\" cy=\"120\" r=\"6\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"545\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"11\">战国中期</text>\n<text x=\"545\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">秦太医令李醯</text>\n<text x=\"320\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">若这些记载都指同一个人，此人须活三百余年</text>\n<text x=\"320\" y=\"246\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">故学界多认为「扁鹊」是古代良医的通称，未必专指一人</text></svg>"
     },
     {
       "type": "p",
-      "text": "虢是春秋前期的小国，赵简子活动在春秋末年，李醯任秦太医令则已是战国后期，中间相隔三百余年；齐桓侯一段，《韩非子·喻老》里写作蔡桓公，两说所指的年代又相差甚远。任何一个真实的人都跨不过这个跨度。"
+      "text": "虢是春秋前期的小国，赵简子活动在春秋末年，李醯任秦太医令则已入战国中期，中间相隔三百余年；齐桓侯一段，《韩非子·喻老》里写作蔡桓公，两说所指的年代又相差甚远。任何一个真实的人都跨不过这个跨度。"
     },
     {
       "type": "p",
@@ -52,7 +52,7 @@
     },
     {
       "type": "p",
-      "text": "第一条线索是引书。全书八十一难中，以「经言」二字起头的将近四十处，所引之说大多能在《黄帝内经》里找到相应的文字或观念。它讨论的问题，也几乎都是《内经》留下的疑难——某一说前后不一，某一处语焉不详，某两条难以调和。换句话说，这是一部以《内经》为前提的书，它的写作起点，是《内经》已经流传并已经产生了阅读困难之后。"
+      "text": "第一条线索是引书。全书八十一难中，以「经言」二字起头的有二十七难，通篇「经言」近四十处，所引之说大多能在《黄帝内经》里找到相应的文字或观念。它讨论的问题，也几乎都是《内经》留下的疑难——某一说前后不一，某一处语焉不详，某两条难以调和。换句话说，这是一部以《内经》为前提的书，它的写作起点，是《内经》已经流传并已经产生了阅读困难之后。"
     },
     {
       "type": "p",
@@ -380,7 +380,7 @@
     },
     {
       "type": "p",
-      "text": "日本方面，江户时代的考证医学对《难经》下过很深的功夫，丹波元胤等人的著作以校勘与文献比对见长，森立之一系的辑校成果也涉及此书。前面说的《难经集注》回流，正是这一学术气候的产物。"
+      "text": "日本方面，江户时代的考证医学对《难经》下过很深的功夫，丹波元胤等人的著作以校勘与文献比对见长，森立之一系的辑校成果也涉及此书。前面说的《难经集注》能在日本保存下来并回流中土，也与那里重视中国医籍的风气有关。"
     },
     {
       "type": "h2",
