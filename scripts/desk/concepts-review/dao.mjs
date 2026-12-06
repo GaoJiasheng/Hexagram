@@ -19,12 +19,22 @@ export const MERGE = {
   魂魄: ['三魂'],
 }
 export const GROUPS = []
-export const ADD = []
+// 12-06 晚增补(隐语表 yinyu 对不上的词;方案 docs 见 commit):日月立卡(三书 21 处,所指随处不同,并陈;不并进阴阳,免把交食历数的字面日月认错);
+// 别称只收同一所指的代称;金水、水火、华池、婴儿、河车、沐浴、交媾、神水、玄武、药物不处理(泛词、一词两指或工法词)。
+export const ADD = [
+  { id: 'riyue', name: '日月', aliases: [], tier: 'concept', needs: ['yinyang', 'kanli'], why: '三书共二十一处:参同契说易字日月合文与月相,黄庭以日月称眼目,所指随处不同。' },
+]
 export const BASIC = ['阴阳', '五行', '气', '乾坤', '坎离', '铅汞', '龙虎', '金丹', '火候', '鼎器']
-export const ALIAS_ADD = {}
+export const ALIAS_ADD = {
+  铅汞: ['真汞', '丹砂', '金公', '金翁'],
+  戊己: ['黄婆', '真土'],
+  魂魄: ['日魂', '月魄'],
+  鼎器: ['炉鼎', '金鼎'],
+  还丹: ['金液还丹'],
+}
 export const NEEDS_SET = {
   阴阳: [], 五行: ['yinyang'], 气: ['yinyang'], 乾坤: ['yinyang'], 坎离: ['qiankun'], 铅汞: ['kanli'], 龙虎: ['qiangong'], 金丹: ['qiangong'], 火候: ['jindan'], 鼎器: ['qiankun'],
 }
-export const NEEDS_ADD = {}
+export const NEEDS_ADD = { riyue: ['晦朔'] }
 export const ALSO = {}
 export const REWIRE = {}

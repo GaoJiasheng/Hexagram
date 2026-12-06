@@ -24,10 +24,13 @@ export const GROUPS = [
   { id: 'chengcheng', name: '承与乘', from: ['乘刚'], extra: [], tier: 'concept', needs: ['yaowei', 'gangrou'], why: '相邻两爻的上下关系;初稿只有「乘刚」。' },
   { id: 'xiangying', name: '相应', from: ['刚中而应', '上下应之'], extra: [], tier: 'basic', needs: ['yaowei', 'gangrou'], why: '初与四、二与五、三与上的呼应。' },
 ]
-export const ADD = []
+// 12-06 晚增补(占辞表 zhanci 四种无卡):无不利、不利并进利有攸往(「利 X」判语的总卡),大吉并进吉凶悔吝;勿用立卡(「用」训施行、任用两说并陈)。
+export const ADD = [
+  { id: 'wuyong', name: '勿用', aliases: [], tier: 'concept', needs: ['jixionghuilin', 'liyouyouwang'], why: '卦爻辞的禁止之辞,十一处;「用」训施行、训任用两说并陈。' },
+]
 export const BASIC = ['爻', '爻位', '刚柔', '当位', '得中', '相应', '元亨利贞', '吉凶悔吝', '咎与厉']
-export const ALIAS_ADD = {}
+export const ALIAS_ADD = { 利有攸往: ['无不利', '不利'], 吉凶悔吝: ['大吉'] }
 export const NEEDS_SET = { 爻: [], 爻位: ['yao'], 刚柔: ['yao'], 当位: ['yaowei', 'gangrou'], 有孚: [], 时义: [], 利有攸往: ['yuanhenglizhen'], 征吉: ['jixionghuilin'] }
 export const NEEDS_ADD = {}
-export const ALSO = { 相应: ['应'], 承与乘: ['乘刚', '承'], 元亨利贞: ['元亨利贞'], 得中: ['得中', '中正'] }
+export const ALSO = { 爻位: ['六位', '当位', '得位', '失位', '位乎', '正位'], 相应: ['应'], 承与乘: ['乘刚', '承'], 元亨利贞: ['元亨利贞'], 得中: ['得中', '中正'] }
 export const REWIRE = {}
