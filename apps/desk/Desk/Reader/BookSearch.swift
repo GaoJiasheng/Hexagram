@@ -80,7 +80,7 @@ struct FindSheet: View {
     let pack: BookPack
     let pick: (FindHit) -> Void
     @Environment(\.dismiss) private var dismiss
-    @State private var allDesk = false
+    @State private var allDesk = ProcessInfo.processInfo.environment["DESK_FIND_ALL"] == "1"     // 调试:一打开就查书桌上的书
     @State private var layer = "all"
     @State private var groups: [BookHits] = []
     @State private var busy = true
@@ -209,20 +209,40 @@ struct FindSheet: View {
         return a
     }
 
+    /// 「书桌上的书都查」(走查 P-5):此前在主线程上把书桌上每本书整本解进内存(还挤掉 Library 缓存里正用着的包),
+    /// 再一起查。现在内存里已有的直接用;没有的只在后台一本一本地读、查完就放,不进缓存。查不到包的书照旧不列。
     private func search() async {
         busy = true
         let q = query
-        var books: [(BookInfo, BookPack)] = [(book, pack)]
+        #if DEBUG
+        let t0 = Date()
+        #endif
+        var infos: [BookInfo] = [book]
+        var jobs: [(id: String, unit: String, pack: BookPack?, file: URL?)] = [(book.id, book.unit, pack, nil)]
         if allDesk {
             for b in Library.shared.shelfBooks where b.id != book.id && Library.shared.isDownloaded(b) {
-                if let p = Library.shared.pack(b) { books.append((b, p)) }
+                if b.isDeskbook || Library.shared.cachedPack(b) != nil {
+                    if let p = Library.shared.pack(b) { infos.append(b); jobs.append((b.id, b.unit, p, nil)) }
+                } else if let u = Library.shared.packFile(b) {
+                    infos.append(b); jobs.append((b.id, b.unit, nil, u))
+                }
             }
         }
-        let jobs = books.map { ($0.0.id, $0.0.unit, $0.1) }
-        let found = await Task.detached(priority: .userInitiated) {
-            jobs.map { BookSearch.run(book: $0.0, unit: $0.1, pack: $0.2, query: q) }
+        #if DEBUG
+        let tMain = Date().timeIntervalSince(t0) * 1000
+        #endif
+        let found: [[FindHit]?] = await Task.detached(priority: .userInitiated) {
+            jobs.map { j in
+                autoreleasepool {
+                    guard let p = j.pack ?? j.file.flatMap({ try? Data(contentsOf: $0) }).flatMap({ try? JSONDecoder().decode(BookPack.self, from: $0) }) else { return nil }
+                    return BookSearch.run(book: j.id, unit: j.unit, pack: p, query: q)
+                }
+            }
         }.value
-        groups = zip(books, found).map { BookHits(info: $0.0.0, hits: $0.1) }
+        groups = zip(infos, found).compactMap { i, h in h.map { BookHits(info: i, hits: $0) } }
         busy = false
+        #if DEBUG
+        if Stats.perf { NSLog("DESKPERF 查书桌 %d 本:主线程 %.1f ms,共 %.0f ms,内存 %d MB", jobs.count, tMain, Date().timeIntervalSince(t0) * 1000, MemoryFootprint.bytes() / 1_048_576) }
+        #endif
     }
 }

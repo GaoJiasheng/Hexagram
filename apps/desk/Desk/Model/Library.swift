@@ -287,6 +287,21 @@ final class Library {
         return p
     }
 
+    /// 内存缓存里已有的那份(不读盘、不动缓存次序)。
+    func cachedPack(_ b: BookInfo) -> BookPack? {
+        guard !b.isDeskbook, let p = packs[b.id], p.version == b.version || staleFor[b.id] == b.version else { return nil }
+        return p
+    }
+
+    /// 这本书本机那份核心包的文件(同 readPack 的找法:清单上那份 → 随 App 带的 → 顶着用的上一版),不读、不起补下。
+    /// 给后台一本一本读包用(查书桌上的书,走查 P-5)。
+    func packFile(_ b: BookInfo) -> URL? {
+        guard !b.isDeskbook else { return nil }
+        let want = dir.appendingPathComponent(b.file)
+        if FileManager.default.fileExists(atPath: want.path) { return want }
+        return bundledFile(b) ?? anyPack(b, in: dir) ?? anyPack(b, in: Self.bundled)
+    }
+
     @ObservationIgnored private var packOrder: [String] = []
     private func touchPack(_ id: String) {
         packOrder.removeAll { $0 == id }
