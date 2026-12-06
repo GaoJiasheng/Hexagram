@@ -72,7 +72,9 @@ export const WHOM_MIN = 12
 // 段旨 / 步旨不许的套话头:「本段」「书里」「经文」「原文」「作者」「这里」……、「述……」「言……」,以及开头几个字内就「指出」
 // (「指出……」「墨子指出……」「承上指出……」)——直接说这段讲了什么。2026-12-07 两轮清完全部读法包
 // (先「述」「言」63 条,后其余 97 条),自此全局拦;study-codex.mjs 起草新稿时 sanitize 用的是同一条(GIST_BAD_HEAD 即此)。
-export const GIST_HEAD_BANNED = /^(本段|此段|这一段|该段|本章|此章|书里|书中|经文|原文|作者|文中|这里|此处|述|言)|^.{0,6}指出/
+// 例外:「原文谓 / 原文判 / 原文论」不算套话——中医(伤寒、金匮)的治则、禁忌、判语必须用它标明是原典之说,
+// 去掉就成了我方医嘱口吻(研习不诊疗铁律,12-07 一轮误删 39 条后定)。
+export const GIST_HEAD_BANNED = /^(本段|此段|这一段|该段|本章|此章|书里|书中|经文|原文(?![谓判论])|作者|文中|这里|此处|述|言)|^.{0,6}指出/
 /** 段旨 / 步旨若以套话起头,返回起头那几个字;否则 null。 */
 export const gistBadHead = (g) => (typeof g === 'string' ? GIST_HEAD_BANNED.exec(g)?.[0] ?? null : null)
 export const LIMITS = { gist: 30, brief: 60, body: 160, note: 40, intro: 160, layerNote: 160, toc: 60, thesis: 60, label: 12, quizTitle: 16 }
