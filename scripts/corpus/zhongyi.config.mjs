@@ -37,7 +37,12 @@ export const BOOKS = [
   { slug: 'suwen', title: '黄帝内经·素问', pages: SUWEN_JUAN, splitHeadings: true, pickHeadings: SUWEN_PICKS, exactChapters: 15 },
   { slug: 'lingshu', title: '黄帝内经·灵枢', pages: LINGSHU_JUAN, splitHeadings: true, pickHeadings: LINGSHU_PICKS, exactChapters: 8 },
   // 伤寒论:单页,卷第一..十(==)空、辨…病脉证并治(===)有文(22 篇);林億校序/张仲景原序(序$)自动跳。
-  { slug: 'shanghanlun', title: '伤寒论', pages: ['傷寒論'], splitHeadings: true, exactChapters: 22 },
+  // 勘误(2026-12-07):维基底本第二四三条吴茱萸汤药味行后混入「(君)+四逆散(臣)+牡丹皮(佐)……薄荷(史)」一串君臣佐使标注
+  // (半角括号、「泽舍」「黄莲」「史」讹字,体例与全书方药行不合,非《伤寒论》本文),整段换回只有四味药的那一行;段数不变。
+  { slug: 'shanghanlun', title: '伤寒论', pages: ['傷寒論'], splitHeadings: true, exactChapters: 22, fixes: [
+    { from: '吴茱萸一升（洗）　人参三两　生姜六两（切）　大枣十二枚（擘）(君)+四逆散(臣)+牡丹皮(佐)+泽舍(佐)+茯苓(佐)+黄莲(史)+黄芩(史)+丹参(史)+桂枝(史)+紫苏(史)+薄荷(史)',
+      to: '吴茱萸一升（洗）　人参三两　生姜六两（切）　大枣十二枚（擘）', reason: '底本混入后人君臣佐使标注' },
+  ] },
   // 神农本草经:单页,上/中/下经(==)空、各部(===)有药(6 部×3 品=18 类,359 药);序$ 跳。
   { slug: 'bencaojing', title: '神农本草经', pages: ['神農本草經'], splitHeadings: true, exactChapters: 18 },
   // 伤寒杂病论补全(扩展):金匮要略单页,25 == 病/食禁篇;===附方/附注=== 经 mergeHeadingRe 并入前篇(不另起章)。
