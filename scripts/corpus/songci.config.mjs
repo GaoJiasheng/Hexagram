@@ -41,6 +41,8 @@ export const BOOKS = [
     pages: ['宋詞三百首'],
     splitHeadings: true,
     exactChapters: PL.songci.poems.length,
+    // 第 179 首底本是链接式标题 ==[[青玉案 (辛棄疾)]]==(正文转嵌该页),章题带半角括号;归成全书体例(2026-12-07)
+    titleFixes: [{ from: '青玉案 (辛弃疾)', to: '青玉案（辛弃疾）', reason: '链接式标题半角括号归全角' }],
   },
   {
     slug: 'songci-buyi',

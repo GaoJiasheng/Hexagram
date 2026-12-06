@@ -980,6 +980,16 @@ async function main() {
 
     // 子页书友好章名覆盖(罗织经 01..12 → 阅人卷一 等),按序赋予
     if (book.chapterTitles) chapters.forEach((c, i) => { if (book.chapterTitles[i]) c.title = book.chapterTitles[i] })
+    // titleFixes([{from,to,reason}]):个别章题整题归正(宋词第 179 首是链接式标题 [[青玉案 (辛棄疾)]],
+    // 带出半角括号,与全书「词牌（作者）」体例不一)。from 须与章题整题相等,未命中报 warning。只动章题,不动正文。
+    if (book.titleFixes) {
+      for (const f of book.titleFixes) {
+        const hits = chapters.filter((c) => c.title === f.from)
+        hits.forEach((c) => { c.title = f.to })
+        if (hits.length) console.log(`  章题「${f.from}」→「${f.to}」(${f.reason}): 命中 ${hits.length} 处`)
+        else warnings.push(`${book.title}: 章题条目「${f.from}」未命中任何章,请检查`)
+      }
+    }
 
     if (book.exactChapters && chapters.length !== book.exactChapters) {
       errors.push(`${book.title}: 应恰 ${book.exactChapters} 章,实得 ${chapters.length}`)

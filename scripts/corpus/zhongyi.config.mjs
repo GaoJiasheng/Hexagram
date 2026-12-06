@@ -47,7 +47,14 @@ export const BOOKS = [
   { slug: 'bencaojing', title: '神农本草经', pages: ['神農本草經'], splitHeadings: true, exactChapters: 18 },
   // 伤寒杂病论补全(扩展):金匮要略单页,25 == 病/食禁篇;===附方/附注=== 经 mergeHeadingRe 并入前篇(不另起章)。
   // 方剂照原典录,守研习不诊疗——注疏/延伸不述功效用法用量、不下疗效断语。
-  { slug: 'jinkui', title: '金匮要略', pages: ['金匱要略'], splitHeadings: true, mergeHeadingRe: '附方|附注', exactChapters: 25 },
+  // 勘误(2026-12-07):维基底本两处把校记「课本：……」直接排进正文(第九篇第 5 段、第十四篇第 3 段)。
+  // 只剔校记,正文照底本(「留气结在胸」不改作校记所说的「痞气，气结在胸」;「如蚕新卧起状」不采「一无蚕字」),段数不变。
+  { slug: 'jinkui', title: '金匮要略', pages: ['金匱要略'], splitHeadings: true, mergeHeadingRe: '附方|附注', exactChapters: 25, fixes: [
+    { from: '胸痹心中痞，留气结在胸课本：宜作「胸痹心中痞气，气结在胸」，胸满，胁下逆抢心，枳实薤白桂枝汤主之；人参汤亦主之。',
+      to: '胸痹心中痞，留气结在胸，胸满，胁下逆抢心，枳实薤白桂枝汤主之；人参汤亦主之。', reason: '剔混入正文的校记' },
+    { from: '寸口脉沉滑者，中有水气，面目肿大，有热，名曰风水。视人之目窠上微拥，如蚕课本：一无蚕字新卧起状，其颈脉动，时时咳，按其手足上，陷而不起者，风水。',
+      to: '寸口脉沉滑者，中有水气，面目肿大，有热，名曰风水。视人之目窠上微拥，如蚕新卧起状，其颈脉动，时时咳，按其手足上，陷而不起者，风水。', reason: '剔混入正文的校记' },
+  ] },
   // 难经补全(扩展):《黄帝八十一难经》单页,81 == 难 标题,splitHeadings 切;问答体,守研习不诊疗。
   { slug: 'nanjing', title: '难经', pages: ['難經'], splitHeadings: true, exactChapters: 81 },
 ]
