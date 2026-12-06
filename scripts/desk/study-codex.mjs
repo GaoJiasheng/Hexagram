@@ -638,6 +638,7 @@ export function sanitizeUnit(raw, id, unit, { book, shape = null }) {
   const dropped = []
   const drop = (where, why) => dropped.push({ where, why })
   if (!raw || typeof raw !== 'object' || !raw.chapters || typeof raw.chapters !== 'object') return { fail: '没有 chapters 对象' }
+  for (const k of Object.keys(raw)) if (k !== 'chapters' && k !== 'newSpeakers') drop(k, '顶层只认 chapters 与 newSpeakers(stories 等写在各章之下),这一键整个不收')
   const on = new Set(FEATURES[cls].filter((f) => featureOn(id, f, shape?.plan)))
   const heads = cls === 'F' ? new Set(poemsOf(id, book).map((p) => `${p.ch}|${p.from}`)) : null
   const motifIds = new Set((shape?.motifs || []).map((m) => m.id))
@@ -1217,7 +1218,7 @@ out.json:{"answers":{"ceng":"…","gujia":"…","lianjie":"…","xuehui":"…"},
 9. 不写输入里没有的键。拿不准的不写;段旨只说书里说了什么。
 10. ${NOMETA}
 ${RED}
-out.json:{"chapters":{"<章号>":{"marks":{"<段号>":{"gist":"…","says":[{"k":"…","who":"…"}]}},"skeleton":{"thesis":"…","steps":[]},"topics":[],"recite":[],"parallel":false}},"newSpeakers":{}}(没做的键省掉)${COMMON}`
+out.json:{"chapters":{"<章号>":{"marks":{"<段号>":{"gist":"…","says":[{"k":"…","who":"…"}]}},"skeleton":{"thesis":"…","steps":[]},"topics":[],"recite":[],"parallel":false,"stories":[]}},"newSpeakers":{}}(没做的键省掉;stories 也写在各章之下,不放顶层)${COMMON}`
 
   const BOOK = `你在为${T}通观全书,补读法里要看过全书才写得出的两样。
 
