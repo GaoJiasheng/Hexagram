@@ -206,9 +206,19 @@ enum Fonts {
         .system(size: scaled(size, style, grow: grow), weight: weight, design: design)
     }
     static func uiSong(_ size: CGFloat, bold: Bool = false) -> UIFont {
+        // 同一字号的宋体(带生僻字回落链)建一次就留着(走查 P-15:此前每次现建,界面上一屏几百处)。UIFont 不可变,可跨线程共用
+        let key = SongKey(size: size, bold: bold)
+        songLock.lock(); defer { songLock.unlock() }
+        if let f = songCache[key] { return f }
         guard let f = UIFont(name: bold ? "NotoSerifSC-Bold" : "NotoSerifSC-Regular", size: size) else { return .systemFont(ofSize: size, weight: bold ? .bold : .regular) }
-        return withExt(f)
+        let out = withExt(f)
+        if songCache.count > 512 { songCache.removeAll() }      // 字号种类有限;封个顶防万一
+        songCache[key] = out
+        return out
     }
+    private struct SongKey: Hashable { var size: CGFloat; var bold: Bool }
+    nonisolated(unsafe) private static var songCache: [SongKey: UIFont] = [:]
+    private static let songLock = NSLock()
     /// 随带的生僻字回落(字咪子集,只有宋体子集里没有的那一两百个扩展区汉字,scripts/desk/subset-fonts.py ③)。
     static let extName = "GuanxiangDeskExt-Regular"
     /// 给一款字体接上生僻字回落:自己缺的字先找它,再交系统(系统没有扩展 B 区以后的字,不接就是豆腐块)。

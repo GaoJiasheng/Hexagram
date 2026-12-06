@@ -23,6 +23,8 @@ final class Library {
     /// 正在拉书目(没有缓存的书目时,书目页显示转圈而不是空白)。
     var refreshing = false
     @ObservationIgnored private var packs: [String: BookPack] = [:]
+    /// 包目录里的核心包变了(下好、补下、清旧包、换书目)就加一:PackSummaries 据此作废「这本书本机没有包」的记忆。
+    @ObservationIgnored private(set) var packGen = 0
 
     #if DEBUG
     /// 调试时从本机起的静态服务取内容包:cd <仓库>/public && python3 -m http.server 8765
@@ -83,6 +85,7 @@ final class Library {
             UserDefaults.standard.set(Date(), forKey: "desk.manifest.at")
             loadError = nil
             staleFor.removeAll()      // 顶着用的旧包:书目刚取到,下次要包时再试一次补下新包
+            packGen += 1
             pruneAllOldPacks()
         } catch {
             if manifest == nil { loadError = "书目取不到。检查一下网络，或者稍后再试。" }
@@ -176,7 +179,7 @@ final class Library {
         Task.detached(priority: .utility) {
             var n = 0
             for (id, file) in list { n += Self.pruneOldPacks(id: id, keep: file, in: d) }
-            if n > 0 { NSLog("DESKPACKS 清掉旧版内容包 %d 份", n) }
+            if n > 0 { NSLog("DESKPACKS 清掉旧版内容包 %d 份", n); await MainActor.run { self.packGen += 1 } }
         }
     }
 
@@ -229,6 +232,7 @@ final class Library {
             try data.write(to: dir.appendingPathComponent(b.file), options: .atomic)
             try? FileManager.default.removeItem(at: part)
             Self.pruneOldPacks(id: b.id, keep: b.file, in: dir)
+            packGen += 1
         } catch is CancellationError {
             try? FileManager.default.removeItem(at: part)      // 取消:半截文件不留
             return
@@ -332,6 +336,8 @@ final class Library {
         Self.pruneOldPacks(id: b.id, keep: b.file, in: dir)
         staleFor[b.id] = nil
         packs[b.id] = nil
+        packGen += 1
+        PackSummaries.shared.forget(b.id)      // 摘要此前是按旧包算的(见 PackSummaries.staleFor)
     }
 }
 

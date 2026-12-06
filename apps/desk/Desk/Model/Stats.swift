@@ -200,6 +200,11 @@ final class Stats {
         var ts: [Double] = []
         for _ in 0..<7 { let t0 = Date(); recompute(); ts.append(Date().timeIntervalSince(t0) * 1000) }
         NSLog("DESKPERF bench 统计整体重算 中位 %.2f ms(%d 条时长、%d 条划线)", ts.sorted()[3], ReadDaysStore.shared.days.count, HighlightStore.shared.items.count)
+        var tf: [Double] = []
+        for _ in 0..<5 { let t0 = Date(); for _ in 0..<10 { _ = finishedBooks() }; tf.append(Date().timeIntervalSince(t0) * 100) }
+        NSLog("DESKPERF bench finishedBooks 每次 中位 %.3f ms", tf.sorted()[2])
+        let t1 = Date(); for i in 0..<2000 { _ = Fonts.song(CGFloat(12 + i % 12), bold: i % 2 == 0) }
+        NSLog("DESKPERF bench Fonts.song 2000 次 %.2f ms", Date().timeIntervalSince(t1) * 1000)
     }
     #endif
 

@@ -44,19 +44,33 @@ final class PackSummaries {
         map = (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode([String: PackSummary].self, from: $0) } ?? [:]
     }
 
+    /// 摘要是从「顶着用的旧包」算的(清单已换新包、新包还没下好):记下它替清单上哪个版本顶着,
+    /// 免得版本永远对不上、每次统计都把旧包整本再解一遍(走查 P-4)。只记在内存里:下次启动再算一次。
+    private var staleFor: [String: String] = [:]
+    /// 本机没有内容包的书(没下):记下当时的清单版本与 Library.packGen,包目录没变就不再去翻目录找包(走查 P-4 / P-15:
+    /// 统计整体重算对书目里每本书都问一遍,没下的书每问一次就列两遍目录)。
+    private var missing: [String: (version: String, gen: Int)] = [:]
+
     /// 这本书的摘要;本机没有内容包(没下)为 nil。版本对不上就重算。
     func of(_ b: BookInfo) -> PackSummary? {
-        if let s = map[b.id], s.version == b.version { return s }
+        if let s = map[b.id], s.version == b.version || staleFor[b.id] == b.version { return s }
+        let gen = Library.shared.packGen
+        if let m = missing[b.id], m.version == b.version, m.gen == gen { return nil }
         // 书包的版本号只在 info 里(r<revision>);官方典籍是清单里的内容哈希
-        guard let p = Library.shared.peekPack(b) else { return nil }
+        guard let p = Library.shared.peekPack(b) else { missing[b.id] = (b.version, gen); return nil }
+        missing[b.id] = nil
         let s = PackSummary(p)
+        staleFor[b.id] = p.version == b.version ? nil : b.version
         map[b.id] = s
         scheduleSave()
         return s
     }
 
     /// 装上新版 / 删书时丢掉旧摘要。
-    func forget(_ id: String) { if map.removeValue(forKey: id) != nil { scheduleSave() } }
+    func forget(_ id: String) {
+        staleFor[id] = nil; missing[id] = nil
+        if map.removeValue(forKey: id) != nil { scheduleSave() }
+    }
 
     private func scheduleSave() {
         guard !dirty else { return }
