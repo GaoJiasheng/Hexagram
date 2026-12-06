@@ -263,6 +263,8 @@ final class CurlPageController: UIViewController {
     let ref: PageRef
     let inner: UIViewController
     private let backdrop: PageBackdropView
+    /// 这一页的底子(仿真翻页的背面用它的快照垫纸)
+    var backdropView: UIView { backdrop }
     init(ref: PageRef, inner: UIViewController, backdrop: PageBackdropView) {
         self.ref = ref; self.inner = inner; self.backdrop = backdrop
         super.init(nibName: nil, bundle: nil)

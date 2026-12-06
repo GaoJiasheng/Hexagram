@@ -109,10 +109,13 @@ struct FoldGeometry {
 final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegate {
     // MARK: 可调的几个数
 
-    /// 背面透出反字的程度(薄纸感):盖在镜像快照上的纸色不透明度 = 1 − 这个数。浅色、深色同一个数。
+    /// 背面透出反字的程度(薄纸感):盖在镜像快照上的那层纸的不透明度 = 1 − 这个数。
     static let showThrough: CGFloat = 0.1
     /// 深色下浅字透在暗纸上,同样的比例看着更显:再打这个折扣,两边看着一样淡
     static let darkShowThroughScale: CGFloat = 0.8
+    /// 背面的纸罩的薄纱:浅色是纸色的不透明度,深色是白的不透明度(见 backView)
+    static let lightVeil: CGFloat = 0.75
+    static let darkLift: CGFloat = 0.04
     /// 松手:手指速度超过这个(点 / 秒)就按甩的方向定翻还是回
     static let flingVelocity: CGFloat = 260
     /// 松手:慢慢拖的,往后翻翻过这么多(折起部分占整页翻程的比例,0.25 ≈ 手指过了页面正中)就翻过去,否则弹回
@@ -137,7 +140,7 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
     /// 手指翻页落定
     var onLanded: (PageRef) -> Void = { _ in }
     /// 这本书的纸色(背面盖的那一层)
-    var paper: UIColor = .systemBackground { didSet { flapPaper.backgroundColor = paper } }
+    var paper: UIColor = .systemBackground
 
     var currentRef: PageRef? { pages[cur]?.ref }
     var currentPage: UIViewController? { pages[cur]?.vc }
@@ -155,12 +158,18 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
     /// 背面那一片投在当前页平着部分上的淡影
     private let flapShadowHost = UIView()
     private let flapShadow = CAShapeLayer()
-    /// 背面:镜像的快照 + 纸色 + 折痕处一道暗边
+    /// 背面分两层。flapView:翻起那页的快照,关于折痕镜像(透出来的反字);
+    /// backView:盖在上面的纸,不镜像,按屏幕位置铺当前页的底子(纸色 + 主题色 + 题头插画)再罩一层薄纱,
+    /// 所以背面的纸和它四周的页面同一个色调——深色下插画把页面提亮了,只铺平纸色的背面会比四周暗,像个洞(2026-12-06 修)。
+    /// 折痕处一道暗边挂在 backView 上。
     private let flapView = UIView()
     private let flapMask = CAShapeLayer()
-    private let flapPaper = UIView()
-    private let backCrease = CAGradientLayer()
     private var flapSnapshot: UIView?
+    private let backView = UIView()
+    private let backMask = CAShapeLayer()
+    private let backVeil = UIView()
+    private let backCrease = CAGradientLayer()
+    private var backPaper: UIView?
 
     private let pan = UIPanGestureRecognizer()
 
@@ -220,14 +229,21 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         flapView.isHidden = true
         flapView.layer.anchorPoint = .zero
         flapView.layer.mask = flapMask
-        flapPaper.backgroundColor = paper
-        flapPaper.alpha = 1 - Self.showThrough
-        flapView.addSubview(flapPaper)
-        flapView.layer.addSublayer(backCrease)
+        view.addSubview(flapView)
+
+        backView.isUserInteractionEnabled = false
+        backView.isHidden = true
+        backView.frame = view.bounds
+        backView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        backView.layer.mask = backMask
+        backVeil.frame = backView.bounds
+        backVeil.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        backView.addSubview(backVeil)
+        backView.layer.addSublayer(backCrease)
         backCrease.anchorPoint = CGPoint(x: 0, y: 0.5)
         backCrease.startPoint = CGPoint(x: 0, y: 0.5)
         backCrease.endPoint = CGPoint(x: 1, y: 0.5)
-        view.addSubview(flapView)
+        view.addSubview(backView)
 
         pan.addTarget(self, action: #selector(panned(_:)))
         pan.maximumNumberOfTouches = 1
@@ -248,7 +264,6 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         flapView.layer.setAffineTransform(.identity)
         flapView.bounds = CGRect(origin: .zero, size: b.size)
         flapView.layer.position = .zero
-        flapPaper.frame = flapView.bounds
         flapSnapshot?.frame = flapView.bounds
         CATransaction.commit()
         for p in pages { p?.vc.view.frame = b }
@@ -319,6 +334,7 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         view.sendSubviewToBack(holders[under])
         view.bringSubviewToFront(flapShadowHost)
         view.bringSubviewToFront(flapView)
+        view.bringSubviewToFront(backView)
         holders[under].layer.mask = nil
         holders[top].layer.mask = topMask
         configureShadows(dark: dark)
@@ -334,8 +350,20 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
             flapView.insertSubview(snap, at: 0)
             flapSnapshot = snap
         }
-        flapPaper.backgroundColor = paper
-        flapPaper.alpha = 1 - Self.showThrough * (dark ? Self.darkShowThroughScale : 1)
+        // 背面的纸:取按下前屏幕上那一页(当前页)的底子——往后翻它就是翻起的这页,往前翻它是背面四周露着的那页;
+        // 背面要和四周的页面同一个色调。它早已画在屏幕上,快照不必等屏幕更新。拿不到就退回平纸色
+        backPaper?.removeFromSuperview()
+        backPaper = nil
+        let bd = ((pages[cur]?.vc as? CurlPageController)?.backdropView).flatMap { $0.snapshotView(afterScreenUpdates: false) }
+        let sheet = bd ?? UIView()
+        if bd == nil { sheet.backgroundColor = paper }
+        sheet.frame = backView.bounds
+        sheet.isUserInteractionEnabled = false
+        backView.insertSubview(sheet, at: 0)
+        backPaper = sheet
+        // 薄纱:浅色罩一层纸色(插画在背面淡下去,纸比四周略白);深色罩一点白(纸抬起来迎着光,略亮于四周,不比页面暗)
+        backVeil.backgroundColor = dark ? UIColor.white.withAlphaComponent(Self.darkLift) : paper.resolvedColor(with: traitCollection).withAlphaComponent(Self.lightVeil)
+        backView.alpha = 1 - Self.showThrough * (dark ? Self.darkShowThroughScale : 1)
     }
 
     private func configureShadows(dark: Bool) {
@@ -361,13 +389,16 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         flapMask.frame = CGRect(origin: .zero, size: size)
         if g.isFlat {
             topMask.path = CGPath(rect: CGRect(origin: .zero, size: size), transform: nil)
-            flapView.isHidden = true; castHost.isHidden = true; flapShadowHost.isHidden = true
+            flapView.isHidden = true; backView.isHidden = true; castHost.isHidden = true; flapShadowHost.isHidden = true
             return
         }
         topMask.path = FoldGeometry.path(g.flatPart)
         flapMask.path = FoldGeometry.path(g.liftedPart)
         flapView.layer.setAffineTransform(g.reflection)
+        backMask.frame = CGRect(origin: .zero, size: size)
+        backMask.path = FoldGeometry.path(g.backPart)
         flapView.isHidden = false
+        backView.isHidden = false
         castHost.isHidden = false
         flapShadowHost.isHidden = false
 
@@ -388,7 +419,7 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         let bw: CGFloat = min(20, max(5, g.length * 0.08))
         backCrease.bounds = CGRect(x: 0, y: 0, width: bw, height: span)
         backCrease.position = g.mid
-        backCrease.setAffineTransform(rot)
+        backCrease.setAffineTransform(CGAffineTransform(rotationAngle: g.angle + .pi))     // 背面在折痕平着的那一侧(−法向)
 
         flapShadow.shadowPath = FoldGeometry.path(g.backPart)
         flapShadow.shadowOpacity = Float(f.flapShadowAlpha * fade)
@@ -433,6 +464,9 @@ final class FoldPageViewController: UIViewController, UIGestureRecognizerDelegat
         holders[1].layer.mask = nil
         flapSnapshot?.removeFromSuperview()
         flapSnapshot = nil
+        backPaper?.removeFromSuperview()
+        backPaper = nil
+        backView.isHidden = true
         flapView.isHidden = true
         flapView.layer.setAffineTransform(.identity)
         castHost.isHidden = true
