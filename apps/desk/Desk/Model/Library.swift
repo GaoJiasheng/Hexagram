@@ -227,11 +227,16 @@ final class Library {
             let dl = RangeDownloader(url: Self.base.appendingPathComponent(b.file), file: part, expected: Int64(b.bytes), timeout: 60)
             try await dl.run { p in Task { @MainActor in if self.progress[b.id] != nil { self.progress[b.id] = p } } }
             try Task.checkCancellation()
-            let data = try Data(contentsOf: part)
-            _ = try JSONDecoder().decode(BookPack.self, from: data)   // 坏包不落盘
-            try data.write(to: dir.appendingPathComponent(b.file), options: .atomic)
-            try? FileManager.default.removeItem(at: part)
-            Self.pruneOldPacks(id: b.id, keep: b.file, in: dir)
+            // 核包、落盘、清旧包在后台线程做(走查 P-11:几 MB 到二十几 MB 的包,此前在主线程上整本解一遍)
+            let d = dir, file = b.file, id = b.id
+            try await Task.detached(priority: .userInitiated) {
+                let data = try Data(contentsOf: part)
+                _ = try JSONDecoder().decode(BookPack.self, from: data)   // 坏包不落盘
+                try data.write(to: d.appendingPathComponent(file), options: .atomic)
+                try? FileManager.default.removeItem(at: part)
+                Self.pruneOldPacks(id: id, keep: file, in: d)
+            }.value
+            try Task.checkCancellation()
             packGen += 1
         } catch is CancellationError {
             try? FileManager.default.removeItem(at: part)      // 取消:半截文件不留
@@ -337,9 +342,16 @@ final class Library {
         refreshingPacks.insert(b.id)
         defer { refreshingPacks.remove(b.id) }
         guard let (data, resp) = try? await Self.packSession.data(from: Self.base.appendingPathComponent(b.file)),
-              (resp as? HTTPURLResponse)?.statusCode == 200, (try? JSONDecoder().decode(BookPack.self, from: data)) != nil else { return }
-        guard (try? data.write(to: dir.appendingPathComponent(b.file), options: .atomic)) != nil else { return }
-        Self.pruneOldPacks(id: b.id, keep: b.file, in: dir)
+              (resp as? HTTPURLResponse)?.statusCode == 200 else { return }
+        // 核包、落盘、清旧包在后台线程做(走查 P-11)
+        let d = dir, file = b.file, id = b.id
+        let ok = await Task.detached(priority: .utility) { () -> Bool in
+            guard (try? JSONDecoder().decode(BookPack.self, from: data)) != nil,
+                  (try? data.write(to: d.appendingPathComponent(file), options: .atomic)) != nil else { return false }
+            Self.pruneOldPacks(id: id, keep: file, in: d)
+            return true
+        }.value
+        guard ok else { return }
         staleFor[b.id] = nil
         packs[b.id] = nil
         packGen += 1

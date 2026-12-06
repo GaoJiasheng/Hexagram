@@ -61,19 +61,24 @@ final class ImportCenter {
     }()
 
     /// 「用书桌打开」/ 文件选择给的文件:先拷一份到临时目录(原文件可能在别的 App 的沙盒里、只给了临时访问权)。
+    /// 拷贝在后台线程做(走查 P-11:书包可到 300 MB,此前在主线程上拷);拷的时候卡片先出「正在读书包…」,中途收起就丢掉拷好的那份。
     func open(_ url: URL) {
-        let scoped = url.startAccessingSecurityScopedResource()
-        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let to = inbox.appendingPathComponent("\(UUID().uuidString).deskbook")
-        do {
-            try FileManager.default.copyItem(at: url, to: to)
-        } catch {
-            show(.failed("文件读不了：\(error.localizedDescription)"))
-            return
+        show(.reading("正在读书包…"))
+        let r = round
+        Task {
+            let err: Error? = await Task.detached(priority: .userInitiated) { () -> Error? in
+                let scoped = url.startAccessingSecurityScopedResource()
+                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                do { try FileManager.default.copyItem(at: url, to: to) } catch { return error }
+                // 系统放进 Documents/Inbox 的那份用完就删
+                if url.path.contains("/Documents/Inbox/") { try? FileManager.default.removeItem(at: url) }
+                return nil
+            }.value
+            guard r == round else { try? FileManager.default.removeItem(at: to); return }     // 拷的时候收起了卡片
+            if let err { show(.failed("文件读不了：\(err.localizedDescription)")); return }
+            read(to, name: url.lastPathComponent)
         }
-        // 系统放进 Documents/Inbox 的那份用完就删
-        if url.path.contains("/Documents/Inbox/") { try? FileManager.default.removeItem(at: url) }
-        read(to, name: url.lastPathComponent)
     }
 
     /// 粘贴的链接:只认 https(调试版另认本机地址)。下到临时目录再走同一套。
