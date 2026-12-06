@@ -47,7 +47,9 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
     expect(res.site['dao/zhuangzi-zapian']).toBe('zhuangzi')
     expect(res.site['yijing/xugua']).toBe('yijing')
     expect(studyPages(res).map((p) => p.href)).toContain('/moulue/luozhijing/dufa')
-  })
+    // 周易十翼的段级读法标记(derived/yijing/shiyi.json)进了阅读页读法层
+    expect(res.read['yijing/xici-xia']?.length).toBeGreaterThan(0)
+  }, 30000)   // 全量 collectStudy 单跑约 1.3 秒;整套测试并发时常过 5 秒默认上限
 
   it('分片里每个落点都带链接与题名;有原文片段的,片段是 k 或该段开头', () => {
     const res = collectStudy()

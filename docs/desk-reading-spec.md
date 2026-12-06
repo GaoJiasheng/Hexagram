@@ -696,7 +696,8 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 - **章首前置条**:`scripts/build-base-assets.mjs` 用书桌同一个 `deriveNeeds`(这一章正文里出现了哪些本组概念的名字 / 两字以上的别称,按前置图由浅到深取至多六个)按站内章号算好,一本书一份 `base/<corpus>.<slug>.needs.<哈希>.json`(`{b, g, ch:{章:[概念 id…]}}`),`base/index.json` 书条目多 `nd`。章题下一行「这一章要用到 · 甲 · 乙」,点了开概念卡抽屉(`BaseDrawerHost`,卡里「前置 · 先懂这几张」照旧可点下去)。72 本有前置条,最大一份 23 KB(三命通会)。
 - **件**:`src/features/study/readLayer.js`(`useReadLayer` 取片 + `planPara` 一段怎么叠的纯函数 + `stanzaDiff`)、`ReadLayer.jsx`(节头 / 步名 / 段名 / 段旨 / 论点 / 叠章)、`readLayer.css`;`base/ChapterNeeds.jsx`;正文里的着色与插行走 `ClassicText` → `AnnotatedText` 的 `marks / inserts`(只切纯文本段;落在注释词上的 mark 给词加类,不拆词)。节旨展开、叠章、说话人都是按钮 / 链接,不挂 hover;节头放在段外(不进段的 content-visibility)。
 - **闸**:构建期回查(上);`scripts/build-study-assets.test.js`(坐标、回查不中即报、分片)、`scripts/build-base-assets.test.js`(前置条)、`src/features/study/readLayer.test.jsx`(论语说话人、孟子节与接上、庄子故事线、颜氏段中起节、韩非子 / 鬼谷子骨架、段旨开关、叠章、设置浮层四个开关、无包时输出不变);`check-links` 核 `index.r` 指的分片都在、说话人链接过路由。
-- **没做的**:周易卦页(另一套页面,经传分层本来就有);道德经的分行读、筛读、背诵、自测(书桌阅读器的件);论证骨架的「摊开」列举表;节在段中间起时细线从段首画起(书桌在 k 处断开,网站只插节头)。
+- **周易十翼**(2026-12-06 补):十翼包原先没有段级标记,现由 `scripts/desk/study/derive-yijing-shiyi.mjs` 出 `derived/yijing/shiyi.json`(人写的表在脚本里,`k` 脚本切、`--check` 核一致;书桌 build-study 与网站 build-study-assets 都并 derived,两边零改代码):节 22(系辞下按朱熹《本义》十二章在底本孔颖达九章内起节,《本义》第九章跨底本七、八两章;系辞上第八章七爻、系辞下第二章制器尚象三起、说卦第五章逐卦释文与第十一章八卦各一节、杂卦「两两相对 / 大过以下」)· 骨架 4 章 20 步(系辞上一、十一,系辞下一、六)· 段旨 54 · 说话人「子曰」30 处(系辞 24 + 乾文言 6,后者只在书桌卦页上显示)。序卦不分节。
+- **没做的**:周易卦页(另一套页面,经传分层本来就有;书桌卦页已有经传分层、爻辞 / 文言两种节与文言分节小标,这回只补了乾文言的「子曰」);道德经的分行读、筛读、背诵、自测(书桌阅读器的件);论证骨架的「摊开」列举表;节在段中间起时细线从段首画起(书桌在 k 处断开,网站只插节头)。
 
 ## 8 · 第二轮:D 寓言史事 / A 经传叠层 / F 诗词曲 / G 条文与表 / I 古文 / H 命理(2026-12-05,主会话设计)
 

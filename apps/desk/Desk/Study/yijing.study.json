@@ -89,22 +89,58 @@
    },
    "18": {
     "layer": "zhuan",
-    "label": "六爻第一遍 · 一问一答"
+    "label": "六爻第一遍 · 一问一答",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    },
    "19": {
-    "layer": "zhuan"
+    "layer": "zhuan",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    },
    "20": {
-    "layer": "zhuan"
+    "layer": "zhuan",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    },
    "21": {
-    "layer": "zhuan"
+    "layer": "zhuan",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    },
    "22": {
-    "layer": "zhuan"
+    "layer": "zhuan",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    },
    "23": {
-    "layer": "zhuan"
+    "layer": "zhuan",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    },
    "24": {
     "layer": "zhuan",
@@ -3932,57 +3968,189 @@
   },
   "66": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "gist": "设卦系辞以明吉凶；君子居则玩辞，动则玩占"
    }
   },
   "67": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "gist": "释彖、爻、吉凶、悔吝、无咎诸名，及位、卦、辞之别"
    }
   },
   "68": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "gist": "易与天地相准，故能知幽明、死生、鬼神之故"
    }
   },
   "69": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "gist": "一阴一阳之谓道；下及易、乾、坤、占、事、神诸义"
    }
   },
   "70": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "gist": "易道广大；乾专直、坤翕辟，广大配天地"
    }
   },
   "71": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "gist": "易为崇德广业之书：知崇效天，礼卑法地",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    }
   },
   "72": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "gist": "象与爻从何而来；拟之议之以成变化"
+   },
+   "1": {
+    "open": "jie:xs8-qiyao",
+    "gist": "引中孚九二说言行为枢机，引同人九五说同心",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     },
+     {
+      "k": "子曰",
+      "who": "kongzi",
+      "n": 2
+     }
+    ]
+   },
+   "2": {
+    "gist": "引大过初六：藉用白茅，慎之至",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "3": {
+    "gist": "引谦九三：劳而不伐，致恭以存其位",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "4": {
+    "gist": "引乾上九：贵而无位，动而有悔",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "5": {
+    "gist": "引节初九：君子慎密而不出",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "6": {
+    "close": "jie:xs8-qiyao",
+    "gist": "引解六三：负且乘，小人而乘君子之器",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    }
   },
   "73": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "gist": "天地之数五十有五；大衍之数五十，分挂揲归"
+   },
+   "1": {
+    "gist": "乾坤之策当期之日；十有八变而成卦",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    }
   },
   "74": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "gist": "易有圣人之道四：辞、变、象、占"
+   },
+   "1": {
+    "gist": "参伍错综，极数定象：天下之至变"
+   },
+   "2": {
+    "gist": "无思无为，感而遂通：天下之至神"
+   },
+   "3": {
+    "gist": "易所以极深研几：深通志，几成务，神而速"
+   },
+   "4": {
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    }
   },
   "75": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    }
   },
   "76": {
    "0": {
-    "card": "xici-shang"
+    "card": "xici-shang",
+    "gist": "引大有上九：天之所助者顺，人之所助者信",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "1": {
+    "gist": "书不尽言，言不尽意；圣人立象设卦以尽之",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     },
+     {
+      "k": "子曰",
+      "who": "kongzi",
+      "n": 2
+     }
+    ]
+   },
+   "2": {
+    "gist": "乾坤为易之缊；形而上谓之道，形而下谓之器"
    }
   },
   "77": {
@@ -3992,22 +4160,145 @@
   },
   "78": {
    "0": {
-    "card": "xici-xia"
+    "card": "xici-xia",
+    "open": "jie:xx2-baoxi",
+    "close": "jie:xx2-baoxi"
+   },
+   "1": {
+    "open": "jie:xx2-shennong",
+    "close": "jie:xx2-shennong"
+   },
+   "2": {
+    "open": "jie:xx2-huangdi",
+    "gist": "通变宜民；垂衣裳而天下治，取诸乾坤"
+   },
+   "3": {
+    "gist": "舟楫之利，取诸涣"
+   },
+   "4": {
+    "gist": "服牛乘马取诸随，重门击柝取诸豫"
+   },
+   "5": {
+    "gist": "杵臼之利，取诸小过"
+   },
+   "7": {
+    "gist": "易穴居以宫室，取诸大壮"
+   },
+   "8": {
+    "gist": "易薪葬以棺椁，取诸大过"
+   },
+   "9": {
+    "close": "jie:xx2-huangdi",
+    "gist": "易结绳以书契，取诸夬"
    }
   },
   "79": {
    "0": {
-    "card": "xici-xia"
+    "card": "xici-xia",
+    "open": "jie:xx-bz3",
+    "close": "jie:xx-bz3"
+   },
+   "1": {
+    "open": "jie:xx-bz4",
+    "close": "jie:xx-bz4"
    }
   },
   "80": {
    "0": {
-    "card": "xici-xia"
+    "card": "xici-xia",
+    "open": "jie:xx-bz5",
+    "gist": "引咸九四：同归殊途，屈信相感",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "1": {
+    "gist": "引困六三：非所困而困，名辱身危",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "2": {
+    "gist": "引解上六：藏器于身，待时而动",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "3": {
+    "gist": "引噬嗑初九、上九：小惩大诫，恶积不可揜",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "4": {
+    "gist": "引否九五：安不忘危，存不忘亡",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "5": {
+    "gist": "引鼎九四：德薄位尊，不胜其任",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "6": {
+    "gist": "引豫六二：知几，见几而作",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "7": {
+    "gist": "引复初九、损六三：不远而复，言致一",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
+   },
+   "8": {
+    "close": "jie:xx-bz5",
+    "gist": "引益上九：安身、易心、定交而后动",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    }
   },
   "81": {
    "0": {
-    "card": "xici-xia"
+    "card": "xici-xia",
+    "gist": "乾坤为易之门；称名小而取类大，以明失得之报",
+    "says": [
+     {
+      "k": "子曰",
+      "who": "kongzi"
+     }
+    ]
    }
   },
   "82": {
@@ -4017,62 +4308,102 @@
   },
   "83": {
    "0": {
-    "card": "xici-xia"
+    "card": "xici-xia",
+    "open": "jie:xx-bz8",
+    "close": "jie:xx-bz8"
+   },
+   "1": {
+    "open": "jie:xx-bz9",
+    "gist": "初难知、上易知；杂物撰德，非中爻不备"
    }
   },
   "84": {
    "0": {
-    "card": "xici-xia"
+    "card": "xici-xia",
+    "close": "jie:xx-bz9",
+    "gist": "二与四、三与五同功而异位，贵贱之等"
+   },
+   "1": {
+    "open": "jie:xx-bz10",
+    "close": "jie:xx-bz10"
+   },
+   "2": {
+    "open": "jie:xx-bz11",
+    "close": "jie:xx-bz11"
    }
   },
   "85": {
    "0": {
-    "card": "xici-xia"
+    "card": "xici-xia",
+    "gist": "乾易以知险，坤简以知阻；能说诸心、研诸虑"
+   },
+   "1": {
+    "gist": "爱恶、远近、情伪相感，吉凶悔吝由此而生"
+   },
+   "2": {
+    "gist": "六种人的言辞各有其样"
    }
   },
   "86": {
    "0": {
-    "card": "shuogua"
+    "card": "shuogua",
+    "gist": "圣人作易：生蓍、倚数、立卦、生爻，穷理尽性至命"
    }
   },
   "87": {
    "0": {
-    "card": "shuogua"
+    "card": "shuogua",
+    "gist": "天地人三道各有两端，故六画成卦、六位成章"
    }
   },
   "88": {
    "0": {
-    "card": "shuogua"
+    "card": "shuogua",
+    "gist": "八卦两两相错；数往者顺，知来者逆"
    }
   },
   "89": {
    "0": {
-    "card": "shuogua"
+    "card": "shuogua",
+    "gist": "八卦各司一功：动、散、润、烜、止、说、君、藏"
    }
   },
   "90": {
    "0": {
-    "card": "shuogua"
+    "card": "shuogua",
+    "gist": "帝出入八卦为一周：出、齐、见、役、说、战、劳、成"
+   },
+   "1": {
+    "open": "jie:sg5-zhujie"
+   },
+   "8": {
+    "close": "jie:sg5-zhujie"
    }
   },
   "91": {
    "0": {
     "card": "shuogua"
+   },
+   "7": {
+    "gist": "水火、雷风、山泽相成，然后能变化成万物"
    }
   },
   "92": {
    "0": {
-    "card": "shuogua"
+    "card": "shuogua",
+    "gist": "八卦之性：健、顺、动、入、陷、丽、止、说"
    }
   },
   "93": {
    "0": {
-    "card": "shuogua"
+    "card": "shuogua",
+    "gist": "八卦取象于禽畜"
    }
   },
   "94": {
    "0": {
-    "card": "shuogua"
+    "card": "shuogua",
+    "gist": "八卦取象于人身"
    }
   },
   "95": {
@@ -4082,7 +4413,51 @@
   },
   "96": {
    "0": {
-    "card": "shuogua"
+    "card": "shuogua",
+    "open": "jie:sg11-qian",
+    "close": "jie:sg11-qian"
+   },
+   "1": {
+    "open": "jie:sg11-kun"
+   },
+   "2": {
+    "close": "jie:sg11-kun"
+   },
+   "3": {
+    "open": "jie:sg11-zhen"
+   },
+   "6": {
+    "close": "jie:sg11-zhen"
+   },
+   "7": {
+    "open": "jie:sg11-xun"
+   },
+   "9": {
+    "close": "jie:sg11-xun"
+   },
+   "10": {
+    "open": "jie:sg11-kan"
+   },
+   "14": {
+    "close": "jie:sg11-kan"
+   },
+   "15": {
+    "open": "jie:sg11-li"
+   },
+   "17": {
+    "close": "jie:sg11-li"
+   },
+   "18": {
+    "open": "jie:sg11-gen"
+   },
+   "19": {
+    "close": "jie:sg11-gen"
+   },
+   "20": {
+    "open": "jie:sg11-dui"
+   },
+   "21": {
+    "close": "jie:sg11-dui"
    }
   },
   "97": {
@@ -4092,12 +4467,23 @@
   },
   "98": {
    "0": {
-    "card": "xugua"
+    "card": "xugua",
+    "gist": "从天地万物推到夫妇、君臣、礼义，下经由此起"
    }
   },
   "99": {
    "0": {
-    "card": "zagua"
+    "card": "zagua",
+    "open": "jie:zg-dui"
+   },
+   "26": {
+    "close": "jie:zg-dui"
+   },
+   "27": {
+    "open": "jie:zg-dag"
+   },
+   "30": {
+    "close": "jie:zg-dag"
    }
   }
  },
@@ -4251,6 +4637,94 @@
     "q": "乾刚坤柔",
     "from": "杂卦"
    }
+  },
+  "jie:xs8-qiyao": {
+   "name": "七爻申说",
+   "brief": "引七条爻辞，各以「子曰」申说，示人怎样「拟议以成其变化」。"
+  },
+  "jie:xx2-baoxi": {
+   "name": "包牺氏",
+   "brief": "仰观俯察而作八卦；结绳为网罟，取诸离。"
+  },
+  "jie:xx2-shennong": {
+   "name": "神农氏",
+   "brief": "耒耜之利取诸益，日中为市取诸噬嗑。"
+  },
+  "jie:xx2-huangdi": {
+   "name": "黄帝尧舜",
+   "brief": "通其变而宜民；垂衣裳取诸乾坤，以下舟楫、宫室、书契诸器各取一卦。"
+  },
+  "jie:xx-bz3": {
+   "name": "易者象也",
+   "brief": "《本义》以此为下传第三章：易即是象，彖言其材，爻效其动。"
+  },
+  "jie:xx-bz4": {
+   "name": "阳卦阴卦",
+   "brief": "《本义》第四章：阳卦多阴、阴卦多阳，以奇偶说君民之道。"
+  },
+  "jie:xx-bz5": {
+   "name": "十一爻申说",
+   "brief": "《本义》以此为下传第五章：引十一条爻辞，各以「子曰」申说。"
+  },
+  "jie:xx-bz8": {
+   "name": "唯变所适",
+   "brief": "《本义》第八章：易道屡迁、不可为典要，而出入有度。"
+  },
+  "jie:xx-bz9": {
+   "name": "原始要终",
+   "brief": "《本义》第九章：说六爻初上难易、中爻之用，及二四、三五同功异位。"
+  },
+  "jie:xx-bz10": {
+   "name": "三材之道",
+   "brief": "《本义》第十章：六画兼三材而两之，由此说爻、物、文之名。"
+  },
+  "jie:xx-bz11": {
+   "name": "其辞危",
+   "brief": "《本义》第十一章：推易兴于殷末周初，故其辞危、惧以终始。"
+  },
+  "jie:sg5-zhujie": {
+   "name": "逐卦释文",
+   "brief": "依震巽离坤兑乾坎艮之序，逐句解释上文，配以方位。"
+  },
+  "jie:sg11-qian": {
+   "name": "乾之象",
+   "brief": "乾为天，又为圜、君、父、玉、金、良马、木果等。"
+  },
+  "jie:sg11-kun": {
+   "name": "坤之象",
+   "brief": "坤为地，又为母、布、釜、大舆、众、柄等；于地为黑。"
+  },
+  "jie:sg11-zhen": {
+   "name": "震之象",
+   "brief": "震为雷，又为龙、长子、大涂、苍筤竹等；下及马与稼。"
+  },
+  "jie:sg11-xun": {
+   "name": "巽之象",
+   "brief": "巽为木、为风，又为长女、绳直、工、进退等；下及于人。"
+  },
+  "jie:sg11-kan": {
+   "name": "坎之象",
+   "brief": "坎为水，又为沟渎、隐伏、弓轮等；下及人、马、舆、木。"
+  },
+  "jie:sg11-li": {
+   "name": "离之象",
+   "brief": "离为火、为日，又为电、中女、甲胄、戈兵等；下及人与木。"
+  },
+  "jie:sg11-gen": {
+   "name": "艮之象",
+   "brief": "艮为山，又为径路、小石、门阙、阍寺等；于木为坚多节。"
+  },
+  "jie:sg11-dui": {
+   "name": "兑之象",
+   "brief": "兑为泽，又为少女、巫、口舌、毁折等；于地为刚卤。"
+  },
+  "jie:zg-dui": {
+   "name": "两两相对",
+   "brief": "二十八对五十六卦，两卦对举其义；多是一卦颠倒成另一卦，乾坤、小过中孚、离坎则六爻相反。"
+  },
+  "jie:zg-dag": {
+   "name": "大过以下",
+   "brief": "此下八卦不再两两成对。《本义》说或疑错简，而以韵读之又似非误，存疑。"
   }
  },
  "outline": {
@@ -8392,6 +8866,12 @@
    ]
   }
  },
+ "speakers": {
+  "kongzi": {
+   "name": "孔子",
+   "short": "子"
+  }
+ },
  "recite": [
   {
    "title": "大象六十四条",
@@ -9265,6 +9745,161 @@
    ]
   }
  ],
+ "skeleton": {
+  "65": {
+   "thesis": "从天地之象说到乾坤之德，归于「易简而天下之理得」",
+   "steps": [
+    {
+     "title": "天地定位",
+     "gist": "尊卑、动静、聚分、象形，吉凶变化由此而见",
+     "from": 0,
+     "to": 0
+    },
+    {
+     "title": "刚柔相荡",
+     "gist": "刚柔相摩，八卦相荡；雷霆风雨，日月寒暑",
+     "from": 0,
+     "to": 0,
+     "k": "是故刚柔相摩"
+    },
+    {
+     "title": "乾坤易简",
+     "gist": "乾以易知，坤以简能；有亲可久，有功可大",
+     "from": 0,
+     "to": 0,
+     "k": "乾道成男"
+    },
+    {
+     "title": "易简理得",
+     "gist": "易简而天下之理得，成位乎其中",
+     "from": 0,
+     "to": 0,
+     "k": "易简，而天下之理得矣"
+    }
+   ]
+  },
+  "75": {
+   "thesis": "易开物成务；由蓍卦爻之德，说到太极生两仪与圣人则象",
+   "steps": [
+    {
+     "title": "开物成务",
+     "gist": "易开物成务，冒天下之道",
+     "from": 0,
+     "to": 0
+    },
+    {
+     "title": "蓍卦爻之德",
+     "gist": "蓍圆而神，卦方以知，爻易以贡；圣人以此洗心",
+     "from": 0,
+     "to": 0,
+     "k": "是故蓍之德圆而神"
+    },
+    {
+     "title": "兴神物",
+     "gist": "明天之道，察民之故，兴神物以前民用",
+     "from": 0,
+     "to": 0,
+     "k": "是以明于天之道"
+    },
+    {
+     "title": "阖辟变通",
+     "gist": "一阖一辟谓之变，往来不穷谓之通",
+     "from": 0,
+     "to": 0,
+     "k": "是故阖户谓之坤"
+    },
+    {
+     "title": "太极两仪",
+     "gist": "太极生两仪，两仪生四象，四象生八卦",
+     "from": 0,
+     "to": 0,
+     "k": "是故易有太极"
+    },
+    {
+     "title": "莫大乎",
+     "gist": "天地、四时、日月、圣人、蓍龟，各为其大",
+     "from": 0,
+     "to": 0,
+     "k": "是故法象莫大乎天地"
+    },
+    {
+     "title": "圣人则之",
+     "gist": "神物、变化、垂象、图书，圣人则之效之",
+     "from": 0,
+     "to": 0,
+     "k": "是故天生神物"
+    }
+   ]
+  },
+  "77": {
+   "thesis": "八卦成列，象、爻、变、动俱在其中；归于守位以仁、聚人以财",
+   "steps": [
+    {
+     "title": "象爻变动",
+     "gist": "八卦成列而重之，象、爻、变、动在其中",
+     "from": 0,
+     "to": 0
+    },
+    {
+     "title": "吉凶贞胜",
+     "gist": "吉凶生乎动；刚柔立本，变通趣时",
+     "from": 0,
+     "to": 0,
+     "k": "吉凶悔吝者"
+    },
+    {
+     "title": "贞夫一",
+     "gist": "天地、日月之道贞观贞明，天下之动贞夫一",
+     "from": 0,
+     "to": 0,
+     "k": "天地之道"
+    },
+    {
+     "title": "乾坤易简",
+     "gist": "乾示人易，坤示人简；爻效此，象像此",
+     "from": 0,
+     "to": 0,
+     "k": "夫乾，确然示人易矣"
+    },
+    {
+     "title": "守位聚人",
+     "gist": "天地之大德曰生；以仁守位，以财聚人，以义禁非",
+     "from": 0,
+     "to": 0,
+     "k": "天地之大德曰生"
+    }
+   ]
+  },
+  "82": {
+   "thesis": "作易者有忧患，故三陈九卦，说处忧患修德之道",
+   "steps": [
+    {
+     "title": "作易有忧患",
+     "gist": "易兴于中古，作易者有忧患",
+     "from": 0,
+     "to": 0
+    },
+    {
+     "title": "一陈 · 九卦之德",
+     "gist": "履为德之基，谦为德之柄……巽为德之制",
+     "from": 1,
+     "to": 1
+    },
+    {
+     "title": "二陈 · 九卦之性",
+     "gist": "履和而至，谦尊而光……巽称而隐",
+     "from": 2,
+     "to": 2
+    },
+    {
+     "title": "三陈 · 九卦之用",
+     "gist": "履以和行，谦以制礼……巽以行权",
+     "from": 3,
+     "to": 3
+    }
+   ]
+  }
+ },
  "backrefs": [
   {
    "at": {
@@ -9596,19 +10231,22 @@
    "jixionghuilin",
    "yuanhenglizhen",
    "shiyi",
-   "zhenci"
+   "liyouyouwang"
   ],
   "3": [
    "yuanhenglizhen",
    "zhenci",
+   "liyouyouwang",
    "gangrou",
-   "chengcheng"
+   "chengcheng",
+   "wuyong"
   ],
   "4": [
    "yangzheng",
    "yuanhenglizhen",
-   "gangrou",
    "liyouyouwang",
+   "gangrou",
+   "wuyong",
    "dezhong"
   ],
   "5": [
@@ -9631,6 +10269,7 @@
    "jiuli",
    "zhenci",
    "dezhong",
+   "wuyong",
    "xiangying"
   ],
   "8": [
@@ -9666,6 +10305,7 @@
   "12": [
    "zhenci",
    "jiuli",
+   "liyouyouwang",
    "dangwei"
   ],
   "13": [
@@ -9679,11 +10319,13 @@
    "yuanhenglizhen",
    "shiyi",
    "jiuli",
+   "liyouyouwang",
    "xiangying"
   ],
   "15": [
    "tiandao",
    "jixionghuilin",
+   "liyouyouwang",
    "zhenci"
   ],
   "16": [
@@ -9712,9 +10354,9 @@
   "19": [
    "yuanhenglizhen",
    "tiandao",
+   "liyouyouwang",
    "jiuli",
    "zhenci",
-   "liyouyouwang",
    "dangwei"
   ],
   "20": [
@@ -9741,10 +10383,10 @@
   ],
   "23": [
    "tiandao",
+   "liyouyouwang",
    "jiuli",
    "zhenci",
-   "guanxiang",
-   "liyouyouwang"
+   "guanxiang"
   ],
   "24": [
    "jixionghuilin",
@@ -9773,7 +10415,8 @@
    "zhenci",
    "liyouyouwang",
    "zhengji",
-   "jiuli"
+   "jiuli",
+   "wuyong"
   ],
   "28": [
    "jiuli",
@@ -9784,7 +10427,8 @@
    "youfu",
    "jiuli",
    "gangrou",
-   "dezhong"
+   "dezhong",
+   "wuyong"
   ],
   "30": [
    "jixionghuilin",
@@ -9809,8 +10453,10 @@
   "33": [
    "shiyi",
    "yuanhenglizhen",
+   "liyouyouwang",
    "zhenci",
-   "dangwei"
+   "dangwei",
+   "wuyong"
   ],
   "34": [
    "jixionghuilin",
@@ -9824,6 +10470,7 @@
    "jixionghuilin",
    "zhenci",
    "jiuli",
+   "liyouyouwang",
    "dangwei",
    "dezhong"
   ],
@@ -9857,8 +10504,8 @@
    "youfu",
    "zhenci",
    "jiuli",
-   "gangrou",
-   "dezhong"
+   "liyouyouwang",
+   "gangrou"
   ],
   "41": [
    "jixionghuilin",
@@ -9887,6 +10534,7 @@
    "hanzhang",
    "shiyi",
    "jiuli",
+   "liyouyouwang",
    "zhenci",
    "dezhong"
   ],
@@ -9899,12 +10547,12 @@
    "zhenci"
   ],
   "46": [
+   "jixionghuilin",
    "yuanhenglizhen",
    "jiuli",
    "zhenci",
    "zhengji",
-   "dezhong",
-   "xiangying"
+   "dezhong"
   ],
   "47": [
    "jixionghuilin",
@@ -9932,9 +10580,9 @@
    "jixionghuilin",
    "yuanhenglizhen",
    "jiuli",
+   "liyouyouwang",
    "gangrou",
-   "dangwei",
-   "dezhong"
+   "dangwei"
   ],
   "51": [
    "jiuli",
@@ -10008,19 +10656,20 @@
    "dangwei"
   ],
   "62": [
+   "jixionghuilin",
    "shiyi",
    "yuanhenglizhen",
    "jiuli",
    "zhenci",
-   "dezhong",
-   "dangwei"
+   "dezhong"
   ],
   "63": [
    "daoqiong",
    "yuanhenglizhen",
    "jiuli",
    "gangrou",
-   "dezhong"
+   "dezhong",
+   "wuyong"
   ],
   "64": [
    "jixionghuilin",
@@ -10038,6 +10687,7 @@
    "jixionghuilin",
    "yao",
    "gangrou",
+   "liyouyouwang",
    "guanxiang"
   ],
   "67": [
@@ -10063,7 +10713,8 @@
   ],
   "76": [
    "biantong",
-   "jixionghuilin"
+   "jixionghuilin",
+   "liyouyouwang"
   ],
   "77": [
    "jixionghuilin",
@@ -10071,6 +10722,7 @@
    "gangrou"
   ],
   "78": [
+   "liyouyouwang",
    "guanxiang"
   ],
   "79": [
@@ -10078,6 +10730,7 @@
   ],
   "80": [
    "jixionghuilin",
+   "liyouyouwang",
    "jiuli",
    "zhenci"
   ],
@@ -10092,7 +10745,8 @@
   "84": [
    "jixionghuilin",
    "tiandao",
-   "jiuli"
+   "jiuli",
+   "liyouyouwang"
   ],
   "85": [
    "jixionghuilin",
