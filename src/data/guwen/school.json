@@ -1,7 +1,7 @@
 {
   "title": "这本选本是怎么编出来的",
   "subtitle": "从萧统的《文选》到二吴的《古文观止》，一千多年的选本，一层层替后人划定了「古文」的样子",
-  "centralIdea": "古文这一组只收一本书，而这本书既不是一家之言，也不属于哪个流派：它是一部选本，编者还在例言里坦白，所登之文「亦仍诸选之旧」——大抵沿用前人选本的旧目。所以这一篇不写「古文家」的师承，那样写是把一种文体误当成一个学派；这一篇讲的是选本的谱系：萧统《文选》把哪四种书挡在「文章」门外，韩愈、欧阳修怎样把「古文」从一个文献学名词变成一种写法、又借考场压倒了骈文，宋明选家怎样用圈点批语教人看文章、用「八大家」给古文排座次；二吴在这条线上做了什么——他们怎样注、怎样评，二百二十二篇在时代与作者之间怎样分配，又有哪些东西落在了选目之外。末了说在本站怎样读这二百二十二篇，以及它们与纵横、心学、儒道佛诸组的交叉。",
+  "centralIdea": "古文这一组以一部选本为主（另有本站按课本编的《课本古文补编》，不属这条谱系），而这本书既不是一家之言，也不属于哪个流派：它是一部选本，编者还在例言里坦白，所登之文「亦仍诸选之旧」——大抵沿用前人选本的旧目。所以这一篇不写「古文家」的师承，那样写是把一种文体误当成一个学派；这一篇讲的是选本的谱系：萧统《文选》把哪四种书挡在「文章」门外，韩愈、欧阳修怎样把「古文」从一个文献学名词变成一种写法、又借考场压倒了骈文，宋明选家怎样用圈点批语教人看文章、用「八大家」给古文排座次；二吴在这条线上做了什么——他们怎样注、怎样评，二百二十二篇在时代与作者之间怎样分配，又有哪些东西落在了选目之外。末了说在本站怎样读这二百二十二篇，以及它们与纵横、心学、儒道佛诸组的交叉。",
   "hero": {
     "badge": "家级导读 · 一家之来路",
     "headline": "亦仍诸选之旧",
@@ -10,7 +10,7 @@
   "blocks": [
     {
       "type": "lead",
-      "text": "翻开别的组，这一层讲的是一家人：谁开的山，谁接了谁，哪一支断了。翻开古文这一组，这条线是没有的。组里只有一部书，书里二百二十二篇，从《左传》一直到明末，目录上标出的出处有五十种之多。这些作者之间既无师承，也不属于同一个学派——写《左传》的人不知道后世有「古文」这个名目，王守仁也不会自认是韩愈的门徒。把他们串在一起的只有一件事：他们都被选进了同一部书。所以这一组要讲的来路，不是一家人的来路，而是一部选本的来路：它站在谁的肩膀上，照着谁的眼光，挑出了这二百二十二篇。这部书自身的编者、成书与流传，另见它的书级导读，这里只一句带过——它是康熙年间浙江山阴吴楚材、吴调侯叔侄的塾中讲本。"
+      "text": "翻开别的组，这一层讲的是一家人：谁开的山，谁接了谁，哪一支断了。翻开古文这一组，这条线是没有的。组里的主书只有一部，书里二百二十二篇，从《左传》一直到明末，目录上标出的出处有五十种之多。这些作者之间既无师承，也不属于同一个学派——写《左传》的人不知道后世有「古文」这个名目，王守仁也不会自认是韩愈的门徒。把他们串在一起的只有一件事：他们都被选进了同一部书。所以这一组要讲的来路，不是一家人的来路，而是一部选本的来路：它站在谁的肩膀上，照着谁的眼光，挑出了这二百二十二篇。这部书自身的编者、成书与流传，另见它的书级导读，这里只一句带过——它是康熙年间浙江山阴吴楚材、吴调侯叔侄的塾中讲本。"
     },
     {
       "type": "h2",
@@ -185,7 +185,7 @@
       "type": "figure",
       "ftype": "构成",
       "caption": "按时代数篇数。先秦最多，宋、唐次之；朱色那一格是六朝——韩愈那句判词，在二吴的选目里变成了一个数字。",
-      "svg": "<svg viewBox=\"0 0 640 296\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">二百二十二篇的时代分布</text>\n<line x1=\"50\" y1=\"230\" x2=\"600\" y2=\"230\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<rect x=\"70\" y=\"84\" width=\"60\" height=\"146\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"100\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">73篇</text>\n<text x=\"100\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">先秦</text>\n<text x=\"100\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷一至卷四</text>\n<rect x=\"160\" y=\"168\" width=\"60\" height=\"62\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"190\" y=\"160\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">31篇</text>\n<text x=\"190\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">汉</text>\n<text x=\"190\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷五卷六</text>\n<rect x=\"250\" y=\"218\" width=\"60\" height=\"12\" style=\"fill:var(--cinnabar);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"280\" y=\"210\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">6篇</text>\n<text x=\"280\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">六朝</text>\n<text x=\"280\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷七前六篇</text>\n<rect x=\"340\" y=\"144\" width=\"60\" height=\"86\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"370\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">43篇</text>\n<text x=\"370\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">唐</text>\n<text x=\"370\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷七至卷九</text>\n<rect x=\"430\" y=\"128\" width=\"60\" height=\"102\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"460\" y=\"120\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">51篇</text>\n<text x=\"460\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">宋</text>\n<text x=\"460\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷九至卷十一</text>\n<rect x=\"520\" y=\"194\" width=\"60\" height=\"36\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"550\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">18篇</text>\n<text x=\"550\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">明</text>\n<text x=\"550\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷十二</text>\n<text x=\"280\" y=\"64\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">韩愈《送孟东野序》：</text>\n<text x=\"280\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">「其下魏晋氏，鸣者不及于古」</text>\n<line x1=\"280\" y1=\"92\" x2=\"280\" y2=\"196\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n<text x=\"320\" y=\"288\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">六朝三百余年只有六篇，约二千三百字，不到全书正文的百分之二</text></svg>"
+      "svg": "<svg viewBox=\"0 0 640 296\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">二百二十二篇的时代分布</text>\n<line x1=\"50\" y1=\"230\" x2=\"600\" y2=\"230\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<rect x=\"70\" y=\"84\" width=\"60\" height=\"146\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"100\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">73篇</text>\n<text x=\"100\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">先秦</text>\n<text x=\"100\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷一至卷四</text>\n<rect x=\"160\" y=\"168\" width=\"60\" height=\"62\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"190\" y=\"160\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">31篇</text>\n<text x=\"190\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">汉</text>\n<text x=\"190\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷五卷六</text>\n<rect x=\"250\" y=\"218\" width=\"60\" height=\"12\" style=\"fill:var(--cinnabar);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"280\" y=\"210\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">6篇</text>\n<text x=\"280\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">六朝</text>\n<text x=\"280\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷七前六篇</text>\n<rect x=\"340\" y=\"144\" width=\"60\" height=\"86\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"370\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">43篇</text>\n<text x=\"370\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">唐</text>\n<text x=\"370\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷七至卷九</text>\n<rect x=\"430\" y=\"128\" width=\"60\" height=\"102\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"460\" y=\"120\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">51篇</text>\n<text x=\"460\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">宋</text>\n<text x=\"460\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷九至卷十一</text>\n<rect x=\"520\" y=\"194\" width=\"60\" height=\"36\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"550\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">18篇</text>\n<text x=\"550\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">明</text>\n<text x=\"550\" y=\"265\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">卷十二</text>\n<text x=\"280\" y=\"64\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">韩愈《送孟东野序》：</text>\n<text x=\"280\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">「其下魏晋氏，鸣者不及于古」</text>\n<line x1=\"280\" y1=\"92\" x2=\"280\" y2=\"196\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n<text x=\"320\" y=\"288\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">六朝三百余年只有六篇，约二千五百字，只占全书正文的百分之二上下</text></svg>"
     },
     {
       "type": "p",
@@ -204,7 +204,7 @@
     },
     {
       "type": "p",
-      "text": "「八代」一般解作东汉、魏、晋、宋、齐、梁、陈、隋。一句话把八百年的文章判为「衰」，把韩愈立为起衰的人。这句话后来成了古文史的定论，也成了此后一切古文选本的前提——《古文观止》卷八整卷十九篇都给了韩愈，可以看作这个前提的结果。这里要补一句：这是宋人对韩愈的推尊，也是古文家对骈文的判断，本站照录其说，不替哪一方裁定文章高下。"
+      "text": "「八代」一般解作东汉、魏、晋、宋、齐、梁、陈、隋。一句话把六百年的文章判为「衰」，把韩愈立为起衰的人。这句话后来成了古文史的定论，也成了此后一切古文选本的前提——《古文观止》卷八整卷十九篇都给了韩愈，可以看作这个前提的结果。这里要补一句：这是宋人对韩愈的推尊，也是古文家对骈文的判断，本站照录其说，不替哪一方裁定文章高下。"
     },
     {
       "type": "p",
@@ -528,7 +528,7 @@
     },
     {
       "type": "p",
-      "text": "选本的删改则更隐蔽。本书卷四的《战国策》十四篇，与本站纵横组所收的《战国策（选）》有十一篇同题，大多数只是个别字句不同，但有三篇长短悬殊：《范雎说秦王》本书约七百字，纵横组约一千六百字；《庄辛论幸臣》本书约四百六十字，纵横组约六百六十字；《颜斶说齐王》本书不到三百字，纵横组八百余字。拿《颜斶说齐王》对读，就能看出本书删去了什么。本书里，颜斶说完「死士之垄」一段，齐宣王立刻认错："
+      "text": "选本的删改则更隐蔽。本书卷四的《战国策》十四篇，与本站纵横组所收的《战国策（选）》有十一篇相重，大多数只是个别字句不同，但有三篇长短悬殊：《范雎说秦王》本书约七百字，纵横组约一千六百字；《庄辛论幸臣》本书约四百六十字，纵横组约六百六十字；《颜斶说齐王》本书不到三百字，纵横组八百余字。拿《颜斶说齐王》对读，就能看出本书删去了什么。本书里，颜斶说完「死士之垄」一段，齐宣王立刻认错："
     },
     {
       "type": "quote",
@@ -591,7 +591,7 @@
       "rows": [
         [
           "卷四《战国策》十四篇",
-          "纵横组《战国策（选）》，十一篇同题",
+          "纵横组《战国策（选）》，十一篇相重",
           "删节与异文：《范雎说秦王》《庄辛论幸臣》《颜斶说齐王》三篇，本书明显短得多"
         ],
         [
@@ -707,8 +707,8 @@
     {
       "type": "refs",
       "items": [
-        "本篇是古文一组的**家级导读**。古文不是流派，这一组只收一部选本，故本篇讲选本谱系、「古文」与骈文之分、二吴的评注与选目比例，不作「古文家」师承谱系；《古文观止》自身的编者、成书、书名与流传，见其**书级导读**。",
-        "引文均逐字取自本站底本：《古文观止》（维基文库本）、纵横组《战国策（选）》、儒组《大学》，可点回原篇核对。",
+        "本篇是古文一组的**家级导读**。古文不是流派，这一组以一部选本为主（另一部《课本古文补编》为本站所编），故本篇讲选本谱系、「古文」与骈文之分、二吴的评注与选目比例，不作「古文家」师承谱系；《古文观止》自身的编者、成书、书名与流传，见其**书级导读**。",
+        "引文均逐字取自本站底本：《古文观止》（维基文库本；课本所收诸篇正文依统编版课本）、纵横组《战国策（选）》、儒组《大学》，可点回原篇核对。",
         "《文选》序的四条排除与「事出于沉思，义归乎翰藻」，陆游《老学庵笔记》的「文选烂，秀才半」——两书均不在本站书目，只作转述并标出处。",
         "二吴自序与例言、夹注与总评，据维基文库《古文观止》序页及本站抓取时留存的原页转述；**本站底本已剔去全部评注**，故不作引文块。评注字数（约十一万二千字；卷一约为正文的两倍半，卷十二约为一半）是本站按该留存原页以汉字计的统计，不同刻本的评注详略或有出入。",
         "吕祖谦《古文关键》、真德秀《文章正宗》、谢枋得《文章轨范》、茅坤《唐宋八大家文钞》、金圣叹《天下才子必读书》、林云铭《古文析义》、姚鼐《古文辞类纂》、曾国藩《经史百家杂钞》，均据书目通行著录转述；体例细节以原书为准。",
