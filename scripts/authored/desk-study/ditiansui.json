@@ -1,0 +1,5456 @@
+{
+  "book": "ditiansui",
+  "v": 1,
+  "layers": {
+    "jing": {
+      "name": "原文",
+      "style": "flush-bold",
+      "note": "旧题京图撰的歌诀本文",
+      "toc": "歌诀本文"
+    },
+    "zhu": {
+      "name": "原注",
+      "style": "indent",
+      "note": "旧题刘基所注",
+      "toc": "旧注"
+    },
+    "ren": {
+      "name": "任氏曰",
+      "style": "flush",
+      "toc": "任铁樵的阐微与命例"
+    }
+  },
+  "marks": {
+    "1": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      }
+    },
+    "2": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      }
+    },
+    "3": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      }
+    },
+    "4": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      }
+    },
+    "5": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      }
+    },
+    "6": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      }
+    },
+    "7": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "jing"
+      },
+      "4": {
+        "layer": "zhu"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "jing"
+      },
+      "7": {
+        "layer": "zhu"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "jing"
+      },
+      "10": {
+        "layer": "zhu"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "jing"
+      },
+      "13": {
+        "layer": "zhu"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "jing"
+      },
+      "16": {
+        "layer": "zhu"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "jing"
+      },
+      "19": {
+        "layer": "zhu"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "jing"
+      },
+      "25": {
+        "layer": "zhu"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "jing"
+      },
+      "28": {
+        "layer": "zhu"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "jing"
+      },
+      "31": {
+        "layer": "zhu"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "jing"
+      },
+      "34": {
+        "layer": "zhu"
+      },
+      "35": {
+        "layer": "ren"
+      }
+    },
+    "8": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "jing"
+      },
+      "4": {
+        "layer": "zhu"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "jing"
+      },
+      "17": {
+        "layer": "zhu"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "jing"
+      },
+      "26": {
+        "layer": "zhu"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "jing"
+      },
+      "35": {
+        "layer": "zhu"
+      },
+      "36": {
+        "layer": "ren"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      }
+    },
+    "9": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "jing"
+      },
+      "8": {
+        "layer": "zhu"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "jing"
+      },
+      "19": {
+        "layer": "zhu"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "jing"
+      },
+      "30": {
+        "layer": "zhu"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "jing"
+      },
+      "37": {
+        "layer": "zhu"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "ren"
+      },
+      "43": {
+        "layer": "jing"
+      },
+      "44": {
+        "layer": "zhu"
+      },
+      "45": {
+        "layer": "ren"
+      },
+      "46": {
+        "layer": "ren"
+      },
+      "47": {
+        "layer": "ren"
+      },
+      "48": {
+        "layer": "ren"
+      },
+      "49": {
+        "layer": "ren"
+      },
+      "50": {
+        "layer": "jing"
+      },
+      "51": {
+        "layer": "zhu"
+      },
+      "52": {
+        "layer": "ren"
+      },
+      "53": {
+        "layer": "ren"
+      },
+      "54": {
+        "layer": "ren"
+      },
+      "55": {
+        "layer": "ren"
+      },
+      "56": {
+        "layer": "ren"
+      },
+      "57": {
+        "layer": "jing"
+      },
+      "58": {
+        "layer": "zhu"
+      },
+      "59": {
+        "layer": "ren"
+      },
+      "60": {
+        "layer": "ren"
+      },
+      "61": {
+        "layer": "ren"
+      },
+      "62": {
+        "layer": "ren"
+      },
+      "63": {
+        "layer": "ren"
+      },
+      "64": {
+        "layer": "jing"
+      },
+      "65": {
+        "layer": "zhu"
+      },
+      "66": {
+        "layer": "ren"
+      },
+      "67": {
+        "layer": "ren"
+      },
+      "68": {
+        "layer": "ren"
+      },
+      "69": {
+        "layer": "ren"
+      },
+      "70": {
+        "layer": "ren"
+      },
+      "71": {
+        "layer": "jing"
+      },
+      "72": {
+        "layer": "zhu"
+      },
+      "73": {
+        "layer": "ren"
+      },
+      "74": {
+        "layer": "ren"
+      },
+      "75": {
+        "layer": "ren"
+      },
+      "76": {
+        "layer": "ren"
+      },
+      "77": {
+        "layer": "ren"
+      },
+      "78": {
+        "layer": "ren"
+      },
+      "79": {
+        "layer": "ren"
+      },
+      "80": {
+        "layer": "ren"
+      },
+      "81": {
+        "layer": "ren"
+      },
+      "82": {
+        "layer": "ren"
+      },
+      "83": {
+        "layer": "jing"
+      },
+      "84": {
+        "layer": "zhu"
+      },
+      "85": {
+        "layer": "ren"
+      },
+      "86": {
+        "layer": "ren"
+      },
+      "87": {
+        "layer": "ren"
+      },
+      "88": {
+        "layer": "ren"
+      },
+      "89": {
+        "layer": "ren"
+      },
+      "90": {
+        "layer": "jing"
+      },
+      "91": {
+        "layer": "zhu"
+      },
+      "92": {
+        "layer": "ren"
+      },
+      "93": {
+        "layer": "ren"
+      },
+      "94": {
+        "layer": "ren"
+      },
+      "95": {
+        "layer": "ren"
+      },
+      "96": {
+        "layer": "ren"
+      },
+      "97": {
+        "layer": "ren"
+      },
+      "98": {
+        "layer": "ren"
+      }
+    },
+    "10": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "jing"
+      },
+      "16": {
+        "layer": "zhu"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "jing"
+      },
+      "25": {
+        "layer": "zhu"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "ren"
+      },
+      "37": {
+        "layer": "jing"
+      },
+      "38": {
+        "layer": "zhu"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "ren"
+      },
+      "43": {
+        "layer": "ren"
+      },
+      "44": {
+        "layer": "jing"
+      },
+      "45": {
+        "layer": "zhu"
+      },
+      "46": {
+        "layer": "ren"
+      },
+      "47": {
+        "layer": "ren"
+      },
+      "48": {
+        "layer": "ren"
+      },
+      "49": {
+        "layer": "ren"
+      },
+      "50": {
+        "layer": "ren"
+      },
+      "51": {
+        "layer": "ren"
+      },
+      "52": {
+        "layer": "ren"
+      },
+      "53": {
+        "layer": "ren"
+      },
+      "54": {
+        "layer": "ren"
+      },
+      "55": {
+        "layer": "ren"
+      },
+      "56": {
+        "layer": "ren"
+      },
+      "57": {
+        "layer": "ren"
+      },
+      "58": {
+        "layer": "ren"
+      },
+      "59": {
+        "layer": "ren"
+      },
+      "60": {
+        "layer": "ren"
+      },
+      "61": {
+        "layer": "ren"
+      }
+    },
+    "11": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "jing"
+      },
+      "8": {
+        "layer": "zhu"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "jing"
+      },
+      "15": {
+        "layer": "zhu"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "jing"
+      },
+      "22": {
+        "layer": "zhu"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "jing"
+      },
+      "29": {
+        "layer": "zhu"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "ren"
+      }
+    },
+    "12": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "jing"
+      },
+      "15": {
+        "layer": "zhu"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      }
+    },
+    "13": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "jing"
+      },
+      "8": {
+        "layer": "zhu"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      }
+    },
+    "14": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      }
+    },
+    "15": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      }
+    },
+    "16": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      }
+    },
+    "17": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "ren"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "ren"
+      },
+      "43": {
+        "layer": "ren"
+      }
+    },
+    "18": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      }
+    },
+    "19": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      }
+    },
+    "20": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      }
+    },
+    "21": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "ren"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "ren"
+      },
+      "43": {
+        "layer": "ren"
+      },
+      "44": {
+        "layer": "ren"
+      },
+      "45": {
+        "layer": "ren"
+      },
+      "46": {
+        "layer": "ren"
+      },
+      "47": {
+        "layer": "ren"
+      },
+      "48": {
+        "layer": "ren"
+      },
+      "49": {
+        "layer": "ren"
+      },
+      "50": {
+        "layer": "ren"
+      },
+      "51": {
+        "layer": "ren"
+      },
+      "52": {
+        "layer": "ren"
+      },
+      "53": {
+        "layer": "ren"
+      },
+      "54": {
+        "layer": "ren"
+      },
+      "55": {
+        "layer": "ren"
+      },
+      "56": {
+        "layer": "ren"
+      },
+      "57": {
+        "layer": "ren"
+      },
+      "58": {
+        "layer": "ren"
+      },
+      "59": {
+        "layer": "ren"
+      },
+      "60": {
+        "layer": "ren"
+      },
+      "61": {
+        "layer": "ren"
+      },
+      "62": {
+        "layer": "ren"
+      },
+      "63": {
+        "layer": "ren"
+      },
+      "64": {
+        "layer": "ren"
+      },
+      "65": {
+        "layer": "ren"
+      },
+      "66": {
+        "layer": "ren"
+      },
+      "67": {
+        "layer": "ren"
+      },
+      "68": {
+        "layer": "ren"
+      }
+    },
+    "22": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "ren"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "ren"
+      },
+      "43": {
+        "layer": "ren"
+      },
+      "44": {
+        "layer": "ren"
+      },
+      "45": {
+        "layer": "ren"
+      },
+      "46": {
+        "layer": "ren"
+      },
+      "47": {
+        "layer": "ren"
+      },
+      "48": {
+        "layer": "ren"
+      },
+      "49": {
+        "layer": "ren"
+      },
+      "50": {
+        "layer": "ren"
+      },
+      "51": {
+        "layer": "ren"
+      },
+      "52": {
+        "layer": "ren"
+      },
+      "53": {
+        "layer": "ren"
+      },
+      "54": {
+        "layer": "ren"
+      },
+      "55": {
+        "layer": "ren"
+      },
+      "56": {
+        "layer": "ren"
+      },
+      "57": {
+        "layer": "ren"
+      },
+      "58": {
+        "layer": "ren"
+      },
+      "59": {
+        "layer": "ren"
+      },
+      "60": {
+        "layer": "ren"
+      },
+      "61": {
+        "layer": "ren"
+      },
+      "62": {
+        "layer": "ren"
+      },
+      "63": {
+        "layer": "ren"
+      },
+      "64": {
+        "layer": "ren"
+      },
+      "65": {
+        "layer": "ren"
+      }
+    },
+    "23": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      }
+    },
+    "24": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      }
+    },
+    "25": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      }
+    },
+    "26": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      }
+    },
+    "27": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      }
+    },
+    "28": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      }
+    },
+    "29": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      }
+    },
+    "30": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      }
+    },
+    "31": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      }
+    },
+    "32": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      }
+    },
+    "33": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      }
+    },
+    "34": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      }
+    },
+    "35": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      }
+    },
+    "36": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      }
+    },
+    "37": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      }
+    },
+    "38": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      }
+    },
+    "39": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "jing"
+      },
+      "8": {
+        "layer": "zhu"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "jing"
+      },
+      "19": {
+        "layer": "zhu"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "jing"
+      },
+      "34": {
+        "layer": "zhu"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "ren"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "jing"
+      },
+      "43": {
+        "layer": "zhu"
+      },
+      "44": {
+        "layer": "ren"
+      },
+      "45": {
+        "layer": "ren"
+      },
+      "46": {
+        "layer": "ren"
+      },
+      "47": {
+        "layer": "ren"
+      },
+      "48": {
+        "layer": "ren"
+      },
+      "49": {
+        "layer": "jing"
+      },
+      "50": {
+        "layer": "zhu"
+      },
+      "51": {
+        "layer": "ren"
+      },
+      "52": {
+        "layer": "ren"
+      },
+      "53": {
+        "layer": "ren"
+      },
+      "54": {
+        "layer": "ren"
+      },
+      "55": {
+        "layer": "ren"
+      },
+      "56": {
+        "layer": "jing"
+      },
+      "57": {
+        "layer": "zhu"
+      },
+      "58": {
+        "layer": "ren"
+      },
+      "59": {
+        "layer": "ren"
+      },
+      "60": {
+        "layer": "ren"
+      },
+      "61": {
+        "layer": "ren"
+      },
+      "62": {
+        "layer": "ren"
+      },
+      "63": {
+        "layer": "ren"
+      },
+      "64": {
+        "layer": "ren"
+      },
+      "65": {
+        "layer": "ren"
+      },
+      "66": {
+        "layer": "ren"
+      },
+      "67": {
+        "layer": "ren"
+      },
+      "68": {
+        "layer": "ren"
+      },
+      "69": {
+        "layer": "ren"
+      },
+      "70": {
+        "layer": "ren"
+      },
+      "71": {
+        "layer": "ren"
+      },
+      "72": {
+        "layer": "ren"
+      },
+      "73": {
+        "layer": "jing"
+      },
+      "74": {
+        "layer": "zhu"
+      },
+      "75": {
+        "layer": "ren"
+      },
+      "76": {
+        "layer": "ren"
+      },
+      "77": {
+        "layer": "ren"
+      },
+      "78": {
+        "layer": "ren"
+      },
+      "79": {
+        "layer": "ren"
+      },
+      "80": {
+        "layer": "ren"
+      },
+      "81": {
+        "layer": "ren"
+      },
+      "82": {
+        "layer": "ren"
+      },
+      "83": {
+        "layer": "ren"
+      }
+    },
+    "40": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "ren"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "ren"
+      },
+      "43": {
+        "layer": "ren"
+      },
+      "44": {
+        "layer": "ren"
+      },
+      "45": {
+        "layer": "ren"
+      },
+      "46": {
+        "layer": "ren"
+      },
+      "47": {
+        "layer": "ren"
+      },
+      "48": {
+        "layer": "ren"
+      },
+      "49": {
+        "layer": "ren"
+      },
+      "50": {
+        "layer": "ren"
+      },
+      "51": {
+        "layer": "ren"
+      },
+      "52": {
+        "layer": "ren"
+      },
+      "53": {
+        "layer": "ren"
+      },
+      "54": {
+        "layer": "ren"
+      },
+      "55": {
+        "layer": "ren"
+      },
+      "56": {
+        "layer": "ren"
+      },
+      "57": {
+        "layer": "ren"
+      },
+      "58": {
+        "layer": "ren"
+      },
+      "59": {
+        "layer": "ren"
+      },
+      "60": {
+        "layer": "ren"
+      },
+      "61": {
+        "layer": "ren"
+      },
+      "62": {
+        "layer": "ren"
+      },
+      "63": {
+        "layer": "ren"
+      }
+    },
+    "41": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      }
+    },
+    "42": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      }
+    },
+    "43": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      }
+    },
+    "44": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      }
+    },
+    "45": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "jing"
+      },
+      "8": {
+        "layer": "zhu"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "jing"
+      },
+      "15": {
+        "layer": "zhu"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      }
+    },
+    "46": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      }
+    },
+    "47": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      }
+    },
+    "48": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      }
+    },
+    "49": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      }
+    },
+    "50": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      }
+    },
+    "51": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "jing"
+      },
+      "11": {
+        "layer": "zhu"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "jing"
+      },
+      "21": {
+        "layer": "zhu"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "jing"
+      },
+      "31": {
+        "layer": "zhu"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "ren"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "ren"
+      },
+      "43": {
+        "layer": "ren"
+      }
+    },
+    "52": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      }
+    },
+    "53": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      }
+    },
+    "54": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      }
+    },
+    "55": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      }
+    },
+    "56": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      }
+    },
+    "57": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      }
+    },
+    "58": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "jing"
+      },
+      "10": {
+        "layer": "zhu"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "jing"
+      },
+      "17": {
+        "layer": "zhu"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "jing"
+      },
+      "26": {
+        "layer": "zhu"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "jing"
+      },
+      "33": {
+        "layer": "zhu"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "ren"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "jing"
+      },
+      "40": {
+        "layer": "zhu"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "ren"
+      },
+      "43": {
+        "layer": "ren"
+      },
+      "44": {
+        "layer": "ren"
+      },
+      "45": {
+        "layer": "ren"
+      },
+      "46": {
+        "layer": "jing"
+      },
+      "47": {
+        "layer": "zhu"
+      },
+      "48": {
+        "layer": "ren"
+      },
+      "49": {
+        "layer": "ren"
+      },
+      "50": {
+        "layer": "ren"
+      },
+      "51": {
+        "layer": "ren"
+      },
+      "52": {
+        "layer": "ren"
+      },
+      "53": {
+        "layer": "jing"
+      },
+      "54": {
+        "layer": "zhu"
+      },
+      "55": {
+        "layer": "ren"
+      },
+      "56": {
+        "layer": "ren"
+      },
+      "57": {
+        "layer": "ren"
+      },
+      "58": {
+        "layer": "ren"
+      },
+      "59": {
+        "layer": "ren"
+      },
+      "60": {
+        "layer": "jing"
+      },
+      "61": {
+        "layer": "zhu"
+      },
+      "62": {
+        "layer": "ren"
+      },
+      "63": {
+        "layer": "ren"
+      },
+      "64": {
+        "layer": "ren"
+      },
+      "65": {
+        "layer": "ren"
+      },
+      "66": {
+        "layer": "ren"
+      },
+      "67": {
+        "layer": "ren"
+      },
+      "68": {
+        "layer": "ren"
+      },
+      "69": {
+        "layer": "jing"
+      },
+      "70": {
+        "layer": "zhu"
+      },
+      "71": {
+        "layer": "ren"
+      },
+      "72": {
+        "layer": "ren"
+      },
+      "73": {
+        "layer": "ren"
+      },
+      "74": {
+        "layer": "ren"
+      },
+      "75": {
+        "layer": "ren"
+      },
+      "76": {
+        "layer": "jing"
+      },
+      "77": {
+        "layer": "zhu"
+      },
+      "78": {
+        "layer": "ren"
+      },
+      "79": {
+        "layer": "ren"
+      },
+      "80": {
+        "layer": "ren"
+      },
+      "81": {
+        "layer": "ren"
+      },
+      "82": {
+        "layer": "ren"
+      },
+      "83": {
+        "layer": "ren"
+      },
+      "84": {
+        "layer": "ren"
+      },
+      "85": {
+        "layer": "jing"
+      },
+      "86": {
+        "layer": "zhu"
+      },
+      "87": {
+        "layer": "ren"
+      },
+      "88": {
+        "layer": "ren"
+      },
+      "89": {
+        "layer": "ren"
+      },
+      "90": {
+        "layer": "ren"
+      },
+      "91": {
+        "layer": "ren"
+      },
+      "92": {
+        "layer": "ren"
+      },
+      "93": {
+        "layer": "ren"
+      },
+      "94": {
+        "layer": "ren"
+      },
+      "95": {
+        "layer": "ren"
+      },
+      "96": {
+        "layer": "ren"
+      },
+      "97": {
+        "layer": "ren"
+      },
+      "98": {
+        "layer": "ren"
+      },
+      "99": {
+        "layer": "ren"
+      },
+      "100": {
+        "layer": "ren"
+      },
+      "101": {
+        "layer": "ren"
+      },
+      "102": {
+        "layer": "ren"
+      },
+      "103": {
+        "layer": "ren"
+      },
+      "104": {
+        "layer": "ren"
+      },
+      "105": {
+        "layer": "ren"
+      }
+    },
+    "59": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "jing"
+      },
+      "10": {
+        "layer": "zhu"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "jing"
+      },
+      "19": {
+        "layer": "zhu"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "jing"
+      },
+      "27": {
+        "layer": "zhu"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "jing"
+      },
+      "36": {
+        "layer": "zhu"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "jing"
+      },
+      "43": {
+        "layer": "zhu"
+      },
+      "44": {
+        "layer": "ren"
+      },
+      "45": {
+        "layer": "ren"
+      },
+      "46": {
+        "layer": "ren"
+      },
+      "47": {
+        "layer": "ren"
+      },
+      "48": {
+        "layer": "ren"
+      },
+      "49": {
+        "layer": "jing"
+      },
+      "50": {
+        "layer": "zhu"
+      },
+      "51": {
+        "layer": "ren"
+      },
+      "52": {
+        "layer": "ren"
+      },
+      "53": {
+        "layer": "ren"
+      },
+      "54": {
+        "layer": "ren"
+      },
+      "55": {
+        "layer": "ren"
+      },
+      "56": {
+        "layer": "ren"
+      },
+      "57": {
+        "layer": "ren"
+      },
+      "58": {
+        "layer": "ren"
+      },
+      "59": {
+        "layer": "ren"
+      },
+      "60": {
+        "layer": "ren"
+      },
+      "61": {
+        "layer": "ren"
+      },
+      "62": {
+        "layer": "ren"
+      },
+      "63": {
+        "layer": "ren"
+      },
+      "64": {
+        "layer": "ren"
+      },
+      "65": {
+        "layer": "ren"
+      },
+      "66": {
+        "layer": "ren"
+      },
+      "67": {
+        "layer": "ren"
+      },
+      "68": {
+        "layer": "ren"
+      },
+      "69": {
+        "layer": "ren"
+      },
+      "70": {
+        "layer": "ren"
+      },
+      "71": {
+        "layer": "ren"
+      },
+      "72": {
+        "layer": "ren"
+      },
+      "73": {
+        "layer": "ren"
+      }
+    },
+    "60": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "jing"
+      },
+      "12": {
+        "layer": "zhu"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "ren"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "ren"
+      },
+      "36": {
+        "layer": "ren"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "jing"
+      },
+      "39": {
+        "layer": "zhu"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "ren"
+      },
+      "43": {
+        "layer": "ren"
+      },
+      "44": {
+        "layer": "ren"
+      },
+      "45": {
+        "layer": "ren"
+      },
+      "46": {
+        "layer": "ren"
+      },
+      "47": {
+        "layer": "ren"
+      },
+      "48": {
+        "layer": "ren"
+      },
+      "49": {
+        "layer": "ren"
+      },
+      "50": {
+        "layer": "ren"
+      },
+      "51": {
+        "layer": "ren"
+      },
+      "52": {
+        "layer": "ren"
+      },
+      "53": {
+        "layer": "jing"
+      },
+      "54": {
+        "layer": "zhu"
+      },
+      "55": {
+        "layer": "ren"
+      },
+      "56": {
+        "layer": "ren"
+      },
+      "57": {
+        "layer": "ren"
+      },
+      "58": {
+        "layer": "ren"
+      },
+      "59": {
+        "layer": "ren"
+      },
+      "60": {
+        "layer": "ren"
+      },
+      "61": {
+        "layer": "ren"
+      },
+      "62": {
+        "layer": "ren"
+      },
+      "63": {
+        "layer": "ren"
+      },
+      "64": {
+        "layer": "ren"
+      },
+      "65": {
+        "layer": "ren"
+      },
+      "66": {
+        "layer": "ren"
+      },
+      "67": {
+        "layer": "ren"
+      }
+    },
+    "61": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "jing"
+      },
+      "12": {
+        "layer": "zhu"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "ren"
+      },
+      "17": {
+        "layer": "ren"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "jing"
+      },
+      "23": {
+        "layer": "zhu"
+      },
+      "24": {
+        "layer": "ren"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "ren"
+      },
+      "27": {
+        "layer": "ren"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "ren"
+      },
+      "30": {
+        "layer": "ren"
+      },
+      "31": {
+        "layer": "ren"
+      },
+      "32": {
+        "layer": "ren"
+      },
+      "33": {
+        "layer": "ren"
+      },
+      "34": {
+        "layer": "ren"
+      },
+      "35": {
+        "layer": "jing"
+      },
+      "36": {
+        "layer": "zhu"
+      },
+      "37": {
+        "layer": "ren"
+      },
+      "38": {
+        "layer": "ren"
+      },
+      "39": {
+        "layer": "ren"
+      },
+      "40": {
+        "layer": "ren"
+      },
+      "41": {
+        "layer": "ren"
+      },
+      "42": {
+        "layer": "ren"
+      },
+      "43": {
+        "layer": "ren"
+      },
+      "44": {
+        "layer": "ren"
+      },
+      "45": {
+        "layer": "ren"
+      },
+      "46": {
+        "layer": "ren"
+      },
+      "47": {
+        "layer": "ren"
+      },
+      "48": {
+        "layer": "ren"
+      },
+      "49": {
+        "layer": "ren"
+      }
+    },
+    "62": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      },
+      "3": {
+        "layer": "ren"
+      },
+      "4": {
+        "layer": "ren"
+      },
+      "5": {
+        "layer": "ren"
+      },
+      "6": {
+        "layer": "ren"
+      },
+      "7": {
+        "layer": "ren"
+      },
+      "8": {
+        "layer": "ren"
+      },
+      "9": {
+        "layer": "ren"
+      },
+      "10": {
+        "layer": "ren"
+      },
+      "11": {
+        "layer": "ren"
+      },
+      "12": {
+        "layer": "ren"
+      },
+      "13": {
+        "layer": "ren"
+      },
+      "14": {
+        "layer": "ren"
+      },
+      "15": {
+        "layer": "ren"
+      },
+      "16": {
+        "layer": "jing"
+      },
+      "17": {
+        "layer": "zhu"
+      },
+      "18": {
+        "layer": "ren"
+      },
+      "19": {
+        "layer": "ren"
+      },
+      "20": {
+        "layer": "ren"
+      },
+      "21": {
+        "layer": "ren"
+      },
+      "22": {
+        "layer": "ren"
+      },
+      "23": {
+        "layer": "jing"
+      },
+      "24": {
+        "layer": "zhu"
+      },
+      "25": {
+        "layer": "ren"
+      },
+      "26": {
+        "layer": "jing"
+      },
+      "27": {
+        "layer": "zhu"
+      },
+      "28": {
+        "layer": "ren"
+      },
+      "29": {
+        "layer": "jing"
+      },
+      "30": {
+        "layer": "zhu"
+      },
+      "31": {
+        "layer": "ren"
+      }
+    },
+    "63": {
+      "0": {
+        "layer": "jing"
+      },
+      "1": {
+        "layer": "zhu"
+      },
+      "2": {
+        "layer": "ren"
+      }
+    }
+  },
+  "cards": {
+    "how": {
+      "name": "这一部怎么读",
+      "kicker": "读法 · 六十三章",
+      "brief": "韵语纲领、原注、任氏疏解与命例混排。不必从第一章顺读，先读天干、干支总论，再读衰旺、中和。",
+      "body": [
+        "全书六十三章分两部：前三十四章是「通神论」，后二十九章是「六亲论」。后一部的章题从「一、夫妻」重新起数，所以章题上的序号与通排章号对不上。",
+        "头三章讲天道、地道、人道，把天干称天元、地支称地元、支中所藏称人元，是纲目，偏抽象。第七章「天干」十干各配一组四言，最好读；第九章「干支总论」驳旧说最起劲；第十七、十八章衰旺与中和是全书落脚处；再往下是清气、浊气、真神、假神。",
+        "读时随时分清是哪一层的话。只读韵语，一章往往只剩两句；加上原注是第二层；任氏的疏解与命例占了绝大部分。命例都是事后写成，结局已知再回头解八字，处处对得上；读它看的是清代世情与任氏的判断习惯。"
+      ],
+      "see": [
+        "chengshu",
+        "sanshu",
+        "l-jing",
+        "l-ren"
+      ]
+    },
+    "chengshu": {
+      "name": "三层三个署名",
+      "kicker": "成书 · 托名与真人",
+      "brief": "韵语旧题宋京图撰、明刘基注，两个署名今天一般都不被当真；疏解出自清代任铁樵，长期以抄本流传，民国才有印本。",
+      "body": [
+        "京图其人正史无传，历代书目里几乎不见；刘基身后被挂上一大批术数之书。韵语的成书年代一般推在明清之际，具体年份没有定论。托名是流传的手段，不是内容的判词。",
+        "任铁樵生于乾隆三十八年，在第二十一章「官杀」里排出自己的八字，自述「先严逝后，家业凋零，潜心学命，为糊口之计」；又记未学命时请人推算，一味虚褒，后竟一毫不验。他自叹「以末技见哂」。",
+        "抄本流传百年上下，文本里留下不少形讹与脱字，眼前的字未必都是任氏写下的那个字。民国时袁树珊校订刊行；徐乐吾另编《滴天髓征义》、作《滴天髓补注》，是旁边的另一支，不属于这部书本身。"
+      ],
+      "see": [
+        "how",
+        "l-jing",
+        "l-zhu",
+        "l-ren"
+      ]
+    },
+    "sanshu": {
+      "name": "与《子平真诠》《穷通宝鉴》",
+      "short": "三书",
+      "kicker": "关系 · 三个入手处",
+      "brief": "今人并称命学三书：《子平真诠》讲格局，《滴天髓》讲旺衰，《穷通宝鉴》讲调候。这套搭配大体是民国重编时定型的。",
+      "body": [
+        "三部书讲同一套干支，第一步落脚点不同，看同一副八字最先看见的东西也不同；它们互不否定，只是起手处不同。任氏生前并不知道有「三书」：全书里「调候」二字一次也没出现，《栏江网》《子平真诠》之名也一次未提。",
+        "与《子平真诠》在一条相当基础的问题上结论相反：《子平真诠》申说阳干顺行、阴干逆行，甲生于亥而乙死于亥；本书第九章原注只说其法不可执一，任氏才主张阴阳同生同死。这是一套学说内部的分歧，哪一方都无从拿证据分判，两说并陈。"
+      ],
+      "see": [
+        "how",
+        "l-ren"
+      ]
+    },
+    "l-jing": {
+      "name": "原文 · 韵语纲领",
+      "short": "原文",
+      "kicker": "层 · 第一层",
+      "brief": "《滴天髓》本身：一批简短的韵语，意象密集，几乎不作解释，在全书里只占很小一部分。",
+      "body": [
+        "全书第一句「欲识三元万法宗，先观帝载与神功。」十四个字交代开宗。第七章十干各配一组四言，甲木一组开头是「甲木参天，脱胎要火。春不容金，秋不容土。」十六个字没有一句解释，历代注家在上面写的字比原文多出几十倍。",
+        "只读这一层，一章往往只剩两句，那是明清之际那部原书的模样。韵语句式整齐，宜于背诵。"
+      ],
+      "see": [
+        "l-zhu",
+        "l-ren",
+        "how"
+      ]
+    },
+    "l-zhu": {
+      "name": "原注",
+      "kicker": "层 · 第二层",
+      "brief": "紧跟韵语的「原注」，旧题刘基所作，篇幅短，多顺着纲领举例申说，常留着余地。",
+      "body": [
+        "第九章「干支总论」最能看出来：纲领说阴阳顺逆这套道理有，但不可执一；原注跟着举例，说乙木死于亥，可亥中的壬水正是它的母亲，哪有死的道理——结论也只到不可死执而已。"
+      ],
+      "see": [
+        "l-jing",
+        "l-ren"
+      ]
+    },
+    "l-ren": {
+      "name": "任氏曰与命例",
+      "short": "任氏",
+      "kicker": "层 · 第三层",
+      "brief": "任铁樵的逐章疏解，连同五百一十三个命例，占全书绝大部分；常把原注留有余地的话说死。",
+      "body": [
+        "接着第九章原注，任氏把话说死：阴阳同生同死，顺逆那一套不成立。他驳神煞、纳音、奇格，驳十干比拟，驳女命以二德三奇、咸池驿马论人，驳小儿关煞，所依只有一条：四柱五行的强弱与流通，不能还原到这一条上的斥为「妄造」「谬谈」。",
+        "命例每个是一副四柱、一串大运、一段解说；有官员、同乡，更多只标「此造」。他拿来证说，也拿来驳说。这是体系内部的清理，不是走出体系；他对女命、小儿夭折的许多看法仍带着那个时代的成见。"
+      ],
+      "see": [
+        "l-zhu",
+        "sanshu",
+        "how"
+      ]
+    }
+  },
+  "outline": {
+    "kind": "tree",
+    "title": "全书怎么组成",
+    "note": "两部是原书所分，部内分组是今人的读法",
+    "nodes": [
+      {
+        "title": "通神论",
+        "note": "推法本身：从三元、干支到衰旺、中和、清浊真假",
+        "from": 1,
+        "to": 34,
+        "card": "how",
+        "children": [
+          {
+            "title": "三元总纲",
+            "note": "天道、地道、人道：天元、地元、人元",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "title": "知命与配合",
+            "note": "知命、理气、配合",
+            "from": 4,
+            "to": 6
+          },
+          {
+            "title": "干支",
+            "note": "十干各一组四言，地支，干支总论驳阴阳顺逆",
+            "from": 7,
+            "to": 9
+          },
+          {
+            "title": "形象方局八格",
+            "note": "形象、方局、八格；八格一章驳神煞奇格",
+            "from": 10,
+            "to": 12
+          },
+          {
+            "title": "骨架",
+            "note": "体用、精神、月令、生时、衰旺、中和、源流、通关",
+            "from": 13,
+            "to": 20
+          },
+          {
+            "title": "官杀伤官",
+            "note": "官杀一章里有任氏自排的八字",
+            "from": 21,
+            "to": 22
+          },
+          {
+            "title": "清浊真假",
+            "note": "清气、浊气、真神、假神",
+            "from": 23,
+            "to": 26
+          },
+          {
+            "title": "刚柔至坎离",
+            "note": "刚柔、顺逆、寒暖、燥湿、隐显、众寡、震兑、坎离",
+            "from": 27,
+            "to": 34
+          }
+        ]
+      },
+      {
+        "title": "六亲论",
+        "note": "同一套看法铺到六亲、性情、疾病诸题；章题重新起数",
+        "from": 35,
+        "to": 63,
+        "children": [
+          {
+            "title": "六亲",
+            "note": "夫妻、子女、父母、兄弟",
+            "from": 35,
+            "to": 38
+          },
+          {
+            "title": "何知女命小儿",
+            "note": "何知章、女命章、小儿；驳女命神煞与小儿关煞",
+            "from": 39,
+            "to": 41
+          },
+          {
+            "title": "才德至闲神",
+            "note": "才德、奋郁、恩怨、闲神",
+            "from": 42,
+            "to": 45
+          },
+          {
+            "title": "从化与诸局",
+            "note": "从象、化象、假从、假化，顺、反、战、合四局",
+            "from": 46,
+            "to": 53
+          },
+          {
+            "title": "四象",
+            "note": "君象、臣象、母象、子象",
+            "from": 54,
+            "to": 57
+          },
+          {
+            "title": "性情至岁运",
+            "note": "性情、疾病、出身、地位、岁运",
+            "from": 58,
+            "to": 62
+          },
+          {
+            "title": "贞元",
+            "note": "以乾卦元亨利贞作比，说贞下起元、终而复始",
+            "from": 63,
+            "to": 63
+          }
+        ]
+      }
+    ]
+  },
+  "recite": [
+    {
+      "title": "原文歌诀",
+      "note": "137 条",
+      "items": [
+        {
+          "ch": 1,
+          "seg": 0
+        },
+        {
+          "ch": 2,
+          "seg": 0
+        },
+        {
+          "ch": 3,
+          "seg": 0
+        },
+        {
+          "ch": 4,
+          "seg": 0
+        },
+        {
+          "ch": 5,
+          "seg": 0
+        },
+        {
+          "ch": 6,
+          "seg": 0
+        },
+        {
+          "ch": 7,
+          "seg": 0
+        },
+        {
+          "ch": 7,
+          "seg": 3
+        },
+        {
+          "ch": 7,
+          "seg": 6
+        },
+        {
+          "ch": 7,
+          "seg": 9
+        },
+        {
+          "ch": 7,
+          "seg": 12
+        },
+        {
+          "ch": 7,
+          "seg": 15
+        },
+        {
+          "ch": 7,
+          "seg": 18
+        },
+        {
+          "ch": 7,
+          "seg": 24
+        },
+        {
+          "ch": 7,
+          "seg": 27
+        },
+        {
+          "ch": 7,
+          "seg": 30
+        },
+        {
+          "ch": 7,
+          "seg": 33
+        },
+        {
+          "ch": 8,
+          "seg": 0
+        },
+        {
+          "ch": 8,
+          "seg": 3
+        },
+        {
+          "ch": 8,
+          "seg": 16
+        },
+        {
+          "ch": 8,
+          "seg": 25
+        },
+        {
+          "ch": 8,
+          "seg": 34
+        },
+        {
+          "ch": 9,
+          "seg": 0
+        },
+        {
+          "ch": 9,
+          "seg": 7
+        },
+        {
+          "ch": 9,
+          "seg": 18
+        },
+        {
+          "ch": 9,
+          "seg": 29
+        },
+        {
+          "ch": 9,
+          "seg": 36
+        },
+        {
+          "ch": 9,
+          "seg": 43
+        },
+        {
+          "ch": 9,
+          "seg": 50
+        },
+        {
+          "ch": 9,
+          "seg": 57
+        },
+        {
+          "ch": 9,
+          "seg": 64
+        },
+        {
+          "ch": 9,
+          "seg": 71
+        },
+        {
+          "ch": 9,
+          "seg": 83
+        },
+        {
+          "ch": 9,
+          "seg": 90
+        },
+        {
+          "ch": 10,
+          "seg": 0
+        },
+        {
+          "ch": 10,
+          "seg": 15
+        },
+        {
+          "ch": 10,
+          "seg": 24
+        },
+        {
+          "ch": 10,
+          "seg": 37
+        },
+        {
+          "ch": 10,
+          "seg": 44
+        },
+        {
+          "ch": 11,
+          "seg": 0
+        },
+        {
+          "ch": 11,
+          "seg": 7
+        },
+        {
+          "ch": 11,
+          "seg": 14
+        },
+        {
+          "ch": 11,
+          "seg": 21
+        },
+        {
+          "ch": 11,
+          "seg": 28
+        },
+        {
+          "ch": 12,
+          "seg": 0
+        },
+        {
+          "ch": 12,
+          "seg": 14
+        },
+        {
+          "ch": 13,
+          "seg": 0
+        },
+        {
+          "ch": 13,
+          "seg": 7
+        },
+        {
+          "ch": 14,
+          "seg": 0
+        },
+        {
+          "ch": 15,
+          "seg": 0
+        },
+        {
+          "ch": 16,
+          "seg": 0
+        },
+        {
+          "ch": 17,
+          "seg": 0
+        },
+        {
+          "ch": 18,
+          "seg": 0
+        },
+        {
+          "ch": 19,
+          "seg": 0
+        },
+        {
+          "ch": 20,
+          "seg": 0
+        },
+        {
+          "ch": 21,
+          "seg": 0
+        },
+        {
+          "ch": 22,
+          "seg": 0
+        },
+        {
+          "ch": 23,
+          "seg": 0
+        },
+        {
+          "ch": 24,
+          "seg": 0
+        },
+        {
+          "ch": 25,
+          "seg": 0
+        },
+        {
+          "ch": 26,
+          "seg": 0
+        },
+        {
+          "ch": 27,
+          "seg": 0
+        },
+        {
+          "ch": 28,
+          "seg": 0
+        },
+        {
+          "ch": 29,
+          "seg": 0
+        },
+        {
+          "ch": 30,
+          "seg": 0
+        },
+        {
+          "ch": 31,
+          "seg": 0
+        },
+        {
+          "ch": 32,
+          "seg": 0
+        },
+        {
+          "ch": 33,
+          "seg": 0
+        },
+        {
+          "ch": 34,
+          "seg": 0
+        },
+        {
+          "ch": 35,
+          "seg": 0
+        },
+        {
+          "ch": 36,
+          "seg": 0
+        },
+        {
+          "ch": 37,
+          "seg": 0
+        },
+        {
+          "ch": 38,
+          "seg": 0
+        },
+        {
+          "ch": 39,
+          "seg": 0
+        },
+        {
+          "ch": 39,
+          "seg": 7
+        },
+        {
+          "ch": 39,
+          "seg": 18
+        },
+        {
+          "ch": 39,
+          "seg": 33
+        },
+        {
+          "ch": 39,
+          "seg": 42
+        },
+        {
+          "ch": 39,
+          "seg": 49
+        },
+        {
+          "ch": 39,
+          "seg": 56
+        },
+        {
+          "ch": 39,
+          "seg": 73
+        },
+        {
+          "ch": 40,
+          "seg": 0
+        },
+        {
+          "ch": 41,
+          "seg": 0
+        },
+        {
+          "ch": 42,
+          "seg": 0
+        },
+        {
+          "ch": 43,
+          "seg": 0
+        },
+        {
+          "ch": 44,
+          "seg": 0
+        },
+        {
+          "ch": 45,
+          "seg": 0
+        },
+        {
+          "ch": 45,
+          "seg": 7
+        },
+        {
+          "ch": 45,
+          "seg": 14
+        },
+        {
+          "ch": 46,
+          "seg": 0
+        },
+        {
+          "ch": 47,
+          "seg": 0
+        },
+        {
+          "ch": 48,
+          "seg": 0
+        },
+        {
+          "ch": 49,
+          "seg": 0
+        },
+        {
+          "ch": 50,
+          "seg": 0
+        },
+        {
+          "ch": 51,
+          "seg": 0
+        },
+        {
+          "ch": 51,
+          "seg": 10
+        },
+        {
+          "ch": 51,
+          "seg": 20
+        },
+        {
+          "ch": 51,
+          "seg": 30
+        },
+        {
+          "ch": 52,
+          "seg": 0
+        },
+        {
+          "ch": 53,
+          "seg": 0
+        },
+        {
+          "ch": 54,
+          "seg": 0
+        },
+        {
+          "ch": 55,
+          "seg": 0
+        },
+        {
+          "ch": 56,
+          "seg": 0
+        },
+        {
+          "ch": 57,
+          "seg": 0
+        },
+        {
+          "ch": 58,
+          "seg": 0
+        },
+        {
+          "ch": 58,
+          "seg": 9
+        },
+        {
+          "ch": 58,
+          "seg": 16
+        },
+        {
+          "ch": 58,
+          "seg": 25
+        },
+        {
+          "ch": 58,
+          "seg": 32
+        },
+        {
+          "ch": 58,
+          "seg": 39
+        },
+        {
+          "ch": 58,
+          "seg": 46
+        },
+        {
+          "ch": 58,
+          "seg": 53
+        },
+        {
+          "ch": 58,
+          "seg": 60
+        },
+        {
+          "ch": 58,
+          "seg": 69
+        },
+        {
+          "ch": 58,
+          "seg": 76
+        },
+        {
+          "ch": 58,
+          "seg": 85
+        },
+        {
+          "ch": 59,
+          "seg": 0
+        },
+        {
+          "ch": 59,
+          "seg": 9
+        },
+        {
+          "ch": 59,
+          "seg": 18
+        },
+        {
+          "ch": 59,
+          "seg": 26
+        },
+        {
+          "ch": 59,
+          "seg": 35
+        },
+        {
+          "ch": 59,
+          "seg": 42
+        },
+        {
+          "ch": 59,
+          "seg": 49
+        },
+        {
+          "ch": 60,
+          "seg": 0
+        },
+        {
+          "ch": 60,
+          "seg": 11
+        },
+        {
+          "ch": 60,
+          "seg": 38
+        },
+        {
+          "ch": 60,
+          "seg": 53
+        },
+        {
+          "ch": 61,
+          "seg": 0
+        },
+        {
+          "ch": 61,
+          "seg": 11
+        },
+        {
+          "ch": 61,
+          "seg": 22
+        },
+        {
+          "ch": 61,
+          "seg": 35
+        },
+        {
+          "ch": 62,
+          "seg": 0
+        },
+        {
+          "ch": 62,
+          "seg": 16
+        },
+        {
+          "ch": 62,
+          "seg": 23
+        },
+        {
+          "ch": 62,
+          "seg": 26
+        },
+        {
+          "ch": 62,
+          "seg": 29
+        },
+        {
+          "ch": 63,
+          "seg": 0
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "kind": "next-line",
+      "title": "接下句 · 原文歌诀",
+      "recite": "原文歌诀"
+    }
+  ],
+  "paths": [
+    {
+      "key": "jing-only",
+      "title": "只读原文",
+      "note": "先把歌诀通读一遍",
+      "layer": "jing"
+    },
+    {
+      "key": "first-read",
+      "title": "先读四章",
+      "note": "天干最好读，干支总论见性格，衰旺中和是骨架",
+      "items": [
+        {
+          "ch": 7
+        },
+        {
+          "ch": 9
+        },
+        {
+          "ch": 17
+        },
+        {
+          "ch": 18
+        }
+      ]
+    },
+    {
+      "key": "qing-zhuo",
+      "title": "再进一层",
+      "note": "清气、浊气、真神、假神四章",
+      "items": [
+        {
+          "ch": 23
+        },
+        {
+          "ch": 24
+        },
+        {
+          "ch": 25
+        },
+        {
+          "ch": 26
+        }
+      ]
+    },
+    {
+      "key": "bo-jiushuo",
+      "title": "驳旧说的几章",
+      "note": "阴阳生死、墓库、神煞奇格、十干比拟、女命、小儿关煞",
+      "items": [
+        {
+          "ch": 3
+        },
+        {
+          "ch": 4
+        },
+        {
+          "ch": 7
+        },
+        {
+          "ch": 9
+        },
+        {
+          "ch": 12
+        },
+        {
+          "ch": 40
+        },
+        {
+          "ch": 41
+        }
+      ]
+    }
+  ]
+}
