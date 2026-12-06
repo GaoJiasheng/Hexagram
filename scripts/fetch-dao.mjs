@@ -31,6 +31,8 @@ const YINFU_PAGES = [96, 97, 98, 99].map((n) => `Page:CADAL01045943 正統道藏
 
 // 六部配置(v6 §1.2)。chapterHeaderRe:仅匹配的 == 标题 == 开新章(其余标题行忽略);
 // dropPreface:丢弃首个章题之前的无题内容;mergeChapters:全页合为一章。
+// errata:[[底本讹字串, 据旁证校改后的串]…] —— 底本本身的明显讹字,**须有站外见证本坐实**才可加,
+// 在 t2s 之后逐段替换(不手改生成物);每条都在该书配置处注明依据。
 const BOOKS = [
   {
     slug: 'daodejing',
@@ -128,12 +130,17 @@ const BOOKS = [
   { slug: 'zuowanglun', title: '坐忘论', pages: ['坐忘論'], exactChapters: 8, chapterTitles: ['小序'] },
   // 天隐子:同为司马承祯撰,8 节。页首 ==序== 是 {{:天隱子序}} 转写壳,fetch-dao 不解转写、
   // clean 后为空章而被滤掉;chapterHeaderRe 只认八节,序不入(已在 authorNote 说明)。
+  // errata:《易简》末句底本作「学砼反为砼所病者有矣」——「砼」是现代造字(混凝土),唐代无此字,
+  // 显系录文讹字。两个站外见证本坐实原字为「气」:北宋曾慥《道枢》卷二述此书作「故学气者,
+  // 反为气所病者有矣；学仙者,反为仙所迷」；四库本《说郛》卷七五上录此书作「学无反为无所病者有矣」
+  // (「无」当是「炁」脱火之讹,同指气)。本书上文亦自言「风寒暑湿饥饱劳逸八者,气之邪也」,句意相贯。
   {
     slug: 'tianyinzi',
     title: '天隐子',
     pages: ['天隱子'],
     chapterHeaderRe: /^(神仙|易简|渐门|斋戒|安处|存想|坐忘|神解)$/,
     exactChapters: 8,
+    errata: [['学砼反为砼所病', '学气反为气所病']],
   },
   // 洞玄灵宝定观经:短经,单页无小节,全篇一章(末附七言颂)。
   { slug: 'dingguanjing', title: '洞玄灵宝定观经', pages: ['洞玄靈寶定觀經'], mergeChapters: true, exactChapters: 1 },
@@ -173,8 +180,9 @@ function parsePage(wikitext, warnings, pageName, opts = {}) {
     }
     const text = clean(raw.replace(/^[*#:;]+/, ''))
     if (isJunk(text)) continue
-    const simp = t2s(text)
+    let simp = t2s(text)
     if (opts.junkRe?.test(simp)) continue
+    for (const [from, to] of opts.errata ?? []) simp = simp.split(from).join(to)
     if (!current) {
       current = { no: 1, title: null, paragraphs: [] }
       chapters.push(current)

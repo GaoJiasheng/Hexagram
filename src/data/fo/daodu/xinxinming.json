@@ -1,7 +1,7 @@
 {
   "title": "《信心铭》的前世今生",
   "subtitle": "五百八十四个字，一位几乎没有传记的祖师，和一句被举了一千年的话头",
-  "centralIdea": "《信心铭》四言一百四十六句、五百八十四字，旧题禅宗三祖僧璨作。可僧璨恰是六代祖师里史料最薄的一位：早期僧传几乎没有他的正式传记，今天所知的生平多出自唐以后的灯录；而此铭是否出于他手，历来存疑——有主张出于后世禅门拟托者，同卷灯录里还并列着另外两篇同体裁而归属同样可疑的四言铭。它是禅门最早的韵文纲领之一，开篇「至道无难，唯嫌拣择」被赵州举了一辈子，宋代成了公案集第二则的题目；后世又常与《证道歌》《参同契》《宝镜三昧》合刻诵习，有「禅门四偈」之称（此组合属后世编辑），日本禅宗尤重，近代经铃木大拙译介而广为西方所知。这篇讲的是它的来路与去路。",
+  "centralIdea": "《信心铭》四言一百四十六句、五百八十四字，旧题禅宗三祖僧璨作。可僧璨恰是六代祖师里史料最薄的一位：早期僧传几乎没有他的正式传记，今天所知的生平多出自唐以后的灯录；而此铭是否出于他手，历来存疑——有主张出于后世禅门拟托者，同卷灯录里还并列着另外两篇同体裁而归属同样可疑的四言铭。它是禅门最早的韵文纲领之一，开篇「至道无难，唯嫌拣择」被赵州举了一辈子，宋代成了公案集第二则的题目；后世又常与《证道歌》《参同契》《宝镜三昧》合刻诵习（此组合属后世编辑），日本禅宗尤重，近代经铃木大拙译介而广为西方所知。这篇讲的是它的来路与去路。",
   "hero": {
     "badge": "书级导读 · 前世今生",
     "headline": "至道无难，唯嫌拣择",
@@ -173,11 +173,11 @@
     },
     {
       "type": "h2",
-      "text": "四偈之一"
+      "text": "与另三篇合刻"
     },
     {
       "type": "p",
-      "text": "明清以后，这篇铭常与另三篇合刻诵习，有「禅门四偈」之称。"
+      "text": "明清以后，这篇铭常与另三篇合刻诵习。"
     },
     {
       "type": "p",
@@ -185,7 +185,7 @@
     },
     {
       "type": "table",
-      "caption": "禅门四偈。这个合称多见于明清以来的合刊与日诵本，不是唐代原有的组合。第三篇尤须注意：它与站内道藏的《周易参同契》同名而完全不是一部书。",
+      "caption": "常与它合刻的四篇。这样的合刊与日诵本多见于明清以来，不是唐代原有的组合。第三篇尤须注意：它与站内道藏的《周易参同契》同名而完全不是一部书。",
       "head": [
         "篇名",
         "旧题作者",
@@ -221,7 +221,7 @@
     },
     {
       "type": "p",
-      "text": "第三篇必须特别说一句，因为极易混。禅门四偈里的《参同契》，是唐代石头希迁所作的一篇五言韵语，讲的是理事回互；而站内道藏所收的《周易参同契》，是东汉魏伯阳所托的丹经，讲的是炉火与易象。两者同名，内容与源流全不相干。历史上「参同契」三字被两家分别用过，是巧合，不是承袭——读到「参同契」三字时，先看它属哪一家。"
+      "text": "第三篇必须特别说一句，因为极易混。这四篇里的《参同契》，是唐代石头希迁所作的一篇五言韵语，讲的是理事回互；而站内道藏所收的《周易参同契》，是东汉魏伯阳所托的丹经，讲的是炉火与易象。两者同名，内容与源流全不相干。历史上「参同契」三字被两家分别用过，是巧合，不是承袭——读到「参同契」三字时，先看它属哪一家。"
     },
     {
       "type": "p",
@@ -247,7 +247,7 @@
       "type": "figure",
       "ftype": "时间线",
       "caption": "从一篇铭，到一句话头，到一则公案，再到西方人最早读到的禅宗文字之一。这条路上没有任何出土文物，全靠人一代代举扬。",
-      "svg": "<svg viewBox=\"0 0 640 268\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">八个字的旅程</text>\n<line x1=\"46\" y1=\"104\" x2=\"600\" y2=\"104\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<circle cx=\"96\" cy=\"104\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"96\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"11.5\">隋唐之际</text>\n<text x=\"96\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">铭文出现</text>\n<text x=\"96\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">旧题三祖所作</text>\n<circle cx=\"238\" cy=\"104\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"238\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">唐</text>\n<text x=\"238\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">赵州举扬</text>\n<text x=\"238\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">「至道无难」成话头</text>\n<circle cx=\"378\" cy=\"104\" r=\"6\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"378\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"11.5\">宋</text>\n<text x=\"378\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">入公案集</text>\n<text x=\"378\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">《碧岩录》第二则</text>\n<text x=\"378\" y=\"168\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">灯录著录此铭</text>\n<circle cx=\"500\" cy=\"104\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"500\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">明清 · 日本</text>\n<text x=\"500\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">合为四偈</text>\n<text x=\"500\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">丛林日诵 · 曹洞尤重</text>\n<circle cx=\"592\" cy=\"104\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"592\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">近代</text>\n<text x=\"592\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">西传</text>\n<text x=\"592\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">英译流布</text>\n<text x=\"320\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">一篇五百八十四字的铭，先成了一句话头，再成了一则公案，</text>\n<text x=\"320\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">最后成了西方人接触禅宗时最早读到的文字之一</text>\n<text x=\"320\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">年代各家所记略有出入，此处只标世代</text></svg>"
+      "svg": "<svg viewBox=\"0 0 640 268\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">八个字的旅程</text>\n<line x1=\"46\" y1=\"104\" x2=\"600\" y2=\"104\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<circle cx=\"96\" cy=\"104\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"96\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"11.5\">隋唐之际</text>\n<text x=\"96\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">铭文出现</text>\n<text x=\"96\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">旧题三祖所作</text>\n<circle cx=\"238\" cy=\"104\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"238\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">唐</text>\n<text x=\"238\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">赵州举扬</text>\n<text x=\"238\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">「至道无难」成话头</text>\n<circle cx=\"378\" cy=\"104\" r=\"6\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"378\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"11.5\">宋</text>\n<text x=\"378\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">入公案集</text>\n<text x=\"378\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">《碧岩录》第二则</text>\n<text x=\"378\" y=\"168\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">灯录著录此铭</text>\n<circle cx=\"500\" cy=\"104\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"500\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">明清 · 日本</text>\n<text x=\"500\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">四篇合刻</text>\n<text x=\"500\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">丛林日诵 · 曹洞尤重</text>\n<circle cx=\"592\" cy=\"104\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"592\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">近代</text>\n<text x=\"592\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">西传</text>\n<text x=\"592\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">英译流布</text>\n<text x=\"320\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">一篇五百八十四字的铭，先成了一句话头，再成了一则公案，</text>\n<text x=\"320\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">最后成了西方人接触禅宗时最早读到的文字之一</text>\n<text x=\"320\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">年代各家所记略有出入，此处只标世代</text></svg>"
     },
     {
       "type": "p",
@@ -347,7 +347,7 @@
         "本铭的作者归属**历来存疑、至今没有定论**：一说确为僧璨所作，一说出于后世禅门拟托。文中并陈两说，不作裁断，站内书目标作「僧璨（传）」。",
         "同卷灯录并收题为牛头法融的《心铭》与题为傅大士的《心王铭》，其归属亦有疑问，文中据此说明唐代禅门有过一批同类四言铭。",
         "赵州举扬「至道无难」及宋代公案集以「赵州至道无难」为第二则，依禅宗语录与公案文献所载。",
-        "「禅门四偈」为**明清以来合刊与丛林日诵所成的组合**，非唐代原有；其中石头希迁的《参同契》与站内道藏所收东汉魏伯阳所托的《周易参同契》**同名而非一书**，文中已特别分辨。",
+        "这四篇合为一册，是**明清以来合刊与丛林日诵所成的组合**，非唐代原有；其中石头希迁的《参同契》与站内道藏所收东汉魏伯阳所托的《周易参同契》**同名而非一书**，文中已特别分辨。",
         "近代经铃木大拙译介而流布西方，属禅宗近代传播史通说；西译数量各家统计不一，文中不给确数。",
         "本站作佛教文献与思想史的研读，不作宣化，不下果报、往生一类断语，不劝人皈信；托名与真伪存疑一律如实标出。"
       ]
