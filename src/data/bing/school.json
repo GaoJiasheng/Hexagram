@@ -1,11 +1,11 @@
 {
   "title": "《武经七书》是怎么被编成一套的",
-  "subtitle": "七部书隔着一千二百年各写各的，谁也不认识谁——直到北宋的一道诏书，把它们装进同一个书箱",
-  "centralIdea": "站内兵家书架上并排七部：孙子、吴子、司马法、尉缭子、三略、六韬、李卫公问对。它们看上去像一个学派的家当，其实不是。孙武动笔时百家还没开始争鸣，《问对》要到唐宋之际才出现，中间横着一千二百年；七部之间没有师承、没有论战，连对战争的基本态度都彼此冲突。它们成为「一套」，不是思想史长出来的，是北宋元丰年间一道政令定下来的——校定为武学官书、武举的读本，合称《武经七书》。这篇讲的就是「编成一套」这件事：各自从哪来、为什么先秦诸子的点名单里一个兵家都没有、宋朝为什么在最重文轻武的时候反倒办起了武学、这一套内部有多少互相打架的地方，以及为什么最后走出书箱的只有一本。各书自己的身世另有书级导读，此处一律一句带过。",
+  "subtitle": "七部书隔着一千多年各写各的，谁也不认识谁——直到北宋的一道诏书，把它们装进同一个书箱",
+  "centralIdea": "站内兵家书架上并排七部：孙子、吴子、司马法、尉缭子、三略、六韬、李卫公问对。它们看上去像一个学派的家当，其实不是。孙武动笔时百家还没开始争鸣，《问对》要到唐宋之际才出现，中间横着一千多年；七部之间没有师承、没有论战，连对战争的基本态度都彼此冲突。它们成为「一套」，不是思想史长出来的，是北宋元丰年间一道政令定下来的——校定为武学官书、武举的读本，合称《武经七书》。这篇讲的就是「编成一套」这件事：各自从哪来、为什么先秦诸子的点名单里一个兵家都没有、宋朝为什么在最重文轻武的时候反倒办起了武学、这一套内部有多少互相打架的地方，以及为什么最后走出书箱的只有一本。各书自己的身世另有书级导读，此处一律一句带过。",
   "hero": {
     "badge": "家级导读 · 一家之来路",
     "headline": "七书不是一家",
-    "tagline": "隔着一千二百年各写各的，最后是一道诏书把它们装进同一个书箱"
+    "tagline": "隔着一千多年各写各的，最后是一道诏书把它们装进同一个书箱"
   },
   "blocks": [
     {
@@ -22,11 +22,11 @@
     },
     {
       "type": "p",
-      "text": "先把年代摊开。《孙子》成于春秋末的吴国；《司马法》所保存的那一层来自西周春秋的军礼，由战国齐人追论成书；《吴子》出自战国前期的魏楚之间；《尉缭子》大约在战国晚期；《六韬》托名周初的太公望，实际成于战国到秦汉之间；《三略》托名秦末的黄石公，实际到汉末才有；《李卫公问对》托为唐初李靖与太宗的问答，成书或在唐、或在北宋。头尾相距一千二百年上下。"
+      "text": "先把年代摊开。《孙子》成于春秋末的吴国；《司马法》所保存的那一层来自西周春秋的军礼，由战国齐人追论成书；《吴子》出自战国前期的魏楚之间；《尉缭子》在战国中晚期之间（作者两说）；《六韬》托名周初的太公望，实际成于战国到秦汉之间；《三略》托名秦末的黄石公，实际成于西汉末至东汉之间；《李卫公问对》托为唐初李靖与太宗的问答，成书或在唐、或在北宋。头尾相距一千多年（按北宋说则近一千六百年）。"
     },
     {
       "type": "p",
-      "text": "一千二百年是什么概念？拿隔壁一组作参照：从孔子到朱熹是一千七百年，比这还长五百年——可儒家那一千七百年是一条有人接着人的线，孔子传曾子，曾子传子思，子思之门人传孟子，宋人再从这条线上接过去。这七部书之间没有这条线。没有一部书说自己承的是谁的学，也没有一部书说自己要驳谁。"
+      "text": "一千多年是什么概念？拿隔壁一组作参照：从孔子到朱熹是一千七百年，比这还长——可儒家那一千七百年是一条有人接着人的线，孔子传曾子，曾子传子思，子思之门人传孟子，宋人再从这条线上接过去。这七部书之间没有这条线。没有一部书说自己承的是谁的学，也没有一部书说自己要驳谁。"
     },
     {
       "type": "p",
@@ -58,8 +58,8 @@
     {
       "type": "figure",
       "ftype": "时间线",
-      "caption": "七部书的成书年代与那道诏书。要紧的是右边那根竖线：横轴上散了一千二百年的七个点，在那一年被一次性收进同一个书箱。",
-      "svg": "<svg viewBox=\"0 0 640 266\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">七部书的成书年代（今人推定）</text>\n<line x1=\"48\" y1=\"196\" x2=\"600\" y2=\"196\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/>\n<line x1=\"80\" y1=\"196\" x2=\"80\" y2=\"122\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"80\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"80\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">孙子</text>\n<text x=\"80\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">春秋末</text>\n<line x1=\"162\" y1=\"196\" x2=\"162\" y2=\"150\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"162\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"162\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">司马法</text>\n<text x=\"162\" y=\"148\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">追论古法</text>\n<line x1=\"238\" y1=\"196\" x2=\"238\" y2=\"122\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"238\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"238\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">吴子</text>\n<text x=\"238\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">战国前期</text>\n<line x1=\"312\" y1=\"196\" x2=\"312\" y2=\"150\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"312\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"312\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">尉缭子</text>\n<text x=\"312\" y=\"148\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">战国晚期</text>\n<line x1=\"392\" y1=\"196\" x2=\"392\" y2=\"122\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"392\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"392\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">六韬</text>\n<text x=\"392\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">战国至秦汉</text>\n<line x1=\"466\" y1=\"196\" x2=\"466\" y2=\"150\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"466\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"466\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">三略</text>\n<text x=\"466\" y=\"148\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">汉末</text>\n<line x1=\"548\" y1=\"196\" x2=\"548\" y2=\"122\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"548\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"548\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">李卫公问对</text>\n<text x=\"548\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">唐或北宋</text>\n<line x1=\"600\" y1=\"76\" x2=\"600\" y2=\"212\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\"/>\n<text x=\"596\" y=\"44\" text-anchor=\"end\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">元丰三年 · 一〇八〇</text>\n<text x=\"596\" y=\"64\" text-anchor=\"end\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">诏校定为一套</text>\n<text x=\"48\" y=\"222\" style=\"fill:var(--ink-soft)\" font-size=\"11\">春秋</text>\n<text x=\"238\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">战国</text>\n<text x=\"430\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">秦汉</text>\n<text x=\"596\" y=\"250\" text-anchor=\"end\" style=\"fill:var(--cinnabar)\" font-size=\"12\">散了一千二百年的七个点，一次收进同一个书箱</text>\n</svg>"
+      "caption": "七部书的成书年代与那道诏书。要紧的是右边那根竖线：横轴上散了一千多年的七个点，在那一年被一次性收进同一个书箱。",
+      "svg": "<svg viewBox=\"0 0 640 266\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">七部书的成书年代（今人推定）</text>\n<line x1=\"48\" y1=\"196\" x2=\"600\" y2=\"196\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/>\n<line x1=\"80\" y1=\"196\" x2=\"80\" y2=\"122\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"80\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"80\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">孙子</text>\n<text x=\"80\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">春秋末</text>\n<line x1=\"162\" y1=\"196\" x2=\"162\" y2=\"150\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"162\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"162\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">司马法</text>\n<text x=\"162\" y=\"148\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">追论古法</text>\n<line x1=\"238\" y1=\"196\" x2=\"238\" y2=\"122\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"238\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"238\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">吴子</text>\n<text x=\"238\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">战国前期</text>\n<line x1=\"312\" y1=\"196\" x2=\"312\" y2=\"150\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"312\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"312\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">尉缭子</text>\n<text x=\"312\" y=\"148\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">战国中晚期</text>\n<line x1=\"392\" y1=\"196\" x2=\"392\" y2=\"122\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"392\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"392\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">六韬</text>\n<text x=\"392\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">战国至秦汉</text>\n<line x1=\"466\" y1=\"196\" x2=\"466\" y2=\"150\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"466\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"466\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">三略</text>\n<text x=\"466\" y=\"148\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">两汉之际</text>\n<line x1=\"548\" y1=\"196\" x2=\"548\" y2=\"122\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"548\" cy=\"196\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"548\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">李卫公问对</text>\n<text x=\"548\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">唐或北宋</text>\n<line x1=\"600\" y1=\"76\" x2=\"600\" y2=\"212\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\"/>\n<text x=\"596\" y=\"44\" text-anchor=\"end\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">元丰三年 · 一〇八〇</text>\n<text x=\"596\" y=\"64\" text-anchor=\"end\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">诏校定为一套</text>\n<text x=\"48\" y=\"222\" style=\"fill:var(--ink-soft)\" font-size=\"11\">春秋</text>\n<text x=\"238\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">战国</text>\n<text x=\"430\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">秦汉</text>\n<text x=\"596\" y=\"250\" text-anchor=\"end\" style=\"fill:var(--cinnabar)\" font-size=\"12\">散了一千多年的七个点，一次收进同一个书箱</text>\n</svg>"
     },
     {
       "type": "p",
@@ -102,15 +102,15 @@
     },
     {
       "type": "p",
-      "text": "《司马法》的位置最特别。它保存的是西周春秋那一层战争规矩，由战国的齐人追论古司马兵法而成，《汉书·艺文志》把它著录在**礼类**而不是兵书类。也就是说，按汉代目录家的眼光，它压根不算一部兵书。它进这个书箱，是宋人的决定。"
+      "text": "《司马法》的位置最特别。它保存的是西周春秋那一层战争规矩，由战国的齐人追论古司马兵法而成，《汉书·艺文志》把它著录在**礼类**而不是兵书类。也就是说，按班固《汉志》的归类，它不算兵书（刘歆《七略》原列兵书略，班固「出司马法入礼」）。它进这个书箱，是宋人的决定。"
     },
     {
       "type": "p",
-      "text": "《吴子》出自吴起，战国前期人，仕鲁、仕魏、仕楚，最后死在楚悼王的尸体上。《尉缭子》大约在战国晚期，语言里夹着大量法家的制度用词。《六韬》挂在周初太公望名下，实际成书在战国到秦汉之间。《三略》挂在秦末黄石公名下，实际是汉末的东西。《李卫公问对》挂在唐初李靖名下，宋人笔记里已有「后人依托」之说。"
+      "text": "《吴子》出自吴起，战国前期人，仕鲁、仕魏、仕楚，最后死在楚悼王的尸体上。《尉缭子》在战国中晚期之间（作者两说），语言里夹着大量法家的制度用词。《六韬》挂在周初太公望名下，实际成书在战国到秦汉之间。《三略》挂在秦末黄石公名下，实际成于西汉末至东汉之间。《李卫公问对》挂在唐初李靖名下，宋人笔记里已有「后人依托」之说。"
     },
     {
       "type": "table",
-      "caption": "七部书各自的来路。最该停一停的是「最早著录」那一列——四部见于《汉志》，两部要到《隋志》，一部到北宋才露面：这一套书的成员是分三个批次进入目录学视野的，前后隔了七八百年。",
+      "caption": "七部书各自的来路。最该停一停的是「最早著录」那一列——四部见于《汉志》，两部要到《隋志》才以今名著录，一部到北宋才露面：这一套书的成员是分三个批次进入目录学视野的，前后隔了七八百年。",
       "head": [
         "书",
         "署名 / 托名",
@@ -143,8 +143,8 @@
         [
           "尉缭子",
           "尉缭",
-          "战国晚期",
-          "《汉志》一书两录（杂家 / 兵形势）",
+          "战国中晚期（两说）",
+          "《汉志》杂家、兵形势两处皆有《尉缭》（是否一书有二说）",
           "兵与法的交界，最重制度刑赏"
         ],
         [
@@ -157,7 +157,7 @@
         [
           "三略",
           "托秦末 · 黄石公",
-          "汉末",
+          "西汉末至东汉",
           "《汉志》无，《隋志》始载",
           "黄老色彩最重，多引《军谶》古语"
         ],
@@ -294,7 +294,7 @@
     },
     {
       "type": "p",
-      "text": "顺带解了上一节留下的一个疑问：一门主要靠口耳与家传的技艺，一旦要落成文字，往往就得找一个够分量的名字来给它担保。托名与「技」的身份，是同一件事的两面。这也是为什么儒道两家的书大多署真名，而兵书里托名的比例高得离谱。"
+      "text": "顺带解了上一节留下的一个疑问：一门主要靠口耳与家传的技艺，一旦要落成文字，往往就得找一个够分量的名字来给它担保。托名与「技」的身份，是同一件事的两面。这也是为什么儒家的书大多署真名，而兵书里托名的比例高得离谱。"
     },
     {
       "type": "pull",
@@ -318,13 +318,13 @@
     },
     {
       "type": "p",
-      "text": "到神宗熙宁五年（一〇七二），武学复置，这一次立住了。又过八年，元丰三年（一〇八〇），朝廷下诏，命国子监司业朱服与武学博士何去非校定兵书。他们从流传的众多兵书里选定七部，校勘文字，定为官本，数年后颁行，合称《武经七书》。（其事见《宋史·选举志》与《续资治通鉴长编》；诏令与颁行的具体年月，诸本记载略有出入，本文只取「元丰年间下诏、数年后颁行」这一层。）"
+      "text": "到神宗熙宁五年（一〇七二），武学复置，这一次立住了。又过八年，元丰三年（一〇八〇），朝廷下诏，命国子司业朱服等校定兵书（何去非稍后以武学教授、博士参与其事）。他们从流传的众多兵书里选定七部，校勘文字，定为官本，数年后颁行，合称《武经七书》。（其事见《宋史·选举志》与《续资治通鉴长编》；诏令与颁行的具体年月，诸本记载略有出入，本文只取「元丰年间下诏、数年后颁行」这一层。）"
     },
     {
       "type": "figure",
       "ftype": "时间线",
       "caption": "从设武举到立武经，再到武举被废。中间那三个挤在四十年里的节点，就是这一套书被造出来的全过程。",
-      "svg": "<svg viewBox=\"0 0 640 252\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">一部教材是怎么被立出来的</text>\n<line x1=\"40\" y1=\"140\" x2=\"606\" y2=\"140\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/>\n<line x1=\"80\" y1=\"140\" x2=\"80\" y2=\"114\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"80\" cy=\"140\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"80\" y=\"106\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">七〇二</text>\n<text x=\"80\" y=\"86\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">武举始 · 只试弓马</text>\n<line x1=\"200\" y1=\"140\" x2=\"200\" y2=\"166\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"200\" cy=\"140\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"200\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">一〇四三</text>\n<text x=\"200\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">置武学 · 数月而罢</text>\n<line x1=\"308\" y1=\"140\" x2=\"308\" y2=\"114\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"308\" cy=\"140\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"308\" y=\"106\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">一〇七二</text>\n<text x=\"308\" y=\"86\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">复置武学</text>\n<line x1=\"404\" y1=\"140\" x2=\"404\" y2=\"166\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.4\"/>\n<circle cx=\"404\" cy=\"140\" r=\"5.5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"404\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13.5\">一〇八〇</text>\n<text x=\"404\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"11.5\">诏校定七书</text>\n<line x1=\"500\" y1=\"140\" x2=\"500\" y2=\"114\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"500\" cy=\"140\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"500\" y=\"106\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">一〇八三</text>\n<text x=\"500\" y=\"86\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">颁行 · 名武经七书</text>\n<line x1=\"580\" y1=\"140\" x2=\"580\" y2=\"166\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"580\" cy=\"140\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"580\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">一九〇一</text>\n<text x=\"580\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">武举废</text>\n<text x=\"320\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">横轴不按比例：前三个节点相隔三百多年，中间三个挤在四十年里</text>\n</svg>"
+      "svg": "<svg viewBox=\"0 0 640 252\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">一部教材是怎么被立出来的</text>\n<line x1=\"40\" y1=\"140\" x2=\"606\" y2=\"140\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/>\n<line x1=\"80\" y1=\"140\" x2=\"80\" y2=\"114\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"80\" cy=\"140\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"80\" y=\"106\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">七〇二</text>\n<text x=\"80\" y=\"86\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">武举始 · 只试弓马</text>\n<line x1=\"200\" y1=\"140\" x2=\"200\" y2=\"166\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"200\" cy=\"140\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"200\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">一〇四三</text>\n<text x=\"200\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">置武学 · 数月而罢</text>\n<line x1=\"308\" y1=\"140\" x2=\"308\" y2=\"114\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"308\" cy=\"140\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"308\" y=\"106\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">一〇七二</text>\n<text x=\"308\" y=\"86\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">复置武学</text>\n<line x1=\"404\" y1=\"140\" x2=\"404\" y2=\"166\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.4\"/>\n<circle cx=\"404\" cy=\"140\" r=\"5.5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"404\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13.5\">一〇八〇</text>\n<text x=\"404\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"11.5\">诏校定七书</text>\n<line x1=\"500\" y1=\"140\" x2=\"500\" y2=\"114\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"500\" cy=\"140\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"500\" y=\"106\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">元丰中</text>\n<text x=\"500\" y=\"86\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">颁行 · 名武经七书</text>\n<line x1=\"580\" y1=\"140\" x2=\"580\" y2=\"166\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<circle cx=\"580\" cy=\"140\" r=\"4\" style=\"fill:var(--ink)\"/>\n<text x=\"580\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">一九〇一</text>\n<text x=\"580\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">武举废</text>\n<text x=\"320\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">横轴不按比例：前三个节点相隔三百多年，中间三个挤在四十年里</text>\n</svg>"
     },
     {
       "type": "p",
@@ -368,7 +368,7 @@
     },
     {
       "type": "p",
-      "text": "何去非这个人恰好是这句话的注脚。他是校定七书的武学博士，本朝最懂兵书的人之一，著有《何博士备论》。可校完书之后，苏轼接连上书替他求情，请求把他从武职换成文资，理由是这样的人才不该困在武官这条路上；最后他如愿以偿，改任文职。（苏轼有《进何去非备论状》《乞换何去非文资状》。）校定武经的人自己不愿留在武这条路上——这一套书出生时的处境，没有比这更传神的写照了。"
+      "text": "何去非这个人恰好是这句话的注脚。他是校定七书的武学博士，本朝最懂兵书的人之一，著有《何博士备论》。可校完书之后，苏轼接连上书替他求情，请求把他从武职换成文资，理由是这样的人才不该困在武官这条路上；最后他如愿以偿，改任文职。（苏轼有状荐其《备论》、请换文资。）校定武经的人自己不愿留在武这条路上——这一套书出生时的处境，没有比这更传神的写照了。"
     },
     {
       "type": "h2",
@@ -738,8 +738,8 @@
         "本篇是兵家一组的**家级导读**，讲的是「这七部书怎么被编成一套」。各书自身的其人、其时、成书与流传，另见七篇**书级导读**，本篇一律一句带过、不重复。",
         "文中所引站内原文（《孙子兵法》《吴子》《司马法》《尉缭子》《三略》《六韬》《李卫公问对》，及《庄子·天下》《韩非子》《荀子》《道德经》）均逐字取自本站底本，可点回原章逐字核对。",
         "《汉书·艺文志》分六略、诸子略十家、兵书略四类（权谋 / 形势 / 阴阳 / 技巧）——**《汉书》不在本站书目**，故只作转述并标出处，不作站内引文。",
-        "唐长安二年设武举、宋庆历三年置武学旋罢、熙宁五年复置、元丰三年诏国子监司业朱服与武学博士何去非校定七书并于数年后颁行，事见《宋史·选举志》与《续资治通鉴长编》；诏令与颁行的具体年月诸本记载略有出入，本文只取「元丰年间下诏、数年后颁行」这一层。",
-        "苏轼为何去非请换文资，见其《进何去非备论状》《乞换何去非文资状》；「东华门外唱名者乃好儿」一语出宋人笔记而非正史，文中已标明。",
+        "唐长安二年设武举、宋庆历三年置武学旋罢、熙宁五年复置、元丰三年诏国子司业朱服等校定七书（何去非稍后参与）并于数年后颁行，事见《宋史·选举志》与《续资治通鉴长编》；诏令与颁行的具体年月诸本记载略有出入，本文只取「元丰年间下诏、数年后颁行」这一层。",
+        "苏轼为何去非请换文资，见其荐何去非诸状；「东华门外唱名者乃好儿」一语出宋人笔记而非正史，文中已标明。",
         "明清武举笔试逐步简化以至只默写武经百余字，属通行说法；改制的确切年份诸说不一，文中只述趋势、不给确年。武举废于光绪二十七年（一九〇一）。",
         "银雀山汉简（一九七二）与定县汉简对《孙子》《孙膑兵法》《尉缭子》《六韬》的意义，另见三书各自的书级导读，本篇只取其与「编成一套」相关的一面。",
         "真伪一律如实：《六韬》托名太公、《三略》托名黄石公、《李卫公问对》历代疑其为宋人依托、《司马法》今存五篇为原书残余、《尉缭子》曾长期被列入伪书——本篇不为任何一部回护，也不因署名可疑而抹杀其内容。",
