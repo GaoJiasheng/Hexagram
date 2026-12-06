@@ -11,6 +11,11 @@ import UIKit
 /// - `readPos`:整值新者胜。先取云端值,只改自己读过的那些 slug,其余原样带回;书桌的条目多带 at、dev。
 /// - `settings`:整值新者胜,是网站的设置。先取云端值,只合进书桌自己的字段(deskGoal)再推,不动网站写的其余字段。
 ///
+/// 增量回传(2026-12-07,docs/sync-delta.md):请求带 `since`(上一轮回包的 `cursor`;没有就是 null = 要整表),
+/// 新服务端回 `delta: true`,data 里只放 since 之后云端变过的条目、以及本机交上去却没被采纳的条目;逐条合并的键是「部分表」,
+/// 并入规则本来就是逐条比时间,照旧。整值键 readPos / settings 没变就不回,本机缓存云端那份(Meta.cloud)做底。
+/// 老服务端不认 since、回包没有 delta 标记:照旧当整表处理,游标作废。本机某张表一时读不出(held)没并进去时游标不前进,下一轮再取。
+///
 /// 节奏:本机有改动后约 15 秒推一次(其间再改就顺延,最长不超过 60 秒);退到后台立即推;启动与回到前台拉一次;
 /// 失败按 15 秒起翻倍退避(封顶 10 分钟)重试,不弹错。
 ///
@@ -35,6 +40,11 @@ final class SyncEngine {
         var lastSyncAt: Date?
         /// 服务端认不认 `reviews` 键(上一轮回包里有没有它)。老服务端不认时推了会整包 400。
         var reviewsOK: Bool? = nil
+        /// 增量同步游标(服务端上一轮回包的 cursor,毫秒);nil = 下一轮要整表。
+        var cursor: Int64? = nil
+        /// 整值键云端那份的缓存(JSON 的 {value, at}):增量回包里没变的键不回,拿这份做底。
+        /// 可选:老版本存下的 Meta 没有这一项,非可选会让整份解码失败、丢掉 seen / pushed。
+        var cloud: [String: Data]? = nil
     }
     @ObservationIgnored private var meta = Meta()
     @ObservationIgnored private var timer: Task<Void, Never>?
@@ -191,16 +201,24 @@ final class SyncEngine {
         if let v = pack(fSnap, fin.wire) { data["finished"] = v }
         if let v = pack(vSnap, rv.wire) { data["reviews"] = v }
         dlog("push① \(data.keys.sorted()) h=\(hSnap.count) r=\(rSnap.count) f=\(fSnap.count) v=\(vSnap.count)")
-        let r1 = try await API.call("POST", "sync", body: ["data": data], token: t, timeout: 30)
+        let since: Any = meta.cursor.map { NSNumber(value: $0) } ?? NSNull()
+        let r1 = try await API.call("POST", "sync", body: ["data": data, "since": since], token: t, timeout: 30)
         hs.clearDirty(hSnap); rd.clearDirty(rSnap); fin.clearDirty(fSnap); rv.clearDirty(vSnap)
-        let d1 = r1["data"] as? [String: Any] ?? [:]
-        // 服务端认不认 reviews:回包里有它就认。头一回认出来、本机又有攒着的温习改动:这一轮完了再跑一轮推上去
-        let ok = d1["reviews"] != nil
+        var cache = meta.cloud ?? [:]
+        let a1 = Self.absorb(r1, sent: [:], cache: &cache)
+        meta.cloud = cache
+        let d1 = a1.view
+        dlog("pull① delta=\(a1.delta) keys=\(((r1["data"] as? [String: Any]) ?? [:]).keys.sorted())")
+        // 服务端认不认 reviews:回包里有它就认(增量回包看 keys 清单)。头一回认出来、本机又有攒着的温习改动:这一轮完了再跑一轮推上去
+        let ok = a1.keys.map { $0.contains("reviews") } ?? (d1["reviews"] != nil)
         if ok, meta.reviewsOK != true, !rv.dirty.isEmpty { again = true }
         meta.reviewsOK = ok
-        // 逐条合并那三张表(云端合并后的整表)在后台解好,主线程只做比较与并入(走查 P-8;服务端照旧整表回传,没动)
+        // 逐条合并的表在后台解好,主线程只做比较与并入(走查 P-8;新服务端只回变了的条目,老服务端仍是整表)
         let parsed = await Task.detached(priority: .utility) { RemoteTables(d1) }.value
         apply(d1, parsed)
+        // 游标:老服务端作废;本机哪张表一时读不出、云端的没并进去,游标不前进(下一轮从旧游标再取)
+        if !a1.delta { meta.cursor = nil }
+        else if !(hs.held || rd.held || rv.held) { meta.cursor = a1.cursor }
 
         if loginMerge {
             // 登录那一刻:本机有位置、云端没提示冲突的书,把本机位置推上去(有冲突的先不推,等用户选)
@@ -236,15 +254,41 @@ final class SyncEngine {
         }
         if data2.isEmpty { ProgressStore.shared.clearDirty(pSnap); return }
         dlog("push② \(data2.keys.sorted())")
-        let r2 = try await API.call("POST", "sync", body: ["data": data2], token: t, timeout: 30)
+        // 第二轮也带游标:不带就成了老客户端、整表回传;这一轮回包里的逐条表不并(游标不动,下一轮会再取到)
+        let since2: Any = meta.cursor.map { NSNumber(value: $0) } ?? NSNull()
+        let r2 = try await API.call("POST", "sync", body: ["data": data2, "since": since2], token: t, timeout: 30)
+        var cache2 = meta.cloud ?? [:]
+        let d2 = Self.absorb(r2, sent: data2, cache: &cache2).view
+        meta.cloud = cache2
         ProgressStore.shared.clearDirty(pSnap)
         if settingsDirty { DeskSettings.shared.pushed(at: settingsStamp) }
         for (slug, sig) in commits { meta.pushed[slug] = sig; meta.seen[slug] = sig }
-        if let d2 = r2["data"] as? [String: Any], let rp = d2["readPos"] as? [String: Any] { detect(rp["value"]) }
+        if let rp = d2["readPos"] as? [String: Any] { detect(rp["value"]) }
         save()
     }
 
-    /// 同步回来的三张逐条合并表,解好的样子(后台线程上解,见 cycle)。
+    /// 整值键(readPos / settings)在缓存里保有云端那份。
+    nonisolated static let cachedKeys = ["readPos", "settings"]
+
+    /// 读一份 /sync 回包:更新整值键缓存,返回「云端视图」(回包 data,缺的整值键用缓存补上)。
+    /// - sent: 这一轮交上去的整值键条目。增量回包里没有它 = 云端合并结果与交上去的相同,缓存记交上去的那份。
+    /// - 老服务端(没有 delta 标记)是整表:缓存照回包重建,游标为 nil。
+    nonisolated static func absorb(_ r: [String: Any], sent: [String: Any], cache: inout [String: Data])
+        -> (view: [String: Any], delta: Bool, cursor: Int64?, keys: [String]?) {
+        let d = r["data"] as? [String: Any] ?? [:]
+        let delta = r["delta"] as? Bool == true
+        var view = d
+        for k in cachedKeys {
+            if let e = d[k] { cache[k] = try? JSONSerialization.data(withJSONObject: e) }
+            else if !delta { cache[k] = nil }
+            else if let s = sent[k] { cache[k] = try? JSONSerialization.data(withJSONObject: s) }
+            if view[k] == nil, delta, let raw = cache[k], let e = try? JSONSerialization.jsonObject(with: raw) { view[k] = e }
+        }
+        let cursor = delta ? (r["cursor"] as? NSNumber)?.int64Value : nil
+        return (view, delta, cursor, delta ? r["keys"] as? [String] : nil)
+    }
+
+    /// 同步回来的逐条合并表,解好的样子(后台线程上解,见 cycle)。增量回包里是「部分表」,并入规则照旧逐条比时间。
     struct RemoteTables {
         var highlights: [HighlightStore.Remote]?
         var readDays: [(key: String, day: ReadDay)]?
