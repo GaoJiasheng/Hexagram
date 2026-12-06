@@ -57,6 +57,45 @@ final class LocalRecordTests: XCTestCase {
         XCTAssertEqual(HighlightStore(file: f).items.filter(\.deleted).count, 300, "盘上那份是删完的样子")
     }
 
+    /// 同步回来的整表:先在后台解好、主线程只并入(走查 P-8),结果与原来逐条边解边并一样;顺带量主线程上那一截的耗时。
+    func testRemoteMergePreparsedMatchesAndIsCheaper() throws {
+        var hmap: [String: Any] = [:], rmap: [String: Any] = [:]
+        let base = Date(timeIntervalSince1970: 1_790_000_000)
+        for i in 0..<3000 {
+            var r: [String: Any] = ["book": "daodejing", "corpus": "dao", "slug": "daodejing", "ch": i % 81 + 1, "no": i % 81 + 1, "layer": "o",
+                                    "seg": i % 7, "start": 0, "end": 2, "text": "不尚", "color": i % 4, "at": API.iso(base.addingTimeInterval(Double(i)))]
+            if i % 10 == 0 { r = ["deleted": true, "at": API.iso(base.addingTimeInterval(Double(i)))] }
+            hmap["h\(i)"] = r
+        }
+        for i in 0..<2500 {
+            rmap["2026-\(String(format: "%02d", i % 12 + 1))-\(String(format: "%02d", i % 28 + 1))|dao|daodejing|\(i % 81 + 1)|dev\(i)"] =
+                ["sec": i % 300, "n": 1, "c": i % 50, "at": API.iso(base.addingTimeInterval(Double(i)))]
+        }
+        let a = HighlightStore(file: dir.appendingPathComponent("a.json")), b = HighlightStore(file: dir.appendingPathComponent("b.json"))
+        var t = Date()
+        a.applyRemote(hmap)
+        let oldH = Date().timeIntervalSince(t)
+        let ph = HighlightStore.parseRemote(hmap)
+        t = Date()
+        b.applyRemote(parsed: ph)
+        let newH = Date().timeIntervalSince(t)
+        XCTAssertEqual(Set(a.items.map(\.id)), Set(b.items.map(\.id)))
+        XCTAssertEqual(a.items.count, 2700)
+        XCTAssertEqual(Dictionary(uniqueKeysWithValues: a.items.map { ($0.id, $0) }), Dictionary(uniqueKeysWithValues: b.items.map { ($0.id, $0) }))
+
+        let ra = ReadDaysStore(file: dir.appendingPathComponent("ra.json"), dev: "00000000000000aa")
+        let rb = ReadDaysStore(file: dir.appendingPathComponent("rb.json"), dev: "00000000000000aa")
+        t = Date()
+        ra.applyRemote(rmap)
+        let oldR = Date().timeIntervalSince(t)
+        let pr = ReadDaysStore.parseRemote(rmap)
+        t = Date()
+        rb.applyRemote(parsed: pr)
+        let newR = Date().timeIntervalSince(t)
+        XCTAssertEqual(ra.days, rb.days)
+        print(String(format: "DESKPERF 同步并入(主线程):划线 3000 条 %.1f → %.1f ms;时长 2500 条 %.1f → %.1f ms", oldH * 1000, newH * 1000, oldR * 1000, newR * 1000))
+    }
+
     /// 解不开的文件:改名留底(原字节一字不差),能解的条目救回来,主文件马上写成好的。
     func testHighlightsCorruptIsBackedUpAndSalvaged() throws {
         let f = dir.appendingPathComponent("highlights.json")

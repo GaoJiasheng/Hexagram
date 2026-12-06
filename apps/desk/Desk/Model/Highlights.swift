@@ -166,28 +166,39 @@ final class HighlightStore {
     func clearDirty(_ snap: [String: Int]) { dirty.clear(snap); write() }
 
     /// 吃进云端来的整张表:逐条比 at,云端新的覆盖本机(含墓碑);本机没有的活记录加进来。改了就重绘。
-    func applyRemote(_ map: [String: Any]) {
+    func applyRemote(_ map: [String: Any]) { applyRemote(parsed: Self.parseRemote(map)) }
+
+    /// 云端来的一条(已解好):字段解析与日期换算放在后台做(走查 P-8:每轮同步整表回传,此前几千条都在主线程上逐条解日期)。
+    struct Remote { var id: String; var at: Date; var deleted: Bool; var h: Highlight? }
+    nonisolated static func parseRemote(_ map: [String: Any]) -> [Remote] {
+        map.compactMap { id, raw in
+            guard let r = raw as? [String: Any], let at = API.date(r["at"]) else { return nil }
+            let del = r["deleted"] as? Bool == true
+            return Remote(id: id, at: at, deleted: del, h: del ? nil : parse(id, r, at))
+        }
+    }
+
+    func applyRemote(parsed: [Remote]) {
         retryHeld()
         guard !held else { return }       // 本机那份还没读出来:云端的先不并(下一轮同步还会带回来)
         var changed = false
         var index: [String: Int] = [:]
         for (i, h) in items.enumerated() { index[h.id] = i }
-        for (id, raw) in map {
-            guard let r = raw as? [String: Any], let at = API.date(r["at"]) else { continue }
-            if let i = index[id] {
-                guard at > items[i].at else { continue }
-                if r["deleted"] as? Bool == true {
-                    items[i].deleted = true; items[i].note = nil; items[i].at = at
-                } else if let h = Self.parse(id, r, at) { items[i] = h } else { continue }
+        for x in parsed {
+            if let i = index[x.id] {
+                guard x.at > items[i].at else { continue }
+                if x.deleted {
+                    items[i].deleted = true; items[i].note = nil; items[i].at = x.at
+                } else if let h = x.h { items[i] = h } else { continue }
                 changed = true
-            } else if r["deleted"] as? Bool != true, let h = Self.parse(id, r, at) {
-                items.append(h); index[id] = items.count - 1; changed = true
+            } else if !x.deleted, let h = x.h {
+                items.append(h); index[x.id] = items.count - 1; changed = true
             }
         }
         if changed { version += 1; write() }
     }
 
-    private static func parse(_ id: String, _ r: [String: Any], _ at: Date) -> Highlight? {
+    nonisolated private static func parse(_ id: String, _ r: [String: Any], _ at: Date) -> Highlight? {
         func int(_ k: String) -> Int? { (r[k] as? NSNumber)?.intValue }
         guard let book = r["book"] as? String, let corpus = r["corpus"] as? String, let slug = r["slug"] as? String,
               let ch = int("ch"), let no = int("no"), let layer = r["layer"] as? String, let seg = int("seg"),

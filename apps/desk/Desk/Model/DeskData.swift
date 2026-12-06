@@ -318,14 +318,23 @@ final class ReadDaysStore {
     }
     #endif
 
-    func applyRemote(_ map: [String: Any]) {
+    func applyRemote(_ map: [String: Any]) { applyRemote(parsed: Self.parseRemote(map)) }
+
+    /// 云端来的各条(已解好;解析放在后台做,走查 P-8)。
+    nonisolated static func parseRemote(_ map: [String: Any]) -> [(key: String, day: ReadDay)] {
+        map.compactMap { k, raw in
+            guard let r = raw as? [String: Any], r["deleted"] as? Bool != true, let at = API.date(r["at"]) else { return nil }
+            return (k, ReadDay(sec: (r["sec"] as? NSNumber)?.intValue ?? 0, n: (r["n"] as? NSNumber)?.intValue ?? 0, at: at, c: (r["c"] as? NSNumber)?.intValue ?? 0))
+        }
+    }
+
+    func applyRemote(parsed: [(key: String, day: ReadDay)]) {
         retryHeld()
         guard !held else { return }       // 本机那份还没读出来:云端的先不并(下一轮同步还会带回来)
         var changed = false
-        for (k, raw) in map {
-            guard let r = raw as? [String: Any], r["deleted"] as? Bool != true, let at = API.date(r["at"]) else { continue }
-            if let cur = days[k], cur.at >= at { continue }
-            put(k, ReadDay(sec: (r["sec"] as? NSNumber)?.intValue ?? 0, n: (r["n"] as? NSNumber)?.intValue ?? 0, at: at, c: (r["c"] as? NSNumber)?.intValue ?? 0))
+        for (k, d) in parsed {
+            if let cur = days[k], cur.at >= d.at { continue }
+            put(k, d)
             changed = true
         }
         if changed { pruneFloor = ""; prune(); bump(); scheduleWrite() }     // 云端来的可能有过期的键:整张扫一遍
@@ -381,12 +390,21 @@ final class FinishedStore {
     }
     var hasAny: Bool { recs.values.contains { !$0.deleted } }
 
-    func applyRemote(_ map: [String: Any]) {
+    func applyRemote(_ map: [String: Any]) { applyRemote(parsed: Self.parseRemote(map)) }
+
+    /// 云端来的各条(已解好;解析放在后台做,走查 P-8)。
+    nonisolated static func parseRemote(_ map: [String: Any]) -> [(key: String, rec: Rec)] {
+        map.compactMap { k, raw in
+            guard let r = raw as? [String: Any], let at = API.date(r["at"]) else { return nil }
+            return (k, Rec(at: at, deleted: r["deleted"] as? Bool == true))
+        }
+    }
+
+    func applyRemote(parsed: [(key: String, rec: Rec)]) {
         var changed = false
-        for (k, raw) in map {
-            guard let r = raw as? [String: Any], let at = API.date(r["at"]) else { continue }
-            if let cur = recs[k], cur.at >= at { continue }
-            recs[k] = Rec(at: at, deleted: r["deleted"] as? Bool == true)
+        for (k, x) in parsed {
+            if let cur = recs[k], cur.at >= x.at { continue }
+            recs[k] = x
             changed = true
         }
         if changed { save() }

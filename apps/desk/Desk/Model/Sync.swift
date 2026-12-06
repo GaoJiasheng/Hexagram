@@ -185,7 +185,9 @@ final class SyncEngine {
         let r1 = try await API.call("POST", "sync", body: ["data": data], token: t, timeout: 30)
         hs.clearDirty(hSnap); rd.clearDirty(rSnap); fin.clearDirty(fSnap)
         let d1 = r1["data"] as? [String: Any] ?? [:]
-        apply(d1)
+        // 逐条合并那三张表(云端合并后的整表)在后台解好,主线程只做比较与并入(走查 P-8;服务端照旧整表回传,没动)
+        let parsed = await Task.detached(priority: .utility) { RemoteTables(d1) }.value
+        apply(d1, parsed)
 
         if loginMerge {
             // 登录那一刻:本机有位置、云端没提示冲突的书,把本机位置推上去(有冲突的先不推,等用户选)
@@ -229,11 +231,23 @@ final class SyncEngine {
         save()
     }
 
-    private func apply(_ d: [String: Any]) {
-        func value(_ k: String) -> [String: Any]? { (d[k] as? [String: Any])?["value"] as? [String: Any] }
-        if let m = value("highlights") { HighlightStore.shared.applyRemote(m) }
-        if let m = value("readDays") { ReadDaysStore.shared.applyRemote(m) }
-        if let m = value("finished") { FinishedStore.shared.applyRemote(m) }
+    /// 同步回来的三张逐条合并表,解好的样子(后台线程上解,见 cycle)。
+    struct RemoteTables {
+        var highlights: [HighlightStore.Remote]?
+        var readDays: [(key: String, day: ReadDay)]?
+        var finished: [(key: String, rec: FinishedStore.Rec)]?
+        nonisolated init(_ d: [String: Any]) {
+            func value(_ k: String) -> [String: Any]? { (d[k] as? [String: Any])?["value"] as? [String: Any] }
+            highlights = value("highlights").map(HighlightStore.parseRemote)
+            readDays = value("readDays").map(ReadDaysStore.parseRemote)
+            finished = value("finished").map(FinishedStore.parseRemote)
+        }
+    }
+
+    private func apply(_ d: [String: Any], _ t: RemoteTables) {
+        if let m = t.highlights { HighlightStore.shared.applyRemote(parsed: m) }
+        if let m = t.readDays { ReadDaysStore.shared.applyRemote(parsed: m) }
+        if let m = t.finished { FinishedStore.shared.applyRemote(parsed: m) }
         if let s = d["settings"] as? [String: Any], let v = s["value"] as? [String: Any], let at = (s["at"] as? NSNumber)?.doubleValue {
             DeskSettings.shared.applyRemote(v, at: Date(timeIntervalSince1970: at / 1000))
         }
