@@ -114,12 +114,12 @@
     {
       "type": "figure",
       "ftype": "流变",
-      "caption": "《汉书·艺文志》著录五十二篇，西晋郭象删定为三十三篇，五十二篇本自此失传。今天的三分法与「内篇最可靠」的判断，都来自这次删定之后的传统。",
+      "caption": "《汉书·艺文志》著录五十二篇，西晋郭象删定为三十三篇，五十二篇本自此失传。今天的七、十五、十一之分与「内篇最可靠」的判断，都来自这次删定之后的传统。",
       "svg": "<svg viewBox=\"0 0 640 268\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">五十二篇 → 三十三篇</text><rect x=\"48\" y=\"56\" width=\"180\" height=\"72\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/><text x=\"138\" y=\"82\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">五十二篇</text><text x=\"138\" y=\"103\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">《汉书·艺文志》著录</text><text x=\"138\" y=\"120\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">今已全佚</text><path d=\"M228 92 L292 92\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><text x=\"260\" y=\"82\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"11.5\">西晋</text><text x=\"260\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"11.5\">郭象删定</text><rect x=\"292\" y=\"56\" width=\"300\" height=\"72\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"442\" y=\"82\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">三十三篇（今本 · 本站底本）</text><text x=\"442\" y=\"106\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">内七 · 外十五 · 杂十一</text><rect x=\"48\" y=\"156\" width=\"170\" height=\"90\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"133\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">内篇 · 七</text><text x=\"133\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">篇名皆三字义理题</text><text x=\"133\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">逍遥游 · 齐物论 …</text><text x=\"133\" y=\"239\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">学界公认最可靠</text><rect x=\"236\" y=\"156\" width=\"170\" height=\"90\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/><text x=\"321\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">外篇 · 十五</text><text x=\"321\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">篇名取首二字</text><text x=\"321\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">骈拇 · 马蹄 · 秋水 …</text><text x=\"321\" y=\"239\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">多出后学之手</text><rect x=\"424\" y=\"156\" width=\"168\" height=\"90\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/><text x=\"508\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">杂篇 · 十一</text><text x=\"508\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">来源最杂</text><text x=\"508\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">庚桑楚 · 天下 …</text><text x=\"508\" y=\"239\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">《天下》篇最要紧</text></svg>"
     },
     {
       "type": "p",
-      "text": "内、外、杂这个三分法，也是删定之后才稳定下来的。它不是随意的编排：**内七篇的篇名全是三个字的义理标题**——逍遥游、齐物论、养生主、人间世、德充符、大宗师、应帝王，每一个都点出该篇的主旨；而**外篇与杂篇的篇名，绝大多数取的是该篇开头的两三个字**——骈拇、马蹄、胠箧、秋水、至乐。"
+      "text": "内、外、杂这个三分法，司马彪本已有，篇数则是删定之后才稳定下来的。它不是随意的编排：**内七篇的篇名全是三个字的义理标题**——逍遥游、齐物论、养生主、人间世、德充符、大宗师、应帝王，每一个都点出该篇的主旨；而**外篇与杂篇的篇名，绝大多数取的是该篇开头的两三个字**——骈拇、马蹄、胠箧、秋水、至乐。"
     },
     {
       "type": "p",
@@ -139,7 +139,7 @@
     },
     {
       "type": "p",
-      "text": "但《晋书》另有说法，称向秀的注本有旧本存世，郭象是在其基础上「述而广之」——继承发挥，不是剽窃。后世学者在这两说之间反复，至今没有定论。今天较持平的看法是：郭象的注确实吸收了向秀的成果，但其中亦有他自己的系统，那套「万物各自独化、各安其性即是逍遥」的思想，与向秀所存残注并不完全相同。"
+      "text": "但《晋书·向秀传》另有说法，称郭象是在向秀注的基础上「述而广之」——继承发挥，不是剽窃（同书《郭象传》则照录窃注之说）。后世学者在这两说之间反复，至今没有定论。今天较持平的看法是：郭象的注确实吸收了向秀的成果，但其中亦有他自己的系统，那套「万物各自独化、各安其性即是逍遥」的思想，与向秀所存残注并不完全相同。"
     },
     {
       "type": "p",
@@ -169,7 +169,7 @@
     },
     {
       "type": "p",
-      "text": "还有一条线索贯穿始终：这部书的每一次大热，几乎都对应着一段乱世或压抑期。魏晋士人在司马氏的高压下读它，读出的是安身之道；唐宋文人在贬谪途中读它，苏轼一生数次远窜，笔下最好的文字都带着它的调子；晚明党争与文字狱之下，它又一次被大量刊刻批点。"
+      "text": "还有一条线索贯穿始终：这部书的每一次大热，几乎都对应着一段乱世或压抑期。魏晋士人在司马氏的高压下读它，读出的是安身之道；唐宋文人在贬谪途中读它，苏轼一生数次远窜，笔下最好的文字都带着它的调子；晚明党争激烈、士风转变之际，它又一次被大量刊刻批点。"
     },
     {
       "type": "p",
@@ -293,7 +293,7 @@
     },
     {
       "type": "p",
-      "text": "外杂篇里必读的是**《秋水》**（濠梁观鱼、庄子钓于濮水都在这里）与**《天下》**——后者是现存最早的诸子学术史，一篇点名十四人，站内的《诸子拓扑图》有一半的线索出自那一篇。"
+      "text": "外杂篇里必读的是**《秋水》**（濠梁观鱼、庄子钓于濮水都在这里）与**《天下》**——后者是现存最早的诸子学术史，一篇点名十余人，站内的《诸子拓扑图》有一半的线索出自那一篇。"
     },
     {
       "type": "refs",
@@ -302,7 +302,7 @@
         "所引《庄子》原文均出自本站底本，逐字可核；文中所标篇次即站内篇次。",
         "庄周生平出自《史记·老子韩非列传》，篇数著录出自《汉书·艺文志》，郭象与向秀之事见《世说新语》与《晋书》；**这些书不在本站书目**，故只作转述与标注，不作站内引文。",
         "郭象注是否袭自向秀，《世说新语》与《晋书》所载不同，历代聚讼未决，文中并陈两说而不裁断。",
-        "内七篇出自庄周本人、外杂篇多出后学，是学界较通行的看法，仍有讨论空间；篇名体例之别（内篇三字义理题 / 外杂篇取首二字）为客观事实。",
+        "内七篇出自庄周本人、外杂篇多出后学，是学界较通行的看法，仍有讨论空间；篇名体例之别（内篇三字义理题 / 外杂篇多取篇首字词）大体为客观事实。",
         "本站作思想史与文献研读，不作宗教宣化，不下吉凶、福报、成仙一类断语。"
       ]
     }
