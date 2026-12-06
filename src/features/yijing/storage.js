@@ -402,6 +402,44 @@ export function applySyncSnapshot(data, syncedAt = Date.now()) {
   return allWritten
 }
 
+// 增量回包(服务端回 delta:true,docs/sync-delta.md):data 里只有与本机所交不同的键;
+// 逐条合并的键是「部分表」,逐条盖进本机那份;其余键整值替换;回包里没有的键本机那份就是对的,不动。
+const SYNC_MAP_KEYS = new Set(['corpusMarks', 'corpusNotes', 'bookmarks', 'readDays', 'highlights', 'finished', 'reviews'])
+export function applySyncDelta(data, syncedAt = Date.now()) {
+  const savedMeta = get('syncMeta', {})
+  const nextMeta = savedMeta && typeof savedMeta === 'object' && !Array.isArray(savedMeta) ? { ...savedMeta } : {}
+  let allWritten = true
+  applyingSyncResult = true
+  try {
+    for (const dataKey of DATA_KEYS) {
+      const entry = data?.[dataKey]
+      if (!entry || !Object.hasOwn(entry, 'value')) continue
+      if (dataKey === 'readDays' && getSettings()?.shareReading === false) continue
+      let value = entry.value
+      if (SYNC_MAP_KEYS.has(dataKey)) {
+        const local = get(dataKey, SYNC_DEFAULTS[dataKey])
+        const base = local && typeof local === 'object' && !Array.isArray(local) ? local : {}
+        value = { ...base, ...(value && typeof value === 'object' && !Array.isArray(value) ? value : {}) }
+      }
+      if (!set(dataKey, value)) {
+        allWritten = false
+        continue
+      }
+      nextMeta[dataKey] = typeof entry.at === 'number' && Number.isFinite(entry.at) ? entry.at : 0
+    }
+  } finally {
+    applyingSyncResult = false
+  }
+
+  try {
+    localStorage.setItem(key('syncMeta'), JSON.stringify(nextMeta))
+    if (allWritten) localStorage.setItem(key('lastSyncAt'), JSON.stringify(syncedAt))
+  } catch {
+    return false
+  }
+  return allWritten
+}
+
 export function getLastSyncAt() {
   const value = get('lastSyncAt', null)
   return typeof value === 'number' && Number.isFinite(value) ? value : null

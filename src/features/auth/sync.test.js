@@ -90,6 +90,47 @@ describe('sync client', () => {
     expect(getLastSyncAt()).toEqual(expect.any(Number))
   })
 
+  it('asks for a delta (since: null) and merges a delta response record by record', async () => {
+    localStorage.setItem('guanxiang.v1.corpusMarks', JSON.stringify({ 'ru:lunyu:1:0': { at: 'a' }, 'ru:lunyu:1:1': { at: 'b' } }))
+    localStorage.setItem('guanxiang.v1.settings', JSON.stringify({ theme: 'light' }))
+    const fetchMock = vi.fn(async () => ({
+      status: 200,
+      ok: true,
+      json: async () => ({
+        ok: true,
+        delta: true,
+        cursor: 9000,
+        data: {
+          corpusMarks: { value: { 'ru:lunyu:1:1': { deleted: true, at: 'c' }, 'ru:lunyu:2:0': { at: 'd' } }, at: 9000 },
+          notes: { value: '云端笔记', at: 8000 },
+        },
+      }),
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    expect(await syncNow()).toBe(true)
+    const request = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(request.since).toBeNull()
+    expect(JSON.parse(localStorage.getItem('guanxiang.v1.corpusMarks'))).toEqual({
+      'ru:lunyu:1:0': { at: 'a' },
+      'ru:lunyu:1:1': { deleted: true, at: 'c' },
+      'ru:lunyu:2:0': { at: 'd' },
+    })
+    // 回包里没有的键不动(不会被当成默认值清空)
+    expect(JSON.parse(localStorage.getItem('guanxiang.v1.settings'))).toMatchObject({ theme: 'light' })
+    expect(JSON.parse(localStorage.getItem('guanxiang.v1.notes'))).toBe('云端笔记')
+    expect(JSON.parse(localStorage.getItem('guanxiang.v1.syncMeta')).notes).toBe(8000)
+    expect(getLastSyncAt()).toEqual(expect.any(Number))
+  })
+
+  it('falls back to full replacement when an old server answers without the delta flag', async () => {
+    localStorage.setItem('guanxiang.v1.settings', JSON.stringify({ theme: 'light' }))
+    vi.stubGlobal('fetch', vi.fn(async () => okResponse(responseData({ settings: { theme: 'dark' } }))))
+    expect(await syncNow()).toBe(true)
+    expect(JSON.parse(localStorage.getItem('guanxiang.v1.settings'))).toMatchObject({ theme: 'dark' })
+    expect(JSON.parse(localStorage.getItem('guanxiang.v1.corpusMarks'))).toEqual({})
+  })
+
   it('silently ignores a 401 without recording a successful sync', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ status: 401, ok: false })))
     await expect(syncNow()).resolves.toBe(false)

@@ -1,6 +1,7 @@
 import { apiFetch } from './apiClient.js'
 import {
   DATA_KEYS,
+  applySyncDelta,
   applySyncSnapshot,
   getSyncSnapshot,
 } from '../yijing/storage.js'
@@ -25,7 +26,9 @@ export async function syncNow() {
     const response = await apiFetch('/api/sync', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ data: snapshot }),
+      // since: null —— 网页每轮交的是整份快照,服务端据此只回「与这份不同」的部分(docs/sync-delta.md),
+      // 不需要记游标;老服务端不认 since、照旧整表回传(回包没有 delta 标记)
+      body: JSON.stringify({ data: snapshot, since: null }),
     })
     if (response.status === 401) return false
     if (!response.ok) return false
@@ -39,7 +42,9 @@ export async function syncNow() {
     if (generation !== lifecycleGeneration || serial !== requestSerial) return false
     if (!sameSnapshotTimes(snapshot, getSyncSnapshot())) return false
     const syncedAt = Date.now()
-    const applied = applySyncSnapshot(payload.data, syncedAt)
+    const applied = payload.delta === true
+      ? applySyncDelta(payload.data, syncedAt)
+      : applySyncSnapshot(payload.data, syncedAt)
     if (applied && typeof window !== 'undefined' && typeof window.CustomEvent === 'function') {
       window.dispatchEvent(new window.CustomEvent('gx:sync-complete', { detail: { at: syncedAt } }))
     }
