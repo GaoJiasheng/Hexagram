@@ -552,29 +552,36 @@ struct WenguHomeCard: View {
         let due = review.queue(alive).count
         let notes = alive.filter(\.hasNote).count
         let streak = review.streak()
-        Button { open(.notes) } label: {
-            HStack(alignment: .center, spacing: 16) {
-                Seal(text: "温").frame(width: 48, height: 48).accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("温故").font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
-                    if alive.isEmpty {
-                        Text("划下的句子收在这里").font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
-                        Text("读的时候长按正文选字，划线或写批注；隔几天拿出来温一温。").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
-                            .fixedSize(horizontal: false, vertical: true)
-                    } else {
-                        HStack(alignment: .firstTextBaseline, spacing: 4) {
-                            Text(due > 0 ? "今日待温" : "今天的温完了").font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
-                            if due > 0 { Text("\(due)").font(Fonts.num(24, weight: .bold)).foregroundStyle(Ink.cinnabar); Text("条").font(Fonts.sys(14)).foregroundStyle(Ink.soft) }
-                        }
-                        Text(["札记 \(alive.count)", notes > 0 ? "批注 \(notes)" : nil, streak > 0 ? "连温 \(streak) 天" : nil].compactMap { $0 }.joined(separator: " · "))
-                            .font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(TextScale.shared.isLarge ? 2 : 1).minimumScaleFactor(0.85)
-                    }
+        let info = VStack(alignment: .leading, spacing: 6) {
+            Text("温故").font(Fonts.sys(12, weight: .semibold)).kerning(2).foregroundStyle(Ink.soft)
+            if alive.isEmpty {
+                Text("划下的句子收在这里").font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
+                Text("读的时候长按正文选字，划线或写批注；隔几天拿出来温一温。").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(due > 0 ? "今日待温" : "今天的温完了").font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
+                    if due > 0 { Text("\(due)").font(Fonts.num(24, weight: .bold)).foregroundStyle(Ink.cinnabar); Text("条").font(Fonts.sys(14)).foregroundStyle(Ink.soft) }
                 }
-                Spacer(minLength: 4)
-                if !alive.isEmpty {
-                    action(due: due)
-                } else {
-                    Image(systemName: "chevron.right").font(Fonts.sys(13, weight: .semibold)).foregroundStyle(Ink.faint)
+                .lineLimit(1).fixedSize()
+                Text(["札记 \(alive.count)", notes > 0 ? "批注 \(notes)" : nil, streak > 0 ? "连温 \(streak) 天" : nil].compactMap { $0 }.joined(separator: " · "))
+                    .font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(TextScale.shared.isLarge ? 2 : 1).minimumScaleFactor(0.85)
+            }
+        }
+        let seal = Seal(text: "温").frame(width: 48, height: 48).accessibilityHidden(true)
+        Button { open(.notes) } label: {
+            // 放得下:印 · 字 · 钮一行;放不下(iPad 右栏、系统字号大):钮挪到下一行、撑满
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .center, spacing: 16) {
+                    seal
+                    info.fixedSize(horizontal: true, vertical: false)
+                    Spacer(minLength: 4)
+                    if !alive.isEmpty { action(due: due) }
+                    else { Image(systemName: "chevron.right").font(Fonts.sys(13, weight: .semibold)).foregroundStyle(Ink.faint) }
+                }
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(alignment: .center, spacing: 16) { seal; info; Spacer(minLength: 0) }
+                    if !alive.isEmpty { action(due: due, wide: true) }
                 }
             }
             .padding(18)
@@ -589,14 +596,14 @@ struct WenguHomeCard: View {
         .accessibilityAction(named: "开始温习") { open(.review) }
     }
 
-    private func action(due: Int) -> some View {
+    private func action(due: Int, wide: Bool = false) -> some View {
         Button { open(due > 0 ? .review : .notes) } label: {
             Text(due > 0 ? "开始温习" : "看札记")
                 .font(Fonts.sys(15, weight: .semibold))
                 .foregroundStyle(due > 0 ? .white : Ink.cinnabar)
-                .padding(.horizontal, 16).frame(minHeight: 44)
+                .padding(.horizontal, 16).frame(maxWidth: wide ? .infinity : nil).frame(minHeight: 44)
                 .background(due > 0 ? AnyShapeStyle(Ink.cinnabar.gradient) : AnyShapeStyle(Ink.cinnabar.opacity(0.1)), in: Capsule())
-                .fixedSize()
+                .fixedSize(horizontal: !wide, vertical: false)
         }
         .buttonStyle(.plain)
     }
