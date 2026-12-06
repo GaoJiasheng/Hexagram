@@ -16,12 +16,13 @@ import { CLASS_OF, STAGED, workDir, planUnits, unitNo, unitOpts, hasDataStage, m
 const AUTHORED = path.join(ROOT, 'scripts/authored')
 
 /**
- * 说话人 id 撞车闸(speakerClashes)只对新稿生效。第一轮已上线的这六本过不了,真源不为过闸改动,撞车只打成提示:
- * 多数是同一人的异称(长短经 刘邦 / 汉高帝、曹操 / 魏武帝;韩非子 晋文公重耳 / 晋文公;坛经 大众 / 众人……),
- * 也有真撞车留在线上待另批核改的——长短经 shenzi 慎子 / 申子、zhaozi 赵咨 / 昭子、lixiong 李熊 / 李雄、zhujun 邾君 / 朱隽、
- * tangju 唐且 / 唐睢;韩非子 huoyuezhe 难者 / 或曰者(shape 与单元)。清单见 docs/review/staged-2026-12-07/README.md。
+ * 说话人 id 撞车闸(speakerClashes):不同单元(或单元与 shape)同一 id 而 name 不同即报错。
+ * 第一轮六本(长短经 / 韩非子 / 传习录 / 墨子 / 坛经 / 维摩诘经)原先列在这里只提示,2026-12-07 已逐处核原文清完:
+ * 同一人的异称统一 name(刘邦 / 汉高帝、曹操 / 魏武帝、或曰者 / 难者……),person 组补别称;
+ * 真撞车拆 id——长短经 唐且 / 唐睢(tangsui,配卡存疑)、赵咨 / 昭子(zhaozichu)、李熊 / 李雄(lixiongcheng)、邾君 / 朱隽(zhujunhan),
+ * 申子单元稿跟真源归 shenbuhai;韩非子 卫人之夫 / 卫国人(weiguoren);坛经 五祖门人 / 六祖门人(liuzumenren)。现名单为空,闸对全部书生效。
  */
-export const SPEAKER_CLASH_GRANDFATHERED = new Set(['changduanjing', 'chuanxilu', 'hanfeizi', 'mozi', 'tanjing', 'weimojie'])
+export const SPEAKER_CLASH_GRANDFATHERED = new Set()
 
 /** 从工作目录收三步的产出。返回 { shape, outs, bookOut, missing:[单元号], notes:[…] } 或 { fail }。 */
 export function collectStudy(work, book) {

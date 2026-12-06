@@ -2745,7 +2745,7 @@
         "says": [
           {
             "k": "众曰",
-            "who": "menren"
+            "who": "liuzumenren"
           }
         ]
       },
@@ -2761,7 +2761,7 @@
         "says": [
           {
             "k": "又问曰",
-            "who": "menren"
+            "who": "liuzumenren"
           }
         ]
       },
@@ -2777,7 +2777,7 @@
         "says": [
           {
             "k": "又问",
-            "who": "menren"
+            "who": "liuzumenren"
           }
         ]
       },
@@ -2807,7 +2807,7 @@
         "says": [
           {
             "k": "问曰",
-            "who": "menren"
+            "who": "liuzumenren"
           }
         ]
       },
@@ -8563,6 +8563,9 @@
     },
     "yingzhong": {
       "name": "三郡官僚与门人缁白"
+    },
+    "liuzumenren": {
+      "name": "六祖门人"
     }
   },
   "recite": [

@@ -4006,7 +4006,7 @@
         "says": [
           {
             "k": "谓王曰",
-            "who": "tangju"
+            "who": "tangsui"
           },
           {
             "k": "秦王曰",
@@ -4014,7 +4014,7 @@
           },
           {
             "k": "唐睢曰",
-            "who": "tangju"
+            "who": "tangsui"
           }
         ]
       },
@@ -4063,7 +4063,7 @@
         "says": [
           {
             "k": "昭子曰",
-            "who": "zhaozi"
+            "who": "zhaozichu"
           },
           {
             "k": "对曰",
@@ -6402,7 +6402,7 @@
           },
           {
             "k": "诳尚城中云",
-            "who": "lixiong"
+            "who": "lixiongcheng"
           }
         ]
       },
@@ -10965,11 +10965,11 @@
         "says": [
           {
             "k": "隽曰",
-            "who": "zhujun"
+            "who": "zhujunhan"
           },
           {
             "k": "顾谓张超曰",
-            "who": "zhujun"
+            "who": "zhujunhan"
           }
         ]
       },
@@ -11462,6 +11462,16 @@
         "c-wangba"
       ],
       "layer": "bingquan"
+    },
+    "p-tangju": {
+      "name": "唐且",
+      "kicker": "人物 · 是非条引语",
+      "brief": "〈文下〉是非条引其「专诸怀锥刀」一语。与〈霸纪中〉西说秦王救魏的唐睢是否一人，存疑。"
+    },
+    "p-tangsui": {
+      "name": "唐睢",
+      "kicker": "人物 · 魏使",
+      "brief": "魏人，年九十余，为魏西说秦王发兵相救。与〈文下〉引语的唐且是否一人，存疑。"
     }
   },
   "outline": {
@@ -12818,6 +12828,14 @@
           },
           "note": "答"
         }
+      ],
+      "aliases": [
+        "刘邦",
+        "汉王",
+        "沛公",
+        "高祖",
+        "高帝",
+        "高皇帝"
       ]
     },
     "person:huangshigong": {
@@ -14195,6 +14213,9 @@
           },
           "note": "问"
         }
+      ],
+      "aliases": [
+        "魏文帝"
       ]
     },
     "person:guojia": {
@@ -15051,7 +15072,8 @@
       "kind": "person",
       "name": "杨广",
       "aliases": [
-        "炀帝"
+        "炀帝",
+        "隋炀帝"
       ],
       "items": [
         {
@@ -15366,6 +15388,9 @@
           },
           "note": "答"
         }
+      ],
+      "aliases": [
+        "墨翟"
       ]
     },
     "person:yangxiong": {
@@ -15762,6 +15787,9 @@
           },
           "note": "问"
         }
+      ],
+      "aliases": [
+        "勾践"
       ]
     },
     "person:zhiguo": {
@@ -17713,7 +17741,8 @@
       "set": "person:hanzi"
     },
     "tangju": {
-      "name": "唐且"
+      "name": "唐且",
+      "card": "p-tangju"
     },
     "shenzi": {
       "name": "慎子",
@@ -18899,6 +18928,19 @@
     },
     "wangzi": {
       "name": "王子"
+    },
+    "tangsui": {
+      "name": "唐睢",
+      "card": "p-tangsui"
+    },
+    "zhaozichu": {
+      "name": "昭子"
+    },
+    "lixiongcheng": {
+      "name": "李雄"
+    },
+    "zhujunhan": {
+      "name": "朱隽"
     }
   },
   "recite": [
