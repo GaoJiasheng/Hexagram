@@ -60,7 +60,7 @@ private struct Root: View {
     private func env(_ k: String, _ d: String) -> String { ProcessInfo.processInfo.environment[k] ?? d }
     var body: some View {
         Group {
-            if demo.isEmpty { DeskHome() }
+            if demo.isEmpty { DeskTabs() }
             else if !ready { Ink.paper.ignoresSafeArea() }
             else if demo == "finish", let b = Library.shared.book(env("DESK_BOOK", "daodejing")) {
                 // 有真实记录用真实的;没有就用示例数字(页面上标「示例」)
@@ -236,7 +236,7 @@ private struct Root: View {
         }
     }
     #else
-    var body: some View { DeskHome() }
+    var body: some View { DeskTabs() }
     #endif
 }
 

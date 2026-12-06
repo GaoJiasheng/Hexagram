@@ -142,6 +142,10 @@ struct WenguScreen: View {
         .onChange(of: WenguRouter.shared.request) { _, r in
             if let r { face = r; WenguRouter.shared.request = nil }
         }
+        .onAppear {
+            // 一级导航里第一次切到温故时,深链的请求可能早于这一页出现
+            if let r = WenguRouter.shared.request { face = r; WenguRouter.shared.request = nil }
+        }
     }
 
     private var facePicker: some View {

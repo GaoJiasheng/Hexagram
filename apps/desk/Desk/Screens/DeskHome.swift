@@ -22,6 +22,10 @@ struct DeskHome: View {
     private static let shelfCap = 12
     private var stats: Stats { .shared }
     @Environment(\.horizontalSizeClass) private var hSize
+    /// 在一级导航(DeskTabs)里:温故、统计切过去,不在书桌自己的栈里 push。
+    @Environment(\.inDeskTabs) private var inTabs
+    private func openWengu(_ f: WenguFace) { if inTabs { DeskNav.shared.openWengu(f) } else { wengu = f } }
+    private func openStats() { if inTabs { DeskNav.shared.open(.stats) } else { showStats = true } }
     private var pad: Bool { hSize == .regular }
     /// iPad 放大系数
     private var k: CGFloat { pad ? 1.3 : 1 }
@@ -60,7 +64,7 @@ struct DeskHome: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             if !library.shelf.isEmpty {
                                 VStack(alignment: .leading, spacing: 30) {
-                                    WenguHomeCard { wengu = $0 }
+                                    WenguHomeCard { openWengu($0) }
                                     week(wide: false)
                                     today
                                 }
@@ -70,7 +74,7 @@ struct DeskHome: View {
                     } else {
                         if let b = recent { resumeCard(b) }
                         if library.shelf.isEmpty { emptyDesk; addButton } else {
-                            WenguHomeCard { wengu = $0 }
+                            WenguHomeCard { openWengu($0) }
                             week(wide: pad && contentW >= 720)      // iPad mini 竖屏放不下右边三句(会截成「1 小时 2…」)
                             shelf
                             today
@@ -110,9 +114,10 @@ struct DeskHome: View {
         // 深链 guanxiangdesk://wengu[/review]:先收起正开着的面板,再打开温故(已开着的由温故自己换面)
         .onChange(of: router.request) { _, r in
             guard let r, wengu == nil else { return }
-            router.request = nil
             let busy = showCatalog || showAccount || showGoal || home != nil || reading != nil || showStats
             showCatalog = false; showAccount = false; showGoal = false; home = nil; reading = nil; showStats = false
+            if inTabs { return }           // 一级导航那边切到温故(这里只负责收起开着的面板)
+            router.request = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + (busy ? 0.6 : 0)) { wengu = r }
         }
         .sheet(isPresented: $showGoal) { GoalSheet() }
@@ -120,11 +125,11 @@ struct DeskHome: View {
         .task { if ProcessInfo.processInfo.environment["DESK_ACCOUNT"] == "1" { try? await Task.sleep(nanoseconds: 800_000_000); showAccount = true } }
         // DESK_OPEN=bookhome DESK_BOOK=…:走真实的弹出方式打开书首页(iPad 全屏、手机页卡)
         .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "bookhome", let b = library.book(ProcessInfo.processInfo.environment["DESK_BOOK"] ?? "") { try? await Task.sleep(nanoseconds: 1_200_000_000); home = b } }
-        .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "stats" { try? await Task.sleep(nanoseconds: 900_000_000); showStats = true } }
+        .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "stats" { try? await Task.sleep(nanoseconds: 900_000_000); openStats() } }
         // DESK_OPEN=wengu / review:直接打开温故的札记 / 温习
         .task {
             let o = ProcessInfo.processInfo.environment["DESK_OPEN"]
-            if o == "wengu" || o == "review" { try? await Task.sleep(nanoseconds: 1_200_000_000); wengu = o == "review" ? .review : .notes }
+            if o == "wengu" || o == "review" { try? await Task.sleep(nanoseconds: 1_200_000_000); openWengu(o == "review" ? .review : .notes) }
         }
         .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "catalog" { try? await Task.sleep(nanoseconds: 900_000_000); catalogFocus = ProcessInfo.processInfo.environment["DESK_FOCUS"]; showCatalog = true } }
         #endif
@@ -170,7 +175,7 @@ struct DeskHome: View {
             }
             Spacer()
             HStack(spacing: 10) {
-                WenguButton(scale: pad ? 1.15 : 1) { wengu = .notes }
+                WenguButton(scale: pad ? 1.15 : 1) { openWengu(.notes) }
                 AccountButton(scale: pad ? 1.15 : 1) { showAccount = true }
             }
             .padding(.top, 4)
@@ -215,7 +220,7 @@ struct DeskHome: View {
         let days = stats.thisWeekDays
         let todayIdx = (Calendar.current.component(.weekday, from: Date()) + 5) % 7
         let streak = stats.streakWeeks
-        return Button { showStats = true } label: {
+        return Button { openStats() } label: {
             HStack(spacing: 16) {
                 WeekRing(progress: Double(done) / Double(max(goal, 1)), size: 78, line: 9, showPercent: true)
                 VStack(alignment: .leading, spacing: 8) {
