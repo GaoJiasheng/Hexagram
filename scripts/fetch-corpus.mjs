@@ -10,6 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { t2s, clean, isJunk as isJunkBase, createFetcher } from './lib/wikisource.mjs'
+import { normalizeTitle } from './lib/title-variants.mjs'
 import { isValidGanZhi, monthGan, hourGan } from '../src/features/shared/ganzhi/index.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -759,7 +760,9 @@ async function main() {
         // 单页按标题切多章(金刚经 32 分)
         for (const c of parsePageChapters(wikitext, warnings, page, book)) {
           const prefix = book.titlePrefix?.[pi]
-          chapters.push({ no: chapters.length + 1, title: (prefix ? `${prefix} · ${c.title}` : c.title).replaceAll('\u3479', '会'), paragraphs: c.paragraphs })  // 章题里的四库写本异体 㑹(U+3479)→会;正文照录不动
+          // 章题里的四库 / 旧刻异体字按 lib/title-variants.mjs 的映射表归正(㑹→会、䨇→双、㸔→看……)。
+          // **只订章题,正文一律照录不动**;源页篇题判据(各 config 的 keep/extra)匹配的是映射前的原字,故仍须在拼好题之后做。
+          chapters.push({ no: chapters.length + 1, title: normalizeTitle(prefix ? `${prefix} · ${c.title}` : c.title), paragraphs: c.paragraphs })
         }
         continue
       }

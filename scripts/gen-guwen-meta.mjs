@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { t2s, createFetcher } from './lib/wikisource.mjs'
+import { normalizeTitle } from './lib/title-variants.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE_FILE = path.join(ROOT, 'scripts/.cache/wikisource.json')
@@ -32,7 +33,7 @@ for (const raw of wt.split('\n')) {
   const m = line.match(/^#\s*([^\[]*?)[\s　]*\[\[古文觀止\/卷(\d+)#([^|\]]+)\|([^\]]+)\]\]\s*$/)
   if (!m || !vol) continue
   const source = t2s(m[1].trim())
-  const title = t2s(m[4].trim())
+  const title = normalizeTitle(t2s(m[4].trim()))   // 篇题异体字与 fetch-corpus 的章题同一张表(䓨→罃),否则下面与正文逐篇核对会对不上
   pieces.push({ no: pieces.length + 1, title, source, vol: vol.no })
   vol.to = pieces.length
 }
