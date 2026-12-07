@@ -43,6 +43,40 @@ export const BOOKS = [
     exactChapters: PL.songci.poems.length,
     // 第 179 首底本是链接式标题 ==[[青玉案 (辛棄疾)]]==(正文转嵌该页),章题带半角括号;归成全书体例(2026-12-07)
     titleFixes: [{ from: '青玉案 (辛弃疾)', to: '青玉案（辛弃疾）', reason: '链接式标题半角括号归全角' }],
+    // 补回小序(2026-12-07):朱本有 20 首第 0 段只作「（小序略）」。从作者词集 / 单篇页按起止标记切出原序**顶替**这一段,
+    // 段号不动(其后各段译文 / 注 / 白话 / 读法 k 一概不挪)。取页与起止经代理认定 + 独立代理复核(scripts/desk/jobs/README.md songci-xu)。
+    // 四庫 / 叢刊扫描页是无标点白文:原文仍是白文,断句另存 scripts/authored/songci-punct.json(punctLayer,去标点逐字核)。
+    // 未补的 3 首仍作「（小序略）」——维基文库现有各本此词前都不载序:洞仙歌(李元膺,第 93)、惜黄花慢(吴文英,第 236)、曲游春(周密,第 258)。
+    punctLayer: true,
+    prefaceExcerpts: [
+      { no: 66, title: '洞仙歌（苏轼）', page: '洞仙歌（冰肌玉骨）', start: '仆七岁时，见眉山老尼', end: '洞仙歌令》乎？乃为足之。', replaceFirst: '（小序略）' },
+      // 白石道人歌曲 (四庫全書本)/卷3(无标点白文,断句在 songci-punct.json)
+      { no: 185, title: '庆宫春（姜夔）', page: 'Page:文淵閣四庫全書_1488冊.djvu/281', joinAll: true, skchar: true, start: '绍熙辛亥除夕予别石湖', end: '此行既归各得五十余解', replaceFirst: '（小序略）' },
+      // 白石道人詩集 (四部叢刊本)/歌曲卷三(无标点白文,断句在 songci-punct.json)
+      { no: 186, title: '齐天乐（姜夔）', page: 'Page:Sibu Congkan1288-姜夔-白石道人詩集-2-2.djvu/70', joinAll: true, start: '丙辰岁与张功父会饮', end: '镂象齿为楼观以贮之', replaceFirst: '（小序略）' },
+      // 白石道人詩集 (四部叢刊本)/歌曲卷三(无标点白文,断句在 songci-punct.json)
+      { no: 187, title: '琵琶仙（姜夔）', page: 'Page:Sibu Congkan1288-姜夔-白石道人詩集-2-2.djvu/79', joinAll: true, start: '呉都赋云户藏烟浦家具', end: '时父载酒南郭感遇成歌', replaceFirst: '（小序略）' },
+      // 白石道人詩集 (四部叢刊本)/歌曲卷三(无标点白文,断句在 songci-punct.json)
+      { no: 189, title: '念奴娇（姜夔）', pages: ['Page:Sibu Congkan1288-姜夔-白石道人詩集-2-2.djvu/74', 'Page:Sibu Congkan1288-姜夔-白石道人詩集-2-2.djvu/75'], joinAll: true, start: '予客武陵湖北宪治在焉', end: '光景竒绝故以此句写之', replaceFirst: '（小序略）' },
+      { no: 190, title: '扬州慢（姜夔）', page: '揚州慢', unwrapStar: true, start: '淳熙丙申至日，予过维扬', end: '以为有《黍离》之悲也。', replaceFirst: '（小序略）' },
+      // 白石道人歌曲 (四庫全書本)/卷4(无标点白文,断句在 songci-punct.json)
+      { no: 191, title: '长亭怨慢（姜夔）', page: 'Page:文淵閣四庫全書_1488冊.djvu/288', joinAll: true, skchar: true, start: '予颇喜自制曲初率意', end: '人何以堪此语予深爱之', replaceFirst: '（小序略）' },
+      { no: 192, title: '淡黄柳（姜夔）', page: '淡黃柳', start: '客居合肥南城赤阑桥', end: '因度此阕，以纾客怀。', replaceFirst: '（小序略）' },
+      { no: 193, title: '暗香（姜夔）', page: '暗香', unwrapStar: true, start: '辛亥之冬，予载雪诣石湖', end: '乃名之暗香、疎影。', replaceFirst: '（小序略）' },
+      { no: 195, title: '翠楼吟（姜夔）', page: '翠樓吟 (姜夔)', unwrapStar: true, start: '淳熙丙午冬，武昌安逺', end: '且伤今之离索也。', replaceFirst: '（小序略）' },
+      // 白石道人歌曲 (四庫全書本)/卷2(无标点白文,断句在 songci-punct.json)
+      { no: 196, title: '杏花天（姜夔）', page: 'Page:文淵閣四庫全書_1488冊.djvu/276', joinAll: true, skchar: true, start: '丙午之冬发沔口丁未', end: '风日清淑小舟挂席容与波上', replaceFirst: '（小序略）' },
+      // 白石道人歌曲 (四庫全書本)/卷3(无标点白文,断句在 songci-punct.json)
+      { no: 197, title: '一萼红（姜夔）', page: 'Page:文淵閣四庫全書_1488冊.djvu/282', joinAll: true, skchar: true, start: '丙午人日予客长沙别驾', end: '湘波容与兴尽悲来醉唫成调', replaceFirst: '（小序略）' },
+      // 白石道人歌曲 (四庫全書本)/卷3(无标点白文,断句在 songci-punct.json)
+      { no: 198, title: '霓裳中序第一（姜夔）', page: 'Page:文淵閣四庫全書_1488冊.djvu/280', joinAll: true, skchar: true, start: '丙午岁留长沙登祝融', end: '不自知其辞之怨抑也', replaceFirst: '（小序略）' },
+      { no: 200, title: '唐多令（刘过）', page: '唐多令·蘆葉滿汀洲', start: '安远楼小集，侑觞歌板', end: '时八月五日也。', replaceFirst: '（小序略）' },
+      { no: 253, title: '永遇乐（刘辰翁）', page: '永遇樂 (璧月初晴)', fromNotes: true, start: '予自乙亥上元诵李易安', end: '虽辞情不及，而悲苦过之。', replaceFirst: '（小序略）' },
+      // 山中白雲詞 (四庫全書本)/卷1(无标点白文,断句在 songci-punct.json)
+      { no: 265, title: '八声甘州（张炎）', page: 'Page:文淵閣四庫全書_1488冊.djvu/462', joinAll: true, skchar: true, start: '庚寅岁沈尧道同余北归', end: '又复别去赋此曲并寄赵学舟', replaceFirst: '（小序略）' },
+      // 山中白雲詞 (四庫全書本)/卷2(无标点白文,断句在 songci-punct.json)
+      { no: 268, title: '月下笛（张炎）', page: 'Page:文淵閣四庫全書_1488冊.djvu/471', joinAll: true, skchar: true, start: '孤游万竹山中闲门', end: '时寓甬东积翠山舍', replaceFirst: '（小序略）' },
+    ],
   },
   {
     slug: 'songci-buyi',
