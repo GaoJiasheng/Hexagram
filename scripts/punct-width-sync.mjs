@@ -21,7 +21,7 @@ const BASE = process.argv.find((a) => a.startsWith('--base='))?.slice(7) || 'HEA
 const rel = (f) => path.join(ROOT, f)
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 30 })
 
-const HW = /[,?;:!.()[\]"]/
+const HW = /[,?;:!.()[\]"－．︰]/   // 全角「－」「．」「︰」:荀子破折号「－－」、维摩诘经间隔点、竖排冒号(2026-12-07 补)
 const HAN = /[㐀-鿿豈-﫿\u{20000}-\u{3134f}]/u
 const hanCount = (s) => [...s].filter((c) => HAN.test(c)).length
 const ANCHOR_KEYS = new Set(['original', 'term', 'k', 'q', 'quote', 'kw', 'cite', 'text'])

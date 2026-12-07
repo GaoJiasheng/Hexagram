@@ -3,7 +3,9 @@
 // (==徐愛引言==、==答顧東橋書== 等)作标题剔除,余下语录/书信文各为一段(同孟子逐卷模式)。
 // 原文一律来自抓取,严禁手改。
 export const BOOKS = [
-  { slug: 'chuanxilu', widenPunct: '?,', title: '传习录', pages: ['傳習錄/卷上', '傳習錄/卷中', '傳習錄/卷下'], exactChapters: 3 },
+  { slug: 'chuanxilu', widenPunct: '?,', title: '传习录', pages: ['傳習錄/卷上', '傳習錄/卷中', '傳習錄/卷下'], exactChapters: 3,
+    // 卷中钱德洪序「昔南元善刻《博习录》于越」:《王文成公全书》(四部丛刊本)语录卷二、王阳明集卷二均作《传习录》(2026-12-07)
+    inlineFixes: [{ ch: 2, from: '刻《博习录》于越', to: '刻《传习录》于越', reason: '「传」讹「博」,据王文成公全书' }] },
   // 心学扩(Wave 3):《大学问》王阳明晚年纲领,钱德洪录,问答体单页一章。
   { slug: 'daxuewen', title: '大学问', pages: ['大學問'], exactChapters: 1 },
 ]

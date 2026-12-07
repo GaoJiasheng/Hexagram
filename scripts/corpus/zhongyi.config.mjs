@@ -35,7 +35,14 @@ const LINGSHU_PICKS = [
 
 export const BOOKS = [
   { slug: 'suwen', title: '黄帝内经·素问', pages: SUWEN_JUAN, splitHeadings: true, pickHeadings: SUWEN_PICKS, exactChapters: 15 },
-  { slug: 'lingshu', title: '黄帝内经·灵枢', pages: LINGSHU_JUAN, splitHeadings: true, pickHeadings: LINGSHU_PICKS, exactChapters: 8 },
+  { slug: 'lingshu', title: '黄帝内经·灵枢', pages: LINGSHU_JUAN, splitHeadings: true, pickHeadings: LINGSHU_PICKS, exactChapters: 8,
+    // 九针十二原:维基录入「未呟其疾」「呟其应」(呟为录入讹字)、「刺之微 在速迟」(多一空格);
+    // 四部丛刊本《黄帝素问灵枢经》卷一、四库本《灵枢经》卷一均作「未覩其疾」「覩其应」「刺之微在速迟」(2026-12-07)
+    inlineFixes: [
+      { ch: 1, from: '未呟其疾', to: '未睹其疾', reason: '「睹」讹「呟」,据四部丛刊本 / 四库本' },
+      { ch: 1, from: '呟其应', to: '睹其应', reason: '同上' },
+      { ch: 1, from: '刺之微 在速迟', to: '刺之微在速迟', reason: '剔录入空格,据四部丛刊本 / 四库本' },
+    ] },
   // 伤寒论:单页,卷第一..十(==)空、辨…病脉证并治(===)有文(22 篇);林億校序/张仲景原序(序$)自动跳。
   // 勘误(2026-12-07):维基底本第二四三条吴茱萸汤药味行后混入「(君)+四逆散(臣)+牡丹皮(佐)……薄荷(史)」一串君臣佐使标注
   // (半角括号、「泽舍」「黄莲」「史」讹字,体例与全书方药行不合,非《伤寒论》本文),整段换回只有四味药的那一行;段数不变。
@@ -56,5 +63,7 @@ export const BOOKS = [
       to: '寸口脉沉滑者，中有水气，面目肿大，有热，名曰风水。视人之目窠上微拥，如蚕新卧起状，其颈脉动，时时咳，按其手足上，陷而不起者，风水。', reason: '剔混入正文的校记' },
   ] },
   // 难经补全(扩展):《黄帝八十一难经》单页,81 == 难 标题,splitHeadings 切;问答体,守研习不诊疗。
-  { slug: 'nanjing', widenPunct: '?;:,()', title: '难经', pages: ['難經'], splitHeadings: true, exactChapters: 81 },
+  { slug: 'nanjing', widenPunct: '?;:,()', title: '难经', pages: ['難經'], splitHeadings: true, exactChapters: 81,
+    // 二十七难「?霈妄行」缺字:难经悬解、图书编(四库本)、奇经八脉考引均作「霶霈妄行」(2026-12-07)
+    inlineFixes: [{ ch: 27, from: '?霈', to: '霶霈', reason: '缺字补「霶」,据难经悬解 / 图书编 / 奇经八脉考' }] },
 ]
