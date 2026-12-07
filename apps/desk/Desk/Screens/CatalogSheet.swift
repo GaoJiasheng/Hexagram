@@ -21,6 +21,8 @@ struct CatalogSheet: View {
     @State private var shelfTag: String?
     @AppStorage("desk.shelf.sort") private var shelfSortRaw = ShelfSort.category.rawValue
     @State private var preview: ShelfItem?
+    @State private var shelfSeeded = false
+    @State private var pendingFocus: String?
     private var shelfSort: ShelfSort { ShelfSort(rawValue: shelfSortRaw) ?? .category }
     private var shelf: ShelfStore { .shared }
     private var store: DeskbookStore { .shared }
@@ -210,7 +212,22 @@ struct CatalogSheet: View {
                     let og = officialGroups
                     if og.reduce(0, { $0 + $1.1.count }) > 24 { collapsed.formUnion(og.map { "o|" + $0.0 }) }
                 }
-                if let f = focus { focus = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { withAnimation { proxy.scrollTo(f, anchor: .top) } } }
+                if shelf.visibleItems.count > 0 { shelfSeeded = true }
+                if let f = focus {
+                    focus = nil
+                    // 书房的书目要等书目接口回来才有:那一栏还没出来就先记着,书目到了再滚过去
+                    if f == "shelf" && shelf.visibleItems.isEmpty { pendingFocus = f }
+                    else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { withAnimation { proxy.scrollTo(f, anchor: .top) } } }
+                }
+            }
+            .onChange(of: shelf.visibleItems.count) { _, n in
+                guard n > 0 else { return }
+                // 打开时书房还空着(第一次登录、换了设备):书目到了再按「书多就收着」收一次门类,别一下子摊开一百多本
+                if !shelfSeeded {
+                    shelfSeeded = true
+                    if n > 24 { collapsed.formUnion(shelfGroups.map { "s|" + $0.0 }) }
+                }
+                if let f = pendingFocus { pendingFocus = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { withAnimation { proxy.scrollTo(f, anchor: .top) } } }
             }
         }
     }
@@ -273,8 +290,11 @@ struct CatalogSheet: View {
                     ForEach(ShelfSort.allCases) { s in Label(s.label, systemImage: s.icon).tag(s.rawValue) }
                 }
             } label: {
-                Label(shelfSort.label, systemImage: "arrow.up.arrow.down")
-                    .font(Fonts.sys(13, weight: .semibold)).foregroundStyle(Ink.cinnabar)
+                HStack(spacing: 3) {
+                    Image(systemName: "arrow.up.arrow.down").font(Fonts.sys(11, weight: .bold))
+                    Text(shelfSort.label).font(Fonts.sys(13, weight: .semibold)).lineLimit(1)
+                }
+                    .foregroundStyle(Ink.cinnabar)
                     .padding(.horizontal, 10).frame(minHeight: 34)
                     .background(Ink.cinnabar.opacity(0.08), in: Capsule())
             }

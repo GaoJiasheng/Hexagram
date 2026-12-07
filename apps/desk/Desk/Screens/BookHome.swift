@@ -328,6 +328,14 @@ struct ArticleTOCSheet: View {
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic),
                         prompt: fullText ? (book.isCollection ? "篇名、作者或正文里的字" : "章名或正文里的字") : (book.isCollection ? "篇名或作者" : "章号或篇名"))
+            #if DEBUG
+            // DESK_TOC_Q=字:目录一打开就搜好(验正文搜索);DESK_TOC_SECTIONS=1:本篇小节展开
+            .onAppear {
+                let env = ProcessInfo.processInfo.environment
+                if let s = env["DESK_TOC_Q"], query.isEmpty { query = s }
+                if env["DESK_TOC_SECTIONS"] == "1" { sectionsOpen = true }
+            }
+            #endif
             .task(id: query) {
                 guard fullText else { return }
                 let q = query.trimmingCharacters(in: .whitespaces)
