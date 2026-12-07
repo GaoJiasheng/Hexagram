@@ -310,6 +310,8 @@ struct BookHomeScreen: View {
     @State private var askRemove = false
     /// 打开着的脑图(walk = 一打开就从根走读)
     @State private var mapOpen: HomeMapOpen?
+    /// iPad 全屏时顶上下拉收起拉到了几成
+    @State private var pull: CGFloat = 0
     @State private var showMarks = false
     @State private var recite: ReciteTarget?
     @State private var quiz: QuizTarget?
@@ -445,11 +447,14 @@ struct BookHomeScreen: View {
                     .frame(maxWidth: wide ? 1120 : 720)
                     .frame(maxWidth: .infinity)
                     .padding(.bottom, 40)
+                    // iPad 上书首页铺满全屏(手机上是页卡,本来就能往下拉收起):滚到顶再往下拉也收起
+                    .modifier(PadPullClose(pull: $pull) { dismiss() })
                 }
                 .background(book.theme.paperColor.ignoresSafeArea())
                 .ignoresSafeArea(edges: .top)
             }
             .ignoresSafeArea(edges: .top)
+            .overlay(alignment: .top) { PullCloseIndicator(progress: pull).padding(.top, 4) }
             // 深色下题图浅处在顶栏底下时,系统「关闭」钮(iOS 26 玻璃)透出浅底、钮字发淡:顶上垫一层由深到透的底衬,
             // 玻璃取到的底色压暗;钮本身照旧是系统样式。浅色下不垫(浅底上钮字本来就清楚)。
             .overlay(alignment: .top) {
@@ -1094,5 +1099,14 @@ private struct BookHomePresenter<C: View>: ViewModifier {
         } else {
             content.sheet(item: $item, content: page)
         }
+    }
+}
+
+/// iPad 上书首页是全屏,没有页卡那一下往下拉:补上「滚到顶下拉收起」。手机上是页卡,不挂(免得与页卡自己的下拉打架)。
+private struct PadPullClose: ViewModifier {
+    @Binding var pull: CGFloat
+    let close: () -> Void
+    func body(content: Content) -> some View {
+        if UIDevice.current.userInterfaceIdiom == .pad { content.pullToClose($pull, onClose: close) } else { content }
     }
 }

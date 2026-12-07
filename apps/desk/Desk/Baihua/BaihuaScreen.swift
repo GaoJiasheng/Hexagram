@@ -102,6 +102,8 @@ struct BaihuaScreen: View {
     @AppStorage(TextSize.key) private var textSize = TextSize.standard.rawValue
     @AppStorage(ReadingFont.key) private var fontRaw = ReadingFont.song.rawValue
     @State private var top: Int?
+    /// 顶上下拉收起拉到了几成(0–1)
+    @State private var pull: CGFloat = 0
     @State private var sheet: BHSheet?
     @State private var clock = ReadClock()
     @State private var flashToken = 0
@@ -148,7 +150,9 @@ struct BaihuaScreen: View {
                     ScrollViewReader { proxy in
                         ScrollView {
                             LazyVStack(alignment: .leading, spacing: 0) {
-                                header(c, width: w, col: col, top: geo.safeAreaInsets.top, reserve: reserve).padding(.top, -inset(geo)).id(-1)
+                                header(c, width: w, col: col, top: geo.safeAreaInsets.top, reserve: reserve).padding(.top, -inset(geo))
+                                    .pullToClose($pull) { dismiss() }      // 滚到顶再往下拉:收起(docs/desk-gestures.md)
+                                    .id(-1)
                                 ForEach(Array(c.blocks.enumerated()), id: \.offset) { i, b in
                                     block(b, i, c, col: col, fs: fs)
                                         .padding(.top, gapBefore(b, i, c, fs: fs))
@@ -227,6 +231,7 @@ struct BaihuaScreen: View {
                 }
             }
             .overlay(alignment: .top) { chrome(sideTOC: sideTOC) }
+            .overlay(alignment: .top) { PullCloseIndicator(progress: pull).padding(.top, 52) }
             .highlightUndoBar(enabled: sheet == nil)
         }
         .onAppear {

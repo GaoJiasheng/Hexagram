@@ -17,6 +17,8 @@ private struct ReviewRun: Equatable {
 struct ReviewFace: View {
     let open: (Highlight) -> Void
     @State private var run: ReviewRun?
+    /// 第一次翻开卡时的一行轻提示
+    @State private var swipeTip: String?
     #if DEBUG
     @State private var debugStarted = false
     #endif
@@ -203,7 +205,25 @@ struct ReviewFace: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     progress(r)
-                    ReviewCardView(h: h, mode: mode, revealed: r.revealed || mode == .reread, again: isAgain)
+                    let shown = r.revealed || mode == .reread
+                    ReviewCardView(h: h, mode: mode, revealed: shown, again: isAgain)
+                        // 没翻开时点卡就翻开;翻开后右滑记得、左滑忘了(回炉的那张两边都是「看过了」),模糊仍点钮
+                        .contentShape(Rectangle())
+                        .onTapGesture { if !shown { withAnimation(.easeOut(duration: 0.2)) { run?.revealed = true } } }
+                        .modifier(SwipeJudge(enabled: shown,
+                                             left: (isAgain ? "看过了" : ReviewGrade.forgot.label, isAgain ? Ink.soft : Self.tint(.forgot)),
+                                             right: (isAgain ? "看过了" : ReviewGrade.remembered.label, isAgain ? Ink.soft : Self.tint(.remembered))) { side in
+                            if isAgain { advance(nil) } else { advance(side == .right ? .remembered : .forgot) }
+                        })
+                        .accessibilityAction(named: isAgain ? "看过了" : shown ? "记得" : "翻开对照") {
+                            if !shown { run?.revealed = true } else if isAgain { advance(nil) } else { advance(.remembered) }
+                        }
+                        .accessibilityAction(named: "忘了") { if shown && !isAgain { advance(.forgot) } }
+                        .onChange(of: shown) { _, on in if on && !isAgain { showSwipeTip() } }
+                    if let t = swipeTip {
+                        GestureTip(text: t, icon: "hand.draw") { withAnimation(.easeOut(duration: 0.2)) { swipeTip = nil } }
+                            .frame(maxWidth: .infinity)
+                    }
                     if r.revealed || mode == .reread {
                         if isAgain {
                             primary("看过了", icon: "checkmark") { advance(nil) }
@@ -257,12 +277,24 @@ struct ReviewFace: View {
         return ViewThatFits(in: .horizontal) { row; col }
     }
 
-    private func gradeButton(_ g: ReviewGrade, _ card: ReviewCard?) -> some View {
-        let tint: Color = switch g {
+    static func tint(_ g: ReviewGrade) -> Color {
+        switch g {
         case .forgot: Ink.cinnabar
         case .fuzzy: Color(UIColor.pair("#B7791F", "#E0A84E"))
         case .remembered: Color(UIColor.pair("#3F7A4E", "#78B487"))
         }
+    }
+
+    /// 第一次翻开一张卡:卡下一行「右滑记得 · 左滑忘了」(只出这一次;开关关了不出)。
+    private func showSwipeTip() {
+        guard DeskGesture.cardSwipe.isOn, !GestureTips.seen(GestureTips.review) else { return }
+        GestureTips.markSeen(GestureTips.review)
+        withAnimation(.spring(duration: 0.35)) { swipeTip = "翻开后：右滑记得 · 左滑忘了" }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { withAnimation(.easeOut(duration: 0.25)) { swipeTip = nil } }
+    }
+
+    private func gradeButton(_ g: ReviewGrade, _ card: ReviewCard?) -> some View {
+        let tint = Self.tint(g)
         let next = ReviewRule.nextLabel(card, g)
         return Button {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
