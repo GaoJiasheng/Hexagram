@@ -1,8 +1,8 @@
 import SwiftUI
 import UIKit
 
-/// 目录里点了什么:一章(0 = 全书总览),或本篇的一个小节(块下标)。
-enum TOCPick { case chapter(Int), section(Int) }
+/// 目录里点了什么:一章(0 = 全书总览)、本篇的一个小节(块下标),或正文搜索的一处(章号, 块下标)。
+enum TOCPick { case chapter(Int), section(Int), block(Int, Int) }
 
 extension BookInfo {
     /// 观书式的书:有全书总览或思想脑图的现代书——首页分「总纲 / 分章」两层,目录把总纲单列在顶上。
@@ -151,7 +151,7 @@ private struct HubTile: View {
 }
 
 /// 书 / 文集的目录:书头(进度、声明)→ 全书各章(按分部)。
-/// 观书式的书:顶上「总纲」两张卡片(总览、脑图),下面「分章」;只列全书,不列正读这一篇的小节。
+/// 观书式的书:顶上「总纲」两张卡片(总览、脑图),正读这一篇的小节收成一行「本篇小节」,下面「分章」。
 /// 别的书 / 文集:正读这一篇的小节另起「本篇」一组。
 struct ArticleTOCSheet: View {
     let book: BookInfo
@@ -165,9 +165,39 @@ struct ArticleTOCSheet: View {
     var openMap: (() -> Void)? = nil
     let pick: (TOCPick) -> Void
     @State private var query = ""
+    @State private var sectionsOpen = false
+    @State private var hits: [ArticleHit] = []
+    @State private var searching = false
+    @State private var articles: [(no: Int, blocks: [BHBlock])]?
+    /// 书包的文章书可以搜正文(官方典籍的正文搜索在阅读页的「查」里)
+    private var fullText: Bool { book.isDeskbook && book.isArticleBook }
+
+    private func hitRow(_ h: ArticleHit) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(h.no == 0 ? "全书总览" : (pack.chapter(h.no).map { book.isCollection ? $0.title : $0.numberedLabel(unit: book.unit) } ?? "第 \(h.no) \(book.unit)"))
+                .font(Fonts.sys(12, weight: .semibold)).foregroundStyle(h.no == current ? accent : Ink.faint).lineLimit(1)
+            (Text(h.before).foregroundStyle(Ink.soft) + Text(h.match).foregroundStyle(accent).bold() + Text(h.after).foregroundStyle(Ink.soft))
+                .font(Fonts.song(15)).lineLimit(3)
+        }
+        .padding(.vertical, 3)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
     @Environment(\.dismiss) private var dismiss
     private var accent: Color { book.theme.accentColor }
     private var hub: Bool { pinnedHub && book.isHub(pack) }
+
+    private var sectionRows: some View {
+        ForEach(sections, id: \.index) { s in
+            Button { pick(.section(s.index)) } label: {
+                HStack {
+                    Text(s.title).font(Fonts.song(16)).foregroundStyle(Ink.text).multilineTextAlignment(.leading)
+                    Spacer()
+                    if s.index == currentSection { Image(systemName: "bookmark.fill").foregroundStyle(accent).accessibilityLabel("读到这里") }
+                }
+            }
+        }
+    }
 
     private var parts: [BookPart] {
         book.parts.isEmpty ? [BookPart(title: "", from: 1, to: pack.chapters.count, note: nil)] : book.parts
@@ -234,19 +264,27 @@ struct ArticleTOCSheet: View {
                         .buttonStyle(.plain)
                     }
                 }
-                if !hub, q.isEmpty, sections.count > 1 {
+                // 正读这一篇的小节。观书式的书也给(总览近万字、一章五千字,手机竖屏没有右边的小目录,此前在篇内只能一路滑):
+                // 收成一行「本篇小节」,点开再列,免得把下面的分章挤下去
+                if q.isEmpty, sections.count > 1 {
                     Section {
-                        ForEach(sections, id: \.index) { s in
-                            Button { pick(.section(s.index)) } label: {
-                                HStack {
-                                    Text(s.title).font(Fonts.song(16)).foregroundStyle(Ink.text)
-                                    Spacer()
-                                    if s.index == currentSection { Image(systemName: "bookmark.fill").foregroundStyle(accent).accessibilityLabel("读到这里") }
+                        if hub {
+                            DisclosureGroup(isExpanded: $sectionsOpen) {
+                                sectionRows
+                            } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("本篇小节 · \(sections.count) 处").font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
+                                    if let c = currentSection, let t = sections.first(where: { $0.index == c })?.title {
+                                        Text("读到「\(t)」").font(Fonts.sys(12)).foregroundStyle(Ink.faint).lineLimit(1)
+                                    }
                                 }
                             }
+                            .tint(accent)
+                        } else {
+                            sectionRows
                         }
                     } header: {
-                        Text("本篇")
+                        if !hub { Text("本篇") }
                     }
                 }
                 ForEach(Array(parts.enumerated()), id: \.element) { k, p in
@@ -270,11 +308,37 @@ struct ArticleTOCSheet: View {
                         }
                     }
                 }
+                // 文章书:正文里的命中(章名筛过之后再列;点一处落到那一块)
+                if fullText, !q.isEmpty {
+                    Section {
+                        if hits.isEmpty {
+                            Text(searching ? "正文里找着…" : "正文里没有「\(q)」").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
+                        }
+                        ForEach(hits) { h in
+                            Button { pick(.block(h.no, h.block)) } label: { hitRow(h) }
+                                .buttonStyle(.plain)
+                        }
+                    } header: {
+                        TOCHeader(title: "正文里", note: hits.isEmpty ? nil : (hits.count >= 200 ? "前 200 处" : "\(hits.count) 处"))
+                    }
+                }
             }
             .listStyle(.insetGrouped)
             .onAppear { if hub && current > 2 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { proxy.scrollTo("c\(current)", anchor: .center) } } }
             }
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: book.isCollection ? "篇名或作者" : "章号或篇名")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic),
+                        prompt: fullText ? (book.isCollection ? "篇名、作者或正文里的字" : "章名或正文里的字") : (book.isCollection ? "篇名或作者" : "章号或篇名"))
+            .task(id: query) {
+                guard fullText else { return }
+                let q = query.trimmingCharacters(in: .whitespaces)
+                guard !q.isEmpty else { hits = []; return }
+                searching = true
+                try? await Task.sleep(nanoseconds: 250_000_000)      // 停字再找
+                guard !Task.isCancelled else { return }
+                if articles == nil { articles = ArticleSearch.articles(book, pack) }
+                hits = ArticleSearch.find(q, in: articles ?? [])
+                searching = false
+            }
             .navigationTitle("目录").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("关闭") { dismiss() } } }
         }

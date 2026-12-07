@@ -966,6 +966,11 @@ struct BaihuaScreen: View {
                     switch pick {
                     case .chapter(let n): if n != no { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { nav?.go(n, BaihuaPos.get(book.id, n), nil) } }
                     case .section(let i): DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { withAnimation(.easeInOut(duration: 0.35)) { top = i } }
+                    case .block(let n, let b):
+                        // 正文搜索的一处:本篇就地滚过去,别的章换过去落在那一块
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                            if n == no { withAnimation(.easeInOut(duration: 0.35)) { top = b } } else { nav?.go(n, b, nil) }
+                        }
                     }
                 }
             }

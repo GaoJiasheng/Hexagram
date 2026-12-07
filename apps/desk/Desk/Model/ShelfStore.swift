@@ -23,6 +23,8 @@ struct ShelfItem: Codable, Identifiable, Hashable {
     var banner: String?
     var package: String?
     var updatedAt: String?
+    /// 封面排法(print = 观书的套色木刻,书名在上)。书目接口现在还不给,先认本机装着的那份;接口哪天给了就直接用
+    var coverStyle: String?
 
     var categoryLabel: String { (category ?? "").isEmpty ? "其他" : category! }
     var kindLabel: String { switch kind { case "book": "现代书"; case "collection": "文集"; default: "典籍" } }
@@ -72,9 +74,40 @@ final class ShelfStore {
 
     /// 现在登录着的是管理员。
     var isAdmin: Bool {
+        #if DEBUG
+        if Self.fakeDir != nil { return true }
+        #endif
         guard let a = adminID, AccountStore.shared.signedIn, let u = AccountStore.shared.user else { return false }
         return a == u.id
     }
+
+    #if DEBUG
+    /// 调试:DESK_SHELF_DIR=<放 .deskbook 的目录>——不连后端、不登录,把这个目录里的书包当作书房书目(书多时的浏览、筛选、加书都能在模拟器上走)。
+    /// 「加到书桌」直接从这个目录装;只在调试版生效。
+    static let fakeDir: URL? = ProcessInfo.processInfo.environment["DESK_SHELF_DIR"].map { URL(fileURLWithPath: $0, isDirectory: true) }
+
+    private func fakeRefresh(_ dir: URL) async {
+        let cacheDir = self.dir
+        let list: [ShelfItem] = await Task.detached(priority: .userInitiated) {
+            let files = ((try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []).filter { $0.hasSuffix(".deskbook") }.sorted()
+            return files.compactMap { name -> ShelfItem? in
+                let u = dir.appendingPathComponent(name)
+                guard let zip = try? ZipReader(url: u), let d = try? zip.data("book.json"),
+                      let (b, _, _) = try? DeskbookInstaller.parseBook(d, zip: zip, origin: .shelf) else { return nil }
+                let rev = b.revision ?? 1
+                let coverFile = cacheDir.appendingPathComponent("\(b.id)-r\(rev).cover")
+                if !FileManager.default.fileExists(atPath: coverFile.path), let c = b.cover ?? b.banner, let img = try? zip.data(c) { try? img.write(to: coverFile) }
+                let mtime = (try? FileManager.default.attributesOfItem(atPath: u.path)[.modificationDate] as? Date) ?? Date()
+                return ShelfItem(id: b.id, revision: rev, kind: b.kind, title: b.title, subtitle: b.subtitle, authors: b.authors, summary: b.brief.isEmpty ? nil : b.brief,
+                                 category: b.category, tags: b.tags, unit: b.unit, chapters: b.chapters, chars: nil, bytes: Int(zip.fileSize), sha256: nil,
+                                 theme: ShelfTheme(accent: b.theme.accent, accent2: b.theme.accent2, paper: b.theme.paper), cover: b.cover, banner: b.banner,
+                                 package: u.path, updatedAt: ISO8601DateFormatter().string(from: mtime), coverStyle: b.coverStyle)
+            }
+        }.value
+        items = list
+        NSLog("DESKSHELF fake %d items from %@", list.count, dir.path)
+    }
+    #endif
 
     /// 书房里看得见的书目(非管理员一律空)。
     var visibleItems: [ShelfItem] { isAdmin ? items : [] }
@@ -89,6 +122,9 @@ final class ShelfStore {
 
     /// 拉书目。登出 / 换号时清掉。
     func refresh() async {
+        #if DEBUG
+        if let d = Self.fakeDir { if items.isEmpty || items.first?.package?.hasPrefix("/api/") == true { await fakeRefresh(d) }; return }
+        #endif
         guard let t = AccountStore.shared.token, let u = AccountStore.shared.user else { clear(); return }
         loading = true
         defer { loading = false }
@@ -177,6 +213,19 @@ final class ShelfStore {
 
     /// 下载 → 核 sha256 → 装进书桌(同 id 旧版就地换新,进度与划线照旧)→ 放上书桌。断了下次接着下(Range)。
     func download(_ it: ShelfItem) {
+        #if DEBUG
+        if Self.fakeDir != nil, let p = it.package, tasks[it.id] == nil {
+            progress[it.id] = 0.5
+            tasks[it.id] = Task {
+                defer { tasks[it.id] = nil; progress[it.id] = nil }
+                do {
+                    let info = try await DeskbookStore.shared.install(URL(fileURLWithPath: p), origin: .shelf, keepPackage: false)
+                    Library.shared.putOnShelf(info.id)
+                } catch { failed[it.id] = (error as? LocalizedError)?.errorDescription ?? "没装上" }
+            }
+            return
+        }
+        #endif
         guard tasks[it.id] == nil, let u = url(it.package) else { return }
         failed[it.id] = nil
         progress[it.id] = 0

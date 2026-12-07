@@ -17,6 +17,11 @@ struct CatalogSheet: View {
     @State private var askLink = false
     @State private var link = ""
     @State private var showGuide = false
+    /// 书房:按标签筛、换排法(一百五十本上下,光靠门类收放与搜索翻不动)、点一本先看简介再决定加不加
+    @State private var shelfTag: String?
+    @AppStorage("desk.shelf.sort") private var shelfSortRaw = ShelfSort.category.rawValue
+    @State private var preview: ShelfItem?
+    private var shelfSort: ShelfSort { ShelfSort(rawValue: shelfSortRaw) ?? .category }
     private var shelf: ShelfStore { .shared }
     private var store: DeskbookStore { .shared }
 
@@ -69,6 +74,24 @@ struct CatalogSheet: View {
             } message: { Text("只认 https 开头的链接。") }
         }
         .task { await shelf.refresh() }
+        .sheet(item: $preview) { it in
+            ShelfBookSheet(item: it, library: library) { b in
+                preview = nil
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { onHome(b) }
+            }
+        }
+        #if DEBUG
+        // DESK_SHELF_PREVIEW=<书 id>:打开添书后直接弹这本书的简介;DESK_SHELF_TAG=<标签>:筛好;DESK_SHELF_SORT=recent|title|reading
+        .task {
+            let env = ProcessInfo.processInfo.environment
+            if let t = env["DESK_SHELF_TAG"] { shelfTag = t }
+            if let t = env["DESK_SHELF_SORT"] { shelfSortRaw = t }
+            guard let id = env["DESK_SHELF_PREVIEW"] else { return }
+            for _ in 0..<40 where shelf.item(id) == nil { try? await Task.sleep(nanoseconds: 250_000_000) }
+            try? await Task.sleep(nanoseconds: 600_000_000)
+            preview = shelf.item(id)
+        }
+        #endif
     }
 
     // MARK: 筛选与分栏
@@ -90,10 +113,23 @@ struct CatalogSheet: View {
             .sorted { (rank($0.0), $0.0) < (rank($1.0), $1.0) }
     }
 
-    private var shelfGroups: [(String, [ShelfItem])] {
-        let items = shelf.visibleItems.filter { hit([$0.title, $0.subtitle, $0.category, $0.summary, ($0.authors ?? []).joined(separator: " "), ($0.tags ?? []).joined(separator: " ")]) }
-        return group(items, by: \.categoryLabel)
+    /// 书房里搜到的、又落在选中标签下的书。
+    private var shelfFiltered: [ShelfItem] {
+        shelf.visibleItems.filter {
+            (shelfTag == nil || ($0.tags ?? []).contains(shelfTag!) || $0.categoryLabel == shelfTag!)
+                && hit([$0.title, $0.subtitle, $0.category, $0.summary, ($0.authors ?? []).joined(separator: " "), ($0.tags ?? []).joined(separator: " ")])
+        }
     }
+
+    private var shelfGroups: [(String, [ShelfItem])] { group(shelfFiltered, by: \.categoryLabel) }
+
+    /// 不按门类分栏时的一列:最近上架 / 书名 / 在读(本机读过的按上次读的先后,没读过的随后按书名)。
+    private var shelfFlat: [ShelfItem] {
+        ShelfSort.sorted(shelfFiltered, by: shelfSort, lastRead: { ProgressStore.shared.pos[$0]?.at })
+    }
+
+    /// 书房的标签:各标签本数,多的在前。
+    private var shelfTags: [(String, Int)] { ShelfSort.tagCounts(shelf.visibleItems) }
 
     private var mineGroups: [(String, [BookInfo])] {
         let books = store.all.filter { $0.origin == .imported && hit([$0.title, $0.subtitle, $0.category, $0.brief, $0.attribution, ($0.tags ?? []).joined(separator: " ")]) }
@@ -126,13 +162,28 @@ struct CatalogSheet: View {
                         } header: { catHeader("o|" + cat, cat, books.count, onDesk: books.filter { library.shelf.contains($0.id) }.count) }
                     }
                 }
-                let sg = shelfGroups
-                if !sg.isEmpty {
-                    Section { anchor("shelf", "只有你的管理员账号看得到。按门类分栏，点栏头收放。") } header: { bigHeader("书房", sg.reduce(0) { $0 + $1.1.count }, sub: nil) }
-                    ForEach(sg, id: \.0) { cat, items in
+                let sf = shelfFiltered
+                if !shelf.visibleItems.isEmpty && (!sf.isEmpty || shelfTag != nil || q.isEmpty) {
+                    Section {
+                        anchor("shelf", shelfTag == nil && shelfSort == .category ? "只有你的管理员账号看得到。按门类分栏，点栏头收放；点一本先看简介。" : "只有你的管理员账号看得到。点一本先看简介。")
+                        shelfTools
+                    } header: { bigHeader("书房", shelf.visibleItems.count, sub: nil) }
+                    if shelfTag == nil && shelfSort == .category {
+                        ForEach(shelfGroups, id: \.0) { cat, items in
+                            Section {
+                                if isOpen("s|" + cat) { ForEach(items) { shelfRow($0) } }
+                            } header: { catHeader("s|" + cat, cat, items.count, onDesk: items.filter { library.shelf.contains($0.id) }.count) }
+                        }
+                    } else {
                         Section {
-                            if isOpen("s|" + cat) { ForEach(items) { shelfRow($0) } }
-                        } header: { catHeader("s|" + cat, cat, items.count) }
+                            if sf.isEmpty {
+                                Text("没有这样的书").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
+                            }
+                            ForEach(shelfFlat) { shelfRow($0) }
+                        } header: {
+                            Text(([shelfTag, shelfSort == .category ? nil : shelfSort.label].compactMap { $0 }).joined(separator: " · ") + " · \(sf.count) 本")
+                                .font(Fonts.sys(13, weight: .semibold)).foregroundStyle(Ink.soft).textCase(nil)
+                        }
                     }
                 }
                 let mg = mineGroups
@@ -144,7 +195,7 @@ struct CatalogSheet: View {
                         } header: { catHeader("m|" + cat, cat, books.count) }
                     }
                 }
-                if !q.isEmpty && off.isEmpty && sg.isEmpty && mg.isEmpty {
+                if !q.isEmpty && off.isEmpty && sf.isEmpty && mg.isEmpty {
                     Text("没有找到「\(q)」").font(Fonts.sys(15)).foregroundStyle(Ink.soft).frame(maxWidth: .infinity).padding(.vertical, 30)
                         .listRowBackground(Color.clear)
                 }
@@ -155,8 +206,7 @@ struct CatalogSheet: View {
                 if !seeded {
                     seeded = true
                     // 书多时各门类先收着,只看栏头;少时全展开
-                    let sg = shelfGroups
-                    if sg.reduce(0, { $0 + $1.1.count }) > 24 { collapsed.formUnion(sg.map { "s|" + $0.0 }) }
+                    if shelf.visibleItems.count > 24 { collapsed.formUnion(shelfGroups.map { "s|" + $0.0 }) }
                     let og = officialGroups
                     if og.reduce(0, { $0 + $1.1.count }) > 24 { collapsed.formUnion(og.map { "o|" + $0.0 }) }
                 }
@@ -204,6 +254,49 @@ struct CatalogSheet: View {
         .textCase(nil)
         .disabled(!q.isEmpty)
         .accessibilityLabel("\(cat)，\(n) 本，" + (onDesk > 0 ? "\(onDesk) 本在书桌上，" : "") + (isOpen(key) ? "已展开" : "已收起"))
+    }
+
+    // MARK: 书房的筛选与排法
+
+    /// 一行标签(横着滑)+ 排法菜单。标签与门类同一把尺子:书的门类就是它的第一个标签。
+    private var shelfTools: some View {
+        HStack(spacing: 10) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    chip("全部", n: shelf.visibleItems.count, on: shelfTag == nil) { shelfTag = nil }
+                    ForEach(shelfTags, id: \.0) { t, n in chip(t, n: n, on: shelfTag == t) { shelfTag = shelfTag == t ? nil : t } }
+                }
+                .padding(.vertical, 2)
+            }
+            Menu {
+                Picker("排法", selection: $shelfSortRaw) {
+                    ForEach(ShelfSort.allCases) { s in Label(s.label, systemImage: s.icon).tag(s.rawValue) }
+                }
+            } label: {
+                Label(shelfSort.label, systemImage: "arrow.up.arrow.down")
+                    .font(Fonts.sys(13, weight: .semibold)).foregroundStyle(Ink.cinnabar)
+                    .padding(.horizontal, 10).frame(minHeight: 34)
+                    .background(Ink.cinnabar.opacity(0.08), in: Capsule())
+            }
+            .accessibilityLabel("排法：\(shelfSort.label)")
+        }
+        .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
+    }
+
+    private func chip(_ t: String, n: Int, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: { withAnimation(.easeInOut(duration: 0.15)) { action() } }) {
+            HStack(spacing: 3) {
+                Text(t).font(Fonts.sys(13, weight: on ? .semibold : .regular))
+                Text("\(n)").font(Fonts.num(11, weight: .medium)).opacity(0.7)
+            }
+            .foregroundStyle(on ? Color.white : Ink.soft)
+            .padding(.horizontal, 11).frame(minHeight: 34)
+            .background(on ? Ink.cinnabar : Ink.line.opacity(0.6), in: Capsule())
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(t)，\(n) 本")
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     // MARK: 行
@@ -284,17 +377,20 @@ struct CatalogSheet: View {
     private func shelfRow(_ it: ShelfItem) -> some View {
         let local = store.info(it.id)
         let accent = it.accent.accentColor
+        let read = ShelfReadLine.text(it.id, library: library)
         return HStack(spacing: 14) {
-            thumb(shelf.cover(it), title: it.title, theme: it.accent)
+            ShelfThumb(item: it, image: shelf.cover(it))
             VStack(alignment: .leading, spacing: 4) {
                 Text(it.title).font(Fonts.song(17, bold: true)).lineLimit(2)
                 Text(meta(it.kindLabel, it.chapters, it.unit, it.bytes)).font(Fonts.sys(12)).foregroundStyle(Ink.soft)
                 if let s = it.summary ?? it.subtitle { Text(s).font(Fonts.sys(13)).foregroundStyle(Ink.soft).lineLimit(2) }
+                if let read { Text(read).font(Fonts.sys(11.5, weight: .semibold)).foregroundStyle(accent) }
                 if let e = shelf.failed[it.id] { Text(e).font(Fonts.sys(11)).foregroundStyle(Ink.cinnabar).lineLimit(2) }
             }
             .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(local != nil ? .isButton : [])
-            .accessibilityAction { if let local { onHome(local) } }
+            .accessibilityAddTraits(.isButton)
+            .accessibilityHint("看这本书的简介")
+            .accessibilityAction { preview = it }
             Spacer(minLength: 6)
             if let p = shelf.progress[it.id] {
                 ZStack {
@@ -318,7 +414,7 @@ struct CatalogSheet: View {
         }
         .padding(.vertical, 6)
         .contentShape(Rectangle())
-        .onTapGesture { if let local { onHome(local) } }
+        .onTapGesture { preview = it }
     }
 
     private func mineRow(_ b: BookInfo) -> some View {
