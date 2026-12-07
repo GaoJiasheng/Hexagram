@@ -39,6 +39,7 @@ import { DESK_BOOKS, CATEGORIES, COLLISIONS } from './desk/books.mjs'
 import { subChapter, isSubKey } from './lib/sub-chapter.mjs'
 import { artKeyFor, exportPath as baseArtExport } from './desk/base-art.mjs'
 import { deskWidget, CAP_REWRITES } from './desk/baihua-widgets.mjs'
+import { deskYanyi } from './desk/desk-wording.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(ROOT, 'public/desk/v1')
@@ -143,8 +144,9 @@ function buildBook(spec) {
       }
       // 只有部分章是韵文的书(verseChapters):那几章自己带 verse
       if (!meta.verse && verseCh.has(c.no)) { ch.verse = true; R.verseCh++ }
-      const y = yanyi[String(c.no)]
-      if (Array.isArray(y) && y.length) ch.yanyi = y
+      // 延伸照搬站内,只去掉指向站内争鸣的句子(desk-wording.mjs;书桌没有争鸣)
+      const y = Array.isArray(yanyi[String(c.no)]) ? deskYanyi(yanyi[String(c.no)]) : null
+      if (y && y.length) ch.yanyi = y
       chapters.push(ch)
     }
     if (partTitle) parts.push({ title: partTitle, from, to: chapters.length })
