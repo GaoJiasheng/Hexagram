@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { usePageTitle } from './yijing/hooks/usePageTitle.js'
 
 // 关于本站 / 帮助(#3)——定位 + 各组研读铁律 + 用法 + 数据隐私。全站共用一份。
+// 标点:本页正文用半角「, ; : ( )」,与隐私页、应用页、时间轴 / 人物志页头等手写页面同一文风(2026-12-07 用字订正时核过:
+// 没有单独的决定记录,是手写页面的通行写法,故不单改本页;要改须各页一并改。数据文件里的显示文字——时间轴、人物志——已归全角)。
 export default function AboutPage() {
   usePageTitle('关于本站')
   return (
