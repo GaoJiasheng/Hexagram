@@ -168,7 +168,8 @@ export function makeBank(q, D, rng) {
       const es = []
       const seen = new Set(), lowers = new Set()
       let single = 0
-      for (const it of g.it) {
+      // 并成一首的诗(ss = 诗身各段)仍按段出题,键「章.段」照旧(同书桌 QuizMaker.nextLine 按落点逐条)
+      for (const it of g.it.flatMap((x) => (x.ss ? x.ss.map((s) => ({ ...s, t: x.t })) : [x]))) {
         const t = textOf(it)
         const sp = splitLine(t)
         if (!sp) { single++; continue }
@@ -317,12 +318,48 @@ export function makeRound(items, recs = {}, rng, size = 10) {
   return out
 }
 
+/**
+ * 并成一首的诗(背诵卡键「章.起-止」,同书桌 ReciteDeck.wholePoems)此前是一段一条:那些老键「章.起」…「章.止」。
+ * 别的键(「章」「章.段」「章.段.k」)没有老键,返回 []。
+ */
+export function legacyKeys(id) {
+  const m = /^(\d+)\.(\d+)-(\d+)$/.exec(String(id))
+  if (!m) return []
+  const out = []
+  for (let s = Number(m[2]); s <= Number(m[3]); s++) out.push(`${m[1]}.${s}`)
+  return out
+}
+
+/**
+ * 一张背诵卡的记录(同书桌 ReciteStore.rec):有自己键的用它;没有的看老键——全都有、全都会了才算会(时刻取最晚那条),
+ * 有一些没会或没全的算「再来」;一条老记录都没有返回 undefined(没碰过)。
+ */
+export function recOf(id, recs = {}) {
+  if (recs[id]) return recs[id]
+  const lg = legacyKeys(id)
+  const olds = lg.map((k) => recs[k]).filter(Boolean)
+  if (!olds.length) return undefined
+  const t = Math.max(...olds.map(touched))
+  if (olds.length === lg.length && olds.every(isKnown)) return { n: 1, last: t }
+  return { n: 0, again: t }
+}
+
+/**
+ * 读法页入口上「会了几条」。ids = 这一组各条的键(分片 drill.r 的第三项,组里有并成一首的诗才带):有就逐条按 recOf 数,
+ * 与背诵浮层里的计数一致;没有(一段 / 一章一条的组)照旧数这一组里会了的记录。
+ */
+export function reciteKnown(recs = {}, ids = null) {
+  if (!ids) return Object.values(recs).filter(isKnown).length
+  return ids.filter((id) => isKnown(recOf(id, recs))).length
+}
+
 /** 背诵这一轮的次序:没会的在前(没碰过的最先,其余按最久没过的),会了的按最久没复习的排后面(同书桌 ReciteStore.order)。 */
 export function reciteOrder(cards, recs = {}) {
-  const byAge = (xs) => xs.map((x, i) => [x, i]).sort((a, b) => touched(recs[a[0].id]) - touched(recs[b[0].id]) || a[1] - b[1]).map(([x]) => x)
-  const fresh = cards.filter((c) => !recs[c.id])
-  const pending = cards.filter((c) => recs[c.id] && !isKnown(recs[c.id]))
-  const known = cards.filter((c) => isKnown(recs[c.id]))
+  const r = (c) => recOf(c.id, recs)
+  const byAge = (xs) => xs.map((x, i) => [x, i]).sort((a, b) => touched(r(a[0])) - touched(r(b[0])) || a[1] - b[1]).map(([x]) => x)
+  const fresh = cards.filter((c) => !r(c))
+  const pending = cards.filter((c) => r(c) && !isKnown(r(c)))
+  const known = cards.filter((c) => isKnown(r(c)))
   return [...fresh, ...byAge(pending), ...byAge(known)]
 }
 

@@ -8,7 +8,7 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { loadStudyFile } from './studyData.js'
 import { getDrillRecs, markDrill } from '../yijing/storage.js'
-import { clauses, maskClause, makeBank, makeRound, makeRng, reciteOrder, isKnown, reciteKey, quizKey, swipeDir, hydrateWho, MASK } from './drill.js'
+import { clauses, maskClause, makeBank, makeRound, makeRng, reciteOrder, isKnown, recOf, reciteKey, quizKey, swipeDir, hydrateWho, MASK } from './drill.js'
 import './drill.css'
 
 /** 卦画(自下而上的 binary,画时上爻在上)。 */
@@ -107,7 +107,7 @@ function Recite({ g, book, onClose }) {
   const cl = useMemo(() => clauses(text), [text])
   const initial = (m, n) => (m === 'prev' ? Math.min(1, Math.max(n - 1, 0)) : 0)
   const all = shown >= cl.length
-  const known = g.it.filter((c) => isKnown(recs[c.id])).length
+  const known = g.it.filter((c) => isKnown(recOf(c.id, recs))).length
   const setMode = (m) => { try { localStorage.setItem(MODE_KEY, m) } catch { /* 隐私模式 */ } setModeState(m); setShown(initial(m, cl.length)) }
   const reveal = useCallback(() => {
     if (shown < cl.length) setShown((n) => n + 1)
@@ -151,7 +151,7 @@ function Recite({ g, book, onClose }) {
   })
 
   if (!card) {
-    const left = g.it.filter((c) => !isKnown(recs[c.id]))
+    const left = g.it.filter((c) => !isKnown(recOf(c.id, recs)))
     return (
       <div className="drill__done">
         <p>这一轮过完了 · 会了 {known} / {g.it.length} 条</p>

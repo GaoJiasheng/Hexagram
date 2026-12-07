@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clauses, splitLine, maskSpeaker, listQuestion, makeBank, makeRound, makeRng, reciteOrder, isKnown, maskClause, cn, dunAsComma, swipeDir, hydrateWho, chengyuGivesAway, MASK } from './drill.js'
+import { clauses, splitLine, maskSpeaker, listQuestion, makeBank, makeRound, makeRng, reciteOrder, isKnown, recOf, legacyKeys, reciteKnown, reciteKey, maskClause, cn, dunAsComma, swipeDir, hydrateWho, chengyuGivesAway, MASK } from './drill.js'
 import { collectDrill, loadStudy, recitePages, sentenceChunks, splitWho, MAX_BYTES } from '../../../scripts/build-study-assets.mjs'
 
 // 背诵与自测(规格 §2 G):规则同书桌 Quiz.swift / ReciteScreen.swift;题源由 collectDrill 构建期切好。
@@ -120,6 +120,61 @@ describe('题源与出题(构建期 + 页面)', () => {
     expect(r[2]).toBe('d')
     expect(r[3]).toBe('a')
     expect(reciteOrder(items, recs).map((x) => x.id)).toEqual(['d', 'b', 'c', 'a'])
+  })
+  it('诗经「名篇三十首」按首成卡:键「章.起-止」同书桌,接下句仍按段(键「章.段」)', () => {
+    const d = D('shijing')
+    const g = d.r.find((x) => x.t === '名篇三十首')
+    expect(g.it.length).toBe(30)
+    // 关雎:周南第 1 章,诗题在第 0 段,诗身 1–10(书桌 RecitePoemTests 同形:「1.1-2」之于两段的诗)
+    const guanju = g.it[0]
+    expect(guanju).toMatchObject({ id: '1.1-10', t: expect.stringContaining('关雎') })
+    expect(guanju.ss.map((s) => s.id)).toEqual(['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10'])
+    expect(guanju.pg.map((p) => p[0]).join('\n')).toBe(guanju.ss.map((s) => s.o).join('\n'))
+    expect(g.it.every((x) => /^\d+\.\d+-\d+$/.test(x.id) && x.ss.length >= 1)).toBe(true)
+    // 并后全组的段数仍是原来那 169 段
+    expect(g.it.reduce((n, x) => n + x.ss.length, 0)).toBe(169)
+    const q = d.q.find((x) => x.k === 'next-line')
+    const bank = makeBank(q, d, makeRng(3))
+    expect(bank.items.length).toBeGreaterThan(30)
+    expect(bank.items.every((x) => /^\d+\.\d+$/.test(x.id))).toBe(true)
+  })
+  it('只挑了几段 / 带 k 的诗不并(同书桌 wholePoems)', () => {
+    const pack = loadStudy('shijing')
+    const items = pack.recite[0].items
+    // 关雎少列一段 → 关雎各段照旧一段一条;其余照并
+    const drop = { ...pack, recite: [{ title: '试', items: items.filter((l) => !(l.ch === 1 && l.seg === 3)) }] }
+    const g = collectDrill('shijing', drop, { title: 'x' }).out.r[0]
+    expect(g.it.length).toBe(29 + 9)
+    expect(g.it.slice(0, 2).map((x) => x.id)).toEqual(['1.1', '1.2'])
+    expect(g.it.some((x) => x.id === '1.3')).toBe(false)
+    const withK = { ...pack, recite: [{ title: '试', items: [{ ch: 1, seg: 1 }, { ch: 1, seg: 2, k: '君子好逑' }] }] }
+    expect(collectDrill('shijing', withK, { title: 'x' }).out.r[0].it.map((x) => x.id)).toEqual(['1.1', '1.2.君子好逑'])
+  })
+  it('按首的卡认老的一段一条记录:各段都会了才算会(同书桌 ReciteStore.rec / RecitePoemTests)', () => {
+    expect(legacyKeys('1.1-2')).toEqual(['1.1', '1.2'])
+    expect(legacyKeys('1.4')).toEqual([])
+    expect(legacyKeys('12')).toEqual([])
+    expect(legacyKeys('1.5.维叶萋萋')).toEqual([])
+    const r = { n: 1, last: 10 }
+    expect(isKnown(recOf('1.1-2', { '1.1': r, '1.2': { n: 1, last: 20 } }))).toBe(true)
+    expect(recOf('1.1-2', { '1.1': r, '1.2': { n: 1, last: 20 } })).toEqual({ n: 1, last: 20 })
+    expect(isKnown(recOf('1.1-2', { '1.1': r }))).toBe(false)
+    expect(recOf('1.1-2', { '1.1': r })).toEqual({ n: 0, again: 10 })
+    expect(isKnown(recOf('1.1-2', { '1.1': r, '1.2': { n: 1, last: 5, again: 8 } }))).toBe(false)
+    expect(recOf('1.1-2', {})).toBeUndefined()
+    // 有自己键的用自己的(新记录压过老记录)
+    expect(isKnown(recOf('1.1-2', { '1.1-2': { n: 0, again: 30 }, '1.1': r, '1.2': r }))).toBe(false)
+    // 云端 drillRecs 的平铺键:组「shijing|recite|名篇三十首」、条「1.1-10」——与书桌 ReciteStore 的卡键同形
+    expect(reciteKey('shijing', '名篇三十首')).toBe('shijing|recite|名篇三十首')
+    // 次序:老记录全会的那首排最后,只会一段的算没会、排在没碰过的后面
+    const cards = [{ id: '1.1-2' }, { id: '1.4-5' }, { id: '2.1-3' }]
+    const recs = { '1.1': r, '1.2': r, '1.4': r }
+    expect(reciteOrder(cards, recs).map((x) => x.id)).toEqual(['2.1-3', '1.4-5', '1.1-2'])
+    // 入口计数按条(首):老键归到诗上、不在组里的旧键不算;没带键表的组照旧数会了的记录
+    expect(reciteKnown(recs, ['1.1-2', '1.4-5', '2.1-3'])).toBe(1)
+    expect(reciteKnown({ ...recs, '3.1': r }, ['1.1-2', '1.4-5', '3.1'])).toBe(2)
+    expect(reciteKnown({ ...recs, '9.9': r }, ['1.1-2', '1.4-5'])).toBe(1)
+    expect(reciteKnown(recs)).toBe(3)
   })
   it('没有背诵也没有自测的书不出分片', () => {
     expect(D('luozhijing')).toBeNull()

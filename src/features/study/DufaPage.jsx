@@ -4,7 +4,7 @@ import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { siteForPath } from '../../sites/registry.js'
 import { useStudyPage } from './studyData.js'
 import { getDrillRecs } from '../yijing/storage.js'
-import { reciteKey, isKnown } from './drill.js'
+import { reciteKey, reciteKnown } from './drill.js'
 import { SECTION_NAMES, SET_KINDS, XREF_KINDS, FLAW_KINDS } from './studySites.js'
 import StudyCardDrawer, { CardBody } from './StudyCard.jsx'
 import '../base/base.css'
@@ -30,8 +30,8 @@ function DrillHub({ d }) {
       {dr.r?.length > 0 && <>
         <p className="dufa-drill__h">背诵 · 原文遮住，点一下显一句</p>
         <ul className="dufa-drill__rows">
-          {dr.r.map(([g, n]) => {
-            const known = Object.values(getDrillRecs(reciteKey(d.id, g))).filter(isKnown).length
+          {dr.r.map(([g, n, ids]) => {
+            const known = reciteKnown(getDrillRecs(reciteKey(d.id, g)), ids)
             return <li key={g}><button type="button" className="dufa-drill__btn" onClick={() => setStart({ type: 'recite', g })}>{g}<small>{known ? `会了 ${known} / ${n}` : `${n} 条`}</small></button></li>
           })}
         </ul>

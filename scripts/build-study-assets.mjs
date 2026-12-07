@@ -794,6 +794,36 @@ export function recitePages(segs, verse = false) {
   return out
 }
 
+/**
+ * 背诵组里「整首都在」的诗(同书桌 ReciteDeck.wholePoems):诗题段(texts.json poemTitles 的书里独立成段的《X》)到下一诗题或章末之前是诗身,
+ * 只有诗身每一段都以整段(不带 k)列在组里才算;只挑了几句的照旧一段一条。返回 Map 章 → [{ title 诗题段, from, to 诗身段区间, name, segs }]。
+ */
+export function wholePoems(id, locs) {
+  const out = new Map()
+  const chs = deskChapters(id)
+  if (!chs || id === 'yijing') return out
+  const have = new Map()
+  for (const l of locs) if (!l.book && !l.k && l.seg != null) { const ch = Number(l.ch); if (!have.has(ch)) have.set(ch, new Set()); have.get(ch).add(Number(l.seg)) }
+  for (const [ch, segSet] of have) {
+    const dc = chs[ch - 1]
+    if (!dc || !textsOf(dc.corpus).find((t) => t.slug === dc.slug)?.poemTitles) continue
+    const c = loadBook(dc.corpus, dc.slug)?.chapters.find((x) => x.no === dc.ch)
+    if (!c?.segs.length) continue
+    const name = (o) => /^《([^》]+)》$/.exec(String(o).trim())?.[1]
+    const titles = c.segs.filter((s) => name(s.o))
+    const last = c.segs[c.segs.length - 1].seg
+    titles.forEach((t, i) => {
+      const to = (i + 1 < titles.length ? titles[i + 1].seg : last + 1) - 1
+      if (to <= t.seg) return
+      for (let s = t.seg + 1; s <= to; s++) if (!segSet.has(s)) return
+      const segs = c.segs.filter((s) => s.seg > t.seg && s.seg <= to)
+      if (!out.has(ch)) out.set(ch, [])
+      out.get(ch).push({ title: t.seg, from: t.seg + 1, to, name: name(t.o), segs })
+    })
+  }
+  return out
+}
+
 export function collectDrill(id, pack, { title = '', dufa = '' } = {}) {
   const errors = []
   const chs = deskChapters(id)
@@ -822,11 +852,25 @@ export function collectDrill(id, pack, { title = '', dufa = '' } = {}) {
     const locs = g.items || (g.set && pack.sets?.[g.set]?.items.map((x) => x.at)) || []
     const it = []
     const seen = new Set()
+    const whole = wholePoems(id, locs)
     locs.forEach((l, li) => {
       if (l.book) return
       const c = chapOf(l.ch)
       if (!c) { errors.push(`${id} recite[${gi}][${li}]:没有第 ${l.ch} 章`); return }
       const note = g.items?.[li]?.note
+      const poem = l.seg != null && !l.k ? whole.get(Number(l.ch))?.find((p) => p.from <= l.seg && l.seg <= p.to) : null
+      if (poem) {
+        // 一首诗的诗身各段都在这一组里(诗经「名篇三十首」按段列了 169 条):并成一条,键「章.起-止」(同书桌 ReciteDeck.wholePoems);
+        // 老的一段一条记录由页面照键推出(drill.js legacyKeys)。接下句仍按段出题,各段放在 ss 里(键「章.段」不变)
+        const key = `${l.ch}.${poem.from}-${poem.to}`
+        if (seen.has(key)) return
+        seen.add(key)
+        const ct = chapterRef(id, Number(l.ch))?.ct || ''
+        const body = poem.segs
+        it.push(strip({ id: key, t: ct ? `${ct} · ${poem.name}` : poem.name, h: link(l.ch, poem.title), pg: recitePages(body, true),
+          ss: body.map((sg) => ({ id: `${l.ch}.${sg.seg}`, o: sg.o, h: link(l.ch, sg.seg) })) }))
+        return
+      }
       if (l.seg != null) {
         const sg = segOf(l.ch, l.seg)
         if (!sg) { errors.push(`${id} recite[${gi}][${li}]:没有这一段`); return }
@@ -1028,8 +1072,9 @@ export function collectStudy(ids = studyIds(), { preview = false } = {}) {
       const dj = JSON.stringify(dr.out)
       const dn = `q.${id}.${hash(dj)}.json`
       drillFiles.push({ name: dn, json: dj, id })
-      // 读法页上的入口只需组名、条数、题型;题源在 q.* 里,点开了才取
-      r.out.drill = { f: dn, ...(dr.out.r ? { r: dr.out.r.map((g) => [g.t, g.it.length]) } : {}), ...(dr.out.q ? { q: dr.out.q.map((x) => [x.k, x.t]) } : {}) }
+      // 读法页上的入口只需组名、条数、题型;题源在 q.* 里,点开了才取。
+      // 组里有并成一首的诗(键「章.起-止」)另带全组各条的键:入口上「会了几条」按条(首)算,老的一段一条记录照诗认(drill.js reciteKnown)
+      r.out.drill = { f: dn, ...(dr.out.r ? { r: dr.out.r.map((g) => (g.it.some((x) => x.ss) ? [g.t, g.it.length, g.it.map((x) => x.id)] : [g.t, g.it.length])) } : {}), ...(dr.out.q ? { q: dr.out.q.map((x) => [x.k, x.t]) } : {}) }
       if (!r.out.s.includes('recite') && !forgeryOf(r.out)) {
         const at = r.out.s.findIndex((k) => k === 'xrefs' || k === 'stanzas')
         r.out.s.splice(at < 0 ? r.out.s.length : at, 0, 'recite')
