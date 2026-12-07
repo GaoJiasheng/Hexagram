@@ -453,13 +453,20 @@ async function main() {
   ])
   // 组包回流(docs/desk-reading-spec.md §7):概念卡页 / 带读 / 一站几组的汇总页是静态路由;典故页 /<组>/<书>/diangu 按 base/index.json 核书有没有典故表。
   // 分片由 scripts/build-base-assets.mjs 出(已接进 content:build);缺了就是构建没跑全,算错。
-  const { CONCEPT_GROUPS, cardsPath, coursePath, hubPath, conceptSites } = await import(pathToFileURL(path.join(ROOT, 'src/features/base/baseSites.js')).href)
+  const { CONCEPT_GROUPS, cardsPath, coursePath, hubPath, conceptSites, DIANGU_ENTRY_MIN, dianguEntryShown } = await import(pathToFileURL(path.join(ROOT, 'src/features/base/baseSites.js')).href)
   for (const g of Object.keys(CONCEPT_GROUPS)) { STATIC_ROUTES.add(cardsPath(g)); STATIC_ROUTES.add(coursePath(g)) }
   for (const s of conceptSites()) if (hubPath(s)) { STATIC_ROUTES.add(hubPath(s)); STATIC_ROUTES.add(`/${s}/course`) }
   const baseDir = path.join(CONTENT, 'base')
   const baseIndex = exists(path.join(baseDir, 'index.json')) ? readJson(path.join(baseDir, 'index.json')) : null
   if (!baseIndex) errors.push('组包分片缺失: public/content/base/index.json(先跑 npm run content:build),典故页与卡内链接无从核对')
   const dianguBooks = baseIndex ? new Set(Object.entries(baseIndex.books || {}).filter(([, b]) => b.d).map(([k]) => k)) : undefined
+  // 典故不足 DIANGU_ENTRY_MIN 条的书:典故页照出、路由照核(可直达),只是书目录页不给入口;入口靠 index 的条数 a 判,缺了就判不了
+  const dianguThin = []
+  for (const [k, b] of Object.entries(baseIndex?.books || {})) {
+    if (!b.d) continue
+    if (!Number.isInteger(b.a) || b.a < 1) errors.push(`组包 index: ${k} 有典故页却没有条数 a(目录页入口的下限无从判)`)
+    else if (!dianguEntryShown(b.a)) dianguThin.push(`${k} ${b.a}`)
+  }
   // 读法页(docs/desk-reading-spec.md §7.1):/<站>/<slug>/dufa 按 study/index.json 核这一页在不在;分片由 scripts/build-study-assets.mjs 出
   const studyDir = path.join(CONTENT, 'study')
   const studyIndex = exists(path.join(studyDir, 'index.json')) ? readJson(path.join(studyDir, 'index.json')) : null
@@ -864,6 +871,7 @@ async function main() {
     `.js 链接表: ${jsTable.files} 个文件 · ${jsTable.links} 条静态路径(坏 ${jsTable.bad})· ${jsTable.dynamic} 处模板拼接未校(扫 ${jsFiles.length} 个 .js)`,
     `数据里的链接: ${dataLinks.links} 条(texts.json shape.href + 组首页导读出处;坏 ${dataLinks.bad})`,
     `组包分片: ${baseLinks.files} 个文件 · ${baseLinks.links} 条站内链接(坏 ${baseLinks.bad})`,
+    `典故页: ${dianguBooks?.size ?? 0} 本(路由全核);不足 ${DIANGU_ENTRY_MIN} 条、目录页不给入口的 ${dianguThin.length} 本:${dianguThin.join(' · ') || '无'}`,
     `读法分片: ${studyLinks.files} 个文件 · ${studyLinks.links} 条站内链接(坏 ${studyLinks.bad})`,
     `og 索引: ${og.shards} 片 · ${og.paths} 条路径(坏 ${og.bad})`,
     `文档路径: ${docPaths} 条(示例跳过 ${docSkipped};只 warn)`,

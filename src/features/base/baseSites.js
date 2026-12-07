@@ -165,6 +165,12 @@ export function numeral(n) {
 }
 /** 典故页路径(书在站内的 corpus / slug)。 */
 export const dianguPath = (corpus, slug) => `/${corpus}/${slug}/diangu`
+/**
+ * 典故入口的下限:一本书用到的典故不足这么多条,书目录页 / 书页入口行不给「这本书用到的典故」(一两条撑不起一页);
+ * 典故页本身照出、可直达(注释气泡里的「典故 ›」走卡抽屉,不靠它)。check-links 据此列出被收起入口的书。
+ */
+export const DIANGU_ENTRY_MIN = 3
+export const dianguEntryShown = (n) => Number(n) >= DIANGU_ENTRY_MIN
 
 // 卡按 id 分片:分片号 = FNV-1a(id) % 片数。前后端同一算法,index.json 只记片数与文件名。
 export function chunkOf(id, n) {

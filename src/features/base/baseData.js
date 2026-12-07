@@ -4,7 +4,7 @@
 // 网络错、404、SPA 回退成 HTML(JSON 解析失败)都当「没有」,绝不挡页面、不报错。
 // 阅读页打开一章只取轻的(index + 本组目录 + 本书典故用处),点开卡才取那一片全文。
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { chunkOf } from './baseSites.js'
+import { chunkOf, dianguEntryShown } from './baseSites.js'
 
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
 const DIR = '/content/base/'
@@ -184,14 +184,19 @@ export function useBaseLoad(key, loader) {
 
 /** 书目录页 / 组首页的入口:{ cards?:{href, n, title}, diangu?:{href, n} }(index 没到手时为空对象)。 */
 export function useBaseBook(corpus, slug) {
-  const idx = useBaseLoad('index', loadIndex).data
+  return baseBookEntries(useBaseLoad('index', loadIndex).data, corpus, slug)
+}
+
+/** useBaseBook 的纯函数部分(单测用):idx = base/index.json。 */
+export function baseBookEntries(idx, corpus, slug) {
   const out = {}
   const b = idx?.books?.[`${corpus}/${slug}`]
   if (b?.c) {
     const G = idx.groups?.[b.g]
     if (G?.path && G.n) out.cards = { href: G.path, n: G.n, title: G.title }
   }
-  if (b?.d && b.a) out.diangu = { href: b.d, n: b.a }
+  // 典故太少的书不给入口(DIANGU_ENTRY_MIN;页面仍可直达)
+  if (b?.d && b.a && dianguEntryShown(b.a)) out.diangu = { href: b.d, n: b.a }
   return out
 }
 
