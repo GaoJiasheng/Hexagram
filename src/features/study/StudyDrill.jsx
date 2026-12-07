@@ -2,12 +2,13 @@
 // 背诵:一条一屏,原文遮住(只留首字 / 留上句),点正文或「显出下一句」逐句显;「会了 / 再来一遍」记本机。
 // 自测:一轮十题,四选一当场判对错、出原文与「去原文」;列举接答逐项显、自己判;一轮完了可「错题重练」。
 // 键盘:空格 / 回车 显出下一句(背诵),→ 会了 ← 再来;1–4 选项;Esc 关。不打分排名、不提醒(规格 §2 G)。
-import { useCallback, useEffect, useMemo, useState } from 'react'
+// 触屏(背诵正文上):左滑显出下一句、右滑收回一句,上滑「会了」、下滑「再来」;头一回在触屏上打开给一行轻提示,滑过一次或点 × 即不再出。
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { loadStudyFile } from './studyData.js'
 import { getDrillRecs, markDrill } from '../yijing/storage.js'
-import { clauses, maskClause, makeBank, makeRound, makeRng, reciteOrder, isKnown, reciteKey, quizKey, MASK } from './drill.js'
+import { clauses, maskClause, makeBank, makeRound, makeRng, reciteOrder, isKnown, reciteKey, quizKey, swipeDir, hydrateWho, MASK } from './drill.js'
 import './drill.css'
 
 /** 卦画(自下而上的 binary,画时上爻在上)。 */
@@ -64,6 +65,32 @@ export default function StudyDrill({ file, book, title, start, onClose }) {
 const MODE_KEY = 'guanxiang.v1.drillMode'
 const readMode = () => { try { return localStorage.getItem(MODE_KEY) === 'prev' ? 'prev' : 'first' } catch { return 'first' } }
 
+const HINT_KEY = 'guanxiang.v1.drillSwipeHint'
+const coarse = () => { try { return window.matchMedia?.('(pointer: coarse)').matches === true } catch { return false } }
+const hintSeen = () => { try { return localStorage.getItem(HINT_KEY) === '1' } catch { return true } }
+const markHintSeen = () => { try { localStorage.setItem(HINT_KEY, '1') } catch { /* 隐私模式 */ } }
+const FLASH = { left: '下一句', right: '收回一句', up: '会了', down: '再来一遍' }
+
+/** 触屏滑动(pointer events,只认手指 / 笔;鼠标照旧点按)。滑过之后紧跟的 click 吞掉,免得又当点按显一句。 */
+function useSwipe(onSwipe) {
+  const start = useRef(null)
+  const swallow = useRef(0)
+  const cb = useRef(onSwipe)
+  useEffect(() => { cb.current = onSwipe })
+  return {
+    onPointerDown: (e) => { if (e.pointerType !== 'mouse') start.current = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId } },
+    onPointerUp: (e) => {
+      const s0 = start.current
+      start.current = null
+      if (!s0 || s0.id !== e.pointerId) return
+      const dir = swipeDir(e.clientX - s0.x, e.clientY - s0.y, e.timeStamp - s0.t)
+      if (dir) { swallow.current = Date.now(); cb.current(dir) }
+    },
+    onPointerCancel: () => { start.current = null },
+    onClickCapture: (e) => { if (Date.now() - swallow.current < 500) { e.preventDefault(); e.stopPropagation() } },
+  }
+}
+
 function Recite({ g, book, onClose }) {
   const key = reciteKey(book, g.t)
   const [recs, setRecs] = useState(() => getDrillRecs(key))
@@ -86,6 +113,10 @@ function Recite({ g, book, onClose }) {
     if (shown < cl.length) setShown((n) => n + 1)
     else if (page < pages.length - 1) { setPage((p) => p + 1); setShown(0) }
   }, [shown, cl.length, page, pages.length])
+  const unreveal = useCallback(() => {
+    if (shown > 0) setShown((n) => n - 1)
+    else if (page > 0) { setPage((p) => p - 1); setShown(clauses(pages[page - 1]?.[0] || '').length) }
+  }, [shown, page, pages])
   const next = useCallback((k) => {
     if (!card) return
     setRecs(markDrill(key, card.id, k))
@@ -104,6 +135,20 @@ function Recite({ g, book, onClose }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [reveal, next])
+
+  const [hint, setHint] = useState(() => coarse() && !hintSeen())
+  const [flash, setFlash] = useState(null)
+  const flashT = useRef(0)
+  useEffect(() => () => clearTimeout(flashT.current), [])
+  const swipe = useSwipe((dir) => {
+    if (hint) { setHint(false); markHintSeen() }
+    setFlash({ dir, n: Date.now() })
+    clearTimeout(flashT.current)
+    flashT.current = setTimeout(() => setFlash(null), 700)
+    if (dir === 'left') reveal()
+    else if (dir === 'right') unreveal()
+    else next(dir === 'up')
+  })
 
   if (!card) {
     const left = g.it.filter((c) => !isKnown(recs[c.id]))
@@ -129,7 +174,7 @@ function Recite({ g, book, onClose }) {
         </span>
       </div>
       <p className="drill__src">{card.t}{card.n ? ` · ${card.n}` : ''}{pages.length > 1 ? ` · 第 ${page + 1} / ${pages.length} 屏` : ''}</p>
-      <button type="button" className="drill__text" onClick={reveal} aria-label={all ? '已全部显出' : '显出下一句'}>
+      <button type="button" className="drill__text" onClick={reveal} aria-label={all ? '已全部显出' : '显出下一句'} {...swipe}>
         {cl.map((s, i) => (
           <span key={i} className="drill__clause">
             {i < shown ? s : maskClause(s, mode).map((x, j) => (x.hide ? <span key={j} className="drill__hide" aria-hidden="true">{x.c}</span> : <span key={j}>{x.c}</span>))}
@@ -137,6 +182,13 @@ function Recite({ g, book, onClose }) {
         ))}
         <span className="drill__sr">{all ? '' : `（还有 ${cl.length - shown} 句遮着）`}</span>
       </button>
+      {flash && <span key={flash.n} className={`drill__flash drill__flash--${flash.dir}`} role="status">{FLASH[flash.dir]}</span>}
+      {hint && (
+        <p className="drill__hint">
+          <span>{'左滑下一句 · 右滑收回 · 上滑会了 · 下滑再来'}</span>
+          <button type="button" className="drill__hint-x" aria-label={'知道了\uff0c不再提示'} onClick={() => { setHint(false); markHintSeen() }}>×</button>
+        </p>
+      )}
       {trans && tr && <p className="drill__trans">{tr}</p>}
       <div className="drill__aids">
         {!all && <button type="button" className="drill__aid" onClick={reveal}>显出下一句</button>}
@@ -159,16 +211,31 @@ function Recite({ g, book, onClose }) {
 function Quiz({ q, D, book, onClose }) {
   const key = quizKey(book, q, D)
   const bank = useMemo(() => makeBank(q, D, makeRng()), [q, D])
-  const [round, setRound] = useState(() => makeRound(bank.items, getDrillRecs(key), makeRng()))
+  // 一轮:平常同步出;「这是谁说的」分片的(q.ix)先出桩、再取那几片补成题(hydrateWho),取的时候 round 为 null
+  const [round, setRound] = useState(() => (q.ix ? null : makeRound(bank.items, getDrillRecs(key), makeRng())))
   const [idx, setIdx] = useState(0)
   const [picked, setPicked] = useState(null)      // 选了第几项;列举接答为 'shown'
   const [listShown, setListShown] = useState(0)
   const [results, setResults] = useState([])      // [{it, ok}]
-  const it = round[idx]
+  const [failed, setFailed] = useState(false)
+  const gen = useRef(0)
+  const start = useCallback((items) => {
+    const r = makeRound(items, getDrillRecs(key), makeRng())
+    if (!q.ix) { setRound(r); return }
+    const my = ++gen.current
+    setRound(null); setFailed(false)
+    hydrateWho(r, q, makeRng(), loadStudyFile).then((full) => {
+      if (my !== gen.current) return
+      if (r.length && !full.length) setFailed(true)
+      setRound(full)
+    })
+  }, [key, q])
+  useEffect(() => { if (q.ix) start(bank.items) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const it = round?.[idx]
   const record = useCallback((ok) => { markDrill(key, it.id, ok); setResults((r) => [...r, { it, ok }]) }, [key, it])
   const pick = useCallback((i) => { if (picked != null || !it) return; setPicked(i); record(i === it.answer) }, [picked, it, record])
   const advance = () => { setIdx((i) => i + 1); setPicked(null); setListShown(0) }
-  const restart = (items) => { setRound(makeRound(items, getDrillRecs(key), makeRng())); setIdx(0); setPicked(null); setListShown(0); setResults([]) }
+  const restart = (items) => { start(items); setIdx(0); setPicked(null); setListShown(0); setResults([]) }
   useEffect(() => {
     const onKey = (e) => {
       if (!it || it.list?.length) return
@@ -180,6 +247,8 @@ function Quiz({ q, D, book, onClose }) {
   }, [it, picked, pick])
 
   if (!bank.items.length) return <p className="drill-empty">这种题这本书出不了：{bank.why || '题源不够'}。</p>
+  if (!round) return <p className="drill-empty">载入中…</p>
+  if (failed) return <p className="drill-empty">暂时无法载入这一轮的题。</p>
   if (!it) {
     const wrong = results.filter((r) => !r.ok).map((r) => r.it)
     return (
@@ -206,7 +275,7 @@ function Quiz({ q, D, book, onClose }) {
     <div className="drill__body">
       <div className="drill__bar"><span className="drill__count">第 {idx + 1} / {round.length} 题 · 共 {bank.items.length} 题</span></div>
       <p className="drill__src">{it.head}</p>
-      {it.figure ? <div className="drill__figure"><Gua b={it.figure} size={64} /></div> : <p className={`drill__prompt ${it.prompt.length > 40 ? 'drill__prompt--long' : ''}`}>{it.prompt.split(MASK).map((s, i, a) => <span key={i}>{s}{i < a.length - 1 && <span className="drill__mask" aria-label="某">{MASK}</span>}</span>)}</p>}
+      {it.figure ? <div className="drill__figure"><Gua b={it.figure} size={64} /></div> : <p className={`drill__prompt ${it.prompt.length > 160 ? 'drill__prompt--long drill__prompt--xlong' : it.prompt.length > 40 ? 'drill__prompt--long' : ''}`}>{it.prompt.split(MASK).map((s, i, a) => <span key={i}>{s}{i < a.length - 1 && <span className="drill__mask" aria-label="某">{MASK}</span>}</span>)}</p>}
       {it.question && <p className="drill__q">{it.question}</p>}
       {isList ? (
         <>

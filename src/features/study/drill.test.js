@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { clauses, splitLine, maskSpeaker, listQuestion, makeBank, makeRound, makeRng, reciteOrder, isKnown, maskClause, cn, dunAsComma, MASK } from './drill.js'
-import { collectDrill, loadStudy, recitePages, sentenceChunks } from '../../../scripts/build-study-assets.mjs'
+import { clauses, splitLine, maskSpeaker, listQuestion, makeBank, makeRound, makeRng, reciteOrder, isKnown, maskClause, cn, dunAsComma, swipeDir, hydrateWho, MASK } from './drill.js'
+import { collectDrill, loadStudy, recitePages, sentenceChunks, splitWho, MAX_BYTES } from '../../../scripts/build-study-assets.mjs'
 
 // 背诵与自测(规格 §2 G):规则同书桌 Quiz.swift / ReciteScreen.swift;题源由 collectDrill 构建期切好。
 const D = (id) => collectDrill(id, loadStudy(id), { title: id }).out
@@ -98,5 +98,53 @@ describe('题源与出题(构建期 + 页面)', () => {
   })
   it('没有背诵也没有自测的书不出分片', () => {
     expect(D('luozhijing')).toBeNull()
+  })
+})
+
+describe('「这是谁说的」按书拆片(长段也收)', () => {
+  it('传习录:长段入题,片都在上限内,索引每条都在它那一片里,一轮按需只取用到的片补成题', async () => {
+    const full = D('chuanxilu')
+    const w = full.q.find((x) => x.k === 'who-said')
+    expect(w.it.some((x) => [...x.o].length > 160)).toBe(true)
+    const { out, parts } = splitWho(full, 'chuanxilu', 60 * 1024)
+    expect(parts.length).toBeGreaterThan(2)
+    for (const p of parts) expect(Buffer.byteLength(p.json)).toBeLessThanOrEqual(60 * 1024)
+    expect(Buffer.byteLength(JSON.stringify(out))).toBeLessThan(MAX_BYTES)
+    const sw = out.q.find((x) => x.k === 'who-said')
+    expect(sw.it).toBeUndefined()
+    expect(sw.pf).toEqual(parts.map((p) => p.name))
+    const byName = Object.fromEntries(parts.map((p) => [p.name, JSON.parse(p.json)]))
+    sw.ix.forEach(([id, , pi]) => expect(byName[sw.pf[pi]].it.some((x) => x.id === id)).toBe(true))
+    // 题库是桩;一轮十道,只取到用得着的片
+    const bank = makeBank(sw, out, makeRng(2))
+    expect(bank.items.length).toBe(sw.ix.length)
+    const round = makeRound(bank.items, {}, makeRng(4))
+    const loaded = []
+    const full10 = await hydrateWho(round, sw, makeRng(5), async (f) => { loaded.push(f); return byName[f] })
+    expect(full10.map((x) => x.id)).toEqual(round.map((x) => x.id))
+    expect(new Set(loaded)).toEqual(new Set(round.map((x) => sw.pf[x.p])))
+    for (const it of full10) { expect(it.choices.length).toBe(4); expect(it.prompt).not.toContain(it.choices[it.answer].text) }
+    // 已是题的原样留,不再取
+    loaded.length = 0
+    expect(await hydrateWho(full10, sw, makeRng(5), async (f) => { loaded.push(f); return byName[f] })).toEqual(full10)
+    expect(loaded).toEqual([])
+    // 取不到片的那几道丢掉(软失败)
+    expect(await hydrateWho(round, sw, makeRng(5), async () => null)).toEqual([])
+  })
+  it('没有「这是谁说的」的书原样返回', () => {
+    const d = D('sunzi')
+    expect(splitWho(d, 'sunzi').out).toBe(d)
+  })
+})
+
+describe('背诵触屏手势', () => {
+  it('左右滑逐句显 / 收,上下滑判会了 / 再来;斜划、太短、按太久的不算', () => {
+    expect(swipeDir(-80, 10, 200)).toBe('left')
+    expect(swipeDir(90, -20, 200)).toBe('right')
+    expect(swipeDir(5, -70, 200)).toBe('up')
+    expect(swipeDir(-10, 75, 200)).toBe('down')
+    expect(swipeDir(60, 55, 200)).toBeNull()
+    expect(swipeDir(30, 0, 200)).toBeNull()
+    expect(swipeDir(-120, 0, 1500)).toBeNull()
   })
 })

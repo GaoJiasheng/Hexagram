@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url'
 import { resolveAt, deskChapters, chapterPath, bookTitle } from './build-base-assets.mjs'
 import { loadBook, textsOf } from './lib/xiangzhu.mjs'
 import { dufaPath, RELATED_AT } from '../src/features/study/studySites.js'
+import { whoItem, makeRng } from '../src/features/study/drill.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export const OUT = path.join(ROOT, 'public/content/study')
@@ -744,8 +745,10 @@ export function chunkRead(b, R) {
 //   { id, t 书名, r:[{t 组名, n? 说明, it:[{id 记录键, t 出处, h 链接, o? 原文(一句 / 一段), tr? 译文, pg?:[[原文, 译文?]…] 整篇分屏, n? 附注}]}],
 //     q:[{k 题型, t 题名, r? 背诵组下标(接下句), it?, top?, as?, nm?}] }
 // 记录键与书桌同一套(「章.段[.k]」「章」),只由数据定。
+// 「这是谁说的」题源最大(长短经、传习录一段动辄四五百字,书桌全收):按书另拆几片 qw.<书>.<i>.<哈希>.json(每片 ≤ WHO_PART_BYTES),
+// 主分片里只留一张索引 ix:[[记录键, 说话人, 第几片]] 与片名 pf;页面一轮挑定了题才取那几片(splitWho / drill.js hydrateWho)。
 export const DRILL_PAGE = 120
-export const WHO_MAX = 160
+export const WHO_PART_BYTES = 120 * 1024
 const QUIZ_TITLES = { 'next-line': '接下句', 'who-said': '这是谁说的', 'list-recall': '列举接答', 'chengyu-source': '成语出处', 'gua-name': '认卦', whom: '这是对谁说的' }
 const HEX = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/yijing/hexagrams.json'), 'utf8'))
 /** 一段长文按句末标点切成几块(块数 = 字数 ÷ limit 向上取整,各块大致等长;不在句中切)。同书桌 ReciteDeck.sentenceChunks。 */
@@ -860,8 +863,8 @@ export function collectDrill(id, pack, { title = '', dufa = '' } = {}) {
           if (ws.size !== 1) continue
           const who = [...ws][0]
           const sg = segOf(ch, seg)
-          // 一段太长的(长短经、传习录动辄四五百字)不作题面:读不完、也不好猜,分片还重;书桌全收,网站只收 ≤ WHO_MAX 字的段
-          if (!sg || [...sg.o].length > WHO_MAX) continue
+          // 长段也收(同书桌);分片重由 splitWho 按书拆片解决
+          if (!sg) continue
           const sp = pack.speakers[who]
           const al = (sp.set && pack.sets?.[sp.set]?.aliases) || []
           it.push(strip({ id: `${ch}.${seg}`, t: head(ch), h: link(ch, seg), o: sg.o, s: says.map((x) => (x.n > 1 ? [x.k, x.n] : [x.k])), nm: W(sp.name), sh: sp.short, al: al.length ? al : undefined, w: who }))
@@ -948,6 +951,34 @@ function relatedOf(id, siteBooks) {
 }
 
 /**
+ * 「这是谁说的」拆片:collectDrill 的 out(who-said 带全量 it)→ { out 主分片(who-said 换成 ix + pf), parts:[{name, json}] }。
+ * 遮不干净 / 凑不满四个选项的段在这里就剔掉(与页面 whoItem 同一判法),索引里的每条页面都出得了题。
+ * 片按原文次序装、每片 ≤ budget 字节;片名带内容哈希,主分片的哈希随之变。
+ */
+export function splitWho(out, id, budget = WHO_PART_BYTES) {
+  const at = out?.q?.findIndex((x) => x.k === 'who-said' && x.it)
+  if (at == null || at < 0) return { out, parts: [] }
+  const w = out.q[at]
+  const rng = makeRng(1)
+  const keep = w.it.filter((it) => whoItem(it, w, rng))
+  const groups = []
+  let cur = [], n = 0
+  for (const it of keep) {
+    const b = Buffer.byteLength(JSON.stringify(it)) + 1
+    if (cur.length && n + b > budget - 16) { groups.push(cur); cur = []; n = 0 }
+    cur.push(it); n += b
+  }
+  if (cur.length) groups.push(cur)
+  const parts = groups.map((g, i) => { const json = JSON.stringify({ it: g }); return { name: `qw.${id}.${i}.${hash(json)}.json`, json } })
+  const ix = []
+  groups.forEach((g, i) => { for (const it of g) ix.push([it.id, it.w, i]) })
+  const { it: _drop, ...head } = w
+  const q = [...out.q]
+  q[at] = { ...head, ix, pf: parts.map((p) => p.name) }
+  return { out: { ...out, q }, parts }
+}
+
+/**
  * 全部读法包 → { errors, books, site, files:[{name, json, id}], stats, warnings } (不落盘)。
  * opts.preview:再读 PREVIEW 目录里真源还没有的书(第二轮机算预览,本地看页面用;见 PREVIEW 的注)。
  */
@@ -977,8 +1008,15 @@ export function collectStudy(ids = studyIds(), { preview = false } = {}) {
     stats[id] = r.stats
     if (!r.out) continue
     // 背诵与自测(点开了才取的另一份):有就在读法页分片里记下文件名,「背诵」一节照出(只有自测、没有背诵组的书也出)
-    const dr = collectDrill(id, pack, { title: r.out.t, dufa: r.out.p })
-    errors.push(...dr.errors)
+    const dr0 = collectDrill(id, pack, { title: r.out.t, dufa: r.out.p })
+    errors.push(...dr0.errors)
+    const sw = dr0.out ? splitWho(dr0.out, id) : { out: null, parts: [] }
+    const dr = { out: sw.out }
+    for (const pt of sw.parts) {
+      drillFiles.push({ name: pt.name, json: pt.json, id, part: true })
+      const n = Buffer.byteLength(pt.json)
+      if (n > MAX_BYTES) errors.push(`${id}:「这是谁说的」分片 ${pt.name} ${(n / 1024).toFixed(0)} KB,超过上限`)
+    }
     if (dr.out) {
       const dj = JSON.stringify(dr.out)
       const dn = `q.${id}.${hash(dj)}.json`
@@ -1068,10 +1106,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const total = readFiles.reduce((s, f) => s + Buffer.byteLength(f.json), 0)
       console.log(`  阅读页读法层:${Object.keys(res.read).length} 本站内书 · ${readFiles.length} 片 · 共 ${kb(total)} · 最大 ${big.slice(0, 4).map((f) => `${f.read} ${kb(Buffer.byteLength(f.json))}`).join(' · ')}`)
     }
-    const dfs = res.drillFiles || []
+    const dfs = (res.drillFiles || []).filter((f) => !f.part)
+    const dps = (res.drillFiles || []).filter((f) => f.part)
     if (dfs.length) {
       const big = [...dfs].sort((a, b) => Buffer.byteLength(b.json) - Buffer.byteLength(a.json))
       console.log(`  背诵与自测:${dfs.length} 本 · 共 ${kb(dfs.reduce((s, f) => s + Buffer.byteLength(f.json), 0))} · 最大 ${big.slice(0, 4).map((f) => `${f.id} ${kb(Buffer.byteLength(f.json))}`).join(' · ')}`)
+    }
+    if (dps.length) {
+      const big = [...dps].sort((a, b) => Buffer.byteLength(b.json) - Buffer.byteLength(a.json))
+      const per = {}
+      for (const f of dps) per[f.id] = (per[f.id] || 0) + 1
+      console.log(`  「这是谁说的」另拆:${Object.keys(per).length} 本 · ${dps.length} 片 · 共 ${kb(dps.reduce((s, f) => s + Buffer.byteLength(f.json), 0))} · 最大 ${big.slice(0, 3).map((f) => `${f.name.split('.').slice(1, 3).join('#')} ${kb(Buffer.byteLength(f.json))}`).join(' · ')} · 片数最多 ${Object.entries(per).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${v}`).join(' · ')}`)
     }
     for (const f of [...res.files].sort((a, b) => Buffer.byteLength(b.json) - Buffer.byteLength(a.json))) {
       const st = res.stats[f.id]

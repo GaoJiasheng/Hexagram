@@ -188,16 +188,16 @@ export function makeBank(q, D, rng) {
       return { items, why }
     }
     case 'who-said': {
+      // 分片的(q.ix + q.pf,构建期已剔掉遮不干净的段):题库先是一串「桩」{id, cap, p},一轮挑定了再取那几片、hydrateWho 补全
+      if (q.ix) {
+        const items = q.ix.map(([id, w, p]) => ({ id, kind: q.k, cap: w, p }))
+        return { items, why: items.length ? null : '没有只有一人开口的段' }
+      }
       const items = []
       let dropped = 0
       for (const it of q.it || []) {
-        const masked = maskSpeaker(it.o, it.s, it.nm, it.sh, it.al || [])
-        if (masked.includes(it.nm) || masked === it.o) { dropped++; continue }
-        const others = (q.top || []).filter((x) => x !== it.nm)
-        const pool = [...shuffle(others.slice(0, 10), rng), ...others.slice(10)]
-        const ch = makeChoices({ text: it.nm }, pool.map((text) => ({ text })), rng)
-        if (!ch) { dropped++; continue }
-        items.push({ id: it.id, kind: q.k, head: it.t, prompt: masked, question: '这是谁说的？', ...ch, source: it.o, h: it.h, cap: it.w })
+        const x = whoItem(it, q, rng)
+        if (x) items.push(x); else dropped++
       }
       return { items, why: !items.length ? '没有只有一人开口的段' : dropped ? `${dropped} 段遮不干净，不出题` : null }
     }
@@ -249,6 +249,38 @@ export function makeBank(q, D, rng) {
   }
 }
 
+/** 「这是谁说的」一条题源 → 题;遮不干净或凑不满四个选项返回 null。 */
+export function whoItem(it, q, rng) {
+  const masked = maskSpeaker(it.o, it.s, it.nm, it.sh, it.al || [])
+  if (masked.includes(it.nm) || masked === it.o) return null
+  const others = (q.top || []).filter((x) => x !== it.nm)
+  const pool = [...shuffle(others.slice(0, 10), rng), ...others.slice(10)]
+  const ch = makeChoices({ text: it.nm }, pool.map((text) => ({ text })), rng)
+  if (!ch) return null
+  return { id: it.id, kind: q.k, head: it.t, prompt: masked, question: '这是谁说的？', ...ch, source: it.o, h: it.h, cap: it.w }
+}
+
+/**
+ * 分片的「这是谁说的」:一轮里还是桩的(没有 prompt)按 p 取所在分片(load(文件名) → {it:[…]}),补成题;已是题的原样留。
+ * 取不到或补不成的那几道丢掉(软失败)。返回新数组,次序同 round。
+ */
+export async function hydrateWho(round, q, rng, load) {
+  const need = [...new Set(round.filter((x) => x.prompt == null).map((x) => x.p))]
+  const byId = new Map()
+  await Promise.all(need.map(async (p) => {
+    const d = await load(q.pf?.[p])
+    for (const it of d?.it || []) byId.set(it.id, it)
+  }))
+  const out = []
+  for (const x of round) {
+    if (x.prompt != null) { out.push(x); continue }
+    const raw = byId.get(x.id)
+    const it = raw ? whoItem(raw, q, rng) : null
+    if (it) out.push(it)
+  }
+  return out
+}
+
 // ── 记录与次序 ──
 /** 现在算不算会:点过「会了」,且之后没再点「再来」。 */
 export const isKnown = (r) => !!r && r.n > 0 && !(r.again && (!r.last || r.again > r.last))
@@ -295,3 +327,17 @@ export function maskClause(s, mode) {
 /** 记录分组键:背诵按组、自测按题型(接下句另带背诵组名),与书桌同形。 */
 export const reciteKey = (book, group) => `${book}|recite|${group}`
 export const quizKey = (book, q, D) => `${book}|${q.k}${q.k === 'next-line' && D?.r?.[q.r] ? `|${D.r[q.r].t}` : ''}`
+
+// ── 触屏手势(背诵)──
+// 左滑 → 显出下一句,右滑 → 收回一句;上滑 →「会了」,下滑 →「再来一遍」。按钮与键盘照旧。
+export const SWIPE_MIN = 48       // 至少滑这么远(px)
+export const SWIPE_RATIO = 1.5    // 主方向要比另一方向长这么多倍,斜着划的不算
+export const SWIPE_MAX_MS = 900   // 按住太久再挪的不算(多半是在选字 / 犹豫)
+/** 一次触摸的位移 → 'left' | 'right' | 'up' | 'down' | null(不算手势,当点按或忽略)。dx 向右为正,dy 向下为正。 */
+export function swipeDir(dx, dy, ms = 0) {
+  if (ms > SWIPE_MAX_MS) return null
+  const ax = Math.abs(dx), ay = Math.abs(dy)
+  if (ax >= SWIPE_MIN && ax >= ay * SWIPE_RATIO) return dx < 0 ? 'left' : 'right'
+  if (ay >= SWIPE_MIN && ay >= ax * SWIPE_RATIO) return dy < 0 ? 'up' : 'down'
+  return null
+}

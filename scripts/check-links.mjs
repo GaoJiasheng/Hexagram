@@ -785,7 +785,20 @@ async function main() {
         const df = path.join(studyDir, page.drill.f)
         if (!exists(df)) { err(`背诵与自测分片缺失: study/${page.drill.f}(${id})`); continue }
         studyLinks.files++
-        walkStudy(readJson(df), `study/${page.drill.f}`)
+        const dd = readJson(df)
+        walkStudy(dd, `study/${page.drill.f}`)
+        // 「这是谁说的」另拆的片(splitWho):片都在、索引里的每条都在它说的那一片里
+        for (const w of (dd.q || []).filter((x) => x.pf)) {
+          const ids = w.pf.map((f) => {
+            const pf = path.join(studyDir, f)
+            if (!exists(pf)) { err(`「这是谁说的」分片缺失: study/${f}(${id})`); return new Set() }
+            studyLinks.files++
+            const pd = readJson(pf)
+            walkStudy(pd, `study/${f}`)
+            return new Set((pd.it || []).map((x) => x.id))
+          })
+          for (const [rid, , pi] of w.ix || []) if (!ids[pi]?.has(rid)) err(`「这是谁说的」索引 ${rid} 不在第 ${pi} 片(${id})`)
+        }
       }
     }
     // 阅读页读法层(§7.2):index.r 指的分片都在;说话人能点去的读法页汇读(sp[].h)照样过路由
