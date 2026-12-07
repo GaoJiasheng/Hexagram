@@ -4,7 +4,7 @@ const PREFIX = 'guanxiang.v1.'
 
 // Keep this client list in sync with the independent backend allow-list in
 // functions/api/[[route]].js.
-export const DATA_KEYS = ['settings', 'quoteTheme', 'bookmarks', 'notes', 'divinations', 'reading', 'readPos', 'recentHexagrams', 'progress', 'corpusMarks', 'corpusNotes', 'readDays', 'highlights', 'finished', 'reviews']
+export const DATA_KEYS = ['settings', 'quoteTheme', 'bookmarks', 'notes', 'divinations', 'reading', 'readPos', 'recentHexagrams', 'progress', 'corpusMarks', 'corpusNotes', 'readDays', 'highlights', 'finished', 'reviews', 'drillRecs']
 const DATA_KEY_SET = new Set(DATA_KEYS)
 const SYNC_DEFAULTS = {
   settings: null,
@@ -23,6 +23,7 @@ const SYNC_DEFAULTS = {
   highlights: {}, // 划线与批注:记录 id(UUID) → {book, corpus, slug, ch, no, layer, seg, start, end, text, color, note?, at} 或 {deleted:true, at}
   finished: {},   // 学完的书:'corpus:slug' → {at} 或 {deleted:true, at}
   reviews: {},    // 书桌「温故 · 温习」进度(2026-12-07):划线 id → 温习卡;'log|日|设备' → 记账。网页端同样只原样收发
+  drillRecs: {},  // 背诵与自测「会了 / 再来」(2026-12-07 入云):'<组>#<条>' → {n, last?, again?, at} 或 {deleted:true, at}
 }
 let applyingSyncResult = false
 
@@ -285,8 +286,8 @@ export function saveReadPos(book, chapter, seg) {
   set('readPos', { ...p, [book]: { ch: chapter, seg } })
 }
 
-// ── 读法:筛读路径、背诵与自测记录(本机,不入云同步:不在 DATA_KEYS)────────
-// readPath:{ "corpus/slug": 路径键 } —— 阅读页选了哪条筛读路径(空 = 通读)
+// ── 读法:筛读路径(本机)、背诵与自测记录(入云同步)────────────────────
+// readPath:{ "corpus/slug": 路径键 } —— 阅读页选了哪条筛读路径(空 = 通读)。不在 DATA_KEYS,只在本机
 export function getReadPath(book) {
   const v = get('readPath', {})
   return (v && typeof v === 'object' && !Array.isArray(v) && typeof v[book] === 'string') ? v[book] : ''
@@ -297,22 +298,67 @@ export function setReadPath(book, key) {
   if (key) o[book] = key; else delete o[book]
   set('readPath', o)
 }
-// drillRecs:{ "<书桌书 id>|<组 / 题型>": { 条键: {n 会了几次, last 最近会了, again 最近再来} } }(同书桌 ReciteStore.Rec,时间用毫秒)
-export function getDrillRecs(group) {
-  const v = get('drillRecs', {})
-  const g = v && typeof v === 'object' && !Array.isArray(v) ? v[group] : null
-  return g && typeof g === 'object' && !Array.isArray(g) ? g : {}
+// drillRecs(2026-12-07 起入云,MAP 类逐条 at 新者胜):平铺一层,
+//   「<组>#<条>」→ { n 会了几次, last? 最近会了, again? 最近再来, at }
+// 组 = reciteKey / quizKey(「书|recite|组名」「书|题型[|组名]」),条 = 记录键(「章.段」「章」…);时间是 Unix 秒(可带小数),
+// 同书桌 ReciteStore.Rec 的字段与单位,书桌日后接同步可直接解码;at = max(last, again) 的 ISO,服务端按它取新者。
+// 删除走墓碑 {deleted:true, at}(眼下没有删除入口,读的时候跳过)。
+// 949be18e 那一版存的是两层 { 组: { 条: {n, last, again} } }、毫秒——读到即摊平、换成秒、写回一次。
+export const DRILL_SEP = '#'
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
+const isDrillRec = (r) => isObj(r) && (r.deleted === true || typeof r.n === 'number')
+export function drillAt(r) {
+  const t = Math.max(Number(r?.last) || 0, Number(r?.again) || 0)
+  return new Date(Math.round(t * 1000)).toISOString()
 }
+/** 旧两层形状 → 平铺(毫秒 → 秒)。已是平铺的原样返回(同一对象)。 */
+export function flattenDrillRecs(v) {
+  if (!isObj(v)) return {}
+  const entries = Object.entries(v)
+  if (entries.every(([, r]) => isDrillRec(r))) return v
+  const out = {}
+  for (const [k, r] of entries) {
+    if (isDrillRec(r)) { out[k] = r; continue }
+    if (!isObj(r)) continue
+    for (const [item, x] of Object.entries(r)) {
+      if (!isObj(x)) continue
+      const rec = { n: Number(x.n) || 0 }
+      if (Number(x.last) > 0) rec.last = Number(x.last) / 1000
+      if (Number(x.again) > 0) rec.again = Number(x.again) / 1000
+      rec.at = drillAt(rec)
+      out[`${k}${DRILL_SEP}${item}`] = rec
+    }
+  }
+  return out
+}
+function allDrillRecs() {
+  const raw = get('drillRecs', {})
+  const flat = flattenDrillRecs(raw)
+  if (flat !== raw) set('drillRecs', flat)
+  return flat
+}
+/** 一组的记录:{ 条: {n, last?, again?} }(墓碑不算)。 */
+export function getDrillRecs(group) {
+  const pre = `${group}${DRILL_SEP}`
+  const out = {}
+  for (const [k, r] of Object.entries(allDrillRecs())) {
+    if (!k.startsWith(pre) || !isObj(r) || r.deleted) continue
+    out[k.slice(pre.length)] = r
+  }
+  return out
+}
+/** 记一次「会了」(known)或「再来」;now 毫秒。返回这一组的记录(同 getDrillRecs)。 */
 export function markDrill(group, item, known, now = Date.now()) {
-  const v = get('drillRecs', {})
-  const all = v && typeof v === 'object' && !Array.isArray(v) ? { ...v } : {}
-  const g = { ...(all[group] || {}) }
-  const r = { n: 0, ...(g[item] || {}) }
-  if (known) { r.n += 1; r.last = now } else r.again = now
-  g[item] = r
-  all[group] = g
+  const all = { ...allDrillRecs() }
+  const k = `${group}${DRILL_SEP}${item}`
+  const old = isObj(all[k]) && !all[k].deleted ? all[k] : {}
+  const r = { n: Number(old.n) || 0, ...(old.last ? { last: old.last } : {}), ...(old.again ? { again: old.again } : {}) }
+  const t = now / 1000
+  if (known) { r.n += 1; r.last = t } else r.again = t
+  r.at = drillAt(r)
+  all[k] = r
   set('drillRecs', all)
-  return g
+  return getDrillRecs(group)
 }
 
 // ── Recent hexagrams ──────────────────────────────────────
@@ -387,7 +433,9 @@ export function getSyncSnapshot(now = Date.now()) {
   let metaChanged = false
   const snapshot = {}
   for (const dataKey of DATA_KEYS) {
-    const value = get(dataKey, SYNC_DEFAULTS[dataKey])
+    let value = get(dataKey, SYNC_DEFAULTS[dataKey])
+    // 背诵记录:949be18e 存的两层形状没被页面读过(没摊平)就先摊平再交,别把「组」当成一条记录推上去
+    if (dataKey === 'drillRecs') value = flattenDrillRecs(value)
     const savedAt = syncMeta[dataKey]
     const hasSavedAt = typeof savedAt === 'number' && Number.isFinite(savedAt)
     const at = hasSavedAt ? savedAt : hasMeaningfulSyncValue(dataKey, value) ? now : 0
@@ -439,7 +487,7 @@ export function applySyncSnapshot(data, syncedAt = Date.now()) {
 
 // 增量回包(服务端回 delta:true,docs/sync-delta.md):data 里只有与本机所交不同的键;
 // 逐条合并的键是「部分表」,逐条盖进本机那份;其余键整值替换;回包里没有的键本机那份就是对的,不动。
-const SYNC_MAP_KEYS = new Set(['corpusMarks', 'corpusNotes', 'bookmarks', 'readDays', 'highlights', 'finished', 'reviews'])
+const SYNC_MAP_KEYS = new Set(['corpusMarks', 'corpusNotes', 'bookmarks', 'readDays', 'highlights', 'finished', 'reviews', 'drillRecs'])
 export function applySyncDelta(data, syncedAt = Date.now()) {
   const savedMeta = get('syncMeta', {})
   const nextMeta = savedMeta && typeof savedMeta === 'object' && !Array.isArray(savedMeta) ? { ...savedMeta } : {}

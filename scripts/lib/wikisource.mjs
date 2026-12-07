@@ -32,6 +32,14 @@ const KEEP_BACK = new Map()   // 占位符 → 繁体原字
     }
   }
 }
+// 同一个扩展区简体字有两个 BMP 繁体来源时(逐字试转只有一对:𫇭 ← 蒍 / 蔿),一律还原成码位靠后的那个(蔿)——
+// 与下面 bmpForm 的反向表、以及 10-01 存量映射脚本(把库里的 𫇭 改回繁体)取的是同一个字。否则重抓会把库里的
+// 「士蔿」照源页写回「士蒍」(长短经《是非》,2026-12-07 查实),下游译文 / 锚注 / 详注 / 读法都挂在「蔿」上。
+{
+  const canon = new Map()
+  for (const ch of KEEP_TRAD.keys()) canon.set(t2sRaw(ch), ch)
+  for (const [ch, ph] of KEEP_TRAD) KEEP_BACK.set(ph, canon.get(t2sRaw(ch)))
+}
 const KEEP_RE = new RegExp(`[${[...KEEP_TRAD.keys()].join('')}]`, 'g')
 const BACK_RE = /[\ue100-\ue4ff]/g
 // 维基文库源页里编者用私用区码位打的缺字(任何字体都没有,显示成方块)。逐个查过独立见证本才收进来,

@@ -159,6 +159,40 @@ describe('/sync 新键与形状', () => {
     expect((await sync(token, { reviews: { value: big(1_100_000), at: 2 } })).status).toBe(400)
   })
 
+  it('drillRecs 逐条按 at 合并(背诵 / 自测记录,2026-12-07):较晚的一次「会了 / 再来」胜出,墓碑同', async () => {
+    const token = await registerNative()
+    let data = (await (await sync(token, {})).json()).data
+    expect(data.drillRecs).toEqual({ value: {}, at: 0 })
+    const k1 = 'lunyu|recite|学而篇#1.1'
+    const k2 = 'lunyu|who-said#1.4'
+    const known = { n: 1, last: 1765080000, at: new Date(1765080000 * 1000).toISOString() }
+    const again = { n: 1, last: 1765080000, again: 1765090000, at: new Date(1765090000 * 1000).toISOString() }
+    await sync(token, { drillRecs: { value: { [k1]: known }, at: 1 } })
+    // 另一台:k1 后来点了「再来」、另记一条 k2
+    let res = await sync(token, { drillRecs: { value: { [k1]: again, [k2]: known }, at: 2 } })
+    data = (await res.json()).data
+    expect(data.drillRecs.value).toEqual({ [k1]: again, [k2]: known })
+    // 旧的一份推上来不盖新的
+    res = await sync(token, { drillRecs: { value: { [k1]: known }, at: 3 } })
+    expect((await res.json()).data.drillRecs.value[k1]).toEqual(again)
+    // 墓碑比条目新 → 墓碑胜
+    const tomb = { deleted: true, at: '2026-12-31T00:00:00.000Z' }
+    res = await sync(token, { drillRecs: { value: { [k2]: tomb }, at: 4 } })
+    expect((await res.json()).data.drillRecs.value[k2]).toEqual(tomb)
+    // 网页端没这条的记录(发空 {})不抹掉
+    res = await sync(token, { drillRecs: { value: {}, at: 0 } })
+    expect(Object.keys((await res.json()).data.drillRecs.value).sort()).toEqual([k1, k2].sort())
+  })
+
+  it('drillRecs 单键上限 1MB;三个大键同时顶格仍在整包上限内', async () => {
+    const token = await registerNative()
+    const big = (bytes) => ({ x: { n: 1, pad: 'a'.repeat(bytes), at: '2026-12-07T00:00:00.000Z' } })
+    expect((await sync(token, { drillRecs: { value: big(500_000), at: 1 } })).status).toBe(200)
+    expect((await sync(token, { drillRecs: { value: big(1_100_000), at: 2 } })).status).toBe(400)
+    const full = { highlights: { value: big(990_000), at: 3 }, reviews: { value: big(990_000), at: 3 }, drillRecs: { value: big(990_000), at: 3 } }
+    expect((await sync(token, full)).status).toBe(200)
+  })
+
   it('未知键仍整包 400', async () => {
     const token = await registerNative()
     const res = await sync(token, { highlights: { value: {}, at: 1 }, nope: { value: 1, at: 1 } })

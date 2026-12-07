@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { DATA_KEYS, getLastSyncAt, toggleCorpusMark } from '../yijing/storage.js'
+import { DATA_KEYS, getDrillRecs, getLastSyncAt, markDrill, toggleCorpusMark } from '../yijing/storage.js'
 import { startSyncLoop, stopSyncLoop, syncNow } from './sync.js'
 
 function memoryStorage() {
@@ -121,6 +121,25 @@ describe('sync client', () => {
     expect(JSON.parse(localStorage.getItem('guanxiang.v1.notes'))).toBe('云端笔记')
     expect(JSON.parse(localStorage.getItem('guanxiang.v1.syncMeta')).notes).toBe(8000)
     expect(getLastSyncAt()).toEqual(expect.any(Number))
+  })
+
+  it('drillRecs:本机记录随快照上交,增量回包里别的设备的条逐条并入、本机别的条不动', async () => {
+    markDrill('lunyu|recite|学而篇', '1.1', true, 1_765_080_000_000)
+    markDrill('lunyu|recite|学而篇', '1.2', true, 1_765_080_000_000)
+    const other = { n: 1, last: 1_765_080_000, again: 1_765_099_000, at: new Date(1_765_099_000_000).toISOString() }
+    const fetchMock = vi.fn(async () => ({
+      status: 200,
+      ok: true,
+      json: async () => ({ ok: true, delta: true, cursor: 9000, data: { drillRecs: { value: { 'lunyu|recite|学而篇#1.2': other, 'lunyu|recite|学而篇#1.3': { n: 1, last: 1_765_099_000, at: new Date(1_765_099_000_000).toISOString() } }, at: 9000 } } }),
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+    expect(await syncNow()).toBe(true)
+    const request = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(Object.keys(request.data.drillRecs.value).sort()).toEqual(['lunyu|recite|学而篇#1.1', 'lunyu|recite|学而篇#1.2'])
+    const recs = getDrillRecs('lunyu|recite|学而篇')
+    expect(Object.keys(recs).sort()).toEqual(['1.1', '1.2', '1.3'])
+    expect(recs['1.2']).toEqual(other)
+    expect(recs['1.1'].last).toBe(1_765_080_000)
   })
 
   it('falls back to full replacement when an old server answers without the delta flag', async () => {

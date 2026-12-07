@@ -21,7 +21,7 @@
 - `data` 只放客户端需要知道的:
   - **客户端这一轮交上来的**条目 / 键:合并结果与它交的**相同就不回**,不同(云端更新、时间被夹过)才回。键序不计(书桌发来的字典键序是乱的)。
   - **客户端没交的**:`since` 为 null → 全回;否则只回服务端在 `since − 2 分钟` 之后改过的。
-  - MAP 类键(`corpusMarks corpusNotes bookmarks readDays highlights finished reviews`)按条挑,`value` 是**部分表**,客户端逐条并入(本来的并入规则就是逐条比 `at`,不用改)。SCALAR(`settings quoteTheme reading readPos recentHexagrams notes`)整值有变才回,连 `at` 一起比;`divinations` / `progress` 整值合并,值变了才回、只比值。
+  - MAP 类键(`corpusMarks corpusNotes bookmarks readDays highlights finished reviews drillRecs`)按条挑,`value` 是**部分表**,客户端逐条并入(本来的并入规则就是逐条比 `at`,不用改)。SCALAR(`settings quoteTheme reading readPos recentHexagrams notes`)整值有变才回,连 `at` 一起比;`divinations` / `progress` 整值合并,值变了才回、只比值。
   - 回包里没有的键:本机那份就是对的,不动(**不是**「云端为空」)。
 
 两分钟回看窗口:请求是「先读、合并、再写」,两个并发请求里,后读的那个可能看不到先发起、晚提交的写;各边缘节点时钟也有毫秒级差。回看两分钟盖住这两样,代价是近两分钟内改过的条目可能多回一次(并入是幂等的)。
@@ -56,11 +56,25 @@
   - 整值键 `readPos` / `settings`:书桌推它们时要拿云端那份做底(只改自己那几项),增量回包里没变就不回,所以本机缓存云端那份(`Meta.cloud`,JSON 的 `{value, at}`)。回了就更新缓存;第二轮交上去的、回包里没有 = 合并结果就是交上去的,缓存记交上去的那份;老服务端整表 → 照回包重建。每轮拿缓存补齐「云端视图」再走原来的并入与进度冲突检测(内容包没下完的书下一轮还会再看到)。
   - 第二轮(推 readPos / settings)也带同一个游标,否则就成了老客户端、整表回传;这一轮回包里的逐条表不并,游标也不动,下一轮会再取到。
 
+## drillRecs:背诵与自测记录(2026-12-07 加键)
+
+网站读法页「背诵与自测」的「会了 / 再来」记录(949be18e 起只在本机)入云。MAP 类,与 `highlights` 一样逐条按 `at` 新者胜、走增量。
+
+- **形状**:平铺一层 `「<组>#<条>」→ { n 会了几次, last? 最近会了, again? 最近再来, at }`,删除走墓碑 `{deleted:true, at}`(眼下两端都没有删除入口,读时跳过墓碑)。
+  - 组 = 网站 `reciteKey` / `quizKey`:背诵 `<书桌书 id>|recite|<背诵组名>`,自测 `<书桌书 id>|<题型>[|<背诵组名>]`(接下句带组名);条 = 记录键(`章.段[.k]`、`章`、`章.列举名`、卦序……),与书桌同一套。分隔用 `#`(组名、记录键里都没有;解析时按**第一个** `#` 切)。
+  - `last` / `again` 是 **Unix 秒**(可带小数),字段与单位同书桌 `ReciteStore.Rec`,书桌日后解码不用换算;`at` = `max(last, again)` 的 ISO——记录本身就带「最后一次动它」的时刻,所以「较晚的一次会了 / 再来」胜出。代价:两台设备在同一条上都点了「会了」,`n` 只记较晚那台的(`n` 页面只用来判 `> 0`,不影响「会不会」)。
+  - 949be18e 那一版本机存的是两层 `{组: {条: Rec}}`、毫秒:`getDrillRecs` / `markDrill` 读到即摊平换秒写回;`getSyncSnapshot` 交之前也先摊平(没打开过背诵的老数据不会把「组」当一条记录推上去)。
+- **上限**:单键 1MB(一条约 120 字节,上万条也够);整包上限随之 5MB → 6MB。
+- **兼容**:老网页客户端不交这个键,服务端保住云端那份;回包多一个键老网页 / 老书桌都不认、不受影响(书桌 `RemoteTables` 只取自己认的键)。**新网页客户端遇到没有这个键的老服务端会整包 400**——所以服务端必须先上(网站静态与 functions 同一次 Pages 部署,天然同时)。
+- **书桌接不接(评估,暂不接)**:键形态对得上——书桌 UserDefaults 的 `desk.recite.<书>|<组>` ↔ 云端组 `<书>|recite|<组>`,`desk.quiz.<书>|<题型>[|<组>]` ↔ `<书>|<题型>[|<组>]`(命理底座 `desk.quiz.mingli|<题型>` ↔ `mingli|<题型>`,网站不读,原样保住),`Rec` 直接解码。组名网站侧过了 `webWording`(「书桌」→「本站」),80 本读法包的背诵组名与接下句组名里都没有会被改写的词,眼下一致;日后若有,书桌那边要用同一套改写再拼键。
+  这次没接,因为改动出不了 `Model/Sync*.swift`:`ReciteStore`(`Screens/ReciteScreen.swift`)与 `QuizStore`(`Model/Quiz.swift`)各持一份私有的内存缓存 `groups`、`mark()` 不记「改过哪条」。同步层若绕过它们直接写 UserDefaults,下一次 `mark()` 会拿旧缓存把整组写回、把刚并进来的别处记录抹掉;要推「只改过的条目」也得在 `mark()` 里打脏标。接的时候要做三件:① 两个 store 各加 `applyRemote`(更新缓存 + UserDefaults + 通知界面)和脏标(仿 `ReviewStore.dirty`);② `Sync.swift` 加一张 `drillRecs` 表(wire / parseRemote / applyRemote,仿 `reviews`);③ 仿 `reviewsOK`,回包 `keys` 里有 `drillRecs` 才推。这几处与书桌代理正在改的界面文件重叠,留给书桌那边一起做。
+
 ## 发版顺序
 
 1. **远端 D1 执行迁移 0009**:`npx wrangler d1 execute hexagram-db --remote --file=migrations/0009-sync-meta.sql`。执行前可先 `SELECT sql FROM sqlite_master WHERE name='user_data'` 核一下是五列(`user_id key value updated_at` + 主键 / 外键)。
 2. **发网站(含 functions)**。即使 1 没做,新代码也会退回整表,不报错——但做了 1 才有增量。
 3. **发书桌**。书桌遇老服务端自动整表,所以顺序反了也不坏事,只是没有增量。
+4. **drillRecs(12-07 加键)**:网站(含 functions)先于任何会同步这个键的书桌包上线;书桌包自己也要按回包 `keys` 判断服务端认不认再推(同 `reviews`),否则遇老服务端整包 400。网站自身静态与 functions 同一次部署,不存在「新网页 + 老服务端」;不需要 D1 迁移。
 
 ## 验证情况
 

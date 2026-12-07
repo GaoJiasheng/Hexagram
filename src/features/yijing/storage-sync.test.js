@@ -4,6 +4,8 @@ import {
   applySyncSnapshot,
   getLastSyncAt,
   getSyncSnapshot,
+  getDrillRecs,
+  markDrill,
   toggleCorpusMark,
 } from './storage.js'
 
@@ -134,5 +136,40 @@ describe('storage sync metadata', () => {
     const snap = getSyncSnapshot(10000).reviews
     expect(snap.value).toEqual(reviews)
     expect(snap.at).toBe(1000 + DATA_KEYS.indexOf('reviews'))
+  })
+  it('drillRecs 入云:平铺「组#条」、秒、at = 较晚一次的 ISO;写入记同步时刻', () => {
+    expect(DATA_KEYS).toContain('drillRecs')
+    markDrill('lunyu|recite|学而篇', '1.1', true, 1_765_080_000_000)
+    markDrill('lunyu|recite|学而篇', '1.1', false, 1_765_090_000_500)
+    markDrill('lunyu|who-said', '1.4', true, 1_765_085_000_000)
+    const raw = JSON.parse(localStorage.getItem('guanxiang.v1.drillRecs'))
+    expect(raw).toEqual({
+      'lunyu|recite|学而篇#1.1': { n: 1, last: 1_765_080_000, again: 1_765_090_000.5, at: new Date(1_765_090_000_500).toISOString() },
+      'lunyu|who-said#1.4': { n: 1, last: 1_765_085_000, at: new Date(1_765_085_000_000).toISOString() },
+    })
+    expect(getDrillRecs('lunyu|recite|学而篇')).toEqual({ '1.1': raw['lunyu|recite|学而篇#1.1'] })
+    expect(JSON.parse(localStorage.getItem('guanxiang.v1.syncMeta')).drillRecs).toEqual(expect.any(Number))
+    expect(getSyncSnapshot(5000).drillRecs.value).toEqual(raw)
+  })
+
+  it('drillRecs 旧两层形状(949be18e,毫秒)读到即摊平换秒;没被读过也先摊平再交', () => {
+    const legacy = { 'lunyu|recite|学而篇': { '1.1': { n: 2, last: 1_765_080_000_000 } }, 'lunyu|who-said': { '1.4': { n: 0, again: 1_765_090_000_000 } } }
+    localStorage.setItem('guanxiang.v1.drillRecs', JSON.stringify(legacy))
+    const sent = getSyncSnapshot(5000).drillRecs.value
+    expect(sent).toEqual({
+      'lunyu|recite|学而篇#1.1': { n: 2, last: 1_765_080_000, at: new Date(1_765_080_000_000).toISOString() },
+      'lunyu|who-said#1.4': { n: 0, again: 1_765_090_000, at: new Date(1_765_090_000_000).toISOString() },
+    })
+    expect(getDrillRecs('lunyu|who-said')).toEqual({ '1.4': sent['lunyu|who-said#1.4'] })
+    expect(JSON.parse(localStorage.getItem('guanxiang.v1.drillRecs'))).toEqual(sent)
+  })
+
+  it('drillRecs 墓碑不算记录;别的组同前缀不串', () => {
+    localStorage.setItem('guanxiang.v1.drillRecs', JSON.stringify({
+      'lunyu|recite|学而篇#1.1': { deleted: true, at: '2026-12-07T00:00:00.000Z' },
+      'lunyu|recite|学而篇#1.2': { n: 1, last: 1, at: '1970-01-01T00:00:01.000Z' },
+      'lunyu|recite|学而篇二#1.3': { n: 1, last: 1, at: '1970-01-01T00:00:01.000Z' },
+    }))
+    expect(Object.keys(getDrillRecs('lunyu|recite|学而篇'))).toEqual(['1.2'])
   })
 })

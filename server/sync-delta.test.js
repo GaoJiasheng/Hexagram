@@ -131,7 +131,7 @@ describe('/sync 增量回传', () => {
     await sync(token, { since: null, data: { highlights: { value: { a: h(1) }, at: 1 } } })
     const res = await sync(token, { data: { settings: { value: { theme: 'dark' }, at: 5 } } })
     expect(Object.keys(res).sort()).toEqual(['data', 'ok'])
-    expect(Object.keys(res.data).length).toBe(15)
+    expect(Object.keys(res.data).length).toBe(16)
     expect(res.data.highlights.value).toEqual({ a: h(1) })
     expect(res.data.bookmarks).toEqual({ value: {}, at: 0 })
   })
@@ -169,6 +169,30 @@ describe('/sync 增量回传', () => {
     tick(10 * 60_000)
     b = await sync(token, { since: b.cursor, data: {} })
     expect(b.data).toEqual({})
+  })
+
+  it('drillRecs(背诵 / 自测记录):两台设备各记各的条,另一端按游标只拿到新改的那条', async () => {
+    const token = await register()
+    const rec = (sec, known = true) => ({ n: known ? 1 : 0, ...(known ? { last: sec } : { again: sec }), at: new Date(sec * 1000).toISOString() })
+    const g = 'lunyu|recite|学而篇#'
+    let a = await sync(token, { since: null, data: { drillRecs: { value: { [`${g}1.1`]: rec(clock / 1000), [`${g}1.2`]: rec(clock / 1000) }, at: 1 } } })
+    expect(a.keys).toContain('drillRecs')
+    expect(a.data.drillRecs).toBeUndefined()
+    tick(10 * 60_000)
+    let b = await sync(token, { since: null, data: {} })
+    expect(Object.keys(b.data.drillRecs.value).sort()).toEqual([`${g}1.1`, `${g}1.2`])
+    tick(10 * 60_000)
+    b = await sync(token, { since: b.cursor, data: {} })
+    tick(10 * 60_000)
+    b = await sync(token, { since: b.cursor, data: {} })
+    expect(b.data).toEqual({})
+    // A 在 1.2 上点了「再来」(更晚)→ B 带游标只拿到这一条
+    tick(10 * 60_000)
+    const again = rec(clock / 1000, false)
+    a = await sync(token, { since: a.cursor, data: { drillRecs: { value: { [`${g}1.2`]: again }, at: 2 } } })
+    tick(10 * 60_000)
+    b = await sync(token, { since: b.cursor, data: {} })
+    expect(b.data.drillRecs.value).toEqual({ [`${g}1.2`]: again })
   })
 
   it('交上来的旧条目被云端更新的盖过 → 回云端那条', async () => {
@@ -243,7 +267,7 @@ describe('/sync 增量回传', () => {
     const r = await sync(token, { since: null, data: { highlights: { value: { x: h(1) }, at: 1 } } })
     expect(r.delta).toBeUndefined()
     expect(r.data.highlights.value).toEqual({ x: h(1) })
-    expect(Object.keys(r.data).length).toBe(15)
+    expect(Object.keys(r.data).length).toBe(16)
   })
 
   it('迁移 0009 在线上现有结构上能跑、旧行不丢', async () => {

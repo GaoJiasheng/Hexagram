@@ -59,7 +59,7 @@ export default function PrivacyPage() {
         <ul className="about-list">
           <li>偏好设置(主题、字号、行宽、译文开关等);</li>
           <li>收藏的段落、批注笔记;</li>
-          <li>阅读进度、研习进度;</li>
+          <li>阅读进度、研习进度,背诵与自测里「会了 / 再来」的记录;</li>
           <li>推演(起卦)的本地历史记录;</li>
           <li>「今日一辩 / 今日一卦」等当日一次性提示的标记。</li>
         </ul>

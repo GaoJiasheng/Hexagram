@@ -1,7 +1,7 @@
 // 背诵与自测(读法包 G,docs/desk-reading-spec.md §2 G)的网站版:出题与排序的纯函数,界面在 StudyDrill.jsx。
 // 规则照书桌 App(apps/desk/Desk/Model/Quiz.swift、Screens/ReciteScreen.swift 的 ReciteDeck / ReciteStore)逐条移过来:
 // 切句、切上下句、遮说话人、四选一、一轮先出没会的。题源由构建期 scripts/build-study-assets.mjs 的 collectDrill 切好
-// (study/q.<书 id>.<哈希>.json)。不打分排名、不提醒;「会了 / 再来」只记在本机(storage 的 drillRecs,不入云)。
+// (study/q.<书 id>.<哈希>.json)。不打分排名、不提醒;「会了 / 再来」记在 storage 的 drillRecs(2026-12-07 起随登录云同步)。
 // 全角标点一律写转义(CLAUDE.md 数据规则 4)。
 
 // ── 随机 ──
