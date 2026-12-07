@@ -46,9 +46,20 @@ enum ReciteDeck {
         let locs = g.items ?? g.set.flatMap { study.set($0)?.items.map(\.at) } ?? []
         var out: [ReciteCard] = []
         var seen = Set<String>()
+        // 一首诗的各段都在这一组里(诗经「名篇三十首」按段列了 169 条):并成一条,背会的是这一首,计数与「会了没有」按首算
+        let whole = wholePoems(locs, pack: pack)
         for (li, l) in locs.enumerated() {
             guard let c = pack.chapter(l.ch), l.ch > 0 else { continue }
             let head = c.numberedLabel(unit: book.unit, spaced: false)
+            if let s = l.seg, l.k == nil, let poem = whole[l.ch]?.first(where: { $0.body.contains(s) }) {
+                let key = "\(l.ch).\(poem.body.lowerBound)-\(poem.body.upperBound)"
+                guard seen.insert(key).inserted else { continue }
+                let name = c.segs[poem.title].o.trimmingCharacters(in: CharacterSet(charactersIn: "《》 "))
+                out.append(ReciteCard(id: key, ch: c.no, src: c.src, title: c.title.isEmpty ? name : c.title + " · " + name,
+                                      pages: pages(c, segs: Array(poem.body), verse: true), note: nil,
+                                      legacy: poem.body.map { "\(l.ch).\($0)" }))
+                continue
+            }
             if let s = l.seg {
                 guard let seg = c.segs[safe: s] else { continue }
                 var text = seg.o, key = "\(l.ch).\(s)"
@@ -71,6 +82,25 @@ enum ReciteDeck {
         return out
     }
 
+    /// 各章里「整首都在这组落点里」的诗:诗题段(kind title)下标与诗身的段区间(到下一诗题或章末)。
+    /// 只有诗身每一段都以整段(不带 k)列在组里才算;只挑了几句名句的照旧一段一条。
+    static func wholePoems(_ locs: [StudyPack.Loc], pack: BookPack) -> [Int: [(title: Int, body: ClosedRange<Int>)]] {
+        var segsBy: [Int: Set<Int>] = [:]
+        for l in locs where l.book == nil && l.k == nil { if let s = l.seg { segsBy[l.ch, default: []].insert(s) } }
+        var out: [Int: [(title: Int, body: ClosedRange<Int>)]] = [:]
+        for (ch, have) in segsBy {
+            guard let c = pack.chapter(ch) else { continue }
+            let titles = c.segs.indices.filter { c.segs[$0].kind == "title" }
+            for (i, t) in titles.enumerated() {
+                let end = (i + 1 < titles.count ? titles[i + 1] : c.segs.count) - 1
+                guard end > t else { continue }
+                let body = (t + 1)...end
+                if body.allSatisfy(have.contains) { out[ch, default: []].append((t, body)) }
+            }
+        }
+        return out
+    }
+
     /// 一章的段按字数累加成组,到上限另起一组(不在段中间切,一段超长自成一组)。
     static func segGroups(_ c: Chapter, limit: Int) -> [[Int]] {
         var pieces: [[Int]] = [[]]
@@ -84,7 +114,10 @@ enum ReciteDeck {
     }
 
     /// 整章一条的各屏:段按 pageBudget 成组;单独一段就超过一屏半的,按句末(。！？；)另起一屏,译文跟着段走(这一段的译文挂在它的最后一屏)。
-    static func pages(_ c: Chapter, verse: Bool) -> [ReciteCard.Page] {
+    static func pages(_ c: Chapter, verse: Bool) -> [ReciteCard.Page] { pages(c, segs: Array(c.segs.indices), verse: verse) }
+
+    /// 同上,只排这几段(一首诗的诗身)。
+    static func pages(_ c: Chapter, segs idx: [Int], verse: Bool) -> [ReciteCard.Page] {
         var out: [ReciteCard.Page] = []
         var buf: [String] = [], tbuf: [String] = [], n = 0
         func flush() {
@@ -92,7 +125,7 @@ enum ReciteDeck {
             out.append(.init(text: buf.joined(separator: verse ? "\n" : ""), trans: tbuf.isEmpty ? nil : tbuf.joined()))
             buf = []; tbuf = []; n = 0
         }
-        for s in c.segs {
+        for s in idx.compactMap({ c.segs[safe: $0] }) {
             let len = s.o.count
             let t = (s.t ?? "").isEmpty ? nil : s.t
             if len > pageBudget * 4 / 3 {
