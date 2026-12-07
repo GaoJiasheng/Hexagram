@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import ClassicText from '../yijing/components/ClassicText.jsx'
 import QuoteCard from './QuoteCard.jsx'
 import { useSettings } from '../yijing/SettingsContext.jsx'
@@ -43,6 +43,17 @@ function ChapterNotes({ chapter, getAnchors }) {
   )
 }
 
+// 单页长经按章 memo(金刚经 32 分约 1 万节点):scroll-spy 每跨一章改 activeAnchor(目录高亮、详注分片窗口),
+// 此前整页 32 章跟着重渲染,一次 250–450ms 长任务。render 是闭包,deps 列出这一章渲染用到的全部值,
+// 逐项 Object.is 相同即复用上次的元素(sectionDeps 漏列一项 = 那一项变了这一章不更新,加东西时照着补)。
+export const sameDeps = (a, b) => a.length === b.length && a.every((x, i) => Object.is(x, b[i]))
+// props 的缺省函数提到模块级:写在解构缺省里每次渲染都是新函数,单页 memo 的 deps 永远不等
+const NONE = () => null
+const NO_CLASS = () => ''
+const NO_HREF = () => '#'
+const defaultAnchorId = (no) => `ch-${no}`
+export const MemoBlock = memo(function MemoBlock({ render }) { return render() }, (a, b) => sameDeps(a.deps, b.deps))
+
 // 通用经典阅读器(v14 §3)——平台级,跨站共用。
 // 易经经传 / 道藏逐章 / 短经单页 三处皆以此为核,差异全由 props 注入:
 //   mode 'paged'|'single';chapters;chapter(逐章当前);tocBack(目录头);
@@ -56,24 +67,24 @@ export default function ClassicReader({
   chapterLabel,
   chapterSub = null,       // (c) => 章题下一行小字(古文观止:出处/作者「王勃」「出自《左传》」),无则不渲染
   chapterHref,
-  anchorId = (no) => `ch-${no}`,
-  getAnchors = () => null,
-  renderYanyi = () => null,
-  renderBaihua = () => null,   // 白话模块入口条（design-v22），挂在章题之下
-  renderPoemHead = () => null, // 一章多首的书(诗经):诗题段升格为诗头 + 诗级白话入口
-  renderPieceHead = () => null, // 一章多条的书(传习录):无标题段可认,故在某段之前插入「条头」
+  anchorId = defaultAnchorId,
+  getAnchors = NONE,
+  renderYanyi = NONE,
+  renderBaihua = NONE,   // 白话模块入口条（design-v22），挂在章题之下
+  renderPoemHead = NONE, // 一章多首的书(诗经):诗题段升格为诗头 + 诗级白话入口
+  renderPieceHead = NONE, // 一章多条的书(传习录):无标题段可认,故在某段之前插入「条头」
   hiddenHint = '',             // paraClass 把当前屏的段全部隐藏时显示的一句话
   toolbarExtra = null,         // 工具条末尾的附加控件(观数·滴天髓的分层档位)
-  paraClass = () => '',        // 段的附加类名(观数·滴天髓:按 纲领/原注/任氏 分层,供折叠与着重)
-  renderParaExtra = () => null, // 段内附加件(观数:命例段下挂四柱图)。落在 .read-para__body 之内,故不受段的 paint 包含裁剪
+  paraClass = NO_CLASS,        // 段的附加类名(观数·滴天髓:按 纲领/原注/任氏 分层,供折叠与着重)
+  renderParaExtra = NONE, // 段内附加件(观数:命例段下挂四柱图)。落在 .read-para__body 之内,故不受段的 paint 包含裁剪
   // 长章拆页(owner 2026-07-30):章仍是第 N 章(全站译文/注疏/白话/收藏/锚点皆按章号索引,
   // 不可动),只在「显示层」把超长章分屏。partOf(章) → [{from,to,label}] 或 null(不拆)。
   posCtx = null,               // {slug} —— 记段级续读位置;不传则不记
-  partsOf = () => null,
-  anchorsOf = () => null,      // (章) → [{from, label}] 章内锚点(诗题/条目);没有则 null
+  partsOf = NONE,
+  anchorsOf = NONE,      // (章) → [{from, label}] 章内锚点(诗题/条目);没有则 null
   part = 1,                    // 当前部分(1 起),由 ?p= 驱动
-  partHref = () => '#',        // (章号, 部分号) → 链接
-  paraLabel = () => null,
+  partHref = NO_HREF,        // (章号, 部分号) → 链接
+  paraLabel = NONE,
   header = null,
   sectionUnit = '章',
   verse = false,    // 诗体经按句读换行(黄庭等,#143)
@@ -587,6 +598,29 @@ export default function ClassicReader({
     )
   }
 
+  // 单页模式一章的渲染依赖(MemoBlock):本章的数据与读法层 / 详注 / 格律分片、各开关、
+  // 以及收藏 / 批注 / 段落操作 / 复制等交互态里**属于这一章的**那部分(别章的变化不牵动这一章)
+  const sectionDeps = (c) => {
+    const no = c.no
+    const L = rl?.at(no) || null
+    const pre = markCtx ? `${markCtx.corpus}:${markCtx.slug}:${no}:` : null
+    const mine = (k) => (k != null && (pre ? String(k).startsWith(pre) : String(k).startsWith(`${no}:`)) ? k : null)
+    const sig = (obj, f) => (pre ? Object.keys(obj).filter((k) => k.startsWith(pre)).map(f).join('\u0001') : '')
+    const editingMine = pre && editing && editing.startsWith(pre) ? editing : null
+    return [
+      c, L?.C, L?.sp, L?.p, L?.pt, xz[no], settings, activePath, bookPaths,
+      [...skipOpen].filter((x) => x.startsWith(`${no}:`)).join(','),
+      [...forcedSegs].filter((x) => x.startsWith(`${no}:`)).join(','),
+      sig(marks, (k) => k), sig(notes, (k) => `${k}=${notes[k]?.text ?? ''}`),
+      mine(actsOpen), copiedSeg != null && String(copiedSeg).startsWith(`${no}-`) ? copiedSeg : null,
+      editingMine, editingMine ? draft : null, resumeSeg,
+      prosodyOn, prosodyState.status, prosodyState.map?.[no], prosodyTones, verse,
+      getAnchors, renderYanyi, renderBaihua, renderPoemHead, renderPieceHead, paraClass, renderParaExtra, paraLabel,
+      chapterLabel, chapterSub, chapterHref, partsOf, partHref, anchorId, chapters, multi, single,
+      pathname, navigate, bookTitle, attribution, bookHref, xiangzhu?.corpus, xiangzhu?.slug, markCtx?.corpus, markCtx?.slug, showNeeds,
+    ]
+  }
+
   // 金句卡署名:《书名》· 章名(分章书)
   const cardSource = (no) => {
     const c = chapters.find((x) => x.no === no)
@@ -685,7 +719,8 @@ export default function ClassicReader({
         {single ? (
           <>
           {chapters.map((c) => (
-            <section key={c.no} id={anchorId(c.no)} data-no={c.no} className="dao-single__chapter">
+            <MemoBlock key={c.no} deps={sectionDeps(c)} render={() => (
+            <section id={anchorId(c.no)} data-no={c.no} className="dao-single__chapter">
               {multi && <h2 className="read-chapter-title">{chapterLabel(c)}</h2>}
               {multi && chapterSub?.(c) && <p className="read-chapter-sub">{chapterSub(c)}</p>}
               {chapterTop(c.no)}
@@ -701,6 +736,7 @@ export default function ClassicReader({
                 path={`${pathname}${multi ? `#${anchorId(c.no)}` : ''}`}
               />
             </section>
+            )} />
           ))}
           {/* 单页短经全书铺一页,故整页末尾挂**一条**讨论串(章键固定 'all'),
               不像分章书那样每章一条。此前 single 分支漏了评论区,

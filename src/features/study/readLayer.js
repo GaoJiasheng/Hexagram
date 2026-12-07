@@ -4,6 +4,9 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { loadStudyIndex, loadStudyFile } from './studyData.js'
 
+// 没标注的章给的空 C / 空说话人表用同一个冻结对象:单页长经按章 memo(ClassicReader),每次给新 {} 会让那一章每回都重渲染
+const EMPTY_C = Object.freeze({})
+const EMPTY_SP = Object.freeze({})
 let index          // undefined = 还没取;null = 取不到
 const got = new Map()   // 文件 → 分片(或 null)
 let version = 0
@@ -46,8 +49,8 @@ export function useReadLayer(corpus, slug, nos, enabled) {
     at(no) {
       const d = got.get(fileForChapter(list, no))
       const C = d?.ch?.[String(no)]
-      if (C) return { C, sp: d.sp || {}, p: d.p, pt: d.pt || null }
-      return d?.pt ? { C: {}, sp: d.sp || {}, p: d.p, pt: d.pt } : null
+      if (C) return { C, sp: d.sp || EMPTY_SP, p: d.p, pt: d.pt || null }
+      return d?.pt ? { C: EMPTY_C, sp: d.sp || EMPTY_SP, p: d.p, pt: d.pt } : null
     },
     /** 书级的筛读路径 [{k, t, n?, c:[章…]}](哪一片到手就取哪一片的;都一样) */
     get paths() { return pts() },
