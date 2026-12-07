@@ -479,6 +479,7 @@ export default function ClassicReader({
         anchors={getAnchors(no, i)}
         detail={xz[no]?.[i] || null}
         verse={verse || linesOn(no)}
+        pairs={linesOn(no)}
         afterOriginal={pLines ? <ProsodyRow lines={pLines} tones={prosodyTones} /> : null}
         marks={plan?.marks.length ? plan.marks : null}
         inserts={rlInserts}

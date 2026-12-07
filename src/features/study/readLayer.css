@@ -172,6 +172,18 @@ button.read-list__x:hover, button.read-list__x:focus-visible { color: var(--ink)
 .read-lines { display: inline-flex; align-items: center; gap: .45rem; }
 .read-lines__label { font-size: .74rem; color: var(--ink-soft); letter-spacing: .06em; }
 
+/* 分行读的对句两栏(study/linePairs.js):两句左右对齐,行与行按网格行对齐(一边折行另一边跟着让);
+   DOM 次序 = 左栏各行再右栏各行,所以容器窄(手机、左右对照)时直接退回一句一行,次序不乱 */
+.classic-text__original--pairs { container-type: inline-size; }
+.verse-pair {
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 1), auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.6em; max-width: 28em; margin: .15em 0;
+}
+.verse-pair__line { display: block; }
+@container (max-width: 22em) {
+  .verse-pair { display: block; margin: 0; }
+}
+
 /* 筛读略去的段:一道细行「…… 略 N 段 展开」 */
 .read-skip {
   display: block; width: 100%; margin: .4rem 0; padding: .3rem 0; background: none; border: 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line);

@@ -1,4 +1,5 @@
 import { Fragment, useState, useRef, useEffect, useLayoutEffect } from 'react'
+import { pairLines } from '../../study/linePairs.js'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import zhushiData from '../../../data/yijing/zhushi.json'
@@ -203,6 +204,47 @@ const VERSE_PUNCT = /[，。；！？]/
  *   inserts [{at, key, node}]                   —— 从段中间起的节 / 步,在原文第 at 个字前插一行(块级 span)。
  * 只切纯文本段;落在注释词上的 mark 改给注释词加 cls(不拆词),insert 落在词中间的挪到词前。都没有时输出与旧版逐字相同。
  */
+/**
+ * 分行读的对句两栏(pairs,study/linePairs.js):同 verse 逢句读断行,再把对句排成 .verse-pair(两栏网格,窄处 CSS 退回一句一行)。
+ * 单行照旧「字 + <br/>」;插入行(节 / 步)把前后隔开,不跨它配对。
+ */
+export function renderPairedLines(lines, keyBase = 'l') {
+  const out = []
+  const blocks = pairLines(lines.map((l) => l.text))
+  blocks.forEach((b, bi) => {
+    if (b.pair) {
+      const rows = b.pair[0].length
+      out.push(
+        <span key={`${keyBase}p${bi}`} className="verse-pair" style={{ '--rows': rows }}>
+          {[...b.pair[0], ...b.pair[1]].map((li) => <span key={li} className="verse-pair__line">{lines[li].nodes}</span>)}
+        </span>,
+      )
+    } else {
+      out.push(<Fragment key={`${keyBase}s${bi}`}>{lines[b.line].nodes}</Fragment>)
+      if (bi < blocks.length - 1 && !blocks[bi + 1].pair) out.push(<br key={`${keyBase}b${bi}`} />)
+    }
+  })
+  return out
+}
+function pairedVerse(segs, term) {
+  const out = []
+  let lines = []
+  let cur = { nodes: [], text: '' }
+  const close = () => { if (cur.nodes.length) lines.push(cur); cur = { nodes: [], text: '' } }
+  const flush = (k) => { close(); if (lines.length) out.push(...renderPairedLines(lines, `g${k}-`)); lines = [] }
+  segs.forEach((s, si) => {
+    if (s.insert) { flush(si); out.push(<Fragment key={`i${s.insert.key}`}>{s.insert.node}</Fragment>); return }
+    if (s.entry) { cur.nodes.push(term(s)); cur.text += s.entry.term; return }
+    for (const [j, pc] of s.text.split(/(?<=[，。；！？])/).filter(Boolean).entries()) {
+      cur.nodes.push(s.mark ? markNode(s.mark, `${s.at}-${j}`, pc) : <span key={`${s.at}-${j}`}>{pc}</span>)
+      cur.text += pc
+      if (VERSE_PUNCT.test(pc[pc.length - 1])) close()
+    }
+  })
+  flush('end')
+  return out
+}
+
 function decorate(segs, text, marks, inserts) {
   if (!marks?.length && !inserts?.length) return segs
   const ms = marks || []
@@ -248,7 +290,7 @@ function markNode(m, key, children) {
  *  设置「字词注释」关(settings.showNotes === false)→ 两层一概不标,只出原文。
  *  verse(#143):诗体经(黄庭等)按句读换行——在纯文本段内逢句读插 <br/>,注释词跨行不受影响。
  *  marks / inserts:读法层(见 decorate)。 */
-export default function AnnotatedText({ text, anchors, detail = null, dict, verse = false, spot: spotProp = null, marks = null, inserts = null }) {
+export default function AnnotatedText({ text, anchors, detail = null, dict, verse = false, pairs = false, spot: spotProp = null, marks = null, inserts = null }) {
   const { settings } = useSettings()
   const ctxSpot = useBaseSpot()
   const spot = spotProp || ctxSpot
@@ -277,6 +319,7 @@ export default function AnnotatedText({ text, anchors, detail = null, dict, vers
       </>
     )
   }
+  if (pairs) return <>{pairedVerse(segs, term)}</>
   const out = []
   segs.forEach((s) => {
     const i = s.at
