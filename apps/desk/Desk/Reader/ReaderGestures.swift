@@ -29,7 +29,8 @@ enum DeskGesture: String, CaseIterable, Identifiable {
         case .pullClose: return "书首页（iPad）、白话深读滚到顶再往下拉"
         }
     }
-    var isOn: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? true }
+    /// 没设过算开;设过的按 bool 读(也认启动参数里的 YES / NO 字串)
+    var isOn: Bool { UserDefaults.standard.object(forKey: key) == nil ? true : UserDefaults.standard.bool(forKey: key) }
 }
 
 /// 点在字外的纸上(不落在任何一行字上):三块。
