@@ -346,7 +346,7 @@
    {
     "type": "figure",
     "ftype": "列举",
-    "svg": "<svg viewBox=\"0 0 460 250\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"230\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"16\">草部上品里『沿用至今』的名字</text><g font-size=\"15\"><text x=\"115\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--ink)\">人参</text><text x=\"230\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--ink)\">甘草</text><text x=\"345\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--ink)\">当归</text><text x=\"115\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink)\">黄芪</text><text x=\"230\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink)\">乾地黄</text><text x=\"345\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink)\">茈胡</text><text x=\"115\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\">泽泻</text><text x=\"230\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\">署豫</text><text x=\"345\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\">菖蒲</text><text x=\"115\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink)\">远志</text><text x=\"230\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink)\">鞠华</text><text x=\"345\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink)\">黄连</text></g><text x=\"230\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">署豫即山药 · 茈胡即柴胡 · 鞠华即菊花</text><text x=\"230\" y=\"242\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">两千年前列入上品，名字沿用至今——仅列举，非用药推荐</text></svg>",
+    "svg": "<svg viewBox=\"0 0 460 250\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"230\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"16\">草部上品里『沿用至今』的名字</text><g font-size=\"15\"><text x=\"115\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--ink)\">人参</text><text x=\"230\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--ink)\">甘草</text><text x=\"345\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--ink)\">当归</text><text x=\"115\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink)\">黄芪</text><text x=\"230\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink)\">干地黄</text><text x=\"345\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink)\">茈胡</text><text x=\"115\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\">泽泻</text><text x=\"230\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\">署豫</text><text x=\"345\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\">菖蒲</text><text x=\"115\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink)\">远志</text><text x=\"230\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink)\">鞠华</text><text x=\"345\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink)\">黄连</text></g><text x=\"230\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">署豫即山药 · 茈胡即柴胡 · 鞠华即菊花</text><text x=\"230\" y=\"242\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">两千年前列入上品，名字沿用至今——仅列举，非用药推荐</text></svg>",
     "caption": "列举：草部上品中一批沿用至今的药名（署豫即山药、茈胡即柴胡、鞠华即菊花）。旨在展示分类史的连续性，非任何用药建议。"
    },
    {
@@ -438,7 +438,7 @@
    {
     "type": "refs",
     "items": [
-     "底本：《神农本草经·草部上品》，本站中医组录文（共五十七味，以青、赤、黄、白、黑、紫六芝领衔，含天门冬、术、乾地黄、菖蒲、远志、泽泻、署豫、鞠华、甘草、人参、茈胡、升麻、黄连、黄芪、当归等）。",
+     "底本：《神农本草经·草部上品》，本站中医组录文（共五十七味，以青、赤、黄、白、黑、紫六芝领衔，含天门冬、术、干地黄、菖蒲、远志、泽泻、署豫、鞠华、甘草、人参、茈胡、升麻、黄连、黄芪、当归等）。",
      "三品分类（上品养命、中品养性、下品治病）说见《神农本草经》序录。",
      "六芝与五色石脂同用五行五色配五脏之框架；『青属木应肝、木德为仁』等为五行学说通说。",
      "甘草『国老』之称、药物拟人化理解，属后世本草注解与用药文化，此处用以说明古人的类比思维。",
@@ -1317,7 +1317,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "⚠ 本文为古籍研习、非医疗建议。以下只梳理这部两千年前的药典「怎么想、怎么写」、字词从何而来、观念如何流变，绝不教任何人按图取药、更不作诊病调养的依据。这一节叫「草部中品」，篇幅极长，拢共将近六十味草药——麻黄、葛根、黄芩、芍药、乾姜、桔梗、麦门冬、川芎……几乎每一味，后世学医的人都耳熟能详。和前面那些满口「久服成仙」的上品比，这片草地的气质忽然变了：它开始一本正经地说「主治」了。"
+    "text": "⚠ 本文为古籍研习、非医疗建议。以下只梳理这部两千年前的药典「怎么想、怎么写」、字词从何而来、观念如何流变，绝不教任何人按图取药、更不作诊病调养的依据。这一节叫「草部中品」，篇幅极长，拢共将近六十味草药——麻黄、葛根、黄芩、芍药、干姜、桔梗、麦门冬、川芎……几乎每一味，后世学医的人都耳熟能详。和前面那些满口「久服成仙」的上品比，这片草地的气质忽然变了：它开始一本正经地说「主治」了。"
    },
    {
     "type": "p",
@@ -1388,7 +1388,7 @@
    },
    {
     "type": "h2",
-    "text": "黄芩、芍药、乾姜：一清热一止痛一温中，看古人如何「辨性」"
+    "text": "黄芩、芍药、干姜：一清热一止痛一温中，看古人如何「辨性」"
    },
    {
     "type": "quote",
@@ -1410,18 +1410,18 @@
    },
    {
     "type": "quote",
-    "original": "乾姜　味辛温。主治胸满咳逆上气，温中、止血，出汗，逐风湿痹，肠澼下利，生者尤良。久服去臭气，通神明。生川谷。",
-    "translation": "乾姜，味辛，性温。主治胸中胀满、咳嗽气逆上冲，温养中焦、止血，发出汗液，驱逐风湿痹，肠澼下利，生用的尤其良好。长期服用去除臭气，通达神明。生于川谷。"
+    "original": "干姜　味辛温。主治胸满咳逆上气，温中、止血，出汗，逐风湿痹，肠澼下利，生者尤良。久服去臭气，通神明。生川谷。",
+    "translation": "干姜，味辛，性温。主治胸中胀满、咳嗽气逆上冲，温养中焦、止血，发出汗液，驱逐风湿痹，肠澼下利，生用的尤其良好。长期服用去除臭气，通达神明。生于川谷。"
    },
    {
     "type": "p",
-    "text": "乾姜就是晒干的姜。它「味辛温」、能「温中」，正好和黄芩那一路「主治诸热」的药唱对台戏。把黄芩（主热）、芍药（止痛）、乾姜（温中）三味摆在一块儿看，你会发现中品草像一个配齐了冷、热、收、散各种「性子」的工具箱——古人正是靠着给每味草贴上「寒热温凉、酸苦甘辛」的标签，才有本事去应对千变万化的病。这套「性味」体系，是中品草留给后世本草学最扎实的一份遗产。另外提一句「生者尤良」——古人已注意到同一味药「生用」和「制过」药性有别，这是极精细的观察。"
+    "text": "干姜就是晒干的姜。它「味辛温」、能「温中」，正好和黄芩那一路「主治诸热」的药唱对台戏。把黄芩（主热）、芍药（止痛）、干姜（温中）三味摆在一块儿看，你会发现中品草像一个配齐了冷、热、收、散各种「性子」的工具箱——古人正是靠着给每味草贴上「寒热温凉、酸苦甘辛」的标签，才有本事去应对千变万化的病。这套「性味」体系，是中品草留给后世本草学最扎实的一份遗产。另外提一句「生者尤良」——古人已注意到同一味药「生用」和「制过」药性有别，这是极精细的观察。"
    },
    {
     "type": "figure",
     "ftype": "列举",
-    "svg": "<svg viewBox='0 0 440 210' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='220' y='26' text-anchor='middle' style='fill:var(--ink)' font-size='15'>中品草:一个配齐\"性味\"的工具箱</text><line x1='70' y1='48' x2='70' y2='185' style='stroke:var(--line)' stroke-width='1'/><circle cx='70' cy='72' r='4' style='fill:var(--ink-soft)'/><text x='88' y='76' text-anchor='start' style='fill:var(--ink)' font-size='13'>黄芩:苦·寒 —— 主治诸热</text><circle cx='70' cy='108' r='4' style='fill:var(--ink-soft)'/><text x='88' y='112' text-anchor='start' style='fill:var(--ink)' font-size='13'>芍药:苦 —— 止痛、除血痹</text><circle cx='70' cy='144' r='4' style='fill:var(--cinnabar)'/><text x='88' y='148' text-anchor='start' style='fill:var(--ink)' font-size='13'>乾姜:辛·温 —— 温中、逐痹</text><text x='220' y='180' text-anchor='middle' style='fill:var(--ink-faint)' font-size='11'>寒热收散各备,以性味相反者纠病态之偏。据本节原文</text></svg>",
-    "caption": "中品草按「性味」配成工具箱：黄芩主热、乾姜之温、芍药止痛，各司其职。呈现古人辨性用药的框架，非配伍指导。"
+    "svg": "<svg viewBox='0 0 440 210' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='220' y='26' text-anchor='middle' style='fill:var(--ink)' font-size='15'>中品草:一个配齐\"性味\"的工具箱</text><line x1='70' y1='48' x2='70' y2='185' style='stroke:var(--line)' stroke-width='1'/><circle cx='70' cy='72' r='4' style='fill:var(--ink-soft)'/><text x='88' y='76' text-anchor='start' style='fill:var(--ink)' font-size='13'>黄芩:苦·寒 —— 主治诸热</text><circle cx='70' cy='108' r='4' style='fill:var(--ink-soft)'/><text x='88' y='112' text-anchor='start' style='fill:var(--ink)' font-size='13'>芍药:苦 —— 止痛、除血痹</text><circle cx='70' cy='144' r='4' style='fill:var(--cinnabar)'/><text x='88' y='148' text-anchor='start' style='fill:var(--ink)' font-size='13'>干姜:辛·温 —— 温中、逐痹</text><text x='220' y='180' text-anchor='middle' style='fill:var(--ink-faint)' font-size='11'>寒热收散各备,以性味相反者纠病态之偏。据本节原文</text></svg>",
+    "caption": "中品草按「性味」配成工具箱：黄芩主热、干姜之温、芍药止痛，各司其职。呈现古人辨性用药的框架，非配伍指导。"
    },
    {
     "type": "h2",
@@ -1446,7 +1446,7 @@
    },
    {
     "type": "p",
-    "text": "第一层，是「性味辨证」的建立。给每味草贴上寒热温凉、酸苦甘辛的标签，再拿它去对治相反的病态——知母、栝楼之寒对付热、乾姜之温对付寒。这套「辨性—对治」的方法，是中品草最核心的贡献，也是后世整个用药体系的地基。"
+    "text": "第一层，是「性味辨证」的建立。给每味草贴上寒热温凉、酸苦甘辛的标签，再拿它去对治相反的病态——知母、栝楼之寒对付热、干姜之温对付寒。这套「辨性—对治」的方法，是中品草最核心的贡献，也是后世整个用药体系的地基。"
    },
    {
     "type": "p",
@@ -1454,7 +1454,7 @@
    },
    {
     "type": "p",
-    "text": "第三层，是一以贯之的博物精神。「分部位辨性味」（根/苗/实各记）、「看图命名」（赤箭如箭）、「生制有别」（乾姜生者尤良）——这些细节反复出现，提醒我们：《本草经》骨子里是一部认真打量草木的观察笔记。"
+    "text": "第三层，是一以贯之的博物精神。「分部位辨性味」（根/苗/实各记）、「看图命名」（赤箭如箭）、「生制有别」（干姜生者尤良）——这些细节反复出现，提醒我们：《本草经》骨子里是一部认真打量草木的观察笔记。"
    },
    {
     "type": "pull",
@@ -1481,14 +1481,14 @@
    },
    {
     "type": "p",
-    "text": "本节草药近六十味，以上只走读了赤箭、麻黄、葛根、黄芩、芍药、乾姜、蘼芜等最具代表性的几味，余下如防风、桔梗、麦门冬、川芎、款冬、海藻、白芷诸品，大体不出「辨性味、主治具体病症、分部位记录」这同一套路数，可循此纲自行按图索「意」。回到开头那两种说明书——上品卖的是长生的想象，中品交代的是治病的功能。草部中品用近六十味草告诉你：当一部药典肯把「神仙」二字放下、俯身去认真对付一个个具体的病痛时，真正意义上的「本草学」，才算站稳了脚跟。"
+    "text": "本节草药近六十味，以上只走读了赤箭、麻黄、葛根、黄芩、芍药、干姜、蘼芜等最具代表性的几味，余下如防风、桔梗、麦门冬、川芎、款冬、海藻、白芷诸品，大体不出「辨性味、主治具体病症、分部位记录」这同一套路数，可循此纲自行按图索「意」。回到开头那两种说明书——上品卖的是长生的想象，中品交代的是治病的功能。草部中品用近六十味草告诉你：当一部药典肯把「神仙」二字放下、俯身去认真对付一个个具体的病痛时，真正意义上的「本草学」，才算站稳了脚跟。"
    },
    {
     "type": "refs",
     "items": [
-     "《神农本草经·草部中品》原文与译文，据本站中医组语料（赤箭、麦门冬、防风、芎䓖、蘼芜、麻黄、葛根、黄芩、芍药、乾姜、桔梗、海藻等近六十条）。",
+     "《神农本草经·草部中品》原文与译文，据本站中医组语料（赤箭、麦门冬、防风、芎䓖、蘼芜、麻黄、葛根、黄芩、芍药、干姜、桔梗、海藻等近六十条）。",
      "三品分类中「中品养性、能补能治而须斟酌」据《本草经》序例通行说法，本文作白话转述。",
-     "「赤箭」即后世天麻、「葛根」即葛之根、「乾姜」为姜之干制品——名物对照据传世本草学通说。",
+     "「赤箭」即后世天麻、「葛根」即葛之根、「干姜」为姜之干制品——名物对照据传世本草学通说。",
      "「蘼芜」为芎䓖（川芎）苗叶之说，据后世本草通说，本文如实标注为通说而非原文明言。",
      "「分部位记录」（根/苗/叶/实分列）、「性味辨证」为《本草经》一贯体例，本文据全书用词归纳。",
      "本节篇幅长、药味多，本文择代表性数味走读，余味循同一体例，读者可按纲领会；所述均为古人药物观的思想史材料。",
@@ -1538,7 +1538,7 @@
    },
    {
     "type": "h2",
-    "text": "开篇第一味：乾漆——从「一棵漆树」到「一味药」"
+    "text": "开篇第一味：干漆——从「一棵漆树」到「一味药」"
    },
    {
     "type": "quote",
@@ -1547,7 +1547,7 @@
    },
    {
     "type": "p",
-    "text": "本章开头是「乾漆」——就是漆树割出的生漆干燥后的东西，也是中国人做漆器用了几千年的那个「漆」。这里先别急着看它「主治」什么，先想一层脑回路：古人凭什么把「刷家具的漆」也算成药？"
+    "text": "本章开头是「干漆」——就是漆树割出的生漆干燥后的东西，也是中国人做漆器用了几千年的那个「漆」。这里先别急着看它「主治」什么，先想一层脑回路：古人凭什么把「刷家具的漆」也算成药？"
    },
    {
     "type": "p",
@@ -1555,7 +1555,7 @@
    },
    {
     "type": "p",
-    "text": "所以读《本草经》，最要紧的不是记住「乾漆治什么」，而是看懂古人是怎么想的。这套「取象」思路，会像一根暗线，贯穿本章几乎每一味药。"
+    "text": "所以读《本草经》，最要紧的不是记住「干漆治什么」，而是看懂古人是怎么想的。这套「取象」思路，会像一根暗线，贯穿本章几乎每一味药。"
    },
    {
     "type": "h2",
@@ -1590,7 +1590,7 @@
    {
     "type": "figure",
     "ftype": "列举",
-    "svg": "<svg viewBox=\"0 0 520 340\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"260\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"18\">木部中品十五味 · 按入药部位归类</text><text x=\"90\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">树脂类</text><text x=\"90\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">乾漆</text><text x=\"250\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">树皮类</text><text x=\"250\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">厚朴 · 秦皮 · 桑根白皮</text><text x=\"430\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">果实核类</text><text x=\"430\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">山茱萸 · 吴茱萸</text><text x=\"430\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">龙眼 · 秦椒</text><line x1=\"40\" y1=\"140\" x2=\"480\" y2=\"140\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"90\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">木本 / 全株</text><text x=\"90\" y=\"198\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">木兰 · 合欢</text><text x=\"90\" y=\"218\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">紫葳（花）</text><text x=\"250\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">竹类</text><text x=\"250\" y=\"198\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">竹叶（含根/汁/实）</text><text x=\"430\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">其他</text><text x=\"430\" y=\"198\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">枳实 · 支子 · 芜荑</text><line x1=\"40\" y1=\"230\" x2=\"480\" y2=\"230\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"260\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">一个观察：古人偏爱树的「外壳」——皮与脂</text><text x=\"260\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">因为在「取象」思维里，护住树的东西被想象成也能护住人</text><text x=\"260\" y=\"320\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">据本章十五味药材的入药部位整理</text></svg>",
+    "svg": "<svg viewBox=\"0 0 520 340\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"260\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"18\">木部中品十五味 · 按入药部位归类</text><text x=\"90\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">树脂类</text><text x=\"90\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">干漆</text><text x=\"250\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">树皮类</text><text x=\"250\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">厚朴 · 秦皮 · 桑根白皮</text><text x=\"430\" y=\"70\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">果实核类</text><text x=\"430\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">山茱萸 · 吴茱萸</text><text x=\"430\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">龙眼 · 秦椒</text><line x1=\"40\" y1=\"140\" x2=\"480\" y2=\"140\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"90\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">木本 / 全株</text><text x=\"90\" y=\"198\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">木兰 · 合欢</text><text x=\"90\" y=\"218\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">紫葳（花）</text><text x=\"250\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">竹类</text><text x=\"250\" y=\"198\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">竹叶（含根/汁/实）</text><text x=\"430\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">其他</text><text x=\"430\" y=\"198\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">枳实 · 支子 · 芜荑</text><line x1=\"40\" y1=\"230\" x2=\"480\" y2=\"230\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"260\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">一个观察：古人偏爱树的「外壳」——皮与脂</text><text x=\"260\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">因为在「取象」思维里，护住树的东西被想象成也能护住人</text><text x=\"260\" y=\"320\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">据本章十五味药材的入药部位整理</text></svg>",
     "caption": "把本章十五味药按「入药部位」摊开，能直观看到古人的取材偏好：树脂、树皮、果核占了大半。分类本身，就是一份思想史材料。"
    },
    {
@@ -1699,7 +1699,7 @@
     "ordered": true,
     "items": [
      "它是一份分类学标本。人类面对繁多的世界，本能地要建系统。《本草经》用「三品 × 六部」搭起一张二维大表，把树木药精确地安放进「木 × 中」这个格子。分类的冲动、分类的方法，本身就是文明的一块基石——这一章让你看见两千年前中国人是怎么给自然界「建数据库」的。",
-     "它是一部「取象思维」的活教材。乾漆的黏合、树皮的护甲、合欢叶的昼开夜合——古人反复用「物象」去推「药性」。这套联想逻辑，是理解一切古典本草记载的总钥匙。看懂了它，你读到任何一句离奇的「主治」，都能会心一笑：哦，古人是从这个形象联想过去的。",
+     "它是一部「取象思维」的活教材。干漆的黏合、树皮的护甲、合欢叶的昼开夜合——古人反复用「物象」去推「药性」。这套联想逻辑，是理解一切古典本草记载的总钥匙。看懂了它，你读到任何一句离奇的「主治」，都能会心一笑：哦，古人是从这个形象联想过去的。",
      "它是两股思想潮流的合汇。务实的经验观察（主治疮痹寒热）与玄虚的求仙想象（久服轻身通神明）在同一味药里并存不悖。「中品」的这种分裂语气，恰恰是汉代医学史最真实的横切面：经验医学正在从方术的母体里，一点点挣脱、独立。"
     ]
    },
@@ -1735,7 +1735,7 @@
    {
     "type": "refs",
     "items": [
-     "原文出处：《神农本草经》木部中品（本站校录本，第9章），含乾漆、木兰、龙眼、厚朴、竹叶、枳实、山茱萸、吴茱萸、秦皮、支子、合欢、秦椒、紫葳、芜荑、桑根白皮共十五味。",
+     "原文出处：《神农本草经》木部中品（本站校录本，第9章），含干漆、木兰、龙眼、厚朴、竹叶、枳实、山茱萸、吴茱萸、秦皮、支子、合欢、秦椒、紫葳、芜荑、桑根白皮共十五味。",
      "三品分类（上品养命/中品养性/下品治病）：据《本草经》序例总纲，后世本草沿用。",
      "本文引文均逐字取自本站《神农本草经》原文段；白话释义与本站译文一致。",
      "「三虫」「取象比类」「气味理论」等概念，系古代本草学的病理与药理想象框架，非现代医学概念，文中仅作思想史训读。",
@@ -2358,7 +2358,7 @@
    },
    {
     "type": "quote",
-    "original": "主治中风寒热，心下逆气惊喘，口乾舌焦不得息，腹中坚痛，除邪鬼，产乳，金创。",
+    "original": "主治中风寒热，心下逆气惊喘，口干舌焦不得息，腹中坚痛，除邪鬼，产乳，金创。",
     "translation": "主治中风引起的寒热，心下气逆、惊悸喘息，口干舌焦、喘息不得安息，腹中坚硬作痛，祛除邪鬼，治分娩产育之病，治金属外伤。"
    },
    {
