@@ -7,13 +7,14 @@
 //
 // 改哪些串:
 //   · 该书原文生成物(src/data/<组>/classics/<slug>.json)的 original 与章题:整串按表归正;
-//   · 该书自己的文件(src/data/<组>/<任一子目录>/<slug>.json、src/data/<组>/<slug>-*.json、书桌真源 desk-study / desk-figs 的 <slug>.json、
+//   · 该书自己的文件(src/data/<组>/<任一子目录>/<slug>.json、src/data/<组>/<slug>-*.json、书桌读法真源 desk-study 的 <slug>.json、
 //     书桌内置包 apps/desk/Desk/Study/<slug>.study.json)与别的文件里挂在键 <slug> 之下的串(延伸 yanyi、译文真源、断句层):
 //       锚定字段(k / term / original / cite / kw / q / quote / text 之 original 段…见 ANCHOR)整串归正——它们本就是该书原文的子串;
 //       其余行文里的该字,左右连着在该书旧原文(含章题)里能对上的窗口(连该字至少 2 个汉字)才归正——即引原文的地方;
 //   · 跨书文件(组包 desk-base、争鸣、名句、概念、人物…):窗口须在该书旧原文里、且不在别的书原文里(至少 4 个汉字),才归正;两边都有的列「歧义」;
 //   · 别的书自己的文件(那本书的 classics / 白话 / 详注 / 注疏 / 导读 / 读法):一律不改,窗口只见于该书的列「他书引」。
-//   没归正的(「「彊」是「强」的古字」一类讲字形的话)全部列出,由人逐条改或删。白话 figure 的 svg 不动(desk-figs 以 svg 哈希为键)。
+//   没归正的(「「彊」是「强」的古字」一类讲字形的话)全部列出,由人逐条改或删。白话 figure 的 svg 不动(desk-figs 以 svg 哈希为键),
+//   书桌图解真源 desk-figs 也就不动——书桌闸要它的字覆盖 svg 的字(漏字即不过闸),svg 留旧字形它也得留。
 // 写回:按原文件缩进与键序;不能原样往返的改在原文上逐串替换。
 import fs from 'node:fs'
 import path from 'node:path'
@@ -58,7 +59,7 @@ function plan(book) {
   const others = Object.entries(ORIG).filter(([k]) => k !== book).map(([, v]) => v).join('\u0001')
   const classics = `src/data/${g}/classics/${slug}.json`
   const owned = (f) => new RegExp(`^src/data/${g}/([^/]+/)?${slug}(-[^/]+)?\\.json$`).test(f)
-    || f === `scripts/authored/desk-study/${slug}.json` || f === `scripts/authored/desk-figs/${slug}.json`
+    || f === `scripts/authored/desk-study/${slug}.json`
     || f === `apps/desk/Desk/Study/${slug}.study.json`
   return { spec, g, slug, chars, re, pool, others, classics, owned }
 }
