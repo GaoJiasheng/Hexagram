@@ -615,7 +615,7 @@
   "hash": "seg-36-0"
  },
  {
-  "q": "求能之若此，不若无闻也。",
+  "q": "求闻之若此，不若无闻也。",
   "label": "《吕氏春秋·穿井得一人》",
   "corpus": "guwen",
   "slug": "kewen",
@@ -675,14 +675,14 @@
   "hash": "seg-70-6"
  },
  {
-  "q": "若士必怒、伏尸二人、流血五步、天下缟素",
+  "q": "若士必怒，伏尸二人，流血五步，天下缟素",
   "label": "《战国策·唐雎不辱使命》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 69,
   "from": null,
   "cited": 1,
-  "hash": "seg-69-1"
+  "hash": "seg-69-2"
  },
  {
   "q": "由是观之，生王之头，曾不若死士之垄也。",
@@ -702,7 +702,7 @@
   "ch": 60,
   "from": null,
   "cited": 1,
-  "hash": "seg-60-1"
+  "hash": "seg-60-2"
  },
  {
   "q": "士别三日，即更刮目相待",
@@ -732,7 +732,7 @@
   "ch": 8,
   "from": null,
   "cited": 1,
-  "hash": "seg-8-3"
+  "hash": "seg-8-2"
  },
  {
   "q": "观止矣！若有他乐，吾不敢请已",
@@ -2285,24 +2285,24 @@
   "part": 3
  },
  {
-  "q": "灭六国者、六国也、非秦也",
+  "q": "灭六国者六国也，非秦也",
   "label": "杜牧《阿房宫赋》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 118,
   "from": null,
   "cited": 1,
-  "hash": "seg-118-1"
+  "hash": "seg-118-3"
  },
  {
-  "q": "秦人不暇自哀、而后人哀之",
+  "q": "秦人不暇自哀，而后人哀之",
   "label": "杜牧《阿房宫赋》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 118,
   "from": null,
   "cited": 1,
-  "hash": "seg-118-1"
+  "hash": "seg-118-3"
  },
  {
   "q": "东风不与周郎便，铜雀春深锁二乔。",
@@ -2388,24 +2388,24 @@
   "hash": "seg-4-5"
  },
  {
-  "q": "不以物喜、不以己悲",
+  "q": "不以物喜，不以己悲",
   "label": "范仲淹《岳阳楼记》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 158,
   "from": null,
   "cited": 1,
-  "hash": "seg-158-1"
+  "hash": "seg-158-4"
  },
  {
-  "q": "先天下之忧而忧、后天下之乐而乐",
+  "q": "先天下之忧而忧，后天下之乐而乐",
   "label": "范仲淹《岳阳楼记》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 158,
   "from": null,
   "cited": 1,
-  "hash": "seg-158-1"
+  "hash": "seg-158-4"
  },
  {
   "q": "乃工于谋人而拙于谋天也。",
@@ -2595,7 +2595,7 @@
   "hash": "seg-69-0"
  },
  {
-  "q": "庭有枇杷树，吾妻死之年所手植也。今已亭亭如盖矣",
+  "q": "庭有枇杷树，吾妻死之年所手植也，今已亭亭如盖矣",
   "label": "归有光《项脊轩志》",
   "corpus": "guwen",
   "slug": "kewen",
@@ -3177,7 +3177,7 @@
   "hash": "seg-142-1"
  },
  {
-  "q": "师者、所以传道受业解惑也",
+  "q": "师者，所以传道受业解惑也",
   "label": "韩愈《师说》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -3187,14 +3187,14 @@
   "hash": "seg-124-0"
  },
  {
-  "q": "弟子不必不如师、师不必贤于弟子",
+  "q": "弟子不必不如师，师不必贤于弟子",
   "label": "韩愈《师说》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 124,
   "from": null,
   "cited": 1,
-  "hash": "seg-124-1"
+  "hash": "seg-124-2"
  },
  {
   "q": "燕赵古称多感慨悲歌之士。",
@@ -3247,7 +3247,7 @@
   "hash": "seg-120-2"
  },
  {
-  "q": "世有伯乐、然后有千里马",
+  "q": "世有伯乐，然后有千里马",
   "label": "韩愈《杂说四》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -3257,7 +3257,7 @@
   "hash": "seg-123-0"
  },
  {
-  "q": "千里马常有、而伯乐不常有",
+  "q": "千里马常有，而伯乐不常有",
   "label": "韩愈《杂说四》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -3350,14 +3350,14 @@
   "part": 2
  },
  {
-  "q": "仁义不施、而攻守之势异也",
+  "q": "仁义不施而攻守之势异也",
   "label": "贾谊《过秦论》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 93,
   "from": null,
   "cited": 1,
-  "hash": "seg-93-3"
+  "hash": "seg-93-4"
  },
  {
   "q": "旧时月色，算几番照我，梅边吹笛？",
@@ -4176,7 +4176,7 @@
   "hash": "seg-145-1"
  },
  {
-  "q": "茕茕孑立、形影相吊",
+  "q": "茕茕孑立，形影相吊",
   "label": "李密《陈情表》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -4186,14 +4186,14 @@
   "hash": "seg-105-0"
  },
  {
-  "q": "臣无祖母、无以至今日。祖母无臣、无以终余年",
+  "q": "臣无祖母，无以至今日；祖母无臣，无以终余年",
   "label": "李密《陈情表》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 105,
   "from": null,
   "cited": 1,
-  "hash": "seg-105-1"
+  "hash": "seg-105-2"
  },
  {
   "q": "新来瘦，非干病酒，不是悲秋。",
@@ -4375,14 +4375,14 @@
   "part": 2
  },
  {
-  "q": "泰山不让土壤、故能成其大、河海不择细流、故能就其深",
+  "q": "太山不让土壤，故能成其大；河海不择细流，故能就其深",
   "label": "李斯《谏逐客书》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 71,
   "from": null,
   "cited": 1,
-  "hash": "seg-71-3"
+  "hash": "seg-71-2"
  },
  {
   "q": "故善用兵者，奇正在人而已",
@@ -4810,7 +4810,7 @@
   "hash": "seg-56-3"
  },
  {
-  "q": "山不在高、有仙则名",
+  "q": "山不在高，有仙则名",
   "label": "刘禹锡《陋室铭》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -4820,7 +4820,7 @@
   "hash": "seg-117-0"
  },
  {
-  "q": "斯是陋室、惟吾德馨",
+  "q": "斯是陋室，惟吾德馨",
   "label": "刘禹锡《陋室铭》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -4830,7 +4830,7 @@
   "hash": "seg-117-0"
  },
  {
-  "q": "谈笑有鸿儒、往来无白丁",
+  "q": "谈笑有鸿儒，往来无白丁",
   "label": "刘禹锡《陋室铭》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -4974,7 +4974,7 @@
   "hash": "seg-14-0"
  },
  {
-  "q": "潭中鱼可百许头，皆若空游无所依。",
+  "q": "潭中鱼可百许头，皆若空游无所依",
   "label": "柳宗元《小石潭记》",
   "corpus": "guwen",
   "slug": "kewen",
@@ -4995,14 +4995,14 @@
   "part": 8
  },
  {
-  "q": "顺木之天、以致其性焉尔",
+  "q": "顺木之天，以致其性焉尔",
   "label": "柳宗元《种树郭橐驼传》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 147,
   "from": null,
   "cited": 1,
-  "hash": "seg-147-0"
+  "hash": "seg-147-2"
  },
  {
   "q": "大智不智，大谋不谋，大勇不勇",
@@ -7364,14 +7364,14 @@
   "hash": "seg-25-3"
  },
  {
-  "q": "忧劳可以兴国，逸豫可以忘身",
+  "q": "忧劳可以兴国，逸豫可以亡身",
   "label": "欧阳修《五代史伶官传序》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 167,
   "from": null,
   "cited": 1,
-  "hash": "seg-167-3"
+  "hash": "seg-167-2"
  },
  {
   "q": "祸患常积于忽微，而智勇多困于所溺",
@@ -7394,17 +7394,17 @@
   "hash": "seg-163-0"
  },
  {
-  "q": "野芳发而幽香、佳木秀而繁阴",
+  "q": "野芳发而幽香，佳木秀而繁阴",
   "label": "欧阳修《醉翁亭记》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 171,
   "from": null,
   "cited": 1,
-  "hash": "seg-171-0"
+  "hash": "seg-171-1"
  },
  {
-  "q": "醉翁之意不在酒、在乎山水之间也",
+  "q": "醉翁之意不在酒，在乎山水之间也",
   "label": "欧阳修《醉翁亭记》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -7421,7 +7421,7 @@
   "ch": 4,
   "from": null,
   "cited": 1,
-  "hash": "seg-4-0"
+  "hash": "seg-4-3"
  },
  {
   "q": "倚危亭、恨如芳草，萋萋划尽还生。",
@@ -7829,14 +7829,14 @@
   "hash": "seg-88-4"
  },
  {
-  "q": "举世混浊而我独清、众人皆醉而我独醒",
+  "q": "举世混浊而我独清，众人皆醉而我独醒",
   "label": "司马迁《屈原列传》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 82,
   "from": null,
   "cited": 1,
-  "hash": "seg-82-3"
+  "hash": "seg-82-9"
  },
  {
   "q": "以中有足乐者，不知口体之奉不若人也",
@@ -7916,7 +7916,7 @@
   "ch": 12,
   "from": null,
   "cited": 1,
-  "hash": "seg-12-1"
+  "hash": "seg-12-0"
  },
  {
   "q": "相顾无言，惟有泪千行。",
@@ -8006,7 +8006,7 @@
   "ch": 192,
   "from": null,
   "cited": 1,
-  "hash": "seg-192-1"
+  "hash": "seg-192-2"
  },
  {
   "q": "哀吾生之须臾，羡长江之无穷",
@@ -8016,10 +8016,10 @@
   "ch": 192,
   "from": null,
   "cited": 1,
-  "hash": "seg-192-1"
+  "hash": "seg-192-2"
  },
  {
-  "q": "事不目见耳闻而臆断其有无，可乎",
+  "q": "事不目见耳闻，而臆断其有无，可乎",
   "label": "苏轼《石钟山记》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -8629,24 +8629,24 @@
   "hash": "seg-11-0"
  },
  {
-  "q": "悟已往之不谏、知来者之可追",
+  "q": "悟已往之不谏，知来者之可追",
   "label": "陶渊明《归去来辞》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 107,
   "from": null,
   "cited": 1,
-  "hash": "seg-107-0"
+  "hash": "seg-107-1"
  },
  {
-  "q": "云无心以出岫、鸟倦飞而知还",
+  "q": "云无心以出岫，鸟倦飞而知还",
   "label": "陶渊明《归去来辞》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 107,
   "from": null,
   "cited": 1,
-  "hash": "seg-107-0"
+  "hash": "seg-107-2"
  },
  {
   "q": "不足为外人道也",
@@ -8656,10 +8656,10 @@
   "ch": 108,
   "from": null,
   "cited": 1,
-  "hash": "seg-108-0"
+  "hash": "seg-108-2"
  },
  {
-  "q": "芳草鲜美、落英缤纷",
+  "q": "芳草鲜美，落英缤纷",
   "label": "陶渊明《桃花源记》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -9078,24 +9078,24 @@
   "part": 1
  },
  {
-  "q": "后之视今、亦犹今之视昔",
+  "q": "后之视今，亦犹今之视昔",
   "label": "王羲之《兰亭集序》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 106,
   "from": null,
   "cited": 1,
-  "hash": "seg-106-0"
+  "hash": "seg-106-3"
  },
  {
-  "q": "仰观宇宙之大、俯察品类之盛",
+  "q": "仰观宇宙之大，俯察品类之盛",
   "label": "王羲之《兰亭集序》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 106,
   "from": null,
   "cited": 1,
-  "hash": "seg-106-0"
+  "hash": "seg-106-1"
  },
  {
   "q": "千古盈亏休问，叹慢磨玉斧，难补金镜。",
@@ -9415,17 +9415,17 @@
   "cited": 1
  },
  {
-  "q": "载舟覆舟、所宜深慎",
+  "q": "载舟覆舟，所宜深慎",
   "label": "魏征《谏太宗十思疏》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 111,
   "from": null,
   "cited": 1,
-  "hash": "seg-111-0"
+  "hash": "seg-111-1"
  },
  {
-  "q": "求木之长者、必固其根本",
+  "q": "求木之长者，必固其根本",
   "label": "魏征《谏太宗十思疏》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
@@ -9480,7 +9480,7 @@
   "ch": 13,
   "from": null,
   "cited": 1,
-  "hash": "seg-13-1"
+  "hash": "seg-13-2"
  },
  {
   "q": "听风听雨过清明，愁草瘗花铭。",
@@ -11511,7 +11511,7 @@
   "ch": 16,
   "from": null,
   "cited": 1,
-  "hash": "seg-16-3"
+  "hash": "seg-16-1"
  },
  {
   "q": "月落乌啼霜满天，江枫渔火对愁眠。",
@@ -12277,24 +12277,24 @@
   "hash": "seg-49-3"
  },
  {
-  "q": "亲贤臣、远小人、此先汉所以兴隆也",
+  "q": "亲贤臣，远小人，此先汉所以兴隆也",
   "label": "诸葛亮《出师表》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 103,
   "from": null,
   "cited": 1,
-  "hash": "seg-103-0"
+  "hash": "seg-103-4"
  },
  {
-  "q": "受任于败军之际、奉命于危难之间",
+  "q": "受任于败军之际，奉命于危难之间",
   "label": "诸葛亮《出师表》",
   "corpus": "guwen",
   "slug": "guwenguanzhi",
   "ch": 103,
   "from": null,
   "cited": 1,
-  "hash": "seg-103-1"
+  "hash": "seg-103-5"
  },
  {
   "q": "鞠躬尽力，死而后已",
@@ -12307,7 +12307,7 @@
   "hash": "seg-104-2"
  },
  {
-  "q": "非澹泊无以明志，非宁静无以致远",
+  "q": "非淡泊无以明志，非宁静无以致远",
   "label": "诸葛亮《诫子书》",
   "corpus": "guwen",
   "slug": "kewen",
