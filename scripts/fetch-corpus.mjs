@@ -6,6 +6,7 @@
 //   余下文本行各为一段。原文一律来自抓取,严禁手改、严禁凭记忆补。
 
 import { validPunctuated } from './lib/punct-layer.mjs'
+import { applySwap } from './lib/punct-swap.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -1015,6 +1016,21 @@ async function main() {
       }
       if (nBad) warnings.push(`${book.title}: 断句层有 ${nBad} 段去标点后与底本不等,已弃用(保留白文)`)
       punctInfo = `,断句 ${nOk}/${nTotal} 段`
+    }
+    // 换标层(punctSwap,古文观止「、」代逗号的 117 篇):见 scripts/lib/punct-swap.mjs。与断句层同一个文件、不同语义——
+    // 只许把「、」一字换成许可标点;三条闸任一不中即构建失败(不是保留白文了事:换标层与下游各层按位置同步,错一处就全错位)。
+    if (book.punctSwap) {
+      const bookPu = punctLayer[book.slug] ?? {}
+      let nCh = 0, nSwap = 0
+      for (const [no, fixed] of Object.entries(bookPu)) {
+        const c = chapters.find((x) => String(x.no) === no)
+        if (!c) { errors.push(`${book.title}: 换标层第 ${no} 章在底本里不存在`); continue }
+        const r = applySwap(c.paragraphs.map((p) => p.original), fixed)
+        if (r.errors.length) { errors.push(`${book.title} 第 ${no} 章换标层不合:${r.errors.slice(0, 3).join(';')}`); continue }
+        c.paragraphs.forEach((p, i) => { p.original = r.paras[i] })
+        nCh++; nSwap += r.changed
+      }
+      punctInfo += `,换标 ${nCh} 章 ${nSwap} 处`
     }
 
     // 合并人工译文(章号 → 段序数组)

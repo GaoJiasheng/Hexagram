@@ -55,6 +55,9 @@ export const BOOKS = [
     chapterMeta: 'src/data/guwen/guwenguanzhi-meta.json',   // 出处/作者并进各章 source 字段
     exactChapters: 222,
     textbookOverride: 'scripts/sources/guwen/textbook.json',   // 课本收录的篇:原文照统编版课本(owner 10-05)
+    // 换标层(2026-12-07):第 36–174 篇里 117 篇(课本篇除外)卷页通篇以「、」代逗号,订正存 scripts/authored/guwen-punct.json,
+    // 只许把「、」一字换成许可标点(闸见 scripts/lib/punct-swap.mjs,不中即构建失败);下游同步走 scripts/guwen-punct-sync.mjs。
+    punctSwap: true,
     // 归去来辞:卷页无序,课本有序——序从《歸去來辭》单页切出加在前面(owner 10-05)
     prefaceExcerpts: [{ no: 107, title: '归去来辞', page: '歸去來辭', start: '余家贫，耕植不足以自给', end: '十一月也。' }],
     // 勘误(2026-12-07):尊经阁记(第 212 篇)维基卷页错简——第 2 段段首「通人物，达四海，塞天地，亘古今，无」十三字
