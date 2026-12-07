@@ -170,7 +170,8 @@ enum ReciteDeck {
 
 // MARK: 本机记录
 
-/// 背诵记录:每本书每组一份,键 `desk.recite.<书 id>|<组名>`,值是 {条键: Rec} 的 JSON。只在本机,不进同步。
+/// 背诵记录:每本书每组一份,键 `desk.recite.<书 id>|<组名>`,值是 {条键: Rec} 的 JSON。
+/// 登录后随账号入云(键 drillRecs,见 DrillSync):mark 打脏标,云端来的经 merge 并入(缓存与 UserDefaults 一起改)。
 @Observable @MainActor
 final class ReciteStore {
     static let shared = ReciteStore()
@@ -189,8 +190,9 @@ final class ReciteStore {
 
     static func key(_ book: String, _ group: String) -> String { "desk.recite.\(book)|\(group)" }
 
-    func recs(_ book: String, _ group: String) -> [String: Rec] {
-        let k = Self.key(book, group)
+    func recs(_ book: String, _ group: String) -> [String: Rec] { recs(key: Self.key(book, group)) }
+
+    func recs(key k: String) -> [String: Rec] {
         if let g = groups[k] { return g }
         let g = UserDefaults.standard.data(forKey: k).flatMap { try? JSONDecoder().decode([String: Rec].self, from: $0) } ?? [:]
         groups[k] = g
@@ -206,7 +208,19 @@ final class ReciteStore {
         g[card] = r
         groups[k] = g
         if let d = try? JSONEncoder().encode(g) { UserDefaults.standard.set(d, forKey: k) }
+        DrillSync.shared.changed(localKey: k, item: card)
     }
+
+    /// 并入云端来的几条(DrillSync 调):缓存与 UserDefaults 一起改,界面跟着刷新。
+    func merge(key k: String, _ incoming: [DrillSync.Remote]) {
+        let m = DrillSync.merge(recs(key: k), incoming)
+        guard m.changed else { return }
+        groups[k] = m.recs
+        if let d = try? JSONEncoder().encode(m.recs) { UserDefaults.standard.set(d, forKey: k) }
+    }
+
+    /// 「不并入」清掉本机记录后:内存缓存作废,下次从 UserDefaults 重读。
+    func dropCache() { groups = [:] }
 
     /// 一条的记录:有自己键的用它;整章一条、本机只有旧版分条记录的(「章.起-止」),各条都会了才算会,最近一次过的时间取最晚那条。
     static func rec(_ c: ReciteCard, in r: [String: Rec]) -> Rec? {

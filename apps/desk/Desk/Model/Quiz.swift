@@ -427,7 +427,7 @@ extension QuizMaker {
 
 // MARK: 本机记录
 
-/// 自测记录:每本书每种题一份,键 `desk.quiz.<书 id>|<题型>[|<背诵组>]`,值同背诵({题键: Rec})。只在本机,不进同步。
+/// 自测记录:每本书每种题一份,键 `desk.quiz.<书 id>|<题型>[|<背诵组>]`,值同背诵({题键: Rec})。登录后随账号入云(drillRecs,见 DrillSync)。
 @Observable @MainActor
 final class QuizStore {
     static let shared = QuizStore()
@@ -455,7 +455,19 @@ final class QuizStore {
         g[item] = r
         groups[k] = g
         if let d = try? JSONEncoder().encode(g) { UserDefaults.standard.set(d, forKey: k) }
+        DrillSync.shared.changed(localKey: k, item: item)
     }
+
+    /// 并入云端来的几条(DrillSync 调):缓存与 UserDefaults 一起改,界面跟着刷新。
+    func merge(key k: String, _ incoming: [DrillSync.Remote]) {
+        let m = DrillSync.merge(recs(key: k), incoming)
+        guard m.changed else { return }
+        groups[k] = m.recs
+        if let d = try? JSONEncoder().encode(m.recs) { UserDefaults.standard.set(d, forKey: k) }
+    }
+
+    /// 「不并入」清掉本机记录后:内存缓存作废,下次从 UserDefaults 重读。
+    func dropCache() { groups = [:] }
 
     #if DEBUG
     func reset(_ book: String, _ q: StudyPack.Quiz) { reset(key: Self.key(book, q)) }
