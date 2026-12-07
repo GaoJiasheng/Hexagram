@@ -60,20 +60,35 @@ export function listLine(name, seg, k, textOf) {
   return pc.length <= 60 ? pick : `${pc.slice(0, 56).join('')}……`
 }
 
+/**
+ * 摊开表各行的右栏(纯函数,单测用):[{ name, seg, k, line, same }]。
+ * same = 与上一行同一段同一句(孙子「将之五德」五项都引「将者，智、信、仁、勇、严也」):只首行出句,其余标「同上」。
+ */
+export function listRows(items, textOf) {
+  let prev = null
+  return items.map(([name, seg, k]) => {
+    // 引句就是名目本身的(七计「主孰有道」)取那一段里含它的那一句,免得左右两栏一样
+    const line = listLine(name, seg, k && k !== name ? k : null, textOf)
+    const same = !!prev && prev.seg === seg && prev.line === line
+    prev = { seg, line }
+    return { name, seg, k, line, same }
+  })
+}
+
 /** 一组列举摊成的表(全用 span:可能插在原文 <p> 里)。 */
 export function ListTable({ title, items, textOf, jump }) {
   return (
     <span className="read-list" role="table" aria-label={title}>
       <span className="read-list__cap" role="caption">{title}<small>{items.length} 项</small></span>
-      {items.map(([name, seg, k], i) => {
-        // 引句就是名目本身的(七计「主孰有道」)取那一段里含它的那一句,免得左右两栏一样
-        const line = listLine(name, seg, k && k !== name ? k : null, textOf)
+      {listRows(items, textOf).map(({ name, seg, k, line, same }, i) => {
+        const cls = `read-list__x${same ? ' read-list__x--same' : ''}`
+        const body = same ? <span title={line}>同上</span> : line
         return (
           <span key={i} className="read-list__row" role="row">
             <span className="read-list__k" role="rowheader">{name}</span>
             {jump
-              ? <button type="button" role="cell" className="read-list__x" onClick={() => jump(seg, k || name)}>{line}</button>
-              : <span role="cell" className="read-list__x">{line}</span>}
+              ? <button type="button" role="cell" className={cls} aria-label={same ? `同上：${line}` : undefined} onClick={() => jump(seg, k || name)}>{body}</button>
+              : <span role="cell" className={cls}>{body}</span>}
           </span>
         )
       })}

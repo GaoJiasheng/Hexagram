@@ -143,6 +143,7 @@ a.zhushi__base-row { text-decoration: none; }
   border-bottom: 1px dashed var(--line); cursor: pointer;
 }
 button.read-list__x:hover, button.read-list__x:focus-visible { color: var(--ink); }
+.read-list__x--same { color: var(--ink-faint); font-size: .85em; letter-spacing: .1em; }
 @media (max-width: 480px) { .read-list { grid-template-columns: 1fr; } .read-list__k { border-bottom: 0; padding-bottom: 0; } }
 
 /* 章题下:筛读条(选一条读法)与分行读开关 */

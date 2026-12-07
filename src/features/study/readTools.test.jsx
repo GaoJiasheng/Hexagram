@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { SettingsProvider } from '../yijing/SettingsContext.jsx'
 import { planPara, pathPlan, groupForPath, fileForChapter } from './readLayer.js'
-import { StepHead, PathBar, SkipRow, LinesSwitch, listLine } from './ReadLayer.jsx'
+import { StepHead, PathBar, SkipRow, LinesSwitch, listLine, listRows, ListTable } from './ReadLayer.jsx'
 import { collectStudy } from '../../../scripts/build-study-assets.mjs'
 
 // 读法层第二批(docs/desk-reading-spec.md §7.2「没做的」补上):筛读、分行读、骨架摊开、节在段中起的细线。
@@ -95,6 +95,18 @@ describe('论证骨架摊开', () => {
     expect(items[0]).toEqual(['道', 1, '道者，令民与上同意，可与之死，可与之生，而不畏危也'])
     const html = wrap(<StepHead n={2} t={step.t} g={step.g} lists={step.lists} textOf={() => ''} />)
     expect(html).toContain('摊开 · 3 组列举')
+  })
+  it('摊开表连续同句只出一次:孙子「将之五德」五项同引一句,首行出句、其余「同上」', () => {
+    const step = planPara(L('bing/sunzi', 1), 1, '', true, ALL).heads.find((h) => h.type === 'step')
+    const [, wude] = step.lists.find((l) => l[0] === '将之五德')
+    const rows = listRows(wude, () => '')
+    expect(rows.map((r) => r.same)).toEqual([false, true, true, true, true])
+    expect(rows[0].line).toBe('将者，智、信、仁、勇、严也')
+    const html = wrap(<ListTable title="将之五德" items={wude} textOf={() => ''} jump={() => {}} />)
+    expect(html.split('>将者，智、信、仁、勇、严也<').length - 1).toBe(1)   // 正文只首行出一次(其余四行只在 aria-label / title 里)
+    expect(html.split('>同上<').length - 1).toBe(4)
+    // 句子各不相同的(五事)不并
+    expect(listRows(step.lists[0][1], () => '').some((r) => r.same)).toBe(false)
   })
   it('列举项右栏:引句就是名目时取那一段里含它的那一句', () => {
     const o = '主孰有道？将孰有能？天地孰得？'
