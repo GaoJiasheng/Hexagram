@@ -8,6 +8,7 @@
 import { validPunctuated } from './lib/punct-layer.mjs'
 import { applySwap } from './lib/punct-swap.mjs'
 import { widenPunct } from './lib/punct-width.mjs'
+import { BOOK_FORMS, bookForm } from './lib/char-forms.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -1041,6 +1042,15 @@ async function main() {
 
     // 子页书友好章名覆盖(罗织经 01..12 → 阅人卷一 等),按序赋予
     if (book.chapterTitles) chapters.forEach((c, i) => { if (book.chapterTitles[i]) c.title = book.chapterTitles[i] })
+    // 按书归正的字形(2026-12-07):scripts/lib/char-forms.mjs 的 BOOK_FORMS,只对该书原文与章题生效(商君书「彊」、菜根谭日本新字体…)
+    if (BOOK_FORMS[`${key}/${book.slug}`]) {
+      let n = 0
+      for (const c of chapters) {
+        if (c.title) { const t = bookForm(`${key}/${book.slug}`, c.title); if (t !== c.title) n++; c.title = t }
+        for (const p of c.paragraphs) { const t = bookForm(`${key}/${book.slug}`, p.original); if (t !== p.original) n++; p.original = t }
+      }
+      if (n) console.log(`  按书归正字形: ${n} 段 / 章题`)
+    }
     // titleFixes([{from,to,reason}]):个别章题整题归正(宋词第 179 首是链接式标题 [[青玉案 (辛棄疾)]],
     // 带出半角括号,与全书「词牌（作者）」体例不一)。from 须与章题整题相等,未命中报 warning。只动章题,不动正文。
     if (book.titleFixes) {

@@ -14,6 +14,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { t2s, clean, isJunk as isJunkBase, createFetcher } from './lib/wikisource.mjs'
 import { widenPunct } from './lib/punct-width.mjs'
+import { BOOK_FORMS, bookForm } from './lib/char-forms.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE_FILE = path.join(ROOT, 'scripts/.cache/wikisource.json') // 与易经管线共享缓存
@@ -278,6 +279,13 @@ async function main() {
     }
 
     // widenPunct:原文层残留的半角标点 / 括号转全角(2026-12-07),与 fetch-corpus 同一规则,见 scripts/lib/punct-width.mjs
+    // 按书归正的字形(2026-12-07,定观经「諠」→「喧」),与 fetch-corpus 同一张 BOOK_FORMS
+    if (BOOK_FORMS[`dao/${book.slug}`]) {
+      for (const c of chapters) {
+        if (c.title) c.title = bookForm(`dao/${book.slug}`, c.title)
+        for (const p of c.paragraphs) p.original = bookForm(`dao/${book.slug}`, p.original)
+      }
+    }
     if (book.widenPunct) {
       let n = 0
       for (const c of chapters) for (const p of c.paragraphs) {

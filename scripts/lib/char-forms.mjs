@@ -34,6 +34,8 @@ export const GAN_PHRASES = [
 export const VARIANT_FIX = new Map([
   ['衞', '卫'], ['鬭', '斗'], ['鬬', '斗'], ['鬪', '斗'], ['鄕', '乡'], ['呉', '吴'], ['黒', '黑'], ['凖', '准'],
   ['囘', '回'], ['戸', '户'], ['脗', '吻'], ['旡', '无'], ['曁', '暨'],
+  // 论语「飮」(U+98EE,「飲」的异体)5 处:一瓢飮 / 下而飮 / 飮水 / 菲飮食 / 乡人飮酒,OpenCC 不转(2026-12-07 补)
+  ['飮', '饮'],
   // 竖排用的两点冒号 U+FE30「︰」(素问 278、灵枢 95、鬼谷子 / 吴子 / 孙子等零星):横排显示居中、像前面空了一格,归「：」
   // (2026-12-07,书桌第一轮复走「交主会话」)。是标点不是字,放在这张表里是为了 t2s 末尾一并归正、存量映射脚本同一张表。
   ['︰', '：'],
@@ -52,3 +54,39 @@ const VARIANT_RE = new RegExp(`[${[...VARIANT_FIX.keys()].join('')}]`, 'gu')
 export const ganForm = (s) => s.replace(GAN_RE, (m) => m.replaceAll('乾', '干'))
 export const variantForm = (s) => s.replace(VARIANT_RE, (c) => VARIANT_FIX.get(c))
 export const fixForms = (s) => variantForm(ganForm(s))
+
+// ③ 按书归正的字形(2026-12-07,书桌第一轮复走「交主会话」第 3 条)。只对该书生效——同一个字在别的书里可能另有读法或底本有意保留
+//    (「彊」在诗经可通「疆」、大学「终不可諠兮」的「諠」是「谖」、灵枢以外的书「麤」照四部丛刊本留着),故不进全站表。
+//    fetch-corpus / fetch-dao 在 t2s 之后对该书原文与章题调用 bookForm;存量由 scripts/fix-book-forms.mjs 改生成物与下游各层。
+//    keep:不在这里归正的词(底本讹字待核,另记清单):菜根谭「縂明」通行本作「聪明」,不能归成「总明」。
+export const BOOK_FORMS = {
+  // 商君书:「彊」与「强」并存(篇名《去彊》),通行整理本一律作「强」;书中无以「彊」为专名者
+  'fa/shangjunshu': { map: { 彊: '强' } },
+  // 灵枢:「麤」三处(麤守形 / 麤守关…),规范字作「粗」(四库本即作「粗」)
+  'zhongyi/lingshu': { map: { 麤: '粗' } },
+  // 定观经:「諠」「喧」并存,同词(諠闹 / 处諠)归「喧」
+  'dao/dingguanjing': { map: { 諠: '喧' } },
+  // 菜根谭后集:维基底本录自日本刻本,满篇日本新字体,OpenCC 不转;逐字核过语境(咲=笑、喰=餐、欛=把)。
+  // 「鸴」(源页作「鷽」,通行本作「莺」)、「伹侩」(驵侩)、「机妌」(机阱)是讹字不是字形,不在表里,记清单待核。
+  'moulue/caigentan': {
+    map: {
+      歳: '岁', 縂: '总', 艶: '艳', 痩: '瘦', 崕: '崖', 賖: '赊', 覚: '觉', 焔: '焰', 辺: '边', 歩: '步', 羮: '羹', 栄: '荣',
+      懐: '怀', 増: '增', 渉: '涉', 倶: '俱', 繋: '系', 咲: '笑', 蔵: '藏', 暁: '晓', 観: '观', 対: '对', 乗: '乘', 呑: '吞',
+      聴: '听', 兎: '兔', 帯: '带', 軽: '轻', 巻: '卷', 舎: '舍', 覊: '羁', 譲: '让', 専: '专', 渇: '渴', 縦: '纵', 気: '气',
+      収: '收', 荘: '庄', 払: '拂', 関: '关', 蔕: '蒂', 萠: '萌', 粛: '肃', 転: '转', 悪: '恶', 渕: '渊', 氷: '冰', 壷: '壶',
+      嚢: '囊', 髪: '发', 堦: '阶', 倐: '倏', 翺: '翱', 閙: '闹', 塡: '填', 漑: '溉', 婬: '淫', 颷: '飙', 喰: '餐', 欛: '把',
+      鼈: '鳖',
+    },
+    keep: ['縂明'],
+  },
+}
+
+export function bookForm(book, s) {
+  const spec = BOOK_FORMS[book]
+  if (!spec || typeof s !== 'string') return s
+  const keep = spec.keep || []
+  const re = new RegExp(`[${Object.keys(spec.map).join('')}]`, 'gu')
+  if (!keep.length) return s.replace(re, (c) => spec.map[c])
+  const parts = s.split(new RegExp(`(${keep.join('|')})`))
+  return parts.map((p) => (keep.includes(p) ? p : p.replace(re, (c) => spec.map[c]))).join('')
+}
