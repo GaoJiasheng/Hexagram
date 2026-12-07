@@ -61,7 +61,7 @@ run_device() {   # run_device <udid> <dir 名>
   shoot "$u" "$dir" 02-catalog 9 DESK_DEMO=seed DESK_BOOK=zhuangzi DESK_OPEN=catalog
   shoot "$u" "$dir" 09-stats 8 DESK_STATS=1 DESK_OPEN=stats
   # 最后一张:导入一本自己写的书(书包标准的公开示例《摆的道理》),看它的书首页
-  shoot "$u" "$dir" 08-import 10 DESK_IMPORT="$SAMPLE" DESK_DEMO=home DESK_BOOK=u-pendulum-sample-5e1c2a90
+  # 1.0.1 起去掉(商店每尺寸限 10 张,owner 12-07 定去导入这张):shoot "$u" "$dir" 08-import 10 DESK_IMPORT="$SAMPLE" DESK_DEMO=home DESK_BOOK=u-pendulum-sample-5e1c2a90
   # 温故(1.0.1 起):札记总览与温习一张卡,走正式版的根(一级导航:iPhone 底栏 / iPad 左栏);样张划线由 DESK_WENGU_SEED 造在本机
   shoot "$u" "$dir" 10-wengu-notes 12 DESK_WENGU_SEED=1 DESK_OPEN=wengu
   # 温习取总览(今日待温、间隔阶梯、本周学过的章、别处还没会的);一张卡翻开的样子(DESK_REVIEW_GO=1 DESK_REVIEW_REVEAL=1)版面太空,不取
