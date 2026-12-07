@@ -53,6 +53,15 @@ for (const p of poems) dupNames.set(p.name, (dupNames.get(p.name) || 0) + 1)
 const fw = (s) => s.replace(/,/g, '\uFF0C').replace(/;/g, '\uFF1B').replace(/:/g, '\uFF1A').replace(/\(/g, '\uFF08').replace(/\)/g, '\uFF09')
 const label = (p) => (dupNames.get(p.name) > 1 ? fw(`${p.name}(${p.group})`) : p.name)
 
+// 汇读一条落到诗的首句(首章到第一个句末标点;过长取到第一个逗号),免得只见诗题(2026-12-07 第一轮复走:国风各组只列诗题、没有摘句)
+function firstLine(p) {
+  const o = p.segs[0] || ''
+  const cut = (re) => { const m = re.exec(o); return m ? o.slice(0, m.index) : o }
+  let k = cut(/[\u3002\uff01\uff1f\uff1b]/u)
+  if ([...k].length > 20) k = cut(/[\uff0c\u3002\uff01\uff1f\uff1b]/u)
+  return k ? { ch: p.ch, seg: p.from, k } : { ch: p.ch, seg: p.title }
+}
+
 // ——— LCS ———
 function lcsMatch(a, b) {
   const n = a.length, m = b.length
@@ -138,7 +147,7 @@ const mapId = new Map(map.regions.map((r) => [r.ch, r.id]))
 const groupKey = (ch) => `group:${mapId.get(ch) || 'ch' + ch}`
 const sets = {}
 for (const c of book.chapters) {
-  const items = poems.filter((p) => p.ch === c.no).map((p) => ({ at: { ch: p.ch, seg: p.title }, note: p.name }))
+  const items = poems.filter((p) => p.ch === c.no).map((p) => ({ at: firstLine(p), note: p.name }))
   sets[groupKey(c.no)] = { kind: 'topic', name: c.title, items }
 }
 // ——— indexes ———
@@ -234,7 +243,9 @@ for (const nm0 of NAMES) {
   // 内容包里一段不一定是一章(七月、采薇、文王等一章两段),所以 note 只写「第几段 / 共几段」,不说第几章
   for (let k = 0; k < p.segs.length; k++) reciteItems.push({ ch: p.ch, seg: p.from + k, note: `${label(p)} · ${k + 1}/${p.segs.length}` })
 }
-const recite = [{ title: '名篇三十首', note: fw('课本与通行选本常选的三十首;一段一屏'), items: reciteItems }]
+// 一条是一段(多为一章,关雎这类一章切成两段的按段),App 的「会了 N / 总数」按条计;题名说「三十首」,note 交代计数单位
+// (按首计要 App 认「一条 = 一首诗的几段」,Loc 现在只到段或整章——2026-12-07 第一轮复走,交书桌界面)
+const recite = [{ title: '名篇三十首', note: fw(`课本与通行选本常选的三十首,共 ${reciteItems.length} 段;一段一屏,按段记会了没有`), items: reciteItems }]
 
 // 按名字找诗:「名(组)」消歧;名单用字与底本不同的走 VARIANT;找不到或有歧义直接报错(表是人写的,错了要改表)
 function findPoem(nm0) {
@@ -324,7 +335,7 @@ const THEMES = [
   ['topic:shishi', '周人自述的来历', 't-shishi', ['生民', '公刘', '緜', '皇矣', '大明']],
 ]
 for (const [key, name, card, names] of THEMES) {
-  sets[key] = { kind: 'topic', name, card, items: names.map((nm) => { const p = findPoem(nm); return { at: { ch: p.ch, seg: p.title }, note: label(p) } }) }
+  sets[key] = { kind: 'topic', name, card, items: names.map((nm) => { const p = findPoem(nm); return { at: firstLine(p), note: label(p) } }) }
 }
 
 // ——— paths ———

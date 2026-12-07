@@ -859,10 +859,11 @@ export function echoCandidates(book, { min = 8, cap = 60 } = {}) {
   }))
 }
 /** 含某个词的那一小句(按句读切)。 */
+// 空白隔开的韵文句(信心铭)切出来带着句后的空白,一并去掉(2026-12-07)
 export function clauseWith(o, term) {
   let acc = 0
   const pos = o.indexOf(term)
-  for (const c of clauses(o)) { if (pos >= acc && pos < acc + c.length) { const t = c.replace(/[\uff0c\u3002\uff1b\uff1a\uff1f\uff01\u3001,.;:?!\u300d\u300f\uff09]+$/u, '').replace(/^[\u300c\u300e\uff08]+/u, ''); return t.includes(term) ? t : term } acc += c.length }
+  for (const c of clauses(o)) { if (pos >= acc && pos < acc + c.length) { const t = c.replace(/[\uff0c\u3002\uff1b\uff1a\uff1f\uff01\u3001,.;:?!\u300d\u300f\uff09\s]+$/u, '').replace(/^[\u300c\u300e\uff08\s]+/u, ''); return t.includes(term) ? t : term } acc += c.length }
   return term
 }
 /**
