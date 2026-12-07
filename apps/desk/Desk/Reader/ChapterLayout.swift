@@ -239,7 +239,7 @@ final class DeskLayoutManager: NSLayoutManager {
         for f in faded.sorted(by: { $0.location < $1.location }) {
             if f.location > cur { super.drawGlyphs(forGlyphRange: NSRange(location: cur, length: f.location - cur), at: origin) }
             ctx.saveGState()
-            ctx.setAlpha(0.42)
+            ctx.setAlpha(UITraitCollection.current.userInterfaceStyle == .dark ? 0.62 : 0.42)      // 深色底上 0.42 几乎看不见(庄子「无为」)
             super.drawGlyphs(forGlyphRange: f, at: origin)
             ctx.restoreGState()
             cur = NSMaxRange(f)
@@ -1323,9 +1323,9 @@ final class ChapterLayout {
             if let k { line.addAttribute(.deskCard, value: k, range: NSRange(location: 0, length: line.length - 1)) }
             out.append(line)
         } else if let k = headCardKey, let c = headCard, let name = c.name {
-            // 层名与卡名相同的(庄子「内篇」)只写一遍
+            // 层名与卡名相同的(庄子「内篇」)只写一遍;卡名以层名起头的(菜根谭「后集：山林也须辨心」、传习录「卷中：…」)也不再叠一遍层名
             let layerName = c.layer.flatMap { study?.layers[$0]?.name }
-            let kicker = ([layerName == name ? nil : layerName] + [name]).compactMap { $0 }.joined(separator: " · ")
+            let kicker = ([layerName.map { name.hasPrefix($0) } == true ? nil : layerName] + [name]).compactMap { $0 }.joined(separator: " · ")
             let line = NSMutableAttributedString(string: (ch.kind == "text" ? "" : "第 \(Numerals.chinese(ch.no)) \(unit) · ") + kicker)
             line.append(mark())
             line.append(NSAttributedString(string: "\n"))
@@ -1333,7 +1333,7 @@ final class ChapterLayout {
             line.addAttribute(.kern, value: 2, range: NSRange(location: 0, length: line.length))
             line.addAttribute(.deskCard, value: k, range: NSRange(location: 0, length: line.length - 1))
             out.append(line)
-        } else if ch.kind != "text" {
+        } else if ch.kind != "text", ch.title != "第\(Numerals.chinese(ch.no))\(unit)" {      // 难经章题就是「第一难」:眉题不再写一遍
             out.append(NSAttributedString(string: "第 \(Numerals.chinese(ch.no)) \(unit)\n", attributes: capAttrs))
         }
         // 篇首说明:这张卡第一次出现的那一章(系辞上、系辞下各自的第一章)

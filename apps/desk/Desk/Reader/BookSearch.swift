@@ -22,7 +22,7 @@ enum BookSearch {
     static func chapterLabel(_ c: Chapter, unit: String) -> String {
         if c.gua != nil || c.kind == "text" || c.no == 0 { return c.title }      // 第 0 章是书包的全书总览,不排号
         let head = "第 \(Numerals.chinese(c.no)) \(unit)"
-        return c.title.isEmpty ? head : "\(head) · \(c.title)"
+        return c.title.isEmpty || c.title == "第\(Numerals.chinese(c.no))\(unit)" ? head : "\(head) · \(c.title)"
     }
 
     /// 在一本书的内容包里找全部出现处(原文、译文都找)。纯计算,放后台跑。

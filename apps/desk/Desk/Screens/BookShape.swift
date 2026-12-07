@@ -614,6 +614,9 @@ private struct ChainView: View {
     let showCard: (String) -> Void
     private var accent: Color { book.theme.accentColor }
     private var nodes: [StudyPack.Node] { outline.nodes ?? [] }
+    /// 横排时链的可见宽与整条宽:放不下(iPad 卡宽里只露四环,第五环被卡边切掉)就在下面提一句可以左右滑
+    @State private var chainAvail: CGFloat = 0
+    @State private var chainNeed: CGFloat = 0
 
     /// 读到哪一环:进度所在的章段 + 页首在段里的偏移(本机记的,见 ReadOffset)。
     private var lit: Int? {
@@ -625,15 +628,22 @@ private struct ChainView: View {
     var body: some View {
         let lit = lit
         if horizontal {
-            ScrollViewReader { proxy in
-                ScrollView(.horizontal) {
-                    HStack(alignment: .top, spacing: 0) {
-                        ForEach(Array(nodes.enumerated()), id: \.offset) { i, n in hRing(i, n, lit: i == lit).id(i) }
+            VStack(alignment: .leading, spacing: 6) {
+                ScrollViewReader { proxy in
+                    ScrollView(.horizontal) {
+                        HStack(alignment: .top, spacing: 0) {
+                            ForEach(Array(nodes.enumerated()), id: \.offset) { i, n in hRing(i, n, lit: i == lit).id(i) }
+                        }
+                        .padding(.vertical, 4)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { chainNeed = $0 }
                     }
-                    .padding(.vertical, 4)
+                    .scrollIndicators(.hidden)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { chainAvail = $0 }
+                    .onAppear { if let lit, lit > 1 { proxy.scrollTo(lit, anchor: .center) } }     // 亮着的那一环滚进来
                 }
-                .scrollIndicators(.hidden)
-                .onAppear { if let lit, lit > 1 { proxy.scrollTo(lit, anchor: .center) } }     // 亮着的那一环滚进来
+                if chainAvail > 0, chainNeed > chainAvail + 1 {
+                    Text("左右滑看全部 \(nodes.count) 环").font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
+                }
             }
         } else {
             VStack(alignment: .leading, spacing: 0) {

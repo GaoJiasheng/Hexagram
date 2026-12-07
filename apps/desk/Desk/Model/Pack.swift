@@ -167,6 +167,8 @@ struct Chapter: Codable, Identifiable, Hashable {
     func numberedLabel(unit: String, spaced: Bool = true) -> String {
         if kind == "text" || no == 0 { return title }
         let head = spaced ? "第 \(Numerals.chinese(no)) \(unit)" : "第\(Numerals.chinese(no))\(unit)"
+        // 章题本身就是「第六十三难」的(难经)不再叠成「第六十三难 · 第六十三难」
+        if title == "第\(Numerals.chinese(no))\(unit)" { return head }
         return title.isEmpty ? head : head + " · " + title
     }
 }

@@ -173,7 +173,8 @@ struct QuizScreen: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(HexFigure.spoken(b, name: nil))
             } else {
-                let size = it.kind == .guaName ? font * 1.6 : it.kind == .whoSaid || it.prompt.count > 60 ? font * 0.82 : it.kind == .listRecall || it.kind == .whom ? font * 0.9 : font
+                // 很长的引文(墨子、商君书、长短经「这是谁说的」动辄两三百字)再小一号,首屏才看得到问句与选项
+                let size = it.kind == .guaName ? font * 1.6 : it.prompt.count > 180 ? font * 0.7 : it.kind == .whoSaid || it.prompt.count > 60 ? font * 0.82 : it.kind == .listRecall || it.kind == .whom ? font * 0.9 : font
                 Text(it.prompt).font(Font(Fonts.uiSong(size) as CTFont)).foregroundStyle(Ink.text)
                     .lineSpacing(size * 0.5)
                     .fixedSize(horizontal: false, vertical: true)

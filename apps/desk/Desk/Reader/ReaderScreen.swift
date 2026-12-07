@@ -826,7 +826,9 @@ struct ReaderScreen: View {
             guard !title.isEmpty, c.hasPrefix(title), c.count > title.count else { return c }
             return String(c.dropFirst(title.count)).trimmingCharacters(in: CharacterSet(charactersIn: " ·\u{00B7}"))
         }.flatMap { $0.isEmpty ? nil : $0 }
-        let s = [cap, stepCaption(r)].compactMap { $0 }.joined(separator: " · ")
+        // 步名已带着节名的(孟子「二 · 然友问丧」),节名不再另写一遍(不然成「二 · 第 1 步 · 二 · 然友问丧」)
+        let step = stepCaption(r)
+        let s = [step.flatMap { st in cap.map { st.contains("步 · " + $0 + " · ") } } == true ? nil : cap, step].compactMap { $0 }.joined(separator: " · ")
         return s.isEmpty ? nil : s
     }
 
@@ -1003,17 +1005,19 @@ struct ReaderScreen: View {
 
     /// 页脚左边:章名(接这一页在哪一层 / 哪一节)、刚学过的小印、首页的「轻点一段看译文」。
     @ViewBuilder private func footerCaption(_ r: PageRef) -> some View {
+        // 章题空的(一章成书的大学、中庸、清静经……)拿「第一篇」顶上,不然页脚以「· 第 3 步」起头
+        let head: String = { let c = model.chapter(r.ch); return c.title.isEmpty ? c.numberedLabel(unit: model.book.unit, spaced: false) : c.title }()
         HStack(spacing: 10) {
             // 放不下(手机上章名 + 节名 + 步名)时只留后半截,不截成「计篇 · 第 2…」
             ViewThatFits(in: .horizontal) {
                 // 诗经(读法包有 stanzas):「周南 · 关雎」,读到哪首算哪首;没有 stanzas 的书照旧
                 if let pn = poemCaption(r) {
-                    Text(model.chapter(r.ch).title + " · " + pn).lineLimit(1)
+                    Text(head + " · " + pn).lineLimit(1)
                     Text(pn).lineLimit(1)       // 两段放不下:保后一段(诗名)
                 } else {
                     // 放不下时先省书名(只留章名「第二十三篇 · 性恶篇」),再不够只留篇名、截断
                     if let p = partCaption(r) {
-                        Text(model.chapter(r.ch).title + " · " + p).lineLimit(1)
+                        Text(head + " · " + p).lineLimit(1)
                         Text(p).lineLimit(1)
                     } else {
                         let c = model.chapter(r.ch)
