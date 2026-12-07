@@ -58,6 +58,10 @@ struct LocExcerpt: View {
                 Text(StudyPlace.excerpt(StudyPlace.text(pack, loc), k: loc.k, accent: accent, size: 17))
                     .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text).lineLimit(3)
                     .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                // 那本书不在本机:卡里只剩一个书名太空,写出落点那几个字并交代一句
+                if let k = loc.k, !k.isEmpty { Text(k).font(Fonts.song(17, bold: true)).foregroundStyle(accent).lineLimit(2) }
+                Text("那本书还没放上书桌，放上后这里摘原文、可去那里").font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
             }
             if local, let go {
                 Button { go(loc) } label: {

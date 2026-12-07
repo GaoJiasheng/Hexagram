@@ -35,7 +35,9 @@ struct PathSheet: View {
                         sectionHead("这本书的读法")
                         ForEach(s.paths, id: \.key) { p in row(p, study: s) }
                     }
-                    let ranking = s.speakerRanking()
+                    // 上面「这本书的读法」已有「只看某人」(汇读 person:某人)的,这里不再列一遍(素问的黄帝、岐伯,坛经的韦璩……)
+                    let covered = Set(s.paths.compactMap { $0.set }.filter { $0.hasPrefix("person:") }.map { String($0.dropFirst(7)) })
+                    let ranking = s.speakerRanking().filter { !covered.contains($0.key) }
                     if !ranking.isEmpty {
                         sectionHead("只看一个人")
                         let shown = showAllSpeakers || ranking.count <= Self.speakerFold + 2 ? ranking : Array(ranking.prefix(Self.speakerFold))
@@ -61,6 +63,7 @@ struct PathSheet: View {
         }
         .background(Ink.paper)
         .presentationDetents(UIDevice.current.userInterfaceIdiom == .pad ? [.large] : [.medium, .large])      // iPad 的表单半档太矮
+        .modifier(TallPadSheet(on: true))      // iPad 竖屏表单本身只有约 650 点高,读法多的书(坛经、论语)只露几条
         .presentationDragIndicator(.visible)
     }
 

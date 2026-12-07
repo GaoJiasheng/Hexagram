@@ -77,9 +77,9 @@ enum StudyRoute: Hashable, Identifiable {
 
 /// 汇读的种类名与书首页上的排列次序。
 enum StudyKind {
-    static let order = ["person", "topic", "concept", "motif", "line", "poet", "form", "formula"]
+    static let order = ["person", "topic", "concept", "motif", "pair", "line", "poet", "form", "formula"]
     static func label(_ k: String) -> String {
-        ["person": "人物", "topic": "同题", "concept": "概念", "motif": "母题", "line": "一爻", "poet": "作者", "form": "词牌曲牌", "formula": "方"][k] ?? "汇读"
+        ["person": "人物", "topic": "同题", "concept": "概念", "motif": "母题", "pair": "成对", "line": "一爻", "poet": "作者", "form": "词牌曲牌", "formula": "方"][k] ?? "汇读"
     }
     /// 机取的目录型汇读(规格 §8.8 W2 / W3):诗人 / 词牌曲牌宫调 / 方。书首页不另列小签(第二目录里已有),表单按首 / 按处排。
     static let catalog: Set<String> = ["poet", "form", "formula"]
@@ -119,7 +119,7 @@ enum StudyPlace {
 
     /// 摘句:从 k 前面最近的句读后起(往前最多 before 个字,再远就截断、前面加「…」),k 加重。没有 k 的从段首起。
     /// 行数由调用处 lineLimit 收。
-    static func excerpt(_ o: String, k: String?, accent: Color, size: CGFloat, before: Int = 16) -> AttributedString {
+    static func excerpt(_ o: String, k: String?, also: [String] = [], accent: Color, size: CGFloat, before: Int = 16) -> AttributedString {
         let stops: Set<Character> = ["。", "；", "！", "？", "：", "」"]
         guard let k, !k.isEmpty, let r = o.range(of: k) else { return AttributedString(o) }
         var i = r.lowerBound, n = 0
@@ -135,7 +135,12 @@ enum StudyPlace {
         h.font = Fonts.song(size, bold: true)
         h.foregroundColor = accent
         a += h
-        a += AttributedString(String(o[r.upperBound...]))
+        var rest = AttributedString(String(o[r.upperBound...]))
+        // 同一段并进来的另几处(在第一处之后的)也加重
+        for x in also where !x.isEmpty {
+            if let rr = rest.range(of: x) { rest[rr].font = Fonts.song(size, bold: true); rest[rr].foregroundColor = accent }
+        }
+        a += rest
         return a
     }
 
@@ -435,7 +440,8 @@ private struct StudyDetents: ViewModifier {
     var cap: CGFloat = 620
     func body(content: Content) -> some View {
         if cardOnly { content.modifier(FitDetent(height: height, fallback: 420, cap: cap)) }
-        else { content.presentationDetents([.medium, .large], selection: $detent) }
+        // iPad 上汇读 / 目录 / 这一篇怎么走 / 拆这一卷:系统表单竖屏只有约 650 点高、长列表只露五六行,iOS 18 起改整页尺寸(同目录表单)
+        else { content.presentationDetents([.medium, .large], selection: $detent).modifier(TallPadSheet(on: true)) }
     }
 }
 
@@ -622,8 +628,8 @@ struct StudySetPage: View {
                     .padding(.bottom, 10)
                 ForEach(groups, id: \.rows.first?.i) { g in
                     Section {
-                        ForEach(g.rows, id: \.i) { r in
-                            if catalog && study.set(key)?.kind != "formula" { poemRow(r.i, r.item, divider: headless && r.i > 0) } else { row(r.i, r.item, place: g.ch) }
+                        ForEach(Self.merged(g.rows), id: \.i) { r in
+                            if catalog && study.set(key)?.kind != "formula" { poemRow(r.i, r.item, divider: headless && r.i > 0) } else { row(r.i, r.item, place: g.ch, also: r.also) }
                         }
                     } header: {
                         if !headless {
@@ -716,16 +722,40 @@ struct StudySetPage: View {
         .accessibilityAddTraits(.isButton)
     }
 
-    private func row(_ i: Int, _ item: StudyPack.SetItem, place ch: Int) -> some View {
+    static let roleNote = ["问": "发问", "答": "作答", "言": "发言"]
+
+    /// 同一段里挂了几处(道德经第一章「道可道」「非常道」各一条)的,并成一行、几处都加重,不把同一段摘两遍;
+    /// 只并没有附注的相邻条目(带 note 的各自说的不是一回事),下标取第一条的(点了从它顺着读)。
+    static func merged(_ rows: [(i: Int, item: StudyPack.SetItem)]) -> [(i: Int, item: StudyPack.SetItem, also: [String])] {
+        var out: [(i: Int, item: StudyPack.SetItem, also: [String])] = []
+        for r in rows {
+            if let l = out.last, l.item.at.book == r.item.at.book, l.item.at.ch == r.item.at.ch, let s = r.item.at.seg, l.item.at.seg == s,
+               (l.item.note ?? "").isEmpty, (r.item.note ?? "").isEmpty {
+                if let k = r.item.at.k, !k.isEmpty { out[out.count - 1].also.append(k) }
+                continue
+            }
+            out.append((r.i, r.item, []))
+        }
+        return out
+    }
+
+    private func row(_ i: Int, _ item: StudyPack.SetItem, place ch: Int, also: [String] = []) -> some View {
         let o = StudyPlace.text(pack, item.at)
         return Button { jump(i) } label: {
             VStack(alignment: .leading, spacing: 6) {
-                Text(StudyPlace.excerpt(o, k: item.at.k, accent: accent, size: 17))
-                    .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text)
-                    .lineLimit(3).multilineTextAlignment(.leading)
+                if !o.isEmpty {
+                    Text(StudyPlace.excerpt(o, k: item.at.k, also: also, accent: accent, size: 17))
+                        .font(Fonts.song(17)).lineSpacing(5).foregroundStyle(Ink.text)
+                        .lineLimit(3).multilineTextAlignment(.leading)
+                } else if item.at.book != nil {
+                    // 跨书落点、那本书不在本机:没有原文可摘,只写出那几个字(有的话)并交代一句,不留一块空白
+                    if let k = item.at.k, !k.isEmpty { Text(k).font(Fonts.song(17, bold: true)).foregroundStyle(accent).lineLimit(2) }
+                    Text("那本书还没放上书桌，放上后这里摘原文").font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
+                }
                 // 机取的组(古文「同题 · 世说新语」)note 常就是篇名,而篇名已在这一处的抬头上,不再重复一行
                 if let n = item.note, !n.isEmpty, item.at.book != nil || !(pack.map { StudyPlace.name(book, $0, ch: item.at.ch) } ?? "").contains(n) {
-                    Text(n).font(Fonts.sys(13)).foregroundStyle(Ink.soft)
+                    // 人物组的 note 是一个字的角色(问 / 答 / 言),单挂一个字看不懂:说成「发问」「作答」「发言」
+                    Text(Self.roleNote[n] ?? n).font(Fonts.sys(13)).foregroundStyle(Ink.soft)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -734,7 +764,7 @@ struct StudySetPage: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel([item.at.book.map { _ in CrossBook.line(item.at) } ?? pack.map { StudyPlace.name(book, $0, ch: ch) }, item.note, o.count > 60 ? String(o.prefix(60)) : o].compactMap { $0 }.joined(separator: ","))
+        .accessibilityLabel([item.at.book.map { _ in CrossBook.line(item.at) } ?? pack.map { StudyPlace.name(book, $0, ch: ch) }, item.note.map { Self.roleNote[$0] ?? $0 }, o.count > 60 ? String(o.prefix(60)) : o].compactMap { $0 }.joined(separator: ","))
         .accessibilityHint("跳到这一处")
         .accessibilityAddTraits(.isButton)
     }

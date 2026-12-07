@@ -573,11 +573,13 @@ struct StudyPack: Decodable {
     func sets(story key: String) -> [(key: String, set: StudySet)] {
         sets.filter { $0.value.items.contains { $0.story == key } }.sorted { $0.key < $1.key }.map { ($0.key, $0.value) }
     }
+    /// 「只读故事」一类读法(rule: story)认的节:故事 story:,颜氏家训的事例 li:(此前只认 story:,「只读事例」一段也排不出、显示「暂无」)。
+    static func isStoryKey(_ k: String) -> Bool { k.hasPrefix("story:") || k.hasPrefix("li:") }
     /// 这一段在不在某条读法里:有 items 的以 items 为准(论语独白 / 问答两条是构建期机算好的);
     /// 只有 rule: story 的,看这一段落不落在 story: 开头的节里;别的判不了返回 nil(由调用方按 layer / speaker / set 筛)。
     func path(_ p: ReadPath, includes ch: Int, seg: Int) -> Bool? {
         if let items = p.items, !items.isEmpty { return items.contains { $0.covers(ch: ch, seg: seg) } }
-        if p.ruleKind == .story { return sections(at: ch, seg: seg).contains { $0.key.hasPrefix("story:") } }
+        if p.ruleKind == .story { return sections(at: ch, seg: seg).contains { Self.isStoryKey($0.key) } }
         return nil
     }
 
@@ -911,7 +913,7 @@ extension StudyPack {
         if let items = p.items, !items.isEmpty {
             for l in items where l.book == nil { add(l.ch, l.seg) }
         } else if p.ruleKind == .story {
-            for s in sections where s.key.hasPrefix("story:") {
+            for s in sections where Self.isStoryKey(s.key) {
                 for ch in s.from.ch...max(s.from.ch, s.to.ch) where (1...max(n, 1)).contains(ch) {
                     let a = ch == s.from.ch ? (s.from.seg ?? 0) : 0
                     let b = ch == s.to.ch ? (s.to.seg ?? segs(ch) - 1) : segs(ch) - 1
@@ -1002,6 +1004,8 @@ extension StudyPack.Outline {
         var out: [BookPart] = []
         for n in ns {
             guard let s = n.span else { return nil }
+            // 各块须依次接着、不重叠:一卷成书(止学十个论题都落在第一卷)按块分部,目录里同一章会重复十遍
+            if let last = out.last, s.lowerBound <= last.to { return nil }
             out.append(BookPart(title: n.title, from: s.lowerBound, to: s.upperBound, note: n.note))
         }
         return out
