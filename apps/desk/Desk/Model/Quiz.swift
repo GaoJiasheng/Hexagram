@@ -225,11 +225,14 @@ enum QuizMaker {
     /// 引出说话的字里,「曰」「问」这类动词留着,只遮人名部分。
     static let sayVerbs: Set<Character> = Set("曰问对谓言语请吿告叹喟然于")
     static let mask: Character = "\u{25A1}"   // □
+    /// k 里找不到名字时只遮到第一个这类字之前(主语的位置):动词以后是受话人——「说燕文侯曰」「帝谓张弘策曰」「辞于荀卿曰」
+    /// 此前把动词以外的字全遮,遮成了受话人(长短经,2026-12-07 第一轮复走)。与网站 drill.js 的 STOP_VERBS 同一张表(4fea5c2a)。
+    static let stopVerbs: Set<Character> = sayVerbs.union("说谢见遗戒呼呈辞让劝谏召命令诣喻责称")
 
     /// 遮住的一处一律显成这么几格,不随名字字数变:等长的方块等于把字数交了出去(论语「□曰」几乎只有「子」对得上)。
     static let maskRun = 2
 
-    /// 把说话人遮掉:① 各处 k 里的人名(名字 / 别称 / 短称,长的优先)遮掉,k 里找不到名字的,遮掉动词以外的字;
+    /// 把说话人遮掉:① 各处 k 里的人名(名字 / 别称 / 短称,长的优先)遮掉,k 里找不到名字的,遮掉第一个动词(stopVerbs)之前的字;
     /// ② 段里别处出现的名字与两字以上的别称也一并遮掉(遮完题面里不再有答案)。连着遮的一处显成固定 maskRun 格。
     static func maskSpeaker(_ text: String, says: [StudyPack.Say], name: String, short: String?, aliases: [String]) -> String {
         var cs = Array(text)
@@ -248,11 +251,14 @@ enum QuizMaker {
         for s in says {
             let hits = ranges(of: s.k, in: 0..<cs.count)
             guard let r = hits[safe: (s.n ?? 1) - 1] else { continue }
-            // 只对上一个字的短称(「子」)不单遮:「夫子喟然叹曰」只遮「子」会剩下「夫□」,等于没遮——这时照下面的办法遮掉动词以外的字
+            // 只对上一个字的短称(「子」)不单遮:「夫子喟然叹曰」只遮「子」会剩下「夫□」,等于没遮——这时照下面的办法遮动词前那一截
             if let t = tokens.lazy.compactMap({ t in ranges(of: t, in: r).first }).first, t.count >= 2 {
                 for i in t { hide[i] = true }
             } else {
-                for i in r where !sayVerbs.contains(cs[i]) && !ReciteDeck.isMark(cs[i]) { hide[i] = true }
+                for i in r {
+                    if stopVerbs.contains(cs[i]) { break }
+                    if !ReciteDeck.isMark(cs[i]) { hide[i] = true }
+                }
             }
         }
         for t in ([name] + aliases).filter({ $0.count >= 2 }) {
