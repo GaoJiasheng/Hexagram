@@ -20,6 +20,7 @@ if [ "$1" = "--guard" ]; then
       pkill -TERM -f 'scripts/desk/art-run-all.sh'; pkill -TERM -f 'xargs -P'; pkill -TERM -f 'bash -c one '
       pkill -TERM -f 'node scripts/desk/gen-art'; pkill -TERM -f 'node scripts/desk/notes-run-all'; pkill -TERM -f 'node scripts/desk/notes-codex'
       pkill -TERM -f 'codex-queue'; pkill -TERM -f 'node scripts/desk/concepts-codex'; pkill -TERM -f 'node scripts/gen-book-art'
+      pkill -TERM -f 'desk/jobs/cq[.]sh'; pkill -TERM -f 'node scripts/desk/jobs/'
       sleep 1
       pkill -TERM -f 'codex exec --skip-git-repo-check.*(desk-art|desk-notes|desk-concepts)'
       exit 0

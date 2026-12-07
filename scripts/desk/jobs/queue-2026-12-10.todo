@@ -1,0 +1,6 @@
+# Codex 队列底本 · 2026-12-10 周额度重置(约 15:46)后起。一行一项,`job <名>` = bash scripts/desk/jobs/<名>.sh <并发>。
+# 起法见 scripts/desk/jobs/README.md。cq.sh 第一次起时把本文件拷成 scripts/.desk-jobs/queue.todo 逐行取用,本文件不动。
+# 次序小到大。hezhongshishou(缺料 + 不在现行统编版)、pipaxing(缺课本页图)暂缓,不入队。
+job songci-xu
+job yiwen-fix
+END
