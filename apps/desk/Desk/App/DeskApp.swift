@@ -146,7 +146,7 @@ private struct Root: View {
             }
             else if demo == "reader", let b = Library.shared.book(env("DESK_BOOK", "daodejing")), let p = Library.shared.pack(b) {
                 ReaderScreen(model: ReaderModel(book: b, pack: p, start: ReadPos(ch: Int(env("DESK_CH", "8")) ?? 8, seg: Int(env("DESK_SEG", "0")) ?? 0, at: Date()), reveal: [0]))
-            } else { DeskHome() }
+            } else { DeskTabs() }      // seed 等:与正式版同一个根(一级导航 + 书桌首页),商店截图带底栏 / 左栏
         }
         .task {
             // DESK_IMPORT=路径,路径:启动时直接装这几个书包(模拟器读得到 Mac 上的路径);DESK_IMPORT_CARD=路径:走确认卡片

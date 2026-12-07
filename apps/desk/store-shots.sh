@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# App Store 截图:iPhone 17 Pro Max(6.9 寸)与 iPad Air 13 寸各 9 张,浅色,状态栏 9:41 满电。
+# App Store 截图:iPhone 17 Pro Max(6.9 寸)与 iPad Air 13 寸各 11 张候选,浅色,状态栏 9:41 满电。
+# ⚠ App Store 每种尺寸最多收 10 张:11 张是候选,上传前去掉一张(1.0.1 起多了温故两张)。
 #   apps/desk/store-shots.sh            # 两台都出
 #   apps/desk/store-shots.sh iphone     # 只出一台(iphone / ipad)
 # 产物:apps/desk/store/shots/<device>/NN-name.png
@@ -61,6 +62,10 @@ run_device() {   # run_device <udid> <dir 名>
   shoot "$u" "$dir" 09-stats 8 DESK_STATS=1 DESK_OPEN=stats
   # 最后一张:导入一本自己写的书(书包标准的公开示例《摆的道理》),看它的书首页
   shoot "$u" "$dir" 08-import 10 DESK_IMPORT="$SAMPLE" DESK_DEMO=home DESK_BOOK=u-pendulum-sample-5e1c2a90
+  # 温故(1.0.1 起):札记总览与温习一张卡,走正式版的根(一级导航:iPhone 底栏 / iPad 左栏);样张划线由 DESK_WENGU_SEED 造在本机
+  shoot "$u" "$dir" 10-wengu-notes 12 DESK_WENGU_SEED=1 DESK_OPEN=wengu
+  # 温习取总览(今日待温、间隔阶梯、本周学过的章、别处还没会的);一张卡翻开的样子(DESK_REVIEW_GO=1 DESK_REVIEW_REVEAL=1)版面太空,不取
+  shoot "$u" "$dir" 11-wengu-review 10 DESK_WENGU_SEED=1 DESK_OPEN=review
   xcrun simctl terminate "$u" "$BID" >/dev/null 2>&1 || true
   xcrun simctl status_bar "$u" clear
 }
