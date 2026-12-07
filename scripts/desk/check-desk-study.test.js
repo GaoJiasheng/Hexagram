@@ -128,6 +128,10 @@ describe('读法包闸', () => {
     expect(has(sk({ lists: [{ title: '二事', items: [{ k: '思', at: { ch: 1, seg: 1, k: '学而时习之' } }] }] }), /名目「思」不是/)).toBe(true)
     expect(has(sk({ lists: [{ title: '二事', items: [{ k: '学', at: { ch: 2, seg: 1 } }] }] }), /落点不在本章/)).toBe(true)
     expect(has(sk({ items: [{ k: '学', at: { ch: 1, seg: 1 } }] }), /items 已取消/)).toBe(true)
+    // 题名把名目列全了,出列举题等于题面自带答案(大学「定静安虑得」)
+    const three = [{ k: '学', at: { ch: 1, seg: 1 } }, { k: '习', at: { ch: 1, seg: 1 } }, { k: '说', at: { ch: 1, seg: 1 } }]
+    expect(has(sk({ lists: [{ title: '学习说', items: three }] }), /题面自带答案/)).toBe(true)
+    expect(sk({ lists: [{ title: '开篇的三字', items: three }] }).errors).toEqual([])
   })
 
   it('整章的层 chapters:章存在、各层不重叠、card 有定义', () => {

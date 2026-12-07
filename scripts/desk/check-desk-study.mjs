@@ -708,6 +708,11 @@ export function checkStudy(pack, book, opts = {}) {
         const lw = `${sw}.lists[${li}]${ls.title ? `「${ls.title}」` : ''}`
         need(lw, 'title', ls.title)
         if (!Array.isArray(ls.items) || !ls.items.length) { err(lw, 'items 至少要有一条'); continue }
+        // 列举接答的题面是「<title>是哪 N 项?」:题名把名目列全了(「定静安虑得」)等于把答案写在题面上(2026-12-07 第一轮复走)
+        if (typeof ls.title === 'string' && ls.items.length >= 3 && ls.items.length <= 12) {
+          const shown = ls.items.filter((it) => typeof it?.k === 'string' && it.k && ls.title.includes(it.k)).length
+          if (shown >= 2 && shown * 2 >= ls.items.length) err(lw, `题名里已有 ${shown} / ${ls.items.length} 个名目,出列举题等于题面自带答案;题名改说「是什么的几项」(如「知止之后的五步」)`)
+        }
         for (const [j, it] of ls.items.entries()) {
           const iw = `${lw}.items[${j}]`
           need(iw, 'k', it.k)
