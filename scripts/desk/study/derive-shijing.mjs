@@ -245,7 +245,7 @@ for (const nm0 of NAMES) {
 }
 // 一条是一段(多为一章,关雎这类一章切成两段的按段),App 的「会了 N / 总数」按条计;题名说「三十首」,note 交代计数单位
 // (按首计要 App 认「一条 = 一首诗的几段」,Loc 现在只到段或整章——2026-12-07 第一轮复走,交书桌界面)
-const recite = [{ title: '名篇三十首', note: fw(`课本与通行选本常选的三十首,共 ${reciteItems.length} 段;一段一屏,按段记会了没有`), items: reciteItems }]
+const recite = [{ title: '名篇三十首', note: fw(`课本与通行选本常选的三十首,共 ${reciteItems.length} 段;一首一张卡,各章都会了才算这首会了`), items: reciteItems }]
 
 // 按名字找诗:「名(组)」消歧;名单用字与底本不同的走 VARIANT;找不到或有歧义直接报错(表是人写的,错了要改表)
 function findPoem(nm0) {
