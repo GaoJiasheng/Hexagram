@@ -18,12 +18,12 @@ export const BOOKS = [
   // parsePageChapters 自动剔除。
   { slug: 'xinjing', title: '心经', pages: ['Page:SSID-10510986 大正新修 大藏經 第8卷·般若部四.pdf/864'], splitHeadings: true, exactChapters: 1 },
   { slug: 'jingangjing', title: '金刚经', pages: ['金剛般若波羅蜜經 (鳩摩羅什)'], splitHeadings: true, exactChapters: 32 },
-  { slug: 'tanjing', title: '坛经', pages: TANJING_PAGES, exactChapters: 10 },
+  { slug: 'tanjing', widenPunct: '()[]', title: '坛经', pages: TANJING_PAGES, exactChapters: 10 },
   // 佛扩:《佛说四十二章经》后汉迦叶摩腾、竺法兰译,高丽藏古本(最合古本);序 + 42「佛言」章,单页铺排
   { slug: 'sishierzhang', title: '四十二章经', pages: ['佛說四十二章經（高麗版大藏經本）'], exactChapters: 1 },
   // 佛扩 Wave 2(遗教三经齐 + 阿弥陀 + 禅宗短偈),皆单页短经,整页一章、段按行切:
   // 遗教三经 = 四十二章经(已收) + 佛遗教经 + 八大人觉经
-  { slug: 'yijiaojing', title: '佛遗教经', pages: ['佛遺教經'], exactChapters: 1 },
+  { slug: 'yijiaojing', widenPunct: '[]', title: '佛遗教经', pages: ['佛遺教經'], exactChapters: 1 },
   { slug: 'badaren', title: '八大人觉经', pages: ['佛說八大人覺經'], exactChapters: 1 },
   // 阿弥陀经:取罗什译正文(终「作礼而去」);其后经题「佛说阿弥陀经」所附往生咒(音译梵咒)、译咒题记、卷题非正文,stopParaRe 截除。
   { slug: 'amituojing', title: '阿弥陀经', pages: ['佛說阿彌陀經'], exactChapters: 1, stopParaRe: '^佛说阿弥陀经$' },

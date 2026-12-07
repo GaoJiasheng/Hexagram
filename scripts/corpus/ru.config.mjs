@@ -73,15 +73,15 @@ const SHIJING_GROUPS = [
 export const BOOKS = [
   // 论语:雍也页泄漏一段维基整理者注解(「注解：『女』有『汝、你』的意思…」),非原文,dropParaRe 剔(2026-09-30,I5 代理发现)
   { slug: 'lunyu', title: '论语', pages: LUNYU_PAGES, exactChapters: 20, dropParaRe: '^注解：' },
-  { slug: 'mengzi', title: '孟子', pages: MENGZI_PAGES, exactChapters: 14 },
+  { slug: 'mengzi', widenPunct: '!', title: '孟子', pages: MENGZI_PAGES, exactChapters: 14 },
   { slug: 'daxue', title: '大学', pages: ['禮記/大學'], exactChapters: 1 },
   { slug: 'zhongyong', title: '中庸', pages: ['禮記/中庸'], exactChapters: 1 },
   // 儒扩:今文《孝经》18 章(==开宗明义章·第一== 切章)
   { slug: 'xiaojing', title: '孝经', pages: ['今文孝經'], splitHeadings: true, exactChapters: 18 },
   // 儒扩(Wave 4):荀子 32 篇,儒家最大缺口,与孟子性善对举性恶,隆礼重法。
-  { slug: 'xunzi', title: '荀子', pages: XUNZI_PAGES, exactChapters: 32 },
+  { slug: 'xunzi', widenPunct: '()[]', title: '荀子', pages: XUNZI_PAGES, exactChapters: 32 },
   // 儒扩(Wave 6b):颜氏家训 20 篇(splitHeadings 跨 7 卷)、近思录 14 卷(一卷一章,chapterTitles 映卷名)。
-  { slug: 'yanshi', title: '颜氏家训', pages: YANSHI_PAGES, splitHeadings: true, exactChapters: 20 },
+  { slug: 'yanshi', widenPunct: '():', title: '颜氏家训', pages: YANSHI_PAGES, splitHeadings: true, exactChapters: 20 },
   // 近思录:卷首泄漏的卷名单词段(道体/为学…)dropParaRe 剔;卷首提要(此卷论…)为注本所加、底本含,保留。
   { slug: 'jinsilu', title: '近思录', pages: JINSI_PAGES, chapterTitles: JINSI_TITLES, dropParaRe: '^(道体|为学|致知|存养|克己|家道|出处|治体|制度|处事|教学|警戒|辨异端|观圣贤)$', exactChapters: 14 },
   // 儒扩(Wave 7):诗经,五经之一,groupPages 按国风/什归组(30 组,305 首)。

@@ -589,9 +589,9 @@ export const BOOKS = [
   // 页首「基础」一节(十神对照表,无 == 包裹)靠 leadTitle 收作首章,否则会被 splitHeadings 丢弃。
   // 源页在四处分部交界留有「【渊海子平】神煞 / 六亲 / 女命 / 赋论」一类的分部标记,不带 == 包裹,
   // 于是被收成了前一篇的最后一段(译注代理也认出来了:「此为页眉书名与下一部篇题,窜入本章」)。它们不是正文,剔除。
-  { slug: 'yuanhai', title: '渊海子平', pages: ['淵海子平'], splitHeadings: true, leadTitle: '基础', dropParaRe: '^【渊海子平】' },
+  { slug: 'yuanhai', widenPunct: { '?': '□' } /* 两处「瘰?」「腹?（痞）」的 ? 是缺字记号,统一成站内缺字符 □(2026-12-07) */, title: '渊海子平', pages: ['淵海子平'], splitHeadings: true, leadTitle: '基础', dropParaRe: '^【渊海子平】' },
   // 子平真诠:殆知阁本,localBreaks 见上。
-  { slug: 'zhenquan', title: '子平真诠', localFile: 'scripts/sources/mingli/zhenquan.txt', localBreaks: ZHENQUAN_BREAKS, chapterTitles: ZHENQUAN_TITLES, exactChapters: 48,
+  { slug: 'zhenquan', title: '子平真诠', widenPunct: '"', localFile: 'scripts/sources/mingli/zhenquan.txt', localBreaks: ZHENQUAN_BREAKS, chapterTitles: ZHENQUAN_TITLES, exactChapters: 48,
     // ⚠ 2026-09-19 二次核查:此前「通读确认基本是沈氏原文、只夹两处徐注」的结论是**错的**。
     // 殆知阁此本出自民国徐乐吾《子平真诠评注》(1936),剥去了「徐注:」标签却留下了一部分徐氏文字。
     // 以三个互相独立的白文本(算准网「沈孝瞻原文」· anhappy PDF「沈孝瞻原著」· 新浪博客录文)逐段对校,
@@ -614,7 +614,7 @@ export const BOOKS = [
   // PAGE_PRETREAT 按页名解包保留(此页专属处理,不影响其他书)。命例(约千处)在源页里竖排,
   // 四柱/大运每柱各占一段,mergeGanzhiRuns 合并成结构化「命例段」(见 fetch-corpus.mjs 的
   // mergeGanzhiRuns 函数说明;2026-09-19 owner 追加要求)。
-  { slug: 'ditiansui', title: '滴天髓阐微', pages: ['滴天髓闡微'], splitHeadings: true, exactChapters: 63, mergeGanzhiRuns: true, fixes: DITIANSUI_FIXES, typoFixes: DITIANSUI_TYPOS, tidyPunct: true,
+  { slug: 'ditiansui', title: '滴天髓阐微', widenPunct: '.;?', pages: ['滴天髓闡微'], splitHeadings: true, exactChapters: 63, mergeGanzhiRuns: true, fixes: DITIANSUI_FIXES, typoFixes: DITIANSUI_TYPOS, tidyPunct: true,
     // 4.7–4.8「(新增)」命例(辛酉 辛丑 己酉 丙寅 + 「此造与上造异曲同工之妙…（新增）」):自标新增、逐句仿上一造、对在世者作预言,疑现代电子本编者所加,
     // 两见证本亦有故对校查不出;owner 2026-09-25 定删(非任氏文字且违「研习不断命」)。剔后第 4 章 14→12 段,译文/注疏/走读例下标已同步。
     dropParas: [
@@ -674,6 +674,7 @@ export const BOOKS = [
     breakParaRe: '^生月带禄，入仕居赫奕之尊',
     chapterTitles: ['卷上', '卷下'], exactChapters: 2,
     dropParaRe: '^三命消息赋二卷|' + SKQS_TIYAO_RE,
+    widenPunct: '.',   // 卷上注「源浊.伏呤」半角句点(2026-12-07)
     tidyPunct: true,   // 卷上注文 4 段夹半角逗号(录入残留,2026-12-07 书桌走查),转全角,不涉字
   },
   // 玉照定真经(旧题晋郭璞撰、张[颙顒]注,一卷):四庫全書本单页,经文(四言六言相间的短句断语,不入韵;卷末另有七言《正道歌》)与张[颙顒]注逐句相间。

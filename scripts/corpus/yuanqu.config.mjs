@@ -155,6 +155,7 @@ const fullTitle = (t) => t.replace(/\s*\(([^()]*)\)/g, '（$1）').replace(/\./g
 export const BOOKS = [
   {
     slug: 'yuanqu',
+    widenPunct: '"',   // 三处半角引号「"请、请"」配成直角引号(2026-12-07),见 scripts/lib/punct-width.mjs
     title: '元曲选',
     pages: VERIFIED,
     exactChapters: VERIFIED.length,

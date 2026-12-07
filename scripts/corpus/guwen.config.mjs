@@ -44,7 +44,7 @@ const KEWEN = [
 
 export const BOOKS = [
   {
-    slug: 'guwenguanzhi',
+    slug: 'guwenguanzhi', widenPunct: ':?',
     title: '古文观止',
     pages: Array.from({ length: 12 }, (_, i) => `古文觀止/卷${i + 1}`),
     splitHeadings: true,

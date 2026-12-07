@@ -13,6 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { t2s, clean, isJunk as isJunkBase, createFetcher } from './lib/wikisource.mjs'
+import { widenPunct } from './lib/punct-width.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE_FILE = path.join(ROOT, 'scripts/.cache/wikisource.json') // 与易经管线共享缓存
@@ -41,6 +42,7 @@ const BOOKS = [
     chapterHeaderRe: /^[一二三四五六七八九十]+章$/,
     dropPreface: true,
     exactChapters: 81,
+    widenPunct: ',',   // 原文层半角转全角(2026-12-07,「百姓皆注其耳目,」),见 scripts/lib/punct-width.mjs
   },
   { slug: 'qingjingjing', title: '清静经', pages: ['太上老君說常清靜經'], mergeChapters: true, exactChapters: 1 },
   { slug: 'ganyingpian', title: '太上感应篇', pages: ['太上感應篇'], mergeChapters: true, exactChapters: 1 },
@@ -61,6 +63,7 @@ const BOOKS = [
     pages: ['莊子/駢拇', '莊子/馬蹄', '莊子/胠篋', '莊子/在宥', '莊子/天地', '莊子/天道', '莊子/天運', '莊子/刻意', '莊子/繕性', '莊子/秋水', '莊子/至樂', '莊子/達生', '莊子/山木', '莊子/田子方', '莊子/知北遊'],
     perPageChapter: true,
     exactChapters: 15,
+    widenPunct: '()[]',   // 校勘记号「(毫)[豪]」(误字)[正字] 转全角「（毫）［豪］」,括号种类不变
   },
   {
     slug: 'zhuangzi-zapian',
@@ -68,6 +71,7 @@ const BOOKS = [
     pages: ['莊子/庚桑楚', '莊子/徐無鬼', '莊子/則陽', '莊子/外物', '莊子/寓言', '莊子/讓王', '莊子/盜跖', '莊子/說劍', '莊子/漁父', '莊子/列禦寇', '莊子/天下'],
     perPageChapter: true,
     exactChapters: 11,
+    widenPunct: '()[]',   // 校勘记号「(太)[大]」「括[撮]」转全角,同外篇
   },
   // 列子(冲虚真经)8 篇,凑道家「老·庄·列」三经;子页 列子/X篇(带「篇」,张湛注本通行)。
   {
@@ -115,6 +119,7 @@ const BOOKS = [
     chapterHeaderRe: /^(悟真篇序|七言四韵|七言绝句六十四首|西江月一十二首|绝句五首|读周易参同契)$/,
     continueSubHeadingRe: /^([一二三四五六七八九十百]+|又一首)$/, // 组内逐首编号是装饰性子标题,续入所属组章
     exactChapters: 6,
+    widenPunct: ',',   // 序「兆质两仪,固一开根」两处半角逗号
   },
   // ══ 修心三种(owner 2026-08-05 点)══
   // 道藏此前只有丹经一路(参同契/黄庭/悟真篇)与义理一路(老庄列文子),
@@ -259,6 +264,18 @@ async function main() {
 
     if (book.exactChapters && chapters.length !== book.exactChapters) {
       errors.push(`${book.title}: 应恰 ${book.exactChapters} 章,实得 ${chapters.length}`)
+    }
+
+    // widenPunct:原文层残留的半角标点 / 括号转全角(2026-12-07),与 fetch-corpus 同一规则,见 scripts/lib/punct-width.mjs
+    if (book.widenPunct) {
+      let n = 0
+      for (const c of chapters) for (const p of c.paragraphs) {
+        const r = widenPunct(p.original, book.widenPunct)
+        p.original = r.text
+        n += r.n
+        for (const s of r.skipped) warnings.push(`${book.title} 第${c.no}章: 半角符号紧挨 ASCII 未转「${s}」`)
+      }
+      if (n) console.log(`  ${book.title} 半角转全角: ${n} 处`)
     }
 
     // 合并人工译文(章号 → 段序数组)

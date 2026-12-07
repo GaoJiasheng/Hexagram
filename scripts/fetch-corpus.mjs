@@ -7,6 +7,7 @@
 
 import { validPunctuated } from './lib/punct-layer.mjs'
 import { applySwap } from './lib/punct-swap.mjs'
+import { widenPunct } from './lib/punct-width.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -1024,6 +1025,18 @@ async function main() {
         if (t !== p.original) { p.original = t; n++ }
       }
       if (n) console.log(`  标点归一: ${n} 段`)
+    }
+    // widenPunct:原文层残留的半角标点 / 括号转全角(2026-12-07),一字换一字不动汉字;规则与护栏见 scripts/lib/punct-width.mjs
+    if (book.widenPunct) {
+      let n = 0
+      for (const c of chapters) for (const p of c.paragraphs) {
+        if (p.pillars) continue
+        const r = widenPunct(p.original, book.widenPunct)
+        p.original = r.text
+        n += r.n
+        for (const s of r.skipped) warnings.push(`${book.title} 第${c.no}章: 半角符号紧挨 ASCII 未转「${s}」`)
+      }
+      if (n) console.log(`  半角转全角: ${n} 处`)
     }
 
     // 子页书友好章名覆盖(罗织经 01..12 → 阅人卷一 等),按序赋予
