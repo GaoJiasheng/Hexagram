@@ -230,13 +230,12 @@ struct StudyBrowser: View {
         self.book = book; self.pack = pack; self.accent = accent; self.here = here; self.hereOff = hereOff; self.litHere = litHere; self.onJump = onJump
         // 直接开在某一课(调试开关 DESK_COURSE):底下垫一层课表,「‹」退回课表
         if case .lesson = start { _stack = State(initialValue: [.course, start]) } else { _stack = State(initialValue: [start]) }
-        // iPad 的表单半档太矮:「这一篇怎么走」与摊开表一打开就给整张
-        let skel: Bool = { switch start { case .skeleton, .spread, .dissect: return true; default: return false } }()
         // 卦画表单上下两半(六爻、相连的卦)要一起看:一打开就给整张
         let gua: Bool = { if case .gua = start { return true }; return false }()
         // 拆这一卷:底下常驻的那一行要落在屏底,半档时会被截在屏外——一打开就给整张
         let dissect: Bool = { if case .dissect = start { return true }; return false }()
-        _detent = State(initialValue: gua || dissect || (skel && UIDevice.current.userInterfaceIdiom == .pad) ? .large : startDetent)
+        // iPad(尤其横屏)的半档只露三四行:第二目录、汇读、小表一类在 iPad 上一律一打开就给整张;手机照旧按 startDetent
+        _detent = State(initialValue: gua || dissect || UIDevice.current.userInterfaceIdiom == .pad ? .large : startDetent)
     }
 
     private var study: StudyPack? { StudyStore.pack(book.id) }

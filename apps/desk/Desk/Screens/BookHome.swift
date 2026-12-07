@@ -306,6 +306,7 @@ struct BookHomeScreen: View {
     /// 读:给章号就从那一章读起,nil = 接着上次(没有就从第一章)。
     var onRead: (Int?) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
     @State private var askRemove = false
     /// 打开着的脑图(walk = 一打开就从根走读)
     @State private var mapOpen: HomeMapOpen?
@@ -449,7 +450,19 @@ struct BookHomeScreen: View {
                 .ignoresSafeArea(edges: .top)
             }
             .ignoresSafeArea(edges: .top)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("关闭") { dismiss() } } }
+            // 深色下题图浅处在顶栏底下时,系统「关闭」钮(iOS 26 玻璃)透出浅底、钮字发淡:顶上垫一层由深到透的底衬,
+            // 玻璃取到的底色压暗;钮本身照旧是系统样式。浅色下不垫(浅底上钮字本来就清楚)。
+            .overlay(alignment: .top) {
+                if scheme == .dark {
+                    LinearGradient(colors: [.black.opacity(0.55), .black.opacity(0.28), .clear], startPoint: .top, endPoint: .bottom)
+                        .frame(height: 150)
+                        .ignoresSafeArea(edges: .top)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
+            // 深色下钮字用白(系统玻璃钮在深色下的本色),不用主题色:主题色的红 / 绿在灰玻璃上对比不到 2:1
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("关闭") { dismiss() }.tint(scheme == .dark ? Color.white : nil) } }
             .toolbarBackground(.hidden, for: .navigationBar)
             .fullScreenCover(item: $mapOpen) { m in MindMapScreen(book: book, walk: m.walk) }
             .fullScreenCover(item: $recite) { t in ReciteScreen(target: t) }

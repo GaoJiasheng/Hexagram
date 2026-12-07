@@ -168,6 +168,15 @@ struct BaseTableGrid: View {
         // 长句(六经受病之次那一句)折成两三行,格子不至于一格占满一屏
         return n > 12 ? min(CGFloat((n + 1) / 2) * 14 + 18, 160) : min(max(CGFloat(n) * 14 + 14, 56), 160)
     }
+    /// 表身排完还空着的宽(iPad 大档上三四列的表只占表单左半):平摊给各列,整张表撑满宽度;放不下(要横滑)时为 0。
+    private var stretch: CGFloat {
+        guard avail > 0, !part.cols.isEmpty else { return 0 }
+        let body = part.cols.reduce(CGFloat(0)) { $0 + colW($1) + Self.gap }
+        let free = avail - headW - Self.gap - body
+        return free > 1 ? floor((free - 1) / CGFloat(part.cols.count)) : 0
+    }
+    /// 一列实际排的宽(本宽 + 平摊的空余)。
+    private func fitW(_ c: BaseTable.Axis) -> CGFloat { colW(c) + stretch }
     /// 行高:格里有长句(会折行)的高些,有小字的行名也高些。
     private var rowH: CGFloat {
         let long = part.cols.contains { c in part.rows.contains { (part.cell($0.key, c.key)?.t?.count ?? 0) > 12 } }
@@ -189,7 +198,7 @@ struct BaseTableGrid: View {
                         ForEach(part.cols, id: \.key) { c in
                             Text(c.title).font(Fonts.sys(12.5, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                                 .lineLimit(1).minimumScaleFactor(0.7)
-                                .frame(width: colW(c), height: 30)
+                                .frame(width: fitW(c), height: 30)
                                 .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
                                 .accessibilityAddTraits(.isHeader)
                         }
@@ -231,7 +240,7 @@ struct BaseTableGrid: View {
     }
 
     @ViewBuilder private func cellView(_ r: BaseTable.Row, _ c: BaseTable.Axis) -> some View {
-        let w = colW(c)
+        let w = fitW(c)
         if let cell = part.cell(r.key, c.key) {
             Button { tapCell(r, c, cell) } label: {
                 Group {
