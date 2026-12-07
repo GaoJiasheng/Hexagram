@@ -423,8 +423,10 @@ export default function ClassicReader({
 
   const Para = (no, p, i, first = false) => {
     const L = rl?.at(no) || null
-    // 诗题段(诗经《关雎》一类)升格为「诗头」:不占段号、自带白话入口。返回 null 则走普通段落。
     // 读法层:段前的节头 / 步名 / 段名 / 段旨,段内的说话人与从段中间起的节 / 步
+    // 下面两处一律包一层 key 固定的 Fragment、段落 / 诗头总在同一个位置:读法层分片是异步晚到的,
+    // 包不包来回换会让 React 卸掉重挂整段——重挂的段落 content-visibility 回到估高(160px),
+    // 刚落地的锚点与搜索高亮被挤出屏(列子周穆王篇 #p2:落地后整页缩短 2100px,目标跑到屏外)。
     const plan = L ? planPara(L, i, p.original, first, rlOpt) : null
     const headsBlock = (key, heads, label, gist) => (heads.length || label || gist ? (
       <div key={key} className="read-layer-heads">
@@ -435,6 +437,7 @@ export default function ClassicReader({
         {gist && <GistLine text={gist} />}
       </div>
     ) : null)
+    // 诗题段(诗经《关雎》一类)升格为「诗头」:不占段号、自带白话入口。返回 null 则走普通段落。
     const head = renderPoemHead(no, i, p)
     if (head) {
       const poem = <div key={i} id={`seg-${no}-${i}`} className="poem-head">{head}</div>
@@ -443,7 +446,6 @@ export default function ClassicReader({
       // 落在诗题 / 篇题段上的节头排在题前,步名 / 段名 / 段旨(唐诗一首的段旨、长短经一篇的步)排在题下——此前整段被诗头替掉,这些都丢了
       const pre = plan ? headsBlock(`rlp${i}`, plan.heads.filter((h) => h.type === 'sec'), null, null) : null
       const post = plan ? headsBlock(`rl${i}`, plan.heads.filter((h) => h.type !== 'sec'), plan.label, plan.gist) : null
-      if (!z && !pre && !post) return poem
       const ch = z ? chapters.find((c) => c.no === no) : null
       return <Fragment key={`ph${i}`}>{pre}{poem}{post}{z && <StanzaCompare spec={z} paras={ch?.paragraphs || []} />}</Fragment>
     }
@@ -454,7 +456,7 @@ export default function ClassicReader({
       : null
     // 条头(传习录一类):原文无标题段,故在该条首段「之前」插一个头,段落本身照常渲染。
     const pieceHead = renderPieceHead(no, i)
-    if (pieceHead || resumeMark || rlHeads) return (
+    return (
       <Fragment key={`pc${i}`}>
         {resumeMark}
         {pieceHead && <div id={`piece-${no}-${i}`} className="piece-head">{pieceHead}</div>}
@@ -462,7 +464,6 @@ export default function ClassicReader({
         {ParaBody(no, p, i, plan)}
       </Fragment>
     )
-    return ParaBody(no, p, i, plan)
   }
 
   const textOfSeg = (no) => (seg) => String(chapters.find((c) => c.no === no)?.paragraphs[seg]?.original || '')

@@ -73,6 +73,8 @@ export function useSearchFlash(location) {
     // 行数不变就复用同一批元素只改坐标(闪烁动画不被打断),行数变了才重建
     const place = () => {
       if (!range) return
+      // 命中处的文字节点被重渲染换掉了(读法层晚到、说话人着色把段里的字重新切开):按同样的条件重找一次,别让色块停在旧位置
+      if (!range.startContainer.isConnected) range = findRange(needles, hash) || range
       // 选区整个包住注释气泡一类的 span 时,getClientRects 会把 span 的框和文字的框都交回来 → 去重、去被包含的
       const raw = [...range.getClientRects()].filter((r) => r.width && r.height)
       const rects = raw.filter((r, i) => !raw.some((o, j) => j !== i
@@ -105,6 +107,7 @@ export function useSearchFlash(location) {
       // 上方段落从估高变实高会把目标挤走——分几次复核,离开屏幕中段就按实际位置再拉回正中,然后重画色块。
       // 只在落地后头 1.5 秒内校正,不跟读者自己的滚动抢。
       const settle = () => {
+        if (!range.startContainer.isConnected) range = findRange(needles, hash) || range
         const r = range.getBoundingClientRect()
         const top = 72, bottom = window.innerHeight - 72   // 顶栏 / 手机底栏各让开
         if (r.height && (r.top < top || r.bottom > bottom)) window.scrollBy(0, r.top + r.height / 2 - window.innerHeight / 2)
