@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { widenNotes } from './fullwidth.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const DRAFT = path.join(ROOT, 'scripts/authored/desk-study/drafts/zhuangzi.json');
@@ -185,6 +186,12 @@ for (const s of stories) push(s.ch, s.end, 'close', `story:${s.id}`);
 const sortObj = (o) => Object.fromEntries(Object.keys(o).sort((a, b) => a - b).map((k) => [k, o[k]]));
 const marksSorted = sortObj(Object.fromEntries(Object.entries(marks).map(([ch, m]) => [ch, sortObj(m)])));
 
+// 书桌里成语用字以原文为准(站内照通行写法「得鱼忘筌」,注「原文作『荃』」;书桌自测「出自哪一则」的则名是「得鱼忘荃」,
+// 两处用字不一读者会以为是两回事——2026-12-07 第一轮复走)。只改书桌这份,站内不动。
+const DESK_CHENGYU = {
+  '得鱼忘筌': { text: '得鱼忘荃', note: '原文作「荃」，后世多写作「得鱼忘筌」' },
+};
+
 // 故事卡
 const cards = draft.cards ?? {};
 for (const s of stories) {
@@ -197,6 +204,7 @@ for (const s of stories) {
     const o = { text: c.text, from: c.from };
     if (c.later) o.later = true;
     if (c.note) o.note = c.note;
+    Object.assign(o, DESK_CHENGYU[c.text] ?? {});
     o.at = { ch: s.ch, seg, k: c.from };
     return o;
   });
@@ -266,7 +274,8 @@ for (const s of stories) for (const c of cards[`s-${s.id}`].chengyu ?? []) {
 }
 
 // 组装(键序固定)
-const out = {
+// 我方文字(站内寓言索引的成语 note 等)的半角标点归全角;k / from 是原文子串不动
+const out = widenNotes({
   book: 'zhuangzi', v: 1,
   layers: draft.layers,
   marks: marksSorted,
@@ -275,7 +284,7 @@ const out = {
   sets,
   paths: draft.paths,
   recite: [draft.recite.find((r) => r.title === '名句'), chengyuRecite].filter(Boolean),
-};
+});
 
 // ———————————————————————————— 自查 ————————————————————————————
 const LIM = { gist: 30, brief: 60, body: 160, note: 40, outlineNote: 30 };

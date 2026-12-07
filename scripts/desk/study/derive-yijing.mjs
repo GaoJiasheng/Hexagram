@@ -13,6 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { checkStudy, loadBookPack, PACKS } from '../check-desk-study.mjs'
+import { widenNotes } from './fullwidth.mjs'
 import { getCuoGua, getHuGua, getZongGua, lineTitle } from '../../../src/features/yijing/engine/transforms.js'
 import { analyzeAllPositions } from '../../../src/features/yijing/engine/positions.js'
 
@@ -337,7 +338,8 @@ const recite = [
 ]
 
 // ═══ 输出 ═══
-const derived = { xrefs, sets, outline, paths, recite }
+// 我方文字(note 等)的半角标点写盘前归全角;k 是原文子串不动
+const derived = widenNotes({ xrefs, sets, outline, paths, recite })
 fs.mkdirSync(OUT_DIR, { recursive: true })
 const w = (f, o) => fs.writeFileSync(path.join(OUT_DIR, f), JSON.stringify(o, null, 1) + '\n')
 // 人核过了(主会话 2026-11-30):直接写进 derived/yijing/,build-study 会并进正式包

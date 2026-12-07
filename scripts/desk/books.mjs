@@ -32,7 +32,7 @@ const FIRST_SIX = [
   // 易经:六十四卦(hexagrams.json)+ 独立成篇的十翼五种(classics/),数据形态不同,走 buildYijing
   { id: 'yijing', template: 'gua', title: '周易', unit: '卦', build: 'yijing',
     era: '先秦', attribution: '旧题伏羲画卦、文王系辞、孔子作传', summary: '六十四卦 · 十翼',
-    brief: '六十四卦卦爻辞与十翼传文,以阴阳爻画说变化之理的群经之首。',
+    brief: '六十四卦卦爻辞与十翼传文，以阴阳爻画说变化之理的群经之首。',
     theme: { accent: '#7A4E9A', accent2: '#C9892B', paper: '#F6F4EE' } },
 ].map((b) => ({ ...b, category: CATEGORY_OF[b.sources ? b.sources[0][0] : 'yijing'], bundled: true }))
 
