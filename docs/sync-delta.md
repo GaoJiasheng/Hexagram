@@ -69,6 +69,8 @@
 - **书桌接不接(评估,暂不接)**:键形态对得上——书桌 UserDefaults 的 `desk.recite.<书>|<组>` ↔ 云端组 `<书>|recite|<组>`,`desk.quiz.<书>|<题型>[|<组>]` ↔ `<书>|<题型>[|<组>]`(命理底座 `desk.quiz.mingli|<题型>` ↔ `mingli|<题型>`,网站不读,原样保住),`Rec` 直接解码。组名网站侧过了 `webWording`(「书桌」→「本站」),80 本读法包的背诵组名与接下句组名里都没有会被改写的词,眼下一致;日后若有,书桌那边要用同一套改写再拼键。
   这次没接,因为改动出不了 `Model/Sync*.swift`:`ReciteStore`(`Screens/ReciteScreen.swift`)与 `QuizStore`(`Model/Quiz.swift`)各持一份私有的内存缓存 `groups`、`mark()` 不记「改过哪条」。同步层若绕过它们直接写 UserDefaults,下一次 `mark()` 会拿旧缓存把整组写回、把刚并进来的别处记录抹掉;要推「只改过的条目」也得在 `mark()` 里打脏标。接的时候要做三件:① 两个 store 各加 `applyRemote`(更新缓存 + UserDefaults + 通知界面)和脏标(仿 `ReviewStore.dirty`);② `Sync.swift` 加一张 `drillRecs` 表(wire / parseRemote / applyRemote,仿 `reviews`);③ 仿 `reviewsOK`,回包 `keys` 里有 `drillRecs` 才推。这几处与书桌代理正在改的界面文件重叠,留给书桌那边一起做。
 
+- **验证(12-07 下午)**:vitest——服务端逐条合并 / 墓碑 / 单键 1MB / 三大键顶格仍在整包上限内(`server/desk-backend.test.js`)、两台设备按游标只拿到新改的那条(`server/sync-delta.test.js`)、网站本机平铺与旧形状摊平(`src/features/yijing/storage-sync.test.js`)、增量回包逐条并入不动本机别的条(`src/features/auth/sync.test.js`)。本机后台实测:干净 worktree(HEAD)`npm run build` → `wrangler pages dev dist --port 8790`(本地 D1)+ 本次新建的本地测试账号,另一端是只连 127.0.0.1 的小脚本(Bearer):另一端交一条「再来」→ 网站登录后首轮回包 `delta:true`、本机有了;网站本机预置一条旧两层形状的记录 → 交上去的是摊平的、秒制的;网站上滑判「会了」→「立即同步」→ 另一端拉到;另一端打墓碑 → 网站同步后本机那条变墓碑、`getDrillRecs` 不再算它;老形态请求(不带 since)回包 16 键整表。没对远端 D1、线上站点发过任何请求。
+
 ## 发版顺序
 
 1. **远端 D1 执行迁移 0009**:`npx wrangler d1 execute hexagram-db --remote --file=migrations/0009-sync-meta.sql`。执行前可先 `SELECT sql FROM sqlite_master WHERE name='user_data'` 核一下是五列(`user_id key value updated_at` + 主键 / 外键)。
