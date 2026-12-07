@@ -129,6 +129,15 @@ export default defineConfig({
   // vitest:排除 .claude/worktrees(app 为隔离代理建的镜像目录,不排除会把全部测试跑两遍)与 iOS 壳目录
   test: {
     exclude: ['**/node_modules/**', '**/dist/**', '**/.claude/**', '**/ios/**', '**/android/**'],
+    // 超时放宽(2026-12-07):整套 99 个文件并发、机器上还有别的负载时(load 上百),回查全量数据的测试单跑几秒、
+    // 并发时几十秒,5 秒默认上限会偶发误报。重活另在各测试文件里只算一次(模块级记忆),这里只兜底。
+    testTimeout: 120_000,
+    hookTimeout: 120_000,
+    // 并发上限:默认按核数开满(18 个),重负载下主进程被挤到 60 秒内回不了 worker 的 RPC,
+    // vitest 报「[vitest-worker]: Timeout calling "onTaskUpdate"」整套判失败(这个 60 秒写死在 vitest 里、不可配)。
+    // 主进程还要替所有 worker 做模块转换(vite-node),worker 越多它越忙。压到 4 个:整套时长基本不变
+    // (瓶颈本在主进程),换主进程有余力按时应答。
+    maxWorkers: 4,
   },
   define: {
     __APP_VERSION__: JSON.stringify(version),

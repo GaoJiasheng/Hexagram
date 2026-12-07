@@ -61,7 +61,8 @@ describe('闸本身', () => {
     const fake = { 999: { 0: [note('道')] }, 1: { 99: [note('道')], 0: [note('不存在的词')] } }
     check({
       ROOT, err: (m) => errs.push(m), info: () => {},
-      readJson: (f) => (f.endsWith(path.join('dao', 'xiangzhu', 'daodejing.json')) ? fake : JSON.parse(fs.readFileSync(f, 'utf8'))),
+      // 只给道德经塞假数据,别的书一律当空表——全量真源上一条已核过,这里不必再扫 34 万条
+      readJson: (f) => (f.endsWith(path.join('dao', 'xiangzhu', 'daodejing.json')) ? fake : {}),
     })
     expect(errs.some((e) => e.includes('第 999 章不存在'))).toBe(true)
     expect(errs.some((e) => e.includes('段「99」不存在'))).toBe(true)

@@ -426,6 +426,10 @@ export function getSyncSnapshot(now = Date.now()) {
   // sync data, so a pre-tombstone user's bookmarks cannot be mistaken for an
   // invalid collection and disappear on first login.
   getBookmarksMap()
+  // getSettings() 遇旧字号档位会就地迁移并 set('settings'),顺手把 syncMeta.settings 盖成此刻——放在收快照之前做,
+  // 否则这份快照里 settings 的 at 比 syncMeta 里的早一两毫秒,syncNow 回包后复核「快照时间未变」必不过、整轮作废
+  // (重负载下 sync.test 偶发失败即此,2026-12-07)。
+  const shareReadingOff = getSettings()?.shareReading === false
 
   const savedMeta = get('syncMeta', {})
   const syncMeta = savedMeta && typeof savedMeta === 'object' && !Array.isArray(savedMeta) ? savedMeta : {}
@@ -452,7 +456,7 @@ export function getSyncSnapshot(now = Date.now()) {
     try { localStorage.setItem(key('syncMeta'), JSON.stringify(nextMeta)) } catch { /* best effort */ }
   }
   // 「把我的研读时长计入账号」关着:阅读时长只留本机,不上传
-  if (getSettings()?.shareReading === false) delete snapshot.readDays
+  if (shareReadingOff) delete snapshot.readDays
   return snapshot
 }
 

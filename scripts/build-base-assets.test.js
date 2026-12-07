@@ -7,6 +7,9 @@ import { chunkOf, CONCEPT_GROUPS, cardsPath, conceptSites, numeral } from '../sr
 import { parseAppRoutes, rankRoutes, matchRoutes } from './check-links.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+// 全量 collectBase(七组组包逐条回查原文)整套并发时要十几秒;三条只读结果的测试共用一次。
+let allBase
+const collectAll = () => (allBase ??= collectBase())
 
 describe('组包回流:书桌坐标 → 站内位置', () => {
   it('普通书:书桌段 = 站内 paragraphs 下标,k 回查原文', () => {
@@ -65,7 +68,7 @@ describe('组包回流:书桌坐标 → 站内位置', () => {
   })
 
   it('全部组包回查全中,分片按 chunkOf 落位', () => {
-    const res = collectBase()
+    const res = collectAll()
     expect(res.errors).toEqual([])
     for (const [g, G] of Object.entries(res.groups)) {
       for (const [tag, list] of [['c', G.c], ['a', G.a]]) {
@@ -94,7 +97,7 @@ describe('组包回流:书桌坐标 → 站内位置', () => {
   it('每一页都过 App.jsx 的字面量路由(一站从一组变几组时,App.jsx 得补路由)', () => {
     const src = fs.readFileSync(path.join(ROOT, 'src/App.jsx'), 'utf8')
     const ranked = rankRoutes(parseAppRoutes(src).routes)
-    const pages = basePages(collectBase())
+    const pages = basePages(collectAll())
     for (const p of pages) {
       const hit = matchRoutes(ranked, p.href)[0]
       expect(hit?.path, p.href).toMatch(/\/(cards|course|diangu)(\/|$)/)
@@ -105,7 +108,7 @@ describe('组包回流:书桌坐标 → 站内位置', () => {
     }
   })
   it('章首前置条(§7.2):有概念组的书一本一份,站内章号 → 至多六个本组概念;庄子三篇各自一份,周易卦页不出', () => {
-    const res = collectBase()
+    const res = collectAll()
     const file = (f) => JSON.parse(res.files.find((x) => x.name === f).json)
     const lu = res.books['ru/lunyu']
     expect(lu.nd).toMatch(/^ru\.lunyu\.needs\.[0-9a-f]{10}\.json$/)

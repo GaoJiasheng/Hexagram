@@ -38,5 +38,5 @@ describe('书桌书单', () => {
 describe.skipIf(!fs.existsSync(`${OUT}/manifest.json`))('书桌内容包清单', () => {
   it('文件都在、id 不重、随 App 带的是首发六本', () => {
     expect(checkManifest(OUT, { strictList: false })).toEqual([])
-  }, 30000)   // 逐个读 79 本的包核哈希,整套并发时过 5 秒默认上限
+  })   // 逐个读 79 本的包核哈希,整套并发时要几十秒——超时走 vite.config 的 testTimeout(120 秒)
 })

@@ -2,6 +2,10 @@ import { describe, it, expect } from 'vitest'
 import { collectStudy, collectOne, collectRead, chunkRead, studyIds, loadStudy, snippet, around, chapterRef, studyPages, compactHref, MAX_BYTES } from './build-study-assets.mjs'
 import { dufaPath } from '../src/features/study/studySites.js'
 
+// 全量 collectStudy(79 本回查)单跑约 4 秒,整套并发时几十秒;只读结果的几条测试共用一次(各条只读不改)。
+let allStudy
+const collectAll = () => (allStudy ??= collectStudy())
+
 describe('读法包回流:书桌读法包 → 网站分片', () => {
   it('原文片段:有 k 用 k;没有 k 的短段照录、长段取前 40 字加省略号', () => {
     expect(snippet('学而时习之，不亦说乎？', '学而时习之')).toBe('学而时习之')
@@ -40,7 +44,7 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
     expect(studyIds().length).toBeGreaterThanOrEqual(19)
     expect(studyIds()).toEqual(expect.arrayContaining(['mengzi', 'xunzi', 'luozhijing', 'yijing']))
     expect(loadStudy('yijing').xrefs?.length).toBeGreaterThan(100)
-    const res = collectStudy()
+    const res = collectAll()
     expect(res.errors).toEqual([])
     for (const f of res.files) expect(Buffer.byteLength(f.json), f.id).toBeLessThanOrEqual(MAX_BYTES)
     // 站内书 → 书桌书:庄子三篇、周易六种都指到同一张读法页
@@ -49,10 +53,10 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
     expect(studyPages(res).map((p) => p.href)).toContain('/moulue/luozhijing/dufa')
     // 周易十翼的段级读法标记(derived/yijing/shiyi.json)进了阅读页读法层
     expect(res.read['yijing/xici-xia']?.length).toBeGreaterThan(0)
-  }, 30000)   // 全量 collectStudy 单跑约 1.3 秒;整套测试并发时常过 5 秒默认上限
+  })
 
   it('分片里每个落点都带链接与题名;有原文片段的,片段是 k 或该段开头', () => {
-    const res = collectStudy()
+    const res = collectAll()
     const walk = (v, f) => { if (Array.isArray(v)) v.forEach((x) => walk(x, f)); else if (v && typeof v === 'object') { f(v); Object.values(v).forEach((x) => walk(x, f)) } }
     for (const file of res.files) {
       walk(JSON.parse(file.json), (o) => {
@@ -62,7 +66,7 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
         }
       })
     }
-  }, 30000)   // 全量 collectStudy;79 本后单跑约 4 秒,并发时过 5 秒默认上限
+  })
 
   it('链接里的引句最小转义:汉字照写,URL 里有含义的字符照转;解回来与原句相同', () => {
     const k = '学而时习之，不亦说乎？a+b&c#d 50%'
@@ -97,7 +101,7 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
   })
 
   it('伪书:只出辨伪的节,不出背诵 / 筛读;证据卡带导读原话', () => {
-    const res = collectStudy()
+    const res = collectAll()
     for (const id of ['luozhijing', 'quanmou', 'rongkujian', 'taohuishu', 'zhixue']) {
       const d = JSON.parse(res.files.find((f) => f.id === id).json)
       expect(d.kind).toBe('forgery')
@@ -107,7 +111,7 @@ describe('读法包回流:书桌读法包 → 网站分片', () => {
       for (const it of ev.items) expect(d.cards[it.card].cites?.length, `${id} ${it.card}`).toBeGreaterThan(0)
       expect(d.daodu.h).toBe(`/moulue/${id}/daodu`)
     }
-  }, 30000)   // 全量 collectStudy;79 本后单跑约 4 秒,并发时过 5 秒默认上限
+  })
   it('阅读页读法层(§7.2):坐标换成站内章段,说话人 / 节 / 步的引句回查不中即报;节开而未关、关而未开都报', () => {
     const ok = collectRead('lunyu', {
       speakers: { kongzi: { name: '孔子' }, zigong: { name: '子贡', set: 'person:zigong' }, shi: { name: '诗', kind: 'book' } },
