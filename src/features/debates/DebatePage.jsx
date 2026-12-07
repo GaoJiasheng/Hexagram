@@ -103,7 +103,7 @@ export default function DebatePage() {
   useEffect(() => {
     let alive = true
     setD(null); setRevealed(1); setPlaying(false)
-    loadDebate(id).then((x) => { if (alive) setD(x) })
+    loadDebate(id).then((x) => { if (alive) setD(x || false) })   // false = 没有这一场(老链接 / 手敲错的 id),别一直「载入中」
     return () => { alive = false }
   }, [id])
 
@@ -130,7 +130,7 @@ export default function DebatePage() {
     return (
       <div className="debate-page page-content">
         <div className="basics-breadcrumb"><Link to="/debates" className="basics-breadcrumb__link">← 百家争鸣</Link></div>
-        <p className="text-faint">载入中…</p>
+        <p className="text-faint">{d === false ? <>没有这一场辩论。<Link to="/debates">看全部辩题 ›</Link></> : '载入中…'}</p>
       </div>
     )
   }
