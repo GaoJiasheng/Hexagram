@@ -278,12 +278,16 @@ struct CatalogSheet: View {
     /// 一行标签(横着滑)+ 排法菜单。标签与门类同一把尺子:书的门类就是它的第一个标签。
     private var shelfTools: some View {
         HStack(spacing: 10) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
-                    chip("全部", n: shelf.visibleItems.count, on: shelfTag == nil) { shelfTag = nil }
-                    ForEach(shelfTags, id: \.0) { t, n in chip(t, n: n, on: shelfTag == t) { shelfTag = shelfTag == t ? nil : t } }
+            ScrollViewReader { chips in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        chip("全部", n: shelf.visibleItems.count, on: shelfTag == nil) { shelfTag = nil }
+                        ForEach(shelfTags, id: \.0) { t, n in chip(t, n: n, on: shelfTag == t) { shelfTag = shelfTag == t ? nil : t }.id(t) }
+                    }
+                    .padding(.vertical, 2)
                 }
-                .padding(.vertical, 2)
+                // 选着的标签在后头(书少的标签排在右边)时,打开就把它滑进来
+                .onAppear { if let t = shelfTag { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { chips.scrollTo(t, anchor: .center) } } }
             }
             Menu {
                 Picker("排法", selection: $shelfSortRaw) {

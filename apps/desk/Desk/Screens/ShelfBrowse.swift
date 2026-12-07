@@ -129,18 +129,28 @@ struct ShelfBookSheet: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityElement(children: .combine)
                     }
-                    action
-                    if let e = shelf.failed[item.id] { Text(e).font(Fonts.sys(12.5)).foregroundStyle(Ink.cinnabar) }
                 }
                 .padding(22)
                 .frame(maxWidth: 620, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
+            // 主按钮钉在底下:半高的表单(iPad 上叠在添书表单里更矮)也一眼看得到「加到书桌」,一句话长了自己滚
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 8) {
+                    action
+                    if let e = shelf.failed[item.id] { Text(e).font(Fonts.sys(12.5)).foregroundStyle(Ink.cinnabar) }
+                }
+                .padding(.horizontal, 22).padding(.top, 10).padding(.bottom, 8)
+                .frame(maxWidth: 620)
+                .frame(maxWidth: .infinity)
+                .background(Ink.paper.opacity(0.96))
+            }
             .background(Ink.paper.ignoresSafeArea())
             .navigationTitle("书房").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("好了") { dismiss() } } }
         }
-        .presentationDetents([.medium, .large])
+        // iPad 上它叠在添书表单里,半高只剩封面一截:直接给整高
+        .presentationDetents(UIDevice.current.userInterfaceIdiom == .pad ? [.large] : [.medium, .large])
     }
 
     private var facts: String {
