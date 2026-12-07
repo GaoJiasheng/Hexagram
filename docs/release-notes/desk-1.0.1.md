@@ -1,0 +1,11 @@
+新增「温故」：划线与批注汇在一处，按间隔排好温习
+· 温故 · 札记：各书的划线与批注汇成一本，可按书、颜色筛选和搜索，点一条回到原处；可导出为 Markdown 或纯文本
+· 温故 · 温习：把划线做成卡片，按 1、3、7、14、30 天……的间隔排下一次；另有「本周学过的章」，先想一想，再翻开论点与步骤
+· 底部导航（iPad 为左栏）：书桌、温故、统计一点即到
+· 七十九部书都有了「读法」：这本书的形、第二目录、汇读、说话人、论证骨架、背诵与自测，各按每本书自己的样子排
+· 点带注的词可进概念卡，看前置知识与书证；引用他书的地方可点过去看出处；多数门类有「入门十课」
+· 读起来更顺：轻点一段看译文，放不下时在段旁出译文卡；仿真翻页改为整页纸一起折过去；超长章展开全部译文快了四倍多
+· 登录后温习进度也随账号同步；同步只传变动的部分，更省流量
+· 修了一批排版、深色模式、大字号与 iPad 横屏下的问题
+---REVIEW---
+Feature update to 观象 · 书桌 (Guanxiang Desk), still a native study app distinct from our other app 观象 (pub.gavin.hexa). New in 1.0.1: (1) "温故" (Review), a new top-level section reachable from a tab bar on iPhone and a sidebar on iPad (书桌 · 温故 · 统计): it collects the user's own highlights and notes from all books into one searchable list (tap to jump back to the passage; export as Markdown or plain text), and turns highlights into flash cards scheduled at growing intervals (1, 3, 7, 14, 30 … days). It also lists chapters studied this week for a short recall exercise. No notifications are sent. (2) Per-book reading guides for all 79 bundled texts: structure maps, secondary indexes, grouped passages, speaker highlighting, argument outlines, memorisation and self-quizzes built from the book's own text; glossary cards and cross-references to quoted sources. (3) Reading improvements: tapping a paragraph shows its translation in place or in a small card beside it; the page-curl animation now turns the whole page; expanding all translations in very long chapters is about four times faster. (4) With the optional account, review progress now syncs together with reading progress, and sync only transfers changed records. Content notes unchanged: the Zhouyi and the nine "命理" texts are presented only as original text with translation and annotation for literary and historical study; the app has no divination, fortune-telling or chart-casting features. The classical medical texts are for philological and historical reading only; the app gives no medical advice. Sign-in remains optional; all reading and review features work without an account, with data stored on the device. No new permissions, no ads, no tracking, no third-party analytics SDKs. Demo account unchanged.
