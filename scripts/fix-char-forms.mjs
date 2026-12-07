@@ -4,11 +4,12 @@
 //
 // 规则表在 scripts/lib/char-forms.mjs,t2s() 末尾调用同一张表,重抓得同样结果:
 //   ① 「乾」读 gān 的词按语境转「干」(泪始乾 / 乾姜 / 口乾 / 命理书里作天干的「乾」……),卦名与专名照留;
-//   ② OpenCC 不转的异体残留(衞 鬭 鬪 鄕 呉 黒 凖 囘 戸 脗 旡 曁)归规范简体。
+//   ② OpenCC 不转的异体残留(衞 鬭 鬬 鬪 鄕 呉 黒 凖 囘 戸 脗 旡 曁)归规范简体(「鬬」同日补入)。
 // 为什么不重抓:CLAUDE.md「工程上踩过的坑」——整站重抓会把管线后来的改动一并带进旧书,**改字一类的全局订正走映射脚本直接改生成物**。
 //
 // 作用范围:原文生成物(src/data/<组>/classics)与引它的各层一并改——锚注 term、详注 k、白话引文、读法 k、组包 k、名句、
 // 争鸣 cite、导读引文、版本流变、断句 / 换标层(scripts/authored/*-punct.json)、课本正文(scripts/sources/guwen/textbook.json)、
+// 古文换标前底本快照(scripts/sources/guwen/punct-base.json,guwen-punct-sync 拿它与生成物比对,须同步)、
 // 书桌内置读法包(apps/desk/Desk/Study)。规则只认读 gān 的词与异体字,站内自写的文字里出现同样的词也一并归正。
 // 不动:易经组(src/data/yijing、scripts/authored/translations.json——表中词在易经原文里一条都没有,这里也不扫)、
 // 韵书(src/data/rhyme:字表按字收,异体是独立条目)、管线配置里的维基页名(繁体原样)、docs。
@@ -46,6 +47,7 @@ const targets = explicit.length
     ...walk(path.join(ROOT, 'src/data')),
     ...walk(path.join(ROOT, 'scripts/authored')),
     path.join(ROOT, 'scripts/sources/guwen/textbook.json'),
+    path.join(ROOT, 'scripts/sources/guwen/punct-base.json'),
     ...walk(path.join(ROOT, 'apps/desk/Desk/Study')),
   ].filter((p) => !EXCLUDE.some((re) => re.test(rel(p))))
 
