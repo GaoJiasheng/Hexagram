@@ -21,6 +21,17 @@ const isJunk = (text) => isJunkBase(text) || /^周易/.test(text) // 「周易 �
 // 页面名繁简差异的兜底别名(t2s 覆盖不到时)
 const NAME_ALIAS = { 遯: '遁' }
 
+// 底本讹字勘误:{ 卦序: [[部位, 讹串, 正串]…] },在 t2s 之后对该部位逐段替换(不手改生成物)。
+// **每条须有站外见证本坐实**,并在此注明依据;替换未命中即报错(底本改了要回来复核)。
+// - 乾·文言「大哉乾元，刚健中正」:维基文库《周易/乾》作「乾元」,系涉《彖》「大哉乾元」而误。
+//   文渊阁四库《周易注疏》卷一(王弼注、孔颖达疏;Kanseki Repository KR1a0007,WYG 本)经文作「大哉乾乎剛健中正純粹精也」,
+//   孔疏并释其故:「此正論乾德不兼…元也,故直云大哉乾乎」;Kanseki《周易》白文(KR1a0001,TLS 底本)亦作
+//   「大哉乾乎！剛健中正，純粹精也」(两本均 2026-12-07 核,未见影印原页)。阮刻注疏本属同一注疏系统。
+//   标点照 KR1a0001 作「乎！」。站内译文早作「伟大啊乾」,不动。
+const ERRATA = {
+  1: [['wenyan', '大哉乾元，刚健中正', '大哉乾乎！刚健中正']], // 大哉乾元，刚健中正 → 大哉乾乎！刚健中正
+}
+
 // ---------- 卦页面解析 ----------
 const LINE_TITLE_RE = /^(初[九六]|[九六][二三四五]|上[九六]|用[九六])[:\uFF1A,\uFF0C]\s*/
 
@@ -130,6 +141,11 @@ function assembleHexagram(record, parsed, pageName) {
           }
         : null,
       wenyan: wenyanParas.map((p) => ({ original: t2s(p), translation: null })),
+    }
+    for (const [part, from, to] of ERRATA[record.id] ?? []) {
+      const hit = extra[part]?.filter((s) => s.original.includes(from)) ?? []
+      if (hit.length !== 1) errors.push(`${pageName}: 勘误「${from}」在 ${part} 命中 ${hit.length} 段(应恰 1 段)`)
+      for (const s of hit) s.original = s.original.split(from).join(to)
     }
   } else if (useItem || wenyanParas.length) {
     errors.push(`${pageName}: 非乾坤却出现用九(六)或文言`)
