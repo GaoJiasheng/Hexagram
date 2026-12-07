@@ -386,6 +386,8 @@ struct BookHomeScreen: View {
     @State private var mapOpen: HomeMapOpen?
     /// iPad 全屏时顶上下拉收起拉到了几成
     @State private var pull: CGFloat = 0
+    /// 题图已滚出顶栏:顶上垫一条纸色底衬,正文不再压在「关闭」钮与状态栏底下(走查:iPad 书首页上滑后字压到钮下)。
+    @State private var pastHero = false
     @State private var showMarks = false
     @State private var recite: ReciteTarget?
     @State private var quiz: QuizTarget?
@@ -492,10 +494,15 @@ struct BookHomeScreen: View {
             GeometryReader { geo in
                 let hub = book.isHub(pack)
                 let shape = hub ? nil : outline
-                let wide = (hub || shape != nil) && geo.size.width >= 1000 && !debugNarrow
+                // 典籍两栏只在横着放时出:iPad 13 寸竖屏也有 1000 点宽,可左右两栏高矮相差太多(右栏结构图长、左栏目录已收成一行),
+                // 下滑后左栏整屏空着(走查:罗织经、商君书、荀子、庄子、止学)。竖屏改单栏,结构图排在读的按钮下面。观书中枢照旧。
+                let wide = (hub || shape != nil) && geo.size.width >= 1000 && !debugNarrow && (hub || geo.size.width > geo.size.height)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         hero
+                            .onGeometryChange(for: Bool.self) { $0.frame(in: .global).maxY < 110 } action: { v in
+                                if v != pastHero { withAnimation(.easeOut(duration: 0.18)) { pastHero = v } }
+                            }
                         if hub, let pack {
                             hubBody(pack, wide: wide)
                         } else if wide, let pack, let shape {
@@ -528,6 +535,18 @@ struct BookHomeScreen: View {
                 .ignoresSafeArea(edges: .top)
             }
             .ignoresSafeArea(edges: .top)
+            // 题图滚出去以后:顶上一条纸色底衬(状态栏 + 顶栏那一截实底,再往下淡出),正文从它底下滑过,不和「关闭」钮叠字
+            .overlay(alignment: .top) {
+                if pastHero {
+                    VStack(spacing: 0) {
+                        book.theme.paperColor.frame(height: 50).ignoresSafeArea(edges: .top)
+                        LinearGradient(colors: [book.theme.paperColor, book.theme.paperColor.opacity(0)], startPoint: .top, endPoint: .bottom).frame(height: 18)
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                    .transition(.opacity)
+                }
+            }
             .overlay(alignment: .top) { PullCloseIndicator(progress: pull).padding(.top, 4) }
             // 深色下题图浅处在顶栏底下时,系统「关闭」钮(iOS 26 玻璃)透出浅底、钮字发淡:顶上垫一层由深到透的底衬,
             // 玻璃取到的底色压暗;钮本身照旧是系统样式。浅色下不垫(浅底上钮字本来就清楚)。

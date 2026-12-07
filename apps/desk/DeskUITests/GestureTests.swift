@@ -12,6 +12,8 @@ final class GestureTests: XCTestCase {
     private func launch(_ env: [String: String], defaults: [String: String] = [:]) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment = env.merging(["DESK_API": "http://127.0.0.1:9/api", "DESK_TEXTSIZE": "1"]) { a, _ in a }
+        // 内容服务另起在别的端口(拷出来的一份包,免得被同时重建的 public/desk/v1 打断):xcodebuild 前设 TEST_RUNNER_DESK_BASE=http://…/desk/v1/
+        if let b = ProcessInfo.processInfo.environment["DESK_BASE"] { app.launchEnvironment["DESK_BASE"] = b }
         // 字号不走参数域(那样捏合写进去的也读不回来),由 DESK_TEXTSIZE=1 在启动时写成标准
         var d = ["desk.tip.readerGestures": "YES", "desk.tip.reviewSwipe": "YES"]
         for g in ["swipeExit", "edgeTurn", "tapChrome", "pinchSize", "cardSwipe", "pullClose"] { d["desk.gesture." + g] = "YES" }
@@ -198,6 +200,18 @@ final class GestureTests: XCTestCase {
         drag(app, from: CGVector(dx: 0.5, dy: 0.3), to: CGVector(dx: 0.5, dy: 0.7), velocity: .slow)
         sleep(2)
         XCTAssertFalse(app.buttons["关闭"].exists, "下拉没收起书首页")
+    }
+
+    /// iPad 书首页往上滚过题图:顶上垫一条纸色底衬,正文不压在「关闭」钮与状态栏下(样张 12b,看图核)。
+    func testBookHomeScrolledScrimOnPad() throws {
+        try XCTSkipUnless(pad, "手机上书首页是页卡")
+        let app = launch(["DESK_DEMO": "seed", "DESK_OPEN": "bookhome", "DESK_BOOK": "shangjunshu"])
+        XCTAssertTrue(app.buttons["关闭"].waitForExistence(timeout: 30))
+        sleep(2)
+        drag(app, from: CGVector(dx: 0.5, dy: 0.8), to: CGVector(dx: 0.5, dy: 0.25), velocity: .slow)
+        sleep(1)
+        shot("12b-bookhome-scrolled")
+        XCTAssertTrue(app.buttons["关闭"].isHittable, "滚上去以后「关闭」钮仍点得着")
     }
 
     /// iPad 横屏:目录侧栏往右一推收起。

@@ -226,8 +226,11 @@ enum QuizMaker {
     static let sayVerbs: Set<Character> = Set("曰问对谓言语请吿告叹喟然于")
     static let mask: Character = "\u{25A1}"   // □
 
-    /// 把说话人遮掉:① 各处 k 里的人名(名字 / 别称 / 短称,长的优先)遮成等长的方块,k 里找不到名字的,遮掉动词以外的字;
-    /// ② 段里别处出现的名字与两字以上的别称也一并遮掉(遮完题面里不再有答案)。
+    /// 遮住的一处一律显成这么几格,不随名字字数变:等长的方块等于把字数交了出去(论语「□曰」几乎只有「子」对得上)。
+    static let maskRun = 2
+
+    /// 把说话人遮掉:① 各处 k 里的人名(名字 / 别称 / 短称,长的优先)遮掉,k 里找不到名字的,遮掉动词以外的字;
+    /// ② 段里别处出现的名字与两字以上的别称也一并遮掉(遮完题面里不再有答案)。连着遮的一处显成固定 maskRun 格。
     static func maskSpeaker(_ text: String, says: [StudyPack.Say], name: String, short: String?, aliases: [String]) -> String {
         var cs = Array(text)
         var hide = [Bool](repeating: false, count: cs.count)
@@ -255,8 +258,12 @@ enum QuizMaker {
         for t in ([name] + aliases).filter({ $0.count >= 2 }) {
             for r in ranges(of: t, in: 0..<cs.count) { for i in r { hide[i] = true } }
         }
-        for i in cs.indices where hide[i] { cs[i] = mask }
-        return String(cs)
+        var out = ""
+        for i in cs.indices {
+            if !hide[i] { out.append(cs[i]) }
+            else if i == 0 || !hide[i - 1] { out += String(repeating: mask, count: maskRun) }
+        }
+        return out
     }
 
     /// 给读屏念的题面:一串方块念成「某某」。

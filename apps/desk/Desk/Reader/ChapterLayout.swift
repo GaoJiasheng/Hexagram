@@ -1062,6 +1062,10 @@ final class ChapterLayout {
             }
             guard NSLocationInRange(nextChar, range) else { continue }
             let g = manager.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
+            // 章末一段被页缝切开、新的一页上只剩它的两三行尾巴(多半是译文框的末几行),此外再没别的正文:
+            // 段不长就整段挪到新的一页;挪不动整段的(连从页首起、比一页还长的),多带几行过去,不让一页只剩上一页的尾巴
+            // (走查:黄庭第 12 章、阴符经、天隐子、韬晦术、坐忘论)。分页新旧两路都走这里,逐页一致(PaginationParityTests)。
+            if (p + 1) % columns == 0, let cut = tailWidowCut(seg: g, range: range, a: a, b: b, p: p, pageSize: pageSize) { return cut }
             guard g.location > a.location else { continue }             // 这一段从页首就开始了,本身比一页长,拆是应该的
             var top = manager.lineFragmentRect(forGlyphAt: g.location, effectiveRange: nil).minY
             // 这一段前面紧挨着诗题(或小标题)、它也在本栏:截在它的上沿,题目随这一段一起挪到下一栏
@@ -1089,6 +1093,37 @@ final class ChapterLayout {
     }
 
     var pageCount: Int { (containers.count + columns - 1) / columns }
+
+    /// 新一页的第一栏 b 只装着上一栏那一段的尾巴(≤ widowLines 行正文)、其后再没别的正文时,第 p 栏该截到的高度;不是这种情形返回 nil。
+    /// 整段(段首 top 起)放得进一栏、且截后本栏还留着四分之一页以上:截在段首;否则从本栏这一段的末几行里截,
+    /// 让挪过去的连尾巴凑够 widowMove 行,本栏这一段至少留 3 行。
+    static let widowLines = 3, widowMove = 6
+    private func tailWidowCut(seg g: NSRange, range: NSRange, a: NSRange, b: NSRange, p: Int, pageSize: CGSize) -> CGFloat? {
+        let bChars = manager.characterRange(forGlyphRange: b, actualGlyphRange: nil)
+        let after = NSMaxRange(range)
+        if after < NSMaxRange(bChars) {
+            var more = false
+            storage.enumerateAttribute(.deskLayer, in: NSRange(location: after, length: NSMaxRange(bChars) - after)) { v, _, stop in
+                if v != nil { more = true; stop.pointee = true }
+            }
+            if more { return nil }          // 新的一页上这段之后还有别的正文:不算孤零零的尾巴
+        }
+        let tail = bodyLines(in: NSIntersectionRange(g, b))
+        guard tail > 0, tail <= Self.widowLines else { return nil }
+        let h1 = manager.boundingRect(forGlyphRange: NSIntersectionRange(g, a), in: containers[p]).height
+        let h2 = manager.boundingRect(forGlyphRange: NSIntersectionRange(g, b), in: containers[p + 1]).height
+        if g.location > a.location {
+            let top = manager.lineFragmentRect(forGlyphAt: g.location, effectiveRange: nil).minY
+            if top > pageSize.height * 0.25, h1 + h2 <= colSize.height * 0.9 { return ceil(top) + 1 }
+        }
+        // 整段挪不动:本栏这一段的各行上沿,截在倒数第 k 行处
+        var tops: [CGFloat] = []
+        manager.enumerateLineFragments(forGlyphRange: NSIntersectionRange(g, a)) { r, _, _, _, _ in tops.append(r.minY) }
+        let k = Self.widowMove - tail
+        guard tops.count - k >= 3 else { return nil }
+        let y = tops[tops.count - k]
+        return y > pageSize.height * 0.25 ? ceil(y) + 1 : nil
+    }
 
     /// 第 i 段是不是小标题:以全角冒号收尾、不超过 12 个字(穷通宝鉴「十月庚金：」)。
     private func isShortHead(_ i: Int) -> Bool {

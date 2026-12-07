@@ -71,7 +71,7 @@ final class QuizTests: XCTestCase {
             let name = try XCTUnwrap(it.correct?.text)
             XCTAssertFalse(it.prompt.contains(name), "\(it.id) 遮完仍含「\(name)」:\(it.prompt)")
             XCTAssertTrue(it.prompt.contains(QuizMaker.mask), "\(it.id) 没遮")
-            XCTAssertEqual(it.prompt.count, it.source.count, "\(it.id) 遮成等长的方块")
+            XCTAssertFalse(it.prompt.contains(String(repeating: QuizMaker.mask, count: QuizMaker.maskRun + 1)), "\(it.id) 方块格数随名字字数变:\(it.prompt)")
             XCTAssertFalse(QuizMaker.spokenMasked(it.prompt).contains(QuizMaker.mask))
         }
         // 孔子占比:一轮里不超过四成(连做二十轮)
@@ -88,16 +88,16 @@ final class QuizTests: XCTestCase {
         let m = { (t: String, k: String, name: String, short: String?) in
             QuizMaker.maskSpeaker(t, says: [StudyPack.Say(k: k, who: "x", n: nil)], name: name, short: short, aliases: [])
         }
-        XCTAssertEqual(m("子曰：学而时习之", "子曰", "孔子", "子"), "□曰：学而时习之")
+        XCTAssertEqual(m("子曰：学而时习之", "子曰", "孔子", "子"), "□□曰：学而时习之")
         XCTAssertEqual(m("曾子曰：吾日三省吾身", "曾子曰", "曾子", nil), "□□曰：吾日三省吾身")
         XCTAssertEqual(m("孔子对曰：举直错诸枉", "孔子对曰", "孔子", "子"), "□□对曰：举直错诸枉")
         // k 里没有名字:名字在段里别处,整段里遮掉
-        XCTAssertEqual(m("子使漆雕开仕。对曰：吾斯之未能信", "对曰", "漆雕开", nil), "子使□□□仕。对曰：吾斯之未能信")
+        XCTAssertEqual(m("子使漆雕开仕。对曰：吾斯之未能信", "对曰", "漆雕开", nil), "子使□□仕。对曰：吾斯之未能信")
         // k 里找不到名字、又不只是动词:动词以外的字遮掉
-        XCTAssertEqual(m("曾子有疾，召门弟子曰：启予足", "召门弟子曰", "某人", nil), "曾子有疾，□□□□曰：启予足")
+        XCTAssertEqual(m("曾子有疾，召门弟子曰：启予足", "召门弟子曰", "某人", nil), "曾子有疾，□□曰：启予足")
         // 第 n 次出现
         let t = QuizMaker.maskSpeaker("子曰：甲。子曰：乙。", says: [StudyPack.Say(k: "子曰", who: "x", n: 2)], name: "孔子", short: "子", aliases: [])
-        XCTAssertEqual(t, "子曰：甲。□曰：乙。")
+        XCTAssertEqual(t, "子曰：甲。□□曰：乙。", "一字的「子」也显两格,格数不透露字数")
         XCTAssertEqual(QuizMaker.spokenMasked("□□曰：可"), "某某曰：可")
     }
 

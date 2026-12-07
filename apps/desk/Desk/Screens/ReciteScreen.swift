@@ -611,8 +611,9 @@ struct ReciteScreen: View {
                 else if first { t.foregroundColor = theme.accentColor; first = false }
                 else {
                     t.foregroundColor = .clear; t.backgroundColor = block
-                    // 字与字之间留一丝缝,遮块一个字一格,不糊成一条
-                    if j > 0 { var gap = AttributedString("\u{200A}"); gap.foregroundColor = .clear; a += gap }
+                    // 字与字之间留一丝缝,遮块一个字一格,不糊成一条。缝两边夹「词连接符」(U+2060):一句遮着的字不在缝上折行,
+                    // 也不在字与字之间折(折在句与句之间);此前「治□」在行尾、「□□。」掉到下一行(走查:司马法、孙子、素问)
+                    if j > 0 { var gap = AttributedString("\u{2060}\u{200A}\u{2060}"); gap.foregroundColor = .clear; a += gap }
                 }
                 a += t
             }
