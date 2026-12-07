@@ -5,11 +5,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import * as OpenCCNS from 'opencc-js'
+import { fixForms } from './char-forms.mjs'
 
 const API = 'https://zh.wikisource.org/w/api.php'
 
 // ---------- 繁转简 ----------
-// 保护「乾」:周易/丹经语料一律读 qián,不得转作「干」(参同契满篇乾坤)。
+// 保护「乾」:周易/丹经语料一律读 qián,不得转作「干」(参同契满篇乾坤);读 gān 的词由末尾 fixForms 按语境另转。
 // 占位符用私用区 U+E000 显式转义,避免工具链吞掉不可见字符。
 const OpenCC = OpenCCNS.Converter ? OpenCCNS : OpenCCNS.default
 const t2sRaw = OpenCC.Converter({ from: 't', to: 'cn' })
@@ -49,9 +50,11 @@ const BACK_RE = /[\ue100-\ue4ff]/g
 //   U+F069 → 啘:《难经》十六难「掌中熱而□」,《图书集成》引滑寿本义四处、《难经悬解》作「啘」(滑注:啘,乾嘔也)
 const PUA_FIX = new Map([['\uF6E3', '無'], ['\uE789', '昺'], ['\uF069', '啘']])
 const PUA_FIX_RE = /[\uF6E3\uE789\uF069]/g
-export const t2s = (s) => bmpForm(t2sRaw(s.replace(PUA_FIX_RE, (c) => PUA_FIX.get(c)).replaceAll('乾', '\uE000').replace(KEEP_RE, (c) => KEEP_TRAD.get(c)))
+// 末尾 fixForms(scripts/lib/char-forms.mjs,2026-12-07):「乾」读 gān 的词按语境转「干」(卦名 / 专名照留),
+// OpenCC 不转的异体残留(衞 鬭 鄕 呉 黒…)归规范简体。存量走 scripts/fix-char-forms.mjs,两边同一张表。
+export const t2s = (s) => fixForms(bmpForm(t2sRaw(s.replace(PUA_FIX_RE, (c) => PUA_FIX.get(c)).replaceAll('乾', '\uE000').replace(KEEP_RE, (c) => KEEP_TRAD.get(c)))
   .replace(BACK_RE, (c) => KEEP_BACK.get(c) || c)
-  .replaceAll('\uE000', '乾').replaceAll('遯', '遁').replaceAll('隂', '阴'))
+  .replaceAll('\uE000', '乾').replaceAll('遯', '遁').replaceAll('隂', '阴')))
 export const keptTraditional = () => [...KEEP_TRAD.keys()]
 // 反向表:OpenCC 会把某个 BMP 繁体字转成的扩展区简体字 → 那个繁体字。给「字已经是扩展区形」的入口用
 //(四库本的 SKchar 缺字表直接给出 𡒄 这类本字;源页里偶有编者手打的扩展区字),与 t2s 的保留规则一致。
