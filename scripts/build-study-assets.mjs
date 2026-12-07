@@ -64,6 +64,7 @@ export function loadStudy(id, dir = AUTHORED) {
 }
 
 // ── 工具 ───────────────────────────────────────────────────────────
+const forgeryOf = (o) => o?.kind === 'forgery'
 const hash = (s) => crypto.createHash('sha1').update(s).digest('hex').slice(0, 10)
 const chars = (s) => [...String(s ?? '')]
 /** 原文片段:有 k 用 k;没有 k 取该段原文(≤ 48 字照录,长的取前 40 字加省略号)。 */
@@ -432,7 +433,9 @@ export function collectOne(id, pack, opts = {}) {
 //   { b:"corpus/slug", p:读法页路径, sp:{说话人键:{n 名, k?:'b' 引书 | 'r' 设辞, h? 读法页上这人的汇读}},
 //     ch:{ 站内章号:{ s?:{段:[[k, 第几次, 说话人键]]}, g?:{段:段旨}, l?:{段:段名行}, lr?:[段…](rule 层而不在节里的段),
 //                    x?:[{n 节名, l? 线头, b? 节旨, k? 节从段中间起处, f 起段, t 止段, s? 1=起在本章, r? 1=左侧细线, hd? 1=起节头}],
-//                    th? 论点, st?:[[起段, 步名, 步旨?, k?]], z?:{诗题段:[起段, 止段, 一章几段]} } } }
+//                    th? 论点, st?:[[起段, 步名, 步旨?, k?, 列举?:[[列举名, [[名目, 段, 引句?]…]]…]]], z?:{诗题段:[起段, 止段, 一章几段]},
+//                    pl? 1 = 适合分行读的章, pa?:{路径键: 1 整章 | [段…]} } },
+//     pt?:[{k 路径键, t 题, n? 说明, c:[经过的站内章…]}](筛读路径,书级;有它时第一片从第 1 章管起) }
 // index.json 的 r:{"corpus/slug":[[这一片第一章, 文件名]…]}(按章号升序;取章 = 首章 ≤ 它的最后一片)。
 export const READ_CHUNK = 48 * 1024
 const arr = (v) => (v == null ? [] : Array.isArray(v) ? v : [v])
@@ -449,7 +452,7 @@ export function nthIndex(s, k, n = 1) {
  */
 export function collectRead(id, pack, { setKeys = new Set(), dufa = '' } = {}) {
   const errors = []
-  const stats = { says: 0, gists: 0, secs: 0, steps: 0, labels: 0, stanzas: 0 }
+  const stats = { says: 0, gists: 0, secs: 0, steps: 0, labels: 0, stanzas: 0, lists: 0, paths: 0, parallel: 0 }
   const chs = deskChapters(id)
   if (!chs) return { books: {}, errors: [`${id}:书桌书单里没有这本书`], stats }
   const marks = pack.marks || {}
@@ -586,7 +589,20 @@ export function collectRead(id, pack, { setKeys = new Set(), dufa = '' } = {}) {
       b = s.b; sch = s.ch
       const gist = st.gist || marks[ch]?.[st.from]?.gist
       const row = [s.seg, W(st.title), gist ? W(gist) : '']
-      if (st.k) row.push(st.k)
+      // 列举(五事、七计……):「摊开」成表用。一项 [名目, 段, 引句?];引句是那一段原文子串(构建时回查),没有就由页面取整段
+      const lists = []
+      for (const [li, l] of (st.lists || []).entries()) {
+        const items = []
+        for (const [xi, x] of (l.items || []).entries()) {
+          const a = x.at ? at(x.at.ch, x.at.seg) : null
+          if (!a || a.b !== s.b || a.ch !== s.ch) { errors.push(`${id} skeleton.${ch}.steps[${i}].lists[${li}][${xi}]:落点不在本章`); continue }
+          if (x.at.k && !a.o.includes(x.at.k)) { errors.push(`${id} skeleton.${ch}.steps[${i}].lists[${li}][${xi}]:「${x.at.k}」不是原文子串`); continue }
+          items.push(x.at.k ? [x.k, a.seg, x.at.k] : [x.k, a.seg])
+        }
+        if (items.length) lists.push([W(l.title), items])
+      }
+      if (st.k || lists.length) row.push(st.k || '')
+      if (lists.length) { row.push(lists); stats.lists++ }
       steps.push(row)
       stats.steps++
     }
@@ -605,6 +621,73 @@ export function collectRead(id, pack, { setKeys = new Set(), dufa = '' } = {}) {
       if (!t || !f || !e) { errors.push(`${id} stanzas.${ch} 诗题段 ${p.title}:段不在站内原文里`); continue }
       ;(chOut(t.b, t.ch).z ||= {})[t.seg] = [f.seg, e.seg, p.per || 1]
       stats.stanzas++
+    }
+  }
+
+  // —— 分行读(道德经一类排比、对句多的章):章上记一笔,页面开了「分行读」就一句一行(沿用韵文断行)
+  for (const dch of pack.parallel || []) {
+    if (skipCh(dch)) continue
+    const dc = chs[Number(dch) - 1]
+    chOut(`${dc.corpus}/${dc.slug}`, dc.ch).pl = 1
+    stats.parallel++
+  }
+
+  // —— 筛读路径(规格 §2 H;取法同书桌 StudyPack.plan):items(章 / 段)· rule story(故事起止之内)·
+  //    layer(标了这一层的段 + 整章层)· speaker(这人开口的段)· set(汇读各处)。monologue / dialogue 的 items 是机算好的。
+  //    书级 pt:[{k, t, n?, c:[站内章…]}];章上 pa:{路径键: 1 整章 | [段…]}。
+  const deskSegs = (dch) => {
+    const dc = chs[Number(dch) - 1]
+    const chap = dc && loadBook(dc.corpus, dc.slug)?.chapters.find((x) => x.no === dc.ch)
+    return chap ? chap.segs.map((x, j) => (id === 'yijing' ? j : x.seg)) : []
+  }
+  for (const p of pack.paths || []) {
+    const plan = new Map()   // 书桌章 → true(整章)| Set(书桌段)
+    const add = (dch, dseg) => {
+      dch = Number(dch)
+      if (!chs[dch - 1] || skipCh(dch)) return
+      if (dseg == null) { plan.set(dch, true); return }
+      if (plan.get(dch) === true) return
+      ;(plan.get(dch) || plan.set(dch, new Set()).get(dch)).add(Number(dseg))
+    }
+    if (p.items?.length) for (const it of p.items) { if (!it.book) add(it.ch, it.seg) }
+    else if (p.rule === 'story') {
+      for (const sc of secs) {
+        if (!sc.key.startsWith('story:')) continue
+        for (let dch = sc.from.ch; dch <= sc.to.ch; dch++) for (const dseg of deskSegs(dch)) {
+          if (before(sc.from, { ch: dch, seg: dseg }) && before({ ch: dch, seg: dseg }, sc.to)) add(dch, dseg)
+        }
+      }
+    } else if (p.layer) {
+      const r = layers[p.layer]?.chapters
+      if (r) for (let dch = r.from; dch <= Math.max(r.from, r.to); dch++) add(dch, null)
+      for (const dch of num(marks)) for (const dseg of deskSegs(dch)) if (layerOf(dch, dseg) === p.layer) add(dch, dseg)
+    } else if (p.speaker) {
+      for (const dch of num(marks)) for (const dseg of num(marks[dch])) if ((marks[dch][dseg].says || []).some((x) => x.who === p.speaker)) add(dch, dseg)
+    } else if (p.set && pack.sets?.[p.set]) {
+      for (const it of pack.sets[p.set].items) if (!it.at.book) add(it.at.ch, it.at.seg)
+    }
+    if (!plan.size) continue
+    const perBook = new Map()
+    for (const [dch, v] of [...plan].sort((a, b) => a[0] - b[0])) {
+      const dc = chs[dch - 1]
+      const b = `${dc.corpus}/${dc.slug}`
+      let val = 1
+      if (v !== true) {
+        val = []
+        for (const dseg of [...v].sort((a, x) => a - x)) {
+          const a = at(dch, dseg)
+          if (!a) { errors.push(`${id} paths.${p.key}:第 ${dch} 章第 ${dseg} 段不在站内原文里`); continue }
+          val.push(a.seg)
+        }
+        if (!val.length) continue
+      }
+      ;(chOut(b, dc.ch).pa ||= {})[p.key] = val
+      ;(perBook.get(b) || perBook.set(b, []).get(b)).push(dc.ch)
+    }
+    for (const [b, list] of perBook) {
+      const B = books[b]
+      ;(B.pt ||= []).push(strip({ k: p.key, t: W(p.title), n: p.note ? W(p.note) : undefined, c: [...new Set(list)].sort((a, x) => a - x) }))
+      stats.paths++
     }
   }
 
@@ -644,13 +727,199 @@ export function chunkRead(b, R) {
     cur.size += size
   }
   flush()
+  // 有筛读路径的书:不在路径上的章也要取到书级的 pt(页面据此把整章收起),故第一片从第 1 章管起
+  if (R.pt?.length && parts.length) parts[0].from = Math.min(parts[0].from, 1)
   return parts.map((pt) => {
     const who = new Set()
     for (const C of Object.values(pt.ch)) for (const list of Object.values(C.s || {})) for (const x of list) who.add(x[2])
     const sp = Object.fromEntries([...who].filter((w) => R.sp?.[w]).map((w) => [w, R.sp[w]]))
-    const json = JSON.stringify({ b, p: R.p, ...(Object.keys(sp).length ? { sp } : {}), ch: pt.ch })
+    const json = JSON.stringify({ b, p: R.p, ...(Object.keys(sp).length ? { sp } : {}), ...(R.pt?.length ? { pt: R.pt } : {}), ch: pt.ch })
     return { from: pt.from, name: `r.${corpus}.${slug}.${hash(json)}.json`, json }
   })
+}
+
+// ── 背诵与自测(规格 §2 G;书桌 ReciteScreen / Quiz.swift 的网站版)───────────────
+// 读法页上的「背诵与自测」用的数据,一本一份 study/q.<书桌 id>.<哈希>.json,**点开了才取**(不进读法页分片)。
+// 题由页面现场出(src/features/study/drill.js,与书桌 Quiz.swift 同一套规则);这里只把题源从原文里切好、坐标换成站内链接:
+//   { id, t 书名, r:[{t 组名, n? 说明, it:[{id 记录键, t 出处, h 链接, o? 原文(一句 / 一段), tr? 译文, pg?:[[原文, 译文?]…] 整篇分屏, n? 附注}]}],
+//     q:[{k 题型, t 题名, r? 背诵组下标(接下句), it?, top?, as?, nm?}] }
+// 记录键与书桌同一套(「章.段[.k]」「章」),只由数据定。
+export const DRILL_PAGE = 120
+export const WHO_MAX = 160
+const QUIZ_TITLES = { 'next-line': '接下句', 'who-said': '这是谁说的', 'list-recall': '列举接答', 'chengyu-source': '成语出处', 'gua-name': '认卦', whom: '这是对谁说的' }
+const HEX = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/yijing/hexagrams.json'), 'utf8'))
+/** 一段长文按句末标点切成几块(块数 = 字数 ÷ limit 向上取整,各块大致等长;不在句中切)。同书桌 ReciteDeck.sentenceChunks。 */
+export function sentenceChunks(o, limit) {
+  const ends = new Set(['。', '！', '？', '；'])
+  const closers = new Set(['」', '』', '”', '’', '）', ')', '】'])
+  const cs = [...o]
+  const n = Math.max(1, Math.ceil(cs.length / limit))
+  const target = Math.max(1, Math.floor(cs.length / n))
+  const out = []
+  let cur = '', cut = false
+  for (const ch of cs) {
+    if (cut && !closers.has(ch)) { if ([...cur].length >= target) { out.push(cur); cur = '' } cut = false }
+    cur += ch
+    if (ends.has(ch)) cut = true
+  }
+  if (cur) { if (out.length && [...cur].length < limit / 3) out[out.length - 1] += cur; else out.push(cur) }
+  return out
+}
+/** 整章(整篇)一条的各屏:段按 DRILL_PAGE 字成组,单独一段超过一屏半的按句末另起;译文跟着段走。同书桌 ReciteDeck.pages。 */
+export function recitePages(segs, verse = false) {
+  const out = []
+  let buf = [], tbuf = [], n = 0
+  const flush = () => { if (buf.length) out.push(tbuf.length ? [buf.join(verse ? '\n' : ''), tbuf.join('')] : [buf.join(verse ? '\n' : '')]); buf = []; tbuf = []; n = 0 }
+  for (const sg of segs) {
+    const len = [...sg.o].length
+    if (len > DRILL_PAGE * 4 / 3) {
+      flush()
+      const parts = sentenceChunks(sg.o, DRILL_PAGE)
+      parts.forEach((pt, k) => out.push(k === parts.length - 1 && sg.t ? [pt, sg.t] : [pt]))
+      continue
+    }
+    if (n > 0 && n + len > DRILL_PAGE) flush()
+    buf.push(sg.o); if (sg.t) tbuf.push(sg.t); n += len
+  }
+  flush()
+  return out
+}
+
+export function collectDrill(id, pack, { title = '', dufa = '' } = {}) {
+  const errors = []
+  const chs = deskChapters(id)
+  if (!chs) return { out: null, errors }
+  const W = (t) => webWording(t)
+  const chapOf = (dch) => {
+    const dc = chs[Number(dch) - 1]
+    return dc ? loadBook(dc.corpus, dc.slug)?.chapters.find((x) => x.no === dc.ch) || null : null
+  }
+  const segOf = (dch, dseg) => {
+    const c = chapOf(dch)
+    return !c ? null : id === 'yijing' ? c.segs[Number(dseg)] : c.segs.find((x) => x.seg === Number(dseg))
+  }
+  const head = (dch) => { const c = chapterRef(id, Number(dch)); return c ? (c.ct || `第 ${chs[dch - 1].ch} 章`) : '' }
+  const link = (dch, dseg, k) => {
+    if (dseg == null) return chapterRef(id, Number(dch))?.h || ''
+    const r = resolveAt({ book: id, ch: Number(dch), seg: Number(dseg), ...(k ? { k } : {}) })
+    return r.ok ? compactHref(titleAnchor(r.spot)) : ''
+  }
+  const isPerson = (who) => { const sp = pack.speakers?.[who]; return !!sp && sp.kind !== 'book' && sp.kind !== 'role' }
+  const marks = pack.marks || {}
+  const out = { id, t: title, ...(dufa ? { p: dufa } : {}) }
+
+  // —— 背诵
+  const groups = (pack.recite || []).map((g, gi) => {
+    const locs = g.items || (g.set && pack.sets?.[g.set]?.items.map((x) => x.at)) || []
+    const it = []
+    const seen = new Set()
+    locs.forEach((l, li) => {
+      if (l.book) return
+      const c = chapOf(l.ch)
+      if (!c) { errors.push(`${id} recite[${gi}][${li}]:没有第 ${l.ch} 章`); return }
+      const note = g.items?.[li]?.note
+      if (l.seg != null) {
+        const sg = segOf(l.ch, l.seg)
+        if (!sg) { errors.push(`${id} recite[${gi}][${li}]:没有这一段`); return }
+        if (l.k && !sg.o.includes(l.k)) { errors.push(`${id} recite[${gi}][${li}]:「${l.k}」不是原文子串`); return }
+        const key = `${l.ch}.${l.seg}${l.k ? `.${l.k}` : ''}`
+        if (seen.has(key)) return
+        seen.add(key)
+        it.push(strip({ id: key, t: head(l.ch), h: link(l.ch, l.seg, l.k), o: l.k || sg.o, tr: (!l.k && sg.t) || undefined, n: note ? W(note) : undefined }))
+      } else {
+        const key = `${l.ch}`
+        if (seen.has(key)) return
+        seen.add(key)
+        const dc = chs[l.ch - 1]
+        const verse = dc.corpus !== 'yijing' && !!textsOf(dc.corpus).find((t) => t.slug === dc.slug)?.verse
+        it.push(strip({ id: key, t: head(l.ch), h: link(l.ch), pg: recitePages(c.segs, verse), n: note ? W(note) : undefined }))
+      }
+    })
+    return strip({ t: W(g.title), n: g.note ? W(g.note) : undefined, it })
+  }).filter((g) => g.it?.length)
+  if (groups.length) out.r = groups
+
+  // —— 自测:题源
+  const quiz = []
+  let whoSaid = null
+  for (const q of pack.quiz || []) {
+    const t = W(q.title || QUIZ_TITLES[q.kind] || q.kind)
+    if (q.kind === 'next-line') {
+      const gi = q.recite ? groups.findIndex((g) => g.t === W(q.recite)) : 0
+      if (gi >= 0 && groups[gi]) quiz.push({ k: q.kind, t: q.recite && !t.includes(W(q.recite)) ? `${t} · ${W(q.recite)}` : t, r: gi })
+    } else if (q.kind === 'who-said') {
+      if (whoSaid) continue
+      const count = new Map()
+      for (const ch of Object.keys(marks)) for (const m of Object.values(marks[ch])) for (const x of m.says || []) if (isPerson(x.who)) count.set(x.who, (count.get(x.who) || 0) + 1)
+      const top = [...count].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([w]) => W(pack.speakers[w].name))
+      const it = []
+      for (const ch of Object.keys(marks).map(Number).sort((a, b) => a - b)) {
+        for (const seg of Object.keys(marks[ch]).map(Number).sort((a, b) => a - b)) {
+          const says = (marks[ch][seg].says || []).filter((x) => isPerson(x.who))
+          const ws = new Set(says.map((x) => x.who))
+          if (ws.size !== 1) continue
+          const who = [...ws][0]
+          const sg = segOf(ch, seg)
+          // 一段太长的(长短经、传习录动辄四五百字)不作题面:读不完、也不好猜,分片还重;书桌全收,网站只收 ≤ WHO_MAX 字的段
+          if (!sg || [...sg.o].length > WHO_MAX) continue
+          const sp = pack.speakers[who]
+          const al = (sp.set && pack.sets?.[sp.set]?.aliases) || []
+          it.push(strip({ id: `${ch}.${seg}`, t: head(ch), h: link(ch, seg), o: sg.o, s: says.map((x) => (x.n > 1 ? [x.k, x.n] : [x.k])), nm: W(sp.name), sh: sp.short, al: al.length ? al : undefined, w: who }))
+        }
+      }
+      if (it.length) { whoSaid = { k: q.kind, t, top, it }; quiz.push(whoSaid) }
+    } else if (q.kind === 'whom') {
+      const name = (w) => (isPerson(w) ? W(pack.speakers[w].name) : null)
+      const as = [...new Set((q.items || []).map((r) => name(r.who)).filter(Boolean))]
+      const it = []
+      for (const r of q.items || []) {
+        const sg = segOf(r.ch, r.seg)
+        const nm = name(r.who)
+        if (!sg || !r.k || !sg.o.includes(r.k) || !nm) continue
+        const loc = [...new Set(Object.values(marks[r.ch] || {}).flatMap((m) => (m.says || []).map((x) => x.who)).filter((w) => w !== 'kongzi' && w !== r.who).map(name).filter((x) => x && x !== nm))]
+        it.push(strip({ id: `${r.ch}.${r.seg}`, t: head(r.ch), h: link(r.ch, r.seg, r.k), k: r.k, o: sg.o, nm, loc, w: r.who }))
+      }
+      if (it.length) quiz.push({ k: q.kind, t, as, it })
+    } else if (q.kind === 'list-recall') {
+      const it = []
+      const seen = new Set()
+      for (const ch of Object.keys(pack.skeleton || {}).map(Number).sort((a, b) => a - b)) {
+        for (const st of pack.skeleton[ch].steps || []) for (const l of st.lists || []) {
+          if (l.items.length < 3 || l.items.length > 12) continue
+          const key = `${ch}.${l.title}`
+          if (seen.has(key)) continue
+          seen.add(key)
+          const li = l.items.map((x) => [x.k, x.at.k || segOf(x.at.ch, x.at.seg)?.o || ''])
+          const f = l.items[0].at
+          it.push({ id: key, t: head(ch), h: link(f.ch, f.seg), n: W(l.title), li })
+        }
+      }
+      if (it.length) quiz.push({ k: q.kind, t, it })
+    } else if (q.kind === 'chengyu-source') {
+      const homes = {}
+      for (const ch of Object.keys(marks).map(Number).sort((a, b) => a - b)) for (const seg of Object.keys(marks[ch]).map(Number).sort((a, b) => a - b)) {
+        for (const k of arr(marks[ch][seg].open)) if (!homes[k]) homes[k] = { ch, seg }
+      }
+      const cards = Object.entries(pack.cards || {}).filter(([, c]) => c.chengyu?.length && c.name).sort((a, b) => (a[0] < b[0] ? -1 : 1))
+      const nm = [...new Set(cards.map(([, c]) => W(c.name)))]
+      const it = []
+      const seen = new Set()
+      for (const [key, c] of cards) for (const cy of c.chengyu) {
+        const a = cy.at || homes[key]
+        if (!a || seen.has(cy.text)) continue
+        seen.add(cy.text)
+        const extra = cy.note ? W(cy.note) : cy.later ? `「${cy.text}」是后人概括，原文里没有这几个字` : undefined
+        it.push(strip({ id: `${key}.${cy.text}`, c: cy.text, f: cy.from, e: extra, nm: W(c.name), t: head(a.ch), h: link(a.ch, a.seg) }))
+      }
+      if (it.length) quiz.push({ k: q.kind, t, nm, it })
+    } else if (q.kind === 'gua-name') {
+      const it = [...HEX].sort((a, b) => a.id - b.id).map((h) => ({ n: h.id, nm: h.name, f: h.fullName || h.name, b: h.binary }))
+      quiz.push({ k: q.kind, t, it })
+    }
+  }
+  if (quiz.length) out.q = quiz
+  if (!out.r && !out.q) return { out: null, errors }
+  return { out, errors }
 }
 
 // 网站上已有而相近的专页(不重做,读法页相应的节里给一个链接过去):
@@ -689,6 +958,7 @@ export function collectStudy(ids = studyIds(), { preview = false } = {}) {
   const errors = []
   const files = []
   const readFiles = []   // 阅读页读法层的分片(§7.2;与读法页分片分开,别的脚本只认 files)
+  const drillFiles = []  // 背诵与自测的分片(读法页点开了才取)
   const books = {}
   const site = {}
   const read = {}
@@ -706,6 +976,22 @@ export function collectStudy(ids = studyIds(), { preview = false } = {}) {
     errors.push(...r.errors)
     stats[id] = r.stats
     if (!r.out) continue
+    // 背诵与自测(点开了才取的另一份):有就在读法页分片里记下文件名,「背诵」一节照出(只有自测、没有背诵组的书也出)
+    const dr = collectDrill(id, pack, { title: r.out.t, dufa: r.out.p })
+    errors.push(...dr.errors)
+    if (dr.out) {
+      const dj = JSON.stringify(dr.out)
+      const dn = `q.${id}.${hash(dj)}.json`
+      drillFiles.push({ name: dn, json: dj, id })
+      // 读法页上的入口只需组名、条数、题型;题源在 q.* 里,点开了才取
+      r.out.drill = { f: dn, ...(dr.out.r ? { r: dr.out.r.map((g) => [g.t, g.it.length]) } : {}), ...(dr.out.q ? { q: dr.out.q.map((x) => [x.k, x.t]) } : {}) }
+      if (!r.out.s.includes('recite') && !forgeryOf(r.out)) {
+        const at = r.out.s.findIndex((k) => k === 'xrefs' || k === 'stanzas')
+        r.out.s.splice(at < 0 ? r.out.s.length : at, 0, 'recite')
+      }
+      const n = Buffer.byteLength(dj)
+      if (n > MAX_BYTES) errors.push(`${id}:背诵与自测分片 ${(n / 1024).toFixed(0)} KB,超过上限`)
+    }
     const json = JSON.stringify(webWording(r.out))
     const name = `${id}.${hash(json)}.json`
     files.push({ name, json, id })
@@ -728,7 +1014,7 @@ export function collectStudy(ids = studyIds(), { preview = false } = {}) {
       }
     }
   }
-  return { errors, books, site, read, files, readFiles, stats, warnings }
+  return { errors, books, site, read, files, readFiles, drillFiles, stats, warnings }
 }
 
 /**
@@ -756,7 +1042,7 @@ export function studyPages(res = collectStudy()) {
 export function writeStudy(res) {
   fs.rmSync(OUT, { recursive: true, force: true })
   fs.mkdirSync(OUT, { recursive: true })
-  for (const f of [...res.files, ...(res.readFiles || [])]) fs.writeFileSync(path.join(OUT, f.name), f.json)
+  for (const f of [...res.files, ...(res.readFiles || []), ...(res.drillFiles || [])]) fs.writeFileSync(path.join(OUT, f.name), f.json)
   const index = { v: 1, books: res.books, site: res.site, ...(res.read && Object.keys(res.read).length ? { r: res.read } : {}) }
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index))
   return index
@@ -781,6 +1067,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const big = [...readFiles].sort((a, b) => Buffer.byteLength(b.json) - Buffer.byteLength(a.json))
       const total = readFiles.reduce((s, f) => s + Buffer.byteLength(f.json), 0)
       console.log(`  阅读页读法层:${Object.keys(res.read).length} 本站内书 · ${readFiles.length} 片 · 共 ${kb(total)} · 最大 ${big.slice(0, 4).map((f) => `${f.read} ${kb(Buffer.byteLength(f.json))}`).join(' · ')}`)
+    }
+    const dfs = res.drillFiles || []
+    if (dfs.length) {
+      const big = [...dfs].sort((a, b) => Buffer.byteLength(b.json) - Buffer.byteLength(a.json))
+      console.log(`  背诵与自测:${dfs.length} 本 · 共 ${kb(dfs.reduce((s, f) => s + Buffer.byteLength(f.json), 0))} · 最大 ${big.slice(0, 4).map((f) => `${f.id} ${kb(Buffer.byteLength(f.json))}`).join(' · ')}`)
     }
     for (const f of [...res.files].sort((a, b) => Buffer.byteLength(b.json) - Buffer.byteLength(a.json))) {
       const st = res.stats[f.id]

@@ -778,7 +778,15 @@ async function main() {
       const file = path.join(studyDir, b.f)
       if (!exists(file)) { err(`读法分片缺失: study/${b.f}(${id})`); continue }
       studyLinks.files++
-      walkStudy(readJson(file), `study/${b.f}`)
+      const page = readJson(file)
+      walkStudy(page, `study/${b.f}`)
+      // 背诵与自测的题源(读法页点开才取):分片在、里面每条「去原文」过路由
+      if (page.drill?.f) {
+        const df = path.join(studyDir, page.drill.f)
+        if (!exists(df)) { err(`背诵与自测分片缺失: study/${page.drill.f}(${id})`); continue }
+        studyLinks.files++
+        walkStudy(readJson(df), `study/${page.drill.f}`)
+      }
     }
     // 阅读页读法层(§7.2):index.r 指的分片都在;说话人能点去的读法页汇读(sp[].h)照样过路由
     for (const [b, list] of Object.entries(studyIndex.r || {})) {
