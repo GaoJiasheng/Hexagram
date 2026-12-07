@@ -424,26 +424,30 @@ export default function ClassicReader({
   const Para = (no, p, i, first = false) => {
     const L = rl?.at(no) || null
     // 诗题段(诗经《关雎》一类)升格为「诗头」:不占段号、自带白话入口。返回 null 则走普通段落。
+    // 读法层:段前的节头 / 步名 / 段名 / 段旨,段内的说话人与从段中间起的节 / 步
+    const plan = L ? planPara(L, i, p.original, first, rlOpt) : null
+    const headsBlock = (key, heads, label, gist) => (heads.length || label || gist ? (
+      <div key={key} className="read-layer-heads">
+        {heads.map((h, k) => (h.type === 'sec'
+          ? <SectionHead key={k} x={h.x} cont={!!h.cont} hideBrief={!!h.hideBrief} />
+          : <StepHead key={k} n={h.n} t={h.t} g={h.g} lists={h.lists} textOf={textOfSeg(no)} jump={jumpSeg(no)} />))}
+        {label && <LabelLine text={label} />}
+        {gist && <GistLine text={gist} />}
+      </div>
+    ) : null)
     const head = renderPoemHead(no, i, p)
     if (head) {
       const poem = <div key={i} id={`seg-${no}-${i}`} className="poem-head">{head}</div>
       // 读法层:重章的诗,诗头下一行「叠章 · 对照」
       const z = rlOpt.sections ? L?.C.z?.[i] : null
-      if (!z) return poem
-      const ch = chapters.find((c) => c.no === no)
-      return <Fragment key={`ph${i}`}>{poem}<StanzaCompare spec={z} paras={ch?.paragraphs || []} /></Fragment>
+      // 落在诗题 / 篇题段上的节头排在题前,步名 / 段名 / 段旨(唐诗一首的段旨、长短经一篇的步)排在题下——此前整段被诗头替掉,这些都丢了
+      const pre = plan ? headsBlock(`rlp${i}`, plan.heads.filter((h) => h.type === 'sec'), null, null) : null
+      const post = plan ? headsBlock(`rl${i}`, plan.heads.filter((h) => h.type !== 'sec'), plan.label, plan.gist) : null
+      if (!z && !pre && !post) return poem
+      const ch = z ? chapters.find((c) => c.no === no) : null
+      return <Fragment key={`ph${i}`}>{pre}{poem}{post}{z && <StanzaCompare spec={z} paras={ch?.paragraphs || []} />}</Fragment>
     }
-    // 读法层:段前的节头 / 步名 / 段名 / 段旨,段内的说话人与从段中间起的节 / 步
-    const plan = L ? planPara(L, i, p.original, first, rlOpt) : null
-    const rlHeads = plan && (plan.heads.length || plan.label || plan.gist) ? (
-      <div key={`rl${i}`} className="read-layer-heads">
-        {plan.heads.map((h, k) => (h.type === 'sec'
-          ? <SectionHead key={k} x={h.x} cont={!!h.cont} hideBrief={!!h.hideBrief} />
-          : <StepHead key={k} n={h.n} t={h.t} g={h.g} lists={h.lists} textOf={textOfSeg(no)} jump={jumpSeg(no)} />))}
-        {plan.label && <LabelLine text={plan.label} />}
-        {plan.gist && <GistLine text={plan.gist} />}
-      </div>
-    ) : null
+    const rlHeads = plan ? headsBlock(`rl${i}`, plan.heads, plan.label, plan.gist) : null
     // 上次读到这里(段级续读标记),与条头同处插在段前
     const resumeMark = resumeSeg === i
       ? <div key={`rm${i}`} className="read-resume"><span>上次读到这里</span></div>

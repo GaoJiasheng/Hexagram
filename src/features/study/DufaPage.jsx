@@ -627,7 +627,7 @@ export function DufaView({ d, site = 'portal', hash = '' }) {
                 </li>
               ))}
             </ul>
-            <p className="dufa-layers__app">说话人、分节、论证步骤与段旨也叠在网站的阅读页上（设置 › 读法层 可开关）；整套分层版式（缩进、筛读）在「观象 · 书桌」App 的阅读器里。<Link to="/apps">两个 App ›</Link></p>
+            <p className="dufa-layers__app">说话人、分节、论证步骤、段旨与筛读也叠在网站的阅读页上（设置 › 读法层 可开关）；整套分层版式（缩进）在「观象 · 书桌」App 的阅读器里。<Link to="/apps">两个 App ›</Link></p>
           </div>
         )}
       </header>
