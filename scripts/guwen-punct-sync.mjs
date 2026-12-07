@@ -9,7 +9,7 @@
 //      不重抓——重抓会把管线后来的改动一并带进旧书,见 CLAUDE.md「工程上踩过的坑」)。fetch-corpus 的 punctSwap 走同一套闸,
 //      日后重抓也落得上。
 //   ② 换标是一字换一字、长度不变,下游凡是引了这些篇原文、且跨着被换的「、」的字符串,按位置同步改:
-//      对字符串里每个「、」,取它左右在原文里能连续对上的最长窗口(两边各至少 2 字),在全组原文里找出处;
+//      对字符串里每个「、」,取它左右在原文里能连续对上的最长窗口(两边各至少 1 字、合计至少 4 字),在全组原文里找出处;
 //      所有出处换后都是同一个标点 → 改;出处之间换法不一 → 先按所在章(路径里的章号 / 同级 ch 字段)收窄,仍不一则列「歧义」不改。
 //      覆盖的层见 FILES;白话 figure 的 svg 不动(书桌那边的 desk-figs 以 svg 的哈希为键,动了会脱钩)。
 // 名句集 src/data/mingju.json 虽是 build-mingju 的产物,这里直接同步其中 corpus=guwen 的条目、不重跑 build-mingju:
@@ -119,17 +119,21 @@ function syncString(s, chHints, where, key) {
   for (let k = 0; k < cps.length; k++) {
     if (cps[k] !== '、') continue
     if (!whole && !inQuote[k]) continue
-    // 以码点为单位扩窗
+    // 以码点为单位扩窗。串首 / 串尾的「、」(引文截在顿号处)只往一边扩
     let L = 0, R = 0
     const win = (l, r) => cps.slice(k - l, k + r + 1).join('')
-    if (k === 0 || k === cps.length - 1) continue
-    if (!OLD.includes(win(1, 1))) continue
-    L = 1; R = 1
+    if (k > 0 && OLD.includes(win(1, 0))) L = 1
+    if (k < cps.length - 1 && OLD.includes(win(L, 1))) R = 1
+    if (!L && !R) continue
+    if ((!L && k > 0) || (!R && k < cps.length - 1)) {
+      // 不在串首尾却有一边对不上原文:只有在整串是引文字段时才按单边认
+      if (!ANCHOR_KEYS.has(key)) continue
+    }
     let grew = true
     while (grew) {
       grew = false
-      if (k - L - 1 >= 0 && OLD.includes(win(L + 1, R))) { L++; grew = true }
-      if (k + R + 1 < cps.length && OLD.includes(win(L, R + 1))) { R++; grew = true }
+      if (L && k - L - 1 >= 0 && OLD.includes(win(L + 1, R))) { L++; grew = true }
+      if (R && k + R + 1 < cps.length && OLD.includes(win(L, R + 1))) { R++; grew = true }
     }
     const w = win(L, R)
     const left = cps.slice(k - L, k).join(''), right = cps.slice(k + 1, k + R + 1).join('')
@@ -142,7 +146,10 @@ function syncString(s, chHints, where, key) {
       if (narrowed.length) { occ = narrowed; v = verdict(occ) }
     }
     if (v.length === 1 && v[0] === '、') continue
-    if (hanCount(left) < 2 || hanCount(right) < 2) {
+    // 窗口门槛:两边合计至少 4 字;整串就是引文字段、且窗口即整串时放宽到 2 字(「商、伤也」这类短词头)
+    const tot = hanCount(left) + hanCount(right)
+    const exact = ANCHOR_KEYS.has(key) && w === s
+    if (exact ? tot < 2 : (tot < 4 || (!hanCount(left) && k > 0) || (!hanCount(right) && k < cps.length - 1))) {
       if (v.some((x) => x !== '、')) report.short.push({ where, w, v: v.join('') })
       continue
     }
@@ -216,7 +223,7 @@ if (report.ambiguous.length) {
   for (const a of report.ambiguous.slice(0, 40)) console.log(`  ${a.where}: 「${a.w}」→ ${a.v}(章 ${a.chs})`)
 }
 if (report.short.length) {
-  console.log(`窗口过短未改 ${report.short.length} 处(左右不足 2 字,人看):`)
+  console.log(`窗口过短未改 ${report.short.length} 处(左右合计不足 4 字,人看):`)
   for (const a of report.short.slice(0, 40)) console.log(`  ${a.where}: 「${a.w}」→ ${a.v}`)
 }
 if (process.argv.includes('--samples')) for (const p of plan) for (const [a, b] of p.counter.samples.slice(0, 3)) console.log(`  [${p.label}] ${a.slice(0, 60)}\n      → ${b.slice(0, 60)}`)
