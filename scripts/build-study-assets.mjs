@@ -668,8 +668,10 @@ export function collectRead(id, pack, { setKeys = new Set(), dufa = '' } = {}) {
       for (const it of pack.sets[p.set].items) if (!it.at.book) add(it.at.ch, it.at.seg)
     }
     if (!plan.size) continue
+    // 手排的路径(items)保留作者给的次序(帛书的次序:德经在前);规则路径(故事 / 层 / 说话人 / 组)按章号
+    const ordered = !!p.items?.length
     const perBook = new Map()
-    for (const [dch, v] of [...plan].sort((a, b) => a[0] - b[0])) {
+    for (const [dch, v] of ordered ? [...plan] : [...plan].sort((a, b) => a[0] - b[0])) {
       const dc = chs[dch - 1]
       const b = `${dc.corpus}/${dc.slug}`
       let val = 1
@@ -687,7 +689,11 @@ export function collectRead(id, pack, { setKeys = new Set(), dufa = '' } = {}) {
     }
     for (const [b, list] of perBook) {
       const B = books[b]
-      ;(B.pt ||= []).push(strip({ k: p.key, t: W(p.title), n: p.note ? W(p.note) : undefined, c: [...new Set(list)].sort((a, x) => a - x) }))
+      const c = [...new Set(list)]
+      if (!ordered) c.sort((a, x) => a - x)
+      // o:1 = 次序不是章号升序(页面上一处 / 下一处按此序走,路径名旁注「按此序」)
+      const o = c.some((x, j) => j > 0 && x < c[j - 1]) ? 1 : undefined
+      ;(B.pt ||= []).push(strip({ k: p.key, t: W(p.title), n: p.note ? W(p.note) : undefined, c, o }))
       stats.paths++
     }
   }

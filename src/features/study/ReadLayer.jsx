@@ -83,9 +83,11 @@ export function ListTable({ title, items, textOf, jump }) {
 
 /**
  * 筛读条(章题下):选一条路径,阅读页只排路径上的段(别的收成「略 N 段」可点开),不在路径上的章整章收起。
- * paths = [{k, t, n?, c}];value = 选中的键(空 = 通读);plan = pathPlan() 的结果(当前章怎么落)。
+ * paths = [{k, t, n?, c, o?}];value = 选中的键(空 = 通读);plan = pathPlan() 的结果(当前章怎么落)。
+ * o = 路径次序不是章号升序(帛书的次序、先上再下后中…):上一处 / 下一处按路径次序走,路径名旁注「按此序」;
+ * ordered = 这一页能不能按路径次序走(单页长经只收起不在路径上的章、不换次序,传 false 不出「按此序」)。
  */
-export function PathBar({ paths, value, onChange, plan, chapterHref, unit = '章', label = (no) => `第 ${no} ${unit}`, extra = null }) {
+export function PathBar({ paths, value, onChange, plan, chapterHref, unit = '章', label = (no) => `第 ${no} ${unit}`, extra = null, ordered = true }) {
   const [open, setOpen] = useState(false)
   const cur = paths.find((p) => p.k === value) || null
   return (
@@ -95,9 +97,12 @@ export function PathBar({ paths, value, onChange, plan, chapterHref, unit = '章
         <button type="button" className="read-path__pick" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {cur ? cur.t : '通读'}<span aria-hidden="true"> ▾</span>
         </button>
+        {cur?.o && ordered && <span className="read-path__order" title={`上一处 / 下一处照「${cur.t}」的次序走，不照章号`}>按此序</span>}
         {cur && plan && (
           <span className="read-path__where">
             {plan.none ? `这一${unit}不在路径上` : plan.whole ? `整${unit}在路径上` : `本${unit}路径上 ${plan.segs.size} 段`}
+            {cur.o && ordered && plan.pos != null && <span>第 {plan.pos} / {cur.c.length} 处</span>}
+            {cur.o && ordered && plan.pos > 1 && <Link to={chapterHref(cur.c[0])} className="read-path__go">回到起点</Link>}
             {plan.prev != null && <Link to={chapterHref(plan.prev)} className="read-path__go">‹ 上一处</Link>}
             {plan.next != null && <Link to={chapterHref(plan.next)} className="read-path__go">下一处 ›</Link>}
           </span>
@@ -111,7 +116,7 @@ export function PathBar({ paths, value, onChange, plan, chapterHref, unit = '章
               <button type="button" role="option" aria-selected={p.k === (value || '')} className="read-path__opt"
                 onClick={() => { onChange(p.k); setOpen(false) }}>
                 <span className="read-path__opt-t">{p.t}</span>
-                {p.c && <small>{p.c.length} {unit}</small>}
+                {p.c && <small>{p.c.length} {unit}{p.o && ordered ? ' · 按此序' : ''}</small>}
                 {p.n && <span className="read-path__opt-n">{p.n}</span>}
               </button>
             </li>

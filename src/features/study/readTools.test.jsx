@@ -25,6 +25,26 @@ describe('筛读', () => {
     expect(pathPlan(L('dao/daodejing', 2), 'nope', 2)).toBeNull()
   })
 
+  it('道德经「帛书的次序」:构建保留路径原序(德经在前),上一处 / 下一处按路径次序走,注「按此序」', () => {
+    const paths = chunk('dao/daodejing', 1).pt
+    const bs = paths.find((p) => p.k === 'boshu')
+    expect(bs.o).toBe(1)
+    expect(bs.c.slice(0, 2)).toEqual([38, 39])
+    expect(bs.c.slice(43, 46)).toEqual([81, 1, 2])
+    // 升序的路径不带 o
+    expect(paths.find((p) => p.k === 'first5').o).toBeUndefined()
+    expect(pathPlan(L('dao/daodejing', 38), 'boshu', 38)).toMatchObject({ prev: null, next: 39, pos: 1 })
+    expect(pathPlan(L('dao/daodejing', 81), 'boshu', 81)).toMatchObject({ prev: 80, next: 1, pos: 44 })
+    expect(pathPlan(L('dao/daodejing', 1), 'boshu', 1)).toMatchObject({ prev: 81, next: 2, pos: 45 })
+    expect(pathPlan(L('dao/daodejing', 37), 'boshu', 37)).toMatchObject({ prev: 36, next: null, pos: 81 })
+    const html = wrap(<PathBar paths={paths} value="boshu" onChange={() => {}} plan={pathPlan(L('dao/daodejing', 81), 'boshu', 81)} chapterHref={(n) => `/dao/daodejing/${n}`} />)
+    expect(html).toContain('按此序')
+    expect(html).toContain('第 44 / 81 处')
+    expect(html).toContain('href="/dao/daodejing/1"')
+    // 单页长经不换次序,不出「按此序」
+    expect(wrap(<PathBar paths={paths} value="boshu" onChange={() => {}} plan={null} chapterHref={(n) => `#c${n}`} ordered={false} />)).not.toContain('按此序')
+  })
+
   it('论语「只看孔子独白」按段筛(机算好的 items);不在路径上的连着几段收成一行', () => {
     const p = pathPlan(L('ru/lunyu', 1), 'kongzi-only', 1)
     expect(p.segs.has(0)).toBe(true)

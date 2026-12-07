@@ -678,7 +678,7 @@ export default function ClassicReader({
         )}
         {Toolbar}
         {single && bookPaths?.length > 0 && (
-          <PathBar paths={bookPaths} value={activePath} onChange={choosePath} plan={null} chapterHref={(n) => `#${anchorId(n)}`} unit={sectionUnit} />
+          <PathBar paths={bookPaths} value={activePath} onChange={choosePath} plan={null} chapterHref={(n) => `#${anchorId(n)}`} unit={sectionUnit} ordered={false} />
         )}
         {prosodyOn && <ProsodyLegend scheme={prosodyScheme} tones={prosodyTones} status={prosodyState.status} />}
 

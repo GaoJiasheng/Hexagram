@@ -154,6 +154,7 @@ button.read-list__x:hover, button.read-list__x:focus-visible { color: var(--ink)
 }
 .read-path--on .read-path__pick { border-color: color-mix(in srgb, var(--cinnabar) 45%, transparent); color: var(--cinnabar); }
 .read-path__pick:hover, .read-path__pick:focus-visible { color: var(--cinnabar); }
+.read-path__order { font-size: .7rem; color: var(--cinnabar); border: 1px dashed color-mix(in srgb, var(--cinnabar) 40%, transparent); border-radius: 3px; padding: 0 5px; letter-spacing: .08em; }
 .read-path__where { display: inline-flex; flex-wrap: wrap; gap: .2rem .7rem; color: var(--ink-faint); }
 .read-path__go { color: var(--cinnabar); text-decoration: none; white-space: nowrap; }
 .read-path__go:hover { text-decoration: underline; }

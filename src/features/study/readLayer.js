@@ -156,18 +156,22 @@ export function stanzaDiff(stanzas) {
 
 /**
  * 筛读(规格 §2 H):路径 key 在第 no 章怎么落。L = useReadLayer().at(no)。
- * 返回 null(没这条路径 / 没数据)或 { path, whole 整章在路径上, segs: Set|null 路径上的段(whole 时 null), none 这一章不在路径上, next/prev 路径上的下一章 / 上一章 }
+ * 返回 null(没这条路径 / 没数据)或 { path, whole 整章在路径上, segs: Set|null 路径上的段(whole 时 null), none 这一章不在路径上, next/prev 路径次序上的下一章 / 上一章, pos 当前章是路径上第几处(不在为 null) }
  */
 export function pathPlan(L, key, no) {
   const path = key && L?.pt?.find((p) => p.k === key)
   if (!path) return null
   const v = L.C?.pa?.[key]
   const c = path.c || []
-  const next = c.find((x) => x > no) ?? null
-  const prev = [...c].reverse().find((x) => x < no) ?? null
-  if (v === 1) return { path, whole: true, segs: null, none: false, next, prev }
-  if (Array.isArray(v) && v.length) return { path, whole: false, segs: new Set(v), none: false, next, prev }
-  return { path, whole: false, segs: null, none: true, next, prev }
+  // c 是路径的次序(构建期:手排的路径保留作者的次序,如帛书德经在前);当前章在路径上就按它在 c 里的位置走,
+  // 不在路径上的章(无从定位)退回按章号找最近的前后一处
+  const at = c.indexOf(Number(no))
+  const next = at >= 0 ? c[at + 1] ?? null : c.find((x) => x > no) ?? null
+  const prev = at >= 0 ? (at > 0 ? c[at - 1] : null) : [...c].reverse().find((x) => x < no) ?? null
+  const pos = at >= 0 ? at + 1 : null   // 当前章是路径上的第几处(1 起)
+  if (v === 1) return { path, whole: true, segs: null, none: false, next, prev, pos }
+  if (Array.isArray(v) && v.length) return { path, whole: false, segs: new Set(v), none: false, next, prev, pos }
+  return { path, whole: false, segs: null, none: true, next, prev, pos }
 }
 
 /**
