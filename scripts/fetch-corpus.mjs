@@ -59,7 +59,11 @@ const preResolve = (s) => s
   .replace(/__[A-Z]+__/g, '')                                                 // __TOC__/__NOTOC__ 魔术字(行内)
   .replace(/\{\{ProperNoun\|([^|}]*)(?:\|[^}]*)?\}\}/gi, '$1')                 // {{ProperNoun|左丘明}} → 左丘明
   // 课本古文补编(2026-10-01)各页常见的另外几种「参数即正文」模板,不解包就整段丢字(卖油翁「康肃」、六国论「秦」、湖心亭「沆」):
-  .replace(/\[\[[A-Za-z]+:[^\]|]*\|([^\]]*)\]\]/g, '$1')                            // [[w:陳堯咨|堯咨]] 一类命名空间管道链接先取显示文本(它夹在模板参数里,晚了就随模板一起被删)
+  // [[w:陳堯咨|堯咨]] 一类命名空间管道链接先取显示文本(它夹在模板参数里,晚了就随模板一起被删)。
+  // ⚠️ 须排除 File / Image / Category 三个名字空间(2026-12-07 补):它们管道后不是正文——分类链接是排序键
+  // ([[Category:唐詩三百首|李]])、文件链接是版式参数与图注([[File:…ogg|thumb|汉语普通话朗读]])——下面另有整条剔除的规则。
+  // 这条 9-30 加上时没排除,唐诗重抓即漏出 23 个「李」「王维」「thumb|…」假段、其后段号整片错位。
+  .replace(/\[\[(?!\s*(?:File|Image|Category)\s*:)[A-Za-z]+:[^\]|]*\|([^\]]*)\]\]/gi, '$1')
   .replace(/\{\{\s*[專专]\s*\|([^|{}]*)\}\}/g, '$1')                                   // {{專|康肅}} 专名号
   .replace(/\{\{\s*[參参]\s*\|([^|{}]*)(?:\|[^{}]*)?\}\}/g, '$1')                      // {{參|慆|一作「淫」}} 校勘:首参是底本字,其余是校记
   .replace(/\{\{\s*YL\s*\|([^|{}]*)(?:\|[^{}]*)?\}\}/g, '$1')                         // {{YL|崇禎五年|1633年}} 年号链接(两参形式;单参的 wikisource.mjs 已解)
@@ -805,24 +809,36 @@ async function main() {
     // splitLongParas(N):底本把一整篇排成一段(报任安书 2800 余字一段),译文/白话/收藏都按段索引,一段太长就没法读。
     // 按句末标点(。！？及其后紧随的」』)切成句子,再贪心攒成 ≤N 字的段;单句超 N 不硬拆。**只分段不动字**,
     // 与断句层同理:段界是本站的编辑层,底本文字一个不改。他书不设此项则零影响。
+    // splitPins({篇号: [段首字…]}):钉死个别篇的段界,该长段只在这些段首前切、不走贪心。
+    // 来由(2026-12-07):贪心按 UTF-16 码元计长,10-01 的 t2s 改动把 𫏋→蹻、𬴂→騑(扩展区两码元 → BMP 一码元),
+    // 游侠列传序、滕王阁序的首段因此短了一个「字」,重抓时多攒进一句、其后段界整片挪位(字不变)。
+    // 段界是译文 / 注疏 / 白话 / 收藏的坐标,只能钉住、不能跟着挪。段首字须在该段内恰出现一次且落在句首,否则报错。
     if (book.splitLongParas) {
       const N = book.splitLongParas
       let nSplit = 0
       for (const c of chapters) {
         const out = []
+        const pins = book.splitPins?.[c.no] || []
         for (const p of c.paragraphs) {
           if (p.original.length <= N) { out.push(p); continue }
           const sents = p.original.match(/[^。！？]*[。！？]+[」』]*|[^。！？]+$/g) || [p.original]
           const chunks = []
           let cur = ''
+          const myPins = pins.filter((h) => p.original.includes(h))
+          for (const h of myPins) {
+            if (p.original.indexOf(h) !== p.original.lastIndexOf(h)) errors.push(`${book.title}·${c.title}: splitPins「${h}」在段内不止一处`)
+            if (!sents.some((s) => s.startsWith(h))) errors.push(`${book.title}·${c.title}: splitPins「${h}」不在句首`)
+          }
           for (const sen of sents) {
-            if (cur && cur.length + sen.length > N) { chunks.push(cur); cur = '' }
+            const brk = myPins.length ? myPins.some((h) => sen.startsWith(h)) : cur.length + sen.length > N
+            if (cur && brk) { chunks.push(cur); cur = '' }
             cur += sen
           }
           if (cur) chunks.push(cur)
           if (chunks.length > 1) nSplit++
           for (const t of chunks) out.push({ ...p, original: t })
         }
+        for (const h of pins) if (!out.some((p) => p.original.startsWith(h))) errors.push(`${book.title}·${c.title}: splitPins「${h}」未落成段首`)
         c.paragraphs = out
       }
       if (nSplit) console.log(`  长段分段(>${N} 字):${nSplit} 段被拆`)

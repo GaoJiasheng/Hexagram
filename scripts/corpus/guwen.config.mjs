@@ -52,6 +52,9 @@ export const BOOKS = [
     dropSpaceLines: true,      // 篇末吴氏总评(半角空格起头的预格式化行)整行剔
     stripInnerSpaces: true,    // {{*|注}} 剔除后残留在字间的半角空格
     splitLongParas: 360,       // 一篇排成一段的(报任安书 2800 字)按句末标点分段,只分不改字
+    // 钉死两篇的段界(2026-12-07):10-01 t2s 把 𫏋/𬴂 改回 BMP 的 蹻/騑 后,贪心计长短了一码元,重抓会把段界往后挪一句;
+    // 照 9-30 初抓(= 现库)的段首钉住。见 fetch-corpus splitPins 注。
+    splitPins: { 84: ['跖蹻暴戾', '以余所闻'], 113: ['渔舟唱晚', '有怀投笔'] },
     chapterMeta: 'src/data/guwen/guwenguanzhi-meta.json',   // 出处/作者并进各章 source 字段
     exactChapters: 222,
     textbookOverride: 'scripts/sources/guwen/textbook.json',   // 课本收录的篇:原文照统编版课本(owner 10-05)
