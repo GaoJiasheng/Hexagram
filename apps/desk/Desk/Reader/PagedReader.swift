@@ -540,10 +540,15 @@ struct PagedReader: UIViewControllerRepresentable {
             return vc as? TextPageController ?? (vc as? CurlPageController)?.inner as? TextPageController
         }
 
-        /// 别的拖动(滑动翻页的那个滚动视图)正在动的,让它作罢:上滑、捏合起来了,页面不再横着跟手。
+        /// 翻页的拖动正在动的,让它作罢:上滑、捏合起来了,页面不再横着跟手。滑动翻页是那个滚动视图的拖动;
+        /// 仿真翻页是折页控件自己的拖动(两指先后落下时,先落的那一指可能已经起了折页,作罢后折起的角弹回)。
         private func cancelPaging() {
-            guard let pv = pvc?.view else { return }
-            for case let s as UIScrollView in pv.subviews { s.panGestureRecognizer.isEnabled = false; s.panGestureRecognizer.isEnabled = true }
+            if let pv = pvc?.view {
+                for case let s as UIScrollView in pv.subviews { s.panGestureRecognizer.isEnabled = false; s.panGestureRecognizer.isEnabled = true }
+            }
+            for r in fold?.view.gestureRecognizers ?? [] where r !== liftPan && r is UIPanGestureRecognizer && (r.state == .began || r.state == .changed) {
+                r.isEnabled = false; r.isEnabled = true
+            }
         }
 
         func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
@@ -562,9 +567,7 @@ struct PagedReader: UIViewControllerRepresentable {
                                                startY: start, height: w.bounds.height)
             }
             if g === pinch {
-                // 仿真翻页折到一半时不接
-                let folding = fold?.view.gestureRecognizers?.contains { $0 !== liftPan && $0 is UIPanGestureRecognizer && ($0.state == .began || $0.state == .changed) } ?? false
-                return DeskGesture.pinchSize.isOn && m.isLaidOut && !folding && currentText?.hasSelection != true
+                return DeskGesture.pinchSize.isOn && m.isLaidOut && currentText?.hasSelection != true
             }
             return true
         }

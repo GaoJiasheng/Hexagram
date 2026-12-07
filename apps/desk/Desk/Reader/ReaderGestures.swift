@@ -99,7 +99,7 @@ enum GestureRules {
     // MARK: 双指调字号
 
     /// 捏合每过这个倍数算一档。
-    static let pinchStep: CGFloat = 1.18
+    static let pinchStep: CGFloat = 1.15
 
     /// 捏合到 scale 时,字号落在哪一档(从 base 起算,夹在四档之内)。
     static func pinchLevel(base: Int, scale: CGFloat, levels: Int = TextSize.allCases.count) -> Int {

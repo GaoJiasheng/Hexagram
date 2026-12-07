@@ -88,7 +88,8 @@ struct ReaderScreen: View {
             // 上滑合书时页面底下露出的一行(底下是书桌:阅读页的弹出底色是透明的)
             if lift < 0 { liftHint(p) }
             page
-                .clipShape(RoundedRectangle(cornerRadius: lift < 0 ? 28 * min(1, p * 2) : 0, style: .continuous))
+                // 平时不裁(放大到盖住安全区:纸与插画是铺进安全区的,照框裁会在屏底露出一条书桌);上滑时才裁成圆角卡
+                .clipShape(RoundedRectangle(cornerRadius: lift < 0 ? 28 * min(1, p * 2) : 0, style: .continuous).inset(by: lift < 0 ? 0 : -400))
                 .shadow(color: .black.opacity(lift < 0 ? 0.25 * Double(min(1, p * 2)) : 0), radius: 24, y: 8)
                 .scaleEffect(1 - 0.06 * p, anchor: .bottom)
                 .offset(y: lift)

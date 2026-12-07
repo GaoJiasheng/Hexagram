@@ -35,8 +35,10 @@ final class GestureTests: XCTestCase {
 
     /// 从书桌点开道德经(真弹出方式:书桌上 fullScreenCover)。
     private func openBook(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
-        let card = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH '道德经'")).firstMatch
-        XCTAssertTrue(card.waitForExistence(timeout: 30), "书桌上没有道德经", file: file, line: line)
+        let q = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH '道德经'"))
+        XCTAssertTrue(q.firstMatch.waitForExistence(timeout: 30), "书桌上没有道德经", file: file, line: line)
+        // iPad 书桌上道德经有几处(接着读、书架):点第一处点得着的
+        let card = q.allElementsBoundByIndex.first { $0.isHittable } ?? q.firstMatch
         card.tap()
         XCTAssertTrue(element(app, "目录").waitForExistence(timeout: 20), "阅读页没打开", file: file, line: line)
         sleep(2)
@@ -95,9 +97,9 @@ final class GestureTests: XCTestCase {
         app2.terminate()
         let app3 = launch(["DESK_DEMO": "seed", "DESK_TIP": "1"], defaults: ["desk.tip.readerGestures": "NO"])
         // 首次提示:打开后 1.2 秒浮出
-        let card = app3.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH '道德经'")).firstMatch
-        XCTAssertTrue(card.waitForExistence(timeout: 30))
-        card.tap()
+        let q3 = app3.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH '道德经'"))
+        XCTAssertTrue(q3.firstMatch.waitForExistence(timeout: 30))
+        (q3.allElementsBoundByIndex.first { $0.isHittable } ?? q3.firstMatch).tap()
         XCTAssertTrue(app3.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH '提示：'")).firstMatch.waitForExistence(timeout: 8), "首次提示没出")
         shot("06-first-tip")
     }
@@ -128,26 +130,37 @@ final class GestureTests: XCTestCase {
     func testPinchTextSize() {
         let app = launch(["DESK_DEMO": "seed"])
         openBook(app)
-        app.pinch(withScale: 1.6, velocity: 1)
+        // 在正文上捏(以整个 App 为元素捏时,iPad 上两指有一指会落在右上的悬浮按钮上,那一指不算进正文的捏合)
+        func text() -> XCUIElement { app.staticTexts.matching(NSPredicate(format: "label CONTAINS '居善地'")).firstMatch }
+        XCTAssertTrue(text().waitForExistence(timeout: 5))
+        text().pinch(withScale: 1.6, velocity: 1)
         sleep(2)
         shot("13-after-pinch-bigger")
-        app.buttons["阅读设置"].tap()
-        XCTAssertTrue(app.buttons["标准"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["标准"].isSelected, "捏合后字号没变")
-        XCTAssertTrue(app.buttons["大"].isSelected || app.buttons["特大"].isSelected, "捏合后字号没变大")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap()
-        sleep(1)
-        app.pinch(withScale: 0.6, velocity: -1)
+        let sizes = ["小", "标准", "大", "特大"]
+        func current() -> Int? {
+            app.buttons["阅读设置"].tap()
+            _ = app.buttons["标准"].waitForExistence(timeout: 5)
+            let i = sizes.firstIndex { app.buttons[$0].isSelected }
+            // 收起设置浮层:点浮层外(页面左上角那一片空白,章题之上)
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.97)).tap()
+            sleep(1)
+            if app.buttons["标准"].exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.5)).tap(); sleep(1) }
+            shot("15-pinch-check")
+            return i
+        }
+        let big = current()
+        XCTAssertNotNil(big)
+        XCTAssertGreaterThan(big ?? 0, 1, "捏合后字号没变大")
+        text().pinch(withScale: 0.5, velocity: -1)
         sleep(2)
-        app.buttons["阅读设置"].tap()
-        XCTAssertTrue(app.buttons["标准"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["标准"].isSelected || app.buttons["小"].isSelected, "捏拢后字号没变小")
+        let small = current()
+        XCTAssertLessThan(small ?? 9, big ?? 0, "捏拢后字号没变小")
     }
 
     /// 温习卡:点卡翻开,右滑 = 记得,进到第二张。
     func testReviewSwipe() {
         let app = launch(["DESK_WENGU_SEED": "1", "DESK_OPEN": "review"])
-        let start = app.buttons["开始温习"]
+        let start = app.buttons["开始温习"].firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 30), "温习页没出来")
         start.tap()
         let first = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '1 / '")).firstMatch
@@ -185,5 +198,23 @@ final class GestureTests: XCTestCase {
         drag(app, from: CGVector(dx: 0.5, dy: 0.3), to: CGVector(dx: 0.5, dy: 0.7), velocity: .slow)
         sleep(2)
         XCTAssertFalse(app.buttons["关闭"].exists, "下拉没收起书首页")
+    }
+
+    /// iPad 横屏:目录侧栏往右一推收起。
+    func testTocPanelSwipeRightOnPad() throws {
+        try XCTSkipUnless(pad, "目录侧栏只在 iPad 横屏出")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        let app = launch(["DESK_DEMO": "seed"])
+        openBook(app)
+        app.buttons["目录"].tap()
+        let close = app.buttons["收起目录"]
+        XCTAssertTrue(close.waitForExistence(timeout: 5), "横屏没出目录侧栏")
+        sleep(1)
+        shot("14-toc-panel")
+        // 从侧栏中部往右推出屏外
+        drag(app, from: CGVector(dx: 0.78, dy: 0.5), to: CGVector(dx: 1.0, dy: 0.5), velocity: .fast)
+        sleep(1)
+        XCTAssertFalse(close.exists, "右推没收起目录侧栏")
     }
 }
