@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clauses, splitLine, maskSpeaker, listQuestion, makeBank, makeRound, makeRng, reciteOrder, isKnown, maskClause, cn, dunAsComma, swipeDir, hydrateWho, MASK } from './drill.js'
+import { clauses, splitLine, maskSpeaker, listQuestion, makeBank, makeRound, makeRng, reciteOrder, isKnown, maskClause, cn, dunAsComma, swipeDir, hydrateWho, chengyuGivesAway, MASK } from './drill.js'
 import { collectDrill, loadStudy, recitePages, sentenceChunks, splitWho, MAX_BYTES } from '../../../scripts/build-study-assets.mjs'
 
 // 背诵与自测(规格 §2 G):规则同书桌 Quiz.swift / ReciteScreen.swift;题源由 collectDrill 构建期切好。
@@ -82,12 +82,33 @@ describe('题源与出题(构建期 + 页面)', () => {
     const zz = D('zhuangzi')
     const cy = makeBank(zz.q.find((x) => x.k === 'chengyu-source'), zz, makeRng(1))
     expect(cy.items.some((x) => x.prompt === '「游刃有余」')).toBe(true)
+    // 成语就是则名(庖丁解牛、呆若木鸡 / 木鸡)的不出题:题面里不得含答案,答案里也不得含题面
+    for (const it of cy.items) {
+      const c = it.prompt.slice(1, -1), a = it.choices[it.answer].text
+      expect(c.includes(a) || a.includes(c)).toBe(false)
+    }
+    expect(cy.items.some((x) => x.prompt === '「庖丁解牛」' || x.prompt === '「呆若木鸡」')).toBe(false)
+    expect(zz.q.find((x) => x.k === 'chengyu-source').it.some((x) => chengyuGivesAway(x.c, x.nm))).toBe(false)
     const yj = D('yijing')
     const gua = makeBank(yj.q.find((x) => x.k === 'gua-name'), yj, makeRng(2))
     expect(gua.items.length).toBe(64)
     const qian = gua.items.find((x) => x.id === '1')
     expect(qian.extra).toBe('上卦乾 · 下卦乾')
     expect(qian.choices[qian.answer].b).toBe('111111')
+  })
+  it('成语出处:成语与则名相同或互为子串的不出题(构建期剔,出题时再兜一次)', () => {
+    expect(chengyuGivesAway('庖丁解牛', '庖丁解牛')).toBe(true)
+    expect(chengyuGivesAway('呆若木鸡', '木鸡')).toBe(true)
+    expect(chengyuGivesAway('木鸡', '呆若木鸡')).toBe(true)
+    expect(chengyuGivesAway('游刃有余', '庖丁解牛')).toBe(false)
+    expect(chengyuGivesAway('', '庖丁解牛')).toBe(false)
+    const nm = ['庖丁解牛', '木鸡', '濠梁之辩', '朝三暮四', '井底之蛙']
+    const q = { k: 'chengyu-source', nm, it: [
+      { id: 'a', c: '庖丁解牛', nm: '庖丁解牛', f: 'x' },
+      { id: 'b', c: '呆若木鸡', nm: '木鸡', f: 'x' },
+      { id: 'c', c: '游刃有余', nm: '庖丁解牛', f: 'x' },
+    ] }
+    expect(makeBank(q, {}, makeRng(1)).items.map((x) => x.id)).toEqual(['c'])
   })
   it('一轮的次序:还不会的先出,再出没做过的,会了的最后;背诵同理', () => {
     const items = ['a', 'b', 'c', 'd'].map((id) => ({ id }))

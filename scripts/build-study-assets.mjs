@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url'
 import { resolveAt, deskChapters, chapterPath, bookTitle } from './build-base-assets.mjs'
 import { loadBook, textsOf } from './lib/xiangzhu.mjs'
 import { dufaPath, RELATED_AT } from '../src/features/study/studySites.js'
-import { whoItem, makeRng } from '../src/features/study/drill.js'
+import { whoItem, makeRng, chengyuGivesAway } from '../src/features/study/drill.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export const OUT = path.join(ROOT, 'public/content/study')
@@ -916,6 +916,7 @@ export function collectDrill(id, pack, { title = '', dufa = '' } = {}) {
       for (const [key, c] of cards) for (const cy of c.chengyu) {
         const a = cy.at || homes[key]
         if (!a || seen.has(cy.text)) continue
+        if (chengyuGivesAway(cy.text, c.name)) continue // 成语就是则名(或互为子串):题面即答案,不出
         seen.add(cy.text)
         const extra = cy.note ? W(cy.note) : cy.later ? `「${cy.text}」是后人概括，原文里没有这几个字` : undefined
         it.push(strip({ id: `${key}.${cy.text}`, c: cy.text, f: cy.from, e: extra, nm: W(c.name), t: head(a.ch), h: link(a.ch, a.seg) }))

@@ -223,6 +223,7 @@ export function makeBank(q, D, rng) {
     case 'chengyu-source': {
       const items = []
       for (const it of q.it || []) {
+        if (chengyuGivesAway(it.c, it.nm)) continue
         const ch = makeChoices({ text: it.nm }, shuffle(q.nm || [], rng).map((text) => ({ text })), rng)
         if (!ch) continue
         items.push({ id: it.id, kind: q.k, head: it.t, prompt: `「${it.c}」`, question: '出自哪一则？', ...ch, source: it.f, extra: it.e, h: it.h })
@@ -250,6 +251,15 @@ export function makeBank(q, D, rng) {
     default:
       return { items: [], why: `不认识的题型「${q.k}」` }
   }
+}
+
+/**
+ * 「成语出自哪一则」:成语与则名相同或互为子串(庖丁解牛 / 庖丁解牛、呆若木鸡 / 木鸡)时题面就是答案,这条不出题。
+ * 构建期(scripts/build-study-assets.mjs)按同一条规则先剔,这里再兜一次;书桌 Quiz.swift 的 chengyu() 照此口径。
+ */
+export function chengyuGivesAway(text, name) {
+  if (!text || !name) return false
+  return text.includes(name) || name.includes(text)
 }
 
 /** 「这是谁说的」一条题源 → 题;遮不干净或凑不满四个选项返回 null。 */
