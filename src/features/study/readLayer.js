@@ -40,12 +40,17 @@ export function useReadLayer(corpus, slug, nos, enabled) {
   }, [enabled, b, key]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!enabled || !b || !index?.r?.[b]) return null
   const list = index.r[b]
+  const pts = () => { for (const [, f] of list) { const d = got.get(f); if (d?.pt) return d.pt } return null }
   return {
+    // 这一章的读法层;分片到了而这一章没有标注的,有筛读路径的书给一个空的 C(页面据 pt 判断这一章在不在路径上),否则 null
     at(no) {
       const d = got.get(fileForChapter(list, no))
       const C = d?.ch?.[String(no)]
-      return C ? { C, sp: d.sp || {}, p: d.p } : null
+      if (C) return { C, sp: d.sp || {}, p: d.p, pt: d.pt || null }
+      return d?.pt ? { C: {}, sp: d.sp || {}, p: d.p, pt: d.pt } : null
     },
+    /** 书级的筛读路径 [{k, t, n?, c:[章…]}](哪一片到手就取哪一片的;都一样) */
+    get paths() { return pts() },
   }
 }
 
@@ -63,7 +68,7 @@ export function nthIndex(s, k, n = 1) {
  * 返回 { heads:[{type:'sec', x, cont?} | {type:'step', n, t, g}], label, gist, rule, marks:[…], inserts:[{at, key, type, …}] }
  */
 export function planPara(L, i, text, first, opt) {
-  const out = { heads: [], label: null, gist: null, rule: false, marks: [], inserts: [] }
+  const out = { heads: [], label: null, gist: null, rule: false, ruleFrom: false, marks: [], inserts: [] }
   if (!L) return out
   const { C, sp } = L
   const t = String(text || '')
@@ -77,13 +82,19 @@ export function planPara(L, i, text, first, opt) {
       } else if (first && x.hd && x.f <= i && i <= x.t && !starts) {
         out.heads.unshift({ type: 'sec', x, cont: true })
       }
-      if (x.r && x.f <= i && i <= x.t) out.rule = true
+      // 左侧细线:从段中间起的节(k 在段中)只从 k 处画起(ruleFrom,页面量出 k 处节头的位置),整段在节里的才整段画
+      if (x.r && x.f <= i && i <= x.t) {
+        const mid = starts && x.hd && x.k && t.indexOf(x.k) > 0
+        if (mid) out.ruleFrom = true
+        else out.rule = true
+      }
     }
+    if (out.rule) out.ruleFrom = false
     if (C.lr?.includes(i)) out.rule = true
-    ;(C.st || []).forEach(([seg, title, g, k], j) => {
+    ;(C.st || []).forEach(([seg, title, g, k, lists], j) => {
       if (seg !== i) return
       const at = k ? t.indexOf(k) : 0
-      const step = { type: 'step', n: j + 1, t: title, g: g || '' }
+      const step = { type: 'step', n: j + 1, t: title, g: g || '', ...(lists?.length ? { lists } : {}) }
       if (at > 0) out.inserts.push({ at, key: `step-${j}`, ...step })
       else out.heads.push(step)
     })
@@ -141,4 +152,37 @@ export function stanzaDiff(stanzas) {
     const solo = !best || score < 0.5
     return { lines: r.map((l, li) => l.map((c, ci) => ({ c, d: !solo && !isPunct(c) && !best[li][ci] }))), solo }
   })
+}
+
+/**
+ * 筛读(规格 §2 H):路径 key 在第 no 章怎么落。L = useReadLayer().at(no)。
+ * 返回 null(没这条路径 / 没数据)或 { path, whole 整章在路径上, segs: Set|null 路径上的段(whole 时 null), none 这一章不在路径上, next/prev 路径上的下一章 / 上一章 }
+ */
+export function pathPlan(L, key, no) {
+  const path = key && L?.pt?.find((p) => p.k === key)
+  if (!path) return null
+  const v = L.C?.pa?.[key]
+  const c = path.c || []
+  const next = c.find((x) => x > no) ?? null
+  const prev = [...c].reverse().find((x) => x < no) ?? null
+  if (v === 1) return { path, whole: true, segs: null, none: false, next, prev }
+  if (Array.isArray(v) && v.length) return { path, whole: false, segs: new Set(v), none: false, next, prev }
+  return { path, whole: false, segs: null, none: true, next, prev }
+}
+
+/**
+ * 一屏的段按筛读分组:路径上的段照出,连着的路径外的段收成一行「略 N 段」。
+ * list = [[段, 下标]…](本屏);show = 段在路径上吗(i → bool);open = 已点开的略行(起始下标的 Set)。
+ * 返回 [{type:'para', p, i} | {type:'skip', from, n}]。
+ */
+export function groupForPath(list, show, open = new Set()) {
+  const out = []
+  let run = null
+  for (const [p, i] of list) {
+    if (show(i)) { run = null; out.push({ type: 'para', p, i }); continue }
+    if (!run) { run = { type: 'skip', from: i, n: 0, items: [] }; out.push(run) }
+    run.n++
+    run.items.push([p, i])
+  }
+  return out.flatMap((g) => (g.type === 'skip' && open.has(g.from) ? g.items.map(([p, i]) => ({ type: 'para', p, i, opened: true })) : [g]))
 }

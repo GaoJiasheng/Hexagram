@@ -3,7 +3,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import ClassicText from '../yijing/components/ClassicText.jsx'
 import QuoteCard from './QuoteCard.jsx'
 import { useSettings } from '../yijing/SettingsContext.jsx'
-import { FONT_SCALE_STEPS, getCorpusMarks, toggleCorpusMark, getCorpusNotes, saveCorpusNote, saveReadPos, getReadPos} from '../yijing/storage.js'
+import { FONT_SCALE_STEPS, getCorpusMarks, toggleCorpusMark, getCorpusNotes, saveCorpusNote, saveReadPos, getReadPos, getReadPath, setReadPath } from '../yijing/storage.js'
 import CommentSection from '../comments/CommentSection.jsx'
 import { StarIcon, PenIcon, LinkIcon, CheckIcon, CardIcon } from './ActIcons.jsx'
 import ChapterColophon from './ChapterColophon.jsx'
@@ -14,8 +14,8 @@ import { loadProsodyBooks, analyzeParagraphs, getRhymeBook } from './prosody.js'
 import { useXiangzhu } from './xiangzhu.js'
 import { BaseSpot, useBasePrefetch } from '../base/BaseSpot.jsx'
 import ChapterNeeds from '../base/ChapterNeeds.jsx'
-import { useReadLayer, planPara } from '../study/readLayer.js'
-import { SectionHead, StepHead, LabelLine, GistLine, ThesisLine, StanzaCompare } from '../study/ReadLayer.jsx'
+import { useReadLayer, planPara, pathPlan, groupForPath } from '../study/readLayer.js'
+import { SectionHead, StepHead, LabelLine, GistLine, ThesisLine, StanzaCompare, PathBar, SkipRow, LinesSwitch } from '../study/ReadLayer.jsx'
 
 // 本章注疏一览(Tier 1):遍历该章各段 anchors,折叠列出,替逐词悬停。
 function ChapterNotes({ chapter, getAnchors }) {
@@ -118,19 +118,87 @@ export default function ClassicReader({
   // 组包(概念卡 / 典故):注释气泡里的「概念 ›」「典故 ›」——坐标沿用详注的 {corpus, slug}
   useBasePrefetch(xiangzhu?.corpus, xiangzhu?.slug)
   // 读法层(docs/desk-reading-spec.md §7.2):本书有读法包、设置开着才取当前章所在那一片;坐标同详注的 {corpus, slug}
-  const rlOpt = { says: settings.readSpeakers !== false, sections: settings.readSections !== false, gist: settings.readGist === true }
-  const rl = useReadLayer(xiangzhu?.corpus, xiangzhu?.slug, single ? chapters.map((c) => c.no) : [chapter], rlOpt.says || rlOpt.sections || rlOpt.gist)
+  const rlOpt = { says: settings.readSpeakers !== false, sections: settings.readSections !== false, gist: settings.readGist === true,
+    paths: settings.readPaths !== false, lines: settings.readLines === true }
+  const rl = useReadLayer(xiangzhu?.corpus, xiangzhu?.slug, single ? chapters.map((c) => c.no) : [chapter],
+    rlOpt.says || rlOpt.sections || rlOpt.gist || rlOpt.paths || rlOpt.lines)
   const showNeeds = !!xiangzhu && settings.readNeeds !== false
-  // 章题下:论点一行(论证骨架)+ 前置条(组包)
+  // 筛读(读法包 paths):选的路径按书记在本机;路径不在这本书的包里(包改过)就当通读
+  const bookKey = xiangzhu ? `${xiangzhu.corpus}/${xiangzhu.slug}` : ''
+  const [pathKey, setPathKey] = useState(() => (bookKey ? getReadPath(bookKey) : ''))
+  const [skipOpen, setSkipOpen] = useState(() => new Set())
+  useEffect(() => { setPathKey(bookKey ? getReadPath(bookKey) : '') }, [bookKey])
+  useEffect(() => { setSkipOpen(new Set()) }, [chapter, part, pathKey])
+  const bookPaths = rlOpt.paths ? rl?.paths || null : null
+  const activePath = bookPaths?.some((p) => p.k === pathKey) ? pathKey : ''
+  const choosePath = (k) => { if (bookKey) setReadPath(bookKey, k); setPathKey(k) }
+  // 带锚 / ?seg= 进来的那一段(搜索结果、互指、收藏):不在路径上也照出,免得落地落空
+  const forcedSegs = (() => {
+    const set = new Set()
+    const m1 = /^#p(\d+)$/.exec(hash || '')
+    if (m1 && !single) set.add(`${chapter}:${Number(m1[1]) - 1}`)
+    const m2 = /^#seg-(\d+)-(\d+)$/.exec(hash || '')
+    if (m2) set.add(`${m2[1]}:${m2[2]}`)
+    const sg = new URLSearchParams(search || '').get('seg')
+    if (sg != null && /^\d+$/.test(sg) && !single) set.add(`${chapter}:${sg}`)
+    return set
+  })()
+  const linesOn = (no) => rlOpt.lines && !!rl?.at(no)?.C.pl
+  // 分行读的开关:适合分行的章才出(章题下与筛读同一行;关着时设置浮层里也能开)
+  const linesSwitch = (on) => <LinesSwitch on={on} onChange={(v) => setSettings({ readLines: v })} />
+  // 章题下:论点一行(论证骨架)+ 筛读 / 分行 + 前置条(组包)
   const chapterTop = (no) => {
-    const L = rlOpt.sections ? rl?.at(no) : null
+    const L = rl?.at(no) || null
+    const pl = rlOpt.paths && !!L?.C.pl
     return (
       <>
-        {L?.C.th && <ThesisLine text={L.C.th} href={L.p ? `${L.p}#dufa-skeleton` : ''} />}
+        {rlOpt.sections && L?.C.th && <ThesisLine text={L.C.th} href={L.p ? `${L.p}#dufa-skeleton` : ''} />}
+        {!single && bookPaths?.length > 0 && (
+          <PathBar paths={bookPaths} value={activePath} onChange={choosePath} plan={activePath ? pathPlan(L, activePath, no) : null}
+            chapterHref={chapterHref} unit={sectionUnit}
+            label={(n) => { const c = chapters.find((x) => x.no === n); return c ? chapterLabel(c) : `第 ${n} ${sectionUnit}` }}
+            extra={pl ? linesSwitch(rlOpt.lines) : null} />
+        )}
+        {(single || !bookPaths?.length) && pl && <div className="read-path read-path--lines"><div className="read-path__bar">{linesSwitch(rlOpt.lines)}</div></div>}
         {showNeeds && <ChapterNeeds corpus={xiangzhu.corpus} slug={xiangzhu.slug} ch={no} />}
       </>
     )
   }
+  // 一屏的段:有筛读路径时路径外的连着几段收成「略 N 段」(点开就地展开);不在路径上的章整屏收起
+  const renderParas = (no, list) => {
+    const plan = activePath ? pathPlan(rl?.at(no), activePath, no) : null
+    if (!plan || plan.whole) return list.map(([p, i], k) => Para(no, p, i, k === 0))
+    const show = (i) => !!plan.segs?.has(i) || forcedSegs.has(`${no}:${i}`)
+    const open = new Set([...skipOpen].filter((x) => x.startsWith(`${no}:`)).map((x) => Number(x.split(':')[1])))
+    return groupForPath(list, show, open).map((g, k) => (g.type === 'skip'
+      ? <SkipRow key={`sk${no}-${g.from}`} n={g.n} onOpen={() => setSkipOpen((st) => new Set([...st, `${no}:${g.from}`]))} />
+      : Para(no, g.p, g.i, k === 0)))
+  }
+  // 论证骨架「摊开」表里点一项:去那一段(同屏就地滚过去,别屏连屏带锚跳),落地闪那一句(?hl=,同搜索结果)
+  const jumpSeg = (no) => (seg, hl) => {
+    const id = single ? `seg-${no}-${seg}` : `p${seg + 1}`
+    const c = chapters.find((x) => x.no === no)
+    const ps = c ? partsOf(c) : null
+    const pi = ps ? ps.findIndex((x) => seg >= x.from && seg < x.to) : -1
+    const base = single ? pathname : pi >= 0 ? partHref(no, pi + 1) : chapterHref(no)
+    const q = hl ? `${base.includes('?') ? '&' : '?'}hl=${encodeURIComponent(hl)}` : ''
+    navigate(`${base}${q}#${id}`)
+  }
+  // 节从段中间起(rule 层):左侧细线从 k 处的节头画起——量出节头在段里的高度,写进 --rule-top(只读位置,不动段里的字)
+  useLayoutEffect(() => {
+    const els = [...document.querySelectorAll('.read-para--rule-from')]
+    if (!els.length) return
+    const measure = () => els.forEach((el) => {
+      const h = el.querySelector('.read-sec--inline')
+      if (!h) return
+      const top = h.getBoundingClientRect().top - el.getBoundingClientRect().top
+      el.style.setProperty('--rule-top', `${Math.max(0, Math.round(top))}px`)
+    })
+    measure()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    els.forEach((el) => ro?.observe(el))
+    return () => ro?.disconnect()
+  })
   const { shell } = useShell()
   useEffect(() => {
     if (!single) return
@@ -371,7 +439,7 @@ export default function ClassicReader({
       <div key={`rl${i}`} className="read-layer-heads">
         {plan.heads.map((h, k) => (h.type === 'sec'
           ? <SectionHead key={k} x={h.x} cont={!!h.cont} hideBrief={!!h.hideBrief} />
-          : <StepHead key={k} n={h.n} t={h.t} g={h.g} />))}
+          : <StepHead key={k} n={h.n} t={h.t} g={h.g} lists={h.lists} textOf={textOfSeg(no)} jump={jumpSeg(no)} />))}
         {plan.label && <LabelLine text={plan.label} />}
         {plan.gist && <GistLine text={plan.gist} />}
       </div>
@@ -393,11 +461,12 @@ export default function ClassicReader({
     return ParaBody(no, p, i, plan)
   }
 
+  const textOfSeg = (no) => (seg) => String(chapters.find((c) => c.no === no)?.paragraphs[seg]?.original || '')
   const ParaBody = (no, p, i, plan = null) => {
     const label = paraLabel(no, i)
     const pLines = prosodyLines(no, i)
     const rlInserts = plan?.inserts.length
-      ? plan.inserts.map((x) => ({ at: x.at, key: x.key, node: x.type === 'sec' ? <SectionHead x={x.x} inline /> : <StepHead n={x.n} t={x.t} g={x.g} inline /> }))
+      ? plan.inserts.map((x) => ({ at: x.at, key: x.key, node: x.type === 'sec' ? <SectionHead x={x.x} inline /> : <StepHead n={x.n} t={x.t} g={x.g} inline lists={x.lists} textOf={textOfSeg(no)} jump={jumpSeg(no)} /> }))
       : null
     const classic = (
       <ClassicText
@@ -405,13 +474,13 @@ export default function ClassicReader({
         translation={p.translation}
         anchors={getAnchors(no, i)}
         detail={xz[no]?.[i] || null}
-        verse={verse}
+        verse={verse || linesOn(no)}
         afterOriginal={pLines ? <ProsodyRow lines={pLines} tones={prosodyTones} /> : null}
         marks={plan?.marks.length ? plan.marks : null}
         inserts={rlInserts}
       />
     )
-    const rlCls = plan?.rule ? ' read-para--rule' : ''
+    const rlCls = plan?.rule ? ' read-para--rule' : plan?.ruleFrom ? ' read-para--rule-from' : ''
     const text = xiangzhu
       ? <BaseSpot value={{ corpus: xiangzhu.corpus, slug: xiangzhu.slug, ch: no, seg: i }}>{classic}</BaseSpot>
       : classic
@@ -602,6 +671,9 @@ export default function ClassicReader({
           </div>
         )}
         {Toolbar}
+        {single && bookPaths?.length > 0 && (
+          <PathBar paths={bookPaths} value={activePath} onChange={choosePath} plan={null} chapterHref={(n) => `#${anchorId(n)}`} unit={sectionUnit} />
+        )}
         {prosodyOn && <ProsodyLegend scheme={prosodyScheme} tones={prosodyTones} status={prosodyState.status} />}
 
         {single ? (
@@ -611,7 +683,7 @@ export default function ClassicReader({
               {multi && <h2 className="read-chapter-title">{chapterLabel(c)}</h2>}
               {multi && chapterSub?.(c) && <p className="read-chapter-sub">{chapterSub(c)}</p>}
               {chapterTop(c.no)}
-              {c.paragraphs.map((p, i) => Para(c.no, p, i, i === 0))}
+              {renderParas(c.no, c.paragraphs.map((p, i) => [p, i]))}
               <ChapterNotes chapter={c} getAnchors={getAnchors} />
               {renderYanyi(c.no)}
               {renderBaihua(c.no)}
@@ -688,7 +760,7 @@ export default function ClassicReader({
                   </div>
                 </div>
               )}
-              {slice.map(([p, i], k) => Para(cur.no, p, i, k === 0))}
+              {renderParas(cur.no, slice)}
               {/* 分层档位把这一屏的段全藏了(滴天髓有两屏整屏是任氏命例、没有纲领)→ 给一句话,别留白屏 */}
               {hiddenHint && slice.length > 0 && slice.every(([p, i]) => /--hidden\b/.test(paraClass(cur.no, p, i))) && (
                 <p className="read-hidden-hint">{hiddenHint}</p>

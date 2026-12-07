@@ -163,14 +163,14 @@ describe('阅读页读法层', () => {
   it('设置浮层:读法层四个滑动开关,默认 说话人 / 分节 / 前置条 开、段旨关', () => {
     const html = renderToStaticMarkup(<MemoryRouter><SettingsProvider><AuthProvider><SettingsSheet open onClose={() => {}} /></AuthProvider></SettingsProvider></MemoryRouter>)
     expect(html).toContain('读法层')
-    for (const [name, on] of [['说话人', true], ['分节与论证步骤', true], ['段旨', false], ['章首前置条', true]]) {
+    for (const [name, on] of [['说话人', true], ['分节与论证步骤', true], ['段旨', false], ['章首前置条', true], ['筛读', true], ['分行读', false]]) {
       expect(html).toContain(`aria-checked="${on}" aria-label="${name}"`)
     }
   })
 
   it('没有读法层的书 / 没传进来:什么都不多出来', () => {
-    expect(planPara(null, 0, '子曰', true, ALL)).toEqual({ heads: [], label: null, gist: null, rule: false, marks: [], inserts: [] })
-    expect(res.read['dao/daodejing']).toBeUndefined()
+    expect(planPara(null, 0, '子曰', true, ALL)).toEqual({ heads: [], label: null, gist: null, rule: false, ruleFrom: false, marks: [], inserts: [] })
+    expect(res.read['yijing/hexagrams']).toBeUndefined()
     const a = wrap(<ClassicText original="道可道，非常道。" translation="" />)
     const b = wrap(<ClassicText original="道可道，非常道。" translation="" marks={null} inserts={null} />)
     expect(a).toBe(b)

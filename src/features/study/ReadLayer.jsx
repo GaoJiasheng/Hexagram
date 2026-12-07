@@ -25,14 +25,117 @@ export function SectionHead({ x, cont = false, inline = false, hideBrief = false
   )
 }
 
-/** 步名行:「第 N 步 · 步名」+ 步旨(小一号、淡一些)。 */
-export function StepHead({ n, t, g, inline = false }) {
+/**
+ * 步名行:「第 N 步 · 步名」+ 步旨(小一号、淡一些)。
+ * 这一步有列举(五事、七计……)的,行尾一个「摊开」钮:点开把列举排成表——一行一项,左名目、右原文里说它的那一句;
+ * 点一行去那一段(jump(段))。textOf(段) 给那一段原文(列举项没写引句时取它)。
+ */
+export function StepHead({ n, t, g, inline = false, lists = null, textOf = () => '', jump = null }) {
+  const [open, setOpen] = useState(false)
   return (
     <span className={`read-step ${inline ? 'read-step--inline' : ''}`} role="note">
       <span className="read-step__n">第 {n} 步</span>
       <span className="read-step__t">{t}</span>
+      {lists?.length > 0 && (
+        <button type="button" className="read-step__open" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          {open ? '收起' : `摊开${lists.length === 1 ? ` · ${lists[0][0]}` : ` · ${lists.length} 组列举`}`}
+        </button>
+      )}
       {g && <span className="read-step__g">{g}</span>}
+      {open && lists.map(([title, items], li) => <ListTable key={li} title={title} items={items} textOf={textOf} jump={jump} />)}
     </span>
+  )
+}
+
+/** 列举项右栏那一句:写了引句用引句;没写的取那一段里含名目的那一句(找不到取段首),过长截断。 */
+export function listLine(name, seg, k, textOf) {
+  if (k) return k
+  const o = String(textOf(seg) || '')
+  const cs = [...o]
+  if (cs.length <= 60) return o
+  const sents = o.split(/(?<=[\u3002\uff01\uff1f\uff1b])/u)
+  const hit = sents.find((x) => name && x.includes(name))
+  const pick = hit || sents[0] || o
+  const pc = [...pick]
+  return pc.length <= 60 ? pick : `${pc.slice(0, 56).join('')}……`
+}
+
+/** 一组列举摊成的表(全用 span:可能插在原文 <p> 里)。 */
+export function ListTable({ title, items, textOf, jump }) {
+  return (
+    <span className="read-list" role="table" aria-label={title}>
+      <span className="read-list__cap" role="caption">{title}<small>{items.length} 项</small></span>
+      {items.map(([name, seg, k], i) => {
+        // 引句就是名目本身的(七计「主孰有道」)取那一段里含它的那一句,免得左右两栏一样
+        const line = listLine(name, seg, k && k !== name ? k : null, textOf)
+        return (
+          <span key={i} className="read-list__row" role="row">
+            <span className="read-list__k" role="rowheader">{name}</span>
+            {jump
+              ? <button type="button" role="cell" className="read-list__x" onClick={() => jump(seg, k || name)}>{line}</button>
+              : <span role="cell" className="read-list__x">{line}</span>}
+          </span>
+        )
+      })}
+    </span>
+  )
+}
+
+/**
+ * 筛读条(章题下):选一条路径,阅读页只排路径上的段(别的收成「略 N 段」可点开),不在路径上的章整章收起。
+ * paths = [{k, t, n?, c}];value = 选中的键(空 = 通读);plan = pathPlan() 的结果(当前章怎么落)。
+ */
+export function PathBar({ paths, value, onChange, plan, chapterHref, unit = '章', label = (no) => `第 ${no} ${unit}`, extra = null }) {
+  const [open, setOpen] = useState(false)
+  const cur = paths.find((p) => p.k === value) || null
+  return (
+    <div className={`read-path ${cur ? 'read-path--on' : ''}`}>
+      <div className="read-path__bar">
+        <span className="read-path__tag">筛读</span>
+        <button type="button" className="read-path__pick" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          {cur ? cur.t : '通读'}<span aria-hidden="true"> ▾</span>
+        </button>
+        {cur && plan && (
+          <span className="read-path__where">
+            {plan.none ? `这一${unit}不在路径上` : plan.whole ? `整${unit}在路径上` : `本${unit}路径上 ${plan.segs.size} 段`}
+            {plan.prev != null && <Link to={chapterHref(plan.prev)} className="read-path__go">‹ 上一处</Link>}
+            {plan.next != null && <Link to={chapterHref(plan.next)} className="read-path__go">下一处 ›</Link>}
+          </span>
+        )}
+        {extra}
+      </div>
+      {open && (
+        <ul className="read-path__menu" role="listbox" aria-label="筛读路径">
+          {[{ k: '', t: '通读', n: '不筛，照原书次序读' }, ...paths].map((p) => (
+            <li key={p.k || 'all'}>
+              <button type="button" role="option" aria-selected={p.k === (value || '')} className="read-path__opt"
+                onClick={() => { onChange(p.k); setOpen(false) }}>
+                <span className="read-path__opt-t">{p.t}</span>
+                {p.c && <small>{p.c.length} {unit}</small>}
+                {p.n && <span className="read-path__opt-n">{p.n}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {cur?.n && <p className="read-path__note">{cur.n}</p>}
+      {cur && plan?.none && (
+        <p className="read-path__none">
+          {plan.next != null
+            ? <>「{cur.t}」接着读：<Link to={chapterHref(plan.next)}>{label(plan.next)} ›</Link></>
+            : plan.prev != null ? <>这条路径到这里已走完；<Link to={chapterHref(cur.c[0])}>回到第一处 ›</Link></> : null}
+        </p>
+      )}
+    </div>
+  )
+}
+
+/** 收起的一行「…… 略 N 段」,点开就地展开。 */
+export function SkipRow({ n, onOpen, unitLabel = '段' }) {
+  return (
+    <button type="button" className="read-skip" onClick={onOpen} aria-label={`展开略去的 ${n} ${unitLabel}`}>
+      <span aria-hidden="true">……</span> 略 {n} {unitLabel}<span className="read-skip__go">展开</span>
+    </button>
   )
 }
 
@@ -88,5 +191,18 @@ export function StanzaCompare({ spec, paras }) {
       )}
       {open && <p className="read-stanza__note">标色的字：与最相近的一章相比换掉的字；字色淡的一章与别章不相叠。</p>}
     </div>
+  )
+}
+
+/** 分行读的开关(.switch--sm):适合分行的章(读法包 parallel)章题下出;状态即设置 readLines。 */
+export function LinesSwitch({ on, onChange }) {
+  return (
+    <span className="read-lines">
+      <span className="read-lines__label">分行读</span>
+      <button type="button" role="switch" aria-checked={on} aria-label="分行读：一句一行"
+        className={`switch switch--sm ${on ? 'switch--on' : ''}`} onClick={() => onChange(!on)}>
+        <span className="switch__knob" aria-hidden="true" />
+      </button>
+    </span>
   )
 }

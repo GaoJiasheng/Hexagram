@@ -94,6 +94,9 @@ export const DEFAULT_SETTINGS = {
   readSections: true,
   readGist: false,
   readNeeds: true,
+  // 筛读条(读法包 paths)默认出;分行读(读法包 parallel 的章一句一行)默认关
+  readPaths: true,
+  readLines: false,
 }
 const VALID_THEMES = ['light', 'paper-white', 'dark', 'system']
 const VALID_FONT_SCALES = FONT_SCALE_STEPS.map(([value]) => value)
@@ -135,6 +138,8 @@ export function getSettings() {
   s.readSections = s.readSections !== false
   s.readGist = s.readGist === true
   s.readNeeds = s.readNeeds !== false
+  s.readPaths = s.readPaths !== false
+  s.readLines = s.readLines === true
   delete s.fontScaleTier
   return s
 }
@@ -278,6 +283,36 @@ export function getReadPos() {
 export function saveReadPos(book, chapter, seg) {
   const p = getReadPos()
   set('readPos', { ...p, [book]: { ch: chapter, seg } })
+}
+
+// ── 读法:筛读路径、背诵与自测记录(本机,不入云同步:不在 DATA_KEYS)────────
+// readPath:{ "corpus/slug": 路径键 } —— 阅读页选了哪条筛读路径(空 = 通读)
+export function getReadPath(book) {
+  const v = get('readPath', {})
+  return (v && typeof v === 'object' && !Array.isArray(v) && typeof v[book] === 'string') ? v[book] : ''
+}
+export function setReadPath(book, key) {
+  const v = get('readPath', {})
+  const o = v && typeof v === 'object' && !Array.isArray(v) ? { ...v } : {}
+  if (key) o[book] = key; else delete o[book]
+  set('readPath', o)
+}
+// drillRecs:{ "<书桌书 id>|<组 / 题型>": { 条键: {n 会了几次, last 最近会了, again 最近再来} } }(同书桌 ReciteStore.Rec,时间用毫秒)
+export function getDrillRecs(group) {
+  const v = get('drillRecs', {})
+  const g = v && typeof v === 'object' && !Array.isArray(v) ? v[group] : null
+  return g && typeof g === 'object' && !Array.isArray(g) ? g : {}
+}
+export function markDrill(group, item, known, now = Date.now()) {
+  const v = get('drillRecs', {})
+  const all = v && typeof v === 'object' && !Array.isArray(v) ? { ...v } : {}
+  const g = { ...(all[group] || {}) }
+  const r = { n: 0, ...(g[item] || {}) }
+  if (known) { r.n += 1; r.last = now } else r.again = now
+  g[item] = r
+  all[group] = g
+  set('drillRecs', all)
+  return g
 }
 
 // ── Recent hexagrams ──────────────────────────────────────

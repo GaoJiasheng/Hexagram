@@ -452,6 +452,8 @@ export default function SettingsSheet({ open, onClose }) {
             ['readSections', '分节与论证步骤', '节首一道细线与节名（节旨可展开）、论证的第几步、诗经叠章对照', true],
             ['readGist', '段旨', '每段一句段旨，排在段前；密的书一章几十条，默认不开', false],
             ['readNeeds', '章首前置条', '章题下一行「这一章要用到」的概念，点了开概念卡', true],
+            ['readPaths', '筛读', '章题下一行「筛读」：选一条读法（先读五章、只读故事、只看某人），只排路径上的段', true],
+            ['readLines', '分行读', '对句、排比多的章（道德经一类）一句一行；不改原文，只改排法', false],
           ].map(([key, label, hint, def]) => {
             const on = def ? settings[key] !== false : settings[key] === true
             return (
