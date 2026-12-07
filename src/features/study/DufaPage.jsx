@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { siteForPath } from '../../sites/registry.js'
 import { useStudyPage } from './studyData.js'
+import { getDrillRecs } from '../yijing/storage.js'
+import { reciteKey, isKnown } from './drill.js'
 import { SECTION_NAMES, SET_KINDS, XREF_KINDS, FLAW_KINDS } from './studySites.js'
 import StudyCardDrawer, { CardBody } from './StudyCard.jsx'
 import '../base/base.css'
@@ -11,8 +13,44 @@ import './study.css'
 // 「读法」页 /<站>/<slug>/dufa(docs/desk-reading-spec.md §7.1):书桌给这本书写的读法包,
 // 把能当目录、当索引用的东西摆出来——全书结构、第二目录、汇读、论证骨架、筛读路径、背诵、互指、叠章;伪书五部换成辨伪。
 // 有什么显什么,没有的节不出;每一条都能点回原文(链接带 ?seg=&hl=,落地闪那一句)。数据里的字一个不动,只排版。
-// 不做的:自测(题型在 App 里)、道德经的分行读、按规则逐段筛读(这几样是书桌阅读器里的件)。
+// 背诵与自测(§2 G)在「背诵」一节顶上:点开懒加载 StudyDrill(题源另一份分片,点开才取);筛读与分行读在阅读页(读法层)。
 // 说话人、节、论证步骤、段旨、叠章对照叠在阅读页上(读法层,§7.2;study/readLayer.js),这一页只当目录与索引。
+
+// 背诵与自测浮层:重,点开才载
+const StudyDrill = lazy(() => import('./StudyDrill.jsx'))
+
+/** 「背诵」一节顶上的入口:各背诵组一钮(带本机「会了几条」)、各种题一钮。drill = 分片的 {f, r:[[组, 条数]], q:[[题型, 题名]]}。 */
+function DrillHub({ d }) {
+  const [start, setStart] = useState(null)
+  const close = useCallback(() => setStart(null), [])
+  const dr = d.drill
+  if (!dr?.f) return null
+  return (
+    <div className="dufa-drill">
+      {dr.r?.length > 0 && <>
+        <p className="dufa-drill__h">背诵 · 原文遮住，点一下显一句</p>
+        <ul className="dufa-drill__rows">
+          {dr.r.map(([g, n]) => {
+            const known = Object.values(getDrillRecs(reciteKey(d.id, g))).filter(isKnown).length
+            return <li key={g}><button type="button" className="dufa-drill__btn" onClick={() => setStart({ type: 'recite', g })}>{g}<small>{known ? `会了 ${known} / ${n}` : `${n} 条`}</small></button></li>
+          })}
+        </ul>
+      </>}
+      {dr.q?.length > 0 && <>
+        <p className="dufa-drill__h">自测 · 一轮十题，答错的下一轮先出</p>
+        <ul className="dufa-drill__rows">
+          {dr.q.map(([k, t]) => <li key={`${k}|${t}`}><button type="button" className="dufa-drill__btn" onClick={() => setStart({ type: 'quiz', k, t })}>{t}</button></li>)}
+        </ul>
+      </>}
+      <p className="dufa-drill__note">记录只存在这台设备上，不打分、不排名。</p>
+      {start && (
+        <Suspense fallback={null}>
+          <StudyDrill file={dr.f} book={d.id} title={`《${d.t}》`} start={start} onClose={close} />
+        </Suspense>
+      )}
+    </div>
+  )
+}
 
 const LONG = 24   // 一组超过这么多条,先显这么多,余下「再显示」
 const INDEX_LIMIT = 60   // 第二目录(药名、诗目)先显这么多条
@@ -349,6 +387,7 @@ export function DufaView({ d, site = 'portal', hash = '' }) {
   const xrefGroups = useMemo(() => groupBy(d.xrefs, (x) => x.kind, Object.keys(XREF_KINDS)), [d])
   const flawGroups = useMemo(() => groupBy(d.flaws, (f) => f.kind, Object.keys(FLAW_KINDS)), [d])
 
+  const reciteName = d.drill?.q?.length ? '背诵与自测' : SECTION_NAMES.recite
   const rel = (sec) => <Related list={(d.related || []).filter((r) => r.sec === sec)} />
 
   // 页内导航:只列这本书有的节(第二目录每个 index 各一节)
@@ -356,7 +395,7 @@ export function DufaView({ d, site = 'portal', hash = '' }) {
   for (const k of d.s) {
     if (k === 'indexes') plainIndexes.forEach((ix) => nav.push([`dufa-ix-${ix.key}`, ix.title]))
     else if (k === 'evidence' || k === 'tricks') nav.push([`dufa-${k}`, ixOf(k === 'evidence' ? 'evidence' : 'tricks')?.title || SECTION_NAMES[k]])
-    else nav.push([`dufa-${k}`, SECTION_NAMES[k]])
+    else nav.push([`dufa-${k}`, k === 'recite' ? reciteName : SECTION_NAMES[k]])
   }
 
   const sections = {
@@ -430,15 +469,16 @@ export function DufaView({ d, site = 'portal', hash = '' }) {
                 {p.items.map((it, i) => <Link key={i} to={it.h} className="dufa-tag">{strip(it.t) || it.t}{it.n ? <small> · {it.n} 段</small> : null}</Link>)}
               </p>
             )}
-            {(p.rule || (p.layer && !p.items?.length)) && <p className="dufa-path__app">在书桌 App 里可以按这条路径读{p.items?.length ? '（逐段筛出，别的段收起）' : ''}。</p>}
+            {(p.rule || (p.layer && !p.items?.length)) && <p className="dufa-path__app">在阅读页章题下「筛读」里选这一条，只排路径上的段，别的段收成一行。</p>}
           </div>
         ))}
       </Sec>
     ),
     recite: () => (
-      <Sec key="recite" id="dufa-recite" title={SECTION_NAMES.recite}>
+      <Sec key="recite" id="dufa-recite" title={reciteName}>
+        <DrillHub d={d} />
         {rel('recite')}
-        {d.recite.map((g, gi) => (
+        {(d.recite || []).map((g, gi) => (
           <div key={gi} className="dufa-group">
             <h3 className="dufa-sub">{g.title}<small>{g.items.length} 条</small></h3>
             {g.note && <p className="dufa-sec__note">{g.note}</p>}
