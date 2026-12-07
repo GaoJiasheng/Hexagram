@@ -79,7 +79,9 @@ struct DeskbookChapterRow: View {
                 .frame(width: (rich ? 2 : 0) + Self.numW(book.chapters), alignment: .leading)
             }
             VStack(alignment: .leading, spacing: 4) {
-                Text(c.title).font(Fonts.song(17, bold: current || book.isCollection)).foregroundStyle(Ink.text)
+                // 一章成书的经(心经、阿弥陀经……)章题是空的:目录里只剩一个「一」,补「全文」
+                Text(c.title.isEmpty ? (book.chapters == 1 ? "全文" : "第\(Numerals.chinese(c.no))\(book.unit)") : c.title)
+                    .font(Fonts.song(17, bold: current || book.isCollection)).foregroundStyle(Ink.text)
                     .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                 if book.isCollection {
                     Text(([c.meta?.author, c.meta?.date].compactMap { $0 } + ["\(minutes) 分钟"]).joined(separator: " · "))
@@ -973,8 +975,11 @@ struct BookHomeScreen: View {
                 Divider().overlay(Ink.line)
             }
             actionRow("导出划线与批注", "Markdown，原文、译文、文章三层都在", icon: "doc.plaintext") { Share.markdown(book) }
-            Divider().overlay(Ink.line)
-            actionRow("从这台设备上删掉", book.origin == .shelf ? "书房里那份不动" : "要再读得重新导入", icon: "trash", tint: Ink.cinnabar) { askRemove = true }
+            // 删书只对书包(书房的、自己导入的):官方典籍走 DeskbookStore.remove 是空操作,收起走「在书桌上」的菜单
+            if book.isDeskbook {
+                Divider().overlay(Ink.line)
+                actionRow("从这台设备上删掉", book.origin == .shelf ? "书房里那份不动" : "要再读得重新导入", icon: "trash", tint: Ink.cinnabar) { askRemove = true }
+            }
         }
         .padding(.horizontal, 16)
         .background(Ink.card, in: RoundedRectangle(cornerRadius: 18))

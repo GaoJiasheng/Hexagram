@@ -498,7 +498,8 @@ private struct OutlineBody: View {
     @ViewBuilder private var list: some View {
         let grouped = nodes.contains { !($0.children ?? []).isEmpty }
         let all: [(g: Int, n: StudyPack.Node)] = grouped
-            ? nodes.enumerated().flatMap { i, n in (n.children ?? []).map { (i, $0) } }
+            // 顶层里没有子节点的那几条(序、流通……)自成一组的一行,不然「全部」里漏掉、它的筛签是「0」点了是空的
+            ? nodes.enumerated().flatMap { i, n in (n.children ?? []).isEmpty ? [(i, n)] : (n.children ?? []).map { (i, $0) } }
             : nodes.map { (0, $0) }
         let q = listQuery.trimmingCharacters(in: .whitespaces)
         let rows = all.filter { (listGroup == nil || $0.g == listGroup) && (q.isEmpty || $0.n.title.contains(q) || ($0.n.note ?? "").contains(q)) }
@@ -508,7 +509,7 @@ private struct OutlineBody: View {
                     HStack(spacing: 6) {
                         chip("全部 \(all.count)", on: listGroup == nil) { listGroup = nil }
                         ForEach(Array(nodes.enumerated()), id: \.offset) { i, n in
-                            chip("\(n.title) \((n.children ?? []).count)", on: listGroup == i) { listGroup = i }
+                            chip("\(n.title) \(max(1, (n.children ?? []).count))", on: listGroup == i) { listGroup = i }
                         }
                     }
                 }

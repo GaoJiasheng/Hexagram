@@ -294,7 +294,7 @@ struct TOCSheet: View {
         let current = c.no == model.current.ch
         let off = offPath(c.no)
         // 十翼的篇章:题名里重复的部名(「系辞上 · 」)去掉
-        var title = c.title
+        var title = c.title.isEmpty && book.chapters == 1 ? "全文" : c.title      // 一章成书的经章题是空的
         if c.kind == "text", !p.title.isEmpty, title.hasPrefix(p.title + " · ") { title = String(title.dropFirst(p.title.count + 3)) }
         return Button { pick(c.no) } label: {
             HStack(spacing: 12) {
