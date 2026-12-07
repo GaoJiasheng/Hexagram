@@ -8,6 +8,7 @@ import { usePageTitle } from '../../yijing/hooks/usePageTitle.js'
 import ClassicReader from '../../reader/ClassicReader.jsx'
 import YanyiBlock from '../components/YanyiBlock.jsx'
 import BaihuaBlock from '../../reader/BaihuaBlock.jsx'
+import { metaLine } from '../../reader/metaLine.js'
 
 // 短经单页阅读器(v14 §3:薄包装,核心走通用 ClassicReader 的 single 模式)
 // 题解 + 全文一页铺开 + 章末延伸 + 左侧章节锚点
@@ -42,7 +43,7 @@ export default function DaoSinglePage({ slug, text }) {
     <div className={`dao-text-header ${text.art ? 'book-head' : ''}`}>
       <div className="book-head__text">
       <h1 className="dao-text-title">{text.title}</h1>
-      <p className="dao-text-meta">{text.alias} · {text.era} · {text.attribution}</p>
+      <p className="dao-text-meta">{metaLine(text.alias, text.era, text.attribution)}</p>
       <p className="dao-text-brief">{text.brief}</p>
       {text.howto && <p className="book-howto"><span className="book-howto__tag">读法</span>{text.howto}</p>}
       {/* 单页长经没有目录页:概念卡 / 典故 / 读法三样入口放在页头这一行(有哪样出哪样),与书目录页同一个组件 */}

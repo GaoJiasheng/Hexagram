@@ -28,7 +28,7 @@ export const CONCEPT_GROUPS = {
     desc: '六部医书反复用到的名目：一张卡讲清一个词，挂回原文出处。',
     sub: '阴阳、五脏、六腑、经络、津液……医书反复用到的名目，一张卡讲清一个词。',
     // ZhongyiHomePage.jsx 书架声明原句(书架渲染时前面加「⚠ 」)
-    disclaimer: '古籍研习，非医疗建议;脉法方药不作诊疗依据，身体不适请就医。',
+    disclaimer: '古籍研习，非医疗建议；脉法方药不作诊疗依据，身体不适请就医。',
   },
   fo: {
     site: 'fo', title: '名相卡', short: '名相', seal: '空', tag: '名相',
