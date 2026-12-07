@@ -899,6 +899,16 @@ async function main() {
         else warnings.push(`${book.title}: 勘误条目「${fix.from}」→「${fix.to}」未命中任何段落,请检查`)
       }
     }
+    // inlineFixes([{ch, from, to, reason}]):段内字符级勘误(2026-12-07,古文观止《卜居》源页「以“媮生乎」多一个录入残留的「“」)。
+    // 与 fixes 同一性质,只是不必整段照抄:from 须在该章**恰好命中一处**(多于一处或未命中即报错不动手),不改段数段界。
+    for (const fx of book.inlineFixes || []) {
+      const c = chapters.find((x) => x.no === fx.ch)
+      const hits = c ? c.paragraphs.filter((p) => p.original.includes(fx.from)) : []
+      const n = hits.reduce((s, p) => s + p.original.split(fx.from).length - 1, 0)
+      if (n !== 1) { errors.push(`${book.title}: inlineFixes 第 ${fx.ch} 章「${fx.from}」命中 ${n} 处(须恰一处)`); continue }
+      hits[0].original = hits[0].original.replace(fx.from, fx.to)
+      console.log(`  段内勘误 第 ${fx.ch} 章「${fx.from}」→「${fx.to}」(${fx.reason})`)
+    }
 
     // joinParas([{ch, heads:[…], reason}]):把**相邻**几段并回一段(2026-09-22,玉照定真经)。
     // 四库页把经文「旺相休囚,问于进退」的「囚」字误排进双行小字位,上一条注的末二字「同耳」又另起一行,
