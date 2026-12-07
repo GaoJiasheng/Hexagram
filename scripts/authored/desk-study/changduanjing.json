@@ -2712,6 +2712,10 @@
         "gist": "门客以贤人得势为危劝退孙子，春申君听从。",
         "says": [
           {
+            "k": "客有说申君曰",
+            "who": "chunshenke"
+          },
+          {
             "k": "春申君曰",
             "who": "chunshenjun"
           }
@@ -2720,6 +2724,10 @@
       "89": {
         "gist": "门客以伊尹、管仲为例劝留荀子，春申君复请。",
         "says": [
+          {
+            "k": "客又说春申君曰",
+            "who": "chunshenke"
+          },
           {
             "k": "春申君又曰",
             "who": "chunshenjun"
@@ -18941,6 +18949,9 @@
     },
     "zhujunhan": {
       "name": "朱隽"
+    },
+    "chunshenke": {
+      "name": "说春申君的客"
     }
   },
   "recite": [

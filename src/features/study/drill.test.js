@@ -29,6 +29,10 @@ describe('切句与切上下句(同书桌)', () => {
   it('遮说话人:名字遮成等长方块,「曰」留着;遮法只留首字时标点照留', () => {
     expect(maskSpeaker('子贡曰：「贫而无谄。」', [['子贡曰']], '子贡', null, ['赐'])).toBe(`${MASK}${MASK}曰：「贫而无谄。」`)
     expect(maskSpeaker('子曰：「学而时习之。」', [['子曰']], '孔子', '子')).toBe(`${MASK}曰：「学而时习之。」`)
+    // k 里没有名字:只遮动词前的主语,受话人不遮(长短经「帝谓张弘策曰」「说燕文侯曰」)
+    expect(maskSpeaker('帝谓张弘策曰：「善。」', [['帝谓张弘策曰']], '萧衍')).toBe(`${MASK}谓张弘策曰：「善。」`)
+    expect(maskSpeaker('苏秦说燕文侯曰：「善。」', [['说燕文侯曰']], '苏秦')).toBe(`${MASK}${MASK}说燕文侯曰：「善。」`)
+    expect(maskSpeaker('夫子喟然叹曰：「吾与点也。」', [['夫子喟然叹曰']], '孔子', '子')).toBe(`${MASK}${MASK}喟然叹曰：「吾与点也。」`)
     expect(maskClause('上善若水，', 'first').map((x) => (x.hide ? '_' : x.c)).join('')).toBe('上___，')
     expect(maskClause('上善若水，', 'prev').map((x) => (x.hide ? '_' : x.c)).join('')).toBe('____，')
   })

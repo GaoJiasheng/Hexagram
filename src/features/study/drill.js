@@ -120,7 +120,10 @@ export function makeChoices(right, pool, rng) {
 // ── 遮说话人(同书桌 maskSpeaker)──
 export const MASK = '□'
 const SAY_VERBS = new Set([...'曰问对谓言语请吿告叹喟然于'])
-/** 把说话人遮掉:各处 k 里的人名(名字 / 别称 / 短称,长的优先)遮成等长方块;k 里找不到名字的遮掉动词以外的字;段里别处的名字与两字以上的别称一并遮。 */
+// k 里找不到名字时只遮动词前那一截(主语的位置)。动词以后是受话人:「说燕文侯曰」「帝谓张弘策曰」「辞于荀卿曰」——
+// 此前把动词以外的字全遮,遮成了受话人(长短经,2026-12-07 第一轮复走);说话人的名字若在段里别处,下面整段照遮。
+const STOP_VERBS = new Set([...SAY_VERBS, ...'说谢见遗戒呼呈辞让劝谏召命令诣喻责称'])
+/** 把说话人遮掉:各处 k 里的人名(名字 / 别称 / 短称,长的优先)遮成等长方块;k 里找不到名字的遮掉第一个动词之前的字(主语);段里别处的名字与两字以上的别称一并遮。 */
 export function maskSpeaker(text, says, name, short, aliases = []) {
   const cs = [...text]
   const hide = new Array(cs.length).fill(false)
@@ -143,7 +146,7 @@ export function maskSpeaker(text, says, name, short, aliases = []) {
     let t = null
     for (const tk of tokens) { const hit = ranges(tk, r[0], r[1])[0]; if (hit) { t = hit; break } }
     if (t && t[1] - t[0] >= 2) for (let i = t[0]; i < t[1]; i++) hide[i] = true
-    else for (let i = r[0]; i < r[1]; i++) if (!SAY_VERBS.has(cs[i]) && !isMark(cs[i])) hide[i] = true
+    else for (let i = r[0]; i < r[1] && !STOP_VERBS.has(cs[i]); i++) if (!isMark(cs[i])) hide[i] = true
   }
   for (const tk of [name, ...aliases].filter((x) => x && [...x].length >= 2)) for (const [a, b] of ranges(tk, 0, cs.length)) for (let i = a; i < b; i++) hide[i] = true
   return cs.map((c, i) => (hide[i] ? MASK : c)).join('')
