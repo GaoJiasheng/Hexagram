@@ -39,7 +39,7 @@ export const SET_KINDS = ['person', 'concept', 'line', 'motif', 'topic', 'pair',
 // 名字须出现在所指那一段原文里的汇读种类。person 另有一条宽限(2026-12-05,见 checkStudy 的 E 汇读):
 // 段里没写出名字、但这一条正是本段开口标记(marks[].says)归给这个人的那一处,也算;一组里至少要有一条写出了名字
 export const NAMED_SET_KINDS = ['person', 'formula']
-// 说话人的 kind:book 引书(诗、书、易……)· role 设辞 / 泛称(「执无鬼者」「或曰」「问者」,不是一个人)。
+// 说话人的 kind:book 引书(诗、书、易……;被引的法令诏书也算)· role 设辞 / 泛称 / 群体(「执无鬼者」「或曰」「问者」「大众」「良工」,不是一个人)。
 // 两种都不进「这是谁说的」、不成按人汇读(不许挂 person 组)、不出「只看一个人」;开口标记照旧(可着色)
 export const SPEAKER_KINDS = ['book', 'role']
 const notPerson = (sp) => SPEAKER_KINDS.includes(sp?.kind)

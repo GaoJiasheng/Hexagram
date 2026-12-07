@@ -18017,7 +18017,8 @@
       "kind": "book"
     },
     "xiren": {
-      "name": "昔人"
+      "name": "昔人",
+      "kind": "role"
     },
     "zhouzi": {
       "name": "周子",
@@ -18065,10 +18066,12 @@
       "name": "问九川者"
     },
     "sheyanjiaozhe": {
-      "name": "设言中的教者"
+      "name": "设言中的教者",
+      "kind": "role"
     },
     "sheyanxuezhe": {
-      "name": "设言中的学者"
+      "name": "设言中的学者",
+      "kind": "role"
     },
     "yuzhong": {
       "name": "于中"
@@ -18092,10 +18095,12 @@
       "name": "黄勉叔"
     },
     "q121": {
-      "name": "未具名问者"
+      "name": "未具名问者",
+      "kind": "role"
     },
     "q123": {
-      "name": "未具名问者"
+      "name": "未具名问者",
+      "kind": "role"
     },
     "fanzhaoqi": {
       "name": "范兆期"
@@ -18104,7 +18109,8 @@
       "name": "黄勉之"
     },
     "q142": {
-      "name": "未具名问者"
+      "name": "未具名问者",
+      "kind": "role"
     },
     "shengzeng": {
       "name": "省曾"
@@ -18139,16 +18145,19 @@
       "name": "邵端峰"
     },
     "questioner348": {
-      "name": "问者"
+      "name": "问者",
+      "kind": "role"
     },
     "yifang": {
       "name": "以方"
     },
     "questioner355": {
-      "name": "问者"
+      "name": "问者",
+      "kind": "role"
     },
     "questioner360": {
-      "name": "问者"
+      "name": "问者",
+      "kind": "role"
     },
     "friend364": {
       "name": "举示指公案的友人"
@@ -18157,25 +18166,31 @@
       "name": "佛家示指者"
     },
     "audience364": {
-      "name": "示指公案中的众人"
+      "name": "示指公案中的众人",
+      "kind": "role"
     },
     "questioner366": {
-      "name": "问者"
+      "name": "问者",
+      "kind": "role"
     },
     "questioner369": {
-      "name": "问者"
+      "name": "问者",
+      "kind": "role"
     },
     "friend371": {
       "name": "自叹私意难去的友人"
     },
     "questioner376": {
-      "name": "问者"
+      "name": "问者",
+      "kind": "role"
     },
     "questioner396": {
-      "name": "问者"
+      "name": "问者",
+      "kind": "role"
     },
     "questioner398": {
-      "name": "问者"
+      "name": "问者",
+      "kind": "role"
     },
     "zouqianzhi": {
       "name": "邹谦之"

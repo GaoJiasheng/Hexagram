@@ -5201,7 +5201,8 @@
       "name": "严净梵王"
     },
     "zhufan": {
-      "name": "诸梵"
+      "name": "诸梵",
+      "kind": "role"
     },
     "youboli": {
       "name": "优波离"
@@ -5213,7 +5214,8 @@
       "name": "罗睺罗"
     },
     "zhuzhangzhezi": {
-      "name": "诸长者子"
+      "name": "诸长者子",
+      "kind": "role"
     },
     "anan": {
       "name": "阿难",
@@ -5247,7 +5249,8 @@
       "name": "善德"
     },
     "zhupusa": {
-      "name": "诸菩萨"
+      "name": "诸菩萨",
+      "kind": "role"
     },
     "wenshushili": {
       "name": "文殊师利",
@@ -5352,13 +5355,15 @@
       "name": "乐实菩萨"
     },
     "zhongpusa": {
-      "name": "众菩萨"
+      "name": "众菩萨",
+      "kind": "role"
     },
     "huapusa": {
       "name": "化菩萨"
     },
     "zhongxiangpusa": {
-      "name": "众香菩萨"
+      "name": "众香菩萨",
+      "kind": "role"
     },
     "xiangjifo": {
       "name": "香积佛"
@@ -5367,7 +5372,8 @@
       "name": "无动佛"
     },
     "dazhong": {
-      "name": "大众"
+      "name": "大众",
+      "kind": "role"
     },
     "shitihuanyin": {
       "name": "释提桓因"
@@ -5376,7 +5382,8 @@
       "name": "宝盖王"
     },
     "kongzhongtian": {
-      "name": "空中天人"
+      "name": "空中天人",
+      "kind": "role"
     },
     "yuegai": {
       "name": "月盖王子"

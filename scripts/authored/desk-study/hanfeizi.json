@@ -11696,7 +11696,8 @@
       "name": "出使诸侯之臣"
     },
     "xianwangzhifa": {
-      "name": "先王之法"
+      "name": "先王之法",
+      "kind": "book"
     },
     "zihan": {
       "name": "子罕"
@@ -11873,7 +11874,8 @@
       "name": "余"
     },
     "shizhixuezhe": {
-      "name": "世之学者"
+      "name": "世之学者",
+      "kind": "role"
     },
     "yanyu": {
       "name": "谚语",
@@ -11891,7 +11893,8 @@
       "name": "设事之臣"
     },
     "buzhizhizhe": {
-      "name": "不知治者"
+      "name": "不知治者",
+      "kind": "role"
     },
     "shuguyang": {
       "name": "竖谷阳"
@@ -12582,7 +12585,8 @@
       "name": "昭卯"
     },
     "tianxiaren": {
-      "name": "天下人"
+      "name": "天下人",
+      "kind": "role"
     },
     "zhaoxiangzhu": {
       "name": "赵襄主"
@@ -12606,7 +12610,8 @@
       "name": "赵简主"
     },
     "kuishizhongren": {
-      "name": "谈论夔的众人"
+      "name": "谈论夔的众人",
+      "kind": "role"
     },
     "yao": {
       "name": "尧"
@@ -12885,7 +12890,8 @@
       "name": "商鞅"
     },
     "shiren": {
-      "name": "时人"
+      "name": "时人",
+      "kind": "role"
     },
     "ji": {
       "name": "古记"
@@ -12894,7 +12900,8 @@
       "name": "结党之臣"
     },
     "zhongren": {
-      "name": "众人"
+      "name": "众人",
+      "kind": "role"
     },
     "jianchen": {
       "name": "劝说的奸臣"
@@ -12911,7 +12918,8 @@
       "kind": "book"
     },
     "xuezhe": {
-      "name": "学者"
+      "name": "学者",
+      "kind": "role"
     },
     "xiansheng": {
       "name": "先圣"
@@ -12938,7 +12946,8 @@
       "name": "主张合纵的臣子"
     },
     "waishiyoushuizhishi": {
-      "name": "谈论外事的游说之士"
+      "name": "谈论外事的游说之士",
+      "kind": "role"
     },
     "biyan": {
       "name": "鄙谚"
@@ -12950,7 +12959,8 @@
       "name": "巫祝"
     },
     "ruzhe": {
-      "name": "儒者"
+      "name": "儒者",
+      "kind": "role"
     },
     "weiguoren": {
       "name": "卫国人"

@@ -6988,7 +6988,8 @@
    "name": "世俗之说"
   },
   "wenzhe": {
-   "name": "问者"
+   "name": "问者",
+   "kind": "role"
   },
   "zhaowang": {
    "name": "秦昭王",
@@ -7036,7 +7037,8 @@
    "name": "吴起"
   },
   "menren": {
-   "name": "门人"
+   "name": "门人",
+   "kind": "role"
   },
   "shoumiao": {
    "name": "守庙者"
@@ -7054,7 +7056,8 @@
    "name": "客"
   },
   "wangren": {
-   "name": "妄人"
+   "name": "妄人",
+   "kind": "role"
   },
   "boqinfu": {
    "name": "伯禽之傅"

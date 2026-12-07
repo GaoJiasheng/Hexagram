@@ -1658,7 +1658,8 @@
       "name": "周公旦"
     },
     "tianxiazhong": {
-      "name": "天下众人"
+      "name": "天下众人",
+      "kind": "role"
     },
     "jiangguozhimin": {
       "name": "疆国之民"
@@ -1667,7 +1668,8 @@
       "name": "国尉"
     },
     "huoren": {
-      "name": "或人"
+      "name": "或人",
+      "kind": "role"
     },
     "gong": {
       "name": "公",

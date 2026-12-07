@@ -10581,17 +10581,20 @@
   },
   "huo": {
    "name": "或人",
-   "short": "或"
+   "short": "或",
+   "kind": "role"
   },
   "menren": {
-   "name": "门人"
+   "name": "门人",
+   "kind": "role"
   },
   "congzhe": {
    "name": "从者"
   },
   "ren": {
    "name": "有人",
-   "short": "人"
+   "short": "人",
+   "kind": "role"
   },
   "shi": {
    "name": "诗",

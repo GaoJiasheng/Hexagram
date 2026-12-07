@@ -3064,10 +3064,12 @@
       "name": "储子"
     },
     "menren": {
-      "name": "门人"
+      "name": "门人",
+      "kind": "role"
     },
     "huo": {
-      "name": "或人"
+      "name": "或人",
+      "kind": "role"
     },
     "wanghuan": {
       "name": "王驩"

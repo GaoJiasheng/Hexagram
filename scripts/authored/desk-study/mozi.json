@@ -8073,19 +8073,24 @@
       "name": "古代圣王"
     },
     "fuguizhe": {
-      "name": "富贵者"
+      "name": "富贵者",
+      "kind": "role"
     },
     "qinzhe": {
-      "name": "亲者"
+      "name": "亲者",
+      "kind": "role"
     },
     "jinzhe": {
-      "name": "近者"
+      "name": "近者",
+      "kind": "role"
     },
     "yuanzhe": {
-      "name": "远者"
+      "name": "远者",
+      "kind": "role"
     },
     "shoujuewuluzhe": {
-      "name": "受爵无禄者"
+      "name": "受爵无禄者",
+      "kind": "role"
     },
     "xianwang": {
       "name": "先王",
@@ -8127,7 +8132,8 @@
       "name": "国君"
     },
     "tianxiazhiren": {
-      "name": "天下之人"
+      "name": "天下之人",
+      "kind": "role"
     },
     "shuling": {
       "name": "术令",
@@ -8152,16 +8158,20 @@
       "name": "越王句践"
     },
     "shewendazhe": {
-      "name": "设问中的答者"
+      "name": "设问中的答者",
+      "kind": "role"
     },
     "feijianzhe": {
-      "name": "非兼者"
+      "name": "非兼者",
+      "kind": "role"
     },
     "bieshi": {
-      "name": "别士"
+      "name": "别士",
+      "kind": "role"
     },
     "jianshi": {
-      "name": "兼士"
+      "name": "兼士",
+      "kind": "role"
     },
     "biejun": {
       "name": "别君"
@@ -8201,22 +8211,26 @@
       "name": "古代圣王"
     },
     "liangpailunzhe": {
-      "name": "厚葬久丧两派论者"
+      "name": "厚葬久丧两派论者",
+      "kind": "role"
     },
     "houzangjiusangzhe": {
-      "name": "主张厚葬久丧者"
+      "name": "主张厚葬久丧者",
+      "kind": "role"
     },
     "shangdiguishen": {
       "name": "上帝鬼神"
     },
     "wanggongdaren": {
-      "name": "王公大人"
+      "name": "王公大人",
+      "kind": "role"
     },
     "chumuguoren": {
       "name": "𨌕沐国人"
     },
     "qinqizhishi": {
-      "name": "亲戚兄弟与相识者"
+      "name": "亲戚兄弟与相识者",
+      "kind": "role"
     },
     "suyu": {
       "name": "俗语",
@@ -8257,7 +8271,8 @@
       "name": "设言的父兄"
     },
     "gushengren": {
-      "name": "古代圣人"
+      "name": "古代圣人",
+      "kind": "role"
     },
     "daguojun": {
       "name": "设言的大国之君"
@@ -8266,19 +8281,22 @@
       "name": "设言的后嗣"
     },
     "sheyanren": {
-      "name": "设言之人"
+      "name": "设言之人",
+      "kind": "role"
     },
     "shangdi": {
       "name": "上帝"
     },
     "wuguizhe": {
-      "name": "执无鬼者"
+      "name": "执无鬼者",
+      "kind": "role"
     },
     "dubo": {
       "name": "杜伯"
     },
     "junfu": {
-      "name": "为君为父者"
+      "name": "为君为父者",
+      "kind": "role"
     },
     "jumang": {
       "name": "句芒"
@@ -8299,7 +8317,8 @@
       "name": "观辜"
     },
     "zhongrenyishang": {
-      "name": "中人以上者"
+      "name": "中人以上者",
+      "kind": "role"
     },
     "wuwang": {
       "name": "武王"
@@ -8357,20 +8376,24 @@
       "kind": "book"
     },
     "ruzhe": {
-      "name": "儒者"
+      "name": "儒者",
+      "kind": "role"
     },
     "ruzheli": {
       "name": "儒者之礼",
       "kind": "book"
     },
     "feirulunzhe": {
-      "name": "非儒论者"
+      "name": "非儒论者",
+      "kind": "role"
     },
     "youminglunzhe": {
-      "name": "有命论者"
+      "name": "有命论者",
+      "kind": "role"
     },
     "sheyanshengren": {
-      "name": "设言圣人"
+      "name": "设言圣人",
+      "kind": "role"
     },
     "qijinggong": {
       "name": "齐景公"

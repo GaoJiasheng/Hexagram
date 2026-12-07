@@ -6197,10 +6197,12 @@
       "name": "中黄子"
     },
     "shennongfa": {
-      "name": "神农之法"
+      "name": "神农之法",
+      "kind": "book"
     },
     "jubingzhe": {
-      "name": "举兵者"
+      "name": "举兵者",
+      "kind": "role"
     }
   },
   "recite": [

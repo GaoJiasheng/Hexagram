@@ -22,16 +22,8 @@
         "gist": "惠能送柴时闻客诵经而悟，便问所诵何经。",
         "says": [
           {
-            "k": "见一客诵经",
-            "who": "songjingke"
-          },
-          {
             "k": "经云",
             "who": "jingangjing"
-          },
-          {
-            "k": "遂问客",
-            "who": "huineng"
           }
         ]
       },
@@ -194,10 +186,6 @@
       "31": {
         "says": [
           {
-            "k": "门人诵偈",
-            "who": "menren"
-          },
-          {
             "k": "皆叹",
             "who": "menren"
           }
@@ -231,10 +219,6 @@
       "35": {
         "gist": "惠能闻偈知其未见本性，童子向他说明作偈传法之事。",
         "says": [
-          {
-            "k": "唱诵其偈",
-            "who": "tongzi"
-          },
           {
             "k": "遂问童子曰",
             "who": "huineng"
@@ -270,10 +254,6 @@
       "38": {
         "gist": "张日用高声读偈，惠能听后请他代写自己的偈。",
         "says": [
-          {
-            "k": "便高声读",
-            "who": "zhangriyong"
-          },
           {
             "k": "遂言",
             "who": "huineng"
@@ -354,13 +334,7 @@
         ]
       },
       "51": {
-        "gist": "惠能会意三更入室，闻讲《金刚经》而悟万法不离自性。",
-        "says": [
-          {
-            "k": "为说金刚经",
-            "who": "hongren"
-          }
-        ]
+        "gist": "惠能会意三更入室，闻讲《金刚经》而悟万法不离自性。"
       },
       "52": {
         "gist": "惠能说自性本净、不生灭、具足、不动摇，能生万法。",
@@ -631,10 +605,6 @@
       "0": {
         "gist": "惠能开说般若，指出佛性无别而愚智因迷悟有异",
         "says": [
-          {
-            "k": "韦使君请益",
-            "who": "weiqu"
-          },
           {
             "k": "告大众曰",
             "who": "huineng"
@@ -3301,14 +3271,6 @@
         {
           "at": {
             "ch": 1,
-            "seg": 3,
-            "k": "遂问客"
-          },
-          "note": "问"
-        },
-        {
-          "at": {
-            "ch": 1,
             "seg": 5,
             "k": "复问"
           },
@@ -4720,7 +4682,7 @@
             "seg": 38,
             "k": "便高声读"
           },
-          "note": "问"
+          "note": "言"
         },
         {
           "at": {
@@ -4899,52 +4861,6 @@
             "k": "韦公又问"
           },
           "note": "问"
-        }
-      ]
-    },
-    "person:dazhong": {
-      "kind": "person",
-      "name": "大众",
-      "items": [
-        {
-          "at": {
-            "ch": 3,
-            "seg": 10,
-            "k": "众皆顶礼云"
-          },
-          "note": "言"
-        },
-        {
-          "at": {
-            "ch": 3,
-            "seg": 13,
-            "k": "俱叹"
-          },
-          "note": "问"
-        },
-        {
-          "at": {
-            "ch": 6,
-            "seg": 8,
-            "k": "一时道"
-          },
-          "note": "言"
-        },
-        {
-          "at": {
-            "ch": 6,
-            "seg": 15,
-            "k": "大家岂不道"
-          },
-          "note": "言"
-        },
-        {
-          "at": {
-            "ch": 6,
-            "seg": 20,
-            "k": "总随我道"
-          },
-          "note": "言"
         }
       ]
     },
@@ -8381,7 +8297,8 @@
       "card": "p-hongren"
     },
     "menren": {
-      "name": "五祖门人"
+      "name": "五祖门人",
+      "kind": "role"
     },
     "shenxiu": {
       "name": "神秀",
@@ -8397,7 +8314,8 @@
       "set": "person:zhangriyong"
     },
     "tuzhong": {
-      "name": "徒众"
+      "name": "徒众",
+      "kind": "role"
     },
     "huiming": {
       "name": "惠明",
@@ -8424,7 +8342,8 @@
       "card": "p-weiqu"
     },
     "yumishiren": {
-      "name": "愚迷世人"
+      "name": "愚迷世人",
+      "kind": "role"
     },
     "pusajiejing": {
       "name": "菩萨戒经",
@@ -8435,10 +8354,12 @@
       "kind": "book"
     },
     "waiqiuzhe": {
-      "name": "执著外求者"
+      "name": "执著外求者",
+      "kind": "role"
     },
     "fahuidazhong": {
-      "name": "韦使君与官僚道俗"
+      "name": "韦使君与官僚道俗",
+      "kind": "role"
     },
     "liangwudi": {
       "name": "梁武帝"
@@ -8451,7 +8372,7 @@
     },
     "dazhong": {
       "name": "大众",
-      "set": "person:dazhong"
+      "kind": "role"
     },
     "weimingjing": {
       "name": "未具名经文",
@@ -8543,29 +8464,36 @@
       "card": "p-shenhui"
     },
     "zhaoshu": {
-      "name": "朝廷诏书"
+      "name": "朝廷诏书",
+      "kind": "book"
     },
     "anxiu": {
-      "name": "安、秀二师"
+      "name": "安、秀二师",
+      "kind": "role"
     },
     "xuejian": {
       "name": "薛简",
       "set": "person:xuejian"
     },
     "zhikongren": {
-      "name": "执空之人"
+      "name": "执空之人",
+      "kind": "role"
     },
     "wenfazhe": {
-      "name": "问法者"
+      "name": "问法者",
+      "kind": "role"
     },
     "dafazhe": {
-      "name": "答法者"
+      "name": "答法者",
+      "kind": "role"
     },
     "yingzhong": {
-      "name": "三郡官僚与门人缁白"
+      "name": "三郡官僚与门人缁白",
+      "kind": "role"
     },
     "liuzumenren": {
-      "name": "六祖门人"
+      "name": "六祖门人",
+      "kind": "role"
     }
   },
   "recite": [
