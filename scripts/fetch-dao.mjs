@@ -64,6 +64,10 @@ const BOOKS = [
     perPageChapter: true,
     exactChapters: 15,
     widenPunct: '()[]',   // 校勘记号「(毫)[豪]」(误字)[正字] 转全角「（毫）［豪］」,括号种类不变
+    // 不是讹字订正,是去页面标记:《知北游》「故以是非相x韲x* 也」里 x…x* 是维基编者给难字挂页脚注的记号
+    // (页脚说正字为上「敕」〔左旁作「朿」〕下「韭」,字库无其字,暂以形近的「韲」代)。页脚附注已随 {{footer}} 截掉,
+    // 这里只去记号与其后空格,保留编者所用代字「韲」,不另拟本字(2026-12-07)。
+    errata: [['相x韲x* 也', '相韲也']],
   },
   {
     slug: 'zhuangzi-zapian',
@@ -157,8 +161,15 @@ const BOOKS = [
 function parsePage(wikitext, warnings, pageName, opts = {}) {
   const chapters = []
   let current = null
-  for (const raw of wikitext.split('\n')) {
-    if (STOP_RE.test(raw)) break
+  let ended = false
+  for (const line of wikitext.split('\n')) {
+    if (ended || STOP_RE.test(line)) break
+    // {{footer}} 是页尾模板:其后只有维基编者的页脚附注,不入正文(2026-12-07,《知北游》页尾
+    // 「* True character resembles 敕 over 韭…見中文大辭典」一段英文字形说明曾被当成该章末段)。
+    // 模板常与末段正文同行,故只截掉模板及其后,同行正文照收。
+    const footerAt = line.indexOf('{{footer}}')
+    const raw = footerAt >= 0 ? line.slice(0, footerAt) : line
+    if (footerAt >= 0) ended = true
     const h = raw.match(/^(=+)\s*(.+?)\s*=+\s*$/)
     if (h) {
       const title = t2s(clean(h[2]))
