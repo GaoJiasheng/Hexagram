@@ -4,7 +4,7 @@
 //
 // 规则表在 scripts/lib/char-forms.mjs,t2s() 末尾调用同一张表,重抓得同样结果:
 //   ① 「乾」读 gān 的词按语境转「干」(泪始乾 / 乾姜 / 口乾 / 命理书里作天干的「乾」……),卦名与专名照留;
-//   ② OpenCC 不转的异体残留(衞 鬭 鬬 鬪 鄕 呉 黒 凖 囘 戸 脗 旡 曁)归规范简体(「鬬」同日补入)。
+//   ② OpenCC 不转的异体残留(衞 鬭 鬬 鬪 鄕 呉 黒 凖 囘 戸 脗 旡 曁)归规范简体(「鬬」同日补入);竖排冒号「︰」→「：」同日补入。
 // 为什么不重抓:CLAUDE.md「工程上踩过的坑」——整站重抓会把管线后来的改动一并带进旧书,**改字一类的全局订正走映射脚本直接改生成物**。
 //
 // 作用范围:原文生成物(src/data/<组>/classics)与引它的各层一并改——锚注 term、详注 k、白话引文、读法 k、组包 k、名句、
@@ -64,8 +64,15 @@ const PROTECT = [
   '古书写作「乾呕」，「乾」同「干」', // 中医组包·干呕
   '"aliases": [\n        "乾呕"\n      ]', // 中医组包·干呕卡的别称:旧写法作检索别名
 ]
-const shield = (s) => PROTECT.reduce((t, p, i) => t.replaceAll(p, `\u0000${i}\u0000`), s)
-const unshield = (s) => s.replace(/\u0000(\d+)\u0000/g, (_, i) => PROTECT[i])
+// 白话 figure 的 svg 串整串护住:书桌 desk-figs 以 svg 的哈希为键,svg 一改就脱钩(2026-12-07 补)
+const SVG_RE = /"svg": "(?:[^"\\]|\\.)*"/g
+let svgs = []
+const shield = (s) => {
+  svgs = []
+  const t = s.replace(SVG_RE, (m) => { svgs.push(m); return `\u0001${svgs.length - 1}\u0001` })
+  return PROTECT.reduce((x, p, i) => x.replaceAll(p, `\u0000${i}\u0000`), t)
+}
+const unshield = (s) => s.replace(/\u0000(\d+)\u0000/g, (_, i) => PROTECT[i]).replace(/\u0001(\d+)\u0001/g, (_, i) => svgs[i])
 const VAR_CHARS = [...VARIANT_FIX.keys()]
 let nGan = 0, nVar = 0, nFiles = 0
 const skipped = []
