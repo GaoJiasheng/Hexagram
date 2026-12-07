@@ -325,9 +325,9 @@ struct ReaderScreen: View {
         case .card(let c):
             studyBrowser(.card(c))
         case .paths:
-            PathSheet(book: model.book, pack: model.pack, current: model.pathKey) { k in
+            PathSheet(book: model.book, pack: model.pack, current: model.pathKey, currentChapter: model.current.ch, pick: { k in
                 withAnimation(.easeOut(duration: 0.2)) { model.setPath(k) }
-            }
+            }, restart: { model.goToPathStart() })
         case .study(let r):
             studyBrowser(r)
         case .toc:
@@ -1149,8 +1149,15 @@ struct ReaderScreen: View {
             Button { model.touch(); sheet = .paths } label: {
                 HStack(spacing: 4) {
                     Image(systemName: "line.3.horizontal.decrease").font(Fonts.sys(11, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(theme.accentColor)
+                    // 手排次序的路径(帛书的次序……):注「第 N / M 处」,放不下先省章名、再省处数
+                    let where_: String? = p.isOrdered ? p.position(r.ch).map { "第 \($0) / \(p.order.count) 处" } : nil
                     ViewThatFits(in: .horizontal) {
-                        Text("读法 · \(p.title)  ").foregroundStyle(theme.accentColor) + Text(model.chapter(r.ch).title).foregroundStyle(Ink.faint)
+                        if let w = where_ {
+                            Text("读法 · \(p.title)  ").foregroundStyle(theme.accentColor) + Text(w + "  ").foregroundStyle(Ink.soft) + Text(model.chapter(r.ch).title).foregroundStyle(Ink.faint)
+                            Text("读法 · \(p.title)  ").foregroundStyle(theme.accentColor) + Text(w).foregroundStyle(Ink.soft)
+                        } else {
+                            Text("读法 · \(p.title)  ").foregroundStyle(theme.accentColor) + Text(model.chapter(r.ch).title).foregroundStyle(Ink.faint)
+                        }
                         Text("读法 · \(p.title)").foregroundStyle(theme.accentColor)
                     }
                     .font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).lineLimit(1)
@@ -1158,7 +1165,7 @@ struct ReaderScreen: View {
                 .padding(.vertical, 15).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("读法生效中，\(p.title)")
+            .accessibilityLabel("读法生效中，\(p.title)" + (p.isOrdered ? p.position(r.ch).map { "，按此序第 \($0) 处，共 \(p.order.count) 处" } ?? "" : ""))
             .accessibilityHint("换一条读法或退出")
             Spacer(minLength: 6)
             Button { withAnimation(.easeOut(duration: 0.2)) { model.setPath(nil) } } label: {
@@ -1264,7 +1271,7 @@ struct ReaderScreen: View {
                     }
                     .padding(.top, 4)
                 }
-                if last {
+                if last && next == nil {      // 手排次序的路径走到全书末章时还有下一处(帛书的次序:八十一章之后是第一章),先接着走
                     FinishButton(pack: model.pack, finish: {
                         model.pause()            // 先结清这一段,账单里有它
                         FinishedStore.shared.markFinished(model.pack)

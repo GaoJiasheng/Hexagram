@@ -849,6 +849,25 @@ struct PathPlan: Equatable {
     var title: String
     var note: String?
     var chapters: [Int: Span]
+    /// 路径上的章,按路径的次序:手排的路径(items)保留作者给的次序(帛书的次序德经在前、先上再下后中……),
+    /// 规则路径(故事 / 层 / 说话人 / 汇读)按章号。与网站 build-study-assets 的 `c` 同一口径。
+    var order: [Int] = []
+
+    /// 次序不是章号升序:上一处 / 下一处照路径次序走,表单与筛读条注「按此序」。
+    var isOrdered: Bool { order.indices.dropFirst().contains { order[$0] < order[$0 - 1] } }
+    /// 当前章是路径上的第几处(1 起);不在路径上为 nil。
+    func position(_ ch: Int) -> Int? { order.firstIndex(of: ch).map { $0 + 1 } }
+    /// 路径次序上的下一章 / 上一章:当前章在路径上按它在 order 里的位置走;不在路径上的(无从定位)退回按章号找最近的前后一处。
+    func next(after ch: Int) -> Int? {
+        if let i = order.firstIndex(of: ch) { return order.indices.contains(i + 1) ? order[i + 1] : nil }
+        return order.first { $0 > ch }
+    }
+    func prev(before ch: Int) -> Int? {
+        if let i = order.firstIndex(of: ch) { return i > 0 ? order[i - 1] : nil }
+        return order.last { $0 < ch }
+    }
+    /// 从 ch 起落到路径上:ch 在路径上就是它;否则路径次序上第一处章号不小于 ch 的,再没有就回到起点。
+    func landing(from ch: Int) -> Int? { onPath(ch) ? ch : (order.first { $0 >= ch } ?? order.first) }
 
     /// 全是整章(先读四篇、道经、只读内篇):正文不筛,只管目录变淡与翻页跳章。
     var isChapterLevel: Bool { chapters.values.allSatisfy { $0 == .whole } }
@@ -903,8 +922,10 @@ extension StudyPack {
     /// rule: story(故事起止之内)· layer(标了这一层的段,与 layers[].chapters 盖住的整章)· speaker(这个人开口的段)· set(汇读各处)。
     func plan(_ p: ReadPath, chapters n: Int, segs: (Int) -> Int) -> PathPlan {
         var out: [Int: PathPlan.Span] = [:]
+        var seen: [Int] = []          // 手排路径的章,按 items 里第一次出现的先后
         func add(_ ch: Int, _ seg: Int?) {
             guard (1...max(n, 1)).contains(ch) else { return }
+            if !seen.contains(ch) { seen.append(ch) }
             guard let seg else { out[ch] = .whole; return }
             if case .whole = out[ch] { return }
             guard seg >= 0, seg < segs(ch) else { return }
@@ -935,7 +956,10 @@ extension StudyPack {
         } else if let k = p.set, let st = sets[k] {
             for it in st.items where it.at.book == nil { add(it.at.ch, it.at.seg) }
         }
-        return PathPlan(key: p.key, title: p.title, note: p.note, chapters: out)
+        var plan = PathPlan(key: p.key, title: p.title, note: p.note, chapters: out)
+        let manual = !(p.items ?? []).isEmpty
+        plan.order = manual ? seen.filter(plan.onPath) : out.keys.filter(plan.onPath).sorted()
+        return plan
     }
 }
 

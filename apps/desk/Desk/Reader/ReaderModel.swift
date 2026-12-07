@@ -113,11 +113,16 @@ final class ReaderModel {
         return plan.chapters.isEmpty ? nil : plan
     }
 
-    /// 路径上从 ch 起(含)往后第一章;没有就从头找。
+    /// 落到路径上:ch 在路径上就是它;否则路径次序上第一处章号不小于 ch 的,没有就回到路径起点。
     private func pathChapter(from ch: Int) -> Int? {
         guard let p = plan else { return ch }
-        let n = pack.chapters.count
-        return (ch...max(ch, n)).first(where: p.onPath) ?? (1...max(n, 1)).first(where: p.onPath)
+        return p.landing(from: ch)
+    }
+
+    /// 回到读法的起点(手排次序的路径:帛书的次序从德经第三十八章起)。
+    func goToPathStart() {
+        guard let first = plan?.order.first else { return }
+        jump(toChapter: first)
     }
 
     /// 选一条读法(nil = 通读全书)。停在同一段;这一章不在路径上的,挪到路径上的下一章。
@@ -135,17 +140,14 @@ final class ReaderModel {
         rebuild()
     }
 
-    /// 读法里下一章 / 上一章(没有读法就是相邻一章)。
+    /// 读法里下一章 / 上一章(没有读法就是相邻一章)。读法按路径的次序走(帛书的次序:第八十一章之后是第一章)。
     func nextChapter(after ch: Int) -> Int? {
-        let n = pack.chapters.count
-        guard ch < n else { return nil }
-        guard let p = plan else { return ch + 1 }
-        return ((ch + 1)...n).first(where: p.onPath)
+        if let p = plan { return p.next(after: ch) }
+        return ch < pack.chapters.count ? ch + 1 : nil
     }
     func prevChapter(before ch: Int) -> Int? {
-        guard ch > 1 else { return nil }
-        guard let p = plan else { return ch - 1 }
-        return (1..<ch).reversed().first(where: p.onPath)
+        if let p = plan { return p.prev(before: ch) }
+        return ch > 1 ? ch - 1 : nil
     }
 
     /// 点开一处略掉的段:只展开这一处,落到它的第一段。

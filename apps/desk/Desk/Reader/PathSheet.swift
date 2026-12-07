@@ -9,7 +9,11 @@ struct PathSheet: View {
     let pack: BookPack
     /// 当前生效的路径键(nil = 通读)。
     let current: String?
+    /// 阅读页现在在第几章:手排次序的路径(帛书的次序……)走到中途时,表单里出「回到起点」。
+    var currentChapter: Int = 1
     var pick: (String?) -> Void
+    /// 回到当前读法的起点(路径次序上的第一处);nil = 不出这一钮。
+    var restart: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var showAllSpeakers = false
     private static let speakerFold = 16
@@ -82,10 +86,33 @@ struct PathSheet: View {
         let count: String = plan.isChapterLevel ? "\(plan.chapterCount) \(book.unit)"
             : "\(plan.chapterCount) \(book.unit) · \(plan.segCount { ch in chs.indices.contains(ch - 1) ? chs[ch - 1].segs.count : 0 }) 段"
         // 按整章(整篇)点名的读法(课本篇目、先读几篇):篇名排在说明下面,一眼看得到是哪几篇(规格 §8.8 W5)
+        // 篇名按路径的次序排(手排的「先读四篇」是 7、8、2、4,不按章号重排)
         let named = plan.isChapterLevel && !(p.items ?? []).isEmpty && plan.chapterCount <= 30
-        let detail: String? = named ? plan.chapters.keys.filter(plan.onPath).sorted().compactMap { chs[safe: $0 - 1]?.title }.filter { !$0.isEmpty }.joined(separator: " · ") : nil
-        return row(title: p.title, note: p.note, count: plan.chapters.isEmpty ? "暂无" : count, on: current == p.key, key: p.key, enabled: !plan.chapters.isEmpty,
-                   detail: detail.flatMap { $0.isEmpty ? nil : $0 })
+        let detail: String? = named ? plan.order.compactMap { chs[safe: $0 - 1]?.title }.filter { !$0.isEmpty }.joined(separator: " · ") : nil
+        let on = current == p.key
+        // 次序不是章号升序的:注「按此序」(上一处 / 下一处照它走);正生效、且已走到第二处往后的,另出「回到起点」
+        let ordered = plan.isOrdered
+        let pos = on && ordered ? plan.position(currentChapter) : nil
+        let tail = ordered ? " · 按此序" : ""
+        return VStack(alignment: .leading, spacing: 0) {
+            row(title: p.title, note: p.note, count: plan.chapters.isEmpty ? "暂无" : count + tail, on: on, key: p.key, enabled: !plan.chapters.isEmpty,
+                detail: detail.flatMap { $0.isEmpty ? nil : $0 })
+            if let pos, pos > 1, let restart, let first = plan.order.first {
+                Button { restart(); dismiss() } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrow.uturn.backward").font(Fonts.sys(12, weight: .semibold))
+                        Text("回到起点").font(Fonts.sys(14, weight: .semibold))
+                        Text("现在第 \(pos) / \(plan.order.count) 处 · 起点是\(chs[safe: first - 1]?.numberedLabel(unit: book.unit, spaced: false) ?? "第 \(first) \(book.unit)")")
+                            .font(Fonts.sys(12.5)).foregroundStyle(Ink.faint)
+                    }
+                    .foregroundStyle(accent)
+                    .padding(.vertical, 10).padding(.leading, 30).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .overlay(alignment: .bottom) { Rectangle().fill(Ink.line).frame(height: 0.5) }
+                .accessibilityLabel("回到「\(p.title)」的起点，现在第 \(pos) 处，共 \(plan.order.count) 处")
+            }
+        }
     }
 
     private func row(title: String, note: String?, count: String, on: Bool, key: String?, enabled: Bool = true, detail: String? = nil) -> some View {
