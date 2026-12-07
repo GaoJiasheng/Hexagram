@@ -78,3 +78,53 @@ export function widenPunct(text, spec) {
   }
   return { text: out, n, skipped }
 }
+
+// ── 我方行文(延伸等人工内容)里的半角标点 → 全角(2026-12-07,书桌复走「交主会话」) ──
+// 与原文层的 widenPunct 不同,这里是自写的中文行文,中西夹排更多(年份「(1075)」、梵语「(araṇya)」、西文书名),护栏按「标点属于谁」判:
+//   , ; : ? !  —— 前一字是西文字母 / 数字、后一字也是西文 / 空格 / 串尾(「Ching: A」「What?」「1,000」)才是西文标点,不动;
+//                 其余(前一字是汉字或全角标点,或后一字是汉字:「已久;1973 年」「saṃjñā,取相」)转全角,并吃掉其后夹在中文前的半角空格。
+//   ( )         —— 成对处理:括内有汉字或只是数字年份(「(1075)」「(984—1082,浙江…)」)且左括号前不是西文字母的,两只一起转;
+//                 括内全是西文(拼音 / 梵语 / 西文书名「(jian)」「(araṇya)」)不动;落单的括号不动、记入 kept。
+// 只换符号不动文字:调用方应核「去掉标点后与原串逐字相等」。
+const LATIN = /[A-Za-z0-9À-ɏḀ-ỿ]/
+const LATIN_LETTER = /[A-Za-zÀ-ɏḀ-ỿ]/
+const HAN_ANY = /[㐀-鿿豈-﫿\u{20000}-\u{3134f}]/u
+const PROSE_STD = { ',': '，', '?': '？', ';': '；', ':': '：', '!': '！', '(': '（', ')': '）' }
+
+/** @returns {{ text: string, n: number, kept: string[] }} */
+export function widenProse(text, { protect } = {}) {
+  const cps = [...text]
+  const out = cps.slice()
+  const kept = []
+  let n = 0
+  const snip = (i) => cps.slice(Math.max(0, i - 8), i + 9).join('')
+  const isProtected = (i) => protect && protect(cps, i)
+  // 括号配对
+  const stack = []
+  const pairs = []
+  cps.forEach((c, i) => {
+    if (c === '(') stack.push(i)
+    else if (c === ')') { if (stack.length) pairs.push([stack.pop(), i]); else kept.push(snip(i) + '(落单右括号)') }
+  })
+  for (const i of stack) kept.push(snip(i) + '(落单左括号)')
+  for (const [a, b] of pairs) {
+    const inner = cps.slice(a + 1, b).join('')
+    const prev = cps[a - 1] ?? ''
+    const ok = HAN_ANY.test(inner) || (!LATIN_LETTER.test(inner) && !LATIN_LETTER.test(prev))
+    if (!ok) { kept.push(snip(a)); continue }
+    if (isProtected(a) || isProtected(b)) { kept.push(snip(a) + '(原文窗口)'); continue }
+    out[a] = '（'; out[b] = '）'; n += 2
+  }
+  for (let i = 0; i < cps.length; i++) {
+    const c = cps[i]
+    if (!',;:?!'.includes(c)) continue
+    const prev = cps[i - 1] ?? '', next = cps[i + 1] ?? ''
+    const western = LATIN.test(prev) && (next === '' || /[\x00-\x7f]/.test(next) || LATIN.test(next))
+    if (western) continue
+    if (isProtected(i)) { kept.push(snip(i) + '(原文窗口)'); continue }
+    out[i] = PROSE_STD[c]
+    n++
+    if (next === ' ' && i + 2 < cps.length && !/[\x00-\x7f]/.test(cps[i + 2])) out[i + 1] = ''
+  }
+  return { text: out.join(''), n, kept }
+}
