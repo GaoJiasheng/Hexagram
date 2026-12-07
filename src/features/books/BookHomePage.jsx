@@ -9,6 +9,7 @@ import { useBookAccess, useBook } from './useBooks.js'
 import BooksGate from './BooksGate.jsx'
 import CommentSection from '../comments/CommentSection.jsx'
 import { loadArticle, loadMindmap, loadOverview } from './bookContent.js'
+import { bookStatus, chapterLabel, markOpened } from './bookProgress.js'
 import './books.css'
 
 export default function BookHomePage() {
@@ -22,6 +23,8 @@ export default function BookHomePage() {
   const [overview, setOverview] = useState(null)
   const [loading, setLoading] = useState(true)
   const [drawer, setDrawer] = useState(null)
+  // 抽屉关上(可能在里面读完了一章)后重算读况
+  const [tick, setTick] = useState(0)
   usePageTitle(state === 'ready' && book ? `${book.title} · 观书` : null, state === 'ready' ? '观象' : '观象 · 古籍研读站')
 
   useEffect(() => {
@@ -50,16 +53,22 @@ export default function BookHomePage() {
   const openOverview = () => {
     const base = { href: `/books/${slug}/overview`, brand: `一篇文章读懂《${book.title}》`, chap: '全书总览', data: overview }
     setDrawer(base)
+    markOpened(slug, 0)
     if (!overview) loadOverview(slug).then((d) => setDrawer((cur) => (cur && cur.href === base.href ? { ...cur, data: d } : cur)))
   }
   const openChapter = (no) => {
     const c = (book.chapters || []).find((x) => String(x.no) === String(no))
     const base = { href: `/books/${slug}/${no}`, brand: book.title, chap: `第${no}章 · ${c ? c.title : ''}`, data: null }
     setDrawer(base)
+    markOpened(slug, Number(no))
     loadArticle(slug, no).then((d) => setDrawer((cur) => (cur && cur.href === base.href ? { ...cur, data: d } : cur)))
   }
   // 普通左键 → 弹抽屉;⌘/Ctrl/Shift/中键 保留「新标签打开该 URL」的原生行为
   const soft = (e, fn) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); fn() }
+  void tick
+  const st = bookStatus(book)
+  const total = (book.chapters || []).length
+  const resumeHref = st.last == null ? `/books/${slug}/overview` : st.last === 0 ? `/books/${slug}/overview` : `/books/${slug}/${st.last}`
 
   return (
     <div className="book-home" data-site="portal">
@@ -72,12 +81,21 @@ export default function BookHomePage() {
         <h1 className="book-home__title">{book.title}</h1>
         <div className="book-home__by">{book.subtitle ? `${book.subtitle} · ` : ''}{book.author}</div>
         <p className="book-home__one">{book.oneLine}</p>
+        <div className="book-home__go">
+          <Link to={resumeHref} className="book-home__resume">
+            {st.last == null ? '从总览读起' : '接着读'}
+            <span className="book-home__resume-sub">{st.last == null ? '一篇文章读懂全书，再逐章细读' : chapterLabel(book, st.last)}</span>
+          </Link>
+          {(st.doneCount > 0 || st.finished) && (
+            <span className="book-home__tally">{st.finished ? `学完 · ${total} 章` : `读完 ${st.doneCount} / ${total} 章`}</span>
+          )}
+        </div>
       </div>
 
       <MindTree data={mind} onOpenChapter={(n) => n.ref && openChapter(n.ref.ch)} />
 
       <Link to={`/books/${slug}/overview`} className="book-overview-cta" onClick={(e) => soft(e, openOverview)}>
-        <div className="book-overview-cta__t">一篇文章读懂《{book.title}》 ↗</div>
+        <div className="book-overview-cta__t">一篇文章读懂《{book.title}》 ↗{st.doneSet.has(0) && <span className="book-overview-cta__done">读过</span>}</div>
         {overview?.hero?.headline && <div className="book-overview-cta__h">{overview.hero.headline}</div>}
       </Link>
 
@@ -85,9 +103,14 @@ export default function BookHomePage() {
         <h2 className="book-toc__h">章节 · 逐章详读</h2>
         <div className="book-toc__list">
           {(book.chapters || []).map((c) => (
-            <Link key={c.no} to={`/books/${slug}/${c.no}`} className="book-toc__item" onClick={(e) => soft(e, () => openChapter(c.no))}>
+            <Link key={c.no} to={`/books/${slug}/${c.no}`}
+              className={'book-toc__item' + (st.doneSet.has(Number(c.no)) ? ' is-done' : st.touchedSet.has(Number(c.no)) ? ' is-touched' : '') + (st.last === Number(c.no) ? ' is-last' : '')}
+              onClick={(e) => soft(e, () => openChapter(c.no))}>
               <span className="book-toc__no">{c.no}</span>
               <span className="book-toc__t">{c.title}</span>
+              <span className="book-toc__mark" aria-label={st.doneSet.has(Number(c.no)) ? '读完' : st.last === Number(c.no) ? '上次读到这里' : st.touchedSet.has(Number(c.no)) ? '读过一些' : undefined}>
+                {st.doneSet.has(Number(c.no)) ? '✓' : st.last === Number(c.no) ? '读到这' : st.touchedSet.has(Number(c.no)) ? '◐' : ''}
+              </span>
             </Link>
           ))}
         </div>
@@ -102,7 +125,7 @@ export default function BookHomePage() {
         chap={drawer?.chap}
         data={drawer?.data}
         onFull={() => { const h = drawer.href; setDrawer(null); nav(h) }}
-        onClose={() => setDrawer(null)}
+        onClose={() => { setDrawer(null); setTick((t) => t + 1) }}
       />
     </div>
   )

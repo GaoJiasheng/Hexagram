@@ -141,9 +141,9 @@
 .book-article__nav a { color: var(--ink-soft); } .book-article__nav a:hover { color: var(--cinnabar); }
 
 @media (max-width: 720px) {
-  .book-article { grid-template-columns: 1fr; }
-  .book-article__toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px; }
-  .book-article__tocsep { display: none; }
+  .book-article { grid-template-columns: 1fr; gap: 12px; }
+  /* 手机:左栏目录不摆(十几章摊成几行会把正文挤到半屏以下),换成一行「目录 ▾」 */
+  .book-article__toc { display: none; }
 }
 @media (max-width: 640px) {
   .books-grid { grid-template-columns: 1fr; }
@@ -163,3 +163,102 @@
 .books-shelf-link { margin: 6px 0 0; font-size: .8rem; }
 .books-shelf-link a { color: var(--ink-faint); text-decoration: none; border-bottom: 0.5px solid var(--line); }
 .books-shelf-link a:hover { color: var(--cinnabar-pure); }
+
+/* ── 2026-12 观书交互打磨(docs/books-interaction-polish.md)── */
+
+/* 书架:搜索 + 排序一行,标签带本数 */
+.books-tools { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: center; align-items: center; margin: 6px auto 0; max-width: 720px; }
+.books-search { flex: 1 1 260px; min-width: 0; font: inherit; font-size: .92rem; padding: 9px 14px; border-radius: 999px;
+  border: 0.5px solid var(--line); background: var(--paper-raised); color: var(--ink); }
+.books-search:focus { outline: none; border-color: var(--cinnabar-pure); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cinnabar-pure) 14%, transparent); }
+.books-sort { display: inline-flex; border: 0.5px solid var(--line); border-radius: 999px; overflow: hidden; flex: 0 0 auto; }
+.books-sort__btn { font: inherit; font-family: var(--font-serif); font-size: .84rem; padding: 7px 13px; min-height: 36px; border: 0; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.books-sort__btn + .books-sort__btn { border-left: 0.5px solid var(--line); }
+.books-sort__btn.is-on { background: var(--cinnabar); color: var(--paper-raised); }
+.books-tag__n { font-size: .74em; opacity: .62; margin-left: 2px; font-variant-numeric: tabular-nums; }
+.books-count { text-align: center; color: var(--ink-faint); font-size: .84rem; margin: -10px 0 16px; }
+.books-count__clear { margin-left: 10px; font: inherit; font-size: .84rem; border: 0; background: none; color: var(--cinnabar-pure); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.books-empty .books-tag { margin-top: 10px; }
+.book-card__read { margin-top: 8px; font-size: .78rem; color: color-mix(in srgb, var(--card-accent, var(--cinnabar-pure)) 75%, var(--ink)); }
+.book-card__read--done { color: var(--cinnabar-pure); font-weight: 600; }
+
+/* 书架:接着读 */
+.books-recent { max-width: 880px; margin: 0 auto 18px; }
+.books-recent__h { font-family: var(--font-serif); font-size: .95rem; color: var(--ink-soft); font-weight: 600; margin: 0 0 8px; }
+.books-recent__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.books-recent__item { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 10px; text-decoration: none;
+  background: var(--paper-raised); border: 0.5px solid var(--line); border-left: 3px solid var(--card-accent, var(--cinnabar-pure)); }
+.books-recent__item:hover { text-decoration: none; border-color: color-mix(in srgb, var(--card-accent, var(--cinnabar-pure)) 55%, var(--line)); }
+.books-recent__t { font-family: var(--font-serif); color: var(--ink); font-size: .98rem; }
+.books-recent__c { font-size: .78rem; color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 书主页:接着读 / 从总览读起 */
+.book-home__go { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 18px auto 4px; }
+.book-home__resume { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 11px 26px; border-radius: 14px;
+  background: var(--cinnabar-pure); color: #fff; font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; text-decoration: none; min-width: 220px; }
+.book-home__resume:hover { text-decoration: none; filter: brightness(1.06); }
+.book-home__resume-sub { font-size: .78rem; font-weight: 400; opacity: .88; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.book-home__tally { font-size: .8rem; color: var(--ink-faint); }
+.book-overview-cta__done { margin-left: 10px; font-size: .72rem; font-weight: 400; padding: 1px 8px; border-radius: 999px; border: 0.5px solid currentColor; vertical-align: 3px; }
+.book-toc__item { position: relative; }
+.book-toc__mark { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: .74rem; color: var(--ink-faint); }
+.book-toc__item.is-done .book-toc__mark { color: var(--cinnabar-pure); font-size: .9rem; }
+.book-toc__item.is-done .book-toc__t { color: var(--ink-soft); }
+.book-toc__item.is-last { border-color: color-mix(in srgb, var(--cinnabar-pure) 45%, var(--line)); }
+.book-toc__item.is-last .book-toc__mark { color: var(--cinnabar-pure); }
+
+/* 文章页:顶上读到几成的细条 */
+.book-article__bar { position: fixed; left: 0; right: 0; top: 0; height: 2.5px; z-index: 60; pointer-events: none; }
+.book-article__bar span { display: block; height: 100%; background: var(--book-accent, var(--cinnabar-pure)); transform-origin: 0 50%; transition: transform .2s ease-out; }
+/* 章题头 */
+.book-article__head { margin: 4px 0 18px; }
+.book-article__kicker { font-size: .8rem; letter-spacing: .08em; color: var(--book-accent, var(--cinnabar-pure)); font-weight: 600; }
+.book-article__title { font-family: var(--font-serif); font-size: clamp(1.5rem, 4.6vw, 2rem); line-height: 1.35; color: var(--ink); margin: 6px 0 6px; }
+.book-article__meta { font-size: .8rem; color: var(--ink-faint); }
+.book-article__resume { display: block; margin: 0 0 16px; font: inherit; font-size: .84rem; padding: 7px 14px; border-radius: 999px;
+  border: 0.5px solid color-mix(in srgb, var(--cinnabar-pure) 40%, var(--line)); background: color-mix(in srgb, var(--cinnabar-pure) 6%, var(--paper-raised));
+  color: var(--cinnabar-pure); cursor: pointer; }
+/* 目录里读完的章 */
+.book-article__tocitem { display: flex; gap: 0; align-items: baseline; }
+.book-article__tocitem .book-article__tocno { flex: 0 0 auto; }
+.book-article__tocdone { margin-left: auto; padding-left: 8px; color: var(--cinnabar-pure); font-size: .78rem; }
+.book-article__tocitem.is-done:not(.is-cur) { color: var(--ink-faint); }
+/* 门户主题下 --cinnabar 被 muted 成灰褐:当前章用真朱 */
+.book-article__tocitem.is-cur { color: var(--cinnabar-pure); border-left-color: var(--cinnabar-pure); }
+/* 手机目录:一行「目录 · 第3章 / 共 8 章 ▾」,点开是整列 */
+.book-article__toc-m { display: none; }
+@media (max-width: 720px) {
+  .book-article__toc-m { display: block; grid-column: 1 / -1; border: 0.5px solid var(--line); border-radius: 12px; background: var(--paper-raised); }
+  .book-article__toc-m > summary { list-style: none; cursor: pointer; padding: 11px 14px; font-family: var(--font-serif); font-size: .92rem; color: var(--ink); min-height: 44px; box-sizing: border-box; }
+  .book-article__toc-m > summary::-webkit-details-marker { display: none; }
+  .book-article__toc-m > summary::after { content: '▾'; float: right; color: var(--ink-faint); }
+  .book-article__toc-m[open] > summary::after { content: '▴'; }
+  .book-article__toc-m-n { color: var(--ink-faint); font-size: .84rem; }
+  .book-article__toc-m-list { display: flex; flex-direction: column; gap: 2px; padding: 0 6px 8px; max-height: 60vh; overflow: auto; }
+  .book-article__toc-m-list .book-article__tocitem { padding: 9px 10px; }
+}
+/* 篇末翻章:两张卡,手机上竖排 */
+.book-article__nav a { display: flex; flex-direction: column; gap: 3px; max-width: 48%; padding: 12px 14px; border-radius: 12px; border: 0.5px solid var(--line);
+  background: var(--paper-raised); text-decoration: none; line-height: 1.45; }
+.book-article__nav a:hover { border-color: var(--cinnabar-pure); text-decoration: none; }
+.book-article__nav small { font-family: var(--font-sans, inherit); font-size: .74rem; color: var(--ink-faint); }
+.book-article__nav-next { margin-left: auto; text-align: right; }
+@media (max-width: 560px) {
+  .book-article__nav { flex-direction: column; }
+  .book-article__nav a { max-width: none; }
+}
+/* 文章页顶条:书名返回链接不许被字号钮挤成一字一行(此前手机上「← 第二座山」竖着排了五行);放不下时字号钮换到下一行 */
+.book-article__topbar { flex-wrap: wrap; gap: 8px 12px; }
+.book-article__back { flex: 1 1 auto; min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.book-article__topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+@media (max-width: 560px) {
+  .book-article__back { flex-basis: 100%; padding-left: 0; }
+  .book-article__topbar-right { width: 100%; justify-content: space-between; }
+}
+/* 观书里「中心思想」框:手机上签条放到上面一行,正文用满宽(并排时正文栏只剩六成宽,一句话折成十几行) */
+@media (max-width: 560px) {
+  .book-article .baihua-idea { flex-direction: column; gap: 6px; }
+  .book-article .baihua-idea__tag { align-self: flex-start; }
+}
+.book-article .baihua-idea__tag { background: var(--book-accent, var(--cinnabar-pure)); }
+.book-article .baihua-idea { background: color-mix(in srgb, var(--book-accent, var(--cinnabar-pure)) 7%, transparent); }
