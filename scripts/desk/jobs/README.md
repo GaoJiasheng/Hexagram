@@ -8,7 +8,7 @@
 
 | 活 | 状态 | 单元 | 估价 | 样例 |
 |---|---|---|---|---|
-| `songci-xu` 宋词 20 首补小序 | 就绪 19 首(《霓裳中序第一》没搜到候选,缺料) | 19 单元,一首一个 | 约 54 万 token ≈ 0.9 点 | `scripts/.desk-jobs/songci-xu/sample/66.prompt.md`、`in/66.json` |
+| `songci-xu` 宋词 20 首补小序 | **已做完(2026-12-07,owner 改由 Claude 做,不再排 Codex)**:17 首补回;李元膺《洞仙歌》、吴文英《惜黄花慢》、周密《曲游春》三首维基文库各本均不载序,仍作「（小序略）」 | — | — | 见下「跑完之后」songci-xu 一节 |
 | `yiwen-fix` 站内译文疑误提案 | 就绪 | 108 单元 / 1028 条 | 约 380 万 token ≈ 6.5 点 | `scripts/.desk-jobs/yiwen-fix/sample/bing--liutao-01.prompt.md` |
 | `hezhongshishou` 河中石兽课本版 | **暂缓(缺料 + 口径待定)** | — | 料到后 Codex ≈ 0.3 点 | — |
 | `pipaxing` 琵琶行课本版 | **暂缓(缺料;无损方案可行)** | — | 料到后 ≈ 0.1–0.3 点 | — |
@@ -34,7 +34,9 @@ tail -f scripts/.desk-jobs/cq.log                # 进度;各活明细在 script
 
 ## 跑完之后(Claude 的活)
 
-**songci-xu**:`node scripts/desk/jobs/songci-xu.mjs report` → 读 `report.md`,逐首核序文出处与译注。采纳的:
+**songci-xu**(2026-12-07 已照下面做完:一首一个 Claude 代理起草 + 一首一个独立代理复核,复核的必改项逐条采纳;prep 漏掉的 3 首〔念奴娇·闹红一舸、霓裳中序第一、月下笛〕补抓作者词集整卷后认出。
+四庫扫描页的 `{{SKchar}}` 缺字要还原——庆宫春序「玉峰重疉䕶云衣」的「疉」prep 时被吞,管线加 `skchar` 选项;序跨两张 Page: 的用 `pages[]`,写在 header notes 里的用 `fromNotes`):
+`node scripts/desk/jobs/songci-xu.mjs report` → 读 `report.md`,逐首核序文出处与译注。采纳的:
 1. `fetch-corpus.mjs` 的 `prefaceExcerpts` 加两个选项:`replaceFirst: '（小序略）'`——命中时**顶替第 0 段**(序多段则并成一段),不前插,段号不动;
    `unwrapStar: true`——单篇页把序包在 `{{*|…}}` / `{{-|…}}` 里(揚州慢、暗香、翠樓吟),管线的 stripStarTemplates 会整段剔掉,须先解包;序写在 header `notes` 里的(永遇樂·璧月初晴)另取。
 2. `scripts/corpus/songci.config.mjs` 的 songci300 加 `prefaceExcerpts: [{ no, title, page, start, end, replaceFirst }]`(page/start/end 取 out 里的 pick)。

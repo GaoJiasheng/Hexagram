@@ -573,7 +573,8 @@ function extractExcerpt(wt, ex) {
       else { cur = [simp]; groups.push(cur) }
     }
     let paras = groups.map((g) => g.join(''))
-    const text = paras.join('\n')
+    // joinAll:扫描页(四庫 / 叢刊 Page:)按版面一列一行、行间或有空行,一句常跨两行——整页并成一行再按起止标记切
+    const text = paras.join(ex.joinAll ? '' : '\n')
     const start = ex.start ? t2s(ex.start) : null
     const end = ex.end ? t2s(ex.end) : null
     let si = 0, ei = text.length
@@ -609,10 +610,10 @@ async function main() {
   const allPages = BOOKS.flatMap((b) => (b.localFile ? [] : b.groupPages
     ? b.groupPages.flatMap((g) => g.pages.map((p) => (typeof p === 'string' ? p : p.page)))
     : b.excerpts ? [...new Set(b.excerpts.map((x) => x.page))]
-    : b.pages).concat((b.prefaceExcerpts || []).map((x) => x.page)))
+    : b.pages).concat((b.prefaceExcerpts || []).flatMap((x) => x.pages || [x.page])))
   // 四庫全書本的书另需抓一张缺字对照表(维基文库自有的 Module:SKchar,见 skqsTransform 说明);
-  // 它与经文页走同一个缓存,不另建数据文件。没有 skqs 书时不抓。
-  const needSkChar = BOOKS.some((b) => b.skqs)
+  // 它与经文页走同一个缓存,不另建数据文件。没有 skqs 书(也没有取自四庫扫描页的序摘录)时不抓。
+  const needSkChar = BOOKS.some((b) => b.skqs || (b.prefaceExcerpts || []).some((x) => x.skchar))
   const pages = await fetchPages(needSkChar ? [...allPages, SKCHAR_MOD] : allPages)
   const skMap = needSkChar ? parseSkCharTable(pages[SKCHAR_MOD]) : {}
   if (needSkChar) console.log(`已载入 ${SKCHAR_MOD} 缺字表 ${Object.keys(skMap).length} 条`)
@@ -859,10 +860,30 @@ async function main() {
     for (const pe of book.prefaceExcerpts || []) {
       const c = chapters.find((x) => x.no === pe.no)
       if (!c || (pe.title && c.title !== pe.title)) { errors.push(`${book.title}: 序摘录第 ${pe.no} 篇(${pe.title})对不上章`); continue }
-      const got = extractExcerpt(pages[pe.page] || '', pe)
+      // 宋词三百首补回小序(2026-12-07)的几个选项,古文那一条不用、行为不变:
+      //   pages[]    —— 序跨两张扫描页(Page:…djvu/n)时按序拼接;Page: 页的 <noinclude> 页眉页脚不入正文
+      //   fromNotes  —— 序写在单篇页 header 的 notes 里(永遇乐·璧月初晴),只取 notes 那一行
+      //   unwrapStar —— 单篇页把序包在 {{*|…}} / {{-|…}} 里(扬州慢、暗香、翠楼吟),stripStarTemplates 会整段剔掉,先解包
+      //   skchar     —— 四庫扫描页的 {{SKchar|编号}} 缺字按 skqsTransform 同一规则还原(否则 clean() 会把字吞掉)
+      //   replaceFirst —— 第 0 段恰为此串(朱本的「（小序略）」)时**顶替**它(多段并成一段),不前插,其后段号不动
+      let wt = (pe.pages || [pe.page]).map((p) => {
+        const w = pages[p] || ''
+        return p.startsWith('Page:') ? w.replace(/<noinclude>[\s\S]*?<\/noinclude>/g, '') : w
+      }).join('\n')
+      if (pe.fromNotes) wt = /\|\s*notes\s*=\s*([^\n]*)\n/.exec(wt)?.[1] || ''
+      if (pe.unwrapStar) wt = wt.replace(/\{\{[*-]\|([^{}]*)\}\}/g, '$1')
+      if (pe.skchar) wt = wt.replace(/\{\{SKchar\|(\d+)[^{}]*\}\}/g, (whole, id) => skcharResolve(skMap[id])?.ch ?? '□')
+      const got = extractExcerpt(wt, pe)
       if (got.error) { errors.push(`${book.title}·${pe.title} 序: ${got.error}`); continue }
+      const src = (pe.pages || [pe.page]).join(' + ')
+      if (pe.replaceFirst) {
+        if (c.paragraphs[0]?.original !== pe.replaceFirst) { errors.push(`${book.title}·${pe.title} 序: 第 0 段不是「${pe.replaceFirst}」,不顶替`); continue }
+        c.paragraphs[0] = { original: got.paras.join(''), translation: null }
+        console.log(`  序摘录:${pe.title} 顶替第 0 段(${src})`)
+        continue
+      }
       c.paragraphs = [...got.paras.map((original) => ({ original, translation: null })), ...c.paragraphs]
-      console.log(`  序摘录:${pe.title} 前加 ${got.paras.length} 段(${pe.page})`)
+      console.log(`  序摘录:${pe.title} 前加 ${got.paras.length} 段(${src})`)
     }
     // textbookOverride(古文组,owner 2026-10-05:「课文版本按课本来」):凡统编版初高中语文课本收录的篇目,
     // 原文整篇换成课本文本(字句、分段、节选范围都照课本)。课本文本由 scripts/gen-guwen-textbook.mjs 从
