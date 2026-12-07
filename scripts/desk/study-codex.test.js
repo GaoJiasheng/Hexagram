@@ -465,7 +465,8 @@ describe('第二轮:故事(D)', () => {
     chapters: { 1: {
       marks: { 1: { gist: '愚公谋划移山' } },
       stories: [
-        { key: 'yugong', name: '愚公移山', short: '愚公', from: 1, to: 2, brief: '九十岁的愚公聚室而谋，要平太形、王屋二山。', chengyu: [{ text: '愚公移山', from: '吾与汝毕力平险' }], motifs: ['zhi', '不存在的'] },
+        // 则名不取「愚公移山」:成语与则名相同或互为子串的不出题(c16338e5),这里要的是一条能出题的成语
+        { key: 'yugong', name: '北山愚公', short: '愚公', from: 1, to: 2, brief: '九十岁的愚公聚室而谋，要平太形、王屋二山。', chengyu: [{ text: '愚公移山', from: '吾与汝毕力平险' }], motifs: ['zhi', '不存在的'] },
         { key: 'kuae', name: '夸蛾负山', from: 2, to: 2, k: '操蛇之神', brief: '帝感其诚，命夸蛾氏二子负走两山。' },
         { key: 'bad', name: '坏的', from: 0, to: 9, brief: '段范围出界。' },
         { key: 'bad2', name: '坏梗概', from: 0, to: 0, brief: '梗' },
@@ -488,10 +489,10 @@ describe('第二轮:故事(D)', () => {
     expect(pack.marks['1']['1'].open).toBe('story:yugong')
     expect(pack.marks['1']['2'].open).toBe('story:kuae')
     expect(pack.marks['1']['2'].close).toEqual(['story:yugong', 'story:kuae'])
-    expect(pack.cards['story:yugong']).toMatchObject({ name: '愚公移山', short: '愚公', layer: 'story' })
+    expect(pack.cards['story:yugong']).toMatchObject({ name: '北山愚公', short: '愚公', layer: 'story' })
     expect(pack.cards['story:yugong'].eg.at).toEqual({ ch: 1, seg: 1 })
     expect(pack.layers.story.style).toBe('rule')
-    expect(pack.indexes.find((ix) => ix.key === 'fables').items.map((i) => i.title)).toEqual(['愚公移山', '夸蛾负山'])
+    expect(pack.indexes.find((ix) => ix.key === 'fables').items.map((i) => i.title)).toEqual(['北山愚公', '夸蛾负山'])
     expect(pack.sets?.['motif:zhi']).toBeUndefined()         // 只挂上一则,不成组
     expect(pack.paths.map((p) => p.key)).toContain('stories')
     // 成语自测要四则以上带成语的故事才出得来(这里只一则,照闸的规矩不出)

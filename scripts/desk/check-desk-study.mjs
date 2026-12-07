@@ -247,8 +247,13 @@ export function quizShortfall(q, pack, book) {
     case 'chengyu-source': {
       const names = new Set()
       let n = 0
-      for (const c of Object.values(pack.cards || {})) if ((c.chengyu || []).length && c.name) { names.add(c.name); n += c.chengyu.length }
-      if (!n) return '说明卡里没有成语(cards[].chengyu)'
+      // 成语与则名相同或互为子串的不出题(题面即答案;书桌 Quiz.swift chengyuGivesAway、网站 drill.js 同口径),不计;选项池仍是带成语的全部则名
+      let given = 0
+      for (const c of Object.values(pack.cards || {})) if ((c.chengyu || []).length && c.name) {
+        names.add(c.name)
+        for (const cy of c.chengyu) { if (cy?.text && (cy.text.includes(c.name) || c.name.includes(cy.text))) given++; else n++ }
+      }
+      if (!n) return given ? `说明卡里的成语都与则名相同或互为子串(${given} 条),出不了题` : '说明卡里没有成语(cards[].chengyu)'
       return names.size >= 4 ? null : `带成语的故事只有 ${names.size} 则,凑不齐四个选项`
     }
     case 'gua-name': {

@@ -84,6 +84,23 @@ final class QuizTests: XCTestCase {
         }
     }
 
+    /// 「成语出自哪一则」:成语与则名相同或互为子串的不出(题面即答案;与网站 c16338e5 同)。
+    func testChengyuGivesAway() throws {
+        XCTAssertTrue(QuizMaker.chengyuGivesAway("庖丁解牛", "庖丁解牛"))
+        XCTAssertTrue(QuizMaker.chengyuGivesAway("木鸡", "呆若木鸡"))
+        XCTAssertTrue(QuizMaker.chengyuGivesAway("呆若木鸡", "木鸡"))
+        XCTAssertFalse(QuizMaker.chengyuGivesAway("游刃有余", "庖丁解牛"))
+        let s = try study("zhuangzi"), p = try pack("zhuangzi")
+        let q = try XCTUnwrap(s.quiz.first { $0.kind == "chengyu-source" })
+        var rng = QuizRNG(seed: 5)
+        let b = QuizMaker.bank(q, study: s, pack: p, rng: &rng)
+        XCTAssertFalse(b.items.isEmpty)
+        for it in b.items {
+            let cy = it.prompt.trimmingCharacters(in: CharacterSet(charactersIn: "「」")), name = try XCTUnwrap(it.correct?.text)
+            XCTAssertFalse(cy.contains(name) || name.contains(cy), "\(it.id):「\(cy)」出自「\(name)」,题面即答案")
+        }
+    }
+
     func testMaskSpeaker() {
         let m = { (t: String, k: String, name: String, short: String?) in
             QuizMaker.maskSpeaker(t, says: [StudyPack.Say(k: k, who: "x", n: nil)], name: name, short: short, aliases: [])

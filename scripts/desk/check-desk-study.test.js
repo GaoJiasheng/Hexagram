@@ -244,12 +244,20 @@ describe('读法包闸 · 自测', () => {
   })
 
   it('chengyu-source:带成语的故事凑得齐四则', () => {
-    const card = (n) => ({ name: n, chengyu: [{ text: n + '成语', from: '学而时习之', at: { ch: 1, seg: 0, k: '学而时习之' } }] })
+    const card = (n) => ({ name: n, chengyu: [{ text: n.slice(0, 1) + '之言', from: '学而时习之', at: { ch: 1, seg: 0, k: '学而时习之' } }] })
     const cards4 = { a: card('甲则'), b: card('乙则'), c: card('丙则'), d: card('丁则') }
     expect(q({ cards: cards4, quiz: [{ kind: 'chengyu-source', title: '成语出自哪一则' }] }).errors).toEqual([])
     const { d: _d, ...cards3 } = cards4
     expect(bad(q({ cards: cards3, quiz: [{ kind: 'chengyu-source', title: '成语出自哪一则' }] }), /只有 3 则/)).toBe(true)
     expect(bad(q({ quiz: [{ kind: 'chengyu-source', title: '成语出自哪一则' }] }), /没有成语/)).toBe(true)
+  })
+
+  it('chengyu-source:成语与则名相同或互为子串的不算题源(题面即答案)', () => {
+    const card = (n, t) => ({ name: n, chengyu: [{ text: t, from: '学而时习之', at: { ch: 1, seg: 0, k: '学而时习之' } }] })
+    const give = { a: card('庖丁解牛', '庖丁解牛'), b: card('呆若木鸡', '木鸡'), c: card('木鸡', '呆若木鸡'), d: card('丁则', '丁则之言') }
+    expect(bad(q({ cards: give, quiz: [{ kind: 'chengyu-source', title: '成语出自哪一则' }] }), /都与则名相同或互为子串\(4 条\)/)).toBe(true)
+    const mixed = { ...give, d: card('丁则', '他山之石') }
+    expect(q({ cards: mixed, quiz: [{ kind: 'chengyu-source', title: '成语出自哪一则' }] }).errors).toEqual([])
   })
 
   it('gua-name:书里要有带卦画的章', () => {

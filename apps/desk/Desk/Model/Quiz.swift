@@ -344,6 +344,11 @@ enum QuizMaker {
 
     // MARK: 成语出处
 
+    /// 成语与则名相同或互为子串:这条不出「成语出自哪一则」。
+    static func chengyuGivesAway(_ text: String, _ name: String) -> Bool {
+        !text.isEmpty && !name.isEmpty && (text.contains(name) || name.contains(text))
+    }
+
     private static func chengyu(study: StudyPack, pack: BookPack, unit: String, rng: inout QuizRNG) -> Bank {
         let cards = study.cards.filter { !($0.value.chengyu ?? []).isEmpty && $0.value.name != nil }.sorted { $0.key < $1.key }
         let names = cards.compactMap(\.value.name).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
@@ -353,6 +358,8 @@ enum QuizMaker {
             guard let name = card.name else { continue }
             let home = study.sections.first { $0.key == key }?.from
             for cy in card.chengyu ?? [] {
+                // 成语与则名相同或互为子串(庖丁解牛 / 庖丁解牛、呆若木鸡 / 木鸡):题面即答案,不出(与网站 drill.js chengyuGivesAway 同,c16338e5)
+                if Self.chengyuGivesAway(cy.text, name) { continue }
                 guard let at = cy.at ?? home, seen.insert(cy.text).inserted else { continue }
                 guard let ch = choices(QuizChoice(text: name), from: names.shuffled(using: &rng).map { QuizChoice(text: $0) }, rng: &rng) else { continue }
                 let extra = cy.note ?? (cy.later ? "「\(cy.text)」是后人概括\u{FF0C}原文里没有这几个字" : nil)
@@ -361,7 +368,7 @@ enum QuizMaker {
                                       source: cy.from, extra: extra, at: at))
             }
         }
-        return Bank(items: items, why: items.isEmpty ? "说明卡里没有成语" : nil)
+        return Bank(items: items, why: items.isEmpty ? "说明卡里没有可出题的成语" : nil)
     }
 
     // MARK: 认卦
