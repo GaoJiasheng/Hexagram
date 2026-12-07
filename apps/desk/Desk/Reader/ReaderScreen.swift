@@ -58,6 +58,21 @@ struct ReaderScreen: View {
     @State private var peek: XrefPeek?
     /// 轻点一段、展开的译文在本页露不出来时浮出的译文卡(见 TransCard.swift)。
     @State private var transCard: TransCardState?
+    // 手势(docs/desk-gestures.md)
+    /// 上滑合书:整页往上挪了多少(≤ 0);过了线 liftArmed
+    @State private var lift: CGFloat = 0
+    @State private var liftArmed = false
+    @State private var screenH: CGFloat = 800
+    /// 双指捏合时预览的字号档(松手才真换、才重排)
+    @State private var pinchLevel: Int?
+    /// 点页面中间:右上的悬浮按钮收起(旁白开着时不收)
+    @State private var chromeHidden = false
+    /// 首次的轻提示
+    @State private var tip: String?
+    /// iPad 划线小卡下拉、目录侧栏右推时跟手挪的距离
+    @State private var cardDrag: CGFloat = 0
+    @AppStorage(DeskGesture.tapChrome.key) private var tapChromeOn = true
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     private var sync: SyncEngine { .shared }
 
     var theme: BookTheme { model.book.theme }
@@ -68,6 +83,31 @@ struct ReaderScreen: View {
     private static let pageSpace = "desk.reader.page"
 
     var body: some View {
+        let p = GestureRules.exitProgress(dy: lift, height: screenH)
+        return ZStack(alignment: .bottom) {
+            // 上滑合书时页面底下露出的一行(底下是书桌:阅读页的弹出底色是透明的)
+            if lift < 0 { liftHint(p) }
+            page
+                // 平时不裁(放大到盖住安全区:纸与插画是铺进安全区的,照框裁会在屏底露出一条书桌);上滑时才裁成圆角卡
+                .clipShape(RoundedRectangle(cornerRadius: lift < 0 ? 28 * min(1, p * 2) : 0, style: .continuous).inset(by: lift < 0 ? 0 : -400))
+                .shadow(color: .black.opacity(lift < 0 ? 0.25 * Double(min(1, p * 2)) : 0), radius: 24, y: 8)
+                .scaleEffect(1 - 0.06 * p, anchor: .bottom)
+                .offset(y: lift)
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { screenH = $0 }
+        .presentationBackground(.clear)
+        .overlay(alignment: .top) { if let l = pinchLevel { pinchHUD(l) } }
+        .overlay(alignment: .bottom) {
+            if let t = tip {
+                GestureTip(text: t) { closeTip() }
+                    .padding(.horizontal, 20).padding(.bottom, 66)
+            }
+        }
+        .accessibilityAction(.escape) { dismiss() }      // 旁白两指划 Z:同上滑合书 / 左上返回
+        .onAppear { showTipOnce() }
+    }
+
+    private var page: some View {
         // 仿真翻页、排版已完:翻页控件铺满整屏(下面 ZStack 的最上一层),版面这一栏只用来量位置——
         // 正文区的大小(pageSize)照旧由这一栏的 GeometryReader 定,分页一个字不变
         let paperTurn = curlMode && model.building == nil
@@ -139,7 +179,10 @@ struct ReaderScreen: View {
             }
         }
         .coordinateSpace(.named(Self.pageSpace))
-        .overlay(alignment: .top) { chrome }
+        .overlay(alignment: .top) {
+            // 点纸中间收起时整条拿掉(不只是透明:语音控制、切换控制也不该点到看不见的钮);旁白开着时从不收
+            if !chromeHidden || voiceOver { chrome.transition(.opacity) }
+        }
         .overlay(alignment: .bottom) { remoteBanner }
         .overlay(alignment: .bottomLeading) { backButton }
         .overlay(alignment: .bottom) {
@@ -257,7 +300,10 @@ struct ReaderScreen: View {
                         model.touch()
                         UIImpactFeedbackGenerator(style: .light).impactOccurred()
                         withAnimation(.spring(duration: 0.3)) { peek = XrefPeek(tokens: [t]) }
-                    })
+                    },
+                    onPaper: { z in paperTap(z) },
+                    onLift: { ph in liftChanged(ph) },
+                    onPinch: { ph in pinchChanged(ph) })
             .id(curl)       // 换翻页方式:重建翻页控制器,停在同一页
     }
 
@@ -487,6 +533,14 @@ struct ReaderScreen: View {
                     .overlay(RoundedRectangle(cornerRadius: 22).stroke(Ink.line, lineWidth: 1))
                     .shadow(color: .black.opacity(0.16), radius: 24, y: 10)
                     .padding(.bottom, 64)
+                    .offset(y: max(0, cardDrag))
+                    // 往下一拉收起(同系统表单)
+                    .simultaneousGesture(DragGesture(minimumDistance: 12)
+                        .onChanged { v in if v.translation.height > abs(v.translation.width) { cardDrag = v.translation.height } }
+                        .onEnded { v in
+                            if v.translation.height > 80 || v.velocity.height > 600 { withAnimation(.easeOut(duration: 0.2)) { hlCard = nil } }
+                            withAnimation(.spring(duration: 0.3)) { cardDrag = 0 }
+                        })
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
@@ -515,6 +569,14 @@ struct ReaderScreen: View {
                 .overlay(RoundedRectangle(cornerRadius: 24).stroke(Ink.line, lineWidth: 1))
                 .shadow(color: .black.opacity(0.18), radius: 28, x: -6)
                 .padding(.vertical, 12).padding(.trailing, 12)
+                .offset(x: max(0, cardDrag))
+                // 往右一推收起(侧栏从右边来,回右边去);竖着的交给目录自己滚
+                .simultaneousGesture(DragGesture(minimumDistance: 16)
+                    .onChanged { v in if GestureRules.isHorizontal(v.translation), v.translation.width > 0 { cardDrag = v.translation.width } }
+                    .onEnded { v in
+                        if cardDrag > 0, v.translation.width > 100 || v.velocity.width > 700 { withAnimation(.easeOut(duration: 0.25)) { tocPanel = false } }
+                        withAnimation(.spring(duration: 0.3)) { cardDrag = 0 }
+                    })
                 .transition(.move(edge: .trailing))
             }
         }
@@ -565,6 +627,10 @@ struct ReaderScreen: View {
         // DESK_PROSODY=1 / 0:启动即开 / 关格律(记到本机,同点工具条「律」)
         if let v = env["DESK_PROSODY"], (v == "1") != model.showProsody { model.toggleProsody() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            // 手势样张:DESK_LIFT=-150 页面停在上滑 150 点处(看底下露出的书桌与提示);DESK_HUD=3 字号条停在第 3 档;DESK_CHROME=0 收起右上的按钮
+            if let d = env["DESK_LIFT"].flatMap(Double.init) { lift = GestureRules.exitLift(dy: d, height: screenH) }
+            if let l = env["DESK_HUD"].flatMap(Int.init) { pinchLevel = l }
+            if env["DESK_CHROME"] == "0" { chromeHidden = true }
             if env["DESK_OPEN"] == "baihua" {
                 // DESK_SUB=1-2 打开这一章的那一篇细粒度白话;DESK_BLOCK=-1 落到最后一块(看篇末)
                 let sub = env["DESK_SUB"], b = env["DESK_BLOCK"].flatMap(Int.init)
@@ -797,6 +863,121 @@ struct ReaderScreen: View {
             if wide { withAnimation(.spring(duration: 0.35)) { tocPanel = true } } else { sheet = .toc }
         }
     }
+
+    // MARK: 手势(docs/desk-gestures.md)
+
+    /// 点在字外的纸上:左右两边翻页,中间收起 / 呼出右上的按钮。预览条开着时只是收起它。
+    private func paperTap(_ z: PaperZone) {
+        if closePeek() { return }
+        switch z {
+        case .chrome:
+            guard tapChromeOn, !voiceOver else { return }
+            withAnimation(.easeOut(duration: 0.2)) { chromeHidden.toggle() }
+        case .next, .previous:
+            guard model.isLaidOut, let to = z == .next ? model.after(model.current) : model.before(model.current) else { return }
+            model.touch()
+            model.landed(on: to)       // 翻页控件见 current 变了就翻过去(仿真时自动折一页)
+        }
+    }
+
+    /// 上滑合书:页面跟着手往上走(过了线越推越沉),过线轻震;松手过线就合上(页面接着飞出顶上,再无动画地收起),否则弹回。
+    private func liftChanged(_ ph: ReaderGesturePhase) {
+        switch ph {
+        case .changed(let dy):
+            lift = GestureRules.exitLift(dy: dy, height: screenH)
+            let armed = GestureRules.exitProgress(dy: dy, height: screenH) >= 1
+            if armed != liftArmed { liftArmed = armed; if armed { GestureHaptics.armed() } }
+        case .ended(let dy, let vy):
+            liftArmed = false
+            if GestureRules.exitCommits(dy: dy, vy: vy, height: screenH) { closeByLift() }
+            else { withAnimation(.spring(duration: 0.35, bounce: 0.2)) { lift = 0 } }
+        case .cancelled:
+            liftArmed = false
+            withAnimation(.spring(duration: 0.35, bounce: 0.2)) { lift = 0 }
+        }
+    }
+
+    private func closeByLift() {
+        GestureHaptics.commit()
+        withAnimation(.easeIn(duration: 0.2)) { lift = -screenH * 1.1 }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+            // 页面已经飞出去了:收起时不再走系统那一下往下滑
+            var t = Transaction(); t.disablesAnimations = true
+            withTransaction(t) { dismiss() }
+        }
+    }
+
+    /// 上滑时页面底下那一行:「上滑合上书」→ 过线「松手合上书」(跨书进来的:「松手回到《大学》」)。
+    private func liftHint(_ p: CGFloat) -> some View {
+        let done = model.crossOrigin.map { "松手" + $0.label } ?? "松手合上书"
+        return VStack(spacing: 6) {
+            Image(systemName: p >= 1 ? "book.closed.fill" : "chevron.up").font(Fonts.sys(18, weight: .semibold))
+            Text(p >= 1 ? done : model.crossOrigin == nil ? "上滑合上书" : "上滑返回")
+                .font(Fonts.sys(14, weight: .semibold))
+        }
+        .foregroundStyle(p >= 1 ? theme.accentColor : Ink.soft)
+        .padding(.horizontal, 18).padding(.vertical, 10)
+        .background(.regularMaterial, in: Capsule())
+        .opacity(Double(min(1, p * 1.6)))
+        .padding(.bottom, 40)
+        .animation(.easeOut(duration: 0.15), value: p >= 1)
+        .accessibilityHidden(true)
+    }
+
+    /// 双指捏合:每过一档轻震一下、顶上显出「字号 · 大」;松手才换(换了就重排,落回同一段)。
+    private func pinchChanged(_ ph: ReaderGesturePhase) {
+        switch ph {
+        case .changed(let s):
+            let l = GestureRules.pinchLevel(base: textSize, scale: s)
+            if l != pinchLevel {
+                if pinchLevel != nil || l != textSize { GestureHaptics.tick() }
+                withAnimation(.easeOut(duration: 0.12)) { pinchLevel = l }
+            }
+        case .ended(let s, _):
+            let l = GestureRules.pinchLevel(base: textSize, scale: s)
+            if l != textSize { model.touch(); textSize = l }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { withAnimation(.easeOut(duration: 0.25)) { pinchLevel = nil } }
+        case .cancelled:
+            withAnimation(.easeOut(duration: 0.2)) { pinchLevel = nil }
+        }
+    }
+
+    private func pinchHUD(_ l: Int) -> some View {
+        HStack(spacing: 10) {
+            Text("A").font(Fonts.song(13, bold: true)).foregroundStyle(l == 0 ? Ink.faint : Ink.soft)
+            HStack(spacing: 5) {
+                ForEach(TextSize.allCases) { t in
+                    Capsule().fill(t.rawValue == l ? theme.accentColor : theme.accentColor.opacity(0.22))
+                        .frame(width: t.rawValue == l ? 18 : 7, height: 7)
+                }
+            }
+            Text("字号 · " + TextSize.of(l).label).font(Fonts.sys(14, weight: .semibold)).foregroundStyle(Ink.text).monospacedDigit()
+            Text("A").font(Fonts.song(19, bold: true)).foregroundStyle(l == TextSize.allCases.count - 1 ? Ink.faint : Ink.soft)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 10)
+        .background(.regularMaterial, in: Capsule())
+        .overlay(Capsule().stroke(Ink.line, lineWidth: 1))
+        .padding(.top, 56)
+        .transition(.opacity.combined(with: .scale(scale: 0.9)))
+        .accessibilityHidden(true)
+    }
+
+    /// 第一次打开阅读页:页脚上方浮一行「点页边翻页 · 上滑合上书 · 双指调字号」,5 秒后自己收(只出这一次)。
+    private func showTipOnce() {
+        guard !GestureTips.seen(GestureTips.reader) else { return }
+        #if DEBUG
+        let env = ProcessInfo.processInfo.environment      // 出样张、调试入口时不出(DESK_TIP=1 硬出)
+        if env["DESK_TIP"] != "1", env.keys.contains(where: { ["DESK_DEMO", "DESK_OPEN", "DESK_NOTIP"].contains($0) }) { return }
+        #endif
+        guard let t = GestureRules.readerHint(Set(DeskGesture.allCases.filter(\.isOn))) else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+            withAnimation(.spring(duration: 0.4)) { tip = t }
+            GestureTips.markSeen(GestureTips.reader)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { closeTip() }
+        }
+    }
+
+    private func closeTip() { withAnimation(.easeOut(duration: 0.25)) { tip = nil } }
 
     /// 白话深读:有细粒度白话的章先给选单(正读到的那一首标出来)。
     private func openDeepHere() {

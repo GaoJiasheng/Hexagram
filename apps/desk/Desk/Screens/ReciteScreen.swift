@@ -564,10 +564,15 @@ struct ReciteScreen: View {
             .offset(x: drag)
             .rotationEffect(.degrees(Double(drag) / 60))
             .gesture(DragGesture(minimumDistance: 24)
-                .onChanged { v in if abs(v.translation.width) > abs(v.translation.height) { drag = v.translation.width } }
+                .onChanged { v in
+                    guard DeskGesture.cardSwipe.isOn, abs(v.translation.width) > abs(v.translation.height) else { return }
+                    // 滑过界那一下轻震(同温习卡,docs/desk-gestures.md)
+                    if (abs(drag) > 90) != (abs(v.translation.width) > 90), abs(v.translation.width) > 90 { GestureHaptics.armed() }
+                    drag = v.translation.width
+                }
                 .onEnded { v in
                     let w = v.translation.width
-                    if w > 90 { answer(known: true) } else if w < -90 { answer(known: false) }
+                    if DeskGesture.cardSwipe.isOn { if w > 90 { answer(known: true) } else if w < -90 { answer(known: false) } }
                     withAnimation(.spring(duration: 0.3)) { drag = 0 }
                 })
         }

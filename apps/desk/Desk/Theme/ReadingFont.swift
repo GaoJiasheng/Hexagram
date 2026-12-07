@@ -229,6 +229,7 @@ struct ReadingSettingsPanel: View {
     @AppStorage(ReadingFont.key) private var font = ReadingFont.song.rawValue
     @AppStorage(PageTurn.key) private var turn = PageTurn.standard.rawValue
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var contentH: CGFloat = 0
     private var store: FontStore { .shared }
 
     var body: some View {
@@ -260,9 +261,13 @@ struct ReadingSettingsPanel: View {
                     }
                 }
             }
+            GestureSettingsSection()      // 手势各项开关(默认收着)
         }
         .padding(18)
         .frame(width: 320)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentH = $0 }
+        // 内容高过屏幕(手机上展开「手势」一组时):浮层定高、里面能滚,不把字号那一行顶出浮层
+        .modifier(PanelScroll(height: contentH))
         .background(Ink.paper)
         .task { await store.refreshIndex() }
     }
@@ -324,6 +329,19 @@ struct ReadingSettingsPanel: View {
                 Text(m).font(Fonts.sys(12)).foregroundStyle(Ink.cinnabar)
                 Text("· 重试").font(Fonts.sys(12, weight: .semibold)).foregroundStyle(Ink.cinnabar)
             }
+        }
+    }
+}
+
+/// 阅读设置浮层:内容矮于屏高七成时照内容高,高了就定在七成、里面滚。
+private struct PanelScroll: ViewModifier {
+    let height: CGFloat
+    private var cap: CGFloat { (UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.screen.bounds.height }.first ?? 800) * 0.7 }
+    func body(content: Content) -> some View {
+        if height > cap {
+            ScrollView { content }.frame(width: 320, height: cap).scrollIndicators(.visible)
+        } else {
+            content
         }
     }
 }

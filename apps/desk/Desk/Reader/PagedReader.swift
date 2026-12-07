@@ -35,6 +35,8 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
     var onTurn: ((Bool) -> Bool)?
     /// 此刻是不是「全部展开译文」(那时单段的看译文 / 收起不起作用,不给这个动作)。
     var translationAll: (() -> Bool)?
+    /// 点在字外的纸上(离每一行都远):点的位置的横坐标与本页宽(分左边 / 中间 / 右边,见 GestureRules.paperZone)。
+    var onPaper: ((CGFloat, CGFloat) -> Void)?
     /// 这一页有没有正选着的字(仿真翻页时,选着字就不让翻页手势抢走拖动)。
     var hasSelection: Bool { columns.contains { $0.view.selectedRange.length > 0 } }
 
@@ -59,6 +61,26 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
             view.addSubview(clip)
             columns.append((i, tv, clip))
         }
+        // 栏外的纸(四边留白、最后一页字下面的空白):文本框收不到,页面自己接
+        let paper = UITapGestureRecognizer(target: self, action: #selector(paperTapped(_:)))
+        paper.name = "desk.paper"
+        paper.delegate = self
+        view.addGestureRecognizer(paper)
+    }
+
+    /// 栏外轻点:点在某一栏的文本框上的交给那一栏(文本框自己判是字还是纸);栏的裁切框比字高,框里字下面的空白也算纸。
+    @objc private func paperTapped(_ g: UITapGestureRecognizer) {
+        let p = g.location(in: view)
+        var hit = view.hitTest(p, with: nil)
+        while let h = hit, h !== view { if h is ColumnTextView { return }; hit = h.superview }
+        paper(at: p)
+    }
+
+    /// 点到了纸:选着字时只是取消选择;长按松手的那一下不算。
+    private func paper(at p: CGPoint) {
+        if hasSelection { return }
+        if ProcessInfo.processInfo.systemUptime - downAt > 0.45 { return }
+        onPaper?(p.x, view.bounds.width)
     }
 
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
@@ -80,7 +102,12 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
         guard tv.textStorage.length > 0 else { return }
         let p = g.location(in: tv)
         let glyph = lm.glyphIndex(for: p, in: c)
-        guard lm.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil).insetBy(dx: 0, dy: -6).contains(p) else { return }
+        let line = lm.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
+        guard line.insetBy(dx: 0, dy: -6).contains(p) else {
+            // 离最近一行也远(字下面的空白、大段间的缝):是点在纸上;贴着行的缝里不算(多半是想点那一段)
+            if GestureRules.isPaper(tapY: p.y, lineTop: line.minY, lineBottom: line.maxY) { paper(at: g.location(in: view)) }
+            return
+        }
         let local = lm.characterIndexForGlyph(at: glyph)
         let ch = local + tv.offset
         let box = lm.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: c)
@@ -183,6 +210,13 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
 
     /// 长按不出系统的链接预览菜单(注释词已不带 .link,留着以防别处的链接)。
     func textView(_ textView: UITextView, menuConfigurationFor textItem: UITextItem, defaultMenu: UIMenu) -> UITextItem.MenuConfiguration? { nil }
+}
+
+/// 阅读页上一个连续手势的阶段(上滑合书:值是竖直位移;双指捏合:值是缩放倍数)。
+enum ReaderGesturePhase: Equatable {
+    case changed(CGFloat)
+    case ended(CGFloat, velocity: CGFloat)
+    case cancelled
 }
 
 /// 轻点的那一段在屏上的位置(窗口坐标):这一段在所点那一栏里看得见的字框、那一栏的框、点在哪。
@@ -400,6 +434,12 @@ struct PagedReader: UIViewControllerRepresentable {
     var onXref: ([String]) -> Void = { _ in }
     var onSpeaker: (String) -> Void = { _ in }
     var onCite: (String) -> Void = { _ in }
+    /// 点在字外的纸上:哪一块(左 / 中 / 右,见 GestureRules.paperZone)。
+    var onPaper: (PaperZone) -> Void = { _ in }
+    /// 上滑合书:推着走、松手、作罢(见 ReaderGesturePhase)。
+    var onLift: (ReaderGesturePhase) -> Void = { _ in }
+    /// 双指捏合:当前的缩放倍数、松手、作罢。
+    var onPinch: (ReaderGesturePhase) -> Void = { _ in }
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -422,6 +462,7 @@ struct PagedReader: UIViewControllerRepresentable {
             }
             c.fold = fold
             c.host = fold.view
+            c.installGestures(on: fold.view)
             return fold
         }
         let pvc = UIPageViewController(transitionStyle: .scroll, navigationOrientation: .horizontal, options: [.interPageSpacing: 24])
@@ -430,6 +471,7 @@ struct PagedReader: UIViewControllerRepresentable {
         pvc.view.backgroundColor = .clear
         context.coordinator.pvc = pvc
         context.coordinator.host = pvc.view
+        context.coordinator.installGestures(on: pvc.view)
         return pvc
     }
 
@@ -461,7 +503,7 @@ struct PagedReader: UIViewControllerRepresentable {
         }
     }
 
-    final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
+    final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate, UIGestureRecognizerDelegate {
         var parent: PagedReader
         var shown: PageRef?
         var shownVersion = -1
@@ -472,6 +514,88 @@ struct PagedReader: UIViewControllerRepresentable {
         /// 仿真翻页:纸上各处的位置(每页布局时来取)
         var frames: CurlFrames?
         init(_ p: PagedReader) { parent = p; frames = p.frames }
+
+        // MARK: 上滑合书、双指调字号(装在翻页控件上,滑动 / 仿真两种都有)
+
+        private let liftPan = UIPanGestureRecognizer()
+        private let pinch = UIPinchGestureRecognizer()
+        /// 上滑那一指按下的时刻(按下后停顿过的是长按选字,不是上滑)
+        private var touchDown: TimeInterval = 0
+
+        func installGestures(on v: UIView) {
+            liftPan.name = "desk.lift"
+            liftPan.maximumNumberOfTouches = 1
+            liftPan.delegate = self
+            liftPan.addTarget(self, action: #selector(lifted(_:)))
+            v.addGestureRecognizer(liftPan)
+            pinch.name = "desk.pinch"
+            pinch.delegate = self
+            pinch.addTarget(self, action: #selector(pinched(_:)))
+            v.addGestureRecognizer(pinch)
+        }
+
+        /// 正显示着的那一页的正文控制器(章末页是 nil)。
+        private var currentText: TextPageController? {
+            let vc = fold?.currentPage ?? pvc?.viewControllers?.first
+            return vc as? TextPageController ?? (vc as? CurlPageController)?.inner as? TextPageController
+        }
+
+        /// 翻页的拖动正在动的,让它作罢:上滑、捏合起来了,页面不再横着跟手。滑动翻页是那个滚动视图的拖动;
+        /// 仿真翻页是折页控件自己的拖动(两指先后落下时,先落的那一指可能已经起了折页,作罢后折起的角弹回)。
+        private func cancelPaging() {
+            if let pv = pvc?.view {
+                for case let s as UIScrollView in pv.subviews { s.panGestureRecognizer.isEnabled = false; s.panGestureRecognizer.isEnabled = true }
+            }
+            for r in fold?.view.gestureRecognizers ?? [] where r !== liftPan && r is UIPanGestureRecognizer && (r.state == .began || r.state == .changed) {
+                r.isEnabled = false; r.isEnabled = true
+            }
+        }
+
+        func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            if g === liftPan { touchDown = touch.timestamp }
+            return true
+        }
+
+        func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+            let m = parent.model
+            if g === liftPan {
+                // 章末页能竖着滚,不接;选着字时拖的是拖柄
+                guard DeskGesture.swipeExit.isOn, m.isLaidOut, !m.isEndPage(m.current), currentText?.hasSelection != true,
+                      let w = liftPan.view?.window else { return false }
+                let start = liftPan.location(in: w).y - liftPan.translation(in: w).y
+                return GestureRules.exitBegins(velocity: liftPan.velocity(in: w), heldFor: ProcessInfo.processInfo.systemUptime - touchDown,
+                                               startY: start, height: w.bounds.height)
+            }
+            if g === pinch {
+                return DeskGesture.pinchSize.isOn && m.isLaidOut && currentText?.hasSelection != true
+            }
+            return true
+        }
+
+        func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+            // 上滑与仿真翻页按方向分开(一个只认很竖的,一个只认偏横的),与正文的轻点、长按都可同时;捏合与上滑互斥
+            !((g === liftPan && other === pinch) || (g === pinch && other === liftPan))
+        }
+
+        @objc private func lifted(_ g: UIPanGestureRecognizer) {
+            let w = g.view?.window
+            let dy = g.translation(in: w).y
+            switch g.state {
+            case .began: cancelPaging(); parent.onLift(.changed(dy))
+            case .changed: parent.onLift(.changed(dy))
+            case .ended: parent.onLift(.ended(dy, velocity: g.velocity(in: w).y))
+            default: parent.onLift(.cancelled)
+            }
+        }
+
+        @objc private func pinched(_ g: UIPinchGestureRecognizer) {
+            switch g.state {
+            case .began: cancelPaging(); parent.onPinch(.changed(g.scale))
+            case .changed: parent.onPinch(.changed(g.scale))
+            case .ended: parent.onPinch(.ended(g.scale, velocity: g.velocity))
+            default: parent.onPinch(.cancelled)
+            }
+        }
 
         func controller(for r: PageRef) -> UIViewController {
             let m = parent.model
@@ -493,6 +617,7 @@ struct PagedReader: UIViewControllerRepresentable {
                 t.xrefName = { [weak m] x in m?.xrefTargetName(x) }
                 t.onTurn = { [weak self] f in self?.turn(from: r, forward: f) ?? false }
                 t.translationAll = { [weak m] in m?.showTranslation ?? false }
+                t.onPaper = { [weak self] x, w in self?.parent.onPaper(GestureRules.paperZone(x: x, width: w, edgeTurn: DeskGesture.edgeTurn.isOn)) }
                 vc = t
             }
             if parent.curl, let spec = parent.backdrop?(r) {
