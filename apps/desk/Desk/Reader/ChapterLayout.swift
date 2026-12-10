@@ -46,6 +46,9 @@ extension NSAttributedString.Key {
     static let deskRhyme = NSAttributedString.Key("desk.rhyme")
     /// 格律这一段(凡例行与各段下的格律行):值是给读屏念的话。旁白把它单独当一个元素,不并进下一段。
     static let deskProsody = NSAttributedString.Key("desk.prosody")
+    /// 命例的四柱签(观数,规格 desk-mingli-interactive-design §3 第 1 条):值是读法包 pillars 的全书下标。
+    /// 字的五行色由 .foregroundColor 管;每个干支下的小块、整枚的细框与末尾的「›」由 DeskLayoutManager 画(不进排版)。
+    static let deskPillar = NSAttributedString.Key("desk.pillar")
 }
 
 extension UIColor {
@@ -127,6 +130,7 @@ final class DeskLayoutManager: NSLayoutManager {
                 wave.stroke()
             }
         }
+        drawPillarSigns(ts, chars: chars, glyphsToShow: glyphsToShow, origin: origin)
         // 前置条的小签:圆角底色;打开过的淡一些(字在 drawGlyphs 里一并变淡)
         ts.enumerateAttribute(.deskChip, in: chars) { v, r, _ in
             guard let v = v as? String else { return }
@@ -150,6 +154,57 @@ final class DeskLayoutManager: NSLayoutManager {
             UIBezierPath(roundedRect: box, cornerRadius: 12).fill()
             tint.withAlphaComponent(0.75).setFill()
             UIBezierPath(roundedRect: CGRect(x: box.minX, y: box.minY + 10, width: 3.5, height: max(box.height - 20, 4)), cornerRadius: 2).fill()
+        }
+    }
+
+    /// 四柱签:整枚一圈细框(跨行的每行一截)、每个干支下一道小块(左半干的五行色、右半支的五行色)、末字后的「›」。
+    private func drawPillarSigns(_ ts: NSTextStorage, chars: NSRange, glyphsToShow: NSRange, origin: CGPoint) {
+        ts.enumerateAttribute(.deskPillar, in: chars) { v, r, _ in
+            guard v != nil else { return }
+            let g = NSIntersectionRange(glyphRange(forCharacterRange: r, actualCharacterRange: nil), glyphsToShow)
+            guard g.length > 0 else { return }
+            let boxes = lineBoxes(ts, glyphs: g, origin: origin)
+            let full = fullRange(.deskPillar, at: r.location, local: ts)
+            let endsHere = NSMaxRange(full) <= NSMaxRange(r)
+            for (bi, b) in boxes.enumerated() {
+                let box = b.insetBy(dx: -4, dy: -b.height * 0.08)
+                let path = UIBezierPath(roundedRect: box, cornerRadius: 6)
+                tint.withAlphaComponent(0.06).setFill(); path.fill()
+                tint.withAlphaComponent(0.55).setStroke(); path.lineWidth = 0.9; path.stroke()
+                if bi == boxes.count - 1, endsHere, let font = ts.attribute(.font, at: NSMaxRange(r) - 1, effectiveRange: nil) as? UIFont {
+                    // 「›」:画在末字让出的字距里
+                    let w = font.pointSize * 0.62
+                    let cx = box.maxX - 4 - w * 0.5, cy = box.midY, h = font.pointSize * 0.22
+                    let chev = UIBezierPath()
+                    chev.move(to: CGPoint(x: cx - h * 0.45, y: cy - h)); chev.addLine(to: CGPoint(x: cx + h * 0.45, y: cy)); chev.addLine(to: CGPoint(x: cx - h * 0.45, y: cy + h))
+                    chev.lineWidth = 1.5; chev.lineCapStyle = .round; chev.lineJoinStyle = .round
+                    tint.withAlphaComponent(0.85).setStroke(); chev.stroke()
+                }
+            }
+            // 每个干支(相连的一干一支)下一道小块
+            let str = ts.string as NSString
+            var k = r.location
+            while k + 1 < NSMaxRange(r) {
+                let c0 = str.substring(with: NSRange(location: k, length: 1)), c1 = str.substring(with: NSRange(location: k + 1, length: 1))
+                guard GanzhiRules.isGan(c0), GanzhiRules.isZhi(c1) else { k += 1; continue }
+                let gr = NSIntersectionRange(glyphRange(forCharacterRange: NSRange(location: k, length: 2), actualCharacterRange: nil), glyphsToShow)
+                if gr.length == 2, let tc = textContainer(forGlyphAt: gr.location, effectiveRange: nil) {
+                    let g0 = boundingRect(forGlyphRange: NSRange(location: gr.location, length: 1), in: tc).offsetBy(dx: origin.x, dy: origin.y)
+                    let g1 = boundingRect(forGlyphRange: NSRange(location: gr.location + 1, length: 1), in: tc).offsetBy(dx: origin.x, dy: origin.y)
+                    if abs(g0.midY - g1.midY) < 2 {
+                        let font = ts.attribute(.font, at: k, effectiveRange: nil) as? UIFont
+                        let lf = lineFragmentRect(forGlyphAt: gr.location, effectiveRange: nil)
+                        let y = origin.y + lf.minY + location(forGlyphAt: gr.location).y + (font?.pointSize ?? 20) * 0.16
+                        let w0 = GanzhiRules.ganWuxing(c0).flatMap { WuxingColor.ui[$0] } ?? .inkSoft
+                        let w1 = GanzhiRules.zhiWuxing(c1).flatMap { WuxingColor.ui[$0] } ?? .inkSoft
+                        let l = UIBezierPath(roundedRect: CGRect(x: g0.minX + 1.5, y: y, width: g0.width - 2, height: 3.2), byRoundingCorners: [.topLeft, .bottomLeft], cornerRadii: CGSize(width: 1.6, height: 1.6))
+                        w0.setFill(); l.fill()
+                        let rr = UIBezierPath(roundedRect: CGRect(x: g1.minX + 0.5, y: y, width: min(g1.width, font.map { $0.pointSize } ?? g1.width) - 2, height: 3.2), byRoundingCorners: [.topRight, .bottomRight], cornerRadii: CGSize(width: 1.6, height: 1.6))
+                        w1.setFill(); rr.fill()
+                    }
+                }
+                k += 2
+            }
         }
     }
 
@@ -1202,6 +1257,14 @@ final class ChapterLayout {
         return (k, r)
     }
 
+    /// 某个字落在一枚四柱签上:读法包 pillars 的下标与签在 storage 里的整段范围。
+    func pillar(atCharacter i: Int) -> (idx: Int, range: NSRange)? {
+        guard i >= 0, i < storage.length else { return nil }
+        var r = NSRange()
+        guard let k = storage.attribute(.deskPillar, at: i, longestEffectiveRange: &r, in: NSRange(location: 0, length: storage.length)) as? Int else { return nil }
+        return (k, r)
+    }
+
     /// 某个字上的说话人(见 .deskSpeaker)。
     func speaker(atCharacter i: Int) -> String? {
         guard i >= 0, i < storage.length else { return nil }
@@ -1580,12 +1643,12 @@ final class ChapterLayout {
         for (i, b) in (study?.backrefs ?? []).enumerated() where here(b.at) { xrefEnds.append(("b\(i)", true, b.at)) }
         // 命例(规格 §6.3 第 2 条,命理书):这一章各段里 kind == case 的四柱 → (全书下标, 四柱末尾在该段原文里的 utf16 位置)。
         // 读法包没有 pillars 的书是空表,下面一个字节不变
-        var pillarEnds: [Int: [(idx: Int, end: Int)]] = [:]
+        var pillarEnds: [Int: [(idx: Int, start: Int, end: Int)]] = [:]
         if let st = study, !st.pillars.isEmpty {
             for pi in st.casePillars(ch: ch.no) {
                 let p = st.pillars[pi]
                 guard ch.segs.indices.contains(p.seg), let r = PillarQuotes.rawRange(p, ch.segs[p.seg].o as NSString) else { continue }
-                pillarEnds[p.seg, default: []].append((pi, NSMaxRange(r)))
+                pillarEnds[p.seg, default: []].append((pi, r.location, NSMaxRange(r)))
             }
         }
         // 这一章排出来的第一段还没排(从前一章接过来的节,节头「接上 · 节名」排在它前面)
@@ -1859,18 +1922,23 @@ final class ChapterLayout {
                     while j < ps.length, ps.character(at: j) == 0x3000 { para.addAttribute(.font, value: UIFont.systemFont(ofSize: 1), range: NSRange(location: j, length: 1)); j += 1 }
                 }
             }
-            // 命例:四柱后面一枚细线「盘」字小章(样子、大小同诗题后的「叠」),点了出命例盘。不进正文层(划线、注释偏移由 InsertMap 扣回),
-            // 四柱那几个字本身不加线、不变色。注释、互指、破绽等属性都打完了才插,它们的范围不受影响;后面按步断开的位置把它算进去
-            var pillarIns: [(off: Int, len: Int)] = []
+            // 命例:四柱本身渲染成一枚「四柱签」(规格 desk-mingli-interactive-design §3 第 1 条)——干支各按五行着色,
+            // 每个干支下一道干色 / 支色的小块、整枚一圈细框,末字后让出一点地方画「›」(框与小块由 DeskLayoutManager 按 .deskPillar 画);
+            // 整枚打 .deskCard,轻点出命例盘。不插字:只改颜色与末字的字距,划线、注释的偏移不动
+            let pillarIns: [(off: Int, len: Int)] = []
             if !isTitle, let ends = pillarEnds[i] {
-                for e in ends.sorted(by: { $0.end > $1.end }) where e.end <= (s.o as NSString).length {
-                    let at = lead + shift(e.end, true)
-                    let font = para.attribute(.font, at: max(at - 1, 0), effectiveRange: nil) ?? style.face.ui(style.fontSize)
-                    let m = NSMutableAttributedString(attributedString: StanzaBadge.attachment(side: max(13, style.fontSize * 0.68), color: style.accent.withAlphaComponent(0.8), char: "盘"))
-                    m.addAttributes([.font: font, .paragraphStyle: os, .deskSeg: i, .kern: 0, .foregroundColor: style.accent,
-                                     .deskCard: StudyEntry.pillar(e.idx).raw], range: NSRange(location: 0, length: m.length))
-                    para.insert(m, at: at)
-                    pillarIns.append((e.end, m.length))
+                for e in ends where e.end <= (s.o as NSString).length {
+                    let a = lead + shift(e.start, false), b = lead + shift(e.end, true)
+                    guard b > a, b <= para.length else { continue }
+                    let r = NSRange(location: a, length: b - a)
+                    para.addAttributes([.deskPillar: e.idx, .deskCard: StudyEntry.pillar(e.idx).raw], range: r)
+                    let sub = para.attributedSubstring(from: r).string as NSString
+                    for k in 0..<sub.length {
+                        let c = sub.substring(with: NSRange(location: k, length: 1))
+                        if let w = GanzhiRules.wuxingOf(c), let col = WuxingColor.ui[w] { para.addAttribute(.foregroundColor, value: col, range: NSRange(location: a + k, length: 1)) }
+                    }
+                    let font = para.attribute(.font, at: a, effectiveRange: nil) as? UIFont ?? style.face.ui(style.fontSize)
+                    para.addAttribute(.kern, value: font.pointSize * 0.62, range: NSRange(location: b - 1, length: 1))
                 }
             }
             let pillarShift: (Int) -> Int = { off in pillarIns.filter { $0.off <= off }.reduce(0) { $0 + $1.len } }

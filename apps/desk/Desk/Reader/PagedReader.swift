@@ -111,6 +111,11 @@ final class TextPageController: UIViewController, UITextViewDelegate, UIGestureR
         let local = lm.characterIndexForGlyph(at: glyph)
         let ch = local + tv.offset
         let box = lm.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: c)
+        // 四柱签(命理书):整枚可点,排在最前——签上的字也可能带注、带划线,点签就是要看盘
+        if let pl = layout.pillar(atCharacter: ch), box.insetBy(dx: -6, dy: -8).contains(p) || lm.boundingRect(forGlyphRange: lm.glyphRange(forCharacterRange: NSIntersectionRange(NSRange(location: pl.range.location - tv.offset, length: pl.range.length), NSRange(location: 0, length: tv.textStorage.length)), actualCharacterRange: nil), in: c).insetBy(dx: -8, dy: -8).contains(p) {
+            onCard?(StudyEntry.pillar(pl.idx).raw)
+            return
+        }
         // 破绽(伪书才有):排在注释词之前——这类书读的就是破绽,而被标的那句往往字字有注,注在前破绽就点不到了。
         // 句里的注在破绽卡底下照列(StudyFlawPage「这句里的字词」)。波浪线在字下沿之下,点的范围往下多放。
         if let f = layout.flawIndices(atCharacter: ch)?.first, box.insetBy(dx: -4, dy: -6).offsetBy(dx: 0, dy: 4).contains(p) {

@@ -663,6 +663,18 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 - **红线**:中医、内丹两张常驻 `warn`(「⚠ 非医疗建议:只列出处与原文,不述功效、用法、用量」「只列各书出处与原文,不演工法,不下成仙断语」);周易一张的 note 写明不讲吉凶应验。
 - **App**:书首页「底座」一张一行(`BaseTableLink`)→ 表页(块签、筛选框、行名一栏钉左、表身横滑;点行名开卡或去原文,点一格只一处的直接去、几处的进「各处」);概念卡「在表里」一节(卡的 `widget` 指一张表,或卡是某张表的行);爻位卡「这一爻的占辞」小签。调试 `DESK_TABLE=<键>`、`DESK_TABLE_PART`、`DESK_TABLE_Q`、`DESK_TABLE_CELL=<行名>|<列键>`。
 
+### 6.9 观数:命例走读 `walk` 与调候矩阵 `tiaohou`(2026-12-11,书桌观数组第 2 批「命例盘 2.0」)
+
+两样都是**机算**、只搬站内已过闸的数据、换成书桌落点,真源里不许写(`MACHINE_KEYS` 含 `walk`)。产出与闸在 `scripts/desk/mingli-extras.mjs`。
+
+- **读法包 `walk`**(滴天髓;站内 `src/data/mingli/cases/<书>.json` 有才出):`build-base.mjs` 写 `scripts/.cache/desk-base/<书>.walk.json`,`build-study.mjs` 的 `attachBase` 并进读法包根键 `walk`(有 `pillars` 才并)。
+  `walk: [{ ch, seg, id, title, concept, why, steps: [{ focus: ["寅","壬"], quote, seg, say } | { quote, seg, record: true }] }]`——`ch / seg` 是命例四柱那一段,`steps[].seg` 是任氏原话所在的段(书桌段下标即站内段下标)。
+  闸 `checkWalk`(`build-base` 产出时、`check-desk-study` 查读法包时各过一遍):命例段确有一处 `kind: case` 的四柱;原话 4–40 字、是所指那一段的原文子串、同一段里次序不乱;`focus` 1–4 个干支单字、都在这一盘的八字里;人话 `say` ≤ 64 字、无断语用字;`record` 步(原书所记其人生平,照录不评)只许在最后、不带 `focus / say`;普通步至少三步。
+- **组包 `tiaohou`**(观数组 `mingli.base.json`;站内 `src/data/mingli/matrix/qiongtong.json`):`{ book: "qiongtong", cells: [{ gan, zhi, month, yong: [...], quote, at: {book, ch, seg, k}, sec, gist, unsure?, shared? }] }`。穷通宝鉴书桌章号 = 天干序 + 2;`at.k` 即 `quote`。
+  闸 `checkTiaohou`(`build-base` 写组包前、`check-desk-packs` 对着发布出去的核心包再查):十干 × 十二月 120 格齐、不重;`month` 与 `zhi` 对得上;`yong` 是天干;`quote` 是落点那一段原文的子串;`sec` 段在;`gist / unsure` 无断语用字。13 格带 `unsure`(原书前后说法有出入),App 角标「两说」。
+- App 用处:命例盘(`Reader/PillarViews.swift`)的「走读」模式读 `walk`;盘底三派镜头(`Reader/MingliKit/PillarLens.swift`)的「调候」一格查 `tiaohou`,「格局」走 `MingliGeju`、「旺衰」由引擎现算(五行计数 + 月令旺相两说 + 同类之根),不存。第四批的穷通矩阵重做也读 `tiaohou`。
+- 评语里关系词的识别(三合 / 三会 / 六合 / 半合 / 冲 / 刑 / 害 / 五合 / 透 / 通根)不进数据,App 现认(`Model/PillarRelations.swift`);对拍夹具 `apps/desk/DeskTests/Fixtures/pillar-phrases.json` 由 `scripts/desk/study/derive-pillar-phrase-fixtures.mjs` 从九本书的真实评语里抽、用站内规则表算期望(另出 `pillar-lens.json` 与站内 `lenses.js` 对拍镜头)。
+
 ## 7 · 回流网站(2026-12-01)
 
 组包的概念卡、典故、命理入门十课接进网站;小史不回流(网站已有家级导读)。卡里的字一个不动,只换坐标、排版。

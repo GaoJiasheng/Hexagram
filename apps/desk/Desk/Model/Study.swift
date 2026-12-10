@@ -455,6 +455,30 @@ struct StudyPack: Decodable {
         var dayun: [String]?
         var dayunSeg: Int?
     }
+    /// 命例走读(机算,观数;规格 §6.9):站内 cases/<书>.json 换成书桌落点——一例一条,落在命例四柱那一段(ch, seg);
+    /// 每步亮几个字(focus)+ 任氏一句原话(quote,在 seg 那一段)+ 一句人话(say);record 步是原书所记其人生平,照录不评。
+    var walk: [Walk] = []
+    struct Walk: Decodable, Hashable {
+        var ch: Int
+        var seg: Int
+        var id: String
+        var title: String
+        var concept: String?
+        var why: String?
+        var steps: [Step]
+        struct Step: Decodable, Hashable {
+            var focus: [String]?
+            var quote: String
+            var seg: Int
+            var say: String?
+            var record: Bool?
+        }
+    }
+    /// 这一处四柱(全书下标)有没有走读。
+    func walk(forPillar i: Int) -> Walk? {
+        guard let p = pillars[safe: i] else { return nil }
+        return walk.first { $0.ch == p.ch && $0.seg == p.seg }
+    }
     /// 这一章要用到的概念 id(没有的是空)。
     func needs(ch: Int) -> [String] { needs[String(ch)] ?? [] }
 
@@ -491,6 +515,7 @@ struct StudyPack: Decodable {
         base = (try? c.decode(String.self, forKey: .base)).flatMap { $0.isEmpty ? nil : $0 }
         needs = (try? c.decode([String: [Lenient<String>]].self, forKey: .needs))?.mapValues { $0.compactMap(\.value) } ?? [:]
         pillars = (try? c.decode([Lenient<PillarSpot>].self, forKey: .pillars))?.compactMap(\.value) ?? []
+        walk = (try? c.decode([Lenient<Walk>].self, forKey: .walk))?.compactMap(\.value) ?? []
         prosody = (try? c.decode(StudyProsody.self, forKey: .prosody)).flatMap { $0.chapters.isEmpty ? nil : $0 }
         sections = Self.pairSections(marks)
         // 跨书落点里写的就是本书的,当本书的落点(covers / 反向记号都按本书算)
@@ -506,7 +531,7 @@ struct StudyPack: Decodable {
         // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
         if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, prosody }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, prosody }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 

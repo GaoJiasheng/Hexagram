@@ -28,6 +28,7 @@ import { makeBookGetter } from './check-desk-study.mjs'
 import { DESK_BOOKS } from './books.mjs'
 import { BATCHES } from './concepts-lib.mjs'
 import { deriveTables, checkTables } from './base-tables.mjs'
+import { deriveWalk, checkWalk, deriveTiaohou, checkTiaohou } from './mingli-extras.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'scripts/.cache/desk-base')
@@ -217,6 +218,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         if (terr.length) { bad += terr.length; console.error(`✗ ${grp}:小表 ${terr.length} 处不合,不落盘`); continue }
         pack = { ...pack, tables }
       }
+      // 观数:调候矩阵(站内 matrix/qiongtong.json)换成书桌落点,进组包的 tiaohou(命例盘三派镜头查它)
+      const tqp = path.join(ROOT, 'src/data/mingli/matrix/qiongtong.json')
+      if (grp === 'mingli' && fs.existsSync(tqp)) {
+        const tiaohou = deriveTiaohou(JSON.parse(fs.readFileSync(tqp, 'utf8')))
+        const terr = checkTiaohou(tiaohou, { books })
+        for (const e of terr) console.error('✗ ' + e)
+        if (terr.length) { bad += terr.length; console.error(`✗ ${grp}:调候矩阵 ${terr.length} 处不合,不落盘`); continue }
+        pack = { ...pack, tiaohou }
+      }
       fs.writeFileSync(path.join(OUT, `${grp}.base.json`), JSON.stringify(pack) + '\n')
       console.log(`✓ ${grp}.base.json(概念 ${Object.keys(pack.concepts || {}).length} · 出典 ${Object.keys(pack.allusions || {}).length}${mergedIds.size ? `,其中并入 ${mergedIds.size}` : ''} · 书 ${pack.books.length}${tables.length ? ` · 小表 ${tables.map((t) => t.title).join('、')}` : ''})`)
       for (const n of tnotes) console.log('  · ' + n)
@@ -235,6 +245,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         fs.writeFileSync(path.join(OUT, `${id}.pillars.json`), JSON.stringify({ book: id, items }) + '\n')
         const cs = items.filter((x) => x.kind === 'case')
         console.log(`  ${id}.pillars.json:命例 ${cs.length} · 泛举 ${items.length - cs.length} · 带大运 ${cs.filter((x) => x.dayun).length}`)
+        // 命例走读(站内 src/data/mingli/cases/<书>.json 有才出;滴天髓 17 例)
+        const cp = path.join(ROOT, `src/data/mingli/cases/${id}.json`)
+        if (fs.existsSync(cp)) {
+          const walk = deriveWalk(JSON.parse(fs.readFileSync(cp, 'utf8')), bp)
+          const werr = checkWalk(walk, bp, items)
+          for (const e of werr) console.error(`✗ ${id} · ${e}`)
+          if (werr.length) { bad += werr.length; continue }
+          fs.writeFileSync(path.join(OUT, `${id}.walk.json`), JSON.stringify({ book: id, items: walk }) + '\n')
+          console.log(`  ${id}.walk.json:走读 ${walk.length} 例 · ${walk.reduce((a, w) => a + w.steps.length, 0)} 步`)
+        }
       }
     }
   }

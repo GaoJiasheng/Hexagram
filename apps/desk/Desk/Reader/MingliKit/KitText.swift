@@ -128,6 +128,18 @@ enum KitText {
         ], concepts: ["六十甲子", "纳音"])
     }
 
+    /// 甲子轮展开一旬、还没点柱时:这一旬怎么来、旬空是哪两支。
+    static func jiaziXun(_ k: Int) -> KitDetailData? {
+        guard (0..<6).contains(k) else { return nil }
+        let head = G.jiazi[k * 10]
+        guard let kong = G.xunKong(head) else { return nil }
+        let zs = (0..<10).map { String(G.jiazi[k * 10 + $0].last!) }
+        return KitDetailData(title: head + "旬 · " + kong.joined() + "空", lines: [
+            "十干从甲走到癸\u{FF0C}配上" + zs.first! + "到" + zs.last! + "这十支\u{FF0C}一旬就走完了。",
+            "十二支里没轮到的" + kong.joined(separator: "、") + "两位\u{FF0C}就是这一旬的**旬空**\u{FF08}《三命通会》「甲子旬中\u{FF0C}戌亥为空亡」\u{FF09}。",
+        ], concepts: ["六十甲子", "旬空"])
+    }
+
     // MARK: 节气年轮
 
     static func jieqiTerm(_ t: Int, time: String? = nil) -> KitDetailData? {

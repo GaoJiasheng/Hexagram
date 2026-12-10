@@ -15,6 +15,10 @@ struct WuxingRing: View {
     /// 接日主:各行旁标「同我 · 比肩劫财」。
     var dayGan: String? = nil
     @State private var sel: String?
+    /// 虚线在流:只在件看得见时流,流几圈(约 6 秒)就停;点一行、重新进入可见时再流一阵。
+    /// (第一批是 30 帧一直跑——件滚出屏外、放着不动也在耗电)
+    @State private var flowing = false
+    @State private var visible = false
     @Environment(\.accessibilityReduceMotion) private var sysReduce
     private var reduce: Bool { sysReduce || KitMotion.forceReduce }
 
@@ -26,6 +30,10 @@ struct WuxingRing: View {
         self.dayGan = dayGan.flatMap { GanzhiRules.isGan($0) ? $0 : nil }
         _sel = State(initialValue: selected.flatMap { GanzhiRules.wuxing.contains($0) ? $0 : nil })
     }
+
+    /// 每次流多久(秒):虚线一个周期 10 点、每秒走 12 点,6 秒约七圈花纹。
+    static let flowSeconds: Double = 6
+    private struct FlowKey: Equatable { var visible: Bool; var sel: String? }
 
     private func shown(_ e: MingliTables.Edge) -> Bool { mode == .both || (mode == .sheng) == (e.kind == .sheng) }
     /// 选中那一行加重的线:(读法, 线)。读法从选中那一行看:我生 / 生我 / 我克 / 克我。
@@ -52,7 +60,7 @@ struct WuxingRing: View {
                 let c = CGPoint(x: s / 2, y: s / 2)
                 let r = s / 2 - pad
                 ZStack {
-                    TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduce)) { tl in
+                    TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduce || !flowing)) { tl in
                         let phase: CGFloat = reduce ? 0 : CGFloat(tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1000) * 12 / KitMotion.slow)
                         Canvas { ctx, _ in draw(ctx, c: c, r: r, picked: picked, phase: phase) }
                     }
@@ -67,6 +75,21 @@ struct WuxingRing: View {
                 }
                 .animation(KitMotion.anim(reduce, 0.3), value: sel)
             }
+            // 看得见没有:件的框与屏幕相交(滚出屏外、表单收起都算看不见)
+            .onGeometryChange(for: Bool.self) { g in
+                let f = g.frame(in: .global)
+                return f.width > 0 && f.maxY > 0 && f.minY < UIScreen.main.bounds.height
+            } action: { visible = $0 }
+            .onDisappear { visible = false }
+            .task(id: FlowKey(visible: visible, sel: sel)) {
+                guard visible, !reduce else { flowing = false; return }
+                flowing = true
+                try? await Task.sleep(nanoseconds: KitMotion.stepNanos(Self.flowSeconds))
+                if !Task.isCancelled { flowing = false }
+            }
+            #if DEBUG
+            .onChange(of: flowing) { _, f in print("[kit] 五行环虚线" + (f ? "流" : "停")) }
+            #endif
             HStack(spacing: 14) {
                 if mode != .ke { legend(dashed: true, color: accent, text: "外圈虚线 · 生\u{FF08}顺着流\u{FF09}") }
                 if mode != .sheng { legend(dashed: false, color: Ink.soft, text: "内里实线 · 克") }

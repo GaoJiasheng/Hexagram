@@ -554,9 +554,11 @@ function buildYijing(spec) {
   return finish(spec, {}, chapters, parts, chars)
 }
 
-// 只清包文件与清单;art/(gen-art.mjs --export 的产物)保留
+// 包文件按内容哈希命名,新旧可以并存:构建期间不先清目录——旧清单与它指的旧文件一直在,本机 8765 走查与别的会话不会撞上
+// 「清单没了」(2026-12-07 / 12-11 两次踩到:先删后写,构建中途或没过闸时整个目录没有清单,App 拿到 404 落回书桌首页)。
+// 过了闸才原子地换清单,再删掉新清单不指的包文件;art/(gen-art.mjs --export 的产物)保留
 fs.mkdirSync(OUT, { recursive: true })
-for (const f of fs.readdirSync(OUT)) if (f.endsWith('.json') || /^base-art\..+\.jpg$/.test(f)) fs.rmSync(path.join(OUT, f))
+const isPackFile = (f) => (f.endsWith('.json') && f !== 'manifest.json') || /^base-art\..+\.jpg$/.test(f)
 const ids = new Set()
 for (const b of BOOKS) { if (ids.has(b.id)) err(`书 id「${b.id}」重复`); ids.add(b.id) }
 const books = BOOKS.map((b) => (b.build === 'yijing' ? buildYijing(b) : buildBook(b)))
@@ -569,7 +571,17 @@ CAP_REWRITES.forEach(([from], i) => { if (!widgetTally.capUsed.has(i)) err(`交�
   for (const { pack, body } of studyChecks) for (const e of checkStudy(pack, body, { books: getBook }).errors) err(`读法包 ${e}`)
 }
 if (errors.length) { console.error(errors.slice(0, 30).join('\n')); console.error(`✗ ${errors.length} 处校验未过`); process.exit(1) }
-fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify({ v: 1, categories: CATEGORIES.filter((c) => books.some((b) => b.category === c)), books }, null, 1))
+{
+  const tmp = path.join(OUT, `.manifest.${process.pid}.tmp`)
+  fs.writeFileSync(tmp, JSON.stringify({ v: 1, categories: CATEGORIES.filter((c) => books.some((b) => b.category === c)), books }, null, 1))
+  fs.renameSync(tmp, path.join(OUT, 'manifest.json'))
+  // 新清单不指的包文件(上一版的旧哈希)这时才清
+  const keep = new Set()
+  for (const b of books) for (const f of [b.file, b.baihua?.file, b.study?.file, b.base?.file, b.base?.art?.file]) if (f) keep.add(f)
+  let gone = 0
+  for (const f of fs.readdirSync(OUT)) if (isPackFile(f) && !keep.has(f)) { fs.rmSync(path.join(OUT, f)); gone++ }
+  if (gone) console.log(`  清掉上一版的包文件 ${gone} 个`)
+}
 
 // 逐书一行:章数 / 段 / 字 / 包大小;白话章数(细粒度的篇数)、图解、丢掉的块、没挂上的白话键
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`

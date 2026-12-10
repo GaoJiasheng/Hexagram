@@ -23,6 +23,30 @@ struct BasePack: Decodable {
     /// 机算小表(规格 §6.7「小表按组加」;scripts/desk/base-tables.mjs 出,真源里没有):中医「六经与藏象」「药方索引」、
     /// 内丹「隐语表」、周易「占辞」。没有的组是空表。见 BaseTable.swift。
     var tables: [BaseTable]
+    /// 观数:穷通宝鉴调候矩阵(机算,scripts/desk/mingli-extras.mjs 从站内 matrix/qiongtong.json 换成书桌落点;规格 §6.9)。
+    /// 命例盘三派镜头的「调候」一格查它。别的组 nil。
+    var tiaohou: Tiaohou? = nil
+    struct Tiaohou: Decodable, Hashable {
+        var book: String
+        var cells: [Cell]
+        struct Cell: Decodable, Hashable {
+            var gan: String
+            var zhi: String
+            var month: String
+            /// 原书此格所取之干(依原文先后)。
+            var yong: [String]
+            var quote: String
+            var at: StudyPack.Loc
+            /// 这一格那一节的起头段(书里「正月甲木」那一段)。
+            var sec: Int?
+            var gist: String?
+            /// 原书前后说法有出入的交代(13 格)。
+            var unsure: String?
+            /// 与邻月合论(「五六月」)。
+            var shared: String?
+        }
+        func cell(gan: String, zhi: String) -> Cell? { cells.first { $0.gan == gan && $0.zhi == zhi } }
+    }
 
     /// 落点(一律带 book;用的时候按正读的书归一成本书 / 跨书)。
     typealias Loc = StudyPack.Loc
@@ -161,6 +185,7 @@ struct BasePack: Decodable {
         allusions = (try? c.decode([String: StudyPack.Lenient<Allusion>].self, forKey: .allusions))?.compactMapValues(\.value) ?? [:]
         course = (try? c.decode([StudyPack.Lenient<Lesson>].self, forKey: .course))?.compactMap(\.value) ?? []
         tables = (try? c.decode([StudyPack.Lenient<BaseTable>].self, forKey: .tables))?.compactMap(\.value) ?? []
+        tiaohou = try? c.decode(Tiaohou.self, forKey: .tiaohou)
         index = Self.makeIndex(concepts)
         usesIndex = Self.makeUsesIndex(allusions)
     }
@@ -169,7 +194,7 @@ struct BasePack: Decodable {
         index = Self.makeIndex(concepts)
         usesIndex = Self.makeUsesIndex(allusions)
     }
-    private enum K: String, CodingKey { case group, v, books, concepts, history, allusions, course, tables }
+    private enum K: String, CodingKey { case group, v, books, concepts, history, allusions, course, tables, tiaohou }
 
     /// 典故用处的反查:书 → 「章:段」→ (典故 id, 那一处的 k)。见 Allusions.swift 的 allusions(book:ch:seg:k:)。
     private(set) var usesIndex: [String: [String: [(id: String, k: String)]]] = [:]

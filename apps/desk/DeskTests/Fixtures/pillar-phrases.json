@@ -1,0 +1,2353 @@
+{
+ "note": "命例盘评语关系词识别对拍夹具,scripts/desk/study/derive-pillar-phrase-fixtures.mjs 生成",
+ "items": [
+  {
+   "book": "yuanhai",
+   "ch": 7,
+   "seg": 3,
+   "text": "又忌寅刑巳、巳刑申、申刑寅",
+   "pillars": [
+    "乙丑",
+    "乙亥",
+    "壬申",
+    "乙巳"
+   ],
+   "expect": [
+    "xing:寅巳",
+    "xing:巳申",
+    "xing:申寅"
+   ],
+   "missing": {
+    "xing:寅巳": [
+     "寅"
+    ],
+    "xing:巳申": [],
+    "xing:申寅": [
+     "寅"
+    ]
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 13,
+   "seg": 6,
+   "text": "有一丑巳合起金局得之为财",
+   "pillars": [
+    "己未",
+    "己巳",
+    "丁未",
+    "辛丑"
+   ],
+   "expect": [
+    "banhe:巳丑"
+   ],
+   "missing": {
+    "banhe:巳丑": []
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 13,
+   "seg": 7,
+   "text": "见巳酉丑合局为印绶",
+   "pillars": [
+    "乙巳",
+    "乙酉",
+    "癸酉",
+    "乙卯"
+   ],
+   "expect": [
+    "sanhe:巳酉丑"
+   ],
+   "missing": {
+    "sanhe:巳酉丑": [
+     "丑"
+    ]
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 14,
+   "seg": 18,
+   "text": "又见巳酉丑金局",
+   "pillars": [
+    "辛丑",
+    "丁酉",
+    "丁巳",
+    "丁未"
+   ],
+   "expect": [
+    "sanhe:巳酉丑"
+   ],
+   "missing": {
+    "sanhe:巳酉丑": []
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 14,
+   "seg": 22,
+   "text": "并透出丙丁火",
+   "pillars": [
+    "戊子",
+    "丁巳",
+    "甲辰",
+    "丙寅"
+   ],
+   "expect": [
+    "tou:丙"
+   ],
+   "missing": {
+    "tou:丙": []
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 14,
+   "seg": 22,
+   "text": "壬辰透出壬水",
+   "pillars": [
+    "戊子",
+    "丁巳",
+    "甲辰",
+    "丙寅"
+   ],
+   "expect": [
+    "tou:壬"
+   ],
+   "missing": {
+    "tou:壬": [
+     "壬"
+    ]
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 16,
+   "seg": 14,
+   "text": "岁干透出辛丑为七杀",
+   "pillars": [
+    "辛丑",
+    "乙未",
+    "乙卯",
+    "丙子"
+   ],
+   "expect": [
+    "tou:辛"
+   ],
+   "missing": {
+    "tou:辛": []
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 16,
+   "seg": 16,
+   "text": "丁与壬合",
+   "pillars": [
+    "丁巳",
+    "戊申",
+    "壬子",
+    "戊申"
+   ],
+   "expect": [
+    "ganhe:丁壬"
+   ],
+   "missing": {
+    "ganhe:丁壬": []
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 16,
+   "seg": 16,
+   "text": "戊与癸合",
+   "pillars": [
+    "丁巳",
+    "戊申",
+    "壬子",
+    "戊申"
+   ],
+   "expect": [
+    "ganhe:戊癸"
+   ],
+   "missing": {
+    "ganhe:戊癸": [
+     "癸"
+    ]
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 19,
+   "seg": 17,
+   "text": "岁干又透出戊官",
+   "pillars": [
+    "戊戌",
+    "庚申",
+    "癸酉",
+    "庚申"
+   ],
+   "expect": [
+    "tou:戊"
+   ],
+   "missing": {
+    "tou:戊": []
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 19,
+   "seg": 19,
+   "text": "有寅午戌火局为好",
+   "pillars": [
+    "甲寅",
+    "庚午",
+    "戊戌",
+    "壬子"
+   ],
+   "expect": [
+    "sanhe:寅午戌"
+   ],
+   "missing": {
+    "sanhe:寅午戌": []
+   }
+  },
+  {
+   "book": "yuanhai",
+   "ch": 20,
+   "seg": 4,
+   "text": "加以亥卯未木局克身",
+   "pillars": [
+    "丁未",
+    "丁未",
+    "己亥",
+    "丁卯"
+   ],
+   "expect": [
+    "sanhe:亥卯未"
+   ],
+   "missing": {
+    "sanhe:亥卯未": []
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 6,
+   "seg": 5,
+   "text": "两乙合庚",
+   "pillars": [
+    "庚午",
+    "乙酉",
+    "甲子",
+    "乙亥"
+   ],
+   "expect": [
+    "ganhe:乙庚"
+   ],
+   "missing": {
+    "ganhe:乙庚": []
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 31,
+   "seg": 2,
+   "text": "岂不甚美？又何劳以庚合乙",
+   "pillars": [
+    "壬申",
+    "癸丑",
+    "己丑",
+    "甲戌"
+   ],
+   "expect": [
+    "ganhe:乙庚"
+   ],
+   "missing": {
+    "ganhe:乙庚": [
+     "乙",
+     "庚"
+    ]
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 32,
+   "seg": 4,
+   "text": "透壬岂非破格？却不知丙丁",
+   "pillars": [
+    "丁丑",
+    "壬寅",
+    "己巳",
+    "丙寅"
+   ],
+   "expect": [
+    "tou:壬"
+   ],
+   "missing": {
+    "tou:壬": []
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 32,
+   "seg": 4,
+   "text": "以丁合壬而财去",
+   "pillars": [
+    "丁丑",
+    "壬寅",
+    "己巳",
+    "丙寅"
+   ],
+   "expect": [
+    "ganhe:丁壬"
+   ],
+   "missing": {
+    "ganhe:丁壬": []
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 34,
+   "seg": 7,
+   "text": "甲透未库",
+   "pillars": [
+    "甲子",
+    "辛未",
+    "辛酉",
+    "壬辰"
+   ],
+   "expect": [
+    "tou:甲"
+   ],
+   "missing": {
+    "tou:甲": []
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 34,
+   "seg": 10,
+   "text": "以其透丙藏戊",
+   "pillars": [
+    "丙寅",
+    "癸巳",
+    "癸未",
+    "壬戌"
+   ],
+   "expect": [
+    "tou:丙"
+   ],
+   "missing": {
+    "tou:丙": []
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 36,
+   "seg": 6,
+   "text": "乙合庚而不生癸",
+   "pillars": [
+    "庚寅",
+    "乙酉",
+    "癸亥",
+    "丙辰"
+   ],
+   "expect": [
+    "ganhe:乙庚"
+   ],
+   "missing": {
+    "ganhe:乙庚": []
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 40,
+   "seg": 2,
+   "text": "食太重而透甲印",
+   "pillars": [
+    "壬辰",
+    "甲辰",
+    "丙戌",
+    "戊戌"
+   ],
+   "expect": [
+    "tou:甲"
+   ],
+   "missing": {
+    "tou:甲": []
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 40,
+   "seg": 8,
+   "text": "子冲午而克煞",
+   "pillars": [
+    "癸卯",
+    "丁巳",
+    "庚寅",
+    "庚辰"
+   ],
+   "expect": [
+    "chong:子午"
+   ],
+   "missing": {
+    "chong:子午": [
+     "子",
+     "午"
+    ]
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 42,
+   "seg": 2,
+   "text": "通根于亥",
+   "pillars": [
+    "甲子",
+    "乙亥",
+    "辛未",
+    "戊子"
+   ],
+   "expect": [
+    "gen:?>亥"
+   ],
+   "missing": {
+    "gen:?>亥": []
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 48,
+   "seg": 5,
+   "text": "以申合巳",
+   "pillars": [
+    "己未",
+    "戊辰",
+    "戊辰",
+    "庚申"
+   ],
+   "expect": [
+    "liuhe:巳申"
+   ],
+   "missing": {
+    "liuhe:巳申": [
+     "巳"
+    ]
+   }
+  },
+  {
+   "book": "zhenquan",
+   "ch": 48,
+   "seg": 9,
+   "text": "则丑与子合而不遥",
+   "pillars": [
+    "辛丑",
+    "辛丑",
+    "辛丑",
+    "庚寅"
+   ],
+   "expect": [
+    "liuhe:子丑"
+   ],
+   "missing": {
+    "liuhe:子丑": [
+     "子"
+    ]
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 5,
+   "seg": 5,
+   "text": "此则寒袷？不知乙庚合而化金",
+   "pillars": [
+    "乙亥",
+    "庚辰",
+    "甲戌",
+    "壬申"
+   ],
+   "expect": [
+    "ganhe:乙庚"
+   ],
+   "missing": {
+    "ganhe:乙庚": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 6,
+   "seg": 3,
+   "text": "更嫌三奇透戊",
+   "pillars": [
+    "甲子",
+    "戊辰",
+    "庚申",
+    "壬午"
+   ],
+   "expect": [
+    "tou:戊"
+   ],
+   "missing": {
+    "tou:戊": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 8,
+   "seg": 10,
+   "text": "卯酉冲",
+   "pillars": [
+    "辛卯",
+    "丁酉",
+    "戊子",
+    "戊午"
+   ],
+   "expect": [
+    "chong:卯酉"
+   ],
+   "missing": {
+    "chong:卯酉": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 8,
+   "seg": 10,
+   "text": "子午冲",
+   "pillars": [
+    "辛卯",
+    "丁酉",
+    "戊子",
+    "戊午"
+   ],
+   "expect": [
+    "chong:子午"
+   ],
+   "missing": {
+    "chong:子午": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 8,
+   "seg": 19,
+   "text": "干透癸辛",
+   "pillars": [
+    "丙子",
+    "辛卯",
+    "壬子",
+    "癸卯"
+   ],
+   "expect": [
+    "tou:癸"
+   ],
+   "missing": {
+    "tou:癸": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 8,
+   "seg": 23,
+   "text": "丑未冲开财官两库",
+   "pillars": [
+    "辛丑",
+    "乙未",
+    "庚辰",
+    "丁丑"
+   ],
+   "expect": [
+    "chong:丑未"
+   ],
+   "missing": {
+    "chong:丑未": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 8,
+   "seg": 37,
+   "text": "时透癸水",
+   "pillars": [
+    "戊辰",
+    "辛酉",
+    "丙午",
+    "癸巳"
+   ],
+   "expect": [
+    "tou:癸"
+   ],
+   "missing": {
+    "tou:癸": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 8,
+   "seg": 37,
+   "text": "酉金党子冲午",
+   "pillars": [
+    "戊辰",
+    "辛酉",
+    "丙午",
+    "癸巳"
+   ],
+   "expect": [
+    "chong:子午"
+   ],
+   "missing": {
+    "chong:子午": [
+     "子"
+    ]
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 9,
+   "seg": 3,
+   "text": "喜其天干两透丙火",
+   "pillars": [
+    "丙子",
+    "己亥",
+    "乙亥",
+    "丙子"
+   ],
+   "expect": [
+    "tou:丙"
+   ],
+   "missing": {
+    "tou:丙": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 9,
+   "seg": 32,
+   "text": "子 丁亥 丙戌 乙酉 甲申此寅卯辰东方",
+   "pillars": [
+    "辛卯",
+    "庚寅",
+    "甲辰",
+    "丙寅"
+   ],
+   "expect": [
+    "sanhui:寅卯辰"
+   ],
+   "missing": {
+    "sanhui:寅卯辰": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 9,
+   "seg": 80,
+   "text": "通根在丑",
+   "pillars": [
+    "乙丑",
+    "己卯",
+    "乙亥",
+    "壬午"
+   ],
+   "expect": [
+    "gen:?>丑"
+   ],
+   "missing": {
+    "gen:?>丑": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 10,
+   "seg": 22,
+   "text": "癸水通根生劫",
+   "pillars": [
+    "癸未",
+    "乙卯",
+    "甲戌",
+    "乙亥"
+   ],
+   "expect": [
+    "gen:癸>"
+   ],
+   "missing": {
+    "gen:癸>": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 10,
+   "seg": 22,
+   "text": "亥卯未全",
+   "pillars": [
+    "癸未",
+    "乙卯",
+    "甲戌",
+    "乙亥"
+   ],
+   "expect": [
+    "sanhe:亥卯未"
+   ],
+   "missing": {
+    "sanhe:亥卯未": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 10,
+   "seg": 27,
+   "text": " 庚午 辛未 壬申 癸酉支全寅卯辰",
+   "pillars": [
+    "甲寅",
+    "丁卯",
+    "甲辰",
+    "丙寅"
+   ],
+   "expect": [
+    "sanhui:寅卯辰"
+   ],
+   "missing": {
+    "sanhui:寅卯辰": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 10,
+   "seg": 33,
+   "text": "地支申酉戌全",
+   "pillars": [
+    "庚申",
+    "乙酉",
+    "庚戌",
+    "庚辰"
+   ],
+   "expect": [
+    "sanhui:申酉戌"
+   ],
+   "missing": {
+    "sanhui:申酉戌": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 10,
+   "seg": 35,
+   "text": " 甲寅 乙卯 丙辰 丁巳地支亥子丑",
+   "pillars": [
+    "壬子",
+    "辛亥",
+    "癸丑",
+    "壬子"
+   ],
+   "expect": [
+    "sanhui:亥子丑"
+   ],
+   "missing": {
+    "sanhui:亥子丑": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 11,
+   "seg": 17,
+   "text": "通根亥支",
+   "pillars": [
+    "甲寅",
+    "丁卯",
+    "乙亥",
+    "癸未"
+   ],
+   "expect": [
+    "gen:?>亥"
+   ],
+   "missing": {
+    "gen:?>亥": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 20,
+   "seg": 5,
+   "text": "得年支寅亥合来生身",
+   "pillars": [
+    "戊寅",
+    "癸亥",
+    "丁未",
+    "辛亥"
+   ],
+   "expect": [
+    "liuhe:寅亥"
+   ],
+   "missing": {
+    "liuhe:寅亥": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 21,
+   "seg": 29,
+   "text": "戊癸合而化为忌",
+   "pillars": [
+    "癸丑",
+    "戊午",
+    "丙午",
+    "壬辰"
+   ],
+   "expect": [
+    "ganhe:戊癸"
+   ],
+   "missing": {
+    "ganhe:戊癸": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 21,
+   "seg": 29,
+   "text": "还喜壬水通根身库",
+   "pillars": [
+    "癸丑",
+    "戊午",
+    "丙午",
+    "壬辰"
+   ],
+   "expect": [
+    "gen:壬>"
+   ],
+   "missing": {
+    "gen:壬>": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 21,
+   "seg": 31,
+   "text": "彼则戊癸合而不化",
+   "pillars": [
+    "癸巳",
+    "戊午",
+    "丙午",
+    "壬辰"
+   ],
+   "expect": [
+    "ganhe:戊癸"
+   ],
+   "missing": {
+    "ganhe:戊癸": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 21,
+   "seg": 31,
+   "text": "此则戊癸合而必化",
+   "pillars": [
+    "癸巳",
+    "戊午",
+    "丙午",
+    "壬辰"
+   ],
+   "expect": [
+    "ganhe:戊癸"
+   ],
+   "missing": {
+    "ganhe:戊癸": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 38,
+   "seg": 3,
+   "text": "喜其丁壬寅亥合而化印",
+   "pillars": [
+    "丁亥",
+    "壬寅",
+    "丙子",
+    "丁酉"
+   ],
+   "expect": [
+    "liuhe:寅亥"
+   ],
+   "missing": {
+    "liuhe:寅亥": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 39,
+   "seg": 3,
+   "text": "寅亥合",
+   "pillars": [
+    "甲申",
+    "丙子",
+    "壬寅",
+    "辛亥"
+   ],
+   "expect": [
+    "liuhe:寅亥"
+   ],
+   "missing": {
+    "liuhe:寅亥": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 39,
+   "seg": 69,
+   "text": "丑戌刑则丁火亦伤",
+   "pillars": [
+    "癸丑",
+    "甲寅",
+    "戊戌",
+    "庚申"
+   ],
+   "expect": [
+    "xing:丑戌"
+   ],
+   "missing": {
+    "xing:丑戌": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 39,
+   "seg": 76,
+   "text": "辰酉合而不冲",
+   "pillars": [
+    "乙丑",
+    "乙酉",
+    "丙辰",
+    "辛卯"
+   ],
+   "expect": [
+    "liuhe:辰酉"
+   ],
+   "missing": {
+    "liuhe:辰酉": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 44,
+   "seg": 5,
+   "text": "邀巳酉合成金",
+   "pillars": [
+    "丁酉",
+    "乙巳",
+    "丁丑",
+    "丙午"
+   ],
+   "expect": [
+    "banhe:巳酉"
+   ],
+   "missing": {
+    "banhe:巳酉": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 48,
+   "seg": 3,
+   "text": "巳酉半会金局",
+   "pillars": [
+    "癸巳",
+    "乙卯",
+    "己亥",
+    "癸酉"
+   ],
+   "expect": [
+    "banhe:巳酉"
+   ],
+   "missing": {
+    "banhe:巳酉": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 56,
+   "seg": 3,
+   "text": "寅午半会",
+   "pillars": [
+    "戊午",
+    "甲寅",
+    "乙卯",
+    "己卯"
+   ],
+   "expect": [
+    "banhe:寅午"
+   ],
+   "missing": {
+    "banhe:寅午": []
+   }
+  },
+  {
+   "book": "ditiansui",
+   "ch": 58,
+   "seg": 72,
+   "text": "支全寅午戌",
+   "pillars": [
+    "乙丑",
+    "丙戌",
+    "丙午",
+    "庚寅"
+   ],
+   "expect": [
+    "sanhe:寅午戌"
+   ],
+   "missing": {
+    "sanhe:寅午戌": []
+   }
+  },
+  {
+   "book": "qiongtong",
+   "ch": 6,
+   "seg": 23,
+   "text": "、癸丁透干",
+   "pillars": [
+    "丁未",
+    "癸卯",
+    "戊寅",
+    "乙卯"
+   ],
+   "expect": [
+    "tou:丁"
+   ],
+   "missing": {
+    "tou:丁": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 30,
+   "seg": 0,
+   "text": "又寅刑巳、巳刑申、申刑寅",
+   "pillars": [
+    "乙丑",
+    "乙亥",
+    "壬申",
+    "乙巳"
+   ],
+   "expect": [
+    "xing:寅巳",
+    "xing:巳申",
+    "xing:申寅"
+   ],
+   "missing": {
+    "xing:寅巳": [
+     "寅"
+    ],
+    "xing:巳申": [],
+    "xing:申寅": [
+     "寅"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 65,
+   "seg": 76,
+   "text": "巳刑申",
+   "pillars": [
+    "壬戌",
+    "癸卯",
+    "己亥",
+    "己巳"
+   ],
+   "expect": [
+    "xing:巳申"
+   ],
+   "missing": {
+    "xing:巳申": [
+     "申"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 68,
+   "seg": 33,
+   "text": "甲与己合",
+   "pillars": [
+    "己亥",
+    "丙寅",
+    "甲寅",
+    "辛未"
+   ],
+   "expect": [
+    "ganhe:甲己"
+   ],
+   "missing": {
+    "ganhe:甲己": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 68,
+   "seg": 33,
+   "text": "寅与亥合",
+   "pillars": [
+    "己亥",
+    "丙寅",
+    "甲寅",
+    "辛未"
+   ],
+   "expect": [
+    "liuhe:寅亥"
+   ],
+   "missing": {
+    "liuhe:寅亥": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 77,
+   "seg": 64,
+   "text": "丙合辛贵",
+   "pillars": [
+    "丙午",
+    "癸巳",
+    "乙亥",
+    "丙子"
+   ],
+   "expect": [
+    "ganhe:丙辛"
+   ],
+   "missing": {
+    "ganhe:丙辛": [
+     "辛"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 80,
+   "seg": 1,
+   "text": "若寅午戌时",
+   "pillars": [
+    "壬戌",
+    "癸亥",
+    "壬子",
+    "壬申"
+   ],
+   "expect": [
+    "sanhe:寅午戌"
+   ],
+   "missing": {
+    "sanhe:寅午戌": [
+     "寅",
+     "午"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 80,
+   "seg": 1,
+   "text": "若丙合辛只一",
+   "pillars": [
+    "壬戌",
+    "癸亥",
+    "壬子",
+    "壬申"
+   ],
+   "expect": [
+    "ganhe:丙辛"
+   ],
+   "missing": {
+    "ganhe:丙辛": [
+     "丙",
+     "辛"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 81,
+   "seg": 25,
+   "text": "是透甲全寅辰妙",
+   "pillars": [
+    "己丑",
+    "戊辰",
+    "壬辰",
+    "庚子"
+   ],
+   "expect": [
+    "tou:甲"
+   ],
+   "missing": {
+    "tou:甲": [
+     "甲"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 93,
+   "seg": 11,
+   "text": "虽午冲子",
+   "pillars": [
+    "癸酉",
+    "庚申",
+    "丙子",
+    "丙申"
+   ],
+   "expect": [
+    "chong:子午"
+   ],
+   "missing": {
+    "chong:子午": [
+     "午"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 93,
+   "seg": 25,
+   "text": "子卯刑而得乙癸",
+   "pillars": [
+    "癸未",
+    "乙卯",
+    "丙戌",
+    "戊子"
+   ],
+   "expect": [
+    "xing:子卯"
+   ],
+   "missing": {
+    "xing:子卯": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 93,
+   "seg": 25,
+   "text": "未戌刑而得戊",
+   "pillars": [
+    "癸未",
+    "乙卯",
+    "丙戌",
+    "戊子"
+   ],
+   "expect": [
+    "xing:戌未"
+   ],
+   "missing": {
+    "xing:戌未": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 93,
+   "seg": 35,
+   "text": "申子合局生木",
+   "pillars": [
+    "己巳",
+    "庚午",
+    "乙卯",
+    "庚辰"
+   ],
+   "expect": [
+    "banhe:申子"
+   ],
+   "missing": {
+    "banhe:申子": [
+     "申",
+     "子"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 93,
+   "seg": 37,
+   "text": "丙合辛财生官",
+   "pillars": [
+    "辛巳",
+    "辛丑",
+    "丙子",
+    "戊子"
+   ],
+   "expect": [
+    "ganhe:丙辛"
+   ],
+   "missing": {
+    "ganhe:丙辛": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 94,
+   "seg": 10,
+   "text": "卯与戌合",
+   "pillars": [
+    "戊戌",
+    "庚申",
+    "壬午",
+    "癸卯"
+   ],
+   "expect": [
+    "liuhe:卯戌"
+   ],
+   "missing": {
+    "liuhe:卯戌": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 94,
+   "seg": 18,
+   "text": "亥卯未㑹局",
+   "pillars": [
+    "壬辰",
+    "丙午",
+    "丙辰",
+    "癸巳"
+   ],
+   "expect": [
+    "sanhe:亥卯未"
+   ],
+   "missing": {
+    "sanhe:亥卯未": [
+     "亥",
+     "卯",
+     "未"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 95,
+   "seg": 0,
+   "text": "再见甲透",
+   "pillars": [
+    "庚申",
+    "甲申",
+    "甲子",
+    "乙亥"
+   ],
+   "expect": [
+    "tou:甲"
+   ],
+   "missing": {
+    "tou:甲": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 95,
+   "seg": 0,
+   "text": "甲日透出辛字",
+   "pillars": [
+    "庚申",
+    "甲申",
+    "甲子",
+    "乙亥"
+   ],
+   "expect": [
+    "tou:辛"
+   ],
+   "missing": {
+    "tou:辛": [
+     "辛"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 103,
+   "seg": 18,
+   "text": "年虽透甲",
+   "pillars": [
+    "甲戌",
+    "庚午",
+    "戊辰",
+    "庚申"
+   ],
+   "expect": [
+    "tou:甲"
+   ],
+   "missing": {
+    "tou:甲": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 117,
+   "seg": 0,
+   "text": "如寅午戌义出子中癸水",
+   "pillars": [
+    "甲戌",
+    "辛未",
+    "癸未",
+    "癸丑"
+   ],
+   "expect": [
+    "sanhe:寅午戌"
+   ],
+   "missing": {
+    "sanhe:寅午戌": [
+     "寅",
+     "午"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 117,
+   "seg": 0,
+   "text": "申子辰义出午中丁火",
+   "pillars": [
+    "甲戌",
+    "辛未",
+    "癸未",
+    "癸丑"
+   ],
+   "expect": [
+    "sanhe:申子辰"
+   ],
+   "missing": {
+    "sanhe:申子辰": [
+     "申",
+     "子",
+     "辰"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 120,
+   "seg": 0,
+   "text": "不以午冲子为祸",
+   "pillars": [
+    "壬寅",
+    "辛亥",
+    "乙未",
+    "丙子"
+   ],
+   "expect": [
+    "chong:子午"
+   ],
+   "missing": {
+    "chong:子午": [
+     "午"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 120,
+   "seg": 0,
+   "text": "柱有未合午",
+   "pillars": [
+    "壬寅",
+    "辛亥",
+    "乙未",
+    "丙子"
+   ],
+   "expect": [
+    "liuhe:午未"
+   ],
+   "missing": {
+    "liuhe:午未": [
+     "午"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 121,
+   "seg": 0,
+   "text": "运行戌酉申俱财旺地",
+   "pillars": [
+    "壬辰",
+    "乙巳",
+    "己亥",
+    "庚午"
+   ],
+   "expect": [
+    "sanhui:申酉戌"
+   ],
+   "missing": {
+    "sanhui:申酉戌": [
+     "申",
+     "酉",
+     "戌"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 122,
+   "seg": 0,
+   "text": "有未冲丑",
+   "pillars": [
+    "癸亥",
+    "癸丑",
+    "癸丑",
+    "癸亥"
+   ],
+   "expect": [
+    "chong:丑未"
+   ],
+   "missing": {
+    "chong:丑未": [
+     "未"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 138,
+   "seg": 0,
+   "text": "此因地支卯酉冲撼动天干",
+   "pillars": [
+    "己巳",
+    "癸酉",
+    "丁卯",
+    "癸卯"
+   ],
+   "expect": [
+    "chong:卯酉"
+   ],
+   "missing": {
+    "chong:卯酉": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 173,
+   "seg": 0,
+   "text": "寅戌合财局",
+   "pillars": [
+    "丙寅",
+    "戊戌",
+    "壬戌",
+    "癸卯"
+   ],
+   "expect": [
+    "banhe:寅戌"
+   ],
+   "missing": {
+    "banhe:寅戌": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 176,
+   "seg": 0,
+   "text": "寅午合局愈旺",
+   "pillars": [
+    "癸亥",
+    "丁巳",
+    "丙寅",
+    "甲午"
+   ],
+   "expect": [
+    "banhe:寅午"
+   ],
+   "missing": {
+    "banhe:寅午": []
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 189,
+   "seg": 0,
+   "text": "天干甲乙木属地支申酉戌金",
+   "pillars": [
+    "壬子",
+    "壬子",
+    "癸丑",
+    "癸丑"
+   ],
+   "expect": [
+    "sanhui:申酉戌"
+   ],
+   "missing": {
+    "sanhui:申酉戌": [
+     "申",
+     "酉",
+     "戌"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 192,
+   "seg": 0,
+   "text": "山居士解云：若甲乙日干见地支寅卯辰全者为类",
+   "pillars": [
+    "甲寅",
+    "己巳",
+    "甲戌",
+    "壬申"
+   ],
+   "expect": [
+    "sanhui:寅卯辰"
+   ],
+   "missing": {
+    "sanhui:寅卯辰": [
+     "卯",
+     "辰"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 192,
+   "seg": 0,
+   "text": "乙日见巳酉丑或申酉戌之类为从",
+   "pillars": [
+    "甲寅",
+    "己巳",
+    "甲戌",
+    "壬申"
+   ],
+   "expect": [
+    "sanhe:巳酉丑",
+    "sanhui:申酉戌"
+   ],
+   "missing": {
+    "sanhe:巳酉丑": [
+     "酉",
+     "丑"
+    ],
+    "sanhui:申酉戌": [
+     "酉"
+    ]
+   }
+  },
+  {
+   "book": "sanming",
+   "ch": 402,
+   "seg": 8,
+   "text": "寅戌合",
+   "pillars": [
+    "丙戌",
+    "辛丑",
+    "丁巳",
+    "壬寅"
+   ],
+   "expect": [
+    "banhe:寅戌"
+   ],
+   "missing": {
+    "banhe:寅戌": []
+   }
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 20,
+   "seg": 0,
+   "text": "甲乙寅卯辰",
+   "pillars": null,
+   "expect": [
+    "sanhui:寅卯辰"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 20,
+   "seg": 0,
+   "text": "丙丁巳午未",
+   "pillars": null,
+   "expect": [
+    "sanhui:巳午未"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 20,
+   "seg": 0,
+   "text": "庚辛申酉戌",
+   "pillars": null,
+   "expect": [
+    "sanhui:申酉戌"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 20,
+   "seg": 0,
+   "text": "壬癸亥子丑",
+   "pillars": null,
+   "expect": [
+    "sanhui:亥子丑"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 20,
+   "seg": 0,
+   "text": "寅午戌",
+   "pillars": null,
+   "expect": [
+    "sanhe:寅午戌"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 20,
+   "seg": 0,
+   "text": "亥卯未",
+   "pillars": null,
+   "expect": [
+    "sanhe:亥卯未"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 20,
+   "seg": 0,
+   "text": "申子辰",
+   "pillars": null,
+   "expect": [
+    "sanhe:申子辰"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 20,
+   "seg": 0,
+   "text": "巳酉丑",
+   "pillars": null,
+   "expect": [
+    "sanhe:巳酉丑"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 22,
+   "seg": 1,
+   "text": "故甲与己合",
+   "pillars": null,
+   "expect": [
+    "ganhe:甲己"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 22,
+   "seg": 1,
+   "text": "故丙与辛合",
+   "pillars": null,
+   "expect": [
+    "ganhe:丙辛"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 22,
+   "seg": 1,
+   "text": "故癸与戊合",
+   "pillars": null,
+   "expect": [
+    "ganhe:戊癸"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 22,
+   "seg": 1,
+   "text": "故乙与庚合",
+   "pillars": null,
+   "expect": [
+    "ganhe:乙庚"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 22,
+   "seg": 2,
+   "text": "故寅与亥合",
+   "pillars": null,
+   "expect": [
+    "liuhe:寅亥"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 22,
+   "seg": 3,
+   "text": "故卯与戌合",
+   "pillars": null,
+   "expect": [
+    "liuhe:卯戌"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 22,
+   "seg": 4,
+   "text": "故辰与酉合",
+   "pillars": null,
+   "expect": [
+    "liuhe:辰酉"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 22,
+   "seg": 5,
+   "text": "故巳与申合",
+   "pillars": null,
+   "expect": [
+    "liuhe:巳申"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 26,
+   "seg": 0,
+   "text": "丑午相害者",
+   "pillars": null,
+   "expect": [
+    "hai:丑午"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 26,
+   "seg": 0,
+   "text": "未子相害者",
+   "pillars": null,
+   "expect": [
+    "hai:子未"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 26,
+   "seg": 0,
+   "text": "申亥相害者",
+   "pillars": null,
+   "expect": [
+    "hai:申亥"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 26,
+   "seg": 0,
+   "text": "如丑午相害",
+   "pillars": null,
+   "expect": [
+    "hai:丑午"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 27,
+   "seg": 0,
+   "text": "子午冲破",
+   "pillars": null,
+   "expect": [
+    "chong:子午"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 27,
+   "seg": 0,
+   "text": "丑未冲破",
+   "pillars": null,
+   "expect": [
+    "chong:丑未"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 27,
+   "seg": 0,
+   "text": "寅申冲破",
+   "pillars": null,
+   "expect": [
+    "chong:寅申"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 27,
+   "seg": 0,
+   "text": "卯酉冲破",
+   "pillars": null,
+   "expect": [
+    "chong:卯酉"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 38,
+   "seg": 0,
+   "text": "是以王者忌于子卯相刑之日也",
+   "pillars": null,
+   "expect": [
+    "xing:子卯"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "wuxingdayi",
+   "ch": 48,
+   "seg": 0,
+   "text": "子刑卯也",
+   "pillars": null,
+   "expect": [
+    "xing:子卯"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 2,
+   "seg": 24,
+   "text": "寅午戌火体",
+   "pillars": null,
+   "expect": [
+    "sanhe:寅午戌"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 2,
+   "seg": 24,
+   "text": "亥卯未木体",
+   "pillars": null,
+   "expect": [
+    "sanhe:亥卯未"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 2,
+   "seg": 24,
+   "text": "申子辰水体",
+   "pillars": null,
+   "expect": [
+    "sanhe:申子辰"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 2,
+   "seg": 24,
+   "text": "巳酉丑金体",
+   "pillars": null,
+   "expect": [
+    "sanhe:巳酉丑"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 2,
+   "seg": 49,
+   "text": "或水多人全在巳午未生",
+   "pillars": null,
+   "expect": [
+    "sanhui:巳午未"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 2,
+   "seg": 165,
+   "text": "或在亥子丑中",
+   "pillars": null,
+   "expect": [
+    "sanhui:亥子丑"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 2,
+   "seg": 225,
+   "text": "丁壬合气为木",
+   "pillars": null,
+   "expect": [
+    "ganhe:丁壬"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 3,
+   "seg": 1,
+   "text": "如寅卯辰",
+   "pillars": null,
+   "expect": [
+    "sanhui:寅卯辰"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 3,
+   "seg": 57,
+   "text": "如丙辛合在二月、六月",
+   "pillars": null,
+   "expect": [
+    "ganhe:丙辛"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 3,
+   "seg": 57,
+   "text": "丁壬合在秋月",
+   "pillars": null,
+   "expect": [
+    "ganhe:丁壬"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 3,
+   "seg": 65,
+   "text": "或寅卯辰中",
+   "pillars": null,
+   "expect": [
+    "sanhui:寅卯辰"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "lixuzhong",
+   "ch": 3,
+   "seg": 117,
+   "text": "辰戌相冲",
+   "pillars": null,
+   "expect": [
+    "chong:辰戌"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "luoluzi",
+   "ch": 1,
+   "seg": 57,
+   "text": "大运遇巳酉丑位",
+   "pillars": [
+    "辛未",
+    "癸未",
+    "癸酉",
+    "辛亥"
+   ],
+   "expect": [
+    "sanhe:巳酉丑"
+   ],
+   "missing": {
+    "sanhe:巳酉丑": [
+     "巳",
+     "丑"
+    ]
+   }
+  },
+  {
+   "book": "luoluzi",
+   "ch": 1,
+   "seg": 57,
+   "text": "并巳酉丑",
+   "pillars": [
+    "辛未",
+    "癸未",
+    "癸酉",
+    "辛亥"
+   ],
+   "expect": [
+    "sanhe:巳酉丑"
+   ],
+   "missing": {
+    "sanhe:巳酉丑": [
+     "巳",
+     "丑"
+    ]
+   }
+  },
+  {
+   "book": "luoluzi",
+   "ch": 1,
+   "seg": 57,
+   "text": "若月时位内有亥卯未",
+   "pillars": [
+    "辛未",
+    "癸未",
+    "癸酉",
+    "辛亥"
+   ],
+   "expect": [
+    "sanhe:亥卯未"
+   ],
+   "missing": {
+    "sanhe:亥卯未": [
+     "卯"
+    ]
+   }
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 1,
+   "text": "申子辰人在申",
+   "pillars": null,
+   "expect": [
+    "sanhe:申子辰"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 1,
+   "text": "巳酉丑人在巳",
+   "pillars": null,
+   "expect": [
+    "sanhe:巳酉丑"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 1,
+   "text": "寅午戌人在寅",
+   "pillars": null,
+   "expect": [
+    "sanhe:寅午戌"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 3,
+   "text": "寅刑巳",
+   "pillars": null,
+   "expect": [
+    "xing:寅巳"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 97,
+   "text": "寅午戌丙辛月合月德",
+   "pillars": null,
+   "expect": [
+    "sanhe:寅午戌"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 147,
+   "text": "丙辛、丁壬、戊癸、乙庚合",
+   "pillars": null,
+   "expect": [
+    "ganhe:乙庚"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 155,
+   "text": "假令乙庚合在寅丑之地",
+   "pillars": null,
+   "expect": [
+    "ganhe:乙庚"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 155,
+   "text": "又见戊癸合戌亥之地",
+   "pillars": null,
+   "expect": [
+    "ganhe:戊癸"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 169,
+   "text": "戊癸合",
+   "pillars": null,
+   "expect": [
+    "ganhe:戊癸"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 173,
+   "text": "戌刑未",
+   "pillars": null,
+   "expect": [
+    "xing:戌未"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 181,
+   "text": "未刑丑",
+   "pillars": null,
+   "expect": [
+    "xing:未丑"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 349,
+   "text": "子合丑者不顺",
+   "pillars": null,
+   "expect": [
+    "liuhe:子丑"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 349,
+   "text": "丑合子者顺也",
+   "pillars": null,
+   "expect": [
+    "liuhe:子丑"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 351,
+   "text": "子合丑不顺",
+   "pillars": null,
+   "expect": [
+    "liuhe:子丑"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "ch": 1,
+   "seg": 353,
+   "text": "故亥合寅不顺",
+   "pillars": null,
+   "expect": [
+    "liuhe:寅亥"
+   ],
+   "missing": {}
+  },
+  {
+   "book": "ditiansui",
+   "text": "地支子午卯酉，又配",
+   "pillars": [
+    "辛卯",
+    "丁酉",
+    "庚午",
+    "丙子"
+   ],
+   "expect": [],
+   "missing": {}
+  },
+  {
+   "book": "sanming",
+   "text": "字不旺，再有丙丁合尅",
+   "pillars": [
+    "壬寅",
+    "辛亥",
+    "乙未",
+    "丙子"
+   ],
+   "expect": [],
+   "missing": {}
+  },
+  {
+   "book": "ditiansui",
+   "text": "午运拱寅合卯，采梁栋",
+   "pillars": [
+    "丙辰",
+    "庚寅",
+    "乙卯",
+    "丁亥"
+   ],
+   "expect": [],
+   "missing": {}
+  },
+  {
+   "book": "sanming",
+   "text": "巳申酉皆金局",
+   "pillars": [
+    "壬午",
+    "己酉",
+    "己巳",
+    "壬申"
+   ],
+   "expect": [],
+   "missing": {}
+  },
+  {
+   "book": "sanming",
+   "text": "柱中辰巳午未乃水墓衰绝之地",
+   "pillars": [
+    "辛未",
+    "壬辰",
+    "丙午",
+    "癸巳"
+   ],
+   "expect": [],
+   "missing": {}
+  },
+  {
+   "book": "yuzhao",
+   "text": "子丑寅夘辰巳午未申酉戌亥也",
+   "pillars": null,
+   "expect": [],
+   "missing": {}
+  }
+ ]
+}

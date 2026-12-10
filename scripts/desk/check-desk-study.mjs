@@ -3,6 +3,7 @@
 //   node scripts/desk/check-desk-study.mjs [id…]      查 scripts/.cache/desk-study/ 下已生成的读法包(不给 id 就全查)
 //   build-study.mjs 生成时也逐本调 checkStudy(),不过闸不落盘。
 // 落点 {ch, seg?, k?}:ch 是内容包 chapters[].no(1 起),seg 是 segs 下标(0 起),k 须是该段原文 segs[].o 的精确子串。
+import { checkWalk } from './mingli-extras.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,7 +17,7 @@ export const STUDY_CACHE = path.join(ROOT, 'scripts/.cache/desk-study')
 export const BASE_CACHE = path.join(ROOT, 'scripts/.cache/desk-base')
 export const BASE_AUTHORED = path.join(ROOT, 'scripts/authored/desk-base')
 // 机算键(组包的接线,docs/desk-reading-spec.md §1 / §6.4b):由 build-study 从组包与 scripts/.cache/desk-base/ 并进来,人写的真源里不许出现
-export const MACHINE_KEYS = ['base', 'needs', 'pillars']
+export const MACHINE_KEYS = ['base', 'needs', 'pillars', 'walk']
 export const NEEDS_MAX = 6
 export const PILLAR_KINDS = ['case', 'generic']
 
@@ -27,7 +28,7 @@ export function loadBase(group, cacheDir = BASE_CACHE, authoredDir = BASE_AUTHOR
   return null
 }
 
-export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'prosody', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua', 'base', 'needs', 'pillars']
+export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'prosody', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua', 'base', 'needs', 'pillars', 'walk']
 export const LAYER_STYLES = ['flush', 'flush-bold', 'indent', 'rule', 'quiet']
 export const OUTLINE_KINDS = ['tree', 'grid', 'matrix', 'list', 'chain']
 export const FLAW_KINDS = ['misquote', 'unsourced', 'staged', 'selfclash', 'history']
@@ -964,6 +965,11 @@ export function checkStudy(pack, book, opts = {}) {
         if (p.dayunSeg != null) loc(`${w}.dayunSeg`, { ch: p.ch, seg: p.dayunSeg }, { needSeg: true })
       }
     }
+  }
+  // —— 命例走读(机算,观数;spec §6.9):命例段确有 case 四柱、原话回查、focus 在盘上、人话无断语 ——
+  if (pack.walk != null) {
+    if (!Array.isArray(pack.pillars)) err('walk', '有 walk 却没有 pillars')
+    else for (const e of checkWalk(pack.walk, book, pack.pillars)) err('walk', e)
   }
 
   return { errors, offsite }

@@ -10,6 +10,7 @@ import { DESK_BOOKS } from './books.mjs'
 import { checkStudy, makeBookGetter } from './check-desk-study.mjs'
 import { artKeyFor } from './base-art.mjs'
 import { checkTables } from './base-tables.mjs'
+import { checkTiaohou } from './mingli-extras.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'public/desk/v1')
@@ -59,6 +60,11 @@ export function checkBaseEntry(b, dir = OUT) {
   if (g?.tables && !tablesChecked.has(e.file)) {
     tablesChecked.add(e.file)
     bad.push(...checkTables(g.tables, { books: makeBookGetter(dir), concepts: g.concepts || {} }).map((x) => `${e.group}:${x}`))
+  }
+  // 观数调候矩阵(build-base 出的 tiaohou):落点对着发布出去的核心包再回查一遍
+  if (g?.tiaohou && !tablesChecked.has(e.file + '#tiaohou')) {
+    tablesChecked.add(e.file + '#tiaohou')
+    bad.push(...checkTiaohou(g.tiaohou, { books: makeBookGetter(dir) }).map((x) => `${e.group}:${x}`))
   }
   return bad
 }

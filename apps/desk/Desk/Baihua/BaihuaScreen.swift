@@ -25,8 +25,11 @@ private struct MapFocus: Identifiable { let id = UUID(); let ch: Int? }
 
 private enum BHSheet: Identifiable {
     case hl(String), editNote(String), toc, bookTOC, marks
+    /// 交互件详情小卡里的「看概念卡 ›」(组包概念 id):同阅读页那张表单,开在概念卡这一层。
+    case concept(String)
     var id: String {
         switch self {
+        case .concept(let c): return "concept:" + c
         case .hl(let i): return "hl:" + i
         case .editNote(let i): return "edit:" + i
         case .toc: return "toc"
@@ -255,6 +258,10 @@ struct BaihuaScreen: View {
         .onChange(of: phase) { _, p in if p == .active && mapFocus == nil { clock.start(target.chapter.src) } else { clock.settle() } }
         .fullScreenCover(item: $original, onDismiss: { clock.start(target.chapter.src) }) { o in ReaderScreen(model: o.model) }
         .environment(\.bhOpenOriginal, bookMode ? nil : { id, ch in openOriginal(id, ch) })
+        // 交互件(底座件库各件、四柱图)详情小卡里的「看概念卡 ›」:这本书挂了组包的才给
+        .environment(\.kitOpenConcept, BaseStore.shared.pack(for: book.id).map { b in
+            KitConceptLinker(can: { b.concept(named: $0) != nil }, open: { n in if let id = b.concept(named: n) { sheet = .concept(id) } })
+        })
         .fullScreenCover(item: $mapFocus, onDismiss: { clock.start(target.chapter.src) }) { f in
             MindMapScreen(book: book, focusChapter: f.ch) { ch in
                 mapFocus = nil
@@ -978,6 +985,12 @@ struct BaihuaScreen: View {
                         }
                     }
                 }
+            }
+        case .concept(let id):
+            StudyBrowser(book: book, pack: pack, start: .concept(id), accent: theme.accentColor) { loc, _ in
+                // 卡里的「去那里」:收起表单,盖一层阅读页读那一章的原文(同交互件的「本书第几章」)
+                sheet = nil
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { openOriginal(loc.book, loc.ch) }
             }
         case .marks:
             if let pack {

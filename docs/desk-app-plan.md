@@ -27,7 +27,7 @@
 - 内容包:`npm run desk:packs` → `public/desk/v1/`(清单 + 每本一个带内容哈希的包)。五本已出包(道德经 95 KB / 论语 261 KB / 孙子 91 KB / 鬼谷子 96 KB / 庄子 731 KB),逐段核原文、注释词是原文子串。易经数据形态不同,M1 接。
 - App 已能:拉书目 → 下载一本书 → 放上书桌 → 翻页阅读(TextKit 多容器分页,记到段)→ 点注释词出注 → 轻点一段展开译文 → 目录跳章 → 章末页(延伸 + 下一章)→ 学完庆祝页。iPhone / iPad 竖屏 / iPad 横屏都能跑。
 - 字体:思源宋体(OFL)子集随 App 带,两个字重各 6.5 MB(`scripts/desk/subset-fonts.py`,留 GB2312 + 全站用到的字共 13976 字)。iOS 不预装宋体。
-- 调试:本机 `cd public && python3 -m http.server 8765` 给模拟器供包;`SIMCTL_CHILD_DESK_DEMO=seed|reader|finish` 直接进某一屏出样张。
+- 调试:本机 `node scripts/desk/serve-local.mjs` 给模拟器供包(8765,同时听 127.0.0.1 与 ::1,不是 200 的请求逐条打出来;2026-12-11 起代替 `cd public && python3 -m http.server 8765`。`build-desk-packs` 现在先写新包、过闸后才原子地换清单,构建中途 8765 上清单一直在);`SIMCTL_CHILD_DESK_DEMO=seed|reader|finish` 直接进某一屏出样张。
 
 **核出来的事实(登录与同步,后端几乎不用改)**
 - 后端已有原生通道:请求带 `X-Client: native`,登录 / 注册 / 重置在响应体里回 `token`;之后 `Authorization: Bearer <token>`,查的是同一张 sessions 表。邮箱登录、注册、验证码、`/me`、`/sync` 原生端可直接用,不涉及 cookie、CORS、人机验证。

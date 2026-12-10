@@ -115,14 +115,17 @@ struct ZhiRing: View {
     }
 
     private func cang(_ z: String) -> some View {
-        HStack(spacing: 0) {
+        // 字下垫一块不透明的底衬(第一批是半透明、又整块跟着变淡,关系线从字上穿过去):只让字变淡,底衬一直实着
+        let faded = !(sel == nil || sel == z)
+        return HStack(spacing: 0) {
             ForEach(Array((GanzhiRules.cangGan(z) ?? []).enumerated()), id: \.offset) { j, g in
-                Text(g).font(Fonts.song(j == 0 ? 11 : 9.5, bold: j == 0, grow: Fonts.growGrid)).foregroundStyle(gColor(g).opacity(j == 0 ? 1 : 0.85))
+                Text(g).font(Fonts.song(j == 0 ? 11.5 : 10, bold: j == 0, grow: Fonts.growGrid)).foregroundStyle(gColor(g).opacity(j == 0 ? 1 : 0.85))
             }
+            .opacity(faded ? 0.45 : 1)
         }
-        .padding(.horizontal, 3).padding(.vertical, 0.5)
-        .background(Ink.card.opacity(0.9), in: Capsule())
-        .opacity(sel == nil || sel == z ? 1 : 0.5)
+        .padding(.horizontal, 4).padding(.vertical, 1.5)
+        .background(Ink.card, in: Capsule())
+        .overlay(Capsule().stroke(Ink.line, lineWidth: 0.5))
         .accessibilityHidden(true)
     }
 

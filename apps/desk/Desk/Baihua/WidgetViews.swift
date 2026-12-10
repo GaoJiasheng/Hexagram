@@ -85,7 +85,7 @@ struct BHWidgetBlock: View {
 
     @ViewBuilder private var content: some View {
         switch w.kind {
-        case .sizhu: SizhuBoard(w: w, accent: accent)
+        case .sizhu: SizhuBoard(w: w, accent: accent, accent2: accent2)
         case .wuxing: wuxing
         case .shishen: shishen
         case .dizhi:
@@ -231,20 +231,27 @@ enum WidgetExplain {
 
 // MARK: 四柱图(sizhu)
 
+/// 白话四柱图 = 命例盘同一个盘(PillarBoard,规格 docs/desk-mingli-interactive-design.md §3 第 7 条):参数照旧(pillars / focus / show),
+/// 图注点名的字(focus)在盘上亮着;轻点一格出详情小卡。白话数据一字不改。
 private struct SizhuBoard: View {
     let accent: Color
+    let accent2: Color
     let chart: GanzhiRules.Chart?
     let focus: Set<String>
-    let layers: Set<String>
-    @State private var pick: PillarCell?
+    let layers: Set<PillarBoard.Layer>
+    let picked: PillarCell?
 
-    init(w: BHWidget, accent: Color) {
+    init(w: BHWidget, accent: Color, accent2: Color) {
         self.accent = accent
+        self.accent2 = accent2
         let c = GanzhiRules.analyze(w.strs("pillars"))
         chart = c
         focus = Set(w.strs("focus"))
         let show = w.strs("show")
-        layers = Set(show.isEmpty ? ["shishen", "canggan", "nayin", "count"] : show)
+        let map: [String: PillarBoard.Layer] = ["shishen": .shishen, "canggan": .canggan, "nayin": .nayin, "changsheng": .changsheng]
+        var ls = Set((show.isEmpty ? ["shishen", "canggan", "nayin"] : show).compactMap { map[$0] })
+        ls.insert(.lines)
+        layers = ls
         var first: PillarCell? = nil
         if BHWidgetDebug.demo, let c {
             // 预选:图注点了名的第一个字,没有就日主
@@ -254,134 +261,12 @@ private struct SizhuBoard: View {
             }
             if first == nil { first = .gan(2) }
         }
-        _pick = State(initialValue: first)
+        picked = first
     }
 
     var body: some View {
         if let chart {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(alignment: .top, spacing: 0) {
-                    ForEach(0..<4, id: \.self) { i in
-                        column(chart, i)
-                        if i < 3 { Rectangle().fill(Ink.line).frame(width: 0.5).padding(.vertical, 4).accessibilityHidden(true) }
-                    }
-                }
-                .padding(.vertical, 10).padding(.horizontal, 2)
-                .background(Ink.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
-                if layers.contains("count") { countRow(chart) }
-                let d = detail(chart)
-                WidgetDetail(head: d?.head, text: d?.body, hint: "点任何一个字\u{FF0C}看它是什么、十神是怎么推出来的。", accent: accent)
-            }
-        }
-    }
-
-    private func column(_ c: GanzhiRules.Chart, _ i: Int) -> some View {
-        let p = c.pillars[i]
-        let day = i == 2
-        return VStack(spacing: 4) {
-            Text(PillarCase.pillarLabels[i]).font(Fonts.sys(11, weight: .semibold, grow: Fonts.growGrid)).kerning(1).foregroundStyle(Ink.faint)
-                .accessibilityHidden(true)
-            if layers.contains("shishen") {
-                Text(p.gan.shishen).font(Fonts.sys(12, weight: day ? .semibold : .medium, grow: Fonts.growGrid))
-                    .foregroundStyle(day ? accent : Ink.soft).lineLimit(1).minimumScaleFactor(0.8)
-                    .accessibilityHidden(true)
-            }
-            charCell(.gan(i), p.gan.char, p.gan.wuxing, spoken: GanzhiRules.pillarNames[i] + "干" + p.gan.char + FW.comma + p.gan.yinyang + p.gan.wuxing + FW.comma + p.gan.shishen)
-            charCell(.zhi(i), p.zhi.char, p.zhi.wuxing, spoken: GanzhiRules.pillarNames[i] + "支" + p.zhi.char + FW.comma + p.zhi.yinyang + p.zhi.wuxing)
-            if layers.contains("canggan") {
-                Rectangle().fill(Ink.line).frame(width: 30, height: 0.5).padding(.vertical, 1).accessibilityHidden(true)
-                VStack(spacing: 2) {
-                    ForEach(Array(p.cangGan.enumerated()), id: \.offset) { j, cg in cangCell(i, j, p, cg) }
-                }
-                .frame(height: 138, alignment: .top)
-            }
-            if layers.contains("nayin") { Text(p.nayin).font(Fonts.sys(10, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).lineLimit(1).minimumScaleFactor(0.7) }
-            if layers.contains("changsheng") {
-                Text(p.changsheng).font(Fonts.sys(11.5, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
-                    .accessibilityLabel("日主在" + p.zhi.char + "为" + p.changsheng)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 2)
-        .background(day ? accent.opacity(0.05) : .clear, in: RoundedRectangle(cornerRadius: 10))
-    }
-
-    private func charCell(_ cell: PillarCell, _ ch: String, _ wx: String, spoken: String) -> some View {
-        let on = pick == cell
-        let foc = focus.contains(ch)
-        return Button { toggle(cell) } label: {
-            Text(ch).font(Fonts.song(30, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(wx))
-                .frame(width: 52, height: 48)
-                .background(on ? accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 9))
-                .overlay(RoundedRectangle(cornerRadius: 9).stroke(on ? accent.opacity(0.6) : .clear, lineWidth: 1.2))
-                .overlay(alignment: .bottom) {
-                    if foc { Capsule().fill(accent.opacity(0.75)).frame(width: 20, height: 3).offset(y: -3) }
-                }
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(spoken + (foc ? FW.comma + "图注点到的字" : ""))
-        .accessibilityValue(on ? "已选" : "")
-        .accessibilityHint("说这个字是怎么来的")
-    }
-
-    private func cangCell(_ i: Int, _ j: Int, _ p: GanzhiRules.Chart.Pillar, _ cg: GanzhiRules.Chart.Cang) -> some View {
-        let cell = PillarCell.cang(i, j)
-        let on = pick == cell
-        let role: String = GanzhiRules.cangGanRoles[safe: j] ?? ""
-        return Button { toggle(cell) } label: {
-            VStack(spacing: 0) {
-                Text(cg.char).font(Fonts.song(16, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(cg.wuxing))
-                Text(cg.shishen).font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.75)
-            }
-            .frame(maxWidth: 88, minHeight: 44)      // 宽屏上一栏很宽:选中框只罩住这个字,不铺满整栏
-            .background(on ? accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(on ? accent.opacity(0.6) : .clear, lineWidth: 1.2))
-            .frame(maxWidth: .infinity)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(p.zhi.char + "中藏" + cg.char + FW.comma + role + FW.comma + cg.shishen)
-        .accessibilityValue(on ? "已选" : "")
-    }
-
-    private func countRow(_ c: GanzhiRules.Chart) -> some View {
-        HStack(spacing: 6) {
-            ForEach(GanzhiRules.wuxing, id: \.self) { w in
-                let n = c.wuxingCount[w] ?? 0
-                HStack(spacing: 3) {
-                    Text(w).font(Fonts.song(14, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(w))
-                    Text("\(n)").font(Fonts.num(14, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(n == 0 ? Ink.faint : Ink.text)
-                }
-                .frame(maxWidth: .infinity, minHeight: 30)
-                .background(Ink.paper.opacity(n == 0 ? 0.3 : 0.7), in: RoundedRectangle(cornerRadius: 8))
-                .opacity(n == 0 ? 0.55 : 1)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("八字五行分布\u{FF0C}天干四、地支四" + FW.colon + GanzhiRules.wuxing.map { $0 + "\(c.wuxingCount[$0] ?? 0)" }.joined(separator: FW.comma))
-    }
-
-    private func toggle(_ c: PillarCell) {
-        withAnimation(.easeOut(duration: 0.15)) { pick = pick == c ? nil : c }
-    }
-
-    private func detail(_ c: GanzhiRules.Chart) -> (head: String, body: String)? {
-        guard let pick else { return nil }
-        switch pick {
-        case .gan(let i):
-            let p = c.pillars[i]
-            return (p.name + "干 · " + p.gan.shishen, WidgetExplain.gan(p.gan.char, day: c.dayGan, isDay: i == 2))
-        case .zhi(let i):
-            let p = c.pillars[i]
-            let cang: String = p.cangGan.map { $0.char + "\u{FF08}" + $0.shishen + "\u{FF09}" }.joined(separator: FW.dun)
-            let a: String = p.zhi.char + FW.comma + p.zhi.yinyang + p.zhi.wuxing + "。地支里「藏」着天干" + FW.colon + cang
-            let b: String = "——第一个是本气\u{FF0C}十神从藏干看。日主" + c.dayGan + "在" + p.zhi.char + "为「" + p.changsheng + "」。"
-            return (p.name + "支 · " + p.zhi.char, a + b)
-        case .cang(let i, let j):
-            let p = c.pillars[i]
-            guard let cg = p.cangGan[safe: j] else { return nil }
-            return (p.zhi.char + "中藏" + cg.char + " · " + cg.shishen, WidgetExplain.gan(cg.char, day: c.dayGan, isDay: false) + (j == 0 ? "它是此支的本气。" : ""))
+            PillarBoard(chart: chart, accent: accent, accent2: accent2, focus: focus, layers: layers, focusDims: false, picked: picked)
         }
     }
 }

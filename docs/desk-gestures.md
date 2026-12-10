@@ -58,4 +58,4 @@
   上滑到一半、字号条、首次提示三张样张走调试入口(`DESK_LIFT=-170`、`DESK_HUD=2`、`DESK_TIP=1`)。
 - 判定:`DeskTests/GestureRulesTests` 覆盖三块纸、离行距离、上滑起手条件(含与仿真翻页方向 360° 扫一圈不重叠)、合书阈值与橡皮筋、
   捏合换档、卡片滑向、下拉阈值、首次提示文字、开关默认开(也认启动参数里的 YES / NO)。
-- 跑测试要本机内容服务(`cd public && python3 -m http.server 8765`),账号后端指向不存在的端口,不连线上。
+- 跑测试要本机内容服务(`node scripts/desk/serve-local.mjs`,旧法 `cd public && python3 -m http.server 8765` 亦可),账号后端指向不存在的端口,不连线上。

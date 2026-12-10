@@ -670,6 +670,9 @@ struct ReaderScreen: View {
             // 命例盘:DESK_PILLAR=n 开当前章第 n 处命例(0 起,只数 kind case 的)的盘(配 DESK_BOOK、DESK_CH;
             // 盘里另认 DESK_PILLAR_LIT=<词> 开盘即亮、DESK_PILLAR_CELL=g1 开盘即出这一格的说明,见 PillarChartPage.debugOpen)
             else if let n = env["DESK_PILLAR"].flatMap(Int.init), let i = StudyStore.pack(model.book.id)?.casePillars(ch: model.current.ch)[safe: n] { sheet = .study(.pillar(i)) }
+            // DESK_PILLAR_SEG=s:开当前章第 s 段那一处命例(走读截图按段找)
+            else if let sg = env["DESK_PILLAR_SEG"].flatMap(Int.init), let st = StudyStore.pack(model.book.id),
+                    let i = st.casePillars(ch: model.current.ch).first(where: { st.pillars[$0].seg == sg }) { sheet = .study(.pillar(i)) }
             else if let k = env["DESK_NOTE"], !k.isEmpty,       // 点了当前章里第一处注这个词的注(DESK_NOTE=伤官;看详注表单顶上的概念入口)
                     let hit = firstNote(where: { $0.k == k }) { sheet = .note(hit.0, hit.1) }
             // 典故卡:DESK_ALLUSION=<典故 id>(组包 allusions 的键,如 a001);这一条在当前章有用处的,「用到它的地方」标出第一处为「这里」

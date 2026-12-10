@@ -45,7 +45,10 @@ struct ShishenDial: View {
             KitDial(maxPhone: 380, maxPad: 520) { s in
                 let c = CGPoint(x: s / 2, y: s / 2)
                 let rOut = s / 2 - 4
-                let rNode = s / 2 - 76
+                // 十干落在半径 rNode 的圈上,相邻两干隔 30°:节点做成圆、直径不超过相邻两点的弦长减 5 点——
+                // 整圈转的时候各点沿圆走,圆与圆之间的距离处处不变,转到哪里都不会叠(第一批是 50×52 的方块,弦长只有 46,一转就叠)
+                let rNode = s / 2 - 66
+                let d = min(50, 2 * rNode * sin(.pi / 12) - 5)
                 ZStack {
                     Canvas { ctx, _ in drawSectors(ctx, c: c, rOut: rOut, rIn: s * 0.17) }.accessibilityHidden(true)
                     ForEach(Array(MingliTables.dialSectors.enumerated()), id: \.offset) { k, sec in
@@ -54,7 +57,7 @@ struct ShishenDial: View {
                     // 十干:整圈转(角度动画,沿弧走)。减弱动态效果:整圈换一个身份淡入淡出,不转
                     ZStack {
                         ForEach(GanzhiRules.gan, id: \.self) { g in
-                            ganNode(g)
+                            ganNode(g, d: d)
                                 .modifier(OnRing(angle: (MingliTables.dialBaseAngle(g) ?? 0) + (reduce ? (MingliTables.dialRotation(day: day) ?? 0) : rot), radius: rNode))
                                 .position(c)
                         }
@@ -91,7 +94,7 @@ struct ShishenDial: View {
         .accessibilityHint("说日主是什么")
     }
 
-    private func ganNode(_ g: String) -> some View {
+    private func ganNode(_ g: String, d: CGFloat) -> some View {
         let isDay = g == day
         let name = isDay ? "日主" : (GanzhiRules.shishen(day: day, other: g) ?? "")
         let on = picked == g
@@ -100,19 +103,20 @@ struct ShishenDial: View {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             withAnimation(KitMotion.fade(0.2)) { picked = on ? nil : g }
         } label: {
-            VStack(spacing: 0) {
-                Text(g).font(Fonts.song(22, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(g))
-                Text(name).font(Fonts.sys(10.5, weight: isDay ? .bold : .medium, grow: Fonts.growGrid))
+            VStack(spacing: -1) {
+                Text(g).font(Fonts.song(d * 0.42, bold: true, grow: 1)).foregroundStyle(gColor(g))
+                Text(name).font(Fonts.sys(max(9, d * 0.2), weight: isDay ? .bold : .medium, grow: 1))
                     .foregroundStyle(isDay ? accent : Ink.soft)
                     .lineLimit(1).fixedSize()
                     .id(day + g)
                     .transition(.opacity)
             }
-            .frame(width: 50, height: 52)
-            .background(on ? accent.opacity(0.16) : Ink.card, in: RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).stroke(on ? accent.opacity(0.8) : (isDay ? accent.opacity(0.5) : Ink.line), lineWidth: on ? 1.8 : 1))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(accent.opacity(hl ? 0.75 : 0), style: StrokeStyle(lineWidth: 1.3, dash: [3, 3])).padding(-4))
-            .contentShape(Rectangle())
+            .frame(width: d, height: d)
+            .background(on ? accent.opacity(0.16) : Ink.card, in: Circle())
+            .overlay(Circle().stroke(on ? accent.opacity(0.8) : (isDay ? accent.opacity(0.5) : Ink.line), lineWidth: on ? 1.8 : 1))
+            .overlay(Circle().stroke(accent.opacity(hl ? 0.75 : 0), style: StrokeStyle(lineWidth: 1.3, dash: [3, 3])).padding(-3))
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Circle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(g + FW.comma + name + (hl ? FW.comma + "点到的" : ""))
