@@ -61,6 +61,8 @@ private struct Root: View {
     var body: some View {
         Group {
             if demo.isEmpty { DeskTabs() }
+            // DESK_DEMO=kit:观数组底座件库样张(DESK_KIT 等见 Reader/MingliKit/KitGallery.swift),纯规则、不等内容包
+            else if demo == "kit" { KitGallery(name: ProcessInfo.processInfo.environment["DESK_KIT"]) }
             else if !ready { Ink.paper.ignoresSafeArea() }
             else if demo == "finish", let b = Library.shared.book(env("DESK_BOOK", "daodejing")) {
                 // 有真实记录用真实的;没有就用示例数字(页面上标「示例」)

@@ -155,6 +155,13 @@ struct ConceptCardPage: View {
                         .background(alignment: .top) {
                             Color.clear.frame(height: Self.cardTop).id(Self.widgetAnchor).padding(.top, -Self.cardTop)
                         }
+                    } else if base.group == MingliQuiz.group, let extra = KitExtra.forConcept(c.name) {
+                        // 没有 widget 键的底座卡(六十甲子、四柱、人元、三刑):按卡名挂底座件库的件
+                        VStack(alignment: .leading, spacing: 8) {
+                            ConceptHead(text: "拨一拨", accent: accent)
+                            MingliWidget(extra: extra, concept: c, book: book, accent: accent, seed: seed ?? WidgetSeed(), jump: jump)
+                            if !lines.isEmpty { CalcFold(lines: lines, accent: accent) }
+                        }
                     } else if !lines.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
                             ConceptHead(text: "算一算", accent: accent)
@@ -209,6 +216,10 @@ struct ConceptCardPage: View {
                 }
             }
             .onAppear { ConceptSeen.mark(base.group, id) }
+            // 底座件详情小卡里的「看概念卡 ›」:按卡名换到那张卡(就是这张的不出)
+            .environment(\.kitOpenConcept, KitConceptLinker(
+                can: { name in base.concept(named: name).map { $0 != id } ?? false },
+                open: { name in if let to = base.concept(named: name) { open(to) } }))
         }
     }
 

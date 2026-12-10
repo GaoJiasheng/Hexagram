@@ -5,7 +5,8 @@ import UIKit
 // 起柱演示、节气时间表、可点矩阵、取格流程。参数与站内同一套(打包时过站内 schema.js 的闸),排法、点法照书桌现有的件:
 // 点一格出说明(不靠悬停、不靠长按)、选中的底色加深描边、五行五色、图形对读屏隐藏而由一行字承担。
 // **件只排结构、不出判断**:我方的字只陈述规则怎么推,不出吉凶、强弱、格局高低。
-// 十神盘、五行生克环直接用概念卡小表的视图(Reader/MingliWidgets.swift);其余七种在这里与 WidgetViews2.swift。
+// 十神盘、五行生克图、十二支盘、六十甲子盘、起柱演示、节气年轮直接用底座件库 MingliKit 的件(Reader/MingliKit,
+// 与概念卡同一个视图,白话里只换初始状态,参数照旧);四柱图、可点矩阵、取格流程在这里与 WidgetViews2.swift。
 
 /// 调试:DESK_WG_DEMO=1 各件打开就预选一处(截图看说明面板用)。
 enum BHWidgetDebug {
@@ -87,27 +88,64 @@ struct BHWidgetBlock: View {
         case .sizhu: SizhuBoard(w: w, accent: accent)
         case .wuxing: wuxing
         case .shishen: shishen
-        case .dizhi: DizhiBoard(w: w, accent: accent, accent2: accent2)
-        case .jiazi: JiaziBoard(w: w, accent: accent)
-        case .qizhu: QizhuBoard(w: w, accent: accent)
-        case .jieqi: JieqiBoard(w: w, accent: accent)
+        case .dizhi:
+            let show = Set(w.strs("show").compactMap(MingliTables.ZhiRel.init(rawValue:)))
+            ZhiRing(show: show.isEmpty ? [.chong] : show, focus: Set(w.strs("focus")),
+                    selected: BHWidgetDebug.demo ? (w.strs("focus").first ?? "子") : nil, accent: accent, accent2: accent2)
+        case .jiazi:
+            JiaziWheel(selected: BHWidgetDebug.demo ? (w.strs("highlight").first ?? "甲子") : nil, accent: accent, highlight: Set(w.strs("highlight")))
+        case .qizhu: QizhuDemo(hour: w.str("which") == "hour", gan: w.str("gan"), selected: BHWidgetDebug.demo ? 0 : nil, accent: accent)
+        case .jieqi:
+            if let t = Self.timetable(w) {
+                JieqiWheel(timetable: t, selected: BHWidgetDebug.demo ? 0 : nil, accent: accent)
+            } else {
+                Text("这一年的节气表没有带上。").font(Fonts.sys(13, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
+            }
         case .matrix: MatrixBoard(w: w, accent: accent)
         case .geju: GejuBoard(w: w, accent: accent)
         }
     }
 
     private var wuxing: some View {
-        let mode: ShengkeRing.Mode = w.str("mode") == "sheng" ? .sheng : w.str("mode") == "ke" ? .ke : .both
+        let mode: WuxingRing.Mode = w.str("mode") == "sheng" ? .sheng : w.str("mode") == "ke" ? .ke : .both
         var labels: [String: String] = [:]
         if case .object(let o)? = w.p["labels"] { for (k, v) in o { if let s = v.string { labels[k] = s } } }
         let center = w.str("center").flatMap { GanzhiRules.wuxing.contains($0) ? $0 : nil }
-        return ShengkeRing(seed: WidgetSeed(pick: center), accent: accent, mode: mode, labels: labels, highlight: Set(w.strs("highlight")))
+        return WuxingRing(selected: center, accent: accent, mode: mode, labels: labels, highlight: Set(w.strs("highlight")))
     }
 
     private var shishen: some View {
         let day = w.str("dayGan").flatMap { GanzhiRules.isGan($0) ? $0 : nil } ?? "甲"
         let other: String? = BHWidgetDebug.demo ? GanzhiRules.gan.first { $0 != day } : nil
-        return ShishenTable(seed: WidgetSeed(pick: day, other: other), accent: accent)
+        return ShishenDial(day: day, picked: other, accent: accent)
+    }
+
+    /// 白话节气件的参数(构建期算好的一年交节表:start、rows)→ 年轮的时刻表。
+    /// rows 依时间先后;各「节」按出现次序排成连续的指针位置(这一年立春 = 0,其前的小寒 = -2,次年立春 = 24)。
+    static func timetable(_ w: BHWidget) -> JieqiWheel.Timetable? {
+        guard let year = Int(w.str("year") ?? "") else { return nil }
+        let rows: [(name: String, kind: String, at: String, y: String, m: String)] = (w.p["rows"]?.array ?? []).compactMap { v in
+            guard let n = v["name"]?.string, let k = v["kind"]?.string, let at = v["at"]?.string,
+                  let y = v["y"]?.string, let m = v["m"]?.string else { return nil }
+            return (n, k, at, y, m)
+        }
+        guard let lichun = rows.first(where: { $0.kind == "lichun" }) else { return nil }
+        var times: [Int: String] = [:]
+        var prev = -25
+        var civil: [String] = []
+        for r in rows {
+            if r.kind == "jie" || r.kind == "lichun", let j = GanzhiRules.jieOfMonth.firstIndex(of: r.name) {
+                let t = j * 2
+                var p = prev + 1
+                while ((p % 24) + 24) % 24 != t { p += 1 }
+                times[p] = String(r.at.prefix(16))
+                prev = p
+            } else if r.kind == "yuandan" || r.kind == "chunjie" {
+                let what = r.kind == "yuandan" ? "公历新年" : "农历正月初一"
+                civil.append(r.name + "\u{FF08}" + String(r.at.prefix(10)) + "\u{FF0C}" + what + "\u{FF09}" + FW.colon + "年柱仍是" + r.y + "、月柱仍是" + r.m + "——都不从这一天换。")
+            }
+        }
+        return JieqiWheel.Timetable(year: year, yearPillar: lichun.y, jieTimes: times, civil: civil)
     }
 
     static func title(_ k: BHWidget.Kind) -> String {
@@ -118,7 +156,7 @@ struct BHWidgetBlock: View {
         case .dizhi: return "十二支盘"
         case .jiazi: return "六十甲子盘"
         case .qizhu: return "起柱演示"
-        case .jieqi: return "节气时间表"
+        case .jieqi: return "节气年轮"
         case .matrix: return "表"
         case .geju: return "取格流程"
         }
@@ -345,371 +383,5 @@ private struct SizhuBoard: View {
             guard let cg = p.cangGan[safe: j] else { return nil }
             return (p.zhi.char + "中藏" + cg.char + " · " + cg.shishen, WidgetExplain.gan(cg.char, day: c.dayGan, isDay: false) + (j == 0 ? "它是此支的本气。" : ""))
         }
-    }
-}
-
-// MARK: 十二支盘(dizhi)
-
-/// 合冲刑害六种关系(站内 DizhiRing 的六个开关)。
-private enum ZhiRel: String, CaseIterable {
-    case chong, sanhe, sanhui, liuhe, xing, hai
-    var label: String {
-        switch self { case .chong: return "六冲"; case .sanhe: return "三合"; case .sanhui: return "三会"; case .liuhe: return "六合"; case .xing: return "三刑"; case .hai: return "六害" }
-    }
-    var desc: String {
-        switch self {
-        case .chong: return "过圆心的直径——正对面"
-        case .sanhe: return "等边三角形——三支会成一局"
-        case .sanhui: return "相邻三支的弧——同一季会成一方"
-        case .liuhe: return "一组互相平行的弦"
-        case .xing: return "刑而不合\u{FF0C}形状不一"
-        case .hai: return "穿——邻位相犯"
-        }
-    }
-}
-
-private struct DizhiBoard: View {
-    let accent: Color
-    let accent2: Color
-    let focus: Set<String>
-    @State private var on: Set<ZhiRel>
-    @State private var sel: String?
-
-    /// 地支在盘上的位置:子在正下方(北)、卯在左(东)、午在上(南)、酉在右(西)——同站内。
-    static let monthName = ["十一月", "十二月", "正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月"]
-
-    init(w: BHWidget, accent: Color, accent2: Color) {
-        self.accent = accent; self.accent2 = accent2
-        focus = Set(w.strs("focus"))
-        let s = w.strs("show").compactMap(ZhiRel.init(rawValue:))
-        _on = State(initialValue: Set(s.isEmpty ? [.chong] : s))
-        _sel = State(initialValue: BHWidgetDebug.demo ? (w.strs("focus").first ?? "子") : nil)
-    }
-
-    private func pos(_ i: Int, _ c: CGPoint, _ r: CGFloat) -> CGPoint {
-        let a = (90.0 + Double(i) * 30) * .pi / 180
-        return CGPoint(x: c.x + r * cos(a), y: c.y + r * sin(a))
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            ChipFlow(spacing: 6) {
-                ForEach(ZhiRel.allCases, id: \.self) { k in toggle(k) }
-            }
-            GeometryReader { g in
-                let side = min(g.size.width, g.size.height)
-                let c = CGPoint(x: g.size.width / 2, y: g.size.height / 2)
-                let r = side / 2 - 56
-                ZStack {
-                    Canvas { ctx, _ in draw(ctx, c: c, r: r) }.accessibilityHidden(true)
-                    ForEach(Array(GanzhiRules.zhi.enumerated()), id: \.offset) { i, z in
-                        Text(Self.monthName[i]).font(Fonts.sys(9.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).fixedSize()
-                            .position(pos(i, c, r + 44)).accessibilityHidden(true)      // 圈外 44:让开自刑的点线圈(半径 29)与图注点到的虚线圈
-                        node(z).position(pos(i, c, r))
-                    }
-                }
-            }
-            .aspectRatio(1, contentMode: .fit).frame(maxWidth: 380)
-            .frame(maxWidth: .infinity)
-            Text("子在下\u{FF08}北\u{FF09}、卯在左\u{FF08}东\u{FF09}、午在上\u{FF08}南\u{FF09}、酉在右\u{FF08}西\u{FF09}\u{FF1B}圈外小字是各支所建之月。")
-                .font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
-            let d = detail
-            WidgetDetail(head: d?.head, text: d?.body, hint: "点一个地支\u{FF0C}看它的藏干与它牵动的合冲刑害。", accent: accent)
-        }
-    }
-
-    private func toggle(_ k: ZhiRel) -> some View {
-        let isOn = on.contains(k)
-        return Button {
-            withAnimation(.easeOut(duration: 0.15)) { if isOn { on.remove(k) } else { on.insert(k) } }
-        } label: {
-            HStack(spacing: 6) {
-                swatch(k).frame(width: 20, height: 10)
-                Text(k.label).font(Fonts.sys(13.5, weight: isOn ? .semibold : .regular, grow: Fonts.growGrid)).foregroundStyle(isOn ? Ink.text : Ink.soft)
-            }
-            .padding(.horizontal, 11).frame(minHeight: 44)
-            .background(isOn ? accent.opacity(0.12) : Ink.paper.opacity(0.6), in: Capsule())
-            .overlay(Capsule().stroke(isOn ? accent.opacity(0.5) : Ink.line, lineWidth: isOn ? 1 : 0.5))
-            .contentShape(Capsule())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(k.label + FW.comma + k.desc)
-        .accessibilityValue(isOn ? "连线已显示" : "连线未显示")
-        .accessibilityAddTraits(isOn ? .isSelected : [])
-    }
-
-    private func color(_ k: ZhiRel) -> Color {
-        switch k { case .chong, .liuhe: return accent; case .sanhe, .sanhui: return accent2; case .xing, .hai: return Ink.soft }
-    }
-    private func style(_ k: ZhiRel) -> StrokeStyle {
-        switch k {
-        case .chong, .liuhe, .sanhe: return StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round)
-        case .sanhui: return StrokeStyle(lineWidth: 5, lineCap: .round)
-        case .xing: return StrokeStyle(lineWidth: 2.2, lineCap: .round, dash: [0.1, 5])
-        case .hai: return StrokeStyle(lineWidth: 1.6, lineCap: .butt, dash: [7, 4])
-        }
-    }
-    private func swatch(_ k: ZhiRel) -> some View {
-        Canvas { ctx, size in
-            let y = size.height / 2
-            for dy in (k == .chong ? [-2.2, 2.2] : [0.0]) {
-                var p = Path(); p.move(to: CGPoint(x: 1, y: y + dy)); p.addLine(to: CGPoint(x: size.width - 1, y: y + dy))
-                var s = style(k); if k == .sanhui { s.lineWidth = 3.5 }
-                ctx.stroke(p, with: .color(color(k)), style: s)
-            }
-        }
-        .accessibilityHidden(true)
-    }
-
-    /// 一组关系:哪几支 + 哪一种。
-    private struct Group { let kind: ZhiRel; let zhi: [String]; let isSelf: Bool }
-    private var groups: [Group] {
-        var out: [Group] = []
-        if on.contains(.chong) { out += GanzhiRules.liuchong.map { Group(kind: .chong, zhi: $0, isSelf: false) } }
-        if on.contains(.sanhe) { out += GanzhiRules.sanhe.map { Group(kind: .sanhe, zhi: $0.zhi, isSelf: false) } }
-        if on.contains(.sanhui) { out += GanzhiRules.sanhui.map { Group(kind: .sanhui, zhi: $0.zhi, isSelf: false) } }
-        if on.contains(.liuhe) { out += GanzhiRules.liuhe.map { Group(kind: .liuhe, zhi: $0.pair, isSelf: false) } }
-        if on.contains(.xing) { out += GanzhiRules.xing.map { Group(kind: .xing, zhi: $0.zhi, isSelf: $0.isSelf) } }
-        if on.contains(.hai) { out += GanzhiRules.liuhai.map { Group(kind: .hai, zhi: $0, isSelf: false) } }
-        return out
-    }
-
-    private func draw(_ ctx: GraphicsContext, c: CGPoint, r: CGFloat) {
-        ctx.stroke(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r)), with: .color(Ink.line), lineWidth: 0.8)
-        let idx = Dictionary(uniqueKeysWithValues: GanzhiRules.zhi.enumerated().map { ($0.element, $0.offset) })
-        for gp in groups {
-            let dim = sel != nil && !gp.zhi.contains(sel!)
-            let col = color(gp.kind).opacity(dim ? 0.15 : 0.85)
-            let pts = gp.zhi.compactMap { idx[$0] }.map { pos($0, c, r) }
-            if gp.isSelf {
-                // 自刑:各支外面一圈点线
-                for (k, z) in gp.zhi.enumerated() {
-                    let d2 = sel != nil && sel != z
-                    let p = pts[k]
-                    ctx.stroke(Path(ellipseIn: CGRect(x: p.x - 29, y: p.y - 29, width: 58, height: 58)), with: .color(color(.xing).opacity(d2 ? 0.15 : 0.85)), style: style(.xing))
-                }
-                continue
-            }
-            var path = Path()
-            switch gp.kind {
-            case .sanhui:
-                guard let i0 = gp.zhi.first.flatMap({ idx[$0] }) else { continue }
-                // 三支一段弧(沿盘缘,从第一支到第三支;取点连线,不靠 addArc 的顺逆约定)
-                let a0 = (90.0 + Double(i0) * 30) * .pi / 180
-                for k in 0...24 {
-                    let a = a0 + (Double.pi / 3) * Double(k) / 24
-                    let p = CGPoint(x: c.x + r * cos(a), y: c.y + r * sin(a))
-                    if k == 0 { path.move(to: p) } else { path.addLine(to: p) }
-                }
-            case .chong:
-                guard pts.count == 2 else { continue }
-                let (a, b) = trimmed(pts[0], pts[1], 24)
-                let dx = b.x - a.x, dy = b.y - a.y, l = max(hypot(dx, dy), 0.001)
-                for o in [-2.2, 2.2] {
-                    let nx = -dy / l * o, ny = dx / l * o
-                    path.move(to: CGPoint(x: a.x + nx, y: a.y + ny)); path.addLine(to: CGPoint(x: b.x + nx, y: b.y + ny))
-                }
-            default:
-                guard pts.count >= 2 else { continue }
-                if pts.count == 2 {
-                    let (a, b) = trimmed(pts[0], pts[1], 24)
-                    path.move(to: a); path.addLine(to: b)
-                } else {
-                    path.move(to: pts[0]); for p in pts.dropFirst() { path.addLine(to: p) }; path.closeSubpath()
-                }
-            }
-            ctx.stroke(path, with: .color(col), style: style(gp.kind))
-        }
-    }
-
-    private func node(_ z: String) -> some View {
-        let isSel = sel == z
-        let foc = focus.contains(z)
-        let wx = GanzhiRules.zhiWuxing(z) ?? ""
-        return Button { withAnimation(.easeOut(duration: 0.15)) { sel = isSel ? nil : z } } label: {
-            Text(z).font(Fonts.song(19, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(wx))
-                .frame(width: 44, height: 44)
-                .background(isSel ? accent.opacity(0.18) : .clear, in: Circle())
-                .background(Ink.card, in: Circle())      // 底下垫实色:连线画到圆心,选中的半透明底色不能让线透出来
-                .overlay(Circle().stroke(isSel ? accent.opacity(0.85) : Ink.line, lineWidth: isSel ? 2 : 1))
-                .overlay(Circle().stroke(accent.opacity(foc ? 0.75 : 0), style: StrokeStyle(lineWidth: 1.4, dash: [3, 3])).padding(-4))
-                .contentShape(Circle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("地支" + FW.comma + z + FW.comma + (GanzhiRules.yinYang(z) ?? "") + wx + (foc ? FW.comma + "图注点到的支" : ""))
-        .accessibilityValue(isSel ? "已选" : "")
-    }
-
-    private var detail: (head: String, body: String)? {
-        guard let z = sel, let cg = GanzhiRules.cangGan(z) else { return nil }
-        let wx = GanzhiRules.zhiWuxing(z) ?? "", yy = GanzhiRules.yinYang(z) ?? ""
-        let roles = GanzhiRules.cangGanRoles
-        let cang: String = cg.enumerated().map { $0.element + "\u{FF08}" + roles[$0.offset] + "\u{FF09}" }.joined(separator: FW.dun)
-        let others: ([String]) -> String = { xs in xs.filter { $0 != z }.joined(separator: FW.dun) }
-        var lines: [String] = ["藏干" + FW.colon + cang + "。地支不像天干那样纯\u{FF0C}一个支里可以同时含着两三种气。"]
-        if let h = GanzhiRules.liuhe.first(where: { $0.pair.contains(z) }) {
-            lines.append("六合" + FW.colon + "与" + others(h.pair) + "相合" + (h.hua.map { "\u{FF08}合化" + $0 + "\u{FF09}" } ?? "") + "。")
-        } else { lines.append("六合" + FW.colon + "不与谁相合。") }
-        if let p = GanzhiRules.liuchong.first(where: { $0.contains(z) }) { lines.append("六冲" + FW.colon + "与" + others(p) + "正对相冲。") }
-        else { lines.append("六冲" + FW.colon + "不与谁相冲。") }
-        if let s = GanzhiRules.sanhe.first(where: { $0.zhi.contains(z) }) { lines.append("三合局" + FW.colon + "与" + others(s.zhi) + "共成" + s.ju + "局。") }
-        else { lines.append("三合局" + FW.colon + "不在三合局中。") }
-        if let s = GanzhiRules.sanhui.first(where: { $0.zhi.contains(z) }) { lines.append("三会方" + FW.colon + "与" + others(s.zhi) + "共会" + s.fang + "方。") }
-        else { lines.append("三会方" + FW.colon + "不在三会方中。") }
-        if let x = GanzhiRules.xing.first(where: { $0.zhi.contains(z) }) {
-            lines.append("三刑" + FW.colon + (x.isSelf ? "自刑——不须遇谁\u{FF0C}见本支自成其刑。" : "与" + others(x.zhi) + "相刑\u{FF08}" + x.name + "\u{FF09}。"))
-        } else { lines.append("三刑" + FW.colon + "不在三刑之中。") }
-        if let p = GanzhiRules.liuhai.first(where: { $0.contains(z) }) { lines.append("六害" + FW.colon + "与" + others(p) + "相害。") }
-        else { lines.append("六害" + FW.colon + "不与谁相害。") }
-        return (z + " · " + yy + wx, lines.joined(separator: "\n"))
-    }
-}
-
-// MARK: 六十甲子盘(jiazi)
-
-private struct JiaziBoard: View {
-    let accent: Color
-    let highlight: Set<String>
-    @State private var step: Int = -1          // -1 未开始;0…59 走到第几位
-    @State private var playing = false
-    @State private var pick: (g: Int, z: Int)? = nil
-    @Environment(\.accessibilityReduceMotion) private var reduce
-    @Environment(\.colorScheme) private var scheme
-
-    private static let cell: CGFloat = 44
-    private static let gap: CGFloat = 3
-
-    init(w: BHWidget, accent: Color) {
-        self.accent = accent
-        highlight = Set(w.strs("highlight"))
-        if BHWidgetDebug.demo {
-            let first = w.strs("highlight").first.flatMap(GanzhiRules.jiaziIndex) ?? 0
-            _pick = State(initialValue: (first % 10, first % 12))
-        }
-    }
-
-    /// 第 g 干、第 z 支相配是六十甲子第几位(阴阳不配为 nil)。
-    private func index(_ g: Int, _ z: Int) -> Int? { (g % 2 == z % 2) ? GanzhiRules.jiaziIndex(GanzhiRules.gan[g] + GanzhiRules.zhi[z]) : nil }
-    private var active: (g: Int, z: Int)? { pick ?? (step >= 0 ? (step % 10, step % 12) : nil) }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            ScrollViewReader { proxy in
-                HStack(alignment: .top, spacing: Self.gap) {
-                    VStack(spacing: Self.gap) {
-                        Color.clear.frame(width: 26, height: 24)
-                        ForEach(GanzhiRules.gan, id: \.self) { g in
-                            Text(g).font(Fonts.song(16, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(g)).frame(width: 26, height: Self.cell)
-                        }
-                    }
-                    .accessibilityHidden(true)
-                    ScrollView(.horizontal) {
-                        VStack(alignment: .leading, spacing: Self.gap) {
-                            HStack(spacing: Self.gap) {
-                                ForEach(GanzhiRules.zhi, id: \.self) { z in
-                                    Text(z).font(Fonts.song(16, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(z)).frame(width: Self.cell, height: 24)
-                                }
-                            }
-                            .accessibilityHidden(true)
-                            ForEach(0..<10, id: \.self) { g in
-                                HStack(spacing: Self.gap) { ForEach(0..<12, id: \.self) { z in cellView(g, z).id(g * 12 + z) } }
-                            }
-                        }
-                    }
-                    .scrollIndicators(.visible)
-                }
-                .onChange(of: step) { _, s in
-                    guard s >= 0 else { return }
-                    if reduce { proxy.scrollTo((s % 10) * 12 + s % 12) } else { withAnimation { proxy.scrollTo((s % 10) * 12 + s % 12, anchor: .center) } }
-                }
-            }
-            player
-            let d = detail
-            WidgetDetail(head: d?.head, text: d?.body, hint: "点任意一格\u{FF0C}看它是第几位、为什么\u{FF08}不\u{FF09}存在。", accent: accent)
-        }
-        .task(id: playing) {
-            guard playing else { return }
-            while playing && step < 59 {
-                try? await Task.sleep(nanoseconds: 650_000_000)
-                if Task.isCancelled || !playing { return }
-                step += 1
-            }
-            playing = false
-        }
-    }
-
-    private func cellView(_ g: Int, _ z: Int) -> some View {
-        let i = index(g, z)
-        let gz = GanzhiRules.gan[g] + GanzhiRules.zhi[z]
-        let isAct = active.map { $0.g == g && $0.z == z } ?? false
-        let cur = i != nil && i == step
-        let trail = i.map { step >= 0 && $0 < step } ?? false
-        let hl = i != nil && highlight.contains(gz)
-        // 深色底上主题色淡得多:当前、图注点到的、走过的三档各提一截,否则亮格与普通格几乎分不出(深色时尤甚)
-        let dark = scheme == .dark
-        let fill: Color = cur ? accent.opacity(dark ? 0.58 : 0.34) : hl ? accent.opacity(dark ? 0.36 : 0.18) : trail ? accent.opacity(dark ? 0.16 : 0.08) : (i == nil ? .clear : Ink.paper.opacity(0.7))
-        let label: String = i.map { gz + FW.comma + "六十甲子第 \($0 + 1) 位" + (hl ? FW.comma + "图注点到的" : "") } ?? (gz + FW.comma + "阴阳不配、不存在")
-        return Button { playing = false; withAnimation(.easeOut(duration: 0.15)) { pick = (g, z) } } label: {
-            VStack(spacing: 0) {
-                if let i {
-                    Text("\(i + 1)").font(Fonts.num(8.5, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(cur || hl ? Ink.soft : Ink.faint)
-                    Text(gz).font(Fonts.song(13.5, bold: hl || cur, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
-                }
-            }
-            .frame(width: Self.cell, height: Self.cell)
-            .background(fill, in: RoundedRectangle(cornerRadius: 7))
-            .overlay(RoundedRectangle(cornerRadius: 7).stroke(isAct ? accent.opacity(0.9) : hl ? accent.opacity(dark ? 0.8 : 0.5) : (i == nil ? Ink.line.opacity(0.5) : Ink.line), lineWidth: isAct ? 1.6 : hl ? 1 : 0.5))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(label)
-        .accessibilityValue(isAct ? "已选" : "")
-    }
-
-    private var player: some View {
-        let progress: String = step < 0 ? "按「走一遍」开始\u{FF0C}或直接点任意格"
-            : step < 59 ? "第 \(step + 1) 位 / 60 · " + GanzhiRules.jiazi[step]
-            : "第 60 位 / 60 · 癸亥——下一步回到甲子"
-        return VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                playerButton("上一步", icon: "backward.end.fill", disabled: step <= -1) { go(step - 1) }
-                playerButton(playing ? "暂停" : "走一遍", icon: playing ? "pause.fill" : "play.fill", disabled: false) {
-                    pick = nil
-                    if step >= 59 { step = -1 }
-                    playing.toggle()
-                }
-                playerButton("下一步", icon: "forward.end.fill", disabled: step >= 59) { go(step + 1) }
-            }
-            Text(progress).font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
-        }
-    }
-
-    private func go(_ s: Int) { playing = false; pick = nil; step = max(-1, min(59, s)) }
-
-    private func playerButton(_ t: String, icon: String, disabled: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 5) {
-                Image(systemName: icon).font(Fonts.sys(11, weight: .bold, grow: Fonts.growGrid))
-                Text(t).font(Fonts.sys(13.5, weight: .semibold, grow: Fonts.growGrid))
-            }
-            .foregroundStyle(disabled ? Ink.faint : accent)
-            .padding(.horizontal, 12).frame(minHeight: 44)
-            .background(accent.opacity(disabled ? 0.04 : 0.1), in: Capsule())
-            .contentShape(Capsule())
-        }
-        .buttonStyle(.plain)
-        .disabled(disabled)
-        .accessibilityLabel(t)
-    }
-
-    private var detail: (head: String, body: String)? {
-        guard let a = active else { return nil }
-        let gan = GanzhiRules.gan[a.g], zhi = GanzhiRules.zhi[a.z]
-        let gy = GanzhiRules.yinYang(gan) ?? "", zy = GanzhiRules.yinYang(zhi) ?? ""
-        if let i = index(a.g, a.z) {
-            let gz = gan + zhi
-            return ("第 \(i + 1) 位 · " + gz, "纳音**" + (GanzhiRules.nayin(gz) ?? "") + "**" + FW.semi + gan + gy + "、" + zhi + zy + FW.comma + "阴阳相配。")
-        }
-        return (gan + zhi + " 不存在", gan + "属" + gy + "、" + zhi + "属" + zy + "。天干地支同步各走一格\u{FF0C}" + gy + "干永远只会碰上" + gy + "支。")
     }
 }

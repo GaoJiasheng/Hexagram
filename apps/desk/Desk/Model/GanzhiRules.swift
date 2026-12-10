@@ -245,6 +245,65 @@ enum GanzhiRules {
     /// 某月支从哪个节起。
     static func jie(ofMonthZhi z: String) -> String? { zhiIndex(z).map { jieOfMonth[($0 - 2 + 12) % 12] } }
 
+    // MARK: 二十四节气(节与中气)
+
+    /// 一节一气。节换月(jieOfMonth),中气不换月。
+    struct Term: Equatable {
+        let name: String
+        let isJie: Bool
+        /// 这一节 / 气所在的月(月支)。
+        let monthZhi: String
+    }
+    /// 十二中气,与 jieOfMonth 一一相配:《三命通会·论人元司事》逐月起句「立春雨水」「惊蛰春分」……「小寒大寒」,
+    /// 前二字为节、后二字为中气(夹具 mingli-kit-fixtures.json 的 jieqi24 由脚本从这一篇原文解析、并与 JIE_OF_MONTH 逐一核对)。
+    static let zhongqiOfMonth = ["雨水", "春分", "谷雨", "小满", "夏至", "大暑", "处暑", "秋分", "霜降", "小雪", "冬至", "大寒"]
+    /// 二十四节气,立春起(下标 0 = 立春,偶数为节、奇数为中气)。
+    static let jieqi24: [Term] = (0..<24).map { i in
+        let m = i / 2
+        return Term(name: i % 2 == 0 ? jieOfMonth[m] : zhongqiOfMonth[m], isJie: i % 2 == 0, monthZhi: zhi[(m + 2) % 12])
+    }
+    /// 原文里这一对节气的写法(「立春雨水」),出处回查用。
+    static func jieqiPair(monthZhi z: String) -> String? {
+        guard let i = zhiIndex(z) else { return nil }
+        let m = (i - 2 + 12) % 12
+        return jieOfMonth[m] + zhongqiOfMonth[m]
+    }
+
+    // MARK: 旬与旬空
+
+    /// 这一柱所在的旬(旬首「甲子」「甲戌」……):六十甲子十柱一旬。
+    static func xun(_ gz: String) -> String? { jiaziIndex(gz).map { jiazi[$0 - $0 % 10] } }
+    /// 旬空:一旬十柱,地支只走过十位,余下两位为空(《三命通会》「甲子旬中，戌亥为空亡」「甲辰旬以寅卯为空亡」)。
+    static func xunKong(_ gz: String) -> [String]? {
+        guard let x = xun(gz), let z0 = zhiIndex(String(x.last!)) else { return nil }
+        return [zhi[(z0 + 10) % 12], zhi[(z0 + 11) % 12]]
+    }
+
+    // MARK: 三刑的方向
+
+    /// 「谁刑谁」:《三命通会·论三刑》「寅刑巳」「巳刑申」「申刑寅」「丑刑戍(戌)」「戍刑未」「未刑丑」「子刑卯」「卯刑子」。
+    /// kw 为原文写法(底本「戌」多作「戍」,照录)。自刑(辰午酉亥)不在此列。
+    struct XingArrow: Equatable { let from: String; let to: String; let kw: String }
+    static let xingArrows = [
+        XingArrow(from: "寅", to: "巳", kw: "寅刑巳"), XingArrow(from: "巳", to: "申", kw: "巳刑申"), XingArrow(from: "申", to: "寅", kw: "申刑寅"),
+        XingArrow(from: "丑", to: "戌", kw: "丑刑戌"), XingArrow(from: "戌", to: "未", kw: "戍刑未"), XingArrow(from: "未", to: "丑", kw: "未刑丑"),
+        XingArrow(from: "子", to: "卯", kw: "子刑卯"), XingArrow(from: "卯", to: "子", kw: "卯刑子"),
+    ]
+
+    // MARK: 十二长生的次第
+
+    /// 这个干从长生到养,十二位依次落在哪一支。
+    static func changshengOrder(_ g: String, rule: ChangshengRule = .yangShunYinNi) -> [String]? {
+        guard isGan(g) else { return nil }
+        let out = changshengNames.compactMap { st in zhi.first { changsheng(g, $0, rule: rule) == st } }
+        return out.count == 12 ? out : nil
+    }
+    /// 这个干的十二长生是顺行(子→丑→寅)还是逆行。
+    static func changshengForward(_ g: String, rule: ChangshengRule = .yangShunYinNi) -> Bool? {
+        guard let gi = ganIndex(g) else { return nil }
+        return rule == .tongShengTongSi || gi % 2 == 0
+    }
+
     // MARK: 四柱
 
     static let pillarNames = ["年", "月", "日", "时"]

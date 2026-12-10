@@ -15,17 +15,19 @@ enum Ink {
     static let cinnabar = Color(UIColor.pair("#C8472F", "#E0654A"))
 }
 
-/// 五行五色(命例盘的天干、地支、藏干,规格 §6.2):木青绿、火朱、土赭、金暗金、水靛蓝。
-/// 浅色在暖白纸上压得住小字(对比约 4:1 以上),深色各提亮一档、降一点饱和,在暖黑底上分得清又不刺眼;
-/// 土(赭)与金(暗金)靠色相分(偏红褐 / 偏黄)。
+/// 五行五色(全 App 的干支着色都走这里,规格 §6.2;观数组交互设计 §1-6 重定):木青绿、火朱、土赭黄、金白银灰、水靛蓝。
+/// 旧色土(赭褐)与金(暗金)深浅两色下都几乎是一色(深色 #CF9A68 / #E0BD4E,CIEDE2000 色差只有 16);
+/// 现在金改成不带色相的银灰、土改成偏黄的赭,深浅两色下五色两两色差都 ≥ 20(闸见 DeskTests/MingliKitRulesTests.testWuxingColorsDistinct)。
+/// 浅色在暖白纸上压得住小字(对比约 4.5:1),深色各提亮一档。
 enum WuxingColor {
-    static let ui: [String: UIColor] = [
-        "木": .pair("#3B7A48", "#7CBE89"),
-        "火": .pair("#C0412C", "#EE7A63"),
-        "土": .pair("#8A5530", "#CF9A68"),
-        "金": .pair("#8F6E0A", "#E0BD4E"),
-        "水": .pair("#2D5E9E", "#7AA9E6"),
+    static let hex: [String: (light: String, dark: String)] = [
+        "木": ("#3B7A48", "#7CBE89"),
+        "火": ("#C0412C", "#EE7A63"),
+        "土": ("#8F6511", "#DDAA3F"),
+        "金": ("#6B6966", "#C4C1BB"),
+        "水": ("#2D5E9E", "#7AA9E6"),
     ]
+    static let ui: [String: UIColor] = hex.mapValues { UIColor.pair($0.light, $0.dark) }
     static func of(_ wx: String) -> Color { ui[wx].map { Color($0) } ?? Ink.text }
 }
 

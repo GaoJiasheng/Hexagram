@@ -13,13 +13,13 @@ enum MingliTables {
         case shishen, shengke, yueling, changsheng, hechong, nayin, jieqi
         var title: String {
             switch self {
-            case .shishen: return "十神表"
-            case .shengke: return "五行生克环"
-            case .yueling: return "月令旺相表"
-            case .changsheng: return "十二长生表"
-            case .hechong: return "合冲刑害表"
-            case .nayin: return "六十甲子纳音表"
-            case .jieqi: return "节气月令表"
+            case .shishen: return "十神盘"
+            case .shengke: return "五行环"
+            case .yueling: return "旺相轮"
+            case .changsheng: return "长生轮"
+            case .hechong: return "合冲刑害 · 支环"
+            case .nayin: return "甲子轮"
+            case .jieqi: return "节气年轮"
             }
         }
         /// 调试开关 DESK_WIDGET 开哪张卡:组包里几张卡都带同一种表时,先挑名字是这几个的(依次)。
@@ -215,6 +215,137 @@ enum MingliTables {
         let gs = nayinGroups
         return (0..<6).map { Array(gs[($0 * 5)..<($0 * 5 + 5)]) }
     }
+
+    // MARK: 十神盘(底座件库 MingliKit · ShishenDial)
+
+    /// 盘上五个扇区,自正上方顺时针:同我、我生、我克、克我、生我——恰是五行相生的次第,
+    /// 所以十干按木火土金水排成一圈、把日主那一行转到「同我」,十个名字就各就各位。
+    static let dialSectors: [(G.Relation, String, [String])] = [
+        (.同, "同我", ["比肩", "劫财"]), (.生, "我生", ["食神", "伤官"]), (.克, "我克", ["偏财", "正财"]),
+        (.被克, "克我", ["七杀", "正官"]), (.被生, "生我", ["偏印", "正印"]),
+    ]
+    /// 以 day 为日主时,干 g 落在第几个扇区(0 = 同我 … 4 = 生我)。
+    static func dialSector(day: String, gan g: String) -> Int? {
+        guard let a = G.ganWuxing(day), let b = G.ganWuxing(g), let r = G.relation(a, b) else { return nil }
+        return dialSectors.firstIndex { $0.0 == r }
+    }
+    /// 十干在盘上的角度(度,0 = 正上方、顺时针),不含整圈的转角:按五行一行一个扇区(72°),阳干在前、阴干在后。
+    static func dialBaseAngle(_ g: String) -> Double? {
+        guard let i = G.ganIndex(g) else { return nil }
+        return Double(i / 2) * 72 + (i % 2 == 0 ? -15 : 15)
+    }
+    /// 日主为 day 时整圈该转到的角度(模 360):把日主那一行转进「同我」扇区。
+    static func dialRotation(day: String) -> Double? { G.ganIndex(day).map { -Double($0 / 2) * 72 } }
+
+    // MARK: 旺相轮(MingliKit · WangxiangWheel)
+
+    /// 自当令之行起、按木火土金水顺数,五行依次是旺、相、死、囚、休(令所生者相、令所克者死、克令者囚、生令者休)。
+    static let wangxiangCycle = ["旺", "相", "死", "囚", "休"]
+
+    // MARK: 支环(MingliKit · ZhiRing)
+
+    /// 支环的六类关系(按类开关)。
+    enum ZhiRel: String, CaseIterable, Hashable {
+        case chong, liuhe, sanhe, sanhui, xing, hai
+        var label: String {
+            switch self { case .chong: return "六冲"; case .liuhe: return "六合"; case .sanhe: return "三合"; case .sanhui: return "三会"; case .xing: return "三刑"; case .hai: return "六害" }
+        }
+        /// 图上的画法(读屏念)。
+        var shape: String {
+            switch self {
+            case .chong: return "直径\u{FF0C}正对面"
+            case .liuhe: return "一组平行弦"
+            case .sanhe: return "三角形\u{FF0C}三支成一局"
+            case .sanhui: return "扇面\u{FF0C}同一季三支"
+            case .xing: return "带箭头的弧\u{FF0C}谁刑谁"
+            case .hai: return "虚线弧\u{FF0C}也是一组平行弦"
+            }
+        }
+    }
+    /// 一条要画的关系:两支(冲、合、害、刑的一箭)或三支(三合、三会);自刑一支。
+    struct ZhiLink: Equatable, Hashable {
+        let kind: ZhiRel
+        /// 刑:from 在前、to 在后(子卯互刑记两条)。
+        let zhi: [String]
+        var isSelf: Bool { zhi.count == 1 }
+    }
+    /// kinds 里各类的全部连线;among 给了就只留成员全在其中的(命例盘、自测只画这几支之间的)。
+    static func zhiLinks(_ kinds: Set<ZhiRel>, among: Set<String>? = nil) -> [ZhiLink] {
+        var out: [ZhiLink] = []
+        for k in ZhiRel.allCases where kinds.contains(k) {
+            switch k {
+            case .chong: out += G.liuchong.map { ZhiLink(kind: k, zhi: $0) }
+            case .liuhe: out += G.liuhe.map { ZhiLink(kind: k, zhi: $0.pair) }
+            case .sanhe: out += G.sanhe.map { ZhiLink(kind: k, zhi: $0.zhi) }
+            case .sanhui: out += G.sanhui.map { ZhiLink(kind: k, zhi: $0.zhi) }
+            case .hai: out += G.liuhai.map { ZhiLink(kind: k, zhi: $0) }
+            case .xing:
+                out += G.xingArrows.map { ZhiLink(kind: k, zhi: [$0.from, $0.to]) }
+                out += (G.xing.first { $0.isSelf }?.zhi ?? []).map { ZhiLink(kind: k, zhi: [$0]) }
+            }
+        }
+        guard let among else { return out }
+        return out.filter { $0.zhi.allSatisfy(among.contains) }
+    }
+
+    // MARK: 人元司令(MingliKit · CangganBars)
+
+    /// 一个月里谁司令、几日。《三命通会·论人元司事》同篇两张表,照录不改;篇末引醉醒子之说驳其「以几日为限」。
+    struct SilingSeg: Equatable {
+        /// 原文的名(「艮土」「丙火」「乙」)。
+        let name: String
+        /// 归正后的干;艮土、坤土无干。
+        let gan: String?
+        let wuxing: String
+        /// 原文所注:用事 / 长生 / 墓库。
+        let role: String?
+        let days: Int
+        /// 原文精确子串。
+        let kw: String
+        /// 底本字讹的交代。
+        let note: String?
+    }
+    enum SilingSource: Int, CaseIterable {
+        /// 篇首一段:「如正月建寅，寅中有艮土用事五日、丙火长生五日、甲木二十日……」(各月合计三十日)。
+        case qian
+        /// 逐月一段:「立春雨水，已土七日，丙火五日，甲木十八日。」(酉月合计三十二、子月二十六,照录)。
+        case hou
+        var name: String { self == .qian ? "篇首一表" : "逐月一表" }
+    }
+    private static func s(_ n: String, _ g: String?, _ w: String, _ r: String?, _ d: Int, _ kw: String, _ note: String? = nil) -> SilingSeg {
+        SilingSeg(name: n, gan: g, wuxing: w, role: r, days: d, kw: kw, note: note)
+    }
+    private static let silingQian: [String: [SilingSeg]] = [
+        "寅": [s("艮土", nil, "土", "用事", 5, "艮土用事五日"), s("丙火", "丙", "火", "长生", 5, "丙火长生五日"), s("甲木", "甲", "木", nil, 20, "甲木二十日")],
+        "卯": [s("甲木", "甲", "木", "用事", 7, "甲木用事七日"), s("乙木", "乙", "木", nil, 23, "乙木二十三日")],
+        "辰": [s("乙木", "乙", "木", "用事", 7, "乙木用事七日"), s("壬水", "壬", "水", "墓库", 5, "壬水墓库五日"), s("戊土", "戊", "土", nil, 18, "戊土一十八日")],
+        "巳": [s("戊土", "戊", "土", nil, 7, "戊土七日"), s("庚金", "庚", "金", "长生", 5, "庚金长生五日"), s("丙火", "丙", "火", nil, 18, "丙火一十八日")],
+        "午": [s("丙火", "丙", "火", "用事", 7, "丙火用事七日"), s("丁火", "丁", "火", nil, 23, "丁火二十三日")],
+        "未": [s("丁火", "丁", "火", "用事", 7, "丁火用事七日"), s("甲木", "甲", "木", "墓库", 5, "甲木墓库五日"), s("巳土", "己", "土", nil, 18, "巳土一十八日", "底本作「巳」")],
+        "申": [s("坤土", nil, "土", "用事", 5, "坤土用事五日"), s("壬水", "壬", "水", "长生", 5, "壬水长生五日"), s("庚金", "庚", "金", nil, 20, "庚金二十日")],
+        "酉": [s("庚金", "庚", "金", "用事", 7, "庚金用事七日"), s("辛金", "辛", "金", nil, 23, "辛金二十三日")],
+        "戌": [s("辛金", "辛", "金", "用事", 7, "辛金用事七日"), s("丙火", "丙", "火", "墓库", 5, "丙火墓库五日"), s("戊土", "戊", "土", nil, 18, "戊土一十八日")],
+        "亥": [s("戊土", "戊", "土", nil, 5, "戊土五日"), s("甲木", "甲", "木", "长生", 5, "甲木长生五日"), s("壬水", "壬", "水", "用事", 20, "壬水用事二十日")],
+        "子": [s("壬水", "壬", "水", "用事", 7, "壬水用事七日"), s("癸水", "癸", "水", nil, 23, "癸水二十三日")],
+        "丑": [s("癸水", "癸", "水", "用事", 7, "癸水用事七日"), s("庚金", "庚", "金", "墓库", 5, "庚金墓库五日"), s("巳土", "己", "土", nil, 18, "巳土一十八日", "底本作「巳」")],
+    ]
+    private static let silingHou: [String: [SilingSeg]] = [
+        "寅": [s("已土", "己", "土", nil, 7, "已土七日", "底本作「已」"), s("丙火", "丙", "火", nil, 5, "丙火五日"), s("甲木", "甲", "木", nil, 18, "甲木十八日")],
+        "卯": [s("乙", "乙", "木", nil, 18, "乙十八日"), s("甲", "甲", "木", nil, 9, "甲九日"), s("癸", "癸", "水", nil, 3, "癸三日")],
+        "辰": [s("戊", "戊", "土", nil, 18, "戊十八日"), s("乙", "乙", "木", nil, 9, "乙九日"), s("癸", "癸", "水", nil, 3, "癸三日")],
+        "巳": [s("丙", "丙", "火", nil, 18, "丙十八日"), s("戊", "戊", "土", nil, 7, "戊七日"), s("庚", "庚", "金", nil, 5, "庚五日")],
+        "午": [s("丁", "丁", "火", nil, 18, "丁十八日"), s("丙", "丙", "火", nil, 9, "丙九日"), s("乙", "乙", "木", nil, 3, "乙三日")],
+        "未": [s("已", "己", "土", nil, 18, "已十八日", "底本作「已」"), s("乙", "乙", "木", nil, 5, "乙五日"), s("丁", "丁", "火", nil, 7, "丁七日")],
+        "申": [s("庚", "庚", "金", nil, 17, "庚十七日"), s("已", "己", "土", nil, 7, "已七日", "底本作「已」"), s("戊", "戊", "土", nil, 3, "戊三日"), s("壬", "壬", "水", nil, 3, "壬三日")],
+        "酉": [s("辛", "辛", "金", nil, 20, "辛二十日"), s("庚", "庚", "金", nil, 7, "庚七日"), s("丁", "丁", "火", nil, 5, "丁五日")],
+        "戌": [s("戊", "戊", "土", nil, 18, "戊十八日"), s("辛", "辛", "金", nil, 7, "辛七日"), s("丁", "丁", "火", nil, 5, "丁五日")],
+        "亥": [s("壬", "壬", "水", nil, 18, "壬十八日"), s("甲", "甲", "木", nil, 5, "甲五日"), s("戊", "戊", "土", nil, 7, "戊七日")],
+        "子": [s("癸", "癸", "水", nil, 18, "癸十八日"), s("壬", "壬", "水", nil, 5, "壬五日"), s("辛", "辛", "金", nil, 3, "辛三日")],
+        "丑": [s("已", "己", "土", nil, 18, "已十八日", "底本作「已」"), s("癸", "癸", "水", nil, 7, "癸七日"), s("辛", "辛", "金", nil, 5, "辛五日")],
+    ]
+    static func siling(_ zhi: String, _ src: SilingSource) -> [SilingSeg] { (src == .qian ? silingQian : silingHou)[zhi] ?? [] }
+    /// 篇末醉醒子驳语(原文子串)。
+    static let silingRebuttal = "岂可以几日为限哉"
 
     // MARK: 节气月令表
 
