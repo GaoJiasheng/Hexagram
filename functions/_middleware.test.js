@@ -233,6 +233,39 @@ describe('观书只给管理员', () => {
     expect((await call('/books', { env, cookie: SHA })).status).toBe(404)
   })
 
+  it('私藏书(千里命稿)页面与数据同样只给管理员', async () => {
+    for (const p of ['/mingli/qianli', '/mingli/qianli/3', '/content/private/mingli/qianli/index.json']) {
+      const res = await call(p)
+      expect(res.status).toBe(404)
+      expect(await res.text()).not.toContain('SECRET')
+    }
+    const plain = { DB: dbWith({ expires_at: future(), email: 'someone@example.com', is_owner: 0 }) }
+    expect((await call('/content/private/mingli/qianli/1.json', { env: plain, cookie: SHA })).status).toBe(404)
+    const owner = { DB: dbWith({ expires_at: future(), email: 'a@b.c', is_owner: 1 }) }
+    const res = await call('/content/private/mingli/qianli/1.json', { env: owner, cookie: SHA })
+    expect(res.status).toBe(200)
+    expect(res.headers.get('Cache-Control')).toBe('private, no-cache')
+    // 别把 /mingli/qianlixxx 一类误挡
+    expect((await call('/mingli/qiongtong')).status).toBe(200)
+  })
+
+  it('私藏书数据:原生端预检只答白名单 origin,GET 仍过闸', async () => {
+    const pre = (origin, p = '/content/private/mingli/qianli/index.json') => onRequest({
+      request: new Request(`https://hexa.gavin.pub${p}`, { method: 'OPTIONS', headers: { Origin: origin } }),
+      env: {}, next: async () => new Response('SECRET'),
+    })
+    const ok = await pre('capacitor://localhost')
+    expect(ok.status).toBe(204)
+    expect(ok.headers.get('Access-Control-Allow-Origin')).toBe('capacitor://localhost')
+    expect((await pre('https://evil.example')).status).toBe(404)
+    expect((await pre('capacitor://localhost', '/content/books/index.json')).status).toBe(404)
+    const get = await onRequest({
+      request: new Request('https://hexa.gavin.pub/content/private/mingli/qianli/index.json', { headers: { Origin: 'capacitor://localhost' } }),
+      env: {}, next: async () => new Response('SECRET'),
+    })
+    expect(get.status).toBe(404)
+  })
+
   it('**查库抛异常也要 404** —— 安全闸必须失败关闭,不能失败放行', async () => {
     const env = { DB: { prepare: () => { throw new Error('D1 down') } } }
     expect((await call('/books', { env, cookie: SHA })).status).toBe(404)

@@ -100,3 +100,6 @@ scripts/.desk-study/
 # Codex 排队活(scripts/desk/jobs/*.mjs prep 生成)的分片输入 / 输出与暂存成品
 scripts/.desk-jobs/
 public/desk/v1/*.jpg
+
+# 私藏书真源(版权期内,只给管理员读;正文绝不入公开仓库,见 scripts/build-private-assets.mjs)
+/private/

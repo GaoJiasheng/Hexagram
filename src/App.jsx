@@ -76,6 +76,7 @@ const MingliHomePage = lazy(() => import('./features/mingli/MingliHomePage.jsx')
 const MingliLearnIndexPage = lazy(() => import('./features/mingli/learn/MingliLearnIndexPage.jsx'))
 const MingliLearnTopicPage = lazy(() => import('./features/mingli/learn/MingliLearnTopicPage.jsx'))
 const PaipanPage = lazy(() => import('./features/mingli/PaipanPage.jsx'))
+const PrivateBookPage = lazy(() => import('./features/private/PrivateBookPage.jsx'))
 const QiongtongMatrixPage = lazy(() => import('./features/mingli/QiongtongMatrixPage.jsx'))
 // 中医三件(design-v24 §13,2026-10-01 owner 定做):本草矩阵 / 素问藏象图 / 伤寒六经目录
 const BencaoMatrixPage = lazy(() => import('./features/zhongyi/BencaoMatrixPage.jsx'))
@@ -572,6 +573,9 @@ function AppContent() {
           <Route path="/mingli/ditiansui/cases" element={<DitiansuiCasesPage />} />
           <Route path="/mingli/ditiansui/cases/:id" element={<DitiansuiCasesPage />} />
           <Route path="/mingli/paipan" element={<PaipanPage />} />
+          {/* 私藏书(只给管理员,边缘鉴权;正文不在仓库):静态段压过 /mingli/:slug */}
+          <Route path="/mingli/qianli" element={<PrivateBookPage group="mingli" slug="qianli" back="/mingli" />} />
+          <Route path="/mingli/qianli/:chapter" element={<PrivateBookPage group="mingli" slug="qianli" back="/mingli" />} />
           <Route path="/mingli/learn" element={<MingliLearnIndexPage />} />
           <Route path="/mingli/learn/:topic" element={<MingliLearnTopicPage />} />
           <Route path="/mingli/:slug" element={<BookPage corpus="mingli" />} />

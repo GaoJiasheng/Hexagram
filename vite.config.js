@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, rmSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 
 // Vite config — https://vite.dev/config/
@@ -57,8 +57,21 @@ function licenseAsset() {
   }
 }
 
+// 私藏书(版权期内,只给管理员读)绝不进原生包:VITE_CAP=1 的构建出完即从 dist 删掉,
+// 所有 cap:* 脚本与 ship-ios.sh 都经过这里(ship-ios.sh 另有一道 rm 兜底)。App 里读它走生产站 + Bearer。
+function stripPrivateForNative() {
+  return {
+    name: 'strip-private-for-native',
+    apply: 'build',
+    closeBundle() {
+      if (isCapacitor) rmSync(new URL('./dist/content/private', import.meta.url), { recursive: true, force: true })
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
+    stripPrivateForNative(),
     statsMeta(),
     licenseAsset(),
     react(),

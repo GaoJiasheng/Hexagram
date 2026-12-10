@@ -36,8 +36,15 @@
 //    故会话查询在此重写了一遍;字段与 SQL 必须与 API 侧保持一致。
 import { ogShardKey, normPath } from '../server/og-index.js'
 
-const BOOKS_PATH = /^\/books(\/|$)/
-const BOOKS_DATA = /^\/content\/books\//
+// 私藏书(2026-12-11,owner 定《千里命稿》加、只给管理员读):版权期内的书,
+// 正文不进公开仓库(`private/` 已 gitignore)、不进搜索 / sitemap / og / App 包,
+// 构建期出到 /content/private/,与观书走同一道闸。加一本 = 这里的页面表加一条路径。
+const BOOKS_PATH = /^\/(books|mingli\/qianli)(\/|$)/
+const BOOKS_DATA = /^\/content\/(books|private)\//
+// 私藏书的数据 App 不随包带(观书随包带,私藏书不带——不能进 IPA),原生端从生产站跨源取,
+// 故这一条路径要答预检、回 CORS;白名单与 API 侧 NATIVE_ORIGINS 一致,绝不反射任意 Origin。
+const PRIVATE_DATA = /^\/content\/private\//
+const NATIVE_ORIGINS = new Set(['capacitor://localhost', 'http://localhost'])
 
 async function sha256Hex(text) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
@@ -122,10 +129,32 @@ export async function onRequest(context) {
   let gatePath = '/'
   try { gatePath = new URL(request.url).pathname } catch { return new Response('Not Found', { status: 404 }) }
   if (BOOKS_PATH.test(gatePath) || BOOKS_DATA.test(gatePath)) {
+    const origin = request.headers.get('Origin')
+    const cors = PRIVATE_DATA.test(gatePath) && !!origin && NATIVE_ORIGINS.has(origin)
+    // 预检不带凭证,只答白名单 origin;它不透露任何内容(GET 仍要过下面的闸)
+    if (request.method === 'OPTIONS') {
+      if (!cors) return new Response('Not Found', { status: 404 })
+      return new Response(null, {
+        status: 204,
+        headers: {
+          'Access-Control-Allow-Origin': origin,
+          'Access-Control-Allow-Methods': 'GET, OPTIONS',
+          'Access-Control-Allow-Headers': 'Authorization, X-Client',
+          'Access-Control-Max-Age': '86400',
+          Vary: 'Origin',
+        },
+      })
+    }
     let ok = false
     try { ok = await isAdminRequest(context) } catch { ok = false }
     if (!ok) return new Response('Not Found', { status: 404 })
-    return next()
+    const res = await next()
+    if (!PRIVATE_DATA.test(gatePath)) return res
+    // 私藏书数据:不进任何共享缓存;原生端补 CORS
+    const out = new Response(res.body, res)
+    out.headers.set('Cache-Control', 'private, no-cache')
+    if (cors) { out.headers.set('Access-Control-Allow-Origin', origin); out.headers.set('Vary', 'Origin') }
+    return out
   }
 
   try {

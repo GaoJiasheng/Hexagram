@@ -3,6 +3,7 @@ import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { corpusTexts } from '../reader/corpus.js'
 import SchoolEntry from '../reader/SchoolEntry.jsx'
 import BaseHomeEntry from '../base/BaseHomeEntry.jsx'
+import { useAuth } from '../auth/AuthContext.jsx'
 
 // 观数(命理研习)组首页——**学习路径图,不是书架**。区别于其余读经站直接铺 ScriptureShelf:
 // 这几部书不是平行的,硬啃《三命通会》读不下去,通行的进阶次序本身就是这一页的骨架
@@ -107,6 +108,8 @@ export default function MingliHomePage() {
   const advanced = ADVANCED_ORDER.map((slug) => texts.find((t) => t.slug === slug)).filter(Boolean)
   const jicheng = texts.filter((t) => t.tier === '集成')
   const yuantou = texts.filter((t) => t.tier === '源头')
+  // 私藏书(版权期内,只给管理员读;正文不在仓库、边缘鉴权)——非管理员不渲染、也不留任何痕迹
+  const { user } = useAuth()
 
   return (
     <div className="dao-home">
@@ -187,6 +190,12 @@ export default function MingliHomePage() {
           </p>
         </div>
       </div>
+
+      {user?.isAdmin && (
+        <p className="mingli-private" role="note">
+          私藏 · 仅管理员可见:<Link to="/mingli/qianli">《千里命稿》</Link>(民国·韦千里,版权期内,只供本人研读,不公开)
+        </p>
+      )}
 
       {/* 底本与凡例(C2)。放在组内而不进全站 /about:这一组的取舍(只收清及以前、殆知阁本未经对校)
           与别组不同,读者应当在进门的地方就看到。 */}

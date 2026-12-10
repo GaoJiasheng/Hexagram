@@ -1,0 +1,16 @@
+/* 私藏书阅读页:只求能读,样式从简,颜色全走 tokens(三主题自动成立) */
+.private-page { max-width: 42rem; margin: 0 auto; padding: 24px 16px 64px; font-family: var(--font-serif); }
+.private-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; font-size: 0.9rem; }
+.private-crumb a { color: var(--ink-soft); text-decoration: none; }
+.private-badge { color: var(--ink-faint, var(--ink-soft)); font-size: 0.8rem; letter-spacing: 0.04em; }
+.private-title { font-size: 1.6rem; font-weight: 600; margin: 8px 0 12px; letter-spacing: 0.06em; }
+.private-meta { color: var(--ink-soft); margin: 0 0 8px; }
+.private-note { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.8; }
+.private-toc { margin: 20px 0 0; padding-left: 1.6em; line-height: 2.1; }
+.private-toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line, rgba(0,0,0,.12)); }
+.private-article { line-height: 2; font-size: 1.08rem; }
+.private-para { margin: 0 0 1em; text-indent: 2em; }
+.private-h2 { font-size: 1.1rem; font-weight: 600; margin: 1.6em 0 0.6em; }
+.private-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line, rgba(0,0,0,.12)); font-size: 0.92rem; }
+.private-nav a { color: var(--ink-soft); text-decoration: none; }
+.private-gate { text-align: center; color: var(--ink-soft); margin: 48px 0 8px; }
