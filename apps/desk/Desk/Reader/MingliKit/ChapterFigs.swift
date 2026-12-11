@@ -8,11 +8,14 @@ import UIKit
 /// 读法包 figs 里认的件(与 scripts/desk/mingli-figs.mjs 的 KITS 同名)。
 enum FigKit: String, CaseIterable {
     case wuxing, shishen, zhi, ganhe, changsheng, wangxiang, jiazi, jieqi, canggan, qizhu
+    /// 第 5 批:增删卜易的装卦分步、梅花易数的起卦演算(示范版)。
+    case zhuanggua, qigua
     var title: String {
         switch self {
         case .wuxing: return "五行环"; case .shishen: return "十神盘"; case .zhi: return "支环"; case .ganhe: return "天干五合"
         case .changsheng: return "长生轮"; case .wangxiang: return "旺相轮"; case .jiazi: return "甲子轮"; case .jieqi: return "节气年轮"
         case .canggan: return "藏干柱"; case .qizhu: return "起柱演示"
+        case .zhuanggua: return "装卦分步"; case .qigua: return "起卦演算"
         }
     }
     /// 小图标(SF Symbol;本章图条上与件名并排)。
@@ -28,6 +31,8 @@ enum FigKit: String, CaseIterable {
         case .jieqi: return "calendar.circle"
         case .canggan: return "chart.bar"
         case .qizhu: return "list.number"
+        case .zhuanggua: return "square.stack.3d.up"
+        case .qigua: return "function"
         }
     }
 }
@@ -37,6 +42,9 @@ struct FigKitView: View {
     let fig: StudyPack.Fig
     let accent: Color
     var accent2: Color? = nil
+    /// 起卦演算要读法包里的占例(meihua);装卦分步只用规则。
+    var study: StudyPack? = nil
+    var open: ((StudyPack.Loc) -> Void)? = nil
 
     var body: some View {
         let s = fig.s, lit = Set(fig.lit)
@@ -53,6 +61,13 @@ struct FigKitView: View {
         case .jieqi: JieqiWheel(yearPillar: s.year, accent: accent)
         case .canggan: CangganBars(siling: s.siling ?? false, selected: s.pick, accent: accent, highlight: lit)
         case .qizhu: QizhuDemo(hour: s.hour ?? false, gan: s.gan, accent: accent)
+        case .zhuanggua:
+            if let b = s.gua.flatMap(LiuyaoRules.binary) {
+                let mv = s.bian.flatMap(LiuyaoRules.binary).map { bb in (1...6).filter { Array(b)[$0 - 1] != Array(bb)[$0 - 1] } } ?? []
+                if let board = LiuyaoRules.board(b, moving: mv, dayGan: s.gan) { ZhuangguaSteps(board: board, dayGan: s.gan, start: s.step, accent: accent, open: open) }
+            }
+        case .qigua:
+            if let e = s.ex.flatMap({ study?.meihua[safe: $0] }) { MeihuaCalc(e: e, accent: accent) }
         case nil: EmptyView()
         }
     }
@@ -90,7 +105,7 @@ struct FigCardPage: View {
                 }
                 basis
                 VStack(alignment: .leading, spacing: 12) {
-                    FigKitView(fig: fig, accent: accent, accent2: book.theme.accent2Color)
+                    FigKitView(fig: fig, accent: accent, accent2: book.theme.accent2Color, study: StudyStore.pack(book.id), open: jump)
                     KitFoot()
                 }
                 .padding(.horizontal, 14).padding(.vertical, 12)

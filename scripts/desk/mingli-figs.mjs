@@ -11,6 +11,7 @@ import {
   GAN, ZHI, WUXING, JIAZI, SHISHEN_NAMES, CHANGSHENG, isValidGanZhi, nayin, shishen, ganWuxing,
   GAN_HE, ZHI_LIUHE, ZHI_SANHE, ZHI_SANHUI, ZHI_LIUCHONG, ZHI_XING, ZHI_LIUHAI, changsheng,
 } from '../../src/features/shared/ganzhi/index.js'
+import { HEX } from './mingli-gua.mjs'
 
 const len = (s) => [...String(s)].length
 const isGan = (c) => GAN.includes(c), isZhi = (c) => ZHI.includes(c), isWx = (c) => WUXING.includes(c)
@@ -18,6 +19,7 @@ const RELS = ['chong', 'liuhe', 'sanhe', 'sanhui', 'xing', 'hai']
 const arrOf = (ok) => (v) => Array.isArray(v) && v.length > 0 && v.every(ok) && new Set(v).size === v.length
 const bool = (v) => typeof v === 'boolean'
 const rule = (v) => v === 0 || v === 1
+const isGua = (v) => HEX.some((h) => h.name === v)
 
 /** 件 → 认的参数(s 的键 → 合法与否)与 lit 里每一项合法与否。 */
 export const KITS = {
@@ -31,7 +33,12 @@ export const KITS = {
   jieqi: { title: '节气年轮', s: { year: isValidGanZhi }, lit: () => false },
   canggan: { title: '藏干柱', s: { siling: bool, pick: isZhi }, lit: isZhi },
   qizhu: { title: '起柱演示', s: { hour: bool, gan: isGan }, lit: () => false },
+  // 第 5 批:增删卜易的装卦分步(gua 本卦、bian 变卦、gan 日干起六神、step 停在哪一步)、梅花易数的起卦演算(ex 读法包 meihua 的第几例)
+  zhuanggua: { title: '装卦分步', s: { gua: isGua, bian: isGua, gan: isGan, step: (v) => ZG_STEPS.includes(v) }, lit: () => false },
+  qigua: { title: '起卦演算', s: { ex: (v) => Number.isInteger(v) && v >= 0 }, lit: () => false },
 }
+/** 装卦分步的几步(App 的 ZhuangguaSteps 同名)。 */
+export const ZG_STEPS = ['gong', 'najia', 'shiying', 'liuqin', 'liushen', 'bian']
 export const HEAD_MAX = 3
 /** 断语用字:我方写的 why 里不许有。 */
 const VERDICT_RE = /[吉凶贵贱富贫寿夭祸福]|主[贵富]|必[发败]/
@@ -69,6 +76,27 @@ const TITLE_RULES = [
   // 穷通宝鉴各干章:一干逐月论,旺相轮拨月看这一行的旺衰
   { re: /^论([甲乙丙丁戊己庚辛壬癸])[木火土金水]$/, kit: 'wangxiang', why: '四时旺衰', s: (m) => ({ pick: ganWuxing(m[1]) }) },
 ]
+// 第 5 批:两本卜筮书讲法则的章,挂各自的件(只认这两本书;依据 k 是章题里的字)。
+// 增删:装卦分步停在这一章讲的那一步,例卦取这一章自己举的(浑天甲子章「天风姤」、六亲歌章「乾为天」、动变章「泽天夬变天风姤」、六神章「戊子日 剥之观」)。
+// 梅花:起卦演算的示范版,用书中头一个该类的例子(年月日时 → 观梅;声音 / 物数 → 扣门;字 → 西林寺额;物卦 / 为人 → 老人;动物 → 牛)。
+const BOOK_TITLE_RULES = {
+  zengshan: [
+    { re: /^八宫章$/, kit: 'zhuanggua', s: { gua: '乾', step: 'gong' }, why: '八宫定宫', k: '八宫' },
+    { re: /^浑天甲子章$/, kit: 'zhuanggua', s: { gua: '姤', step: 'najia' }, why: '纳甲 · 浑天甲子', k: '浑天甲子' },
+    { re: /^六亲歌章$/, kit: 'zhuanggua', s: { gua: '乾', step: 'liuqin' }, why: '装六亲', k: '六亲' },
+    { re: /^世应章$/, kit: 'zhuanggua', s: { gua: '晋', step: 'shiying' }, why: '安世应', k: '世应' },
+    { re: /^动变章$/, kit: 'zhuanggua', s: { gua: '夬', bian: '姤', step: 'bian' }, why: '动爻与变卦', k: '动变' },
+    { re: /^六神章$/, kit: 'zhuanggua', s: { gua: '剥', bian: '观', gan: '戊', step: 'liushen' }, why: '按日干起六神', k: '六神' },
+  ],
+  meihua: [
+    { re: /^(卦以八除|爻以六除|互卦起例|年月日时起例|自己占)$/, kit: 'qigua', ex: 'guanmei', why: '起卦演算 · 观梅' },
+    { re: /^(物数占例|声音占例)$/, kit: 'qigua', ex: 'koumen', why: '起卦演算 · 扣门' },
+    { re: /^(字占|一字占至十一字占)$/, kit: 'qigua', ex: 'xilin', why: '起卦演算 · 寺额' },
+    { re: /^(为人占|物卦起例（端法后天起卦）)$/, kit: 'qigua', ex: 'laoren', why: '起卦演算 · 老人' },
+    { re: /^占动物$/, kit: 'qigua', ex: 'niu', why: '起卦演算 · 牛鸣' },
+  ],
+}
+
 /** 章题去掉卷次与序号。 */
 export const bareTitle = (t) => String(t || '').replace(/^卷[一二三四五六七八九十]+\s*·\s*/, '').replace(/^[一二三四五六七八九十]+、/, '')
   .replace(/^第[一二三四五六七八九十]+(?:者)?(?=论|释|辨|明|起)/, '').replace(/^[一二三四五六七八九十]+者/, '').trim()
@@ -183,12 +211,21 @@ const CANG_T = { 子: '癸', 丑: '己癸辛', 寅: '甲丙戊', 卯: '乙', 辰
 const CANG = (z) => [...(CANG_T[z] || '')]
 
 /** 一本书的 figs。pack:书桌核心包({chapters:[{no,title,segs:[{o}]}]})。 */
-export function deriveFigs(pack) {
+export function deriveFigs(pack, extra = {}) {
   const out = []
+  const exIndex = (id) => (extra.meihua || []).findIndex((e) => e.id === id)
   for (const c of pack.chapters || []) {
     const segs = c.segs || []
     const head = []
     const t = bareTitle(c.title)
+    for (const r of BOOK_TITLE_RULES[pack.id] || []) {
+      const m = r.re.exec(t)
+      if (!m) continue
+      if (r.kit === 'qigua') {
+        const i = exIndex(r.ex)
+        if (i >= 0) head.push({ ch: c.no, kit: 'qigua', s: { ex: i }, why: r.why, k: m[0] })
+      } else head.push({ ch: c.no, kit: r.kit, s: r.s, why: r.why, k: r.k })
+    }
     for (const r of TITLE_RULES) {
       const m = r.re.exec(t)
       if (!m || head.some((h) => h.kit === r.kit)) continue
@@ -209,7 +246,7 @@ export function deriveFigs(pack) {
 }
 
 /** figs 的闸。pack:这本书的书桌核心包。核:件名、参数、lit 合法;落点在(章、段);依据 k 是章题 / 原文(段尾的是该段原文)子串;why 字数与断语;章首 ≤ HEAD_MAX、一段 ≤ 1。 */
-export function checkFigs(figs, pack) {
+export function checkFigs(figs, pack, extra = {}) {
   const errs = []
   if (!Array.isArray(figs)) return ['figs 须是数组']
   const head = new Map(), seg = new Set()
@@ -226,6 +263,8 @@ export function checkFigs(figs, pack) {
         else if (!kit.s[k](v)) errs.push(`${w}:${f.kit}.${k} 的值 ${JSON.stringify(v)} 不合法`)
       }
     }
+    if (f.kit === 'qigua' && !(extra.meihua || [])[f.s?.ex]) errs.push(`${w}:起卦演算指的第 ${f.s?.ex} 例不在读法包 meihua 里`)
+    if (f.kit === 'zhuanggua' && !f.s?.gua) errs.push(`${w}:装卦分步须有 s.gua`)
     if (f.lit != null && !(Array.isArray(f.lit) && f.lit.length && f.lit.every(kit.lit))) errs.push(`${w}:lit ${JSON.stringify(f.lit)} 不合法`)
     if (typeof f.why !== 'string' || !f.why || len(f.why) > 16) errs.push(`${w}:why 须是 1–16 字`)
     else if (VERDICT_RE.test(f.why)) errs.push(`${w}:why 含断语用字`)

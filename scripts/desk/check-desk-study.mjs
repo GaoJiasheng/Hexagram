@@ -6,6 +6,8 @@
 import { checkWalk } from './mingli-extras.mjs'
 import { checkFigs } from './mingli-figs.mjs'
 import { checkXing } from './mingli-xing.mjs'
+import { checkGuali } from './mingli-gua.mjs'
+import { checkMeihua } from './mingli-meihua.mjs'
 import { checkMingliRecite } from './mingli-recite.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -20,7 +22,7 @@ export const STUDY_CACHE = path.join(ROOT, 'scripts/.cache/desk-study')
 export const BASE_CACHE = path.join(ROOT, 'scripts/.cache/desk-base')
 export const BASE_AUTHORED = path.join(ROOT, 'scripts/authored/desk-base')
 // 机算键(组包的接线,docs/desk-reading-spec.md §1 / §6.4b):由 build-study 从组包与 scripts/.cache/desk-base/ 并进来,人写的真源里不许出现
-export const MACHINE_KEYS = ['base', 'needs', 'pillars', 'walk', 'figs', 'xing']
+export const MACHINE_KEYS = ['base', 'needs', 'pillars', 'walk', 'figs', 'xing', 'guali', 'meihua']
 export const NEEDS_MAX = 6
 export const PILLAR_KINDS = ['case', 'generic']
 
@@ -31,7 +33,7 @@ export function loadBase(group, cacheDir = BASE_CACHE, authoredDir = BASE_AUTHOR
   return null
 }
 
-export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'prosody', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua', 'base', 'needs', 'pillars', 'walk', 'figs', 'xing']
+export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'prosody', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua', 'base', 'needs', 'pillars', 'walk', 'figs', 'xing', 'guali', 'meihua']
 export const LAYER_STYLES = ['flush', 'flush-bold', 'indent', 'rule', 'quiet']
 export const OUTLINE_KINDS = ['tree', 'grid', 'matrix', 'list', 'chain']
 export const FLAW_KINDS = ['misquote', 'unsourced', 'staged', 'selfclash', 'history']
@@ -984,7 +986,16 @@ export function checkStudy(pack, book, opts = {}) {
   }
   if (pack.figs != null) {
     if (pack.base == null) err('figs', '有 figs 却没有 base(这本书用哪个组包)')
-    for (const e of checkFigs(pack.figs, book)) err('figs', e)
+    for (const e of checkFigs(pack.figs, book, { meihua: pack.meihua })) err('figs', e)
+  }
+  // —— 卜筮两本(机算,观数第 5 批;spec §6.12):增删卦例与原文表逐项相同、卦名与表一致、日子解析对;梅花占例的数在原文、算出的卦与原文所记一致 ——
+  if (pack.guali != null) {
+    if (pack.book !== 'zengshan') err('guali', 'guali 只给《增删卜易》用')
+    for (const e of checkGuali(pack.guali, book)) err('guali', e)
+  }
+  if (pack.meihua != null) {
+    if (pack.book !== 'meihua') err('meihua', 'meihua 只给《梅花易数》用')
+    for (const e of checkMeihua(pack.meihua, book)) err('meihua', e)
   }
 
   return { errors, offsite }

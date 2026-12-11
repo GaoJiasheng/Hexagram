@@ -18,6 +18,8 @@
 //   没有真源的组(命理在概念表审完前就没有):照样出 pillars(--pillars-only 的效果),needs 与 base.json 不出。
 //     <书id>.figs.json    { book, items: [{ ch, seg?, kit, s?, lit?, why, k }] } 仅命理组:章首「本章图」与段尾「图」(mingli-figs.mjs,第 3 批)。
 //     <书id>.xing.json    { book, xing } 仅命理组、仅有专属形数据的书:五行大义配属 / 李虚中甲子目录 / 渊海藏遁歌(mingli-xing.mjs,第 4 批)。
+//     <书id>.guali.json   { book, items } 仅增删卜易:卦例(装卦表 + 例句 + 日子 + 书里的话;mingli-gua.mjs,第 5 批)。
+//     <书id>.meihua.json  { book, items } 仅梅花易数:书中给了起卦数的占例(mingli-meihua.mjs,第 5 批)。
 //   这一单只出文件,不并进读法包(build-study.mjs 不动)。
 //   机算小表(base-tables.mjs,§6.7「小表按组加」):中医「六经与藏象」「药方索引」、内丹「隐语表」、周易「占辞」——过完真源的闸之后
 //   算出来写进 <组>.base.json 的 tables(真源里没有这个键,也不许有;网站回流只读真源,不带它),再过 checkTables(落点回查)。
@@ -33,6 +35,8 @@ import { deriveTables, checkTables } from './base-tables.mjs'
 import { deriveWalk, checkWalk, deriveTiaohou, checkTiaohou } from './mingli-extras.mjs'
 import { deriveFigs, checkFigs } from './mingli-figs.mjs'
 import { deriveXing, checkXing } from './mingli-xing.mjs'
+import { deriveGuali, checkGuali } from './mingli-gua.mjs'
+import { deriveMeihua, checkMeihua } from './mingli-meihua.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'scripts/.cache/desk-base')
@@ -289,9 +293,24 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         fs.writeFileSync(path.join(OUT, `${id}.pillars.json`), JSON.stringify({ book: id, items }) + '\n')
         const cs = items.filter((x) => x.kind === 'case')
         console.log(`  ${id}.pillars.json:命例 ${cs.length} · 泛举 ${items.length - cs.length} · 带大运 ${cs.filter((x) => x.dayun).length}`)
+        // 卜筮两本的专属数据(第 5 批):增删卦例、梅花占例起数。本章图里的「起卦演算」指 meihua 的下标,故先出
+        const extra = {}
+        for (const [key, want, derive, check] of [['guali', 'zengshan', deriveGuali, checkGuali], ['meihua', 'meihua', deriveMeihua, checkMeihua]]) {
+          const f = path.join(OUT, `${id}.${key}.json`)
+          if (id !== want) { if (fs.existsSync(f)) fs.rmSync(f); continue }
+          const gnotes = []
+          const list = derive(bp, gnotes)
+          for (const n of gnotes) console.log(`  · ${id} ${key}:${n}`)
+          const gerr = check(list, bp)
+          for (const e of gerr) console.error(`✗ ${id} · ${e}`)
+          if (gerr.length) { bad += gerr.length; continue }
+          extra[key] = list
+          fs.writeFileSync(f, JSON.stringify({ book: id, items: list }) + '\n')
+          console.log(`  ${id}.${key}.json:${list.length} 例`)
+        }
         // 本章图 / 段尾图(第 3 批):章题与「本身是一张表 / 一首口诀」的段 → 底座件 + 初始状态
-        const figs = deriveFigs(bp)
-        const ferr = checkFigs(figs, bp)
+        const figs = deriveFigs(bp, extra)
+        const ferr = checkFigs(figs, bp, extra)
         for (const e of ferr) console.error(`✗ ${id} · ${e}`)
         if (ferr.length) { bad += ferr.length; continue }
         fs.writeFileSync(path.join(OUT, `${id}.figs.json`), JSON.stringify({ book: id, items: figs }) + '\n')

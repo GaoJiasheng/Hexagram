@@ -66,8 +66,8 @@ describe('checkFigs', () => {
     expect(e.join('\n')).toMatch(/没有第 9 章/)
     expect(e.join('\n')).toMatch(/断语/)
   })
-  it('KITS 与 App 的件同名(MingliKit 的十件)', () => {
-    expect(Object.keys(KITS).sort()).toEqual(['canggan', 'changsheng', 'ganhe', 'jiazi', 'jieqi', 'qizhu', 'shishen', 'wangxiang', 'wuxing', 'zhi'])
+  it('KITS 与 App 的件同名(MingliKit 的十件 + 第 5 批装卦分步、起卦演算)', () => {
+    expect(Object.keys(KITS).sort()).toEqual(['canggan', 'changsheng', 'ganhe', 'jiazi', 'jieqi', 'qigua', 'qizhu', 'shishen', 'wangxiang', 'wuxing', 'zhi', 'zhuanggua'])
   })
 })
 

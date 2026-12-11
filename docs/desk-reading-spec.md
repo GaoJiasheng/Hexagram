@@ -699,6 +699,18 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 - **新五本并进组包**:神峰通考、命理探原、增删卜易、梅花易数、紫微斗数全书加进 `scripts/authored/desk-base/mingli.json` 的 `books`;前置条、命例(四柱)、本章图 / 段尾图、点线分层随之生效。它们没有人写的读法包真源,`build-study` 出只含机算键的包,背诵照 §6.10 的尺子机取「歌诀」组(够 8 条才出,连同「接下句」自测)。专属件(卦例盘、梅花起卦、紫微安星、驳论对照、起例演示)在第 5 批。
 - App 取书目清单 `manifest.json` 与字体索引 `fonts/index.json` 一律 `reloadIgnoringLocalCacheData`(`Library.freshRequest`):这两份「指路」的文件名不变,本机服务若给了可缓存的头,URLCache 会一直给旧清单;内容包、读法包、组包按内容哈希命名,照常缓存。
 
+### 6.12 观数:增删卜易卦例 `guali`、梅花易数占例起数 `meihua`(2026-12-11,书桌观数组第 5 批前半)
+
+周易那本的 `gua`(各卦提要)已占了 `gua` 这个名字,增删的卦例叫 `guali`。两个键都是**机算**(梅花另有策展的占例表),`MACHINE_KEYS` 含它们,真源里不许写;`build-base` 写 `scripts/.cache/desk-base/<书>.guali.json` / `<书>.meihua.json`,`build-study` 的 `attachBase` 并进读法包。铁律「研习不断卦」:只摆卦、只演算书里给的数,不出吉凶,不给读者自己起卦的入口。
+
+- **读法包 `guali`**(增删卜易;`scripts/desk/mingli-gua.mjs`):每张装卦表一条 `{ ch, seg, ben, bian?, moving, rows, head?, date?, say? }`——`rows` 照录原文表(下标 0 = 初爻;`l` 左栏本卦那一项「兄弟卯木⚊世」、`r` 右栏变卦那一爻、`s` 六神);`moving` 是表上 ○ ㄨ 所在;`head` 表前两段内的例句(`k` 卦名、`q` 从日子起到卦名,都是原文子串;只写日子或「又占，得：」的例句没有 `k`);`date` 例句的年 / 月建 / 日辰(`k` 原文里写日子的几个字,「再占」而本句不写日子的取同章上一例,`from: 'again'`);`say` 表后紧接的段(到下一例的例句或下一张表为止,至多 3 段)。宫、纳甲、六亲、世应、六神、旬空、月破都由 App 引擎现算,不进数据。
+  闸 `checkGuali`(build-base 与 check-desk-study 两处):段在且是装卦表、`rows` 与原文逐项相同、本卦名与表的阴阳一致、`moving` 与 ○ ㄨ 一致、变卦与动爻翻出来的一致、例句卦名与表一致(不一致须标 `differs`)、日子 `k` 回查且解析成的「X年X月X日」与 `k` 逐字相同、月建是地支、日辰是干支(或只写支)。全书 439 张表,435 张有例句。
+- **读法包 `meihua`**(梅花易数;`scripts/desk/mingli-meihua.mjs` 的 `EXAMPLES` 策展 14 例:观梅、牡丹、扣门、今日动静、西林寺额两例、老人、少年、牛、鸡、枯枝、起卦加数三姓):`{ id, ch, seg, title, up, down, add?, extra?, nk, yk?, ynote?, sums?, say? }`,`part = { t, n, k }`;上卦 = Σup、下卦 = add ? Σup + Σdown : Σdown、动爻 = Σup + Σdown + Σextra,除八 / 除六取余(余 0 作除数)。
+  闸 `checkMeihua`:每个数的 `k` 是原文子串、且 `k` 里写着这个数(或写着支序 / 先天卦数等于它的地支 / 经卦);算出的本卦、变卦在 `nk` 所引原文里,互卦两经卦与原文所记相同;`yk` 写的余数与爻位须与算出的一致,对不上的须写 `ynote` 照实交代(王姓例原文「余三为初爻」,余数与所记变卦都是第三爻);`sums` 原文写出的和须在算出的几个和之中。
+- **figs 两个新件**:`zhuanggua`(装卦分步;`s: { gua, bian?, gan?, step }`,增删《八宫章》《浑天甲子章》《六亲歌章》《世应章》《动变章》《六神章》章首各一枚)、`qigua`(起卦演算示范版;`s: { ex }` 指 `meihua` 第几例,梅花起卦法诸章章首挂同类第一个例子);`checkFigs` 第三参数带 `meihua` 时核 `ex` 在。
+- **引擎与对拍**:App `Model/LiuyaoRules.swift`(八宫 / 纳甲 / 六亲 / 世应 / 六神 / 旬空 / 月破 / 伏神,每条规则挂原书落点 `anchors`)、`Model/MeihuaRules.swift`(起卦、互、变、体用关系名,不搬站内 `calcTiYong` / `paramDuan` 的断语文字)。夹具 `scripts/desk/study/derive-liuyao-fixtures.mjs` → `DeskTests/Fixtures/liuyao-fixtures.json`:站内引擎 64 卦、全书装卦表、复现不一致清单(每条写原因)、六神章的表、规则落点所在段原文、梅花 14 例与站内 `qiGuaByTime / qiGuaByNumber` 输出;`LiuyaoRulesTests` 全量复现。
+- **App**:阅读页装卦表六行之间的半角空格换成同段换行 U+2028(一字换一字,偏移不动),表成六行、支与五行着色、整张表一圈框 +「卦例盘 ›」;例句卦名一枚签(同四柱签);点了开卦例盘(`GualiPage`:例句、月建 / 月破 / 日辰 / 旬空签、本 / 变两列 + 月 / 日两格、点一爻看纳甲 / 六亲 / 世应 / 六神 / 动变 / 月日 / 旬空 / 原文写法、原文表与排法不同处、「怎么排出来的」分步、书里的话)。梅花给了数的段段首一枚「演算」签 → `MeihuaPage`(上卦 · 下卦 · 动爻 · 三卦 · 体用五步,同段几例可切换)。书首页的形:增删「八宫六十四卦」(`GuaGongBoard`)、梅花「先天数 · 起卦三步」(`MeihuaForm`)。入口 `@guali:<i>`、`@qigua:<i>`;调试 `DESK_GUA=n`(`DESK_GUA_LINE`、`DESK_GUA_MODE=1`)、`DESK_QIGUA=n`。
+
 ## 7 · 回流网站(2026-12-01)
 
 组包的概念卡、典故、命理入门十课接进网站;小史不回流(网站已有家级导读)。卡里的字一个不动,只换坐标、排版。

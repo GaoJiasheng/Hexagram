@@ -10,6 +10,8 @@ import UIKit
 /// 一本书的形是哪一种。
 enum MingliForm: String, CaseIterable {
     case geju, tiaohou, rishi, peishu, jiazi, gejue
+    /// 第 5 批:增删卜易的八宫六十四卦盘、梅花易数的先天数环与起卦三步。
+    case guagong, qigua
 
     /// 这本书有哪一种形(数据不在就 nil,书首页照旧排结构图)。
     @MainActor static func of(_ book: String) -> MingliForm? {
@@ -21,6 +23,8 @@ enum MingliForm: String, CaseIterable {
         case "wuxingdayi": return st?.xing?.kind == "peishu" ? .peishu : nil
         case "lixuzhong": return st?.xing?.kind == "jiazi" ? .jiazi : nil
         case "yuanhai": return st?.xing?.kind == "gejue" ? .gejue : nil
+        case "zengshan": return st?.guali.isEmpty == false ? .guagong : nil
+        case "meihua": return st?.meihua.isEmpty == false ? .qigua : nil
         default: return nil
         }
     }
@@ -32,6 +36,8 @@ enum MingliForm: String, CaseIterable {
         case .peishu: return "五行配属"
         case .jiazi: return "六十甲子 · 卷上目录"
         case .gejue: return "歌诀卡 · 地支藏遁歌"
+        case .guagong: return "八宫六十四卦"
+        case .qigua: return "先天数 · 起卦三步"
         }
     }
     var note: String {
@@ -42,6 +48,8 @@ enum MingliForm: String, CaseIterable {
         case .peishu: return "原书讲配属的几段排成一张表：每格是原书的字，点格看原文；点五行看它一列。"
         case .jiazi: return "卷上逐条论六十甲子：点一旬展开，点一柱看它的纳音，再「读这一条」。"
         case .gejue: return "「子宫癸水在其中」十二句，一句一支：对着藏干柱读，或遮住背一背。"
+        case .guagong: return "装卦先认宫：八宫各八卦，本宫起、一世到五世、游魂、归魂。点一卦看它的宫与世应、六爻怎么装，与书里以它为本卦的卦例。只摆卦，不断卦。"
+        case .qigua: return "书中占例给的数：先除八得上卦，加时再除八得下卦，总数除六得动爻。点一例看数落到环上哪一卦；段里的「演算」走完全程。只演算，不断卦。"
         }
     }
     /// 换掉书首页原来的结构图(真诠、穷通、三命);别的排在结构图前面,结构图照旧。
@@ -111,6 +119,10 @@ struct MingliFormBody: View {
             }
         case .gejue:
             if let x = st?.xing { GejueCard(x: x, accent: accent, open: open) }
+        case .guagong:
+            if let g = st?.guali, !g.isEmpty { GuaGongBoard(guali: g, pack: pack, accent: accent, open: open) }
+        case .qigua:
+            if let m = st?.meihua, !m.isEmpty { MeihuaForm(list: m, pack: pack, accent: accent, open: open) }
         }
     }
 }

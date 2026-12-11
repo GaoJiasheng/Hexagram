@@ -697,6 +697,12 @@ struct ReaderScreen: View {
             // 命例盘:DESK_PILLAR=n 开当前章第 n 处命例(0 起,只数 kind case 的)的盘(配 DESK_BOOK、DESK_CH;
             // 盘里另认 DESK_PILLAR_LIT=<词> 开盘即亮、DESK_PILLAR_CELL=g1 开盘即出这一格的说明,见 PillarChartPage.debugOpen)
             else if let n = env["DESK_PILLAR"].flatMap(Int.init), let i = StudyStore.pack(model.book.id)?.casePillars(ch: model.current.ch)[safe: n] { sheet = .study(.pillar(i)) }
+            // 卦例盘 / 起卦演算(观数第 5 批):DESK_GUA=n 开当前章第 n 张装卦表的卦例盘(盘里另认 DESK_GUA_LINE=<爻位>、DESK_GUA_MODE=1);
+            // DESK_QIGUA=n 开当前章第 n 例的演算(配 DESK_KIT_AUTO=<步> 看关键帧)
+            else if let n = env["DESK_GUA"].flatMap(Int.init), let st = StudyStore.pack(model.book.id),
+                    let i = st.guali.indices.filter({ st.guali[$0].ch == model.current.ch })[safe: n] { sheet = .study(.guali(i)) }
+            else if let n = env["DESK_QIGUA"].flatMap(Int.init), let st = StudyStore.pack(model.book.id),
+                    let i = st.meihua.indices.filter({ st.meihua[$0].ch == model.current.ch })[safe: n] { sheet = .study(.qigua(i)) }
             // DESK_PILLAR_SEG=s:开当前章第 s 段那一处命例(走读截图按段找)
             else if let sg = env["DESK_PILLAR_SEG"].flatMap(Int.init), let st = StudyStore.pack(model.book.id),
                     let i = st.casePillars(ch: model.current.ch).first(where: { st.pillars[$0].seg == sg }) { sheet = .study(.pillar(i)) }

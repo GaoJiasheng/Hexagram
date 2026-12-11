@@ -38,7 +38,7 @@ final class ReadingFigsTests: XCTestCase {
 
     func testFigKitNamesMatchPipeline() {
         // 与 scripts/desk/mingli-figs.mjs 的 KITS 同名同数
-        XCTAssertEqual(Set(FigKit.allCases.map(\.rawValue)), ["wuxing", "shishen", "zhi", "ganhe", "changsheng", "wangxiang", "jiazi", "jieqi", "canggan", "qizhu"])
+        XCTAssertEqual(Set(FigKit.allCases.map(\.rawValue)), ["wuxing", "shishen", "zhi", "ganhe", "changsheng", "wangxiang", "jiazi", "jieqi", "canggan", "qizhu", "zhuanggua", "qigua"])
         for k in FigKit.allCases { XCTAssertFalse(k.title.isEmpty); XCTAssertNotNil(UIImage(systemName: k.symbol), "图标 \(k.symbol) 在系统里没有") }
     }
 

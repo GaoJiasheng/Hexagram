@@ -49,6 +49,10 @@ extension NSAttributedString.Key {
     /// 命例的四柱签(观数,规格 desk-mingli-interactive-design §3 第 1 条):值是读法包 pillars 的全书下标。
     /// 字的五行色由 .foregroundColor 管;每个干支下的小块、整枚的细框与末尾的「›」由 DeskLayoutManager 画(不进排版)。
     static let deskPillar = NSAttributedString.Key("desk.pillar")
+    /// 增删卜易的装卦表(观数第 5 批):值是读法包 guali 的下标。整张表一圈细框、行间空格换成同段换行(一字换一字,偏移不动),由 DeskLayoutManager 画框。
+    static let deskGua = NSAttributedString.Key("desk.gua")
+    /// 例句里的卦名(「巽之涣」):值是 guali 下标;画法同四柱签的框与「›」。
+    static let deskGuaName = NSAttributedString.Key("desk.guaName")
 }
 
 extension UIColor {
@@ -149,6 +153,7 @@ final class DeskLayoutManager: NSLayoutManager, NSLayoutManagerDelegate {
             }
         }
         drawPillarSigns(ts, chars: chars, glyphsToShow: glyphsToShow, origin: origin)
+        drawGuaSigns(ts, chars: chars, glyphsToShow: glyphsToShow, origin: origin)
         // 前置条的小签:圆角底色;打开过的淡一些(字在 drawGlyphs 里一并变淡)
         ts.enumerateAttribute(.deskChip, in: chars) { v, r, _ in
             guard let v = v as? String else { return }
@@ -172,6 +177,54 @@ final class DeskLayoutManager: NSLayoutManager, NSLayoutManagerDelegate {
             UIBezierPath(roundedRect: box, cornerRadius: 12).fill()
             tint.withAlphaComponent(0.75).setFill()
             UIBezierPath(roundedRect: CGRect(x: box.minX, y: box.minY + 10, width: 3.5, height: max(box.height - 20, 4)), cornerRadius: 2).fill()
+        }
+    }
+
+    /// 装卦表(增删卜易):整张表(本栏里看得见的几行)一块圆角底色 + 细框,右下角一枚「卦例盘 ›」小记;
+    /// 例句卦名:同四柱签,每行一截细框、末字后「›」。
+    private func drawGuaSigns(_ ts: NSTextStorage, chars: NSRange, glyphsToShow: NSRange, origin: CGPoint) {
+        ts.enumerateAttribute(.deskGua, in: chars) { v, r, _ in
+            guard v != nil else { return }
+            let g = NSIntersectionRange(glyphRange(forCharacterRange: r, actualCharacterRange: nil), glyphsToShow)
+            guard g.length > 0 else { return }
+            // 框按整张表(本栏里有的几行)算,不按这一次要画的几个字形——不然分几次画时框会错成几截
+            let full = fullRange(.deskGua, at: r.location, local: ts)
+            let local = NSIntersectionRange(full, NSRange(location: 0, length: ts.length))
+            let boxes = lineBoxes(ts, glyphs: glyphRange(forCharacterRange: local, actualCharacterRange: nil), origin: origin)
+            guard var u = boxes.first else { return }
+            for b in boxes.dropFirst() { u = u.union(b) }
+            let font = ts.attribute(.font, at: r.location, effectiveRange: nil) as? UIFont
+            let endsHere = NSMaxRange(full) <= ts.length
+            let label = NSAttributedString(string: "卦例盘 ›", attributes: [.font: UIFont.systemFont(ofSize: max(11, (font?.pointSize ?? 20) * 0.5), weight: .semibold), .foregroundColor: tint.withAlphaComponent(0.85)])
+            let lsz = label.size()
+            var box = CGRect(x: u.minX - 6, y: u.minY - 6, width: u.width + 18, height: u.height + 12)
+            if endsHere { box.size.height += lsz.height + 2; box.size.width = max(box.width, lsz.width + 24) }
+            let path = UIBezierPath(roundedRect: box, cornerRadius: 10)
+            tint.withAlphaComponent(0.05).setFill(); path.fill()
+            tint.withAlphaComponent(0.45).setStroke(); path.lineWidth = 0.9; path.stroke()
+            if endsHere { label.draw(at: CGPoint(x: box.maxX - lsz.width - 10, y: box.maxY - lsz.height - 5)) }
+        }
+        ts.enumerateAttribute(.deskGuaName, in: chars) { v, r, _ in
+            guard v != nil else { return }
+            let g = NSIntersectionRange(glyphRange(forCharacterRange: r, actualCharacterRange: nil), glyphsToShow)
+            guard g.length > 0 else { return }
+            let boxes = lineBoxes(ts, glyphs: g, origin: origin)
+            let full = fullRange(.deskGuaName, at: r.location, local: ts)
+            let endsHere = NSMaxRange(full) <= NSMaxRange(r)
+            for (bi, b) in boxes.enumerated() {
+                let box = b.insetBy(dx: -4, dy: -b.height * 0.08)
+                let path = UIBezierPath(roundedRect: box, cornerRadius: 6)
+                tint.withAlphaComponent(0.07).setFill(); path.fill()
+                tint.withAlphaComponent(0.55).setStroke(); path.lineWidth = 0.9; path.stroke()
+                if bi == boxes.count - 1, endsHere, let font = ts.attribute(.font, at: NSMaxRange(r) - 1, effectiveRange: nil) as? UIFont {
+                    let w = font.pointSize * 0.62
+                    let cx = box.maxX - 4 - w * 0.5, cy = box.midY, h = font.pointSize * 0.22
+                    let chev = UIBezierPath()
+                    chev.move(to: CGPoint(x: cx - h * 0.45, y: cy - h)); chev.addLine(to: CGPoint(x: cx + h * 0.45, y: cy)); chev.addLine(to: CGPoint(x: cx - h * 0.45, y: cy + h))
+                    chev.lineWidth = 1.5; chev.lineCapStyle = .round; chev.lineJoinStyle = .round
+                    tint.withAlphaComponent(0.85).setStroke(); chev.stroke()
+                }
+            }
         }
     }
 
@@ -1429,6 +1482,10 @@ final class ChapterLayout {
         // 点线分层用的组包(带概念的才算;只有典故的组照旧一种点线)与这一章的段尾图
         let conceptBase: BasePack? = study?.base.flatMap { BaseStore.shared.pack($0) }.flatMap { $0.concepts.isEmpty ? nil : $0 }
         let segFigMap = study?.segFigs(ch: ch.no) ?? [:]
+        // 卜筮两本(观数第 5 批):增删的装卦表与例句卦名、梅花的「演算」签。读法包没有这两个键的书是空表,一个字节不变
+        let gualiSegMap = study?.gualiSegs(ch: ch.no) ?? [:]
+        let gualiHeadMap = study?.gualiHeads(ch: ch.no) ?? [:]
+        let meihuaSegMap = study?.meihuaSegs(ch: ch.no) ?? [:]
         // 章首段只标了卡、没标段名与层:这一章整篇是哪种文字(周易十翼各篇「传 · 系辞传」、庄子的内外杂篇),章题上方标出,可点出卡
         let headCardKey: String? = marks[0].flatMap { m in m.label == nil && m.layer == nil ? m.card : nil }
         let headCard = headCardKey.flatMap { study?.card($0) }
@@ -1998,6 +2055,51 @@ final class ChapterLayout {
             // 命例:四柱本身渲染成一枚「四柱签」(规格 desk-mingli-interactive-design §3 第 1 条)——干支各按五行着色,
             // 每个干支下一道干色 / 支色的小块、整枚一圈细框,末字后让出一点地方画「›」(框与小块由 DeskLayoutManager 按 .deskPillar 画);
             // 整枚打 .deskCard,轻点出命例盘。不插字:只改颜色与末字的字距,划线、注释的偏移不动
+            // 装卦表(增删卜易):六行之间的半角空格换成同段换行 U+2028(一字换一字,划线、注释偏移不动),表成六行;
+            // 支与五行字按五行着色;整张表打 .deskGua + .deskCard,轻点出卦例盘
+            if !isTitle, let gi = gualiSegMap[i] {
+                let o = s.o as NSString
+                for k in 0..<o.length {
+                    let u = o.character(at: k)
+                    let at = lead + shift(k, false)
+                    guard at < para.length else { continue }
+                    if u == 0x20, (para.string as NSString).character(at: at) == 0x20 { para.replaceCharacters(in: NSRange(location: at, length: 1), with: "\u{2028}"); continue }
+                    let c = o.substring(with: NSRange(location: k, length: 1))
+                    // ⚊ ⚋ 在宋体里没有,回退到系统符号字体时只有半个字高:换成放大的 Apple Symbols,与汉字等宽等高
+                    if u == 0x268A || u == 0x268B, let f = para.attribute(.font, at: at, effectiveRange: nil) as? UIFont,
+                       let sym = UIFont(name: "AppleSymbols", size: f.pointSize * 1.5) {
+                        // 两个符号字宽不一,右栏会参差:补字距到一个汉字宽
+                        let adv = (c as NSString).size(withAttributes: [.font: sym]).width
+                        para.addAttributes([.font: sym, .baselineOffset: -f.pointSize * 0.12, .kern: f.pointSize - adv], range: NSRange(location: at, length: 1))
+                        continue
+                    }
+                    if let w = GanzhiRules.zhiWuxing(c) ?? (GanzhiRules.wuxing.contains(c) ? c : nil), let col = WuxingColor.ui[w] {
+                        para.addAttribute(.foregroundColor, value: col, range: NSRange(location: at, length: 1))
+                    }
+                }
+                let a = lead + shift(0, false), b = min(lead + shift(o.length, true), para.length)
+                if b > a { para.addAttributes([.deskGua: gi, .deskCard: StudyEntry.guali(gi).raw], range: NSRange(location: a, length: b - a)) }
+                // 表整体右缩一点,框的左边才落在栏里(栏外的会被裁掉)
+                if let ps0 = para.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle, let ps = ps0.mutableCopy() as? NSMutableParagraphStyle {
+                    ps.firstLineHeadIndent += 12; ps.headIndent += 12
+                    para.addAttribute(.paragraphStyle, value: ps, range: NSRange(location: 0, length: para.length))
+                }
+            }
+            // 例句里的卦名:签(框 + 「›」),点了出同一张卦例盘
+            if !isTitle, let gis = gualiHeadMap[i] {
+                let o = s.o as NSString
+                for gi in gis {
+                    guard let h = study?.guali[safe: gi]?.head, let k = h.k else { continue }
+                    let qr = o.range(of: h.q)
+                    guard qr.location != NSNotFound else { continue }
+                    let kr = NSRange(location: NSMaxRange(qr) - (k as NSString).length, length: (k as NSString).length)
+                    let a = lead + shift(kr.location, false), b = lead + shift(NSMaxRange(kr), true)
+                    guard b > a, b <= para.length else { continue }
+                    para.addAttributes([.deskGuaName: gi, .deskCard: StudyEntry.guali(gi).raw, .foregroundColor: style.accent], range: NSRange(location: a, length: b - a))
+                    let font = para.attribute(.font, at: a, effectiveRange: nil) as? UIFont ?? style.face.ui(style.fontSize)
+                    para.addAttribute(.kern, value: font.pointSize * 0.62, range: NSRange(location: b - 1, length: 1))
+                }
+            }
             let pillarIns: [(off: Int, len: Int)] = []
             if !isTitle, let ends = pillarEnds[i] {
                 for e in ends where e.end <= (s.o as NSString).length {
@@ -2097,6 +2199,21 @@ final class ChapterLayout {
                 if atStart { t.append(NSAttributedString(string: "\u{2004}", attributes: [.font: style.face.ui(style.fontSize)])) }
                 t.addAttributes([.paragraphStyle: ps, .deskSeg: i], range: NSRange(location: 0, length: t.length))
                 para.insert(t, at: atStart ? min(lead, para.length) : max(para.length - 1, 0))
+            }
+            // 起卦演算(梅花易数):书里给了起卦数的那一段,段首一枚「演算」签(同段尾图的签,插在段首、不进正文层)
+            if !isTitle, segFigMap[i] == nil, let mi = meihuaSegMap[i] {
+                let tagFont = UIFont.systemFont(ofSize: small, weight: .semibold)
+                let ps = para.attribute(.paragraphStyle, at: min(lead, max(para.length - 1, 0)), effectiveRange: nil) ?? os
+                let t = NSMutableAttributedString()
+                let chip = NSMutableAttributedString(string: "\u{2005}\u{2060}", attributes: [.font: tagFont])
+                chip.append(glyph("function", small * 0.95))
+                chip.append(NSAttributedString(string: "\u{2060}\u{2006}\u{2060}演\u{2060}算\u{2060}\u{2005}", attributes: [.font: tagFont]))
+                chip.addAttributes([.foregroundColor: style.accent, .kern: 0.5, .deskChip: "qigua|\(mi)", .deskCard: StudyEntry.qigua(mi).raw],
+                                   range: NSRange(location: 0, length: chip.length))
+                t.append(chip)
+                t.append(NSAttributedString(string: "\u{2004}", attributes: [.font: style.face.ui(style.fontSize)]))
+                t.addAttributes([.paragraphStyle: ps, .deskSeg: i], range: NSRange(location: 0, length: t.length))
+                para.insert(t, at: min(lead, para.length))
             }
             if let rule, !exSplit { para.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: para.length)) }
             block.append(para)

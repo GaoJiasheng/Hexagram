@@ -270,8 +270,11 @@ function attachBase(out) {
   const figs = rd(`${out.book}.figs.json`)?.items || []
   // 进阶书各自的形(观数第 4 批,mingli-xing.mjs)
   const xing = rd(`${out.book}.xing.json`)?.xing || null
+  // 卜筮两本的专属数据(观数第 5 批):增删卦例 guali、梅花占例起数 meihua
+  const guali = rd(`${out.book}.guali.json`)?.items || []
+  const meihua = rd(`${out.book}.meihua.json`)?.items || []
   // 没有前置条、没有四柱的书也要挂上组包(只有典故的组:古文、诗词曲、儒、法、纵横——不挂的话 App 里这本书的典故永远出不来)
-  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(figs.length ? { figs } : {}), ...(xing ? { xing } : {}) }
+  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(figs.length ? { figs } : {}), ...(xing ? { xing } : {}), ...(guali.length ? { guali } : {}), ...(meihua.length ? { meihua } : {}) }
 }
 // 属于组包、没有人写真源的书:只含机算键的读法包;全空返回 null
 // 观数组没有人写真源的书(第 4 批并进来的新五本):背诵照观数组那把尺子(mingli-recite.mjs)机取「歌诀」组,够 8 条才出,连同「接下句」自测。

@@ -514,6 +514,11 @@ struct StudyPack: Decodable {
         var year: String? = nil
         var siling: Bool? = nil
         var hour: Bool? = nil
+        // 第 5 批:装卦分步(本卦 / 变卦 / 停在哪一步)· 起卦演算(读法包 meihua 第几例)
+        var gua: String? = nil
+        var bian: String? = nil
+        var step: String? = nil
+        var ex: Int? = nil
     }
     /// 进阶书各自的形(机算 / 少量策展,观数第 4 批;规格 §6.11):五行大义配属总图(peishu)、李虚中卷上甲子目录(jiazi)、
     /// 渊海藏遁歌卡(gejue)。各书至多一份;不认识的 kind 当没有。
@@ -540,6 +545,85 @@ struct StudyPack: Decodable {
         func cell(_ row: String, _ wx: String) -> Cell? { cells?["\(row)|\(wx)"] }
         static let kinds: Set<String> = ["peishu", "jiazi", "gejue"]
     }
+    /// 增删卜易的卦例(机算,观数第 5 批;规格 §6.12):每张装卦表一条——表在 (ch, seg),rows 照录原文(下标 0 = 初爻),
+    /// head 是表前的例句(卦名 k、例句 q),date 是例句里的月建 / 日辰,say 是表后紧接的书里的话(段号)。
+    var guali: [Guali] = []
+    struct Guali: Decodable, Hashable {
+        var ch: Int
+        var seg: Int
+        var ben: String
+        var bian: String?
+        var moving: [Int]
+        var rows: [Row]
+        var head: Head?
+        var date: GDate?
+        var say: [Int]
+        struct Row: Decodable, Hashable { var l: String; var r: String?; var s: String? }
+        struct Head: Decodable, Hashable { var seg: Int; var k: String?; var q: String }
+        struct GDate: Decodable, Hashable { var month: String?; var day: String?; var year: String?; var seg: Int; var k: String; var from: String? }
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            ch = try c.decode(Int.self, forKey: .ch); seg = try c.decode(Int.self, forKey: .seg)
+            ben = try c.decode(String.self, forKey: .ben); bian = try? c.decode(String.self, forKey: .bian)
+            moving = (try? c.decode([Int].self, forKey: .moving)) ?? []
+            rows = try c.decode([Row].self, forKey: .rows)
+            head = try? c.decode(Head.self, forKey: .head); date = try? c.decode(GDate.self, forKey: .date)
+            say = (try? c.decode([Int].self, forKey: .say)) ?? []
+        }
+        private enum K: String, CodingKey { case ch, seg, ben, bian, moving, rows, head, date, say }
+        /// 例句写的那一天的日干(「甲寅」→ 甲;只写了支的 nil)。
+        var dayGan: String? { date?.day.flatMap { $0.count == 2 ? String($0.prefix(1)) : nil } }
+    }
+    /// 这一章里装卦表与例句卦名:段 → guali 下标(表那一段与例句那一段都认)。
+    func gualiSegs(ch: Int) -> [Int: Int] {
+        var out: [Int: Int] = [:]
+        for (i, g) in guali.enumerated() where g.ch == ch { out[g.seg] = i }
+        return out
+    }
+    func gualiHeads(ch: Int) -> [Int: [Int]] {
+        var out: [Int: [Int]] = [:]
+        for (i, g) in guali.enumerated() where g.ch == ch && g.head?.k != nil { out[g.head!.seg, default: []].append(i) }
+        return out
+    }
+    /// 梅花易数书中占例的起卦数(机算 + 策展,观数第 5 批;规格 §6.12):一例一条,落在给了数的那一段。
+    var meihua: [MeihuaCase] = []
+    struct MeihuaCase: Decodable, Hashable {
+        var id: String
+        var ch: Int
+        var seg: Int
+        var title: String
+        var up: [Part]
+        var down: [Part]
+        var add: Bool
+        var extra: [Part]
+        var nk: NK
+        var yk: String?
+        var ynote: String?
+        var sums: [String]
+        var say: [Int]
+        struct Part: Decodable, Hashable { var t: String; var n: Int; var k: String }
+        struct NK: Decodable, Hashable { var ben: String; var bian: String?; var hu: String? }
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            id = try c.decode(String.self, forKey: .id); ch = try c.decode(Int.self, forKey: .ch); seg = try c.decode(Int.self, forKey: .seg)
+            title = (try? c.decode(String.self, forKey: .title)) ?? ""
+            up = try c.decode([Part].self, forKey: .up); down = try c.decode([Part].self, forKey: .down)
+            add = (try? c.decode(Bool.self, forKey: .add)) ?? false
+            extra = (try? c.decode([Part].self, forKey: .extra)) ?? []
+            nk = try c.decode(NK.self, forKey: .nk)
+            yk = try? c.decode(String.self, forKey: .yk); ynote = try? c.decode(String.self, forKey: .ynote)
+            sums = (try? c.decode([String].self, forKey: .sums)) ?? []
+            say = (try? c.decode([Int].self, forKey: .say)) ?? []
+        }
+        private enum K: String, CodingKey { case id, ch, seg, title, up, down, add, extra, nk, yk, ynote, sums, say }
+    }
+    /// 这一章挂了「演算」的段:段 → meihua 下标(同一段几例的,取头一例;演算页里可切换)。
+    func meihuaSegs(ch: Int) -> [Int: Int] {
+        var out: [Int: Int] = [:]
+        for (i, m) in meihua.enumerated() where m.ch == ch && out[m.seg] == nil { out[m.seg] = i }
+        return out
+    }
+
     /// 章首「本章图」:(figs 下标, 图)。
     func headFigs(ch: Int) -> [(Int, Fig)] { figs.enumerated().filter { $0.element.ch == ch && $0.element.seg == nil }.map { ($0.offset, $0.element) } }
     /// 这一章挂了段尾图的段:段下标 → figs 下标(一段至多一枚)。
@@ -592,6 +676,8 @@ struct StudyPack: Decodable {
         walk = (try? c.decode([Lenient<Walk>].self, forKey: .walk))?.compactMap(\.value) ?? []
         figs = (try? c.decode([Lenient<Fig>].self, forKey: .figs))?.compactMap(\.value).filter { FigKit(rawValue: $0.kit) != nil } ?? []
         xing = (try? c.decode(Xing.self, forKey: .xing)).flatMap { Xing.kinds.contains($0.kind) ? $0 : nil }
+        guali = (try? c.decode([Lenient<Guali>].self, forKey: .guali))?.compactMap(\.value).filter { LiuyaoRules.binary($0.ben) != nil && $0.rows.count == 6 } ?? []
+        meihua = (try? c.decode([Lenient<MeihuaCase>].self, forKey: .meihua))?.compactMap(\.value) ?? []
         prosody = (try? c.decode(StudyProsody.self, forKey: .prosody)).flatMap { $0.chapters.isEmpty ? nil : $0 }
         sections = Self.pairSections(marks)
         // 跨书落点里写的就是本书的,当本书的落点(covers / 反向记号都按本书算)
@@ -607,7 +693,7 @@ struct StudyPack: Decodable {
         // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
         if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, figs, xing, prosody }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, figs, xing, prosody, guali, meihua }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -901,6 +987,10 @@ enum StudyEntry {
     case fig(Int)
     /// 「@form:<键>」进阶书的形(观数第 4 批):「tiaohou:甲:寅」调候矩阵停在那一格 ·「gejue」歌诀卡……(BookForms.swift)。
     case form(String)
+    /// 「@guali:<i>」增删卜易的卦签(观数第 5 批):读法包 guali 的第 i 张表,点了出卦例盘。
+    case guali(Int)
+    /// 「@qigua:<i>」梅花易数占例的「演算」(观数第 5 批):读法包 meihua 的第 i 例。
+    case qigua(Int)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
@@ -908,6 +998,8 @@ enum StudyEntry {
         else if p.count == 2, p[0] == "concept", !p[1].isEmpty { self = .concept(p[1]) }
         else if p.count == 2, p[0] == "pillar", let i = Int(p[1]) { self = .pillar(i) }
         else if p.count == 2, p[0] == "fig", let i = Int(p[1]) { self = .fig(i) }
+        else if p.count == 2, p[0] == "guali", let i = Int(p[1]) { self = .guali(i) }
+        else if p.count == 2, p[0] == "qigua", let i = Int(p[1]) { self = .qigua(i) }
         else if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
         else if p.count == 2, p[0] == "dissect", let c = Int(p[1]) { self = .dissect(ch: c) }
         else if p.count == 2, p[0] == "flaw", let i = Int(p[1]) { self = .flaw(i) }
@@ -931,6 +1023,8 @@ enum StudyEntry {
         case .prosody(let c, let s): return "@prosody:\(c):\(s)"
         case .fig(let i): return "@fig:\(i)"
         case .form(let k): return "@form:" + k
+        case .guali(let i): return "@guali:\(i)"
+        case .qigua(let i): return "@qigua:\(i)"
         }
     }
     /// 旁白自定义动作的名字。
@@ -947,6 +1041,8 @@ enum StudyEntry {
         case .prosody: return "逐字格律"
         case .fig: return "看图"
         case .form: return "回到这本书的形"
+        case .guali: return "卦例盘"
+        case .qigua: return "起卦演算"
         }
     }
 }
