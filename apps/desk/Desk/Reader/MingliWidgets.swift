@@ -388,3 +388,34 @@ private struct HechongKit: View {
         }
     }
 }
+
+// MARK: 卡 → 件(带读十课里直接嵌件,观数第 3 批 §4 第 5 条)
+
+extension BasePack {
+    /// 这张卡挂的件,写成一枚图(与阅读页「本章图」同一个 FigKitView):卡的 widget 键(七种)或按卡名挂件的四张底座卡;没有件的 nil。
+    func conceptFig(_ id: String) -> StudyPack.Fig? {
+        guard let c = concepts[id] else { return nil }
+        func f(_ kit: String, _ s: StudyPack.FigState = StudyPack.FigState()) -> StudyPack.Fig { StudyPack.Fig(ch: 0, kit: kit, s: s, why: c.name) }
+        if let w = c.widget.flatMap(MingliTables.Kind.init(rawValue:)) {
+            switch w {
+            case .shishen: return f("shishen")
+            case .shengke: return f("wuxing")
+            case .yueling: return f("wangxiang")
+            case .changsheng: return f("changsheng")
+            case .nayin: return f("jiazi")
+            case .jieqi: return f("jieqi")
+            case .hechong:
+                if c.name == "天干五合" { return f("ganhe") }
+                let show: [String] = ["三合": ["sanhe"], "六合": ["liuhe"], "六冲": ["chong"], "六害": ["hai"], "三刑": ["xing"]][c.name] ?? ["chong", "liuhe", "sanhe"]
+                return f("zhi", StudyPack.FigState(show: show))
+            }
+        }
+        switch KitExtra.forConcept(c.name) {
+        case .jiazi: return f("jiazi")
+        case .qizhu: return f("qizhu")
+        case .canggan: return f("canggan")
+        case .sanxing: return f("zhi", StudyPack.FigState(show: ["xing"]))
+        case nil: return nil
+        }
+    }
+}

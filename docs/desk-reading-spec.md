@@ -675,6 +675,17 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 - App 用处:命例盘(`Reader/PillarViews.swift`)的「走读」模式读 `walk`;盘底三派镜头(`Reader/MingliKit/PillarLens.swift`)的「调候」一格查 `tiaohou`,「格局」走 `MingliGeju`、「旺衰」由引擎现算(五行计数 + 月令旺相两说 + 同类之根),不存。第四批的穷通矩阵重做也读 `tiaohou`。
 - 评语里关系词的识别(三合 / 三会 / 六合 / 半合 / 冲 / 刑 / 害 / 五合 / 透 / 通根)不进数据,App 现认(`Model/PillarRelations.swift`);对拍夹具 `apps/desk/DeskTests/Fixtures/pillar-phrases.json` 由 `scripts/desk/study/derive-pillar-phrase-fixtures.mjs` 从九本书的真实评语里抽、用站内规则表算期望(另出 `pillar-lens.json` 与站内 `lenses.js` 对拍镜头)。
 
+### 6.10 观数:本章图 / 段尾图 `figs`、背诵只收韵语、泛举列举(2026-12-11,书桌观数组第 3 批「阅读主路径上的图」)
+
+- **读法包 `figs`**(机算,`MACHINE_KEYS` 含 `figs`,真源里不许写):`scripts/desk/mingli-figs.mjs` 的 `deriveFigs` → `build-base.mjs` 写 `scripts/.cache/desk-base/<书>.figs.json` → `build-study` 的 `attachBase` 并进根键 `figs`。
+  `figs: [{ ch, seg?, kit, s?, lit?, why, k }]`——没有 `seg` 的是章首「本章图」条上的一枚(每章 ≤ 3),有 `seg` 的是那一段段尾一枚「图」(每段 ≤ 1)。
+  `kit` 是底座件名(`wuxing / shishen / zhi / ganhe / changsheng / wangxiang / jiazi / jieqi / canggan / qizhu`,与 App 的 MingliKit 同名);`s` 是件的初始状态(各件只认自己的键:`pick / day / show / among / gan / rule / compare / month / filter / year / siling / hour`);`lit` 高亮这几项;`why` ≤ 16 字、只说是什么;`k` 是依据(章首取章题或这一章原文子串,段尾取这一段原文子串)。
+  规则要克制:章首只看章题(`TITLE_RULES`:阴阳生死 → 长生轮两说、三刑 → 支环只开刑、十神各论 → 十神盘亮那一神……)+ 短章(≤ 30 段)里段尾图的件;段尾只认「这一段本身是一张表 / 一首口诀」(藏遁歌、三刑口诀、三合局、天干五合、纳音、十神对照、旺相休囚、五虎 / 五鼠遁、节气),每条都核规则(「寅刑巳」须真是三刑、「甲见庚为七杀」照规则算得出),长段须开头 80 字内就进了表、渊海以【】括出命例的段不挂、只拿三合当索引的神煞表与日时断语不挂。
+  闸 `checkFigs`(`build-base` 产出时、`check-desk-study` 查读法包时各过一遍):件名、参数、`lit` 合法;章段在;`k` 回查;`why` 无断语用字;章首 ≤ 3、一段 ≤ 1。
+- **背诵只收韵语**(`scripts/desk/mingli-recite.mjs`):观数组读法包的「歌诀」组由 `build-study` 全书逐段机筛重取——四句以上、每句 4–7 字、句长至多两种、偶数句句末字过半同属平水韵一部;非真韵语书另过断语词表 `VERDICT_RE`(吉凶贵贱、科甲功名、僧道孤贫……)。真韵语书(渊海子平、滴天髓阐微、珞琭子、玉照定真经)照录不筛断语;珞琭子是赋体,押韵按平水韵或词林正韵任一两处相合;玉照取经文层(偶数段、≤ 30 字);滴天髓「原文歌诀」整组保留。不足 8 条不出这一组,点名它的「接下句」一并去掉。`machine-extras` 的 `extrasH` 用同一把尺子;`check-desk-study` 对观数组的书逐条复核。
+- **泛举的列举**(`build-base.mjs` 的 `isEnumeration`):「、」连着五个以上干支、日时成对(「癸亥癸丑、癸丑癸亥」)、分隔「、」「，」夹杂且连着的一串不是 4 的倍数——都记泛举,不当命例、不认大运;不连着的一串大运中间有「，」的不当大运(那是逗号隔开的另几个命例)。
+- App:阅读页章首「本章图」行(`ChapterLayout`,在前置条下)、段尾「图」签,点了开 `FigCardPage`(`Reader/MingliKit/ChapterFigs.swift`);详注点线分层(书挂了带概念的组包时,注的词头等于概念名 / 别称的画朱色细实线、普通注淡点线,设置「只显概念词」收起淡点线);自测配图(`MingliQuiz.figure`);带读十课概念步嵌件(`BasePack.conceptFig`);书首页「底座」前置图(`BaseGraph`,传递归约后的直接前置画箭头);「全部概念」按前置层分组。
+
 ## 7 · 回流网站(2026-12-01)
 
 组包的概念卡、典故、命理入门十课接进网站;小史不回流(网站已有家级导读)。卡里的字一个不动,只换坐标、排版。

@@ -228,7 +228,13 @@ struct CourseLessonPage: View {
             .accessibilityHidden(true)
             Group {
                 switch step {
-                case .concept(let id): conceptStep(n: n, index: index, id: id, seen: seen)
+                case .concept(let id):
+                    VStack(alignment: .leading, spacing: 10) {
+                        conceptStep(n: n, index: index, id: id, seen: seen)
+                        // 卡挂了件的(十神盘、支环、长生轮……):件直接嵌在这一步里,不用再点进卡(观数第 3 批 §4 第 5 条);
+                        // 同一课里同一件只嵌第一次
+                        if let f = embedded[index] { stepKit(f) }
+                    }
                 case .at(let at): atStep(n: n, index: index, at: at, seen: seen)
                 }
             }
@@ -238,6 +244,35 @@ struct CourseLessonPage: View {
     }
 
     private func stepName(_ n: Int) -> String { "第\(Numerals.chinese(n + 1))步" }
+
+    /// 这一课里各概念步嵌的件(步下标 → 图);同一件只嵌第一次出现的那一步。
+    private var embedded: [Int: StudyPack.Fig] {
+        var out: [Int: StudyPack.Fig] = [:], used: Set<String> = []
+        for s in base.courseSteps(lesson, at: CourseResolve.ok) {
+            guard case .concept(let id) = s.step, let f = base.conceptFig(id) else { continue }
+            let key = f.kit + (f.s.show?.joined() ?? "")
+            if used.insert(key).inserted { out[s.index] = f }
+        }
+        return out
+    }
+
+    private func stepKit(_ f: StudyPack.Fig) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) {
+                Image(systemName: FigKit(rawValue: f.kit)?.symbol ?? "circle").font(Fonts.sys(12, weight: .semibold))
+                Text("拨一拨 · " + (FigKit(rawValue: f.kit)?.title ?? "")).font(Fonts.sys(12, weight: .semibold)).kerning(1.2)
+            }
+            .foregroundStyle(accent)
+            .accessibilityHidden(true)
+            FigKitView(fig: f, accent: accent, accent2: book.theme.accent2Color)
+            KitFoot()
+        }
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ink.line, lineWidth: 0.5))
+        .environment(\.kitOpenConcept, KitConceptLinker(can: { base.concept(named: $0) != nil }, open: { n in if let id = base.concept(named: n) { openConcept(id) } }))
+    }
 
     // MARK: 概念步
 

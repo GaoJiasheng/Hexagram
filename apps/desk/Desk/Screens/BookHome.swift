@@ -444,6 +444,15 @@ struct BookHomeScreen: View {
                       showCard: { studyRoute = .card(StudyCardRef(book: book.id, raw: $0)) })
     }
 
+    /// 调试:DESK_HOME_BASE=1 把「底座」一块挪到简介下面(截前置图用;手机上底座在很下面)。
+    private var debugBaseFirst: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["DESK_HOME_BASE"] == "1"
+        #else
+        false
+        #endif
+    }
+
     /// 有组包的书(规格 §6.3 第 4 条):「底座」一块,排在「这本书的形」之后。
     @ViewBuilder private var baseSection: some View {
         let store = BaseStore.shared
@@ -512,10 +521,11 @@ struct BookHomeScreen: View {
                                 DisclaimerBanner(lines: book.disclaimers ?? [])
                                 if !book.brief.isEmpty { Text(book.brief).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                                 if let a = book.about { Text(a).font(Fonts.sys(15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
+                                if debugBaseFirst { baseSection }
                                 readButtons
                                 if let pack { reciteEntry(pack) }
                                 if let pack, let shape { shapeCard(pack, shape, style: shapeStyle) }
-                                baseSection
+                                if !debugBaseFirst { baseSection }
                                 StudySetsEntry(book: book) { studyRoute = $0 }
                                 facts
                                 if let t = MindMapStore.tree(book) { MindMapCard(book: book, tree: t) { mapOpen = HomeMapOpen(walk: false) } }

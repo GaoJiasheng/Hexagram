@@ -438,8 +438,13 @@ struct ConceptListPage: View {
             return c.name.contains(q) || c.aliases.contains { $0.contains(q) }
         }
         let seen = ConceptSeen.parse(seenRaw)
-        let groups: [(String, [String])] = [("底座", shown.filter { base.concepts[$0]?.isBasic == true }),
-                                             ("概念", shown.filter { base.concepts[$0]?.isBasic != true })].filter { !$0.1.isEmpty }
+        // 按前置层分组(观数第 3 批 §4 第 6 条;原先底座 / 概念两组各按拼音):第一层不靠别的卡,往下每层的前置都在上面几层。
+        // 筛的时候也照层排(层号按全部卡算,不因筛掉的卡变)
+        let layerOf: [String: Int] = Dictionary(uniqueKeysWithValues: base.layers(base.allIDs).enumerated().flatMap { i, ids in ids.map { ($0, i) } })
+        let byLayer = Dictionary(grouping: shown) { layerOf[$0] ?? 0 }
+        let groups: [(String, [String])] = byLayer.keys.sorted().map { lv in
+            (lv == 0 ? "第一层 · 不靠别的卡" : "第\(Numerals.chinese(lv + 1))层", (byLayer[lv] ?? []).sorted(by: base.order))
+        }
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
                 VStack(alignment: .leading, spacing: 10) {
@@ -612,28 +617,15 @@ struct BaseShelfSection: View {
                 Image(systemName: "square.stack.3d.down.right").font(Fonts.sys(16, weight: .medium)).foregroundStyle(accent).frame(width: 22)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("底座").font(Fonts.song(17, bold: true)).foregroundStyle(Ink.text)
-                    Text("读这几本书先要懂的基础\u{FF0C}从上往下一层靠一层").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
+                    Text("读这几本书先要懂的基础\u{FF0C}箭头从前置指向后学").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft)
                 }
                 Spacer(minLength: 0)
                 Text("看过 \(shown.filter { seen.contains($0) }.count) / \(shown.count)").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
-                VStack(alignment: .leading, spacing: 6) {
-                    ForEach(Array(layers.enumerated()), id: \.offset) { i, ids in
-                        if i > 0 {
-                            Image(systemName: "arrow.down").font(Fonts.sys(10, weight: .semibold)).foregroundStyle(accent.opacity(0.45))
-                                .padding(.leading, 14).accessibilityHidden(true)
-                        }
-                        ChipFlow(spacing: 8) {
-                            ForEach(ids, id: \.self) { id in
-                                ConceptChip(name: base.concepts[id]?.name ?? id, seen: seen.contains(id), showSeen: true, accent: accent) { open(.concept(id)) }
-                            }
-                        }
-                        .accessibilityElement(children: .contain)
-                        .accessibilityLabel("第 \(i + 1) 层")
-                    }
-                }
+                // 前置图(观数第 3 批 §4 第 6 条):节点 = 底座卡,箭头 = 前置(只画直接的那条),点节点开卡
+                BaseGraph(base: base, layers: layers, seen: seen, accent: accent) { open(.concept($0)) }
             Rectangle().fill(Ink.line).frame(height: 0.5)
             }
             row("全部概念", sub: "\(base.concepts.count) 张\u{FF0C}按名字与别称筛", icon: "list.bullet.rectangle") { open(.concepts) }
@@ -683,6 +675,76 @@ struct BaseShelfSection: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(title),\(sub)")
         .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// 底座的前置图:一层一行(放不下折行),层与层之间留出画箭头的空;箭头从前置卡的底边弯到后学卡的顶边,只画直接前置(传递归约)。
+/// 节点就是 ConceptChip(轻点开卡,看过的打勾、变淡)。箭头画在节点底下,不挡点按。
+struct BaseGraph: View {
+    let base: BasePack
+    let layers: [[String]]
+    let seen: Set<String>
+    let accent: Color
+    var open: (String) -> Void
+
+    private struct Anchors: PreferenceKey {
+        static let defaultValue: [String: Anchor<CGRect>] = [:]
+        static func reduce(value: inout [String: Anchor<CGRect>], nextValue: () -> [String: Anchor<CGRect>]) { value.merge(nextValue()) { $1 } }
+    }
+
+    var body: some View {
+        let rows = base.graphLayers(layers)
+        let edges = base.prereqEdges(rows.flatMap { $0 })
+        let layerOf: [String: Int] = Dictionary(uniqueKeysWithValues: rows.enumerated().flatMap { i, ids in ids.map { ($0, i) } })
+        // 一层一行、不折行(折了行箭头就得穿过同一层的卡);放不下就横滑(右缘渐隐提示,规矩 §1 第 6 条)
+        FadeScroll {
+            VStack(alignment: .leading, spacing: 30) {
+                ForEach(Array(rows.enumerated()), id: \.offset) { i, ids in
+                    HStack(spacing: 10) {
+                        ForEach(ids, id: \.self) { id in
+                            ConceptChip(name: base.concepts[id]?.name ?? id, seen: seen.contains(id), showSeen: true, accent: accent) { open(id) }
+                                .background(Ink.card, in: Capsule())       // 实底:箭头从卡底下穿过时不透出来
+                                .anchorPreference(key: Anchors.self, value: .bounds) { [id: $0] }
+                                .accessibilityHint(needsLine(id))
+                        }
+                    }
+                    .fixedSize()
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("第 \(i + 1) 层")
+                }
+            }
+            .padding(.vertical, 2).padding(.horizontal, 4)
+            .backgroundPreferenceValue(Anchors.self) { a in
+                GeometryReader { g in
+                    Canvas { ctx, _ in
+                        for e in edges {
+                            guard let fa = a[e.from], let ta = a[e.to] else { continue }
+                            let f = g[fa], t = g[ta]
+                            let p0 = CGPoint(x: f.midX, y: f.maxY + 1), p1 = CGPoint(x: t.midX, y: t.minY - 2)
+                            guard p1.y > p0.y + 4 else { continue }
+                            let dy = (p1.y - p0.y) * 0.5
+                            var path = Path()
+                            path.move(to: p0)
+                            path.addCurve(to: p1, control1: CGPoint(x: p0.x, y: p0.y + dy), control2: CGPoint(x: p1.x, y: p1.y - dy))
+                            // 隔层的长边(从卡底下穿过去)画淡一些;后学的卡已看过的也淡
+                            let long = (layerOf[e.to] ?? 0) - (layerOf[e.from] ?? 0) > 1
+                            let lit = !seen.contains(e.to) && !long
+                            ctx.stroke(path, with: .color(accent.opacity(lit ? 0.45 : 0.2)), lineWidth: lit ? 1.2 : 1)
+                            var head = Path()
+                            head.move(to: p1); head.addLine(to: CGPoint(x: p1.x - 3.6, y: p1.y - 6)); head.addLine(to: CGPoint(x: p1.x + 3.6, y: p1.y - 6)); head.closeSubpath()
+                            ctx.fill(head, with: .color(accent.opacity(lit ? 0.6 : 0.3)))
+                        }
+                    }
+                }
+                .accessibilityHidden(true)
+            }
+        }
+    }
+
+    /// 读屏:这张卡先要懂哪几张。
+    private func needsLine(_ id: String) -> String {
+        let ns = base.needs(of: id).compactMap { base.concepts[$0]?.name }
+        return ns.isEmpty ? "看这张卡\u{FF1B}不靠别的卡" : "看这张卡\u{FF1B}先懂" + ns.joined(separator: "、")
     }
 }
 

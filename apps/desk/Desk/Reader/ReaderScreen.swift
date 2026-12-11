@@ -72,6 +72,7 @@ struct ReaderScreen: View {
     /// iPad 划线小卡下拉、目录侧栏右推时跟手挪的距离
     @State private var cardDrag: CGFloat = 0
     @AppStorage(DeskGesture.tapChrome.key) private var tapChromeOn = true
+    @AppStorage(NoteLines.conceptOnlyKey) private var conceptOnly = false
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     private var sync: SyncEngine { .shared }
 
@@ -159,6 +160,7 @@ struct ReaderScreen: View {
                         .onChange(of: size) { _, s in model.relayout(size: s, fontSize: font, columns: cols, face: face) }
                         .onChange(of: font) { _, f in model.relayout(size: size, fontSize: f, columns: cols, face: face) }   // 换字号:重排,落回同一段
                         .onChange(of: face) { _, f in model.relayout(size: size, fontSize: font, columns: cols, face: f) }   // 换字体:同上
+                        .onChange(of: conceptOnly) { _, v in model.setConceptOnly(v) }   // 只显概念词:注的线在排版里,重排
                 }
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.pageSpace)) } action: { curlFrames.text = $0 }
                 // 仿真翻页时页脚画在每页纸上(页码本来就随页变),这一份只占位、量位置
@@ -665,6 +667,9 @@ struct ReaderScreen: View {
             else if let w = env["DESK_WIDGET"].flatMap(MingliTables.Kind.init(rawValue:)),
                     let id = BaseStore.shared.pack(for: model.book.id)?.widgetCard(w) { sheet = .study(.concept(id)) }
             else if let c = env["DESK_CONCEPT"], !c.isEmpty { sheet = .study(.concept(c)) }      // 概念卡(组包的概念 id,如 shishen2)
+            // 本章图 / 段尾图(观数第 3 批):DESK_FIG=n 开当前章第 n 枚(先章首、后段尾,0 起)
+            else if let n = env["DESK_FIG"].flatMap(Int.init), let st = StudyStore.pack(model.book.id),
+                    let i = (st.headFigs(ch: model.current.ch).map(\.0) + st.segFigs(ch: model.current.ch).sorted { $0.key < $1.key }.map(\.value))[safe: n] { sheet = .study(.fig(i)) }
             // 组包的机算小表:DESK_TABLE=<表键 liujing|yaofang|yinyu|zhanci>(配 DESK_TABLE_PART=块下标、DESK_TABLE_Q=字)
             else if let t = env["DESK_TABLE"], !t.isEmpty { sheet = .study(.table(t, part: env["DESK_TABLE_PART"].flatMap(Int.init) ?? 0)) }
             // 命例盘:DESK_PILLAR=n 开当前章第 n 处命例(0 起,只数 kind case 的)的盘(配 DESK_BOOK、DESK_CH;
@@ -853,7 +858,7 @@ struct ReaderScreen: View {
     }
 
     private var settingsButton: some View {
-        ReadingSettingsButton(onChange: { model.touch() }) {
+        ReadingSettingsButton(conceptLines: model.hasConceptLines, onChange: { model.touch() }) {
             Image(systemName: "textformat.size").font(Fonts.sys(15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                 .foregroundStyle(Ink.text)
                 .background(.ultraThinMaterial, in: Circle())

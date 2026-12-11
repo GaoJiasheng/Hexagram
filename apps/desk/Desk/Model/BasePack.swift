@@ -259,6 +259,44 @@ struct BasePack: Decodable {
         return (0..<n).map { lv in depth.filter { $0.value == lv }.map(\.key).sorted(by: order) }.filter { !$0.isEmpty }
     }
 
+    /// 底座前置图的边(书首页「底座」画成图,观数第 3 批 §4 第 6 条):ids 之内「前置 → 卡」,去掉能经别的路走到的那条(传递归约),
+    /// 免得「干支 → 十神」与「干支 → 日主 → 十神」两条都画、图成一团。
+    func prereqEdges(_ ids: [String]) -> [(from: String, to: String)] {
+        let set = Set(ids)
+        let direct: [String: [String]] = Dictionary(uniqueKeysWithValues: ids.map { id in (id, (concepts[id]?.needs ?? []).filter { set.contains($0) && $0 != id }) })
+        func reach(_ from: String, _ to: String, skip: String) -> Bool {
+            // to 的前置里,除 skip 这条直连以外,能不能经别的前置往上走到 from
+            var stack = (direct[to] ?? []).filter { $0 != skip }, seen: Set<String> = []
+            while let x = stack.popLast() {
+                if x == from { return true }
+                if seen.insert(x).inserted { stack += direct[x] ?? [] }
+            }
+            return false
+        }
+        var out: [(String, String)] = []
+        for id in ids { for n in direct[id] ?? [] where !reach(n, id, skip: n) { out.append((n, id)) } }
+        return out.map { (from: $0.0, to: $0.1) }
+    }
+
+    /// 前置图的各层,层内按上一层父卡的平均位置排(交叉少些);第一层照拼音。
+    func graphLayers(_ layers: [[String]]) -> [[String]] {
+        var out: [[String]] = []
+        var pos: [String: Double] = [:]
+        for (i, ids) in layers.enumerated() {
+            let row: [String]
+            if i == 0 { row = ids } else {
+                let bary: (String) -> Double = { id in
+                    let ps = (self.concepts[id]?.needs ?? []).compactMap { pos[$0] }
+                    return ps.isEmpty ? .infinity : ps.reduce(0, +) / Double(ps.count)
+                }
+                row = ids.enumerated().sorted { (bary($0.element), $0.offset) < (bary($1.element), $1.offset) }.map(\.element)
+            }
+            for (j, id) in row.enumerated() { pos[id] = Double(j) / Double(max(row.count - 1, 1)) }
+            out.append(row)
+        }
+        return out
+    }
+
     /// 底座卡分层(书首页「底座」)。
     var basicLayers: [[String]] { layers(concepts.filter { $0.value.isBasic }.map(\.key)) }
 

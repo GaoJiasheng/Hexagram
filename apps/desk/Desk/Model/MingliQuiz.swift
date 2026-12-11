@@ -440,3 +440,38 @@ enum MingliQuiz {
         return z == "寅" ? head + "。" : head + "\(FW.comma)逐月顺推\(FW.comma)到\(z)月是\(mg)\(z)。"
     }
 }
+
+// MARK: 自测配图(观数第 3 批 §4 第 5 条)
+
+extension MingliQuiz {
+    /// 这一题配的图(MingliKit 的件,与阅读页「本章图」同一个视图 FigKitView):
+    ///  · 合冲刑害 / 三合:出支环,答前只亮题里的几支、不画线;答完画出那条关系(只画这几支之间的)。
+    ///  · 十神:答完出十神盘(日主居中,题里那个干点亮)——答前出盘等于把答案摆出来。
+    ///  · 十二长生:答完出长生轮,停在题里的干、点亮题里的支。
+    /// 别的题型不配图(nil)。纯函数,DeskTests/MingliQuizFigureTests 核。
+    static func figure(_ key: String, answered: Bool) -> StudyPack.Fig? {
+        let p = key.split(separator: "|").map(String.init)
+        guard let kind = p.first.flatMap(Kind.init(rawValue:)) else { return nil }
+        func zhi(_ s: StudyPack.FigState, _ lit: [String]) -> StudyPack.Fig { StudyPack.Fig(ch: 0, kit: "zhi", s: s, lit: lit) }
+        switch kind {
+        case .hechong where p.count == 3 && p[1] == "liuhe":
+            let z = p[2]
+            guard let partner = G.liuhe.first(where: { $0.pair.contains(z) })?.pair.first(where: { $0 != z }) else { return nil }
+            return answered ? zhi(StudyPack.FigState(show: ["liuhe"], among: [z, partner]), [z, partner]) : zhi(StudyPack.FigState(show: []), [z])
+        case .hechong where p.count == 3:
+            let (a, b) = (p[1], p[2])
+            guard G.isZhi(a), G.isZhi(b) else { return nil }
+            return zhi(StudyPack.FigState(show: answered ? ["chong", "liuhe", "xing", "hai"] : [], among: [a, b]), [a, b])
+        case .sanhe:
+            guard p.count >= 2, let g = G.sanhe.first(where: { $0.ju == p[1] }) else { return nil }
+            if answered { return zhi(StudyPack.FigState(show: ["sanhe"], among: g.zhi), g.zhi) }
+            return p.count == 3 ? zhi(StudyPack.FigState(show: []), [p[2]]) : nil
+        case .shishen where p.count == 3 && answered:
+            return StudyPack.Fig(ch: 0, kit: "shishen", s: StudyPack.FigState(pick: p[2], day: p[1]))
+        case .changsheng where p.count == 3 && answered:
+            let pick = G.isZhi(p[2]) ? p[2] : nil
+            return StudyPack.Fig(ch: 0, kit: "changsheng", s: StudyPack.FigState(pick: pick, gan: p[1], rule: 0))
+        default: return nil
+        }
+    }
+}

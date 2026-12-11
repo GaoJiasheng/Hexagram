@@ -16,6 +16,7 @@
 //                          这串干支不再另算四柱。
 //   一书多组:有概念组的书归概念组(典故组里用处落在这些书上的典故,构建时并进概念组的组包;典故组的 books 去掉这些书)——见 resolveBases。
 //   没有真源的组(命理在概念表审完前就没有):照样出 pillars(--pillars-only 的效果),needs 与 base.json 不出。
+//     <书id>.figs.json    { book, items: [{ ch, seg?, kit, s?, lit?, why, k }] } 仅命理组:章首「本章图」与段尾「图」(mingli-figs.mjs,第 3 批)。
 //   这一单只出文件,不并进读法包(build-study.mjs 不动)。
 //   机算小表(base-tables.mjs,§6.7「小表按组加」):中医「六经与藏象」「药方索引」、内丹「隐语表」、周易「占辞」——过完真源的闸之后
 //   算出来写进 <组>.base.json 的 tables(真源里没有这个键,也不许有;网站回流只读真源,不带它),再过 checkTables(落点回查)。
@@ -29,6 +30,7 @@ import { DESK_BOOKS } from './books.mjs'
 import { BATCHES } from './concepts-lib.mjs'
 import { deriveTables, checkTables } from './base-tables.mjs'
 import { deriveWalk, checkWalk, deriveTiaohou, checkTiaohou } from './mingli-extras.mjs'
+import { deriveFigs, checkFigs } from './mingli-figs.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'scripts/.cache/desk-base')
@@ -42,6 +44,44 @@ function runPrefix(gzs) {
   let best = []
   for (const step of [1, -1]) { let n = 1; while (n < gzs.length && consecutive(gzs.slice(0, n + 1), step)) n++; if (n > best.length) best = gzs.slice(0, n) }
   return best
+}
+
+/**
+ * 泛举的列举(2026-12-11,第 3 批):四个干支只是一串「、」连着的列举里的几个,不是一造的四柱——
+ *   ① 「、」连着的这一串(往前往后都数)≥ 5 个干支:「化者有十日：甲申、乙酉、庚寅、辛卯、壬午……」「九丑乃壬子、壬午、戊子……是也」;
+ *   ② 成对的列举(日时对):「拱禄有五日五时：癸亥癸丑、癸丑癸亥」「庚辰辛巳、庚午辛巳……是阳死阴生」——两两紧挨、对与对之间隔开;
+ *   ③ 分隔夹杂(「、」与「，」)且「、」「，」连着的一串干支不是 4 的倍数:「如庚戌、辛酉，戊午、己未，丙午、丁未，甲辰、乙卯，壬子、癸丑，皆凶象也」。
+ *      恰好 4 个、8 个的照旧是命例(「如周丞相命，戊戌、甲子，丁未、庚戌」「如丙申、己亥，辛未、己亥，辛巳、丙申，壬午、壬寅……前命……后命」)。
+ * 真命例四柱之间的分隔一律相同(空格、顿号或不隔),命例与命例之间用「，」「。」隔开,不受影响。
+ */
+export function isEnumeration(t, start, end, raw) {
+  const seps = raw.replace(new RegExp(GZ, 'g'), '|').split('|').slice(1, -1)
+  const isGZ = (s) => new RegExp(`^${GZ}$`).test(s)
+  // 往前、往后数:用这几种分隔(空串 = 紧挨着)连着的干支一共几个
+  const chain = (allowed) => {
+    let n = 4
+    for (let i = start, moved = true; moved; ) {
+      moved = false
+      for (const s of allowed) {
+        const a = i - s.length - 2
+        if (a >= 0 && t.slice(i - s.length, i) === s && isGZ(t.slice(a, a + 2))) { n++; i = a; moved = true; break }
+      }
+    }
+    for (let i = end, moved = true; moved; ) {
+      moved = false
+      for (const s of allowed) {
+        const a = i + s.length
+        if (t.slice(i, a) === s && isGZ(t.slice(a, a + 2))) { n++; i = a + 2; moved = true; break }
+      }
+    }
+    return n
+  }
+  if (new Set(seps).size > 1) {
+    if (seps[0] === '' && seps[2] === '' && seps[1] !== '') return true
+    return chain(['、', '，', '']) % 4 !== 0
+  }
+  if (seps[0] !== '、') return false
+  return chain(['、']) >= 5
 }
 
 /** 一本书的四柱落点。 */
@@ -58,7 +98,7 @@ export function derivePillars(pack) {
         if (m.index < skipUntil) continue
         const end = m.index + m.raw.length
         const gzs = m.pillars
-        const generic = consecutive(gzs, 1) || consecutive(gzs, -1)
+        const generic = consecutive(gzs, 1) || consecutive(gzs, -1) || isEnumeration(t, m.index, end, m.raw)
         const item = { ch: c.no, seg: si, at: m.index, raw: m.raw, pillars: gzs, kind: 'generic' }
         if (!generic) {
           // 先看后面有没有紧跟一串干支:有就是命例带大运(一串连着的 ≥ 3 位,或不连但 ≥ 5 位;恰 4 位不连的当作另一组四柱)
@@ -69,7 +109,9 @@ export function derivePillars(pack) {
           if (dm) {
             const all = [...dm[1].matchAll(GZ_G)].map((x) => x[0]).filter(isValidGanZhi)
             const run = runPrefix(all)
-            dayun = run.length >= 3 ? run : all.length >= 5 ? all : null
+            // 不连着的一串(≥ 5)只在中间没有「，」时才当大运:「癸酉、戊午、戊寅、癸丑，丙寅、庚寅、丙午、乙未，丁卯……三命皆无目」
+            // 是逗号隔开的另几个命例,不是这一造的大运(2026-12-11,第 3 批)
+            dayun = run.length >= 3 ? run : all.length >= 5 && !/[，,]/.test(dm[1]) ? all : null
             if (dayun) item.dayunLen = dm[0].length
           }
           const near = t.slice(Math.max(0, m.index - 12), m.index) + t.slice(end, end + 12)
@@ -245,6 +287,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         fs.writeFileSync(path.join(OUT, `${id}.pillars.json`), JSON.stringify({ book: id, items }) + '\n')
         const cs = items.filter((x) => x.kind === 'case')
         console.log(`  ${id}.pillars.json:命例 ${cs.length} · 泛举 ${items.length - cs.length} · 带大运 ${cs.filter((x) => x.dayun).length}`)
+        // 本章图 / 段尾图(第 3 批):章题与「本身是一张表 / 一首口诀」的段 → 底座件 + 初始状态
+        const figs = deriveFigs(bp)
+        const ferr = checkFigs(figs, bp)
+        for (const e of ferr) console.error(`✗ ${id} · ${e}`)
+        if (ferr.length) { bad += ferr.length; continue }
+        fs.writeFileSync(path.join(OUT, `${id}.figs.json`), JSON.stringify({ book: id, items: figs }) + '\n')
+        const fh = figs.filter((f) => f.seg == null)
+        console.log(`  ${id}.figs.json:章首图 ${fh.length} 枚 / ${new Set(fh.map((f) => f.ch)).size} 章 · 段尾图 ${figs.length - fh.length} 枚`)
         // 命例走读(站内 src/data/mingli/cases/<书>.json 有才出;滴天髓 17 例)
         const cp = path.join(ROOT, `src/data/mingli/cases/${id}.json`)
         if (fs.existsSync(cp)) {

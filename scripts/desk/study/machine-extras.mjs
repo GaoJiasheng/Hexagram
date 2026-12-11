@@ -11,6 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { analyzeParagraphs, isVerseText } from '../../../src/features/reader/prosody.js'
+import { deriveGejue } from '../mingli-recite.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'))
@@ -334,11 +335,10 @@ function extrasH(id, book, notes, spread) {
     x.paths.push({ key: 'jing-only', title: '只读原文', note: '先把歌诀通读一遍', layer: 'jing' })
     x.recite.push({ title: '原文歌诀', note: `${jing.length} 条`, items: jing })
   } else {
-    const cand = []
-    for (const c of book.chapters) c.segs.forEach((s, i) => { if (isGejue(s.o)) cand.push({ ch: c.no, seg: i }) })
-    const pick = spread(cand, 60)
-    if (pick.length >= 8) x.recite.push({ title: '歌诀', note: `句式整齐的韵语，全书 ${cand.length} 条里摊开取`, items: pick })
-    else notes.push(`歌诀形状的段只有 ${cand.length} 条,不出背诵组`)
+    // 观数组背诵只收韵语(2026-12-11 第 3 批):同 build-study 的那把尺子(mingli-recite.mjs:押韵判定 + 断语词表)
+    const { group, n } = deriveGejue(id, book)
+    if (group) x.recite.push(group)
+    else notes.push(`押韵的韵语只有 ${n} 条,不出背诵组`)
   }
   if (id === 'yuzhao') {
     const ly = yuzhaoLayers(book)

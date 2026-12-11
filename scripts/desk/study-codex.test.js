@@ -520,10 +520,10 @@ describe('第二轮:机算并进包', () => {
     expect(checkStudy(pack, book).errors).toEqual([])
   })
   it('H:shape → data(跳过)→ book(不起 Codex)→ apply 走通,只起一次 Codex', async () => {
-    // 一段论说 + 八条歌诀(句式整齐的短韵语,机器认出来作背诵组;要八条以上才成组)
+    // 一段论说 + 八条歌诀(押韵的韵语,机器认出来作背诵组;要八条以上才成组;观数组背诵只收韵语,mingli-recite.mjs)
     const ZQ = { chapters: [{ no: 2, title: '论十干十二支', segs: [
       { o: '天地之间，一气而已。惟有动静，遂分阴阳。有老少，遂分四象。' },
-      ...Array.from({ length: 8 }, (_, i) => ({ o: `立春念三丙火用，余日甲木旺提${'纲网罔冈刚钢岗港'[i]}。` })),
+      ...Array.from({ length: 8 }, (_, i) => ({ o: `清明乙木十日管，后来八日癸水洋；谷雨前三戊土盛，其中土旺要消${'详张芳黄忙藏长香'[i]}。` })),
     ] }] }
     const work = fs.mkdtempSync(path.join(os.tmpdir(), 'study-codex-h-'))
     const calls2 = []

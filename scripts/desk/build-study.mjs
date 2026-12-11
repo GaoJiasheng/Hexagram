@@ -6,7 +6,7 @@
 //   drafts/ 子目录是各书代理的草稿,不扫;转正式用 scripts/desk/study/normalize-draft.mjs <id>。
 //   组包接线(docs/desk-reading-spec.md §1 / §6.4b):书若属某个组包(scripts/authored/desk-base/<组>.json 的 books),把
 //     scripts/.cache/desk-base/<书>.needs.json / .pillars.json(build-base 的机算产物)并进读法包的 needs / pillars,另写 base: "<组>"。
-//     这三个键(观数另有 walk:<书>.walk.json,命例走读)不由人写——真源里出现算错。属于组包但没有人写真源的书(命理九本),出一份只含机算键的读法包 {book, v:1, base, needs, pillars}
+//     这三个键(观数另有 walk:<书>.walk.json,命例走读;figs:<书>.figs.json,本章图与段尾图)不由人写——真源里出现算错。属于组包但没有人写真源的书(命理九本),出一份只含机算键的读法包 {book, v:1, base, needs, pillars}
 //     (空的键省掉,三样全空就不出包);不带参数时这些书一并出,带书 id 时只出点名的。
 //     先决条件:要出的书所在的组,若 scripts/.cache/desk-base/<组>.base.json 不在、比真源旧、或书的 needs.json 缺,
 //     这里自动先调 `build-base.mjs <组>`(过不了闸就整体报错退出);发版脚本里也显式先跑一遍 build-base,两处并不冲突。
@@ -19,6 +19,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadSources, resolveBases, isConceptGroup } from './build-base.mjs'
 import { checkStudy, collectBackrefs, loadBookPack, makeBookGetter, TOP_KEYS, STUDY_CACHE, BASE_CACHE, BASE_AUTHORED, MACHINE_KEYS } from './check-desk-study.mjs'
+import { applyMingliRecite } from './mingli-recite.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'))
@@ -212,6 +213,15 @@ function assemble(id) {
   if (id === 'yijing' && src.backrefs !== undefined) err(`${id}.json:backrefs 是机算的(build-study 从别的书的 xrefs 汇来),真源里不许写`)
   expandLayerCards(out)
   out = ordered(attachBase(out))
+  // 观数组的背诵只收韵语(第 3 批,mingli-recite.mjs):「歌诀」组全书逐段机筛重取,别的组逐条筛;点名了被去掉的组的「接下句」一并去掉
+  if (out.base === 'mingli' && (out.recite || out.quiz)) {
+    const bp = loadBookPack(id)
+    if (bp) {
+      const r = applyMingliRecite(id, out, bp)
+      for (const n of r.notes) console.log(`  · ${id} 背诵:${n}`)
+      out = ordered({ ...out, recite: r.recite.length ? r.recite : undefined, quiz: r.quiz.length ? r.quiz : undefined })
+    }
+  }
   return { out, errs }
 }
 
@@ -256,8 +266,10 @@ function attachBase(out) {
   const pillars = rd(`${out.book}.pillars.json`)?.items || []
   // 命例走读(观数:站内 cases/<书>.json 有才有,build-base 换成书桌落点并过了闸)
   const walk = pillars.length ? rd(`${out.book}.walk.json`)?.items || [] : []
+  // 本章图 / 段尾图(观数第 3 批,mingli-figs.mjs)
+  const figs = rd(`${out.book}.figs.json`)?.items || []
   // 没有前置条、没有四柱的书也要挂上组包(只有典故的组:古文、诗词曲、儒、法、纵横——不挂的话 App 里这本书的典故永远出不来)
-  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}) }
+  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(figs.length ? { figs } : {}) }
 }
 // 属于组包、没有人写真源的书:只含机算键的读法包;全空返回 null
 function assembleBaseOnly(id) {

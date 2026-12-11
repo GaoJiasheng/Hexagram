@@ -28,8 +28,11 @@ enum StudyRoute: Hashable, Identifiable {
     case pillar(Int, book: String? = nil)
     /// 组包的机算小表(规格 §6.7,见 BaseTableViews.swift):table 一张表(块下标、筛选字)· tableCell 一格的各处(表、块、行键、列键)。
     case table(String, part: Int = 0, q: String? = nil), tableCell(String, part: Int, row: String, col: String)
+    /// 本章图 / 段尾图(观数第 3 批,见 MingliKit/FigViews.swift):读法包 figs 的第几枚。
+    case fig(Int)
     var id: String {
         switch self {
+        case .fig(let i): return "fg:\(i)"
         case .table(let k, let p, let q): return "t:\(k):\(p):" + (q ?? "")
         case .tableCell(let k, let p, let r, let c): return "tc:\(k):\(p):\(r):\(c)"
         case .pillar(let i, let b): return "m:\(i)" + (b.map { ":" + $0 } ?? "")
@@ -67,11 +70,12 @@ enum StudyRoute: Hashable, Identifiable {
         case .concept(let id): self = .concept(id)
         case .pillar(let i): self = .pillar(i)
         case .prosody(let c, let s): self = .prosody(c, s)
+        case .fig(let i): self = .fig(i)
         }
     }
     /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
     var isCard: Bool {
-        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .conceptAt, .pillar, .allusion, .prosody: return true; default: return false }
+        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .conceptAt, .pillar, .allusion, .prosody, .fig: return true; default: return false }
     }
 }
 
@@ -281,7 +285,7 @@ struct StudyBrowser: View {
                 r
             } else if let study {
                 switch top {
-                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell: EmptyView()
+                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell, .fig: EmptyView()
                 case .card(let c):
                     StudyCardPage(ref: c, study: study, accent: accent, measured: $measured, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
                                   openSet: { push(.set($0)) })
@@ -324,7 +328,7 @@ struct StudyBrowser: View {
         .modifier(SheetEdgeFade())       // 上滚时字不从表单上下沿、圆角处漏出去(见 EdgeFadeMask)
         .background(Ink.paper)
         .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent,
-                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept, .conceptAt, .allusion: return 700; case .pillar: return 760; default: return 620 } }()))
+                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept, .conceptAt, .allusion: return 700; case .pillar, .fig: return 760; default: return 620 } }()))
         .presentationDragIndicator(.visible)
         .modifier(PillarSizing(on: { if case .pillar = stack.first { return true }; return false }()))
     }
@@ -378,6 +382,11 @@ struct StudyBrowser: View {
             return AnyView(CourseLessonPage(book: book, pack: pack, base: base, lesson: i, accent: accent,
                                             openConcept: { push(.concept($0)) }, jump: jumpTo,
                                             next: { n in withAnimation(.easeOut(duration: 0.2)) { replaceTop(.lesson(n)) } }))
+        case .fig(let i):
+            // 本章图 / 段尾图:件不要求组包(没有组包只是「看概念卡 ›」不出)
+            guard let st = StudyStore.pack(book.id), let f = st.figs[safe: i], let pack else { return AnyView(EmptyView()) }
+            return AnyView(FigCardPage(book: book, pack: pack, fig: f, accent: accent, measured: $measured,
+                                       openConcept: { push(.concept($0)) }, jump: jumpTo))
         case .pillar(let i, let b):
             // 命例盘不要求组包(没有组包只是「看这张卡」不出);读法包在别的书里的,那本书的内容包须在本机
             // 十神表:本书组包里带十神小表的那张卡(没有就不给「在十神表里看」)
@@ -400,13 +409,14 @@ struct StudyBrowser: View {
         case .course: return CourseText.title(BaseStore.shared.pack(for: book.id)?.course.count ?? 10)
         case .lesson(let i): return BaseStore.shared.pack(for: book.id)?.course[safe: i]?.title ?? "这一课"
         case .pillar: return "命例盘"
+        case .fig: return "图"
         case .table(let k, _, _): return BaseStore.shared.pack(for: book.id)?.table(k)?.title ?? "表"
         case .tableCell(let k, let p, let r, _): return BaseStore.shared.pack(for: book.id)?.table(k)?.parts[safe: p]?.rows.first { $0.key == r }?.title ?? "各处"
         default: break
         }
         guard let study else { return "返回" }
         switch stack[stack.count - 2] {
-        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell: return "返回"
+        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell, .fig: return "返回"
         case .card(let c): return study.card(c.key)?.name ?? "说明"
         case .set(let k): return study.set(k)?.name ?? "汇读"
         case .index(let k): return study.index(k)?.title ?? "目录"

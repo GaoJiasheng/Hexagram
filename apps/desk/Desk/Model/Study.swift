@@ -474,6 +474,55 @@ struct StudyPack: Decodable {
             var record: Bool?
         }
     }
+    /// 本章图 / 段尾图(机算,观数第 3 批;规格 §6.10):seg 为 nil 的排在章首「本章图」条上,有 seg 的在那一段段尾一枚「图」。
+    /// kit 是底座件名(MingliKit 的十件之一),s 是件的初始状态,lit 是高亮的几项;why 一句说是什么,k 是依据(章题或原文子串)。
+    var figs: [Fig] = []
+    struct Fig: Decodable, Hashable {
+        var ch: Int
+        var seg: Int?
+        var kit: String
+        var s: FigState
+        var lit: [String]
+        var why: String
+        var k: String
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            ch = try c.decode(Int.self, forKey: .ch)
+            seg = try? c.decode(Int.self, forKey: .seg)
+            kit = try c.decode(String.self, forKey: .kit)
+            s = (try? c.decode(FigState.self, forKey: .s)) ?? FigState()
+            lit = (try? c.decode([String].self, forKey: .lit)) ?? []
+            why = (try? c.decode(String.self, forKey: .why)) ?? ""
+            k = (try? c.decode(String.self, forKey: .k)) ?? ""
+        }
+        init(ch: Int, seg: Int? = nil, kit: String, s: FigState = FigState(), lit: [String] = [], why: String = "", k: String = "") {
+            self.ch = ch; self.seg = seg; self.kit = kit; self.s = s; self.lit = lit; self.why = why; self.k = k
+        }
+        private enum K: String, CodingKey { case ch, seg, kit, s, lit, why, k }
+    }
+    /// 件的初始状态(各件只认自己那几个键,别的忽略)。
+    struct FigState: Decodable, Hashable {
+        var pick: String? = nil
+        var day: String? = nil
+        var show: [String]? = nil
+        var among: [String]? = nil
+        var gan: String? = nil
+        var rule: Int? = nil
+        var compare: Bool? = nil
+        var month: String? = nil
+        var filter: String? = nil
+        var year: String? = nil
+        var siling: Bool? = nil
+        var hour: Bool? = nil
+    }
+    /// 章首「本章图」:(figs 下标, 图)。
+    func headFigs(ch: Int) -> [(Int, Fig)] { figs.enumerated().filter { $0.element.ch == ch && $0.element.seg == nil }.map { ($0.offset, $0.element) } }
+    /// 这一章挂了段尾图的段:段下标 → figs 下标(一段至多一枚)。
+    func segFigs(ch: Int) -> [Int: Int] {
+        var out: [Int: Int] = [:]
+        for (i, f) in figs.enumerated() where f.ch == ch { if let s = f.seg, out[s] == nil { out[s] = i } }
+        return out
+    }
     /// 这一处四柱(全书下标)有没有走读。
     func walk(forPillar i: Int) -> Walk? {
         guard let p = pillars[safe: i] else { return nil }
@@ -516,6 +565,7 @@ struct StudyPack: Decodable {
         needs = (try? c.decode([String: [Lenient<String>]].self, forKey: .needs))?.mapValues { $0.compactMap(\.value) } ?? [:]
         pillars = (try? c.decode([Lenient<PillarSpot>].self, forKey: .pillars))?.compactMap(\.value) ?? []
         walk = (try? c.decode([Lenient<Walk>].self, forKey: .walk))?.compactMap(\.value) ?? []
+        figs = (try? c.decode([Lenient<Fig>].self, forKey: .figs))?.compactMap(\.value).filter { FigKit(rawValue: $0.kit) != nil } ?? []
         prosody = (try? c.decode(StudyProsody.self, forKey: .prosody)).flatMap { $0.chapters.isEmpty ? nil : $0 }
         sections = Self.pairSections(marks)
         // 跨书落点里写的就是本书的,当本书的落点(covers / 反向记号都按本书算)
@@ -531,7 +581,7 @@ struct StudyPack: Decodable {
         // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
         if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, prosody }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, figs, prosody }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -821,11 +871,14 @@ enum StudyEntry {
     case concept(String)
     /// 「@prosody:章:段」韵文段下的格律行(规格 §8.8 W1):点了出这一段逐字的平仄与韵部(入声字另注)。
     case prosody(ch: Int, seg: Int)
+    /// 「@fig:<i>」本章图 / 段尾图(观数第 3 批):读法包 figs 的第 i 枚,点了出那一件、预置好初始状态。
+    case fig(Int)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
         if p.count == 2, p[0] == "concept", !p[1].isEmpty { self = .concept(p[1]) }
         else if p.count == 2, p[0] == "pillar", let i = Int(p[1]) { self = .pillar(i) }
+        else if p.count == 2, p[0] == "fig", let i = Int(p[1]) { self = .fig(i) }
         else if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
         else if p.count == 2, p[0] == "dissect", let c = Int(p[1]) { self = .dissect(ch: c) }
         else if p.count == 2, p[0] == "flaw", let i = Int(p[1]) { self = .flaw(i) }
@@ -847,6 +900,7 @@ enum StudyEntry {
         case .concept(let id): return "@concept:" + id
         case .pillar(let i): return "@pillar:\(i)"
         case .prosody(let c, let s): return "@prosody:\(c):\(s)"
+        case .fig(let i): return "@fig:\(i)"
         }
     }
     /// 旁白自定义动作的名字。
@@ -861,6 +915,7 @@ enum StudyEntry {
         case .concept: return "概念"
         case .pillar: return "命例盘"
         case .prosody: return "逐字格律"
+        case .fig: return "看图"
         }
     }
 }

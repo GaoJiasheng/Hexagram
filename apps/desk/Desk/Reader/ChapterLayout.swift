@@ -57,8 +57,26 @@ extension UIColor {
 }
 
 /// 给展开的译文画一块带左侧色条的圆角底色(TextKit 自带的背景色只能画直角、贴字)。
-final class DeskLayoutManager: NSLayoutManager {
+final class DeskLayoutManager: NSLayoutManager, NSLayoutManagerDelegate {
     var tint: UIColor = .systemTeal
+
+    override init() {
+        super.init()
+        delegate = self
+    }
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        delegate = self
+    }
+
+    /// 四柱签整枚不断行(观数第 3 批收第 2 批的粗糙):签里任何一个字前面都不许折行——一行排不下就整枚挪到下一行,
+    /// 不再把「丙寅」断成「丙」「寅」两截。签比一整行还长时 TextKit 自会按字折(实际不会:签至多十来个字)。
+    func layoutManager(_ layoutManager: NSLayoutManager, shouldBreakLineByWordBeforeCharacterAt charIndex: Int) -> Bool {
+        guard let ts = textStorage, charIndex > 0, charIndex < ts.length else { return true }
+        guard let v = ts.attribute(.deskPillar, at: charIndex, effectiveRange: nil) as? Int,
+              ts.attribute(.deskPillar, at: charIndex - 1, effectiveRange: nil) as? Int == v else { return true }
+        return false
+    }
     /// 划线 id → (颜色, 有无批注)。画底色时按 storage 上的 .deskHL 查这里。
     var hlStyle: [String: (color: Int, note: Bool)] = [:]
     /// 正在闪的范围与当前透明度(跳转后让落点闪两下)。
@@ -439,6 +457,18 @@ struct ReaderStyle: Equatable {
     var visible: Set<Int>? = nil
     /// 格律(规格 §8.8 W1):读法包有 prosody 的章,韵文段下各排一段平仄与韵脚。工具条「格律」开关,默认关。
     var prosody = false
+    /// 只显概念词(观数第 3 批 §4 第 3 条,设置里的开关):有组包的书,普通详注的淡点线收起、只留概念词的朱色细线(点字照样出注)。
+    var conceptOnly = false
+}
+
+/// 注释词下的线(观数第 3 批 §4 第 3 条「点线分层」):这本书挂了带概念的组包时,注的词头是组包概念名 / 别称的画朱色细实线
+/// (点了出注、注顶上一条「概念 ›」),普通详注退成淡点线;没有组包的书照旧一种主题色点线。
+enum NoteLines {
+    static let conceptOnlyKey = "desk.notes.conceptOnly"
+    /// 概念词那道线的颜色:朱色(深浅两色各一),不随书的主题色变——一眼认得出「这个词有卡」。
+    static let concept = UIColor.pair("#C8472F", "#E0654A")
+    /// 普通详注的淡点线:主题色压淡。
+    static func plain(_ accent: UIColor) -> UIColor { accent.withAlphaComponent(0.36) }
 }
 
 /// 一章的排版与分页:整章排成一条文字流,按栏的大小切进一个个文字容器(TextKit 1 的多容器分页)。
@@ -1396,6 +1426,9 @@ final class ChapterLayout {
         }
         let marks = study?.marks(ch: ch.no) ?? [:]
         let spreads = study?.spreads(ch: ch.no) ?? [:]
+        // 点线分层用的组包(带概念的才算;只有典故的组照旧一种点线)与这一章的段尾图
+        let conceptBase: BasePack? = study?.base.flatMap { BaseStore.shared.pack($0) }.flatMap { $0.concepts.isEmpty ? nil : $0 }
+        let segFigMap = study?.segFigs(ch: ch.no) ?? [:]
         // 章首段只标了卡、没标段名与层:这一章整篇是哪种文字(周易十翼各篇「传 · 系辞传」、庄子的内外杂篇),章题上方标出,可点出卡
         let headCardKey: String? = marks[0].flatMap { m in m.label == nil && m.layer == nil ? m.card : nil }
         let headCard = headCardKey.flatMap { study?.card($0) }
@@ -1515,7 +1548,34 @@ final class ChapterLayout {
                 return p
             }
         }()
-        let below = skel != nil || dis != nil || needsLine != nil      // 章题下面还接着骨架 / 拆这一卷那两行 / 前置条
+        // 章首「本章图」条(观数第 3 批 §4 第 1 条):前置条下面一行「本章图」+ 一枚枚小签(件的小图标 + 件名),点了出那一件、预置好状态。
+        // 读法包有 figs 才出;没有的书一个字节不变
+        let headFigs = (study?.headFigs(ch: ch.no) ?? []).compactMap { i, f in FigKit(rawValue: f.kit).map { (i, $0) } }
+        let figsLine: ((CGFloat) -> NSAttributedString)? = headFigs.isEmpty ? nil : { spacing in
+            let ps = NSMutableParagraphStyle()
+            ps.paragraphSpacing = spacing
+            ps.lineSpacing = style.fontSize * 0.5
+            let size = max(14, style.fontSize * 0.62)
+            let font = UIFont.systemFont(ofSize: size, weight: .medium)
+            let p = NSMutableAttributedString(string: "本章图".map(String.init).joined(separator: "\u{2060}") + "\u{2003}", attributes: [
+                .font: UIFont.systemFont(ofSize: max(13, style.fontSize * 0.56), weight: .semibold), .foregroundColor: style.soft, .kern: 1])
+            for (n, (i, kit)) in headFigs.enumerated() {
+                if n > 0 { p.append(NSAttributedString(string: "\u{2004}", attributes: [.font: font])) }
+                // 签:四分之一字的空 + 小图标 + 件名 + 四分之一字的空,之间都用 U+2060 粘住(一枚签不拆两行,见 wrapJoined)
+                let chip = NSMutableAttributedString(string: "\u{2005}\u{2060}", attributes: [.font: font])
+                chip.append(glyph(kit.symbol, size * 0.9))
+                chip.append(NSAttributedString(string: "\u{2060}" + (["\u{2006}"] + kit.title.map(String.init) + ["\u{2005}"]).joined(separator: "\u{2060}"), attributes: [.font: font]))
+                chip.addAttributes([.foregroundColor: style.accent, .deskChip: "fig|\(i)", .deskCard: StudyEntry.fig(i).raw], range: NSRange(location: 0, length: chip.length))
+                p.append(chip)
+            }
+            Self.wrapJoined(p, width: style.pageWidth)
+            p.append(NSAttributedString(string: "\n", attributes: [.font: font]))
+            p.addAttributes([.paragraphStyle: ps, .deskSeg: -1, .deskNeeds: "本章图\u{FF1A}" + headFigs.map(\.1.title).joined(separator: "、")],
+                            range: NSRange(location: 0, length: p.length))
+            return p
+        }
+        let strip = needsLine != nil || figsLine != nil
+        let below = skel != nil || dis != nil || strip      // 章题下面还接着骨架 / 拆这一卷那两行 / 前置条 / 本章图
         if !ch.title.isEmpty {
             // 卦名下面一行:读音 + 一句提要;传的第一章:篇首一段说明
             let guaSub: String? = ch.gua.flatMap { g in
@@ -1565,14 +1625,15 @@ final class ChapterLayout {
                 }
                 out.append(sub)
             }
-            if skel != nil { out.append(skelLine(needsLine != nil ? style.fontSize * 0.55 : style.fontSize * 1.2)) }
-            else if dis != nil { out.append(disLine(needsLine != nil ? style.fontSize * 0.55 : style.fontSize * 1.2)) }
+            if skel != nil { out.append(skelLine(strip ? style.fontSize * 0.55 : style.fontSize * 1.2)) }
+            else if dis != nil { out.append(disLine(strip ? style.fontSize * 0.55 : style.fontSize * 1.2)) }
         } else if skel != nil {
-            out.append(skelLine(needsLine != nil ? style.fontSize * 0.55 : style.fontSize * 1.2))
+            out.append(skelLine(strip ? style.fontSize * 0.55 : style.fontSize * 1.2))
         } else if dis != nil {
-            out.append(disLine(needsLine != nil ? style.fontSize * 0.55 : style.fontSize * 1.2))
+            out.append(disLine(strip ? style.fontSize * 0.55 : style.fontSize * 1.2))
         }
-        if let needsLine { out.append(needsLine(style.fontSize * 1.2)) }
+        if let needsLine { out.append(needsLine(figsLine != nil ? style.fontSize * 0.35 : style.fontSize * 1.2)) }
+        if let figsLine { out.append(figsLine(style.fontSize * 1.2)) }
         // 格律(规格 §8.8 W1):开着、且这一章在读法包 prosody 里的,章首一行凡例(符号与「依韵书所记,不判合律与否」)
         let prosody = style.prosody ? study?.prosody : nil
         if let pr = prosody, let cfg = pr.chapter(ch.no) { out.append(Self.prosodyLegend(cfg, style: style, center: style.verse || (ch.verse ?? false))) }
@@ -1861,8 +1922,20 @@ final class ChapterLayout {
                 r.location = shift(r.location, false)
                 r.length = e - r.location
                 r.location += lead
-                // 带注释的字词:主题色点线下划线 + .deskNote 标记。不加系统「链接」属性(它拖慢分页、还让一页装的行数与显示略有出入);
-                // 点线靠 .underlineStyle,出注由页面的轻点手势按 .deskNote 判断
+                // 带注释的字词:下划线 + .deskNote 标记。不加系统「链接」属性(它拖慢分页、还让一页装的行数与显示略有出入);
+                // 线靠 .underlineStyle,出注由页面的轻点手势按 .deskNote 判断。
+                // 点线分层(观数第 3 批):挂了带概念组包的书,词头是概念名 / 别称的画朱色细实线,普通注退成淡点线(「只显概念词」时不画线、点字照样出注)
+                if let cb = conceptBase {
+                    if cb.concept(named: n.k) != nil {
+                        para.addAttributes([.deskNote: "\(i):\(j)", .underlineStyle: NSUnderlineStyle.single.rawValue, .underlineColor: NoteLines.concept], range: r)
+                    } else if style.conceptOnly {
+                        para.addAttribute(.deskNote, value: "\(i):\(j)", range: r)
+                    } else {
+                        para.addAttributes([.deskNote: "\(i):\(j)", .underlineStyle: NSUnderlineStyle.single.rawValue | NSUnderlineStyle.patternDot.rawValue,
+                                            .underlineColor: NoteLines.plain(style.accent)], range: r)
+                    }
+                    continue
+                }
                 para.addAttributes([.deskNote: "\(i):\(j)",
                                     .underlineStyle: NSUnderlineStyle.single.rawValue | NSUnderlineStyle.patternDot.rawValue,
                                     .underlineColor: style.accent], range: r)
@@ -2006,6 +2079,21 @@ final class ChapterLayout {
                         para.insert(chunk, at: at)
                     }
                 }
+            }
+            // 段尾图(观数第 3 批 §4 第 2 条):这一段本身是一张表 / 一首口诀的,段尾一枚「图」签(小图标 + 「图」),点了出对应的件、亮这一段说的几项。
+            // 插在段末换行之前,不进正文层(划线、注释坐标不动);底色由 DeskLayoutManager 按 .deskChip 画
+            if !isTitle, let fi = segFigMap[i], let kit = study?.figs[safe: fi].flatMap({ FigKit(rawValue: $0.kit) }) {
+                let tagFont = UIFont.systemFont(ofSize: small, weight: .semibold)
+                let ps = para.attribute(.paragraphStyle, at: max(para.length - 1, 0), effectiveRange: nil) ?? os
+                let t = NSMutableAttributedString(string: "\u{2004}", attributes: [.font: style.face.ui(style.fontSize)])
+                let chip = NSMutableAttributedString(string: "\u{2005}\u{2060}", attributes: [.font: tagFont])
+                chip.append(glyph(kit.symbol, small * 0.95))
+                chip.append(NSAttributedString(string: "\u{2060}\u{2006}\u{2060}图\u{2060}\u{2005}", attributes: [.font: tagFont]))
+                chip.addAttributes([.foregroundColor: style.accent, .kern: 0.5, .deskChip: "fig|\(fi)", .deskCard: StudyEntry.fig(fi).raw],
+                                   range: NSRange(location: 0, length: chip.length))
+                t.append(chip)
+                t.addAttributes([.paragraphStyle: ps, .deskSeg: i], range: NSRange(location: 0, length: t.length))
+                para.insert(t, at: max(para.length - 1, 0))
             }
             if let rule, !exSplit { para.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: para.length)) }
             block.append(para)

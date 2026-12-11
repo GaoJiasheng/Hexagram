@@ -79,8 +79,15 @@ extension TextPageController {
             if let say = st.attribute(.deskNeeds, at: r.location, effectiveRange: nil) as? String {
                 var chips: [(key: String, name: String)] = []
                 st.enumerateAttribute(.deskCard, in: r) { v, cr, _ in
-                    guard let k = v as? String, case .concept? = StudyEntry(k) else { return }
-                    chips.append((k, ns.substring(with: cr).replacingOccurrences(of: "\u{2060}", with: "").replacingOccurrences(of: "\u{2005}", with: "")))
+                    guard let k = v as? String, let e = StudyEntry(k) else { return }
+                    let name = ns.substring(with: cr).replacingOccurrences(of: "\u{2060}", with: "").replacingOccurrences(of: "\u{2005}", with: "")
+                        .replacingOccurrences(of: "\u{2006}", with: "").replacingOccurrences(of: "\u{FFFC}", with: "")
+                    // 前置条的概念小签念「概念：十神」;本章图条的签念「图：长生轮」
+                    switch e {
+                    case .concept: chips.append((k, "概念\u{FF1A}" + name))
+                    case .fig: chips.append((k, "图\u{FF1A}" + name))
+                    default: return
+                    }
                 }
                 let e = SegAXElement(accessibilityContainer: clip)
                 e.textView = tv
@@ -89,7 +96,7 @@ extension TextPageController {
                 e.accessibilityLabel = say
                 e.accessibilityTraits = .staticText
                 e.makeActions = { [weak self] in
-                    chips.map { c in UIAccessibilityCustomAction(name: "概念：" + c.name) { [weak self] _ in self?.onCard?(c.key); return true } }
+                    chips.map { c in UIAccessibilityCustomAction(name: c.name) { [weak self] _ in self?.onCard?(c.key); return true } }
                     + [UIAccessibilityCustomAction(name: "下一页") { [weak self] _ in self?.onTurn?(true) ?? false },
                        UIAccessibilityCustomAction(name: "上一页") { [weak self] _ in self?.onTurn?(false) ?? false }]
                 }

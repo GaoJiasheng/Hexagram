@@ -209,6 +209,8 @@ enum PageTurn: String, CaseIterable, Identifiable {
 /// 「阅读设置」:字号、字体、翻页方式。阅读页与白话深读右上角的按钮点开(白话深读不显示翻页方式)。
 struct ReadingSettingsButton<Label: View>: View {
     var paging = true
+    /// 这本书分得出概念词(挂了带概念的组包):多一组「注释」与「只显概念词」开关。
+    var conceptLines = false
     var onChange: () -> Void = {}
     @ViewBuilder let label: () -> Label
     @State private var open = false
@@ -216,7 +218,7 @@ struct ReadingSettingsButton<Label: View>: View {
         Button { open = true } label: { label() }
             .accessibilityLabel("阅读设置")
             .popover(isPresented: $open, arrowEdge: .top) {
-                ReadingSettingsPanel(paging: paging, onChange: onChange)
+                ReadingSettingsPanel(paging: paging, conceptLines: conceptLines, onChange: onChange)
                     .presentationCompactAdaptation(.popover)
             }
     }
@@ -224,7 +226,9 @@ struct ReadingSettingsButton<Label: View>: View {
 
 struct ReadingSettingsPanel: View {
     var paging = true
+    var conceptLines = false
     var onChange: () -> Void = {}
+    @AppStorage(NoteLines.conceptOnlyKey) private var conceptOnly = false
     @AppStorage(TextSize.key) private var size = TextSize.standard.rawValue
     @AppStorage(ReadingFont.key) private var font = ReadingFont.song.rawValue
     @AppStorage(PageTurn.key) private var turn = PageTurn.standard.rawValue
@@ -259,6 +263,22 @@ struct ReadingSettingsPanel: View {
                     if reduceMotion && turn == PageTurn.curl.rawValue {
                         Text("已开「减弱动态效果」，按滑动翻页。").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                     }
+                }
+            }
+            if conceptLines {
+                // 点线分层(观数第 3 批):概念词朱色细线、普通注淡点线;开着时只留概念词的线(点字照样出注)
+                group("注释") {
+                    Toggle(isOn: $conceptOnly) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("只显概念词").font(Fonts.sys(15)).foregroundStyle(Ink.text)
+                            Text("普通注的淡点线收起，只留朱线的概念词；点字照样出注").font(Fonts.sys(11.5)).foregroundStyle(Ink.faint)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .tint(Ink.cinnabar)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
+                    .accessibilityHint("开着时，普通注释下面不画线，只有能进概念卡的词画朱线")
                 }
             }
             GestureSettingsSection()      // 手势各项开关(默认收着)

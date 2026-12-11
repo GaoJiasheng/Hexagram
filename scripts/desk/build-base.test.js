@@ -1,6 +1,6 @@
 // 组包构建里的两个机算派生(scripts/desk/build-base.mjs):命例四柱 / 章首前置条
 import { describe, it, expect } from 'vitest'
-import { derivePillars, deriveNeeds, depths, resolveBases, isConceptGroup } from './build-base.mjs'
+import { derivePillars, deriveNeeds, depths, resolveBases, isConceptGroup, isEnumeration } from './build-base.mjs'
 import { checkBase } from './check-desk-base.mjs'
 
 const book = (...segs) => ({ chapters: [{ no: 1, segs: segs.map((o) => ({ o })) }] })
@@ -18,6 +18,23 @@ describe('derivePillars', () => {
     const k = p.map((x) => `${x.seg}:${x.kind}${x.dayun ? '+运' + x.dayun.length : ''}`)
     expect(k).toEqual(['0:case', '1:case+运6', '3:generic', '3:generic', '4:generic', '5:case+运5'])
     expect(p[1].dayunSeg).toBe(2)
+  })
+  it('泛举的列举不当命例(第 3 批):「、」连着五个以上、日时成对、分隔夹杂且凑不成整盘', () => {
+    const p = derivePillars(book(
+      '化者有十日：甲申、乙酉、庚寅、辛卯、壬午、癸未、丙子、丁丑、戊午、己丑，八字虽不入格。',
+      '拱禄有五日五时：癸亥癸丑、癸丑癸亥，拱子禄。',
+      '又连珠刃，如庚戌、辛酉，戊午、己未，丙午、丁未，甲辰、乙卯，壬子、癸丑，皆凶象也。',
+      '如周丞相命，戊戌、甲子，丁未、庚戌，戊被制不能伏煞。',            // 夹杂但恰一盘:照旧是命例
+      '如癸酉、戊午、戊寅、癸丑，丙寅、庚寅、丙午、乙未，丁卯、癸卯、甲子、乙亥，三命皆无目。',   // 逗号隔开的三个命例,不是一造带大运
+    ))
+    const k = p.map((x) => `${x.seg}:${x.kind}${x.dayun ? '+运' : ''}`)
+    expect(k.filter((x) => x.startsWith('0:')).every((x) => x === '0:generic')).toBe(true)
+    expect(k.filter((x) => x.startsWith('1:'))).toEqual(['1:generic'])
+    expect(k.filter((x) => x.startsWith('2:')).every((x) => x === '2:generic')).toBe(true)
+    expect(k.filter((x) => x.startsWith('3:'))).toEqual(['3:case'])
+    expect(k.filter((x) => x.startsWith('4:'))).toEqual(['4:case', '4:case', '4:case'])
+    expect(isEnumeration('甲申、乙酉、庚寅、辛卯、壬午', 0, 11, '甲申、乙酉、庚寅、辛卯')).toBe(true)
+    expect(isEnumeration('甲申 乙酉 庚寅 辛卯 壬午', 0, 11, '甲申 乙酉 庚寅 辛卯')).toBe(false)
   })
   it('不合法的干支不算(阴阳不配)', () => {
     expect(derivePillars(book('此命甲丑 乙丑 丙寅 丁卯'))).toEqual([])

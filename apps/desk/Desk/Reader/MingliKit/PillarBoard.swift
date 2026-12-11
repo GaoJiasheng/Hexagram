@@ -200,7 +200,8 @@ struct PillarBoard: View {
         .overlayPreferenceValue(BoardAnchors.self) { anchors in
             GeometryReader { g in
                 let rects = Dictionary(uniqueKeysWithValues: anchors.map { ($0.key, g[$0.value]) })
-                ZStack { ForEach(Array(rs.enumerated()), id: \.offset) { _, r in relTag(r, rects: rects, gl: gl, zl: zl) } }
+                let pos = tagPositions(rs, rects: rects, gl: gl, zl: zl)
+                ZStack { ForEach(Array(rs.enumerated()), id: \.offset) { _, r in relTag(r, rects: rects, gl: gl, zl: zl, at: pos[r]) } }
             }
         }
         .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
@@ -410,8 +411,23 @@ struct PillarBoard: View {
         return y0 + (ay - y0) * 0.75
     }
 
-    /// 线顶上的小签(「冲」「金局」):点了看这条关系。
-    @ViewBuilder private func relTag(_ r: PillarRel, rects: [PillarCell: CGRect], gl: [PillarRel: Int], zl: [PillarRel: Int]) -> some View {
+    /// 各线小签的落点,彼此避让(观数第 3 批收第 2 批的粗糙:关系多时小签纵向挨得太近、叠在一起)。
+    private func tagPositions(_ rs: [PillarRel], rects: [PillarCell: CGRect], gl: [PillarRel: Int], zl: [PillarRel: Int]) -> [PillarRel: CGPoint] {
+        var items: [TagSlot] = [], keys: [PillarRel] = []
+        for r in rs where r.kind != .tongen && r.kind != .tou {
+            let gan = r.kind.isGan
+            guard let lv = (gan ? gl : zl)[r], let ay = apexY(r, rects: rects, gan: gan, lv: lv) else { continue }
+            let xs = r.cells.compactMap { rects[$0]?.midX }
+            guard let lo = xs.min(), let hi = xs.max() else { continue }
+            items.append(TagSlot(x: (lo + hi) / 2, y: tagY(r, rects: rects, gan: gan, ay: ay), lo: lo, hi: hi, dir: gan ? -1 : 1, lane: lv))
+            keys.append(r)
+        }
+        let out = TagSlot.avoid(items)
+        return Dictionary(uniqueKeysWithValues: zip(keys, out).map { ($0, $1) })
+    }
+
+    /// 线顶上的小签(「冲」「金局」):点了看这条关系。at:避让后的落点(没有就用线顶)。
+    @ViewBuilder private func relTag(_ r: PillarRel, rects: [PillarCell: CGRect], gl: [PillarRel: Int], zl: [PillarRel: Int], at: CGPoint? = nil) -> some View {
         let gan = r.kind.isGan
         if r.kind != .tongen, r.kind != .tou, let lv = (gan ? gl : zl)[r], let ay = apexY(r, rects: rects, gan: gan, lv: lv) {
             let xs = r.cells.compactMap { rects[$0]?.midX }
@@ -442,7 +458,7 @@ struct PillarBoard: View {
                 }
                 .buttonStyle(.plain)
                 .opacity(alpha(r) < 0.5 ? 0.35 : 1)
-                .position(x: (lo + hi) / 2, y: tagY(r, rects: rects, gan: gan, ay: ay))
+                .position(at ?? CGPoint(x: (lo + hi) / 2, y: tagY(r, rects: rects, gan: gan, ay: ay)))
                 .accessibilityLabel(r.name)
                 .accessibilityHint("说这条关系")
             }
@@ -555,5 +571,39 @@ struct BoardAnchors: PreferenceKey {
     static let defaultValue: [PillarCell: Anchor<CGRect>] = [:]
     static func reduce(value: inout [PillarCell: Anchor<CGRect>], nextValue: () -> [PillarCell: Anchor<CGRect>]) {
         value.merge(nextValue()) { $1 }
+    }
+}
+
+
+/// 线签的避让(纯函数,DeskTests/PillarTagAvoidTests 核):每枚签想落在线顶 (x, y);按层由内到外排,与已放的签相叠(签约 w × h)时,
+/// 先在这条线的横向跨度 [lo, hi] 里左右挪(±1、±2 个签宽),挪不开再往外(天干往上、地支往下)推半个签高,至多推三次。
+struct TagSlot: Equatable {
+    var x: CGFloat, y: CGFloat, lo: CGFloat, hi: CGFloat
+    /// 往外推的方向:天干一侧 -1(往上),地支一侧 +1(往下)。
+    var dir: CGFloat
+    var lane: Int
+    static let w: CGFloat = 30, h: CGFloat = 17
+
+    static func avoid(_ items: [TagSlot]) -> [CGPoint] {
+        var placed: [CGRect] = []
+        var out = Array(repeating: CGPoint.zero, count: items.count)
+        let order = items.indices.sorted { (items[$0].lane, items[$0].x) < (items[$1].lane, items[$1].x) }
+        for i in order {
+            let it = items[i]
+            let step = w + 4
+            let xs: [CGFloat] = [0, 1, -1, 2, -2].map { it.x + $0 * step }.filter { $0 == it.x || ($0 >= it.lo + w * 0.3 && $0 <= it.hi - w * 0.3) }
+            var chosen: CGPoint? = nil
+            for push in 0...3 where chosen == nil {
+                let y = it.y + it.dir * CGFloat(push) * h * 0.6
+                for x in xs {
+                    let r = CGRect(x: x - w / 2, y: y - h / 2, width: w, height: h)
+                    if !placed.contains(where: { $0.insetBy(dx: -1.5, dy: -1.5).intersects(r) }) { chosen = CGPoint(x: x, y: y); break }
+                }
+            }
+            let p = chosen ?? CGPoint(x: it.x, y: it.y + it.dir * 3 * h * 0.6)
+            placed.append(CGRect(x: p.x - w / 2, y: p.y - h / 2, width: w, height: h))
+            out[i] = p
+        }
+        return out
     }
 }

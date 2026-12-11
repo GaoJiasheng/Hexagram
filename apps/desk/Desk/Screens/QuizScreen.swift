@@ -20,18 +20,27 @@ struct QuizTarget: Identifiable {
 
 /// 内容不满一屏时垂直居中偏上(上下留白一比二,内容约在可用高度的三分之一处);长了照旧从顶上排、可滚。背诵与自测共用。
 struct TopThirdScroll<Content: View>: View {
+    /// 变成某个 id 时把那一块滚进屏(底边贴屏底)(命理题答完:对错与配图滚进来,观数第 3 批);nil 不动。
+    var focus: String? = nil
     @ViewBuilder var content: Content
     @State private var h: CGFloat = 0
     var body: some View {
         GeometryReader { geo in
-            ScrollView {
-                content
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h = $0 }
-                    .padding(.top, h > 0 ? max(0, (geo.size.height - h) / 3) : 0)
-                    .frame(maxWidth: .infinity)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    content
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h = $0 }
+                        .padding(.top, h > 0 ? max(0, (geo.size.height - h) / 3) : 0)
+                        .frame(maxWidth: .infinity)
+                }
+                .scrollIndicators(.hidden)
+                .scrollBounceBehavior(.basedOnSize)
+                .onChange(of: focus) { _, f in
+                    guard let f else { return }
+                    // 图的底边贴到屏底:图整个进屏,上面尽量留着对错
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { withAnimation(.easeOut(duration: 0.3)) { proxy.scrollTo(f, anchor: .bottom) } }
+                }
             }
-            .scrollIndicators(.hidden)
-            .scrollBounceBehavior(.basedOnSize)
         }
     }
 }
@@ -145,11 +154,14 @@ struct QuizScreen: View {
             let auto = min(34, max(22, floor(geo.size.width / 22)))
             let font = floor(auto * 1.02 * TextSize.of(textSize).scale)
             VStack(spacing: 0) {
-                TopThirdScroll {
+                // 命理题答完:配图(支环画线、十神盘、长生轮)在对错下面,滚到对错那一块,图跟着进屏
+                let fig = it.ref != nil ? MingliQuiz.figure(it.id, answered: picked != nil) : nil
+                TopThirdScroll(focus: picked != nil && fig != nil ? "fig:" + it.id : nil) {
                     VStack(alignment: .leading, spacing: 18) {
                         promptBlock(it, font: font)
                         if it.isChoice { options(it) } else { listSlots(it) }
                         if picked != nil, it.isChoice { feedback(it) }
+                        if let fig { quizFigure(fig).id("fig:" + it.id) }
                     }
                     .padding(.vertical, 10)
                 }
@@ -280,6 +292,24 @@ struct QuizScreen: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
         .accessibilityElement(children: it.ref == nil ? .combine : .contain)
+    }
+
+    /// 命理题的配图(观数第 3 批):支环答前只亮几支、答完画线;十神盘、长生轮答完才出。件变了(答前→答后)整件重建。
+    private func quizFigure(_ f: StudyPack.Fig) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(picked == nil ? "在图上找这几支" : "图上看").font(Fonts.sys(12.5, weight: .semibold)).kerning(1.5).foregroundStyle(theme.accentColor)
+                .accessibilityHidden(true)
+            FigKitView(fig: f, accent: theme.accentColor, accent2: theme.accent2Color)
+                .frame(maxWidth: 380)
+                .frame(maxWidth: .infinity)
+            KitFoot()
+        }
+        .id(f)
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Ink.line, lineWidth: 0.5))
+        .transition(.opacity)
     }
 
     private func contextText(_ o: String, _ k: String?) -> AttributedString {
