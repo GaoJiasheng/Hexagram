@@ -10,12 +10,15 @@ enum FigKit: String, CaseIterable {
     case wuxing, shishen, zhi, ganhe, changsheng, wangxiang, jiazi, jieqi, canggan, qizhu
     /// 第 5 批:增删卜易的装卦分步、梅花易数的起卦演算(示范版)。
     case zhuanggua, qigua
+    /// 第 5 批后半:神峰通考的病药结构、命理探原的起例演示。
+    case bingyao, qili
     var title: String {
         switch self {
         case .wuxing: return "五行环"; case .shishen: return "十神盘"; case .zhi: return "支环"; case .ganhe: return "天干五合"
         case .changsheng: return "长生轮"; case .wangxiang: return "旺相轮"; case .jiazi: return "甲子轮"; case .jieqi: return "节气年轮"
         case .canggan: return "藏干柱"; case .qizhu: return "起柱演示"
         case .zhuanggua: return "装卦分步"; case .qigua: return "起卦演算"
+        case .bingyao: return "病药"; case .qili: return "起例演示"
         }
     }
     /// 小图标(SF Symbol;本章图条上与件名并排)。
@@ -33,6 +36,8 @@ enum FigKit: String, CaseIterable {
         case .qizhu: return "list.number"
         case .zhuanggua: return "square.stack.3d.up"
         case .qigua: return "function"
+        case .bingyao: return "cross.case"
+        case .qili: return "hand.raised"
         }
     }
 }
@@ -45,6 +50,8 @@ struct FigKitView: View {
     /// 起卦演算要读法包里的占例(meihua);装卦分步只用规则。
     var study: StudyPack? = nil
     var open: ((StudyPack.Loc) -> Void)? = nil
+    /// 病药、起例摘原文句要用这本书的内容包(没有就只出 k)。
+    var pack: BookPack? = nil
 
     var body: some View {
         let s = fig.s, lit = Set(fig.lit)
@@ -68,6 +75,10 @@ struct FigKitView: View {
             }
         case .qigua:
             if let e = s.ex.flatMap({ study?.meihua[safe: $0] }) { MeihuaCalc(e: e, accent: accent) }
+        case .bingyao:
+            if let by = study?.bolun?.bingyao { BingyaoBoard(by: by, pack: pack, accent: accent, part: s.part, open: open) }
+        case .qili:
+            if let d = s.li.flatMap({ study?.qili?.demo($0) }) { QiliDemo(demo: d, pack: pack, accent: accent, ex: s.ex ?? 0, open: open) }
         case nil: EmptyView()
         }
     }
@@ -105,7 +116,7 @@ struct FigCardPage: View {
                 }
                 basis
                 VStack(alignment: .leading, spacing: 12) {
-                    FigKitView(fig: fig, accent: accent, accent2: book.theme.accent2Color, study: StudyStore.pack(book.id), open: jump)
+                    FigKitView(fig: fig, accent: accent, accent2: book.theme.accent2Color, study: StudyStore.pack(book.id), open: jump, pack: pack)
                     KitFoot()
                 }
                 .padding(.horizontal, 14).padding(.vertical, 12)

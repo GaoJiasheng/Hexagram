@@ -36,6 +36,9 @@ export const KITS = {
   // 第 5 批:增删卜易的装卦分步(gua 本卦、bian 变卦、gan 日干起六神、step 停在哪一步)、梅花易数的起卦演算(ex 读法包 meihua 的第几例)
   zhuanggua: { title: '装卦分步', s: { gua: isGua, bian: isGua, gan: isGan, step: (v) => ZG_STEPS.includes(v) }, lit: () => false },
   qigua: { title: '起卦演算', s: { ex: (v) => Number.isInteger(v) && v >= 0 }, lit: () => false },
+  // 第 5 批后半:神峰通考的病药结构(part 只看四病 / 四药,不写两样都看)、命理探原的起例演示(li 读法包 qili 的哪一种,ex 第几例)
+  bingyao: { title: '病药', s: { part: (v) => v === 'bing' || v === 'yao' }, lit: () => false },
+  qili: { title: '起例演示', s: { li: (v) => typeof v === 'string' && /^[a-z]+$/.test(v), ex: (v) => Number.isInteger(v) && v >= 0 }, lit: () => false },
 }
 /** 装卦分步的几步(App 的 ZhuangguaSteps 同名)。 */
 export const ZG_STEPS = ['gong', 'najia', 'shiying', 'liuqin', 'liushen', 'bian']
@@ -94,6 +97,19 @@ const BOOK_TITLE_RULES = {
     { re: /^(字占|一字占至十一字占)$/, kit: 'qigua', ex: 'xilin', why: '起卦演算 · 寺额' },
     { re: /^(为人占|物卦起例（端法后天起卦）)$/, kit: 'qigua', ex: 'laoren', why: '起卦演算 · 老人' },
     { re: /^占动物$/, kit: 'qigua', ex: 'niu', why: '起卦演算 · 牛鸣' },
+  ],
+  // 第 5 批后半:神峰第 9–11 篇(病药说、四病、四药)挂病药结构;探原卷二起例各篇挂各自的演示(k 取章题里的字)
+  shenfeng: [
+    { re: /^病药说类$/, kit: 'bingyao', why: '病药 · 四病四药', k: '病药' },
+    { re: /^雕枯旺弱四病说类$/, kit: 'bingyao', s: { part: 'bing' }, why: '病药 · 四病', k: '四病' },
+    { re: /^损益生长四药说类$/, kit: 'bingyao', s: { part: 'yao' }, why: '病药 · 四药', k: '四药' },
+  ],
+  tanyuan: [
+    { re: /^推年法$/, kit: 'qili', li: 'nian' }, { re: /^推月法$/, kit: 'qili', li: 'yue' }, { re: /^推日法$/, kit: 'qili', li: 'ri' },
+    { re: /^推时法$/, kit: 'qili', li: 'shi' }, { re: /^推大运法$/, kit: 'qili', li: 'dayun' }, { re: /^推命宫法$/, kit: 'qili', li: 'minggong' },
+    { re: /^推小限法$/, kit: 'qili', li: 'xiaoxian' }, { re: /^推胎元法$/, kit: 'qili', li: 'taiyuan' }, { re: /^推息法$/, kit: 'qili', li: 'xi' },
+    { re: /^推变法$/, kit: 'qili', li: 'bian' }, { re: /^推小运法$/, kit: 'qili', li: 'xiaoyun' },
+    { re: /^补遗 · 心算命宫法$/, kit: 'qili', li: 'minggong', k: '心算命宫法' },
   ],
 }
 
@@ -224,6 +240,12 @@ export function deriveFigs(pack, extra = {}) {
       if (r.kit === 'qigua') {
         const i = exIndex(r.ex)
         if (i >= 0) head.push({ ch: c.no, kit: 'qigua', s: { ex: i }, why: r.why, k: m[0] })
+      } else if (r.kit === 'qili') {
+        // 起例演示:读法包 qili 里有这一种才挂;why 用演示的题(「推大运 · 起运」),k 取章题里的字
+        const d = (extra.qili?.demos || []).find((x) => x.key === r.li)
+        if (d) head.push({ ch: c.no, kit: 'qili', s: { li: r.li }, why: d.title.length <= 16 ? d.title : '起例演示', k: r.k || m[0] })
+      } else if (r.kit === 'bingyao') {
+        if (extra.bolun?.bingyao) head.push({ ch: c.no, kit: 'bingyao', ...(r.s ? { s: r.s } : {}), why: r.why, k: r.k })
       } else head.push({ ch: c.no, kit: r.kit, s: r.s, why: r.why, k: r.k })
     }
     for (const r of TITLE_RULES) {
@@ -265,6 +287,12 @@ export function checkFigs(figs, pack, extra = {}) {
     }
     if (f.kit === 'qigua' && !(extra.meihua || [])[f.s?.ex]) errs.push(`${w}:起卦演算指的第 ${f.s?.ex} 例不在读法包 meihua 里`)
     if (f.kit === 'zhuanggua' && !f.s?.gua) errs.push(`${w}:装卦分步须有 s.gua`)
+    if (f.kit === 'bingyao' && !extra.bolun?.bingyao) errs.push(`${w}:病药件要读法包 bolun 的 bingyao`)
+    if (f.kit === 'qili') {
+      const d = (extra.qili?.demos || []).find((x) => x.key === f.s?.li)
+      if (!d) errs.push(`${w}:起例演示指的「${f.s?.li}」不在读法包 qili 里`)
+      else if (f.s.ex != null && !d.exs[f.s.ex]) errs.push(`${w}:起例「${f.s.li}」没有第 ${f.s.ex} 例`)
+    }
     if (f.lit != null && !(Array.isArray(f.lit) && f.lit.length && f.lit.every(kit.lit))) errs.push(`${w}:lit ${JSON.stringify(f.lit)} 不合法`)
     if (typeof f.why !== 'string' || !f.why || len(f.why) > 16) errs.push(`${w}:why 须是 1–16 字`)
     else if (VERDICT_RE.test(f.why)) errs.push(`${w}:why 含断语用字`)

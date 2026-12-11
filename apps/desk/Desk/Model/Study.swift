@@ -85,7 +85,8 @@ struct StudyPack: Decodable {
         private enum K: String, CodingKey { case layer, label, card, speaker, gist, set, says, open, close }
     }
     /// 一处开口:k 是引出说话的那几个字(原文子串),n 是它在段里第几次出现(1 起;nil = 第一次)。
-    struct Say: Decodable, Hashable { var k: String; var who: String; var n: Int? }
+    /// to:收口(神峰「书云：“……”」,观数第 5 批后半):这一声到哪几个字为止(含),在开口之后第一次出现处;没有 = 到下一个整段的开口或段末。
+    struct Say: Decodable, Hashable { var k: String; var who: String; var n: Int? = nil; var to: String? = nil }
 
     /// 数组里某一条解不开只丢那一条。
     struct Lenient<T: Decodable>: Decodable {
@@ -296,6 +297,8 @@ struct StudyPack: Decodable {
         var name: String; var short: String?; var set: String?; var card: String?
         var kind: String? = nil
         var book: String? = nil
+        /// 整段淡染的一种声音(神峰通考:old 旧说、later 后人补入;规格 §6.13)。只给不是「人」的说话人。
+        var tone: String? = nil
         var isBook: Bool { kind == "book" }
         var isRole: Bool { kind == "role" }
         /// 是一个具体的人(不是引书、不是设辞):只有这样的才进自测与「只看一个人」。
@@ -519,6 +522,9 @@ struct StudyPack: Decodable {
         var bian: String? = nil
         var step: String? = nil
         var ex: Int? = nil
+        // 第 5 批后半:病药(part 只看四病 bing / 四药 yao)· 起例演示(li 读法包 qili 的哪一种;ex 同上,第几例)
+        var part: String? = nil
+        var li: String? = nil
     }
     /// 进阶书各自的形(机算 / 少量策展,观数第 4 批;规格 §6.11):五行大义配属总图(peishu)、李虚中卷上甲子目录(jiazi)、
     /// 渊海藏遁歌卡(gejue)。各书至多一份;不认识的 kind 当没有。
@@ -617,6 +623,85 @@ struct StudyPack: Decodable {
         }
         private enum K: String, CodingKey { case id, ch, seg, title, up, down, add, extra, nk, yk, ynote, sums, say }
     }
+    /// 神峰通考的辟谬 → 立说对照与病药结构(机算 + 少量策展,观数第 5 批后半;规格 §6.13)。
+    var bolun: Bolun?
+    struct Bolun: Decodable, Hashable {
+        var miu: [Miu]
+        var li: [Li]
+        var bingyao: Bingyao?
+        struct Miu: Decodable, Hashable { var key: String; var title: String; var at: Loc; var bo: Loc; var li: Loc?; var to: String? }
+        struct Li: Decodable, Hashable { var key: String; var title: String; var gist: String; var at: Loc; var parts: [Part]? }
+        struct Part: Decodable, Hashable { var key: String; var name: String; var gist: String; var at: Loc }
+        struct Bingyao: Decodable, Hashable {
+            var def: Def
+            var src: Loc
+            var bing: [Part]
+            var yao: [Part]
+            var pairs: [Pair]
+            struct Def: Decodable, Hashable { var bing: Loc; var yao: Loc }
+            struct Pair: Decodable, Hashable { var bing: String; var yao: String; var at: Loc }
+        }
+    }
+    /// 命理探原卷二起例演示与全书八卷存缺(机算 + 策展,观数第 5 批后半;规格 §6.13)。演示的数一律是书里给的,规则由 QiliRules 现算。
+    var qili: Qili?
+    struct Qili: Decodable, Hashable {
+        var demos: [Demo]
+        var vols: [Vol]
+        var skipped: [Skip]
+        struct Rule: Decodable, Hashable { var seg: Int; var k: String; var who: String? }
+        struct Xin: Decodable, Hashable { var ch: Int; var seg: Int; var k: String }
+        struct Demo: Decodable, Hashable {
+            var key: String; var title: String; var ch: Int
+            var rules: [Rule]
+            var xin: Xin?
+            var exs: [Ex]
+        }
+        /// 一例:in 是书里给的数(各种起例各认各的键),out 是书里写出的结果。
+        struct Ex: Decodable, Hashable {
+            var seg: Int; var k: String; var title: String
+            var rule: Int?
+            var note: String?
+            var dk: String?; var qk: String?; var yk: String?; var mk: String?
+            var input: In
+            var out: Out
+            private enum CodingKeys: String, CodingKey { case seg, k, title, rule, note, dk, qk, yk, mk, input = "in", out }
+        }
+        struct Moment: Decodable, Hashable { var m: Int; var d: Int; var h: String }
+        struct In: Decodable, Hashable {
+            var now: String?; var age: Int?
+            var year: String?; var birth: Moment?; var lichun: Moment?
+            var yearGan: String?; var m: Int?
+            var base: String?; var from: Int?; var to: Int?
+            var dayGan: String?; var h: String?
+            var male: Bool?; var month: String?; var days: Int?; var shi: Int?
+            var mg: String?; var yz: String?; var lz: String?; var lnGan: String?
+            var day: String?; var hour: String?; var forward: Bool?
+        }
+        /// 结果:一个干支、几个干支,或大运的 { qi, yun }。
+        enum Out: Decodable, Hashable {
+            case one(String), list([String]), dayun(qi: String, yun: [String])
+            init(from d: Decoder) throws {
+                let c = try d.singleValueContainer()
+                if let s = try? c.decode(String.self) { self = .one(s); return }
+                if let a = try? c.decode([String].self) { self = .list(a); return }
+                struct D: Decodable { var qi: String; var yun: [String] }
+                let x = try c.decode(D.self)
+                self = .dayun(qi: x.qi, yun: x.yun)
+            }
+        }
+        struct Vol: Decodable, Hashable { var juan: String; var name: String; var from: Int?; var to: Int?; var miss: [Miss] }
+        struct Miss: Decodable, Hashable { var title: String; var why: String }
+        struct Skip: Decodable, Hashable { var title: String; var ch: Int; var k: String; var why: String }
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            demos = (try? c.decode([Lenient<Demo>].self, forKey: .demos))?.compactMap(\.value) ?? []
+            vols = (try? c.decode([Vol].self, forKey: .vols)) ?? []
+            skipped = (try? c.decode([Skip].self, forKey: .skipped)) ?? []
+        }
+        private enum K: String, CodingKey { case demos, vols, skipped }
+        func demo(_ key: String) -> Demo? { demos.first { $0.key == key } }
+    }
+
     /// 这一章挂了「演算」的段:段 → meihua 下标(同一段几例的,取头一例;演算页里可切换)。
     func meihuaSegs(ch: Int) -> [Int: Int] {
         var out: [Int: Int] = [:]
@@ -678,6 +763,8 @@ struct StudyPack: Decodable {
         xing = (try? c.decode(Xing.self, forKey: .xing)).flatMap { Xing.kinds.contains($0.kind) ? $0 : nil }
         guali = (try? c.decode([Lenient<Guali>].self, forKey: .guali))?.compactMap(\.value).filter { LiuyaoRules.binary($0.ben) != nil && $0.rows.count == 6 } ?? []
         meihua = (try? c.decode([Lenient<MeihuaCase>].self, forKey: .meihua))?.compactMap(\.value) ?? []
+        bolun = try? c.decode(Bolun.self, forKey: .bolun)
+        qili = (try? c.decode(Qili.self, forKey: .qili)).flatMap { $0.demos.isEmpty ? nil : $0 }
         prosody = (try? c.decode(StudyProsody.self, forKey: .prosody)).flatMap { $0.chapters.isEmpty ? nil : $0 }
         sections = Self.pairSections(marks)
         // 跨书落点里写的就是本书的,当本书的落点(covers / 反向记号都按本书算)
@@ -693,7 +780,7 @@ struct StudyPack: Decodable {
         // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
         if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, figs, xing, prosody, guali, meihua }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, figs, xing, prosody, guali, meihua, bolun, qili }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -1276,4 +1363,43 @@ extension StudyPack.Outline {
         }
         return best?.ring
     }
+}
+
+// MARK: 一段里的几种声音(神峰通考,观数第 5 批后半;规格 §6.13)
+
+extension StudyPack {
+    /// 一声的范围(UTF-16 下标):整段的开口(没有收口)从开口起到下一个整段开口或段末;带收口的从开口起到收口末字,是压在整段那一声上的「段中引文」。
+    struct VoiceSpan: Hashable { var range: NSRange; var who: String; var inner: Bool }
+    /// 先列整段的,再列段中引文(按起点);着色照这个次序,里层盖外层。开口或收口在段里找不到的那一声略去。
+    static func voiceSpans(_ o: String, says: [Say]) -> [VoiceSpan] {
+        let ns = o as NSString
+        func nth(_ k: String, _ n: Int) -> Int? {
+            var from = 0, at = NSNotFound
+            for _ in 0..<max(1, n) {
+                let r = ns.range(of: k, options: [], range: NSRange(location: from, length: ns.length - from))
+                guard r.location != NSNotFound else { return nil }
+                at = r.location; from = r.location + 1
+            }
+            return at
+        }
+        var outer: [(Int, Say)] = [], inner: [VoiceSpan] = []
+        for s in says {
+            guard let a = nth(s.k, s.n ?? 1) else { continue }
+            if let to = s.to {
+                let from = a + (s.k as NSString).length
+                let r = ns.range(of: to, options: [], range: NSRange(location: from, length: ns.length - from))
+                guard r.location != NSNotFound else { continue }
+                inner.append(VoiceSpan(range: NSRange(location: a, length: NSMaxRange(r) - a), who: s.who, inner: true))
+            } else { outer.append((a, s)) }
+        }
+        outer.sort { $0.0 < $1.0 }
+        var out: [VoiceSpan] = []
+        for (i, (a, s)) in outer.enumerated() {
+            let end = i + 1 < outer.count ? outer[i + 1].0 : ns.length
+            out.append(VoiceSpan(range: NSRange(location: a, length: end - a), who: s.who, inner: false))
+        }
+        return out + inner.sorted { $0.range.location < $1.range.location }
+    }
+    /// 这本书有没有「整段淡染」的声音(神峰):有才出章首那一行「三种声音」。
+    var hasTones: Bool { speakers.values.contains { $0.tone != nil } }
 }

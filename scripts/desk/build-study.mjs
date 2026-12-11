@@ -258,7 +258,8 @@ function ensureBase(bookIds) {
 }
 
 // 把组包的机算键并进一本书的读法包(没有组包的书原样返回;空的键省掉)
-function attachBase(out) {
+function attachBase(out0) {
+  let out = out0
   const g = BOOK_GROUP.get(out.book)
   if (!g || !fs.existsSync(path.join(BASE_CACHE, `${g}.base.json`))) return out
   const rd = (f) => (fs.existsSync(path.join(BASE_CACHE, f)) ? readJson(path.join(BASE_CACHE, f)) : null)
@@ -273,8 +274,22 @@ function attachBase(out) {
   // 卜筮两本的专属数据(观数第 5 批):增删卦例 guali、梅花占例起数 meihua
   const guali = rd(`${out.book}.guali.json`)?.items || []
   const meihua = rd(`${out.book}.meihua.json`)?.items || []
+  // 神峰通考的三种声音(既有键 speakers / marks[].says,机算)与辟谬 → 立说对照 bolun;命理探原的起例 qili(观数第 5 批后半)
+  const voices = rd(`${out.book}.voices.json`)
+  const bolun = rd(`${out.book}.bolun.json`)?.bolun || null
+  const qili = rd(`${out.book}.qili.json`)?.qili || null
+  if (voices) {
+    // 人写的真源若也有说话人,以真源为准:同名说话人不覆盖,同一段已有 says 的不并机算的
+    out = { ...out, speakers: { ...voices.speakers, ...(out.speakers || {}) } }
+    const marks = { ...(out.marks || {}) }
+    for (const [ch, segs] of Object.entries(voices.marks)) {
+      marks[ch] = { ...(marks[ch] || {}) }
+      for (const [seg, m] of Object.entries(segs)) if (!marks[ch][seg]?.says) marks[ch][seg] = { ...(marks[ch][seg] || {}), says: m.says }
+    }
+    out.marks = marks
+  }
   // 没有前置条、没有四柱的书也要挂上组包(只有典故的组:古文、诗词曲、儒、法、纵横——不挂的话 App 里这本书的典故永远出不来)
-  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(figs.length ? { figs } : {}), ...(xing ? { xing } : {}), ...(guali.length ? { guali } : {}), ...(meihua.length ? { meihua } : {}) }
+  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(figs.length ? { figs } : {}), ...(xing ? { xing } : {}), ...(guali.length ? { guali } : {}), ...(meihua.length ? { meihua } : {}), ...(bolun ? { bolun } : {}), ...(qili ? { qili } : {}) }
 }
 // 属于组包、没有人写真源的书:只含机算键的读法包;全空返回 null
 // 观数组没有人写真源的书(第 4 批并进来的新五本):背诵照观数组那把尺子(mingli-recite.mjs)机取「歌诀」组,够 8 条才出,连同「接下句」自测。

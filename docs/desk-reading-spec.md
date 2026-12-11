@@ -711,6 +711,25 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 - **引擎与对拍**:App `Model/LiuyaoRules.swift`(八宫 / 纳甲 / 六亲 / 世应 / 六神 / 旬空 / 月破 / 伏神,每条规则挂原书落点 `anchors`)、`Model/MeihuaRules.swift`(起卦、互、变、体用关系名,不搬站内 `calcTiYong` / `paramDuan` 的断语文字)。夹具 `scripts/desk/study/derive-liuyao-fixtures.mjs` → `DeskTests/Fixtures/liuyao-fixtures.json`:站内引擎 64 卦、全书装卦表、复现不一致清单(每条写原因)、六神章的表、规则落点所在段原文、梅花 14 例与站内 `qiGuaByTime / qiGuaByNumber` 输出;`LiuyaoRulesTests` 全量复现。
 - **App**:阅读页装卦表六行之间的半角空格换成同段换行 U+2028(一字换一字,偏移不动),表成六行、支与五行着色、整张表一圈框 +「卦例盘 ›」;例句卦名一枚签(同四柱签);点了开卦例盘(`GualiPage`:例句、月建 / 月破 / 日辰 / 旬空签、本 / 变两列 + 月 / 日两格、点一爻看纳甲 / 六亲 / 世应 / 六神 / 动变 / 月日 / 旬空 / 原文写法、原文表与排法不同处、「怎么排出来的」分步、书里的话)。梅花给了数的段段首一枚「演算」签 → `MeihuaPage`(上卦 · 下卦 · 动爻 · 三卦 · 体用五步,同段几例可切换)。书首页的形:增删「八宫六十四卦」(`GuaGongBoard`)、梅花「先天数 · 起卦三步」(`MeihuaForm`)。入口 `@guali:<i>`、`@qigua:<i>`;调试 `DESK_GUA=n`(`DESK_GUA_LINE`、`DESK_GUA_MODE=1`)、`DESK_QIGUA=n`。
 
+### 6.13 观数:神峰通考三种声音与驳论对照 `bolun`、命理探原起例 `qili`(2026-12-11,书桌观数组第 5 批后半)
+
+两本都没有人写的读法包真源,全部机算(对照表、起例另有策展的条目,每条落点闸回查)。`build-base` 写 `scripts/.cache/desk-base/<书>.voices.json` / `.bolun.json` / `.qili.json`,`build-study` 的 `attachBase` 并进读法包。铁律「研习不断命」:只排结构、只列原文,不出判断。
+
+- **说话人(既有键 `speakers` / `marks[].says`;`scripts/desk/mingli-bolun.mjs` 的 `deriveVoices`)**:三种声音——`zhangnan` 张楠(人,进「只看一个人」)· `jiushuo` 旧说(`kind: "book"`)· `houren` 后人补入(`kind: "role"`)。
+  机算只认开口标记:前十一篇(叙 + 十说)整篇张楠,开口取段首几个字;其后「楠曰」「楠断曰」开头的段张楠;「补曰」「又补曰」「诗释」「注释」开头的段与希文自述(「予修净土人也」)后人;段首「《X》云 / 曰」「古歌云」「又歌曰」「旧注云」「书云」……旧说(引完有人接着评的——段里又有「云：」「可从」「谬」「愚」「楠」之类——不标);段中带引号的「书云：“……”」旧说,收口在后引号。
+  **拿不准的不标**:「又曰」(书里没交代谁又曰)、「解曰」「诗曰」「或曰」、诸格下命造后的散文按语、段中不带引号的「书云……」;后半附录的歌赋正文(篇题即出处)不逐段标。全书 2751 段:标了 641 段(张楠 182、旧说 183、后人 257,另段中引文 60 处),拿不准没标 291 段,命造行 215、小标题 29、附录正文 1575。
+  - 新增两个字段(闸同步):`says[].to` 收口(这一声到哪几个字为止,含;在开口之后第一次出现处,`check-desk-study` 回查)· `speakers[].tone` 整段淡染的一种声音(`old` / `later`,只给 `kind` 为 book / role 的说话人)。
+  - App:带 `tone` 的说话人从开口到收口(没有收口的到下一个整段开口或段末)整段换色,开口用深一档;张楠(人)只染开口(主题色);章首一行「三种声音」图例。「只看张楠」走既有的读法表单(`speakerRanking` 只收人)。
+- **读法包 `bolun`**(神峰;`deriveBolun`,策展):`{ miu: [{ key, title, at, bo, li?, to? }], li: [{ key, title, gist, at, parts? }], bingyao: { def: { bing, yao }, src, bing: [4], yao: [4], pairs: [{ bing, yao, at }] } }`。
+  左列 `miu` 只收前十一篇里张楠点了名驳的旧说(16 条:生肖、纳音、关煞、骨髓破、退财妨夫、八败桃花、合婚、珞琭子专论财官、日贵、日德、魁罡、趋艮、趋乾、勾陈玄武、从革润下、一于中和),`at` 旧说那几个字、`bo` 他驳的那句、`li` 当场立的那句、`to` 指右列;右列 `li`:动静、盖头、六亲、病药(病药下挂四病四药)。`bingyao`:病、药的定义句,「有病方为贵」出处,四病雕枯旺弱、四药损益生长各一句原文,书里举的三对「X 为病、Y 为药」——只列原文,不对任何命造判病下药。
+  闸 `checkBolun`(build-base 与 check-desk-study 两处):落点全回查;`title` ≤ 12 字、`gist` ≤ 20 字、不带断语用字(旧说的格名「日贵」须是原文里的字才放过);`to` 指得到;左列只在前十一篇;病药对两个名目都写在那句原文里;四病四药各四条。
+- **读法包 `qili`**(探原;`scripts/desk/mingli-qili.mjs`):`{ demos: [{ key, title, ch, rules: [{ seg, k, who? }], xin?, exs: [{ seg, k, title, in, out, rule?, note?, dk?, qk?, yk?, mk? }] }], vols: [{ juan, name, from?, to?, miss: [{ title, why }] }], skipped }`。
+  卷二起例十一种 31 例:推年(立春为界、掌上捷法)· 推月(五虎遁)· 推日(历书顺数)· 推时(五鼠遁)· 推大运(顺逆、三日一岁)· 推命宫(手掌法,`xin` 挂补遗《心算命宫法》)· 推小限(同)· 推胎元(俞曲园、三命两说)· 推息 · 推变 · 推小运。`in` 是书里给的数,`out` 是书里写出的结果;推通法原文一例拿月干当年干遁,口径不明,记在 `skipped` 不演示。`vols` 八卷,章由章题「卷X · 」派生,缺篇照 `scripts/sources/mingli/SOURCES.md`「节本缺了哪些篇」。
+  闸 `checkQili`:每例照书里的规则重算须与 `out` 相同、`out` 写在 `k`(大运另核 `qk` 起运岁、`yk` 八步、`dk` 的天数时数;录文脱字处写 `note`,大运第一例原文「实历有十天」当作「三十天」);规则句回查;八卷齐、各卷章题对得上。不接读者生辰、不做输入器。
+- **figs 两个新件**:`bingyao`(`s: { part: 'bing' | 'yao' }`,神峰第 9–11 篇章首)、`qili`(`s: { li, ex? }`,探原卷二起例各篇与补遗《心算命宫法》章首);`checkFigs` 第三参数带 `bolun` / `qili` 时核所指在。
+- **引擎与对拍**:App `Model/QiliRules.swift`(纯函数,口径同 `mingli-qili.mjs`);夹具 `scripts/desk/study/derive-qili-fixtures.mjs` → `DeskTests/Fixtures/qili-fixtures.json`:书中 31 例与所在段原文、站内 `monthGan` / `hourGan` 全表、lunar-javascript 八字 711 个取样的胎元 / 胎息 / 命宫(书中胎元、推息、心算命宫三条与之全同),神峰几段的机算 says。`QiliRulesTests`:31 例逐一复现、手掌法与心算法命宫 144 种 / 小限 1728 种全同、每一步都挂原文且人话无断语字。
+- **App**:书首页的形——神峰「辟谬 → 立说」(`BolunBoard`:三种声音图例、左右两列、点一条出旧说 / 张楠驳 / 当场所立三句原文,病药说点开即病药件)、探原「全书八卷存缺 · 起例」(`QiliForm`:每卷一行,实格现存、虚格缺篇,点格看篇名与缺因;起例十一种点一种在下面展开)。件:`BingyaoBoard`(定义两卡、四病四药两排、三对病 → 药)、`QiliDemo`(书中几例可切换,一步一句人话 + 原文 + 图:干支一格一格数过去、手掌十二位上逆数顺数;末步「照书里的规则算得 · 与书里写的相同」;减弱动态效果时整步淡入)。调试 `DESK_QILI_STEP=<步>`、`DESK_FORM_PICK=<演示键 / 条目键>`。
+
 ## 7 · 回流网站(2026-12-01)
 
 组包的概念卡、典故、命理入门十课接进网站;小史不回流(网站已有家级导读)。卡里的字一个不动,只换坐标、排版。

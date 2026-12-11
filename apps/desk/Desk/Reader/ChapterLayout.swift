@@ -1631,7 +1631,30 @@ final class ChapterLayout {
                             range: NSRange(location: 0, length: p.length))
             return p
         }
-        let strip = needsLine != nil || figsLine != nil
+        // 章首一行「三种声音」(神峰通考,观数第 5 批后半):这一章有说话人标记、且书里有整段淡染的声音才出——张楠(主题色)· 旧说 · 后人补入
+        let voiceLine: ((CGFloat) -> NSAttributedString)? = {
+            guard let study, study.hasTones, !study.marks(ch: ch.no).values.allSatisfy({ $0.says.isEmpty }) else { return nil }
+            let voices = study.speakers.sorted { (a, b) in (a.value.tone == nil ? 0 : a.value.tone == "old" ? 1 : 2, a.key) < (b.value.tone == nil ? 0 : b.value.tone == "old" ? 1 : 2, b.key) }
+            return { spacing in
+                let ps = NSMutableParagraphStyle()
+                ps.paragraphSpacing = spacing
+                ps.lineSpacing = style.fontSize * 0.4
+                let size = max(13, style.fontSize * 0.56)
+                let p = NSMutableAttributedString(string: "三种声音".map(String.init).joined(separator: "\u{2060}") + "\u{2003}", attributes: [
+                    .font: UIFont.systemFont(ofSize: size, weight: .semibold), .foregroundColor: style.soft, .kern: 1])
+                for (n, (_, sp)) in voices.enumerated() {
+                    if n > 0 { p.append(NSAttributedString(string: "\u{2002}·\u{2002}", attributes: [.font: UIFont.systemFont(ofSize: size), .foregroundColor: style.faint])) }
+                    let col = sp.tone.map { VoiceTone.strong($0) } ?? style.accent
+                    p.append(NSAttributedString(string: "\u{25A0}\u{2060}" + sp.name.map(String.init).joined(separator: "\u{2060}"), attributes: [.font: UIFont.systemFont(ofSize: size, weight: .medium), .foregroundColor: col]))
+                }
+                Self.wrapJoined(p, width: style.pageWidth)
+                p.append(NSAttributedString(string: "\n", attributes: [.font: UIFont.systemFont(ofSize: size)]))
+                p.addAttributes([.paragraphStyle: ps, .deskSeg: -1, .deskNeeds: "三种声音\u{FF1A}" + voices.map { $0.value.name }.joined(separator: "、") + "\u{FF1B}张楠只染开口，旧说与后人补入整段淡染"],
+                                range: NSRange(location: 0, length: p.length))
+                return p
+            }
+        }()
+        let strip = needsLine != nil || figsLine != nil || voiceLine != nil
         let below = skel != nil || dis != nil || strip      // 章题下面还接着骨架 / 拆这一卷那两行 / 前置条 / 本章图
         if !ch.title.isEmpty {
             // 卦名下面一行:读音 + 一句提要;传的第一章:篇首一段说明
@@ -1689,8 +1712,9 @@ final class ChapterLayout {
         } else if dis != nil {
             out.append(disLine(strip ? style.fontSize * 0.55 : style.fontSize * 1.2))
         }
-        if let needsLine { out.append(needsLine(figsLine != nil ? style.fontSize * 0.35 : style.fontSize * 1.2)) }
-        if let figsLine { out.append(figsLine(style.fontSize * 1.2)) }
+        if let needsLine { out.append(needsLine(figsLine != nil || voiceLine != nil ? style.fontSize * 0.35 : style.fontSize * 1.2)) }
+        if let figsLine { out.append(figsLine(voiceLine != nil ? style.fontSize * 0.35 : style.fontSize * 1.2)) }
+        if let voiceLine { out.append(voiceLine(style.fontSize * 1.2)) }
         // 格律(规格 §8.8 W1):开着、且这一章在读法包 prosody 里的,章首一行凡例(符号与「依韵书所记,不判合律与否」)
         let prosody = style.prosody ? study?.prosody : nil
         if let pr = prosody, let cfg = pr.chapter(ch.no) { out.append(Self.prosodyLegend(cfg, style: style, center: style.verse || (ch.verse ?? false))) }
@@ -2000,6 +2024,24 @@ final class ChapterLayout {
             // 说话人(规格 §2 F):引出说话的那几个字(第 n 次出现)染主题色。只改颜色,不改字、不加粗,分页不受影响;
             // 点得开的(有汇读或人物卡)另打 .deskSpeaker,轻点由页面按它出汇读 / 人物卡(注释词仍优先)
             let sayRanges = (m?.says ?? []).map { Self.nthRange(s.o, $0.k, $0.n ?? 1) }
+            // 几种声音整段淡染(神峰通考,观数第 5 批后半):说话人带 tone 的(旧说、后人补入),从开口到收口(或到下一个整段开口、段末)整段换色;
+            // 张楠(人)的那几段不染、只染开口。先染整段的、后染段中引文,里层盖外层;只改颜色,分页不受影响
+            if let study, study.hasTones, let says = m?.says, !says.isEmpty {
+                for v in StudyPack.voiceSpans(s.o, says: says) {
+                    guard let tone = study.speaker(v.who)?.tone else {
+                        // 段中套在旧说 / 后人里的张楠(少见):回到正文色
+                        if v.inner { var r = v.range; let e = shift(NSMaxRange(r), true); r.location = shift(r.location, false); r.length = e - r.location; r.location += lead
+                            para.addAttribute(.foregroundColor, value: style.text, range: NSIntersectionRange(r, NSRange(location: 0, length: para.length))) }
+                        continue
+                    }
+                    var r = v.range
+                    let e = shift(NSMaxRange(r), true)
+                    r.location = shift(r.location, false)
+                    r.length = e - r.location
+                    r.location += lead
+                    para.addAttribute(.foregroundColor, value: VoiceTone.body(tone), range: NSIntersectionRange(r, NSRange(location: 0, length: para.length)))
+                }
+            }
             for (si, say) in (m?.says ?? []).enumerated() {
                 guard let raw = sayRanges[si] else { continue }
                 var r = raw
@@ -2008,6 +2050,11 @@ final class ChapterLayout {
                 r.length = end - r.location
                 r.location += lead
                 let sp = study?.speaker(say.who)
+                if let tone = sp?.tone {
+                    // 带 tone 的开口:那一种声音的深色(不走引书的跨书互指,也不出汇读)
+                    para.addAttribute(.foregroundColor, value: VoiceTone.strong(tone), range: r)
+                    continue
+                }
                 if let sp, sp.isBook {
                     // 引书(规格 §5.1 F 扩展):淡一档的颜色;点了走同一处的跨书互指(没有就只着色)
                     para.addAttribute(.foregroundColor, value: style.citeColor, range: r)

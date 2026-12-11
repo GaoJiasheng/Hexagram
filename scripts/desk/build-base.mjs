@@ -20,6 +20,9 @@
 //     <书id>.xing.json    { book, xing } 仅命理组、仅有专属形数据的书:五行大义配属 / 李虚中甲子目录 / 渊海藏遁歌(mingli-xing.mjs,第 4 批)。
 //     <书id>.guali.json   { book, items } 仅增删卜易:卦例(装卦表 + 例句 + 日子 + 书里的话;mingli-gua.mjs,第 5 批)。
 //     <书id>.meihua.json  { book, items } 仅梅花易数:书中给了起卦数的占例(mingli-meihua.mjs,第 5 批)。
+//     <书id>.voices.json  { book, speakers, marks, stats } 仅神峰通考:三种声音的开口(mingli-bolun.mjs,第 5 批后半)。
+//     <书id>.bolun.json   { book, bolun } 仅神峰通考:辟谬 → 立说对照与病药结构(同上)。
+//     <书id>.qili.json    { book, qili } 仅命理探原:卷二起例演示与全书八卷存缺(mingli-qili.mjs,第 5 批后半)。
 //   这一单只出文件,不并进读法包(build-study.mjs 不动)。
 //   机算小表(base-tables.mjs,§6.7「小表按组加」):中医「六经与藏象」「药方索引」、内丹「隐语表」、周易「占辞」——过完真源的闸之后
 //   算出来写进 <组>.base.json 的 tables(真源里没有这个键,也不许有;网站回流只读真源,不带它),再过 checkTables(落点回查)。
@@ -37,6 +40,8 @@ import { deriveFigs, checkFigs } from './mingli-figs.mjs'
 import { deriveXing, checkXing } from './mingli-xing.mjs'
 import { deriveGuali, checkGuali } from './mingli-gua.mjs'
 import { deriveMeihua, checkMeihua } from './mingli-meihua.mjs'
+import { deriveVoices, checkVoices, deriveBolun, checkBolun } from './mingli-bolun.mjs'
+import { deriveQili, checkQili } from './mingli-qili.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'scripts/.cache/desk-base')
@@ -307,6 +312,28 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
           extra[key] = list
           fs.writeFileSync(f, JSON.stringify({ book: id, items: list }) + '\n')
           console.log(`  ${id}.${key}.json:${list.length} 例`)
+        }
+        // 神峰通考:三种声音(说话人)与辟谬 → 立说对照;命理探原:起例演示与八卷存缺(第 5 批后半)。本章图的病药、起例两件指它们,故先出
+        for (const [key, want, derive, check, wrap] of [
+          ['voices', 'shenfeng', (b) => deriveVoices(b), checkVoices, (v) => v],
+          ['bolun', 'shenfeng', () => deriveBolun(), checkBolun, (v) => ({ bolun: v })],
+          ['qili', 'tanyuan', (b, n) => deriveQili(b, n), checkQili, (v) => ({ qili: v })],
+        ]) {
+          const f = path.join(OUT, `${id}.${key}.json`)
+          if (id !== want) { if (fs.existsSync(f)) fs.rmSync(f); continue }
+          const vnotes = []
+          const v = derive(bp, vnotes)
+          for (const n of vnotes) console.log(`  · ${id} ${key}:${n}`)
+          const verr = check(v, bp)
+          for (const e of verr) console.error(`✗ ${id} · ${e}`)
+          if (verr.length) { bad += verr.length; continue }
+          extra[key] = v
+          fs.writeFileSync(f, JSON.stringify({ book: id, ...wrap(v) }) + '\n')
+          if (key === 'voices') {
+            const st = v.stats
+            console.log(`  ${id}.voices.json:标了 ${st.marked} 段(张楠 ${st.zhang} · 旧说 ${st.old} · 后人 ${st.later} · 段中引文 ${st.inner} 处)· 拿不准没标 ${st.unsure} 段 · 命造 ${st.cases} · 小标题 ${st.heads} · 附录正文 ${st.appendix}`)
+          } else if (key === 'bolun') console.log(`  ${id}.bolun.json:辟谬 ${v.miu.length} 条 · 立说 ${v.li.length} 条 · 四病 ${v.bingyao.bing.length} · 四药 ${v.bingyao.yao.length} · 病药对 ${v.bingyao.pairs.length}`)
+          else console.log(`  ${id}.qili.json:起例 ${v.demos.length} 种 ${v.demos.reduce((a, d) => a + d.exs.length, 0)} 例 · 八卷存缺`)
         }
         // 本章图 / 段尾图(第 3 批):章题与「本身是一张表 / 一首口诀」的段 → 底座件 + 初始状态
         const figs = deriveFigs(bp, extra)
