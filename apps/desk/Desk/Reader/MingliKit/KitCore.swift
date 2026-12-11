@@ -168,11 +168,25 @@ struct KitSwitch: View {
     }
 }
 
+// MARK: 精简摆法(自测配图)
+
+/// 自测答完的配图只为「看图」(观数第 4 批收第 3 批的粗糙):件收起拨参数的那几排、盘缩小,对错与图一屏看完,不用再滚。
+private struct KitCompactKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    var kitCompact: Bool {
+        get { self[KitCompactKey.self] }
+        set { self[KitCompactKey.self] = newValue }
+    }
+}
+/// 精简摆法下手机上盘的边长上限。
+let kitCompactDial: CGFloat = 268
+
 // MARK: 盘的尺寸
 
 /// 方形的盘:宽度跟容器走,iPhone 封顶 maxPhone、iPad(宽的尺寸类)封顶 maxPad;content 拿到边长。
 struct KitDial<C: View>: View {
     @Environment(\.horizontalSizeClass) private var hsc
+    @Environment(\.kitCompact) private var compact
     var maxPhone: CGFloat = 400
     var maxPad: CGFloat = 560
     @ViewBuilder let content: (CGFloat) -> C
@@ -181,7 +195,7 @@ struct KitDial<C: View>: View {
             content(min(g.size.width, g.size.height)).frame(width: g.size.width, height: g.size.height)
         }
         .aspectRatio(1, contentMode: .fit)      // 先定方再限宽(反过来写,宽屏上高度仍按整宽取方)
-        .frame(maxWidth: hsc == .regular ? maxPad : maxPhone)
+        .frame(maxWidth: compact ? min(hsc == .regular ? maxPad : maxPhone, hsc == .regular ? 360 : kitCompactDial) : (hsc == .regular ? maxPad : maxPhone))
         .frame(maxWidth: .infinity)
     }
 }

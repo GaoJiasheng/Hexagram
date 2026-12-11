@@ -6,6 +6,7 @@ import UIKit
 /// 「两说」开关(阳顺阴逆 / 阴阳同生同死),可两盘并排对转。点一支 → 这个干在这一支是哪一位、怎么数到的。
 /// 减弱动态效果:不转、不走,直接淡到新位置。
 struct ChangshengWheel: View {
+    @Environment(\.kitCompact) private var compact
     typealias Rule = GanzhiRules.ChangshengRule
     let accent: Color
     var highlight: Set<String> = []
@@ -59,15 +60,17 @@ struct ChangshengWheel: View {
     var body: some View {
         let differ = MingliTables.changshengRulesDiffer(gan)
         VStack(alignment: .leading, spacing: 12) {
-            kitLabel("拨日干")
-            EvenRows {
-                ForEach(GanzhiRules.gan, id: \.self) { g in
-                    PickCell(text: g, color: gColor(g), selected: g == gan, accent: accent, spoken: "天干" + FW.comma + g) { setGan(g) }
+            if !compact {
+                kitLabel("拨日干")
+                EvenRows {
+                    ForEach(GanzhiRules.gan, id: \.self) { g in
+                        PickCell(text: g, color: gColor(g), selected: g == gan, accent: accent, spoken: "天干" + FW.comma + g) { setGan(g) }
+                    }
                 }
+                TwoWay(names: MingliTables.changshengRules.map(MingliTables.changshengRuleName), selected: differ ? rule : 0, disabled: !differ || compare,
+                       accent: accent, spokenPrefix: "阴干怎么排") { i in withAnimation(KitMotion.fade(0.25)) { rule = i }; walkToken += 1 }
+                KitSwitch(label: "两说并排对看", isOn: Binding(get: { compare }, set: { v in withAnimation(KitMotion.fade(0.25)) { compare = v } }), accent: accent)
             }
-            TwoWay(names: MingliTables.changshengRules.map(MingliTables.changshengRuleName), selected: differ ? rule : 0, disabled: !differ || compare,
-                   accent: accent, spokenPrefix: "阴干怎么排") { i in withAnimation(KitMotion.fade(0.25)) { rule = i }; walkToken += 1 }
-            KitSwitch(label: "两说并排对看", isOn: Binding(get: { compare }, set: { v in withAnimation(KitMotion.fade(0.25)) { compare = v } }), accent: accent)
             Text(note(differ)).font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
             if compare {
                 let stack = hsc == .regular ? AnyLayout(HStackLayout(alignment: .top, spacing: 12)) : AnyLayout(VStackLayout(spacing: 14))

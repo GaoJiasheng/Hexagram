@@ -444,6 +444,23 @@ struct BookHomeScreen: View {
                       showCard: { studyRoute = .card(StudyCardRef(book: book.id, raw: $0)) })
     }
 
+    /// 进阶书各自的形(观数第 4 批,BookForms.swift):真诠取格四步、穷通调候矩阵、三命日时表、五行大义配属、李虚中甲子目录、渊海歌诀卡。
+    private var form: MingliForm? { MingliForm.of(book.id) }
+    /// 结构图让给了形(真诠、穷通、三命):书首页不再排原来那张。
+    private var outlineShown: Bool { !(form?.replacesOutline ?? false) }
+    private func formCard(_ pack: BookPack, _ f: MingliForm) -> some View {
+        MingliFormCard(book: book, pack: pack, form: f, accent: accent, open: { read($0, trail: nil) }, more: { studyRoute = .form($0) })
+    }
+
+    /// 调试:DESK_HOME_FORM=1 把「这本书的形」挪到简介下面(手机上截图用)。
+    private var debugFormFirst: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["DESK_HOME_FORM"] == "1"
+        #else
+        false
+        #endif
+    }
+
     /// 调试:DESK_HOME_BASE=1 把「底座」一块挪到简介下面(截前置图用;手机上底座在很下面)。
     private var debugBaseFirst: Bool {
         #if DEBUG
@@ -485,12 +502,13 @@ struct BookHomeScreen: View {
                 facts
                 if let t = MindMapStore.tree(book) { MindMapCard(book: book, tree: t) { mapOpen = HomeMapOpen(walk: false) } }
                 // 结构图是 tree / grid 的,右栏已经是一份目录:左栏的目录收成一行(list / matrix 不重复,照旧)
-                if o.kindValue == .tree || o.kindValue == .grid { foldedChapters(pack) } else { chapters(pack) }
+                if outlineShown && (o.kindValue == .tree || o.kindValue == .grid) { foldedChapters(pack) } else { chapters(pack) }
                 actions
             }
             .frame(maxWidth: .infinity)
             VStack(alignment: .leading, spacing: 18) {
-                shapeCard(pack, o, style: .stack)
+                if let f = form { formCard(pack, f) }
+                if outlineShown { shapeCard(pack, o, style: .stack) }
                 baseSection
             }
             .frame(width: 500)
@@ -522,9 +540,11 @@ struct BookHomeScreen: View {
                                 if !book.brief.isEmpty { Text(book.brief).font(Fonts.song(17)).foregroundStyle(Ink.text).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                                 if let a = book.about { Text(a).font(Fonts.sys(15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true) }
                                 if debugBaseFirst { baseSection }
+                                if debugFormFirst, let pack, let f = form { formCard(pack, f) }
                                 readButtons
                                 if let pack { reciteEntry(pack) }
-                                if let pack, let shape { shapeCard(pack, shape, style: shapeStyle) }
+                                if !debugFormFirst, let pack, let f = form { formCard(pack, f) }
+                                if let pack, let shape, outlineShown { shapeCard(pack, shape, style: shapeStyle) }
                                 if !debugBaseFirst { baseSection }
                                 StudySetsEntry(book: book) { studyRoute = $0 }
                                 facts
@@ -614,6 +634,8 @@ struct BookHomeScreen: View {
                 // DESK_TABLE=<表键>:组包的机算小表(配 DESK_TABLE_PART=块下标、DESK_TABLE_Q=字)
                 if r == nil, let t = env["DESK_TABLE"] { r = .table(t, part: env["DESK_TABLE_PART"].flatMap(Int.init) ?? 0) }
                 if r == nil, let a = env["DESK_ALLUSION"] { r = .allusion(a) }
+                // DESK_FORM=<键>:进阶书的形整页(「tiaohou:甲:寅」「gejue」……)
+                if r == nil, let f = env["DESK_FORM"] { r = .form(f) }
                 if r == nil, let widgetCard { r = .concept(widgetCard) }
                 guard let r else { return }
                 try? await Task.sleep(nanoseconds: 900_000_000); studyRoute = r

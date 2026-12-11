@@ -15,6 +15,7 @@ struct ZhiRing: View {
     @State private var sel: String?
     @State private var showCang: Bool
     @Environment(\.accessibilityReduceMotion) private var sysReduce
+    @Environment(\.kitCompact) private var compact
     private var reduce: Bool { sysReduce || KitMotion.forceReduce }
 
     /// 圈外月份:子为十一月之建……亥为十月。
@@ -33,7 +34,7 @@ struct ZhiRing: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            ChipFlow(spacing: 6) {
+            if !compact { ChipFlow(spacing: 6) {
                 ForEach(Rel.allCases, id: \.self) { k in
                     KitChip(label: k.label, spoken: k.label + FW.comma + k.shape, isOn: on.contains(k), accent: accent, swatch: { swatch(k) }) {
                         withAnimation(KitMotion.fade(0.22)) { if on.contains(k) { on.remove(k) } else { on.insert(k) } }
@@ -42,7 +43,7 @@ struct ZhiRing: View {
                 KitChip(label: "藏干", spoken: "圈内藏干", isOn: showCang, accent: accent, swatch: {
                     Text("甲").font(Fonts.song(10, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                 }) { withAnimation(KitMotion.fade(0.22)) { showCang.toggle() } }
-            }
+            } }
             KitDial(maxPhone: 400, maxPad: 540) { s in
                 let c = CGPoint(x: s / 2, y: s / 2)
                 let r = s / 2 - 50
@@ -65,8 +66,8 @@ struct ZhiRing: View {
                     }
                 }
             }
-            Text("子在下\u{FF08}北\u{FF09}、卯在左\u{FF08}东\u{FF09}、午在上\u{FF08}南\u{FF09}、酉在右\u{FF08}西\u{FF09}\u{FF1B}圈外是各支所建之月\u{FF0C}圈内是藏干。")
-                .font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
+            if !compact { Text("子在下\u{FF08}北\u{FF09}、卯在左\u{FF08}东\u{FF09}、午在上\u{FF08}南\u{FF09}、酉在右\u{FF08}西\u{FF09}\u{FF1B}圈外是各支所建之月\u{FF0C}圈内是藏干。")
+                .font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true) }
             KitDetail(data: sel.flatMap(KitText.zhi), hint: "点一个地支\u{FF0C}看它的藏干与它牵动的合冲刑害。", accent: accent)
         }
         .kitDebugAuto { v in if GanzhiRules.isZhi(v) { withAnimation(KitMotion.fade(0.2)) { sel = v } } }

@@ -135,7 +135,7 @@ final class FontStore {
     /// 拉最新清单(设置面板打开时)。取不到就用本机存的。
     func refreshIndex() async {
         do {
-            let (data, resp) = try await Library.session.data(from: Self.base.appendingPathComponent("index.json"))
+            let (data, resp) = try await Library.session.data(for: Library.freshRequest(Self.base.appendingPathComponent("index.json")))
             guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
             let i = try JSONDecoder().decode(Index.self, from: data)
             entries = i.fonts

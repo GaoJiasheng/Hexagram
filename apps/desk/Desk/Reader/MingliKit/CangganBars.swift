@@ -57,7 +57,7 @@ struct CangganBars: View {
             }
             FadeScroll {
                 HStack(alignment: .bottom, spacing: 6) {
-                    ForEach(MingliTables.monthOrder, id: \.self) { z in column(z) }
+                    ForEach(MingliTables.monthOrder, id: \.self) { z in column(z).id("cg:" + z) }   // id:宿主可把某一支滚进屏(歌诀卡)
                 }
                 .padding(.vertical, 4)
             }

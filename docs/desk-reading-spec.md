@@ -685,6 +685,19 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 - **背诵只收韵语**(`scripts/desk/mingli-recite.mjs`):观数组读法包的「歌诀」组由 `build-study` 全书逐段机筛重取——四句以上、每句 4–7 字、句长至多两种、偶数句句末字过半同属平水韵一部;非真韵语书另过断语词表 `VERDICT_RE`(吉凶贵贱、科甲功名、僧道孤贫……)。真韵语书(渊海子平、滴天髓阐微、珞琭子、玉照定真经)照录不筛断语;珞琭子是赋体,押韵按平水韵或词林正韵任一两处相合;玉照取经文层(偶数段、≤ 30 字);滴天髓「原文歌诀」整组保留。不足 8 条不出这一组,点名它的「接下句」一并去掉。`machine-extras` 的 `extrasH` 用同一把尺子;`check-desk-study` 对观数组的书逐条复核。
 - **泛举的列举**(`build-base.mjs` 的 `isEnumeration`):「、」连着五个以上干支、日时成对(「癸亥癸丑、癸丑癸亥」)、分隔「、」「，」夹杂且连着的一串不是 4 的倍数——都记泛举,不当命例、不认大运;不连着的一串大运中间有「，」的不当大运(那是逗号隔开的另几个命例)。
 - App:阅读页章首「本章图」行(`ChapterLayout`,在前置条下)、段尾「图」签,点了开 `FigCardPage`(`Reader/MingliKit/ChapterFigs.swift`);详注点线分层(书挂了带概念的组包时,注的词头等于概念名 / 别称的画朱色细实线、普通注淡点线,设置「只显概念词」收起淡点线);自测配图(`MingliQuiz.figure`);带读十课概念步嵌件(`BasePack.conceptFig`);书首页「底座」前置图(`BaseGraph`,传递归约后的直接前置画箭头);「全部概念」按前置层分组。
+  第 4 批改:段长 > 120 字的段尾图挂到段首(段尾那一枚常落到下一页;表本就在开头 80 字内);底座图横滑时,每层屏外的节点在那一侧边缘收成一枚「六合 +2 ›」,点了滑过去;自测配图用精简摆法(`kitCompact`:收起拨参数的几排、手机上盘 ≤ 268 点)。
+
+### 6.11 观数:进阶书各自的形 `xing`、新五本并进组包(2026-12-11,书桌观数组第 4 批)
+
+- **读法包 `xing`**(机算 / 少量策展,`MACHINE_KEYS` 含 `xing`,真源里不许写):`scripts/desk/mingli-xing.mjs` 的 `deriveXing` → `build-base.mjs` 写 `scripts/.cache/desk-base/<书>.xing.json` → `build-study` 的 `attachBase` 并进根键 `xing`。一本书至多一份:
+  - `peishu`(五行大义):`{ kind, title, note, cols: 木火土金水, rows: [{ key, title, ch }], cells: { '<行键>|<五行>': { v, at: { ch, seg, k }, alt?: { v, at, who } } } }`。行 = 原书讲配属的那几段(方位、四时、干支、生成数、五色、五音、五味、五藏、五常、五事、五星、五帝,策展表在脚本里);`v` 照原书的字(「徴」不改);`k` 是原文子串,**须含 `v` 的每个汉字与这一列的五行字**(配属须是原书明说的);五常两格并陈原书所引另一说(郑玄注《中庸》、诗纬以土为智、水为信)。
+  - `jiazi`(李虚中命书):`{ kind, ch: 1, items: { '<干支>': { seg, k } } }`,卷上六十条逐条落段,`k` 是那一条的头一句、以干支起;六十条齐、照甲子之序。
+  - `gejue`(渊海子平):`{ kind, at: { ch: 3, seg: 0 }, lines: [{ zhi, gans, k }] }`,地支藏遁歌十二句,与网站 `YuanhaiGejuePage` 同一口径;闸与引擎藏干表逐支互校(集合相等),改错一字即拦。
+  闸 `checkXing`(build-base 与 check-desk-study 两处);`scripts/desk/mingli-xing.test.js`。
+- 子平真诠的取格四步(`MingliGeju`)、穷通的调候矩阵(组包 `tiaohou`,13 处 `unsure` 角标)、三命的日时表(读法包 `outline` 里 60 × 12 那张 matrix,时柱由五鼠遁现算)都用现成数据,不进 `xing`。
+- App(`Reader/MingliKit/BookForms.swift`):书首页「这本书的形」一块——真诠 / 穷通 / 三命换掉原结构图,五行大义 / 李虚中排在结构图前,渊海是歌诀卡入口(整页走表单一层 `.form("gejue")`);入口 `@form:<键>`(`StudyEntry.form` / `StudyRoute.form`);穷通阅读页页脚「丙日 · 正月」随读到的那一节走,点了开矩阵停在那一格;概念卡「格局」挂取格四步、「调候」挂调候矩阵;白话 `geju` 件改用同一个 `GejuSteps`。
+- **新五本并进组包**:神峰通考、命理探原、增删卜易、梅花易数、紫微斗数全书加进 `scripts/authored/desk-base/mingli.json` 的 `books`;前置条、命例(四柱)、本章图 / 段尾图、点线分层随之生效。它们没有人写的读法包真源,`build-study` 出只含机算键的包,背诵照 §6.10 的尺子机取「歌诀」组(够 8 条才出,连同「接下句」自测)。专属件(卦例盘、梅花起卦、紫微安星、驳论对照、起例演示)在第 5 批。
+- App 取书目清单 `manifest.json` 与字体索引 `fonts/index.json` 一律 `reloadIgnoringLocalCacheData`(`Library.freshRequest`):这两份「指路」的文件名不变,本机服务若给了可缓存的头,URLCache 会一直给旧清单;内容包、读法包、组包按内容哈希命名,照常缓存。
 
 ## 7 · 回流网站(2026-12-01)
 

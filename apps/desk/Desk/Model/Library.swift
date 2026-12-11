@@ -29,9 +29,9 @@ final class Library {
     #if DEBUG
     /// 调试时从本机起的静态服务取内容包:cd <仓库>/public && python3 -m http.server 8765
     // DESK_BASE 另作组包的调试顶替(「组=路径」,见 BaseStore):值里有「://」的才当地址
-    static let base = URL(string: ProcessInfo.processInfo.environment["DESK_BASE"].flatMap { $0.contains("://") ? $0 : nil } ?? "http://localhost:8765/desk/v1/")!
+    nonisolated static let base = URL(string: ProcessInfo.processInfo.environment["DESK_BASE"].flatMap { $0.contains("://") ? $0 : nil } ?? "http://localhost:8765/desk/v1/")!
     #else
-    static let base = URL(string: "https://hexa.gavin.pub/desk/v1/")!
+    nonisolated static let base = URL(string: "https://hexa.gavin.pub/desk/v1/")!
     #endif
 
     private let dir: URL = {
@@ -77,7 +77,7 @@ final class Library {
         refreshing = true
         defer { refreshing = false }
         do {
-            let (data, resp) = try await Self.session.data(from: Self.base.appendingPathComponent("manifest.json"))
+            let (data, resp) = try await Self.session.data(for: Self.manifestRequest)
             guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
             let m = try JSONDecoder().decode(Manifest.self, from: data)
             manifest = m
@@ -91,6 +91,16 @@ final class Library {
             if manifest == nil { loadError = "书目取不到。检查一下网络，或者稍后再试。" }
         }
     }
+
+    /// 不带内容哈希的索引文件(书目 manifest.json、字体 fonts/index.json):每次都向服务器要,不用 URLCache 里的旧副本(2026-12-11 观数第 4 批)。
+    /// 内容包、读法包、组包的文件名带内容哈希,内容变了名字就变,照常走缓存;只有这几份「指路」的文件名不变,
+    /// 服务器若给了可缓存的头(本机 python http.server 只给 Last-Modified,URLCache 按启发式当新鲜),App 就一直拿旧清单、
+    /// ensure 比对的也是旧文件名,新出的读法包永远下不来。线上 Cloudflare Pages 对 /desk/v1/ 没有 _headers 规则、走默认的
+    /// 「max-age=0, must-revalidate」,每次都会回源核对,不受影响;这里不依赖服务器怎么配,App 自己不缓存。
+    nonisolated static func freshRequest(_ url: URL) -> URLRequest {
+        URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+    }
+    nonisolated static var manifestRequest: URLRequest { freshRequest(base.appendingPathComponent("manifest.json")) }
 
     /// 取书目与内容包用:连不上时 20 秒内报错(不让转圈一直转下去),不等网络恢复。
     static let session: URLSession = {

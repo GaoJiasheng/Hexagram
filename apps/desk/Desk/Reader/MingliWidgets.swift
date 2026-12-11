@@ -72,11 +72,16 @@ extension BasePack {
 /// 没有 widget 键、按卡名挂件的四张底座卡。
 enum KitExtra: String, CaseIterable {
     case jiazi, qizhu, canggan, sanxing
+    /// 观数第 4 批:「格局」卡挂真诠的取格四步、「调候」卡挂穷通的调候矩阵(与书首页的形是同一个视图)。
+    case geju, tiaohou
     static func forConcept(_ name: String) -> KitExtra? {
-        ["六十甲子": .jiazi, "四柱": .qizhu, "人元": .canggan, "三刑": .sanxing][name]
+        ["六十甲子": .jiazi, "四柱": .qizhu, "人元": .canggan, "三刑": .sanxing, "格局": .geju, "调候": .tiaohou][name]
     }
     var title: String {
-        switch self { case .jiazi: return "甲子轮"; case .qizhu: return "起柱演示"; case .canggan: return "藏干柱"; case .sanxing: return "三刑 · 支环" }
+        switch self {
+        case .jiazi: return "甲子轮"; case .qizhu: return "起柱演示"; case .canggan: return "藏干柱"; case .sanxing: return "三刑 · 支环"
+        case .geju: return "取格四步 · 子平真诠"; case .tiaohou: return "调候矩阵 · 穷通宝鉴"
+        }
     }
 }
 
@@ -148,6 +153,9 @@ struct MingliWidget: View {
         case .extra(.qizhu): QizhuDemo(hour: seed.rule == 1, gan: seed.pick, accent: accent)
         case .extra(.canggan): CangganBars(siling: seed.rule == 1, selected: seed.pick, accent: accent)
         case .extra(.sanxing): ZhiRing(show: [.xing], selected: seed.pick, accent: accent, accent2: a2)
+        case .extra(.geju): GejuSteps(accent: accent, here: book.id, open: jump)
+        case .extra(.tiaohou):
+            if let t = BaseStore.shared.pack(for: book.id)?.tiaohou { TiaohouMatrix(t: t, accent: accent, open: jump) }
         }
     }
 }
@@ -415,7 +423,7 @@ extension BasePack {
         case .qizhu: return f("qizhu")
         case .canggan: return f("canggan")
         case .sanxing: return f("zhi", StudyPack.FigState(show: ["xing"]))
-        case nil: return nil
+        case .geju, .tiaohou, nil: return nil
         }
     }
 }

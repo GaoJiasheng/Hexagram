@@ -5,6 +5,7 @@ import UIKit
 /// 拨日主 → 十干整圈转,把日主那一行转进「同我」,各干的十神名淡出淡入换上新名——讲的是「十神是相对关系」。
 /// 点一干 → 为什么是这一神;点盘心 → 日主是什么。减弱动态效果:不转,直接淡到新位置。
 struct ShishenDial: View {
+    @Environment(\.kitCompact) private var compact
     let accent: Color
     /// 预先描一圈的干或十神名。
     var highlight: Set<String> = []
@@ -36,10 +37,12 @@ struct ShishenDial: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            kitLabel("拨日主")
-            EvenRows {
-                ForEach(GanzhiRules.gan, id: \.self) { g in
-                    PickCell(text: g, color: gColor(g), selected: g == day, accent: accent, spoken: "日主" + FW.comma + g) { setDay(g) }
+            if !compact {
+                kitLabel("拨日主")
+                EvenRows {
+                    ForEach(GanzhiRules.gan, id: \.self) { g in
+                        PickCell(text: g, color: gColor(g), selected: g == day, accent: accent, spoken: "日主" + FW.comma + g) { setDay(g) }
+                    }
                 }
             }
             KitDial(maxPhone: 380, maxPad: 520) { s in

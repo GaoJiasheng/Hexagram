@@ -17,6 +17,7 @@
 //   一书多组:有概念组的书归概念组(典故组里用处落在这些书上的典故,构建时并进概念组的组包;典故组的 books 去掉这些书)——见 resolveBases。
 //   没有真源的组(命理在概念表审完前就没有):照样出 pillars(--pillars-only 的效果),needs 与 base.json 不出。
 //     <书id>.figs.json    { book, items: [{ ch, seg?, kit, s?, lit?, why, k }] } 仅命理组:章首「本章图」与段尾「图」(mingli-figs.mjs,第 3 批)。
+//     <书id>.xing.json    { book, xing } 仅命理组、仅有专属形数据的书:五行大义配属 / 李虚中甲子目录 / 渊海藏遁歌(mingli-xing.mjs,第 4 批)。
 //   这一单只出文件,不并进读法包(build-study.mjs 不动)。
 //   机算小表(base-tables.mjs,§6.7「小表按组加」):中医「六经与藏象」「药方索引」、内丹「隐语表」、周易「占辞」——过完真源的闸之后
 //   算出来写进 <组>.base.json 的 tables(真源里没有这个键,也不许有;网站回流只读真源,不带它),再过 checkTables(落点回查)。
@@ -31,6 +32,7 @@ import { BATCHES } from './concepts-lib.mjs'
 import { deriveTables, checkTables } from './base-tables.mjs'
 import { deriveWalk, checkWalk, deriveTiaohou, checkTiaohou } from './mingli-extras.mjs'
 import { deriveFigs, checkFigs } from './mingli-figs.mjs'
+import { deriveXing, checkXing } from './mingli-xing.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'scripts/.cache/desk-base')
@@ -295,6 +297,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         fs.writeFileSync(path.join(OUT, `${id}.figs.json`), JSON.stringify({ book: id, items: figs }) + '\n')
         const fh = figs.filter((f) => f.seg == null)
         console.log(`  ${id}.figs.json:章首图 ${fh.length} 枚 / ${new Set(fh.map((f) => f.ch)).size} 章 · 段尾图 ${figs.length - fh.length} 枚`)
+        // 进阶书各自的形(第 4 批,mingli-xing.mjs):五行大义配属总图、李虚中甲子目录、渊海藏遁歌卡
+        const xnotes = []
+        const xing = deriveXing(id, bp, xnotes)
+        for (const n of xnotes) console.log(`  · ${id} 形:${n}`)
+        if (xing) {
+          const xerr = checkXing(xing, bp, id)
+          for (const e of xerr) console.error(`✗ ${id} · ${e}`)
+          if (xerr.length) { bad += xerr.length; continue }
+          fs.writeFileSync(path.join(OUT, `${id}.xing.json`), JSON.stringify({ book: id, xing }) + '\n')
+          console.log(`  ${id}.xing.json:${xing.kind}`)
+        } else if (fs.existsSync(path.join(OUT, `${id}.xing.json`))) fs.rmSync(path.join(OUT, `${id}.xing.json`))
         // 命例走读(站内 src/data/mingli/cases/<书>.json 有才出;滴天髓 17 例)
         const cp = path.join(ROOT, `src/data/mingli/cases/${id}.json`)
         if (fs.existsSync(cp)) {

@@ -686,40 +686,73 @@ struct BaseGraph: View {
     let seen: Set<String>
     let accent: Color
     var open: (String) -> Void
+    /// 各节点在图内容里的框(图的坐标,不随横滑变)。
+    @State private var frames: [String: CGRect] = [:]
+    /// 横滑到哪儿、看得见的宽(屏外节点的边缘提示要用)。
+    @State private var offset: CGFloat = 0
+    @State private var outer: CGFloat = 0
 
-    private struct Anchors: PreferenceKey {
-        static let defaultValue: [String: Anchor<CGRect>] = [:]
-        static func reduce(value: inout [String: Anchor<CGRect>], nextValue: () -> [String: Anchor<CGRect>]) { value.merge(nextValue()) { $1 } }
+    private struct Frames: PreferenceKey {
+        static let defaultValue: [String: CGRect] = [:]
+        static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) { value.merge(nextValue()) { $1 } }
+    }
+    private struct Offset: PreferenceKey {
+        static let defaultValue: CGFloat = 0
+        static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+    }
+
+    /// 屏外节点的边缘提示(观数第 4 批收第 3 批的粗糙):iPhone 上一层放不下、横滑时,箭头指向的节点在屏外、箭头被视口截断,
+    /// 看不出指向哪里。每一层屏外的节点在那一侧边缘收成一枚「六合 等 3 ›」,点了滑过去。
+    struct Hint: Equatable, Identifiable {
+        enum Side: Equatable { case left, right }
+        let row: Int
+        let side: Side
+        let ids: [String]
+        var id: String { "\(row)\(side == .left ? "L" : "R")" }
+    }
+    /// 一层里有一截落在视口(offset … offset + width)外的节点,按侧归组;都看得全就没有。纯函数(单测)。
+    static func hints(rows: [[String]], frames: [String: CGRect], offset: CGFloat, width: CGFloat, margin: CGFloat = 2) -> [Hint] {
+        guard width > 0 else { return [] }
+        var out: [Hint] = []
+        for (i, ids) in rows.enumerated() {
+            let left = ids.filter { frames[$0].map { $0.minX < offset - margin } ?? false }
+            let right = ids.filter { frames[$0].map { $0.maxX > offset + width + margin } ?? false }
+            if !left.isEmpty { out.append(Hint(row: i, side: .left, ids: left)) }
+            if !right.isEmpty { out.append(Hint(row: i, side: .right, ids: right)) }
+        }
+        return out
     }
 
     var body: some View {
         let rows = base.graphLayers(layers)
         let edges = base.prereqEdges(rows.flatMap { $0 })
         let layerOf: [String: Int] = Dictionary(uniqueKeysWithValues: rows.enumerated().flatMap { i, ids in ids.map { ($0, i) } })
-        // 一层一行、不折行(折了行箭头就得穿过同一层的卡);放不下就横滑(右缘渐隐提示,规矩 §1 第 6 条)
-        FadeScroll {
-            VStack(alignment: .leading, spacing: 30) {
-                ForEach(Array(rows.enumerated()), id: \.offset) { i, ids in
-                    HStack(spacing: 10) {
-                        ForEach(ids, id: \.self) { id in
-                            ConceptChip(name: base.concepts[id]?.name ?? id, seen: seen.contains(id), showSeen: true, accent: accent) { open(id) }
-                                .background(Ink.card, in: Capsule())       // 实底:箭头从卡底下穿过时不透出来
-                                .anchorPreference(key: Anchors.self, value: .bounds) { [id: $0] }
-                                .accessibilityHint(needsLine(id))
+        let hints = Self.hints(rows: rows, frames: frames, offset: offset, width: outer)
+        // 一层一行、不折行(折了行箭头就得穿过同一层的卡);放不下就横滑,屏外的节点在边缘留一枚提示(规矩 §1 第 6 条:不许裁)
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 30) {
+                    ForEach(Array(rows.enumerated()), id: \.offset) { i, ids in
+                        HStack(spacing: 10) {
+                            ForEach(ids, id: \.self) { id in
+                                ConceptChip(name: base.concepts[id]?.name ?? id, seen: seen.contains(id), showSeen: true, accent: accent) { open(id) }
+                                    .background(Ink.card, in: Capsule())       // 实底:箭头从卡底下穿过时不透出来
+                                    .background(GeometryReader { g in Color.clear.preference(key: Frames.self, value: [id: g.frame(in: .named("baseGraph"))]) })
+                                    .id(id)
+                                    .accessibilityHint(needsLine(id))
+                            }
                         }
+                        .fixedSize()
+                        .accessibilityElement(children: .contain)
+                        .accessibilityLabel("第 \(i + 1) 层")
                     }
-                    .fixedSize()
-                    .accessibilityElement(children: .contain)
-                    .accessibilityLabel("第 \(i + 1) 层")
                 }
-            }
-            .padding(.vertical, 2).padding(.horizontal, 4)
-            .backgroundPreferenceValue(Anchors.self) { a in
-                GeometryReader { g in
+                .padding(.vertical, 2).padding(.horizontal, 4)
+                .coordinateSpace(name: "baseGraph")
+                .background(alignment: .topLeading) {
                     Canvas { ctx, _ in
                         for e in edges {
-                            guard let fa = a[e.from], let ta = a[e.to] else { continue }
-                            let f = g[fa], t = g[ta]
+                            guard let f = frames[e.from], let t = frames[e.to] else { continue }
                             let p0 = CGPoint(x: f.midX, y: f.maxY + 1), p1 = CGPoint(x: t.midX, y: t.minY - 2)
                             guard p1.y > p0.y + 4 else { continue }
                             let dy = (p1.y - p0.y) * 0.5
@@ -735,10 +768,57 @@ struct BaseGraph: View {
                             ctx.fill(head, with: .color(accent.opacity(lit ? 0.6 : 0.3)))
                         }
                     }
+                    .accessibilityHidden(true)
                 }
-                .accessibilityHidden(true)
+                .background(GeometryReader { g in Color.clear.preference(key: Offset.self, value: -g.frame(in: .named("baseGraphScroll")).minX) })
             }
+            .coordinateSpace(name: "baseGraphScroll")
+            .onPreferenceChange(Frames.self) { frames = $0 }
+            .onPreferenceChange(Offset.self) { offset = $0 }
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { outer = $0 }
+            .overlay(alignment: .topLeading) {
+                ZStack(alignment: .topLeading) {
+                    ForEach(hints) { h in
+                        HStack(spacing: 0) {
+                            if h.side == .right { Spacer(minLength: 0) }
+                            hintChip(h)
+                                .onTapGesture {
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    withAnimation(.easeOut(duration: 0.3)) { proxy.scrollTo(h.side == .right ? h.ids.last! : h.ids.first!, anchor: h.side == .right ? .trailing : .leading) }
+                                }
+                            if h.side == .left { Spacer(minLength: 0) }
+                        }
+                        .frame(width: max(outer, 1))
+                        // 摆在这一层上方的空当里(层距 30):出屏的箭头正从这里穿出去,提示就落在箭头出屏处,也不压住看得见的节点
+                        .offset(y: max(0, (frames[h.ids[0]]?.minY ?? 0) - 15) - 22)
+                        .transition(.opacity)
+                    }
+                }
+            }
+            .animation(.easeOut(duration: 0.18), value: hints)
         }
+    }
+
+    /// 边缘那一枚:实底胶囊,写屏外第一个节点的名字(还有几个)和方向。
+    private func hintChip(_ h: Hint) -> some View {
+        let name = base.concepts[h.side == .right ? h.ids[0] : h.ids.last!]?.name ?? ""
+        let more = h.ids.count > 1 ? " +\(h.ids.count - 1)" : ""
+        return HStack(spacing: 2) {
+            if h.side == .left { Image(systemName: "chevron.left").font(Fonts.sys(9, weight: .bold)) }
+            Text(name + more).font(Fonts.sys(11.5, weight: .semibold)).lineLimit(1).fixedSize()
+            if h.side == .right { Image(systemName: "chevron.right").font(Fonts.sys(9, weight: .bold)) }
+        }
+        .foregroundStyle(accent)
+        .padding(.horizontal, 8).frame(height: 28)
+        .background(Ink.card, in: Capsule())
+        .overlay(Capsule().stroke(accent.opacity(0.45), lineWidth: 1))
+        .shadow(color: .black.opacity(0.08), radius: 4, x: h.side == .right ? -2 : 2)
+        .frame(minWidth: 44, minHeight: 44)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel((h.side == .right ? "右边屏外" : "左边屏外") + "还有" + h.ids.compactMap { base.concepts[$0]?.name }.joined(separator: "、"))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint("滑过去")
     }
 
     /// 读屏:这张卡先要懂哪几张。

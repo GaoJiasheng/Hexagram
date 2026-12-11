@@ -515,6 +515,31 @@ struct StudyPack: Decodable {
         var siling: Bool? = nil
         var hour: Bool? = nil
     }
+    /// 进阶书各自的形(机算 / 少量策展,观数第 4 批;规格 §6.11):五行大义配属总图(peishu)、李虚中卷上甲子目录(jiazi)、
+    /// 渊海藏遁歌卡(gejue)。各书至多一份;不认识的 kind 当没有。
+    var xing: Xing?
+    struct Xing: Decodable, Hashable {
+        var kind: String
+        var title: String?
+        var note: String?
+        // peishu
+        var cols: [String]?
+        var rows: [Row]?
+        var cells: [String: Cell]?
+        // jiazi
+        var ch: Int?
+        var items: [String: Item]?
+        // gejue
+        var at: Loc?
+        var lines: [Line]?
+        struct Row: Decodable, Hashable { var key: String; var title: String; var ch: Int }
+        struct Cell: Decodable, Hashable { var v: String; var at: Loc; var alt: Alt? }
+        struct Alt: Decodable, Hashable { var v: String; var at: Loc; var who: String }
+        struct Item: Decodable, Hashable { var seg: Int; var k: String }
+        struct Line: Decodable, Hashable { var zhi: String; var gans: [String]; var k: String }
+        func cell(_ row: String, _ wx: String) -> Cell? { cells?["\(row)|\(wx)"] }
+        static let kinds: Set<String> = ["peishu", "jiazi", "gejue"]
+    }
     /// 章首「本章图」:(figs 下标, 图)。
     func headFigs(ch: Int) -> [(Int, Fig)] { figs.enumerated().filter { $0.element.ch == ch && $0.element.seg == nil }.map { ($0.offset, $0.element) } }
     /// 这一章挂了段尾图的段:段下标 → figs 下标(一段至多一枚)。
@@ -566,6 +591,7 @@ struct StudyPack: Decodable {
         pillars = (try? c.decode([Lenient<PillarSpot>].self, forKey: .pillars))?.compactMap(\.value) ?? []
         walk = (try? c.decode([Lenient<Walk>].self, forKey: .walk))?.compactMap(\.value) ?? []
         figs = (try? c.decode([Lenient<Fig>].self, forKey: .figs))?.compactMap(\.value).filter { FigKit(rawValue: $0.kit) != nil } ?? []
+        xing = (try? c.decode(Xing.self, forKey: .xing)).flatMap { Xing.kinds.contains($0.kind) ? $0 : nil }
         prosody = (try? c.decode(StudyProsody.self, forKey: .prosody)).flatMap { $0.chapters.isEmpty ? nil : $0 }
         sections = Self.pairSections(marks)
         // 跨书落点里写的就是本书的,当本书的落点(covers / 反向记号都按本书算)
@@ -581,7 +607,7 @@ struct StudyPack: Decodable {
         // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
         if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, figs, prosody }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, figs, xing, prosody }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -873,10 +899,13 @@ enum StudyEntry {
     case prosody(ch: Int, seg: Int)
     /// 「@fig:<i>」本章图 / 段尾图(观数第 3 批):读法包 figs 的第 i 枚,点了出那一件、预置好初始状态。
     case fig(Int)
+    /// 「@form:<键>」进阶书的形(观数第 4 批):「tiaohou:甲:寅」调候矩阵停在那一格 ·「gejue」歌诀卡……(BookForms.swift)。
+    case form(String)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
-        if p.count == 2, p[0] == "concept", !p[1].isEmpty { self = .concept(p[1]) }
+        if p.count >= 2, p[0] == "form", MingliForm(rawValue: p[1]) != nil { self = .form(p.dropFirst().joined(separator: ":")) }
+        else if p.count == 2, p[0] == "concept", !p[1].isEmpty { self = .concept(p[1]) }
         else if p.count == 2, p[0] == "pillar", let i = Int(p[1]) { self = .pillar(i) }
         else if p.count == 2, p[0] == "fig", let i = Int(p[1]) { self = .fig(i) }
         else if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
@@ -901,6 +930,7 @@ enum StudyEntry {
         case .pillar(let i): return "@pillar:\(i)"
         case .prosody(let c, let s): return "@prosody:\(c):\(s)"
         case .fig(let i): return "@fig:\(i)"
+        case .form(let k): return "@form:" + k
         }
     }
     /// 旁白自定义动作的名字。
@@ -916,6 +946,7 @@ enum StudyEntry {
         case .pillar: return "命例盘"
         case .prosody: return "逐字格律"
         case .fig: return "看图"
+        case .form: return "回到这本书的形"
         }
     }
 }

@@ -17,9 +17,14 @@ struct JiaziWheel: View {
     @Environment(\.accessibilityReduceMotion) private var sysReduce
     private var reduce: Bool { sysReduce || KitMotion.forceReduce }
 
-    init(selected: String? = nil, filter: String? = nil, accent: Color, highlight: Set<String> = []) {
+    /// 当目录用(李虚中命书卷上,观数第 4 批):这一柱在书里的那一条——点了柱,详情下多一块「原书这一条 + 读这一条 ›」。
+    struct Entry { let head: String; let text: String; let go: () -> Void }
+    var entry: ((String) -> Entry?)? = nil
+
+    init(selected: String? = nil, filter: String? = nil, accent: Color, highlight: Set<String> = [], entry: ((String) -> Entry?)? = nil) {
         self.accent = accent
         self.highlight = highlight
+        self.entry = entry
         let i = selected.flatMap(GanzhiRules.jiaziIndex)
         _sel = State(initialValue: i)
         _filter = State(initialValue: filter.flatMap { GanzhiRules.wuxing.contains($0) ? $0 : nil })
@@ -77,6 +82,7 @@ struct JiaziWheel: View {
             }
             player
             KitDetail(data: active.flatMap(KitText.jiazi) ?? xun.flatMap(KitText.jiaziXun), hint: "点一旬展开\u{FF0C}再点一柱\u{FF0C}看它的纳音与旬空\u{FF1B}或按「走一遍」。", accent: accent)
+            if let i = active, let e = entry?(GanzhiRules.jiazi[i]) { entryBox(e) }
         }
         .task(id: playing) {
             guard playing else { return }
@@ -91,6 +97,31 @@ struct JiaziWheel: View {
         .kitDebugAuto { v in
             if v == "play" { sel = nil; playing = true } else if v.hasPrefix("xun"), let k = Int(v.dropFirst(3)) { open(k) } else if let n = Int(v) { go(n) } else if let i = GanzhiRules.jiaziIndex(v) { choose(i) }
         }
+    }
+
+    /// 书里这一条:头一句加重、往下摘一截,「读这一条 ›」。
+    private func entryBox(_ e: Entry) -> some View {
+        let rest = e.text.hasPrefix(e.head) ? String(e.text.dropFirst(e.head.count)) : e.text
+        let tail = rest.count > 44 ? String(rest.prefix(44)) + "……" : rest
+        return VStack(alignment: .leading, spacing: 8) {
+            Text("原书这一条").font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).kerning(1).foregroundStyle(Ink.faint).accessibilityHidden(true)
+            (Text(e.head).font(Fonts.song(17, bold: true, grow: Fonts.growGrid)).foregroundColor(accent) + Text(tail).font(Fonts.song(16, grow: Fonts.growGrid)).foregroundColor(Ink.text))
+                .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+            Button { UIImpactFeedbackGenerator(style: .light).impactOccurred(); e.go() } label: {
+                HStack(spacing: 4) {
+                    Text("读这一条").font(Fonts.sys(13.5, weight: .semibold, grow: Fonts.growGrid))
+                    Image(systemName: "chevron.right").font(Fonts.sys(10, weight: .bold, grow: Fonts.growGrid)).accessibilityHidden(true)
+                }
+                .foregroundStyle(.white).padding(.horizontal, 12).frame(minHeight: 40)
+                .background(accent, in: Capsule()).contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("读这一条" + FW.comma + e.head)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(accent.opacity(0.06), in: RoundedRectangle(cornerRadius: 12))
+        .transition(.opacity)
     }
 
     // MARK: 总览:六个旬扇区

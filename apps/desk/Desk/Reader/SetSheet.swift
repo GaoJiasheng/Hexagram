@@ -30,8 +30,11 @@ enum StudyRoute: Hashable, Identifiable {
     case table(String, part: Int = 0, q: String? = nil), tableCell(String, part: Int, row: String, col: String)
     /// 本章图 / 段尾图(观数第 3 批,见 MingliKit/FigViews.swift):读法包 figs 的第几枚。
     case fig(Int)
+    /// 进阶书的形(观数第 4 批,见 MingliKit/BookForms.swift):「tiaohou:甲:寅」「gejue」……
+    case form(String)
     var id: String {
         switch self {
+        case .form(let k): return "fm:" + k
         case .fig(let i): return "fg:\(i)"
         case .table(let k, let p, let q): return "t:\(k):\(p):" + (q ?? "")
         case .tableCell(let k, let p, let r, let c): return "tc:\(k):\(p):\(r):\(c)"
@@ -71,6 +74,7 @@ enum StudyRoute: Hashable, Identifiable {
         case .pillar(let i): self = .pillar(i)
         case .prosody(let c, let s): self = .prosody(c, s)
         case .fig(let i): self = .fig(i)
+        case .form(let k): self = .form(k)
         }
     }
     /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
@@ -285,7 +289,7 @@ struct StudyBrowser: View {
                 r
             } else if let study {
                 switch top {
-                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell, .fig: EmptyView()
+                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell, .fig, .form: EmptyView()
                 case .card(let c):
                     StudyCardPage(ref: c, study: study, accent: accent, measured: $measured, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
                                   openSet: { push(.set($0)) })
@@ -382,6 +386,9 @@ struct StudyBrowser: View {
             return AnyView(CourseLessonPage(book: book, pack: pack, base: base, lesson: i, accent: accent,
                                             openConcept: { push(.concept($0)) }, jump: jumpTo,
                                             next: { n in withAnimation(.easeOut(duration: 0.2)) { replaceTop(.lesson(n)) } }))
+        case .form(let k):
+            guard let pack else { return AnyView(EmptyView()) }
+            return AnyView(MingliFormPage(book: book, pack: pack, key: k, accent: accent, jump: jumpTo))
         case .fig(let i):
             // 本章图 / 段尾图:件不要求组包(没有组包只是「看概念卡 ›」不出)
             guard let st = StudyStore.pack(book.id), let f = st.figs[safe: i], let pack else { return AnyView(EmptyView()) }
@@ -410,13 +417,14 @@ struct StudyBrowser: View {
         case .lesson(let i): return BaseStore.shared.pack(for: book.id)?.course[safe: i]?.title ?? "这一课"
         case .pillar: return "命例盘"
         case .fig: return "图"
+        case .form(let k): return MingliForm(rawValue: String(k.split(separator: ":").first ?? "")).map(\.title) ?? "返回"
         case .table(let k, _, _): return BaseStore.shared.pack(for: book.id)?.table(k)?.title ?? "表"
         case .tableCell(let k, let p, let r, _): return BaseStore.shared.pack(for: book.id)?.table(k)?.parts[safe: p]?.rows.first { $0.key == r }?.title ?? "各处"
         default: break
         }
         guard let study else { return "返回" }
         switch stack[stack.count - 2] {
-        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell, .fig: return "返回"
+        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell, .fig, .form: return "返回"
         case .card(let c): return study.card(c.key)?.name ?? "说明"
         case .set(let k): return study.set(k)?.name ?? "汇读"
         case .index(let k): return study.index(k)?.title ?? "目录"

@@ -299,7 +299,9 @@ struct QuizScreen: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(picked == nil ? "在图上找这几支" : "图上看").font(Fonts.sys(12.5, weight: .semibold)).kerning(1.5).foregroundStyle(theme.accentColor)
                 .accessibilityHidden(true)
+            // 精简摆法:收起拨参数的那几排、盘缩小,答完对错与图一屏看完(观数第 4 批收第 3 批的粗糙)
             FigKitView(fig: f, accent: theme.accentColor, accent2: theme.accent2Color)
+                .environment(\.kitCompact, true)
                 .frame(maxWidth: 380)
                 .frame(maxWidth: .infinity)
             KitFoot()

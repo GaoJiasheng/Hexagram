@@ -6,7 +6,7 @@
 //   drafts/ 子目录是各书代理的草稿,不扫;转正式用 scripts/desk/study/normalize-draft.mjs <id>。
 //   组包接线(docs/desk-reading-spec.md §1 / §6.4b):书若属某个组包(scripts/authored/desk-base/<组>.json 的 books),把
 //     scripts/.cache/desk-base/<书>.needs.json / .pillars.json(build-base 的机算产物)并进读法包的 needs / pillars,另写 base: "<组>"。
-//     这三个键(观数另有 walk:<书>.walk.json,命例走读;figs:<书>.figs.json,本章图与段尾图)不由人写——真源里出现算错。属于组包但没有人写真源的书(命理九本),出一份只含机算键的读法包 {book, v:1, base, needs, pillars}
+//     这三个键(观数另有 walk:<书>.walk.json,命例走读;figs:<书>.figs.json,本章图与段尾图;xing:<书>.xing.json,进阶书的形)不由人写——真源里出现算错。属于组包但没有人写真源的书(命理九本),出一份只含机算键的读法包 {book, v:1, base, needs, pillars}
 //     (空的键省掉,三样全空就不出包);不带参数时这些书一并出,带书 id 时只出点名的。
 //     先决条件:要出的书所在的组,若 scripts/.cache/desk-base/<组>.base.json 不在、比真源旧、或书的 needs.json 缺,
 //     这里自动先调 `build-base.mjs <组>`(过不了闸就整体报错退出);发版脚本里也显式先跑一遍 build-base,两处并不冲突。
@@ -19,7 +19,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadSources, resolveBases, isConceptGroup } from './build-base.mjs'
 import { checkStudy, collectBackrefs, loadBookPack, makeBookGetter, TOP_KEYS, STUDY_CACHE, BASE_CACHE, BASE_AUTHORED, MACHINE_KEYS } from './check-desk-study.mjs'
-import { applyMingliRecite } from './mingli-recite.mjs'
+import { applyMingliRecite, deriveGejue } from './mingli-recite.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'))
@@ -268,13 +268,23 @@ function attachBase(out) {
   const walk = pillars.length ? rd(`${out.book}.walk.json`)?.items || [] : []
   // 本章图 / 段尾图(观数第 3 批,mingli-figs.mjs)
   const figs = rd(`${out.book}.figs.json`)?.items || []
+  // 进阶书各自的形(观数第 4 批,mingli-xing.mjs)
+  const xing = rd(`${out.book}.xing.json`)?.xing || null
   // 没有前置条、没有四柱的书也要挂上组包(只有典故的组:古文、诗词曲、儒、法、纵横——不挂的话 App 里这本书的典故永远出不来)
-  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(figs.length ? { figs } : {}) }
+  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(figs.length ? { figs } : {}), ...(xing ? { xing } : {}) }
 }
 // 属于组包、没有人写真源的书:只含机算键的读法包;全空返回 null
+// 观数组没有人写真源的书(第 4 批并进来的新五本):背诵照观数组那把尺子(mingli-recite.mjs)机取「歌诀」组,够 8 条才出,连同「接下句」自测。
 function assembleBaseOnly(id) {
-  const out = attachBase({ book: id, v: 1 })
-  return out.base ? { out: ordered(out), errs: [] } : null
+  let out = attachBase({ book: id, v: 1 })
+  if (!out.base) return null
+  if (out.base === 'mingli') {
+    const bp = loadBookPack(id)
+    const { group, n } = bp ? deriveGejue(id, bp) : { group: null, n: 0 }
+    if (group) { out = { ...out, recite: [group], quiz: [{ kind: 'next-line', title: '接下句 · 歌诀', recite: '歌诀' }] }; console.log(`  · ${id} 背诵:机取歌诀 ${group.items.length} 条(全书押韵的 ${n} 条)`) }
+    else console.log(`  · ${id} 背诵:全书押韵的只有 ${n} 条,不出背诵组`)
+  }
+  return { out: ordered(out), errs: [] }
 }
 
 // 第二步:过闸(跨书落点按清单取别的书的内容包回查)

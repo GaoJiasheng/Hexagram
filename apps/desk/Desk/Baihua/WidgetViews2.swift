@@ -215,161 +215,28 @@ struct MatrixBoard: View {
 
 // MARK: 取格流程(geju)
 
+/// 白话里的取格流程:与《子平真诠》书首页的「取格四步」、概念卡「格局」是同一个视图(GejuSteps,观数第 4 批 §1 第 5 条),
+/// 这里只把白话数据里的初值(dayGan / monthZhi / tou)交给它;「去原文」走白话的 bhOpenOriginal。
 struct GejuBoard: View {
     let accent: Color
-    @State private var day: String
-    @State private var month: String
-    @State private var tou: [String]
+    let day: String
+    let month: String
+    let tou: [String]
+    @Environment(\.bhOpenOriginal) private var openOriginal
 
     init(w: BHWidget, accent: Color) {
         self.accent = accent
-        let d = w.str("dayGan").flatMap { GanzhiRules.isGan($0) ? $0 : nil } ?? "甲"
+        day = w.str("dayGan").flatMap { GanzhiRules.isGan($0) ? $0 : nil } ?? "甲"
         let m = w.str("monthZhi").flatMap { GanzhiRules.isZhi($0) ? $0 : nil } ?? "辰"
-        _day = State(initialValue: d)
-        _month = State(initialValue: m)
-        _tou = State(initialValue: w.strs("tou").filter { (GanzhiRules.cangGan(m) ?? []).contains($0) })
-    }
-
-    var body: some View {
-        if let r = MingliGeju.determine(dayGan: day, monthZhi: month, tou: tou) {
-            VStack(alignment: .leading, spacing: 14) {
-                step("一", "日主是谁", aside: nil) {
-                    EvenRows {
-                        ForEach(GanzhiRules.gan, id: \.self) { g in
-                            PickCell(text: g, color: gColor(g), selected: g == day, accent: accent, spoken: "日主" + FW.comma + g) {
-                                withAnimation(.easeOut(duration: 0.15)) { day = g; tou = [] }
-                            }
-                        }
-                    }
-                }
-                step("二", "生在哪个月", aside: "月支就是「月令」") {
-                    EvenRows(minItem: 50) {
-                        ForEach(MingliTables.monthOrder, id: \.self) { z in
-                            PickCell(text: z, sub: MingliTables.monthName(z), color: gColor(z), selected: z == month, accent: accent,
-                                     spoken: "月令" + FW.comma + z + FW.comma + (MingliTables.monthName(z) ?? ""), size: 19) {
-                                withAnimation(.easeOut(duration: 0.15)) { month = z; tou = [] }
-                            }
-                        }
-                    }
-                }
-                step("三", month + "里藏着谁", aside: "点一下 = 它透到了年、月、时干上") {
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 6) { ForEach(r.cang, id: \.gan) { c in cangButton(c, isMain: c == r.main) } }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        Text(BHAttr.text(reasonLine(r), accent: accent, boldColor: Ink.text)).font(Fonts.sys(14.5, grow: Fonts.growGrid)).lineSpacing(4).foregroundStyle(Ink.text)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                result(r)
-                if !r.notes.isEmpty { notes(r) }
-            }
-        }
-    }
-
-    private func step<C: View>(_ no: String, _ title: String, aside: String?, @ViewBuilder _ content: () -> C) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(no).font(Fonts.sys(12, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(.white)
-                    .frame(width: 22, height: 22).background(accent, in: Circle())
-                Text(title).font(Fonts.sys(14.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
-                if let aside { Text(aside).font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).lineLimit(2) }
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
-            content()
-        }
-    }
-
-    private func cangButton(_ c: MingliGeju.Cang, isMain: Bool) -> some View {
-        Button {
-            withAnimation(.easeOut(duration: 0.15)) { if tou.contains(c.gan) { tou.removeAll { $0 == c.gan } } else { tou.append(c.gan) } }
-        } label: {
-            VStack(spacing: 2) {
-                Text(c.role).font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
-                Text(c.gan).font(Fonts.song(22, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(c.gan))
-                Text(c.shishen).font(Fonts.sys(12, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
-                Text(c.tou ? "已透" : "未透").font(Fonts.sys(10.5, weight: c.tou ? .bold : .regular, grow: Fonts.growGrid)).foregroundStyle(c.tou ? accent : Ink.faint)
-            }
-            .frame(maxWidth: 160, minHeight: 88)      // 宽屏上只一个藏干(子午卯酉)时不铺满整行
-            .background(c.tou ? accent.opacity(0.14) : Ink.paper.opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(isMain ? accent.opacity(0.7) : Ink.line, lineWidth: isMain ? 1.5 : 0.5))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(c.role + c.gan + FW.comma + c.shishen + (isMain ? FW.comma + "作主" : ""))
-        .accessibilityValue(c.tou ? "已透" : "未透")
-        .accessibilityHint("点一下切换透与不透")
-        .accessibilityAddTraits(.isButton)
-    }
-
-    private func reasonLine(_ r: MingliGeju.Result) -> String {
-        var s: String = MingliGeju.reasonText(r.reason) + FW.colon + "**" + r.main.gan + "**" + FW.comma + "对日主" + r.dayGan + "是**" + r.main.shishen + "**。"
-        if r.kind == .yangren {
-            s += "而" + r.monthZhi + "正是" + r.dayGan + "的「禄前一位」——阳干到了这个位置\u{FF0C}原书不叫劫、叫**刃**。"
-        }
-        return s
+        month = m
+        tou = w.strs("tou").filter { (GanzhiRules.cangGan(m) ?? []).contains($0) }
     }
 
     /// 取格流程讲的是《子平真诠》的格局(MingliGeju 的章号是这本书的)。
-    static let book = "zhenquan"
+    static let book = GejuSteps.book
 
-    private func chapterTitle(_ ch: Int) -> String {
-        let t = CrossBook.pack(Self.book)?.chapter(ch)?.title
-        return "第" + Numerals.chinese(ch) + "章" + (t.map { "《" + $0 + "》" } ?? "")
-    }
-
-    private func result(_ r: MingliGeju.Result) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("四").font(Fonts.sys(12, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(.white)
-                    .frame(width: 22, height: 22).background(accent, in: Circle())
-                Text("所以这一格叫").font(Fonts.sys(14.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(r.ge.name).font(Fonts.song(24, bold: true, grow: Fonts.growGrid)).foregroundStyle(accent)
-                Text(r.ge.use + "用").font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
-                    .padding(.horizontal, 8).padding(.vertical, 2)
-                    .overlay(Capsule().stroke(Ink.line, lineWidth: 1))
-            }
-            .accessibilityElement(children: .combine)
-            if !r.jian.isEmpty {
-                Text("兼" + FW.colon + r.jian.map { $0.gan + "\u{FF08}" + $0.shishen + "\u{FF09}" }.joined(separator: FW.dun))
-                    .font(Fonts.sys(13.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
-            }
-            if let q = MingliGeju.shunNiQuote[r.ge.name] {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(q).font(Fonts.song(16, grow: Fonts.growGrid)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
-                    Text("《论用神》· 原书语\u{FF0C}照录").font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
-                }
-                .padding(.leading, 10)
-                .overlay(alignment: .leading) { RoundedRectangle(cornerRadius: 1.5).fill(accent.opacity(0.6)).frame(width: 3) }
-                .accessibilityElement(children: .combine)
-            }
-            BHOriginLine(text: "讲这一格的是本书" + chapterTitle(r.ge.ch), book: Self.book, ch: r.ge.ch, accent: accent)
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(accent.opacity(0.06), in: RoundedRectangle(cornerRadius: 12))
-        .onChange(of: r.ge.name) { _, n in UIAccessibility.post(notification: .announcement, argument: "格名" + FW.colon + n) }
-    }
-
-    private func notes(_ r: MingliGeju.Result) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            ForEach(r.notes, id: \.self) { k in
-                if let n = MingliGeju.notes[k] {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(FW.zh(n.say)).font(Fonts.sys(14, grow: Fonts.growGrid)).lineSpacing(4).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
-                        Text("「" + n.quote + "」" + chapterTitle(n.ch)).font(Fonts.song(13.5, grow: Fonts.growGrid)).lineSpacing(3).foregroundStyle(Ink.soft)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(.leading, 10)
-                    .overlay(alignment: .leading) { Rectangle().fill(Ink.line).frame(width: 2) }
-                    .accessibilityElement(children: .combine)
-                }
-            }
-        }
+    var body: some View {
+        GejuSteps(day: day, month: month, tou: tou, accent: accent, here: nil,
+                  open: openOriginal.map { o in { loc in o(loc.book ?? Self.book, loc.ch) } })
     }
 }

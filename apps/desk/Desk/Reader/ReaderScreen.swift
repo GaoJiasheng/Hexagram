@@ -443,6 +443,28 @@ struct ReaderScreen: View {
         }
     }
 
+    /// 穷通宝鉴(观数第 4 批):这一页落在调候矩阵哪一格(「丙日 · 正月」),点了打开矩阵、停在那一格。读到哪一节跟到哪一节。
+    @ViewBuilder private func footerTiaohou(_ r: PageRef) -> some View {
+        if model.book.id == "qiongtong", model.isLaidOut, !model.isEndPage(r),
+           let t = BaseStore.shared.pack(for: model.book.id)?.tiaohou,
+           let first = model.layout(r.ch).segs(onPage: r.page).min(),
+           let cap = TiaohouMatrix.caption(t, ch: r.ch, firstSeg: first) {
+            Button { model.touch(); UIImpactFeedbackGenerator(style: .light).impactOccurred(); sheet = .study(.form(cap.key)) } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: "square.grid.3x3").font(Fonts.sys(10.5, weight: .semibold, grow: Fonts.growGrid))
+                    Text(cap.label).font(Fonts.sys(12, weight: .semibold, grow: Fonts.growGrid)).lineLimit(1).fixedSize()
+                }
+                .foregroundStyle(theme.accentColor)
+                .padding(.horizontal, 9).padding(.vertical, 3)
+                .background(theme.accentColor.opacity(0.1), in: Capsule())
+                .padding(.vertical, 10).contentShape(Rectangle())     // 页脚只有 20 点高:点按区往上下多放
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("调候矩阵" + FW.comma + cap.label)
+            .accessibilityHint("打开调候矩阵\u{FF0C}停在这一格")
+        }
+    }
+
     /// 点了着色的说话人:有汇读开他的汇读(表单顶上有人物卡入口),没有汇读、有人物卡的开人物卡(孔子)。
     private func openSpeaker(_ who: String) {
         guard let sp = StudyStore.pack(model.book.id)?.speaker(who) else { return }
@@ -1063,6 +1085,7 @@ struct ReaderScreen: View {
             } else {
                 HStack(spacing: 10) {
                     footerGua(r)
+                    footerTiaohou(r)
                     footerCaption(r)
                 }
             }

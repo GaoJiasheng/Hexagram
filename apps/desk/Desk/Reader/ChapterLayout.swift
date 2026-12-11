@@ -2082,18 +2082,21 @@ final class ChapterLayout {
             }
             // 段尾图(观数第 3 批 §4 第 2 条):这一段本身是一张表 / 一首口诀的,段尾一枚「图」签(小图标 + 「图」),点了出对应的件、亮这一段说的几项。
             // 插在段末换行之前,不进正文层(划线、注释坐标不动);底色由 DeskLayoutManager 按 .deskChip 画
+            // 长段(观数第 4 批收第 3 批的粗糙):段尾那一枚常落到下一页、读到表的那一页反而看不见——长段改挂在段首(表本就在开头 80 字内,见 mingli-figs.mjs)
             if !isTitle, let fi = segFigMap[i], let kit = study?.figs[safe: fi].flatMap({ FigKit(rawValue: $0.kit) }) {
                 let tagFont = UIFont.systemFont(ofSize: small, weight: .semibold)
-                let ps = para.attribute(.paragraphStyle, at: max(para.length - 1, 0), effectiveRange: nil) ?? os
-                let t = NSMutableAttributedString(string: "\u{2004}", attributes: [.font: style.face.ui(style.fontSize)])
+                let atStart = Self.segFigAtStart(s.o)
+                let ps = para.attribute(.paragraphStyle, at: atStart ? min(lead, max(para.length - 1, 0)) : max(para.length - 1, 0), effectiveRange: nil) ?? os
+                let t = NSMutableAttributedString(string: atStart ? "" : "\u{2004}", attributes: [.font: style.face.ui(style.fontSize)])
                 let chip = NSMutableAttributedString(string: "\u{2005}\u{2060}", attributes: [.font: tagFont])
                 chip.append(glyph(kit.symbol, small * 0.95))
                 chip.append(NSAttributedString(string: "\u{2060}\u{2006}\u{2060}图\u{2060}\u{2005}", attributes: [.font: tagFont]))
                 chip.addAttributes([.foregroundColor: style.accent, .kern: 0.5, .deskChip: "fig|\(fi)", .deskCard: StudyEntry.fig(fi).raw],
                                    range: NSRange(location: 0, length: chip.length))
                 t.append(chip)
+                if atStart { t.append(NSAttributedString(string: "\u{2004}", attributes: [.font: style.face.ui(style.fontSize)])) }
                 t.addAttributes([.paragraphStyle: ps, .deskSeg: i], range: NSRange(location: 0, length: t.length))
-                para.insert(t, at: max(para.length - 1, 0))
+                para.insert(t, at: atStart ? min(lead, para.length) : max(para.length - 1, 0))
             }
             if let rule, !exSplit { para.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: para.length)) }
             block.append(para)
@@ -2264,6 +2267,18 @@ extension ChapterLayout {
         out.addAttributes([.paragraphStyle: ps, .deskSeg: -1, .deskProsody: spoken], range: NSRange(location: 0, length: out.length))
         return out
     }
+}
+
+extension ChapterLayout {
+    /// 段尾图挂在段首还是段尾:长段(一页未必排得下)挂段首,跟着段走;短段照旧挂段尾。
+    nonisolated static func segFigAtStart(_ o: String) -> Bool {
+        #if DEBUG
+        // 调试:DESK_SEGFIG_TAIL=1 照第 3 批的旧样子一律挂段尾(截修前对比图用)
+        if ProcessInfo.processInfo.environment["DESK_SEGFIG_TAIL"] == "1" { return false }
+        #endif
+        return o.count > segFigLong
+    }
+    nonisolated static let segFigLong = 120
 }
 
 enum Numerals {
