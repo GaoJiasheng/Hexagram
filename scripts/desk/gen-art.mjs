@@ -134,7 +134,7 @@ ${headMaterial(bk, ch)}
 == WHAT THIS IMAGE IS ==
 ${HEAD_LAYOUT}
 
-== STEP 1: design the picture (English) ==
+${HINT ? `== EXTRA CONSTRAINT FOR THIS IMAGE (from the art director) ==\n${HINT}\n\n` : ''}== STEP 1: design the picture (English) ==
 ${HEAD_DESIGN} Write the result into prompt.txt in the current directory, in this form:
 IMAGERY: <the 3-5 items>
 CHOSEN: <the one or two you picked and why>
@@ -148,7 +148,7 @@ ${COMMON_RULES}${yj}${catRules(bk.id)}
 When finished, print only the absolute path of out.png. Do nothing else.`
 }
 
-// --hint "…":只对封面 / 题图生效的一句额外约束(如「别再画门」),画面仍由 Codex 读书后自己设计
+// --hint "…":一句额外约束(封面 / 题图 / 章节头图都认;重画个别章用 --chapters N --force)(如「别再画门」),画面仍由 Codex 读书后自己设计
 const HINT = opt('--hint', '')
 const coverMaterial = (bk) => { const first = bk.chapters[0]; return `Book: 《${bk.title}》  Author: ${bk.author}
 One-line blurb: ${bk.brief}
