@@ -3812,6 +3812,9 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 /* 「格局/旺衰/调候」镜头标签——书卡左上角 */
 /* 流派标签(格局/旺衰/调候):原先绝对定位在左上角,正好压在书名上 —— 改成书名上方的一行 */
 .mingli-path__lens { display: inline-block; margin: 0 0 8px; font-size: calc(0.72rem * var(--read-scale)); padding: 2px 10px; border-radius: 10px; background: var(--cinnabar-bg); color: var(--cinnabar); letter-spacing: 0.08em; }
+.mingli-branch { margin: 48px auto 0; max-width: 1080px; border-top: 1px solid var(--line); padding-top: 24px; }
+.mingli-branch__title { text-align: center; font-size: calc(1.1rem * var(--read-scale)); letter-spacing: 0.2em; font-weight: 600; margin: 0; }
+.mingli-branch .mingli-path__note { margin-bottom: 18px; }
 .mingli-path__note { max-width: 640px; margin: 14px auto 0; text-align: center; font-size: calc(0.82rem * var(--read-scale)); line-height: 1.8; color: var(--ink-soft); }
 /* 连接线:普通一段(单书 → 单书)是一条竖线;分叉/汇合段是一条内联 SVG(桌面),
    窄屏隐藏 SVG 改回简单竖线(见下方 media query)——「相应简化」而不是消失。 */

@@ -720,5 +720,50 @@
       "An old gnarled tree with a withered vine twisted around it and two crows perched on a bare branch at dusk, drawn with a few lines; lower-right third; the rest of the canvas empty.",
       "A leafless tree wrapped in dry vine, one crow on top, a thin line of road below; sparse; lower-left third; the rest of the canvas empty."
     ]
+  },
+  "mingli/shenfeng": {
+    "alt": "药碾",
+    "motif": "药碾(病药说)",
+    "pick": 0,
+    "prompts": [
+      "A small bronze medicine grinder (a boat-shaped mortar with a wheel roller) beside a few dried herbs, drawn with a few lines; lower-left third; the rest of the canvas empty.",
+      "A lone steep mountain peak rising from thin mist, drawn with a few lines; lower-right third; the rest of the canvas empty."
+    ]
+  },
+  "mingli/tanyuan": {
+    "alt": "泉源",
+    "motif": "泉源(探原)",
+    "pick": 0,
+    "prompts": [
+      "A small spring welling up between rocks and running off as a thin stream, drawn with a few lines; lower-left third; the rest of the canvas empty.",
+      "A stone well head with a rope and wooden bucket, sparse; lower-right third; the rest of the canvas empty."
+    ]
+  },
+  "mingli/zengshan": {
+    "alt": "三枚铜钱",
+    "motif": "三钱(六爻)",
+    "pick": 0,
+    "prompts": [
+      "Three old round Chinese copper coins with square holes lying scattered on a table, two face up and one face down, drawn with a few lines; lower-right third; the rest of the canvas empty.",
+      "Three square-holed copper coins stacked loosely beside a small tortoise shell; sparse; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "mingli/meihua": {
+    "alt": "梅枝",
+    "motif": "梅枝(梅花易数)",
+    "pick": 0,
+    "prompts": [
+      "A single bare plum branch with a few blossoms and buds, drawn with a few ink lines; lower-left third, branch reaching up and right; the rest of the canvas empty.",
+      "A short plum twig with two open blossoms and one bud, lying on its side; sparse; lower-right third; the rest of the canvas empty."
+    ]
+  },
+  "mingli/ziwei": {
+    "alt": "北斗七星",
+    "motif": "北斗(紫微)",
+    "pick": 0,
+    "prompts": [
+      "The seven stars of the Big Dipper as small dots joined by thin lines, above a low faint horizon line, drawn with a few lines; lower half; the rest of the canvas empty.",
+      "A round bronze star-disc (an old astronomical plate) with a few constellations engraved as dots and lines; sparse; lower-right third; the rest of the canvas empty."
+    ]
   }
 }

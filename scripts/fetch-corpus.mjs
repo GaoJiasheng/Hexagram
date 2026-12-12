@@ -643,6 +643,16 @@ async function main() {
     pages[book.localFile] = raw
   }
 
+  // subpageTransclude(增删卜易,2026-12-11):主页以**相对路径** {{/1}} {{/序}} 转写子页正文(维基「相对子页」写法),
+  // 下面的通用转写只认 {{:页名}},不认的话 clean() 会把它当普通模板连同整章正文一起删掉。设此项的书,
+  // 先把它自己页里的 {{/X}} 改写成 {{:<本页>/X}},再交下面统一解开(子页只取 <onlyinclude> 内,页外的录入者附加段落不入)。
+  for (const book of BOOKS) {
+    if (!book.subpageTransclude) continue
+    for (const p of book.pages || []) {
+      if (typeof pages[p] === 'string') pages[p] = pages[p].replace(/\{\{\s*\/([^{}|]+?)\s*\}\}/g, (_, sub) => `{{:${p}/${sub}}}`)
+    }
+  }
+
   // 转写壳 {{:页名}}:维基文库常把一篇正文放在独立页,合集页只写一行转写指令。
   // 不解开的话那一章只剩个小标题(《宋词三百首》第 179 首辛弃疾《青玉案·元夕》整首曾因此全阙)。
   // 同款坑另见 CLAUDE.md 记的黄庭经「全覽」。做法:抓被转写页,把 {{:X}} 就地换成它的正文。
@@ -751,7 +761,7 @@ async function main() {
     } else
     for (const [pi, page] of book.pages.entries()) {
       // skqs:四庫全書本的模板解包 + 篇题判定(见 skqsTransform);产出的 wikitext 仍交通用切章器处理
-      const wikitext = book.skqs ? skqsTransform(pages[page], {
+      let wikitext = book.skqs ? skqsTransform(pages[page], {
         skMap,
         notes: book.skNotes ?? 'para',
         pageName: page,
@@ -765,6 +775,27 @@ async function main() {
           return wasAnchor && new RegExp(rule.keep).test(title)
         },
       }) : pages[page]
+      // headingLineRe(神峰通考 / 增删卜易,2026-12-11):源页的篇题不是 == 标题 ==,而是混在正文里的一行
+      // (神峰通考整书是一页纯文本;增删卜易卷二至卷四的「月破章第二十七」等以 <br> 行排出)。
+      // 逐行按 cleanLine 后的简体文本整行匹配此正则,命中的改写成 == 标题 ==,再交 splitHeadings 切章。
+      // 正则须写得整行收紧(锚定 ^…$),只认确定的篇题;未命中的照常是正文段,不丢字。他书不设此项则零影响。
+      // flattenTables(增删卜易《六神章》,2026-12-11):wiki 表格 {| … |} 的数据行以「|」起头,会被 isJunk 当管线残文整行丢掉
+      // (只剩表头一行)。设此项则先把每一行(表头 ! 行与数据 | 行)化成一段:单元格去加粗记号后以单个半角空格相连,
+      // 空单元格不计;{| |- |} 控制行不入。只改版式,不增删字。他书不设此项则零影响。
+      if (book.flattenTables) {
+        wikitext = wikitext.replace(/^\{\|[^\n]*\n([\s\S]*?)^\|\}[^\n]*$/gm, (_, body) => body.split('\n')
+          .filter((l) => /^[!|]/.test(l) && !/^\|[-+}]/.test(l))
+          .map((l) => l.replace(/^[!|]\s*/, '').split(/\s*(?:!!|\|\|)\s*/).map((x) => x.replace(/'''?/g, '').trim()).filter(Boolean).join(' '))
+          .join('\n'))
+      }
+      if (book.headingLineRe) {
+        const re = new RegExp(book.headingLineRe)
+        wikitext = wikitext.split('\n').map((line) => {
+          if (/^=+.*=+$/.test(line.trim())) return line
+          const s = cleanLine(line)
+          return s && re.test(s) ? `== ${s} ==` : line
+        }).join('\n')
+      }
       if (book.splitHeadings) {
         // 单页按标题切多章(金刚经 32 分)
         for (const c of parsePageChapters(wikitext, warnings, page, book)) {
@@ -947,6 +978,67 @@ async function main() {
         c.paragraphs.splice(at, 0, { ...run[0], original: run.map((p) => p.original).join('') })
         console.log(`  并段 第${j.ch}章 @${at}: ${j.heads.length} 段 → 1(${j.reason})`)
       }
+    }
+
+    // mergeYaoLines(增删卜易,2026-12-11):卦例的装卦表一爻一行(「父母未土ㄨ世　父母戌土⚊」,本卦在左、变卦在右,
+    // 自上爻至初爻),管线照「另行即段」切成六段,译注是一段对一段的,六个碎段没法译。
+    // 判据:≤40 字、含爻画记号(⚊ ⚋ ○ ㄨ)、不含句读标点的行即「爻行」;连续 ≥2 个爻行并成一段,
+    // 用单个半角空格顺序连接(与 mergeGanzhiRuns 同法,**不增删一字**,本卦 / 变卦之间原有的全角空格照留)。
+    // 单独一行的爻画(正文里举例的「⚊」)不并。他书不设此项则零影响。
+    if (book.mergeYaoLines) {
+      const isYao = (t) => [...t].length <= 40 && /[⚊⚋○ㄨ]/.test(t) && !/[，。；：！？、﹐﹕﹖﹗﹑﹔]/.test(t)
+      let nTab = 0
+      for (const c of chapters) {
+        const out = []
+        for (let i = 0; i < c.paragraphs.length;) {
+          let j = i
+          while (j < c.paragraphs.length && isYao(c.paragraphs[j].original)) j++
+          if (j - i >= 2) {
+            out.push({ ...c.paragraphs[i], original: c.paragraphs.slice(i, j).map((p) => p.original).join(' ') })
+            nTab++
+            i = j
+          } else { out.push(c.paragraphs[i]); i++ }
+        }
+        c.paragraphs = out
+      }
+      console.log(`  卦例爻行合并: ${nTab} 处`)
+    }
+
+    // chapterWitness(增删卜易,2026-12-11):按另一见证本**整体换章**。维基录文是录入者拿「地摊文言本」与「白话译本」对照拼出来的
+    // (见其「錄入者言」),多处被改写成白话、节去卦例与整章;改以劝学网本为底本。文件由 scripts/gen-zengshan-qx.mjs
+    // 从劝学网 html 机械抽出(剔今人按语 / 补注,规则在该脚本与 SOURCES.md),这里只按它给的章序装配:
+    //   {title, paragraphs:[…]}        —— 该章正文取文件里的段(字符串原样);段为 {wikiPara:{ch, at, head}} 者取维基某章第 at 段
+    //                                     (须以 head 开头,劝学网该处只有图片的装卦表,从维基录文取回)
+    //   {title, wiki:'<维基章题>'}     —— 整章沿用维基录文(劝学网无此章或只有图),章题换成 title
+    // 维基章没被引用的整章弃用(打日志)。跑在 mergeYaoLines 之后(维基装卦表已并成一段)、按书字形归正之前。
+    // 环境变量 NO_CHAPTER_WITNESS=1 时跳过——生成脚本要拿维基录文本身作输入。他书不设则零影响。
+    if (book.chapterWitness && !process.env.NO_CHAPTER_WITNESS) {
+      const W = JSON.parse(fs.readFileSync(path.join(ROOT, book.chapterWitness), 'utf8'))
+      const byTitle = new Map()
+      for (const c of chapters) { if (byTitle.has(c.title)) errors.push(`${book.title}: chapterWitness 维基章题重复「${c.title}」`); byTitle.set(c.title, c) }
+      const used = new Set()
+      const out = []
+      for (const e of W.chapters) {
+        if (e.wiki) {
+          const c = byTitle.get(e.wiki)
+          if (!c) { errors.push(`${book.title}: chapterWitness 维基无此章「${e.wiki}」`); continue }
+          used.add(c)
+          out.push({ ...c, title: e.title })
+          continue
+        }
+        const paragraphs = []
+        for (const p of e.paragraphs) {
+          if (typeof p === 'string') { paragraphs.push({ original: p, translation: null }); continue }
+          const { ch, at, head } = p.wikiPara
+          const src = byTitle.get(ch)?.paragraphs[at]
+          if (!src || !src.original.startsWith(head)) { errors.push(`${book.title}: chapterWitness 维基段「${ch}」第 ${at} 段不以「${head}」开头`); continue }
+          paragraphs.push({ original: src.original, translation: null })
+        }
+        out.push({ no: 0, title: e.title, paragraphs })
+      }
+      const dropped = chapters.filter((c) => !used.has(c))
+      chapters.splice(0, chapters.length, ...out.map((c, i) => ({ ...c, no: i + 1 })))
+      console.log(`  见证本换章(${book.chapterWitness}):${out.length} 章,其中 ${used.size} 章沿用维基录文;维基 ${dropped.length} 章由见证本取代`)
     }
 
     // mergeGanzhiRuns(滴天髓阐微专用):命例竖排碎段合并,见函数定义处说明

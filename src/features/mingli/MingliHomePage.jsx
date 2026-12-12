@@ -108,6 +108,12 @@ export default function MingliHomePage() {
   const advanced = ADVANCED_ORDER.map((slug) => texts.find((t) => t.slug === slug)).filter(Boolean)
   const jicheng = texts.filter((t) => t.tier === '集成')
   const yuantou = texts.filter((t) => t.tier === '源头')
+  // 2026-12 扩书:主线之外的八字书(诸家辨析)与另两套体系(卜筮 / 紫微)按 texts.json 的 `system` 分区,
+  // 主线(入门 → 三路 → 集成 → 源头)不动。没写 system 的老书一律当 bazi。
+  const inPath = (t) => t.tier || ADVANCED_ORDER.includes(t.slug)
+  const zhujia = texts.filter((t) => (t.system || 'bazi') === 'bazi' && !inPath(t))
+  const bushi = texts.filter((t) => t.system === 'bushi')
+  const ziwei = texts.filter((t) => t.system === 'ziwei')
   // 私藏书(版权期内,只给管理员读;正文不在仓库、边缘鉴权)——非管理员不渲染、也不留任何痕迹
   const { user } = useAuth()
 
@@ -117,7 +123,7 @@ export default function MingliHomePage() {
         <h1 className="page-title">命理研读</h1>
         <p className="page-subtitle">
           子平八字的典籍与门径——不是排盘工具，是一条把《渊海子平》《子平真诠》《滴天髓》《穷通宝鉴》
-          这些书真正读进去的路。
+          这些书真正读进去的路；主线之外，也收卜筮与紫微斗数的几部书。
         </p>
       </div>
 
@@ -190,6 +196,44 @@ export default function MingliHomePage() {
           </p>
         </div>
       </div>
+
+      {zhujia.length > 0 && (
+        <section className="mingli-branch">
+          <h2 className="mingli-branch__title">诸家辨析</h2>
+          <p className="mingli-path__note">
+            子平法成形之后，后人怎样挑旧说的毛病、又怎样重新整理它：《神峰通考》以「病药」立说、逐条辩驳旧书，
+            《命理探原》汇集前人之说并加按语。读完主线再来看。
+          </p>
+          <div className="mingli-path__row mingli-path__row--quad">
+            {zhujia.map((t) => <BookCard key={t.slug} t={t} />)}
+          </div>
+        </section>
+      )}
+
+      {bushi.length > 0 && (
+        <section className="mingli-branch">
+          <h2 className="mingli-branch__title">卜筮</h2>
+          <p className="mingli-path__note">
+            同属术数，但不看生辰，看起出来的卦：《增删卜易》讲六爻纳甲，《梅花易数》讲以数起卦、体用生克。
+            书中卦例与断语照录照译，本站不替人起卦断事。
+          </p>
+          <div className="mingli-path__row mingli-path__row--quad">
+            {bushi.map((t) => <BookCard key={t.slug} t={t} />)}
+          </div>
+        </section>
+      )}
+
+      {ziwei.length > 0 && (
+        <section className="mingli-branch">
+          <h2 className="mingli-branch__title">紫微斗数</h2>
+          <p className="mingli-path__note">
+            另一套体系：不用四柱干支论生克，而把诸星排进十二宫看。书中断语照录照译，不为之背书。
+          </p>
+          <div className="mingli-path__row mingli-path__row--quad">
+            {ziwei.map((t) => <BookCard key={t.slug} t={t} />)}
+          </div>
+        </section>
+      )}
 
       {user?.isAdmin && (
         <p className="mingli-private" role="note">

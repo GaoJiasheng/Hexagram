@@ -89,7 +89,9 @@ export function loadBook(id) {
   for (const s of slugs) {
     const texts = rj(D(`${cfg.group}/texts.json`)), t = texts.find((x) => x.slug === s)
     if (!meta) meta = t
-    const c = rj(D(`${cfg.group}/classics/${s}.json`)), b = rj(D(`${cfg.group}/baihua/${s}.json`))
+    // 白话可缺(观数新书只铺精选章、或尚未铺):缺就只给原文,headMaterial 已认 bh 为空
+    const bf = D(`${cfg.group}/baihua/${s}.json`)
+    const c = rj(D(`${cfg.group}/classics/${s}.json`)), b = fs.existsSync(bf) ? rj(bf) : {}
     for (const ch of c.chapters) {
       const name = t.chapterNames?.[String(ch.no)] || ch.title
       chapters.push({ n: chapters.length + 1, title: name === ch.title ? ch.title : `${name}(${ch.title})`, original: chapOriginal(ch), bh: bhOf(b[String(ch.no)]) })

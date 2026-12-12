@@ -266,6 +266,26 @@ const mingliBooks = checkReadingCorpus('观数', 'mingli', '章')
           if (text.includes(w)) err(`观数版权闸 ${f}: 原文命中评注本增益文字的指纹「${w}」——疑剔除规则失效,查 scripts/corpus/mingli.config.mjs 的 dropParaRe/stopParaRe`)
         }
       }
+      // 《神峰通考》专项(2026-12-11):维基底本是今人点校本录文,点校者的说明括注(「（原文为…故改。）」「（指…）」
+      // 「（本名为…）」)与校改记号(「（误字）[改字]」「［补字］」)已在 config 的 SHENFENG_EDITOR 里逐条剔除 / 还原。
+      // 这几种形式是那批文字的指纹,防重抓或改配置后回潮。
+      if (f === 'shenfeng.json') {
+        for (const w of ['原文为', '故改', '（指', '本名为', '著有《']) {
+          if (text.includes(w)) err(`观数版权闸 ${f}: 原文命中点校者括注的指纹「${w}」——疑 SHENFENG_EDITOR 剔除失效,查 scripts/corpus/mingli.config.mjs`)
+        }
+        const mark = text.match(/（[^（）]{1,2}）[［[]|[［[][^［］[\]]{1,2}[］\]]/)
+        if (mark) err(`观数版权闸 ${f}: 原文残留点校校改 / 补字记号「${mark[0]}」——查 scripts/corpus/mingli.config.mjs 的 SHENFENG_EDITOR`)
+      }
+      // 《命理探原》专项(2026-12-11):底本是殆知阁节本,卷七唯一一造之后夹着今人「肖注」(转引 1933 年才出版的
+      // 《滴天髓阐微》命例与「任氏曰」,再评袁氏「袁批命也仅此而已」),已由 config 的 stopParaRe 截掉;节本编者的删节占位
+      // (「--见《子平真诠》」「此处省略」「其余不录」「（以上五篇略）」「（式略）」「（图略）」)与敏感词过滤留下的星号由
+      // TANYUAN_DROP_RE / TANYUAN_FIXES 剔除。这几种形式是那批文字的指纹,防重抓或改配置后回潮。
+      // 袁树珊本人是民国人,书里的「按」语与自述(「前清同治三年」等)是原书,上面的通用词表对本书零命中,无须豁免。
+      if (f === 'tanyuan.json') {
+        for (const w of ['肖注', '任氏曰', '袁批命', '袁知识', '--', '此处省略', '不录', '篇略', '式略', '图略', '*']) {
+          if (text.includes(w)) err(`观数版权闸 ${f}: 原文命中今人评注 / 节本编者文字的指纹「${w}」——疑剔除规则失效,查 scripts/corpus/mingli.config.mjs 的 TANYUAN_DROP_RE / stopParaRe / TANYUAN_FIXES`)
+        }
+      }
       // 古义豁免:词表里有两个词在明以前的文言里本有别义,逐条核实后按**精确上下文**豁免
       // (只挖掉这几个确定的串,不放宽词表本身——同一个词换个上下文出现,照样报错)。
       //   · 「中央总统之气」(《三命通会》卷一论纳音):总统=总领统摄,非民国政制词。
@@ -1073,12 +1093,15 @@ const guideCiteText = (corpus, slug, ch) => {
   }
   const PAT = /第([一二三四五六七八九十百\d]+)(章|篇|卷|首|条|则|品|分)[〈《「【]?([^〉》」】，。；、（()]{2,10})?/g
   let nOrd = 0
-  const scan = (label, corpus, txt) => {
+  // own:书级导读先在**本书**里找同名篇,找不到再查同组其他书——渊海子平导读「第六十五篇四言独步」
+  // 说的是渊海自己的那篇,按目录序先撞上神峰通考的同名篇就误报了(2026-12-12 扩书时撞上)。
+  const scan = (label, corpus, txt, own) => {
+    const books = [...(idx[corpus] || [])].sort((a, b) => (b.slug === own) - (a.slug === own))
     for (const m of txt.matchAll(PAT)) {
       const n = num(m[1]); const unit = m[2]
       const name = (m[3] || '').replace(/[*〉》」】]/g, '').trim()
       if (!n || !name) continue
-      for (const b of idx[corpus] || []) {
+      for (const b of books) {
         // **取最长匹配**:《子平真诠》里「论用神」是「论用神变化」「论用神成败救应」等数篇的前缀,
         // 按插入序取第一个命中会把「第 11 篇《论用神变化》」误判成第 9 篇(2026-09-19 写导读时撞上)。
         let best = null
@@ -1103,7 +1126,8 @@ const guideCiteText = (corpus, slug, ch) => {
     const dd = path.join(ROOT, `src/data/${d.name}/daodu`)
     if (fs.existsSync(dd)) {
       for (const f of fs.readdirSync(dd).filter((x) => x.endsWith('.json'))) {
-        scan(`daodu ${f.replace(/\.json$/, '')}`, d.name, fs.readFileSync(path.join(dd, f), 'utf8'))
+        const own = f.replace(/\.json$/, '')
+        scan(`daodu ${own}`, d.name, fs.readFileSync(path.join(dd, f), 'utf8'), own)
       }
     }
     const sf = path.join(ROOT, `src/data/${d.name}/school.json`)

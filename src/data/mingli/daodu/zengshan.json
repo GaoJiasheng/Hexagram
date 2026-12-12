@@ -1,0 +1,464 @@
+{
+ "title": "《增删卜易》的前世今生",
+ "subtitle": "一个不留真名的卜者，四十年间验一条、留一条，删一条；又经两位姓李的人评点增删，成了讲六爻绕不开的书",
+ "centralIdea": "《增删卜易》是一部讲六爻纳甲筮法的书。原作者自称野鹤老人，真名不详，近人有即丁耀亢之说而未能坐实；书经楚江李坦（我平）鉴定、湖南李文辉（觉子）增删，通行说法系于康熙二十九年（1690）成稿。它的方法写在书名里：以作者自己四十余年的占验去核对《黄金策》《易冒》《易林补遗》诸书，验者存、不验者删。六爻与站内的八字诸书共用干支五行，却是另一套术数——不排生辰，而是一事起一卦。这篇讲它的作者、它在跟谁辩、它怎样一层层叠成今天的样子，以及本站所取底本的情形；书中卦例照录为书中所载，不评其灵否。",
+ "hero": {
+  "badge": "书级导读 · 前世今生",
+  "headline": "全不验者，始尽弃之",
+  "tagline": "书名里的「增删」不是虚词：一条旧规试过十次百次都不验，才把它划掉"
+ },
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "命书多半是坐在书斋里写的，这一部却是一个卜者在路上攒出来的。他不肯留下真名，只自称「野鹤」；他说自己走遍江湖，四十多年里天天起卦，每一卦后来应在哪一天都记下来，拿去核对前人的书——对得上的留下，对不上的划掉。书名里的「增删」二字，说的就是这件事。这部书后来又经两位姓李的人评点、增删，在康熙年间成稿刊行，此后成了讲六爻的人几乎绕不开的一部。这篇讲的是它的来路：谁写的、跟谁在辩、怎样一层层叠成今天的样子。书里那套法则讲了什么，末尾几百字点到为止。"
+  },
+  {
+   "type": "h2",
+   "text": "一个只肯自称「野鹤」的人"
+  },
+  {
+   "type": "p",
+   "text": "全书开篇就是他自己的声音，第一句话把卜筮的来历抬得极高。"
+  },
+  {
+   "type": "quote",
+   "original": "卜易之道，乃伏羲、文王、周公、孔子四大圣人之心法也",
+   "translation": "卜问《易》卦这门学问，是伏羲、文王、周公、孔子四位大圣人的心法。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 1,
+    "label": "序"
+   }
+  },
+  {
+   "type": "p",
+   "text": "话说得很大，说话的人却始终没有名字。书里他自称「余」（序与卷一《八宫章》多作「予」），旁人引他的话称「野鹤曰」；「野鹤老人」这个称呼，全书只在李我平为《黄金策千金赋》写的章末评语里出现一次——连「老人」也是别人替他加的。真实姓名、籍贯、生卒，书中一概没有。"
+  },
+  {
+   "type": "p",
+   "text": "近人有一种说法，认为野鹤老人就是明末清初山东诸城的文人丁耀亢（1599—1669，号野鹤，著有《续金瓶梅》），有的整理本径直题了他的名字。可怀疑的人也有理由：有学者指出，丁氏诸书的著录里都没有这部书，他的儿子和为他各书作序的人也都没有提到过；「野鹤」又是古人常用的别号。两说至今没有可靠的文献把它坐实，本篇并陈，不替它下结论。"
+  },
+  {
+   "type": "p",
+   "text": "能从书里读出来的，是这个人的行迹。他说自己走过很远的路。"
+  },
+  {
+   "type": "quote",
+   "original": "余游遍江湖，曾至滇黔蜀粤",
+   "translation": "我走遍江湖，到过云南、贵州、四川、广东。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 114,
+    "label": "鬼神章"
+   }
+  },
+  {
+   "type": "p",
+   "text": "卦例里散落着更多地名：在汉口替人占过渡江讨债；有人二十九岁时在京城向他问过前程，二十年后又在一位将军府中遇见他；他还曾在藩司署里一连几天替人起卦。来问卜的人有将军、知府、待选的官员、赶考的士子，也有贩豆子的商人、病人的家属。这是一个游走于官署与市井之间、以占卜为业或半业的人，书里的学问也就带着这种身份的印记：不谈义理，只谈应不应。他在序里把自己的全部本钱交代得很清楚。"
+  },
+  {
+   "type": "quote",
+   "original": "此皆予四十余年，终食不违，须臾不离以得之也，实先贤之所未传",
+   "translation": "这些都是我四十多年来连吃一顿饭的工夫都不肯放下、片刻不离才得来的，实在是前代贤人没有传下来的东西。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 1,
+    "label": "序"
+   }
+  },
+  {
+   "type": "p",
+   "text": "他读书却不算精细。卷一《八宫章》里为「一事可以多占」辩护，引了一句「三人占，听二人之言」，说是《易经》里的话（序里也引了这句，没有说出处）；其实这句出自《尚书·洪范》，原文作「三人占，则从二人之言」。一个以经验立身的卜者，经典是拿来作凭据的，未必一字一句核过——这一点，读他驳古人的那些话时也该记着。"
+  },
+  {
+   "type": "h2",
+   "text": "两位姓李的人"
+  },
+  {
+   "type": "p",
+   "text": "今天读到的这部书，并不只出于野鹤一人之手。维基录文保留的各卷卷首题署写着（劝学网本未录题署）：野鹤老人著，楚江李坦我平鉴定，湖南李文辉觉子增删，另列两位同校者。书里于是有三种声音交替出现：「野鹤曰」是原作者，「李我平曰」是鉴定者的评语，「觉子曰」是增删者李文辉的按语。"
+  },
+  {
+   "type": "table",
+   "caption": "三种声音在全书中的分布（本站底本的程序统计；「卦例」指带世应的六行装卦表）。李我平的评语多在前两卷，觉子的按语多在后两卷。",
+   "head": [
+    "",
+    "序",
+    "卷一",
+    "卷二",
+    "卷三",
+    "卷四"
+   ],
+   "rows": [
+    [
+     "章数",
+     "1",
+     "33",
+     "9",
+     "35",
+     "64"
+    ],
+    [
+     "「野鹤曰」",
+     "2",
+     "5",
+     "22",
+     "24",
+     "30"
+    ],
+    [
+     "「李我平曰」",
+     "0",
+     "7",
+     "7",
+     "2",
+     "6"
+    ],
+    [
+     "「觉子曰」",
+     "1",
+     "1",
+     "12",
+     "28",
+     "27"
+    ],
+    [
+     "卦例",
+     "0",
+     "73",
+     "153",
+     "116",
+     "96"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "李我平的二十二条评语，大半是替野鹤帮腔、拿别家的书来比。他最常点名的是《易冒》，说那部书讲冲散讲得最重，又从它的疾病、进退两章各挑出一例，指它把不算冲散的也算成了冲散，「往往错误如此」。"
+  },
+  {
+   "type": "quote",
+   "original": "《黄金策》以空亡为重，冲散为轻。《易冒》最重冲散",
+   "translation": "《黄金策》看重空亡、看轻冲散；《易冒》最看重冲散。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 27,
+    "label": "动散章"
+   }
+  },
+  {
+   "type": "p",
+   "text": "觉子的按语则更像一个读者兼行家的补笔：有时补一条野鹤没说的规矩，有时记下自己的验与不验。这里要留一个心眼。卷二《天时章》里有一条「觉子曰」，其中说「余存数十余年之占验，天时无日不占」，与野鹤自序「此皆予四十余年」云云的口吻如出一辙。是觉子自己也占了几十年，还是两人的文字在辗转传刻中错了位，今天已无从分辨。这部书的「作者」，从一开始就是一个叠层的东西。"
+  },
+  {
+   "type": "h2",
+   "text": "一套不读卦辞的《易》"
+  },
+  {
+   "type": "p",
+   "text": "要明白这部书在跟谁辩，先得知道它属于哪一路学问。它讲的是六爻，又叫纳甲筮法：摇出一卦之后，不去读这一卦的卦辞爻辞，而是给六个爻各配上一个地支五行，再按本卦所属之宫排出父母、兄弟、子孙、妻财、官鬼「六亲」，标出世爻与应爻，然后看这些五行在占卦那一天的月建日辰之下是旺是衰、是生是克。"
+  },
+  {
+   "type": "p",
+   "text": "这一套的源头，通常追到西汉的京房（前77—前37）。今传《京氏易传》里已经有八宫卦序、世应、飞伏与纳甲，后世六亲之说也追溯到他。到宋代，一部旧题麻衣道者的《火珠林》流行开来，掷钱代替揲蓍、装卦断爻的路数在民间已经通行。明代出现了托名刘基的《黄金策》，用骈俪的赋体把断法编成口诀，又有《易林补遗》一类的卜书；清初程良玉作《易冒》。到野鹤动笔的时候，这一行已经积下了一架子互相抄、互相驳的书。"
+  },
+  {
+   "type": "figure",
+   "ftype": "时间线",
+   "caption": "纳甲筮法的几部要书与本书的位置。年代凡未标「通行说法」的，都有序跋或馆藏著录可凭；宋明几部卜书的撰人多属依托。",
+   "svg": "<svg viewBox=\"0 0 680 520\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"340\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">一套不看卦辞的筮法，和它的几部书</text><line x1=\"200\" y1=\"52\" x2=\"200\" y2=\"498\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><circle cx=\"200\" cy=\"61\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/><text x=\"184\" y=\"66\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">西汉 · 前77—前37</text><text x=\"216\" y=\"66\" style=\"fill:var(--ink)\" font-size=\"13.5\">京房</text><text x=\"216\" y=\"83\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">八宫卦序、世应、飞伏、纳甲，见《京氏易传》</text><circle cx=\"200\" cy=\"111\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/><text x=\"184\" y=\"116\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">宋</text><text x=\"216\" y=\"116\" style=\"fill:var(--ink)\" font-size=\"13.5\">《火珠林》流行</text><text x=\"216\" y=\"133\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">旧题麻衣道者；掷钱代蓍、装卦断爻的路数已通行</text><circle cx=\"200\" cy=\"161\" r=\"4.5\" style=\"fill:var(--cinnabar)\"/><text x=\"184\" y=\"166\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">明</text><text x=\"216\" y=\"166\" style=\"fill:var(--cinnabar)\" font-size=\"13.5\">《黄金策》</text><text x=\"216\" y=\"183\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">托名刘基；本书李我平称「诚意先生所著」</text><circle cx=\"200\" cy=\"211\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/><text x=\"184\" y=\"216\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">明</text><text x=\"216\" y=\"216\" style=\"fill:var(--ink)\" font-size=\"13.5\">《易林补遗》等卜书</text><text x=\"216\" y=\"233\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">本书屡加驳正</text><circle cx=\"200\" cy=\"261\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/><text x=\"184\" y=\"266\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">清初</text><text x=\"216\" y=\"266\" style=\"fill:var(--ink)\" font-size=\"13.5\">程良玉《易冒》</text><text x=\"216\" y=\"283\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">与本书几乎同时；本书驳得最多的一部</text><circle cx=\"200\" cy=\"311\" r=\"4.5\" style=\"fill:var(--cinnabar)\"/><text x=\"184\" y=\"316\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">康熙二十九年 · 1690</text><text x=\"216\" y=\"316\" style=\"fill:var(--cinnabar)\" font-size=\"13.5\">李文辉增删本成稿</text><text x=\"216\" y=\"333\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">通行说法；另有著录作康熙三十年刻本</text><circle cx=\"200\" cy=\"361\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/><text x=\"184\" y=\"366\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">康熙己丑 · 1709</text><text x=\"216\" y=\"366\" style=\"fill:var(--ink)\" font-size=\"13.5\">《卜筮正宗》</text><text x=\"216\" y=\"383\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">王洪绪辑，前有张景崧序；亦注《黄金策》</text><circle cx=\"200\" cy=\"411\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/><text x=\"184\" y=\"416\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">同治九年 · 1870</text><text x=\"216\" y=\"416\" style=\"fill:var(--ink)\" font-size=\"13.5\">重刊本</text><text x=\"216\" y=\"433\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">今日本东北大学图书馆藏有一部</text><circle cx=\"200\" cy=\"461\" r=\"4.5\" style=\"fill:var(--cinnabar)\"/><text x=\"184\" y=\"466\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">今</text><text x=\"216\" y=\"466\" style=\"fill:var(--cinnabar)\" font-size=\"13.5\">评注本、日译本、电子录入本</text><text x=\"216\" y=\"483\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">本站取劝学网所录本，剔去今人按语、补注、评译</text></svg>"
+  },
+  {
+   "type": "p",
+   "text": "这样一套方法与《周易》是什么关系，是读这部书时最容易混的地方。它用的是六十四卦的卦画，开篇也把源头挂在四圣名下，可它断事几乎不看卦名卦辞。书里有一则卦例，问卜的人得了一个蹇卦，野鹤的话说得干脆。"
+  },
+  {
+   "type": "quote",
+   "original": "古以蹇为不吉，余惟重用神",
+   "translation": "古人认为蹇卦不吉，我只看重用神。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 76,
+    "label": "功名到何品级章"
+   }
+  },
+  {
+   "type": "p",
+   "text": "「蹇」在《周易》里是难、是跛足，卦辞的意思一目了然；可在纳甲家眼里，卦只是一个装五行的架子，真正说话的是架子上那个与所问之事对应的爻。站内易经组讲的是经传义理，八宫纳甲另有推演工具；这部书则是把后一条路走到最实用的一端。"
+  },
+  {
+   "type": "p",
+   "text": "书里四百多个卦例，都是用同一种记法写下来的。下面取卷一《六冲章》里最简单的一例，把它摊开成图，只为让读者看懂书中那些六行一组的装卦表是什么意思，不涉断法。"
+  },
+  {
+   "type": "quote",
+   "original": "如巳月戊戌日，占财，得“风雷益”",
+   "translation": "比如巳月戊戌日占问求财，得到风雷益卦。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 23,
+    "label": "六冲章"
+   }
+  },
+  {
+   "type": "figure",
+   "ftype": "结构",
+   "caption": "书中卦例照录时，六爻自上而下写成一行，如「兄弟卯木⚊应 子孙巳火⚊ 妻财未土⚋ 妻财辰土⚋世 兄弟寅木⚋ 父母子水⚊」。图把这一行竖排开来：地支五行由内外卦纳甲而来，六亲由本宫五行推出。",
+   "svg": "<svg viewBox=\"0 0 660 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">书中一例：巳月戊戌日占财，得风雷益</text><text x=\"330\" y=\"48\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">各列自左至右：爻位 · 爻画 · 纳甲地支五行 · 六亲 · 世应（爻自下而上数）</text><text x=\"58\" y=\"89\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">上爻</text><rect x=\"100\" y=\"78\" width=\"120\" height=\"12\" rx=\"2\" style=\"fill:var(--ink)\"/><text x=\"276\" y=\"89\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">卯木</text><text x=\"350\" y=\"89\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">兄弟</text><circle cx=\"414\" cy=\"84\" r=\"12\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"1.2\"/><text x=\"414\" y=\"89\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">应</text><text x=\"58\" y=\"131\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">五爻</text><rect x=\"100\" y=\"120\" width=\"120\" height=\"12\" rx=\"2\" style=\"fill:var(--ink)\"/><text x=\"276\" y=\"131\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">巳火</text><text x=\"350\" y=\"131\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">子孙</text><text x=\"58\" y=\"173\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">四爻</text><rect x=\"100\" y=\"162\" width=\"52\" height=\"12\" rx=\"2\" style=\"fill:var(--ink)\"/><rect x=\"168\" y=\"162\" width=\"52\" height=\"12\" rx=\"2\" style=\"fill:var(--ink)\"/><text x=\"276\" y=\"173\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">未土</text><text x=\"350\" y=\"173\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">妻财</text><text x=\"58\" y=\"215\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">三爻</text><rect x=\"100\" y=\"204\" width=\"52\" height=\"12\" rx=\"2\" style=\"fill:var(--ink)\"/><rect x=\"168\" y=\"204\" width=\"52\" height=\"12\" rx=\"2\" style=\"fill:var(--ink)\"/><text x=\"276\" y=\"215\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">辰土</text><text x=\"350\" y=\"215\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">妻财</text><circle cx=\"414\" cy=\"210\" r=\"12\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"414\" y=\"215\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13\">世</text><text x=\"58\" y=\"257\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">二爻</text><rect x=\"100\" y=\"246\" width=\"52\" height=\"12\" rx=\"2\" style=\"fill:var(--ink)\"/><rect x=\"168\" y=\"246\" width=\"52\" height=\"12\" rx=\"2\" style=\"fill:var(--ink)\"/><text x=\"276\" y=\"257\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">寅木</text><text x=\"350\" y=\"257\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">兄弟</text><text x=\"58\" y=\"299\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">初爻</text><rect x=\"100\" y=\"288\" width=\"120\" height=\"12\" rx=\"2\" style=\"fill:var(--ink)\"/><text x=\"276\" y=\"299\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">子水</text><text x=\"350\" y=\"299\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">父母</text><path d=\"M450 70 L458 70 L458 182 L450 182\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.1\"/><text x=\"468\" y=\"122\" style=\"fill:var(--ink)\" font-size=\"12.5\">外卦巽，属巽宫（木）</text><text x=\"468\" y=\"140\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">巽在外：未土巳火卯木</text><path d=\"M450 196 L458 196 L458 308 L450 308\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.1\"/><text x=\"468\" y=\"248\" style=\"fill:var(--ink)\" font-size=\"12.5\">内卦震</text><text x=\"468\" y=\"266\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">震在内：子水寅木辰土</text><line x1=\"40\" y1=\"330\" x2=\"620\" y2=\"330\" style=\"stroke:var(--line)\" stroke-width=\"0.8\"/><text x=\"40\" y=\"354\" style=\"fill:var(--ink-soft)\" font-size=\"12\">占日戊戌，属甲午旬，旬中辰巳空——持世的辰土妻财正落旬空。</text><text x=\"40\" y=\"376\" style=\"fill:var(--ink-soft)\" font-size=\"12\">书中接着记这一卦后来「应」在哪一天，本站照录为书中所载，不论其验否。</text></svg>"
+  },
+  {
+   "type": "p",
+   "text": "六亲的排法，书里是按宫逐条背的歌诀：「乾兑金兄土父传，木财火鬼水子源」，诸宫各一句。归纳起来只是一条：与本宫同五行者为兄弟，生本宫者为父母，本宫所生者为子孙，本宫所克者为妻财，克本宫者为官鬼。"
+  },
+  {
+   "type": "figure",
+   "ftype": "关系",
+   "caption": "六亲不是另一套名目，而是五行生克换了一种说法。问父母看父母爻，问财看妻财爻，问功名看官鬼爻——这就是书里一再说的「用神」。",
+   "svg": "<svg viewBox=\"0 0 620 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"310\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">六亲是怎么排出来的：以乾兑二宫（属金）为例</text><rect x=\"240\" y=\"148\" width=\"140\" height=\"48\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"310\" y=\"169\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14.5\">金 · 兄弟</text><text x=\"310\" y=\"187\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">本宫五行，同类</text><rect x=\"240\" y=\"44\" width=\"140\" height=\"48\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"310\" y=\"65\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14.5\">土 · 父母</text><text x=\"310\" y=\"83\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">生我者</text><rect x=\"240\" y=\"252\" width=\"140\" height=\"48\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"310\" y=\"273\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14.5\">水 · 子孙</text><text x=\"310\" y=\"291\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">我生者</text><rect x=\"30\" y=\"148\" width=\"140\" height=\"48\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"100\" y=\"169\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14.5\">火 · 官鬼</text><text x=\"100\" y=\"187\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">克我者</text><rect x=\"450\" y=\"148\" width=\"140\" height=\"48\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"520\" y=\"169\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14.5\">木 · 妻财</text><text x=\"520\" y=\"187\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">我克者</text><path d=\"M310 92 L310 146\" style=\"fill:none;stroke:var(--ink-soft)\" stroke-width=\"1.1\"/><path d=\"M314.0 138.0 L310 146 L306.0 138.0\" style=\"fill:none;stroke:var(--ink-soft)\" stroke-width=\"1.1\"/><text x=\"322\" y=\"124\" style=\"fill:var(--ink-soft)\" font-size=\"12\">生</text><path d=\"M310 198 L310 250\" style=\"fill:none;stroke:var(--ink-soft)\" stroke-width=\"1.1\"/><path d=\"M314.0 242.0 L310 250 L306.0 242.0\" style=\"fill:none;stroke:var(--ink-soft)\" stroke-width=\"1.1\"/><text x=\"322\" y=\"229\" style=\"fill:var(--ink-soft)\" font-size=\"12\">生</text><path d=\"M172 172 L238 172\" style=\"fill:none;stroke:var(--ink-soft)\" stroke-width=\"1.1\"/><path d=\"M230.0 168.0 L238 172 L230.0 176.0\" style=\"fill:none;stroke:var(--ink-soft)\" stroke-width=\"1.1\"/><text x=\"205\" y=\"164\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">克</text><path d=\"M382 172 L448 172\" style=\"fill:none;stroke:var(--ink-soft)\" stroke-width=\"1.1\"/><path d=\"M440.0 168.0 L448 172 L440.0 176.0\" style=\"fill:none;stroke:var(--ink-soft)\" stroke-width=\"1.1\"/><text x=\"415\" y=\"164\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">克</text><text x=\"310\" y=\"318\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">书中原句：乾兑金兄土父传，木财火鬼水子源</text></svg>"
+  },
+  {
+   "type": "h2",
+   "text": "「增删」二字"
+  },
+  {
+   "type": "p",
+   "text": "这部书叫《增删卜易》，「增删」二字至少有两层意思，而两层都在书里有着落。"
+  },
+  {
+   "type": "p",
+   "text": "第一层是野鹤对前人的增删。卷二最长的一章题作「增删《黄金策千金赋》」，把那篇赋逐句录出，句下或列「旧注」，或加「野鹤曰」，同意的补充，不同意的改写。李我平在章末交代了这件事。"
+  },
+  {
+   "type": "quote",
+   "original": "黄金策千金赋，乃诚意先生所著",
+   "translation": "《黄金策千金赋》是诚意伯刘基所作。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 42,
+    "label": "增删《黄金策千金赋》"
+   }
+  },
+  {
+   "type": "quote",
+   "original": "不意野鹤老人，前后增删，另作解注，以成全璧",
+   "translation": "没想到野鹤老人前前后后加以增删，另作注解，使它成为一块完整的玉璧。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 42,
+    "label": "增删《黄金策千金赋》"
+   }
+  },
+  {
+   "type": "p",
+   "text": "李我平信《黄金策》出于刘基之手，这是明清卜者的通行说法；今天看来，这类托名开国名臣的术数书多属依托。不过对野鹤来说，作者是谁不要紧，要紧的是每一句应不应。天时一章里《黄金策》说财爻发动主晴，野鹤便改成子孙发动主晴，理由是他自己天天占天时、天天对。"
+  },
+  {
+   "type": "p",
+   "text": "第二层是李文辉对野鹤的增删。这一层书里没有完整的交代，只在觉子的按语里露出做法。讲「随鬼入墓」一章时，觉子说自己在疾病卦里一卦卦留神，把一条条旧规拿来试。"
+  },
+  {
+   "type": "quote",
+   "original": "存而留验，不验又试，试之不验，而再试之，一而十，十而百，全不验者，始尽弃之",
+   "translation": "应验的留着；不应验的再试，试了不验再试，一次到十次，十次到百次，全都不验的，才把它整个丢掉。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 38,
+    "label": "随鬼入墓章"
+   }
+  },
+  {
+   "type": "p",
+   "text": "这句话是全书方法的一个缩影：一条规则的存废，不看它出自哪部书、托在哪位圣贤名下，只看它在作者自己的记录里对不对得上。书里「余试不验」这样的话随处可见，连沿用已久的卦身、身墓命墓之说也是这样被拿掉的。"
+  },
+  {
+   "type": "quote",
+   "original": "古用卦身、世身，余试不验而不用",
+   "translation": "古法用卦身、世身，我试过不验，就不用了。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 32,
+    "label": "各门类题头总注章"
+   }
+  },
+  {
+   "type": "p",
+   "text": "这种态度在当时的卜书里是很鲜明的。但要说清楚：「验」与「不验」都是作者自己的记录，书里每一则「果于某日」都无从复核，问卜人是谁、他记下的是不是全部，也无从知道。本站把这些卦例当作这部书怎样立论的材料来读，书中所载照录，不评其灵否。"
+  },
+  {
+   "type": "h2",
+   "text": "「千百年来何竟无一人拈出」"
+  },
+  {
+   "type": "p",
+   "text": "野鹤驳旧说的口气是很冲的。他点名的书不止一部，驳的方式也大同小异：先引一句旧说，再说「余试不验」或「非经验之说也」，然后给出自己的说法。"
+  },
+  {
+   "type": "table",
+   "caption": "书中点名驳过的几部旧书。「它是什么书」一栏只写有把握的；书中驳语照录，是非本站不评。",
+   "head": [
+    "旧书",
+    "它是什么书",
+    "书中怎么驳"
+   ],
+   "rows": [
+    [
+     "《黄金策》",
+     "明代流行的六爻赋诀，托名刘基",
+     "逐句增删、另作解注；天时以子孙为晴，不以财动为晴"
+    ],
+    [
+     "《易冒》",
+     "清初程良玉所作，与本书几乎同时",
+     "李我平说它最重冲散，举其疾病、进退两章之例，说它「往往错误如此」；又驳其墓绝、反伏诸说"
+    ],
+    [
+     "《易林补遗》",
+     "明代卜书",
+     "驳「兄动妻亡」之类以一爻兼断六亲；驳月破之爻「虽有如无」"
+    ],
+    [
+     "《海底眼》",
+     "旧传卜书",
+     "驳「主空无救，中道而殂」不分近病久病"
+    ],
+    [
+     "卦身、身墓、命墓诸说",
+     "诸家通行的古法",
+     "「予试之不验」，一概改以世爻、用爻论"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "婚姻一章驳得最长。旧书说财爻一动就克父母、应爻旺相就是富贵人家，野鹤一条条反问回去，最后撂下一句。"
+  },
+  {
+   "type": "quote",
+   "original": "种种悖谬，千百年来何竟无一人拈出",
+   "translation": "种种荒谬，千百年来怎么竟没有一个人把它挑出来。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 93,
+    "label": "婚姻章"
+   }
+  },
+  {
+   "type": "p",
+   "text": "这句话很能见出他的性格：自信，好辩，相信自己的账本胜过前人的书。今天讲六爻的人常把这部书与稍晚的《卜筮正宗》并称——后者是王洪绪所辑，前有康熙己丑（1709）张景崧序，同样注了《黄金策》、同样驳古法神煞。两部书相隔不过二十来年，《卜筮正宗》的序跋里没有提到野鹤，二者是各走各的路，还是彼此有所闻，没有材料可说。"
+  },
+  {
+   "type": "h2",
+   "text": "不看生辰，看卦"
+  },
+  {
+   "type": "p",
+   "text": "这部书收在观数组里，与《子平真诠》《滴天髓阐微》《穷通宝鉴》这些八字书比邻而居，可它讲的是另一套术数，不能混看。两者共用一套干支五行的语言，都说生克冲合、旺相休囚，所以很容易被当成一家；分别在于起点。"
+  },
+  {
+   "type": "p",
+   "text": "八字凭的是一个人出生的年月日时，四柱一排定，管看一生。六爻凭的是问事那一刻摇出来的卦，配上占卦当天的月建与日辰，所以书里教人「凡问事者，先写年月日辰」——这里的年月日，是起卦的日子，不是生日。一卦只答一问，问完即止。"
+  },
+  {
+   "type": "figure",
+   "ftype": "对照",
+   "caption": "两套术数的分别在起点：一个排生辰，一个起卦。也正因为起点不同，本书对「一张命盘看一生」的做法很不以为然。",
+   "svg": "<svg viewBox=\"0 0 660 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"330\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">同用干支五行，却是两套术数</text><rect x=\"150\" y=\"40\" width=\"240\" height=\"34\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/><text x=\"270\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">八字（子平）</text><rect x=\"404\" y=\"40\" width=\"240\" height=\"34\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"524\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">六爻（纳甲筮法）</text><text x=\"136\" y=\"108\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">凭什么排</text><text x=\"270\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">一个人出生的年、月、日、时</text><text x=\"524\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">问事那一刻摇得的卦，加占日的月建日辰</text><line x1=\"20\" y1=\"130\" x2=\"644\" y2=\"130\" style=\"stroke:var(--line)\" stroke-width=\"0.6\"/><text x=\"136\" y=\"154\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">排一次管多久</text><text x=\"270\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">一造排定，管看一生</text><text x=\"524\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">一事一卦，事过即止</text><line x1=\"20\" y1=\"176\" x2=\"644\" y2=\"176\" style=\"stroke:var(--line)\" stroke-width=\"0.6\"/><text x=\"136\" y=\"200\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">从哪里看起</text><text x=\"270\" y=\"200\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">日主、月令、格局</text><text x=\"524\" y=\"200\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">用神：所问之事落在哪一类六亲</text><line x1=\"20\" y1=\"222\" x2=\"644\" y2=\"222\" style=\"stroke:var(--line)\" stroke-width=\"0.6\"/><text x=\"136\" y=\"246\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">问一生的事</text><text x=\"270\" y=\"246\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">一张命盘兼看六亲寿夭</text><text x=\"524\" y=\"246\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">本书主张分占：父母、妻子、子嗣各起一卦</text><line x1=\"20\" y1=\"268\" x2=\"644\" y2=\"268\" style=\"stroke:var(--line)\" stroke-width=\"0.6\"/><text x=\"136\" y=\"292\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">站内的书</text><text x=\"270\" y=\"292\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">子平真诠、滴天髓阐微、穷通宝鉴等</text><text x=\"524\" y=\"292\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">增删卜易</text></svg>"
+  },
+  {
+   "type": "p",
+   "text": "最见分别的是「身命」一门。八字书拿一张命盘兼看父母、妻子、子女、寿夭；野鹤恰恰反对这样做。"
+  },
+  {
+   "type": "quote",
+   "original": "诸书占身命，谓妻财子禄，一卦能包，寿夭穷通，六爻兼断",
+   "translation": "各家书里占问一生命运，都说妻财、子孙、官禄一卦之内就能把寿夭穷通全包进去，六个爻兼着断。",
+   "cite": {
+    "corpus": "mingli",
+    "slug": "zengshan",
+    "ch": 44,
+    "label": "身命章"
+   }
+  },
+  {
+   "type": "p",
+   "text": "他的办法是「分占」：问父母另起一卦，问子嗣另起一卦，问功名、财福也各起一卦。这样一比，八字与六爻的差别就清楚了——前者相信一个人的一生写在出生那一刻，后者相信每件事在问的那一刻各有一个答案。两套说法都没有可供检验的依据，本站把它们并列，是为了读懂各自的书，不是为了比哪一套更准。"
+  },
+  {
+   "type": "h2",
+   "text": "从康熙刻本到今天的录本"
+  },
+  {
+   "type": "p",
+   "text": "关于成书与刊刻，通行的说法是：李文辉据野鹤的稿本增删整理，于康熙二十九年（1690）成稿；也有著录作康熙三十年刻本的。本站底本里没有带年款的序跋，这个年份无从在站内复核，只能作通行说法记下。此后它屡经翻刻，今天日本东北大学图书馆就藏有一部同治九年（1870）的刊本；近代以来翻印本与今人评注本更多，各本分卷不一，文字也互有出入，网上关于「哪个本子最原始」的争论至今未有定论。"
+  },
+  {
+   "type": "p",
+   "text": "它还走出了中国。日本把这套纳甲筮法称作「断易」或「五行易」，佐藤六龙以《五行易最奥秘仪》为题为本书作过日文注释，香草社有再版（1993）。"
+  },
+  {
+   "type": "p",
+   "text": "本站底本取劝学网所录本。维基文库另有一份录文，录入者在卷首自述手边两个本子，一个文言地摊本「错谬百出」，一个白话本「翻译得一塌糊涂」，录文就是拿这两本对照拼成的——比对下来，多处被改成了白话，又节去大量卦例，本站因此不取它作底本。劝学网本是今人用几种校对本互校过的评译本，其中今人的按语、旬空补注、评译文字一概不收，只取原书文字；劝学网本缺的《八卦章》《卦象图》《增删黄金策千金赋》三章，仍取维基录文，录入者在篇首自增的纳甲歌诀、旬空算法与一篇《卜筮原理简述》也一概剔除。"
+  },
+  {
+   "type": "p",
+   "text": "还要如实交代几处存疑。原先所据的维基录文，卷一《用神元神忌神仇神章》《六冲章》《旬空章》等几章明显短一截，疾病、行人诸章也少了大量卦例，改取劝学网本后已补足，《三合章》《六害章》《防参劾章》《配仆章》四章也是维基录文所无。但沿用维基录文的《增删黄金策千金赋》一章里仍夹着几句白话改写（如「果然在第二年寅月没有中榜」），手边没有第二见证本可校，暂照录；劝学网本卷一的卦例多是图片，本站据题头卦名按同一排法排出装卦表，图片本身未逐幅核看。这些都存疑待考。"
+  },
+  {
+   "type": "h2",
+   "text": "这部书究竟主张什么"
+  },
+  {
+   "type": "p",
+   "text": "以下几百字只点个纲领。全书的骨架是「用神」：问什么事，就以对应的那一类六亲为主角，其余的爻按生它、克它分作元神、忌神、仇神。然后看这个主角在月建日辰之下是旺是衰，是否落了旬空、逢了月破，动了之后化出什么。卷一、卷二讲这些法则，卷三、卷四按身命、功名、求财、婚姻、疾病、家宅、坟墓逐门讲占法，每门都配卦例。"
+  },
+  {
+   "type": "p",
+   "text": "它与旧书最大的不同，在于删繁就简：神煞、卦身、身墓命墓这些叠床架屋的名目，凡作者自认验不上的，一律删去，只留生克衰旺几条主干。另一个特色是「多占」与「分占」——卦象恍惚就隔日再占，几件事就分几卦占，不拘「再三则渎」的旧戒。"
+  },
+  {
+   "type": "p",
+   "text": "这些都是这部书自己的说法。本站把它作为术数文献来读：看它怎样把一门杂乱的手艺收成几条主干，看它跟谁辩、凭什么辩。至于它的卦例与断语能不能对应真实的事，这部书给出的只有作者自己的记录，没有、也无从有可供检验的依据；本站不为之背书，也不教人照着去起卦断事。"
+  },
+  {
+   "type": "h2",
+   "text": "从哪读起"
+  },
+  {
+   "type": "p",
+   "text": "先读第 1 章《序》。那是野鹤的一篇自述兼答问，讲为什么可以多占、为什么要一念专诚，最能见出这个人的脾气。接着读卷一的《用神章》，问什么事看哪一爻，全书由此展开。"
+  },
+  {
+   "type": "p",
+   "text": "想看他怎样跟古人较劲，读卷二的「增删《黄金策千金赋》」：赋句、旧注、野鹤曰三层并列，增删的痕迹一目了然。想看三种声音怎样交织，读《旬空章》与《随鬼入墓章》，前者有野鹤的「多占之法」和李我平的赞语，后者有觉子那段「一而十，十而百」。"
+  },
+  {
+   "type": "p",
+   "text": "最后不妨翻几章卷三、卷四的门类占法，挑一两则卦例读读：谁来问、问什么、在哪一年哪一月——那是三百多年前一个游走江湖的卜者留下的、关于他那个时代的人在忧心什么的一份记录。把它当这样的材料读，比当一本教人断事的手册读，要有意思得多。"
+  },
+  {
+   "type": "refs",
+   "items": [
+    "本篇是《增删卜易》的**书级导读**，讲其人、成书、流传与底本，义理只末尾几百字带过——逐章展开见各章原文与注疏。",
+    "所引《增删卜易》原文均出自本站底本，逐字可核；文中所标章名、章号即站内章序（第 1 章为《序》）。「野鹤曰」「李我平曰」「觉子曰」与卦例的次数，均为本站底本的程序统计。",
+    "野鹤老人的行迹（游滇黔蜀粤、汉口、都门、将军府与藩司署中占卦等）**全部出自书中自述与卦例**；其真实姓名、籍贯、生卒书中皆无。**「野鹤老人即丁耀亢」是近人之说，正反两方都缺乏坐实的文献，本篇并陈不取。**",
+    "李坦（字我平，楚江人）鉴定、李文辉（字觉子，湖南人）增删，据维基录文所存卷首题署（劝学网本未录题署）；二人生平本篇不写，因手边没有可坐实的材料。「觉子曰」下也有「余存数十余年之占验」的话，两人文字是否在传刻中相混，无从判定。",
+    "成稿于康熙二十九年（1690）为通行说法，另有康熙三十年刻本之说，本站底本无带年款的序跋可资复核。同治九年刊本据日本东北大学图书馆著录；日译本据日本国立国会图书馆著录（香草社 1993 年再版）。",
+    "京房生卒、《京氏易传》的八宫世应纳甲飞伏，《火珠林》旧题麻衣道者、宋时已行，《黄金策》托名刘基，《易冒》为清初程良玉作，《卜筮正宗》前有康熙己丑张景崧序，均为站外材料，只在正文转述，未作引文。《易林补遗》《海底眼》的撰人与年代说法不一，本篇不写撰人。",
+    "「三人占，则从二人之言」出《尚书·洪范》；书中称引自《易经》，系作者误记。",
+    "底本取舍（改取劝学网所录本、不收今人按语补注评译、三章仍取维基录文、存疑各处）详见 `scripts/sources/mingli/SOURCES.md`。",
+    "本站作卜筮典籍的**文献研读，不作占卜实操**：书中卦例与占验照录为书中所载，不评其灵否；本篇不教读者起卦断事，也不对任何事下预测性断语。"
+   ]
+  }
+ ]
+}
