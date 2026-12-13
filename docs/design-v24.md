@@ -280,3 +280,17 @@ gloss 只讲「这个词在经里指什么、哪几部经怎么用」,**不含�
 - [ ] I14 论语 JSON 零变化、孟子 ≥30 人、传习录 ≥15 人、传习录链接带 ?p=
 - [ ] I15 25 引文 0 坏、儒门测试原样过、释典首页有入口;I16 320 首对齐、点格跳第一首
 - [ ] build / check-data / check-links / 测试全绿;浏览器走查六页
+
+## §15 紫微十二宫安星(2026-12,观数扩书)
+
+**页** `/mingli/ziwei/anxing` `ZiweiAnxingPage`(`src/features/mingli/`,观数组、观文外的第十五组 mingli):4×4 盘,外圈十二宫、中宫放输入与摘要;
+一步一步回放,每步亮出「这一步动到的宫」、旁边是白话 + 一句原文(链回《紫微斗数全书》卷二第 N 段);点任一宫,列出这一宫每颗星由哪条规则安来。
+输入(年干支 / 月 / 闰 / 日 / 时 / 性别,或从公历换算)只在页内内存里,不存、不传。回放中中宫提要旁有「改日子」,展开输入;**改了日子回到第一步**(全盘状态仍是全盘)。
+**数据** 规则表 `src/data/mingli/ziwei-anxing.json`:38 条规则,每条 `id / step / name / what(≤40 字)/ source / kw / p / quotes / note`;
+**引擎** `src/features/shared/ziwei/anxing.js`(纯函数 `anxing()`,一步记一条 `{ruleId, qk, result, basis, touched}`,配单测 `anxing.test.js`;公历换算 `lunar.js` 动态加载,年以农历正月初一换);
+**夹具** `apps/desk/DeskTests/Fixtures/ziwei-fixtures.json` 由 `scripts/desk/study/derive-ziwei-fixtures.mjs` 直接 import 本引擎派生(约 600 例,书桌 App 对拍,引擎是唯一真源)。
+**闸** `scripts/lib/check-ziwei-anxing.mjs`(check-data 7f 挂载):id 唯一、step 连续;「本书」条 `kw` / `quotes[*].kw` 须为卷二第 p 段原文精确子串;
+「通行法」条 `kw` 必为 null;规则表无断语字样;引擎走 60 年干支 × 月日时 × 男女,每步 ruleId 都在表里、qk 都在 quotes 里。
+**通行法四步** 本站底本(维基文库录文)文字里没有现成的话,取通行安法并标「底本未载 · 通行安法」,不当作书里写的:按局安紫微(书另有图,录文是字符画,未收)、安天府、火铃的生时起例(`huoling-shi`)、大限岁数(`daxian-sui`)。
+**照本书、与今人排法不同处**(页内单列、点名跳回放):魁钺(辛年魁寅钺午、丙丁年钺在戌,他本不同)、四化(庚壬两干出入较多)、长生博士(照本书只分男女,今人多依阳男阴女顺逆)、大限(照本书从父母宫或兄弟宫起,今人多从命宫起)。
+**只排结构、不作断语** 盘上只有星名、宫名、干支、长生博士与限的岁数;原书紧跟歌诀的论断(「二星主科甲」之类)一概不搬;「本页不排」七项(流年诸星、斗君、童限、论断类)页内列明。

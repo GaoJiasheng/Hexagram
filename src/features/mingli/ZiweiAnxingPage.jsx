@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { anxing, JIAZI, ZHI } from '../shared/ziwei/anxing.js'
@@ -50,8 +50,11 @@ export default function ZiweiAnxingPage() {
   const [cur, setCur] = useState(null)        // null = 看全盘;数字 = 回放到第几步(0 起)
   const [sel, setSel] = useState(null)        // 点开的宫(地支)
   const [solar, setSolar] = useState({ date: '', time: '12:00', nextDay: true })
+  const [editing, setEditing] = useState(false) // 回放中展开中宫的输入
   const [conv, setConv] = useState({ busy: false, err: '', text: '' })
   const stepRef = useRef(null)
+
+  useEffect(() => { if (cur == null) setEditing(false) }, [cur])
 
   const res = useMemo(() => anxing({
     yearGan: inp.gz[0], yearZhi: inp.gz[1], month: inp.month, leap: inp.leap, day: inp.day, hour: inp.hour, gender: inp.gender,
@@ -62,7 +65,8 @@ export default function ZiweiAnxingPage() {
   const step = cur == null ? null : res.steps[cur]
   const touched = new Set(step ? step.touched : [])
 
-  const set = (patch) => { setInp((x) => ({ ...x, ...patch })); setConv((c) => ({ ...c, text: '' })) }
+  // 回放中改了日子:盘整个变了,回到第一步重新看(全盘状态则仍是全盘)
+  const set = (patch) => { setInp((x) => ({ ...x, ...patch })); setConv((c) => ({ ...c, text: '' })); setCur((c) => (c == null ? null : 0)) }
   const go = (i) => setCur(Math.max(0, Math.min(N - 1, i)))
   const goRule = (ruleId) => {
     setCur(RULE_IX[ruleId])
@@ -86,7 +90,7 @@ export default function ZiweiAnxingPage() {
       const x = await solarToZiweiInput({ year, month: Number(m[2]), day: Number(m[3]), hour: Number(t[1]), minute: Number(t[2]) }, { lateZiNextDay: solar.nextDay })
       setInp((p) => ({ ...p, gz: x.yearGan + x.yearZhi, month: x.month, leap: x.leap, day: x.day, hour: x.hour }))
       setConv({ busy: false, err: '', text: x.text })
-      setCur(null)
+      setCur((c) => (c == null ? null : 0))
     } catch {
       setConv({ busy: false, err: '换算失败——历法库没能载入,刷新再试一次。', text: '' })
     }
@@ -157,7 +161,7 @@ export default function ZiweiAnxingPage() {
         })}
 
         <div className="zw-center" style={{ gridRow: '2 / 4', gridColumn: '2 / 4' }}>
-          {step ? (
+          {step && !editing ? (
             <div className="zw-mini" onKeyDown={onKey}>
               <p className="zw-mini__tag">第 {cur + 1} / {N} 步 · {tagOf(BY_ID[step.ruleId], step.qk != null && !!BY_ID[step.ruleId].quotes?.[step.qk])}</p>
               <p className="zw-mini__name">{BY_ID[step.ruleId].name}</p>
@@ -166,10 +170,17 @@ export default function ZiweiAnxingPage() {
                 <button type="button" className="btn btn--secondary" onClick={() => go(cur - 1)} disabled={cur === 0} aria-label="上一步">‹</button>
                 <button type="button" className="btn btn--primary" onClick={() => go(cur + 1)} disabled={cur === N - 1} aria-label="下一步">›</button>
                 <button type="button" className="btn btn--secondary" onClick={() => setCur(null)}>全盘</button>
+                <button type="button" className="btn btn--secondary" onClick={() => setEditing(true)}>改日子</button>
               </div>
             </div>
           ) : (
           <div className="zw-form">
+            {step && (
+              <p className="zw-form__hint">
+                改了日子会回到第一步。
+                <button type="button" className="zw-link" onClick={() => setEditing(false)}>改好了,继续回放</button>
+              </p>
+            )}
             <label className="zw-f"><span>年</span>
               <select value={inp.gz} onChange={(e) => set({ gz: e.target.value })}>
                 {JIAZI.map((g) => <option key={g} value={g}>{g}</option>)}
