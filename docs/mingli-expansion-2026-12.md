@@ -99,3 +99,5 @@ Codex 替代:概念卡写卡约 13 个 Codex 点(1 点 ≈ 35 万),词表约 1 �
 - 书桌紫微 Swift:代理在做(ZiweiRules / ZiweiKit / 606 例对拍 / 夹具瘦身 / 第 57 章入口),本地提交不推
 - 网站紫微页小修:代理在做(回放中改日子、深色高亮、design-v24 补节)
 - 都回来后:`ALLOW_BUNDLED_CHANGE` 视闸而定(内置六本若未变不必带)跑 `scripts/desk/notes-release.sh` → `apps/desk/ship.sh`;魁钺照书留着(owner 未回)
+- [x] 12-13 晚第二轮上线:读法包新五本、概念卡 +58(mingli 265 张;7 个无原文段不写)、紫微十二宫安星(网站 `/mingli/ziwei/anxing` + 书桌原生 606/606 对拍)→ 网站 1.35.44(入口 index-DKx-31vw.js)· 书桌 1.0.1 (202612132005) VALID 进内部测试组;观象 App 这轮按 owner 未打包;千里命稿随网站上(管理员可读)
+- 待 owner:魁钺「丙丁猪狗位」照书排钺在戌(他本作酉,疑讹);土局「十居辰上」与算法不合;书桌 iPhone 半屏盘只露上半截、杂星字小
