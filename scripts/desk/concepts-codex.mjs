@@ -336,9 +336,11 @@ function sentencesWith(terms, max = 8) {
   return out
 }
 /** 这一组各书里含 terms 的原文段:每本 ≤ 12、合计 ≤ 40;书按成书先后;每本优先挑「有同名详注」的段,再均匀取。 */
-function gatherPassages(terms, noteKs, multi = false) {
+function gatherPassages(terms, noteKs, multi = false, only = null) {
   const per = []
   for (const b of bookList) {
+    // 条目带 books:只在这几本里找段(同名异义的概念,如六爻的「用神」、斗数的「太阳」,别从八字书里取段)
+    if (only && !only.includes(b.id)) continue
     const hits = []
     for (const s of walkSegs(b.id)) {
       const pos = terms.map((w) => s.o.indexOf(w)).filter((i) => i >= 0).sort((a, c) => a - c)
@@ -461,7 +463,8 @@ export function buildCardInput(entry, table) {
   const matchTerms = terms.filter((t) => len(t) >= 2).length ? terms.filter((t) => len(t) >= 2) : terms
   const noteKs = new Set(terms)
   const also = (entry.also || []).filter((t) => len(t) >= 2)
-  const { passages, perBook } = gatherPassages([...matchTerms, ...also], noteKs, also.length > 0)
+  const only = Array.isArray(entry.books) && entry.books.length ? entry.books : null
+  const { passages, perBook } = gatherPassages([...matchTerms, ...also], noteKs, also.length > 0, only)
   return {
     batch: key, books: bookList,
     concept: { id: entry.id, name: entry.name, aliases: entry.aliases || [], tier: entry.tier, needs: entry.needs || [], why: entry.why || '', ...(also.length ? { also } : {}) },
