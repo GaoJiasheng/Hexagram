@@ -42,7 +42,7 @@ function DrillHub({ d }) {
           {dr.q.map(([k, t]) => <li key={`${k}|${t}`}><button type="button" className="dufa-drill__btn" onClick={() => setStart({ type: 'quiz', k, t })}>{t}</button></li>)}
         </ul>
       </>}
-      <p className="dufa-drill__note">记录只存在这台设备上，不打分、不排名。</p>
+      <p className="dufa-drill__note">记录存在本机，登录后随账号同步；不打分、不排名。</p>
       {start && (
         <Suspense fallback={null}>
           <StudyDrill file={dr.f} book={d.id} title={`《${d.t}》`} start={start} onClose={close} />
