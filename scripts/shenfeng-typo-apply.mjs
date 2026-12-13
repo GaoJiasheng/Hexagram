@@ -40,7 +40,9 @@ if (argv[0] !== 'sync') { console.error('用法见文件头'); process.exit(2) }
 // ── 改前 / 改后原文与改动处 ──
 const oldBook = opt('--old') ? rd(path.resolve(opt('--old'))) : JSON.parse(execFileSync('git', ['show', 'HEAD:src/data/mingli/classics/shenfeng.json'], { cwd: ROOT, maxBuffer: 1 << 28 }).toString())
 const newBook = rd(abs('src/data/mingli/classics/shenfeng.json'))
-const fixes = rd(abs(FIXES))
+// 只取这次改前→改后真有变化的条目(该章 from 出现次数减少):拿上一轮落库后的快照当 --old 时,已落过的条目自动跳过(可分轮重跑)
+const countIn = (book, f) => (book.chapters.find((x) => x.no === f.ch)?.paragraphs.map((p) => p.original).join('\n') || '').split(f.from).length - 1
+const fixes = rd(abs(FIXES)).filter((f) => countIn(oldBook, f) > countIn(newBook, f))
 // 每条 fix 的最小改动:from / to 去掉公共前后缀
 const minimal = (f) => {
   const a = [...f.from], b = [...f.to]
