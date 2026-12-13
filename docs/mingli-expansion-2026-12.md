@@ -78,3 +78,9 @@
 | **合计** | 不含网站紫微 / 含 | | | **4.7–8.3 / 6.2–10.8** |
 
 Codex 替代:概念卡写卡约 13 个 Codex 点(1 点 ≈ 35 万),词表约 1 点;Codex 到 90% 已停,12-19 21:04 重置。
+
+### 12-13 晚 owner「自己直接做完,上线网站,打 TestFlight」——执行记录
+- [x] 读法包新五本:study-codex H 类加五本 → `study-claude <书> shape prep` → 五个 Opus 代理写 shape → collect → book 步自动落空 → study-apply → 主会话通读转正 `scripts/authored/desk-study/<书>.json`(已提交)
+- [ ] 紫微安星:代理在做「规则表 `src/data/mingli/ziwei-anxing.json` + 引擎 `src/features/shared/ziwei/` + vitest + 夹具 `apps/desk/DeskTests/Fixtures/ziwei-fixtures.json`(脚本 `scripts/desk/study/derive-ziwei-fixtures.mjs`)+ 闸 `scripts/lib/check-ziwei-anxing.mjs` + 网站页 `/mingli/ziwei/anxing`」,本地提交不推;之后另起代理照引擎与夹具写书桌 Swift 版(ZiweiRules + 十二宫盘 + 分步 + DeskTests 对拍 + 模拟器走查,别用 iPad Pro 11)
+- [ ] 概念卡:`concepts-prep mingli --top 600` 已重跑(旧 terms / table 备份为 `*.r1.json`);增补词表代理读 `scripts/.desk-concepts/mingli/add/in.json` 写 `add/out.json` → 主会话审 → 与 table.json 合并(existing 在前过 `sanitizeTable`)→ `concepts-claude mingli prep`(只备未核过的新卡)→ Workflow `scripts/desk/concepts-wf.js` → collect → `concepts-apply mingli`
+- [ ] 发版:`ALLOW_BUNDLED_CHANGE=1 scripts/desk/notes-release.sh`(若内置六本包又变)→ `apps/desk/ship.sh` → `./ship-ios.sh`;千里命稿随网站上(build 时 build-private-assets 自动出)
