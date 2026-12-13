@@ -6,7 +6,8 @@
 //     qk 都能在该条 quotes 里找到(按局安紫微例外:歌诀只举了头几日,查不到就退回规则本身)
 //   · 异文读法 variants(目前只魁钺一条,引擎只认 kuiyue):id / label 齐、what ≤ 40 字无断语;lines 的键须是该条 quotes 的键、
 //     他本那句与本书那句等长而不同;place 按年干、先魁后钺两个地支,且 place 覆盖的年干恰是 lines 那几句所管的年干;
-//     魁钺歌诀的生肖逐句对落宫——本书各句对引擎默认结果、他本各句对传入该读法后的结果(用到的那一步须记 step.variant)
+//     魁钺歌诀的生肖逐句对落宫——本书各句对引擎默认结果、他本各句对传入该读法后的结果(用到的那一步须记 step.variant);
+//     defaultOn(页面开关默认开)至多一组、只许布尔——引擎默认仍照本书,夹具的默认结果不随它变
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -45,12 +46,14 @@ export default async function check({ ROOT, err, info, readJson }) {
       nQuote++
     }
     const vids = new Set()
+    if ((r.variants || []).filter((v) => v.defaultOn).length > 1) err(`${who}: defaultOn 至多一组(页面开关只有一个)`)
     for (const v of r.variants || []) {
       const vw = `${who} variants.${v.id}`
       if (r.id !== 'kuiyue') err(`${vw}: 引擎只认魁钺的异文读法,别的规则加 variants 先改引擎`)
       if (!v.id || vids.has(v.id)) err(`${vw}: id 缺或重复`)
       vids.add(v.id)
       if (!v.label) err(`${vw}: 缺 label`)
+      if (v.defaultOn !== undefined && typeof v.defaultOn !== 'boolean') err(`${vw}: defaultOn 只许 true / false`)
       if (!v.what || v.what.length > 40) err(`${vw}: what 缺或超过 40 字`)
       for (const f of [v.what, v.label, ...Object.values(v.lines || {})]) if (f && VERDICT_RE.test(f)) err(`${vw}: 有断语字样「${f.match(VERDICT_RE)[0]}」`)
       if (!v.lines || !Object.keys(v.lines).length) err(`${vw}: 缺 lines(他本那几句)`)

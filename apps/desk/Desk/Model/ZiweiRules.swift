@@ -461,7 +461,7 @@ enum ZiweiRules {
             var kw: String?
             var note: String?
             var quotes: [String: Quote]?
-            /// 书中异文另给的读法(目前只魁钺「他本」);默认照本书
+            /// 书中异文另给的读法(目前只魁钺「他本」);引擎默认照本书,defaultOn 的那组页面开关默认开
             var variants: [Variant]?
             var isTongxing: Bool { source == "通行法" }
         }
@@ -472,6 +472,8 @@ enum ZiweiRules {
             var what: String
             var lines: [String: String]
             var place: [String: [String]]
+            /// 页面开关默认开(魁钺他本,owner 2026-12-14 定:盘默认按通行歌诀,本书原句照录、可换回)
+            var defaultOn: Bool?
         }
         struct NotCovered: Decodable { var name: String; var why: String }
         var source: Source
@@ -489,8 +491,10 @@ enum ZiweiRules {
             return nil
         }
         /// 这一步的来历签:本书 / 底本未载 · 通行安法 / 通行安法 · 歌诀此日相合(按局安紫微,歌诀举到的那几日)。
-        func tag(for s: Step) -> String {
+        /// brief:中宫小卡上不引原文,他本只出读法名
+        func tag(for s: Step, brief: Bool = false) -> String {
             guard let r = rule(s.ruleId) else { return "" }
+            if let id = s.variant, let v = r.variants?.first(where: { $0.id == id }) { return brief ? v.label : v.label + " \u{B7} 下引本书原句" }
             if !r.isTongxing { return "本书" }
             return s.qk.flatMap { r.quotes?[$0] } != nil ? "通行安法 \u{B7} 歌诀此日相合" : "底本未载 \u{B7} 通行安法"
         }

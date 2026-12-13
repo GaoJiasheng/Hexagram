@@ -1,5 +1,5 @@
 {
-  "_doc": "紫微斗数十二宫安星规则表。依据《紫微斗数全书》卷二「安身命例」(ziwei 第 57 章)。kw / quotes[*].kw 须为 ch 章第 p 段原文精确子串(check-ziwei-anxing 逐条回查);source 为「通行法」者本站底本文字未载,kw 必为 null。引擎 src/features/shared/ziwei/anxing.js 的 step.ruleId 对 id、step.qk 对 quotes 的键。只排结构,不收断语。variants:书中异文另给的读法(他本),一条一组 { id, label, what, lines(对 quotes 的键,他本那一句), place(按年干的落宫,先魁后钺) };默认照本书,页面给开关、不替读者拍板,引擎只在调用方传入时才用(check-ziwei-anxing 核 lines 里的生肖与 place 相合)。",
+  "_doc": "紫微斗数十二宫安星规则表。依据《紫微斗数全书》卷二「安身命例」(ziwei 第 57 章)。kw / quotes[*].kw 须为 ch 章第 p 段原文精确子串(check-ziwei-anxing 逐条回查);source 为「通行法」者本站底本文字未载,kw 必为 null。引擎 src/features/shared/ziwei/anxing.js 的 step.ruleId 对 id、step.qk 对 quotes 的键。只排结构,不收断语。variants:书中异文另给的读法(他本),一条一组 { id, label, what, lines(对 quotes 的键,他本那一句), place(按年干的落宫,先魁后钺) };引擎默认照本书、只在调用方传入时才用;defaultOn:true 的那组页面开关默认打开(魁钺他本,owner 2026-12-14 定:盘默认按通行歌诀,本书原句照录,开关可换回本书)(check-ziwei-anxing 核 lines 里的生肖与 place 相合)。",
   "source": { "slug": "ziwei", "ch": 57, "title": "卷二 · 安身命例" },
   "rules": [
     {
@@ -204,7 +204,7 @@
       "id": "kuiyue", "step": 23, "name": "天魁天钺", "ch": 57, "p": 29, "source": "本书",
       "what": "按年干定魁钺两宫,每句前字为魁、后字为钺",
       "kw": "甲戊庚牛羊，乙己鼠猴乡，六辛逢虎马，壬癸免蛇藏，丙丁猪狗位",
-      "note": "「免」当作「兔」。照本书:辛年魁寅钺午、丙丁年钺在戌;他本有作「六辛逢马虎」(魁午钺寅)、「丙丁猪鸡位」(钺在酉)。",
+      "note": "「免」当作「兔」。本书原句照录:辛年魁寅钺午、丙丁年钺在戌;通行他本作「六辛逢马虎」(魁午钺寅)、「丙丁猪鸡位」(钺在酉)。盘默认按他本,盘下开关可换回本书。",
       "quotes": {
         "甲戊庚": { "kw": "甲戊庚牛羊", "p": 29 },
         "乙己": { "kw": "乙己鼠猴乡", "p": 29 },
@@ -214,7 +214,7 @@
       },
       "variants": [
         {
-          "id": "taben", "label": "他本",
+          "id": "taben", "label": "他本", "defaultOn": true,
           "what": "辛年魁午钺寅、丙丁年钺在酉,其余同本书",
           "lines": { "辛": "六辛逢马虎", "丙丁": "丙丁猪鸡位" },
           "place": { "辛": ["午", "寅"], "丙": ["亥", "酉"], "丁": ["亥", "酉"] }

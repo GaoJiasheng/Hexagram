@@ -150,7 +150,23 @@ final class ZiweiRulesTests: XCTestCase {
         XCTAssertTrue(same.contains("与本书同句「甲戊庚牛羊」"), same)
         let a = Z.anxing(jia)!
         XCTAssertNil(ZiweiText.readingLine(a.steps[a.step("lucun")!], table: t, taben: true))
-        for s in [book, on, same] { for w in KitText.verdictWords { XCTAssertFalse(s.contains(w), "「\(w)」出现在:\(s)") } }
+        // 用了他本的那一步,来历签说他本(卡下仍引本书原句);中宫小卡只出读法名;同句的年干仍是「本书」
+        XCTAssertEqual(t.tag(for: ky(Z.anxing(xin, variants: ["kuiyue": v])!)), "他本 \u{B7} 下引本书原句")
+        XCTAssertEqual(t.tag(for: ky(Z.anxing(xin, variants: ["kuiyue": v])!), brief: true), "他本")
+        XCTAssertEqual(t.tag(for: ky(Z.anxing(jia, variants: ["kuiyue": v])!)), "本书")
+        // 页面开关默认开(owner 2026-12-14 定),引擎默认仍照本书;盘下那句两种状态都说清现照哪种、另一种是什么
+        XCTAssertEqual(v.defaultOn, true)
+        let noteOn = try XCTUnwrap(ZiweiText.tabenNote(t, on: true))
+        XCTAssertTrue(noteOn.contains("默认按通行的他本歌诀「六辛逢马虎」「丙丁猪鸡位」") && noteOn.contains("本书原句「六辛逢虎马」「丙丁猪狗位」照录"), noteOn)
+        let noteOff = try XCTUnwrap(ZiweiText.tabenNote(t, on: false))
+        XCTAssertTrue(noteOff.hasPrefix("天魁天钺现照本书「六辛逢虎马」「丙丁猪狗位」"), noteOff)
+        // 回放头几步外圈空着,中宫说一句;到安紫微那一步起不说
+        let zi = try XCTUnwrap(t.index("ziwei"))
+        let hint = try XCTUnwrap(ZiweiText.emptyHint(t, upto: 0))
+        XCTAssertTrue(hint.contains("第 \(zi + 1) 步起才往宫里安星"), hint)
+        XCTAssertNotNil(ZiweiText.emptyHint(t, upto: zi - 1))
+        XCTAssertNil(ZiweiText.emptyHint(t, upto: zi))
+        for s in [book, on, same, noteOn, noteOff, hint] { for w in KitText.verdictWords { XCTAssertFalse(s.contains(w), "「\(w)」出现在:\(s)") } }
     }
 
     /// 一例与站内结果逐项比,返回差异(空 = 一致)。

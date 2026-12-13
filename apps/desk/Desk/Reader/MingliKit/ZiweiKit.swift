@@ -52,7 +52,24 @@ enum ZiweiText {
         // 他本各句按本书歌诀里的先后排(与网站同序)
         let pos = { (k: String) in r.quotes?[k].flatMap { q in r.kw?.range(of: q.kw).map { r.kw!.distance(from: r.kw!.startIndex, to: $0.lowerBound) } } ?? 99 }
         let lines = v.lines.sorted { pos($0.key) < pos($1.key) }.map { "「" + $0.value + "」" }.joined()
-        return "现照本书。" + v.label + "有异：" + lines + "，打开「" + tabenLabel + "」可换。"
+        return "现照本书（「" + tabenLabel + "」已关）。" + v.label + "有异：" + lines + "，打开即换回。"
+    }
+
+    /// 回放还没到「按局安紫微」时外圈是空的:中宫里说一句前几步在定什么、第几步起才往宫里安星;到了就不说(nil)。
+    static func emptyHint(_ t: ZiweiRules.Table, upto: Int) -> String? {
+        guard let zi = t.index("ziwei"), upto < zi else { return nil }
+        return "前 \(zi) 步定命身、宫名、宫干与五行局" + FW.comma + "第 \(zi + 1) 步起才往宫里安星。"
+    }
+
+    /// 盘下开关底下一句:盘现照哪种读法、另一种是什么(与网站盘下那句同义)。
+    static func tabenNote(_ t: ZiweiRules.Table, on: Bool) -> String? {
+        guard let r = t.rule("kuiyue"), let v = r.variants?.first else { return nil }
+        let pos = { (k: String) in r.quotes?[k].flatMap { q in r.kw?.range(of: q.kw).map { r.kw!.distance(from: r.kw!.startIndex, to: $0.lowerBound) } } ?? 99 }
+        let keys = v.lines.keys.sorted { pos($0) < pos($1) }
+        let ta = keys.map { "「" + v.lines[$0]! + "」" }.joined()
+        let book = keys.compactMap { r.quotes?[$0]?.kw }.map { "「" + $0 + "」" }.joined()
+        if on { return "天魁天钺" + (v.defaultOn == true ? "默认" : "现") + "按通行的" + v.label + "歌诀" + ta + "；本书原句" + book + "照录在步卡上，关掉即照本书安。" }
+        return "天魁天钺现照本书" + book + "；" + v.label + "作" + ta + "，打开即按" + v.label + "安。"
     }
 
     /// 一宫读屏念的:「寅宫 命宫，紫微、天府……」
@@ -93,8 +110,8 @@ struct ZiweiBoard: View {
     @State private var convText: String?
     /// 杂星一层:手机默认收(格里只出「杂 N」),iPad 默认摊开;回放到安杂星的那一步,这一步安的照样亮出来
     @State private var zaOn = UIDevice.current.userInterfaceIdiom == .pad
-    /// 魁钺取他本(规则表 kuiyue.variants);默认照本书
-    @State private var taben = false
+    /// 魁钺取他本(规则表 kuiyue.variants);默认开不开看该组 defaultOn(owner 2026-12-14 定默认开),关掉即照本书
+    @State private var taben = ZiweiRules.table?.rule("kuiyue")?.variants?.first?.defaultOn ?? false
     @State private var introOpen = false
     @Environment(\.accessibilityReduceMotion) private var sysReduce
     @Environment(\.horizontalSizeClass) private var hsc
@@ -122,9 +139,9 @@ struct ZiweiBoard: View {
         if env["DESK_ZIWEI_SOLAR"] == "1" { _solarOpen = State(initialValue: true) }
         if env["DESK_ZIWEI_EDIT"] == "1" { _editing = State(initialValue: true) }
         if env["DESK_ZIWEI_LIST"] == "1" { _listOpen = State(initialValue: true) }
-        // DESK_ZIWEI_ZA=0|1 杂星一层;DESK_ZIWEI_TABEN=1 魁钺从他本;DESK_ZIWEI_INTRO=1 展开「怎么安」
+        // DESK_ZIWEI_ZA=0|1 杂星一层;DESK_ZIWEI_TABEN=0|1 魁钺从他本;DESK_ZIWEI_INTRO=1 展开「怎么安」
         if let za = env["DESK_ZIWEI_ZA"] { _zaOn = State(initialValue: za == "1") }
-        if env["DESK_ZIWEI_TABEN"] == "1" { _taben = State(initialValue: true) }
+        if let ty = env["DESK_ZIWEI_TABEN"] { _taben = State(initialValue: ty == "1") }
         if env["DESK_ZIWEI_INTRO"] == "1" { _introOpen = State(initialValue: true) }
         #endif
     }
@@ -174,11 +191,12 @@ struct ZiweiBoard: View {
                 }
             }
             #if DEBUG
-            // 调试:DESK_FORM_AT=end 一打开滚到底(截图看说明用)
+            // 调试:DESK_FORM_AT=end 一打开滚到底(截图看说明用);=card 滚到回放那一步的卡
             .task {
-                guard ProcessInfo.processInfo.environment["DESK_FORM_AT"] == "end" else { return }
+                let at = ProcessInfo.processInfo.environment["DESK_FORM_AT"]
+                guard at == "end" || at == "card" else { return }
                 try? await Task.sleep(nanoseconds: 1_200_000_000)
-                proxy.scrollTo("formEnd", anchor: .bottom)
+                if at == "card", let i = cur { proxy.scrollTo(i, anchor: .center) } else { proxy.scrollTo("formEnd", anchor: .bottom) }
             }
             #endif
         }
@@ -254,9 +272,15 @@ struct ZiweiBoard: View {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             withAnimation(KitMotion.fade(0.25)) { taben = v }
         }), accent: accent)
-        return ViewThatFits(in: .horizontal) {
-            HStack(spacing: 18) { za.fixedSize(); ty.fixedSize(); Spacer(minLength: 0) }
-            VStack(alignment: .leading, spacing: 0) { za; ty }
+        return VStack(alignment: .leading, spacing: 2) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 18) { za.fixedSize(); ty.fixedSize(); Spacer(minLength: 0) }
+                VStack(alignment: .leading, spacing: 0) { za; ty }
+            }
+            if let t = table, let line = ZiweiText.tabenNote(t, on: taben) {
+                Text(line).font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 
@@ -284,6 +308,13 @@ struct ZiweiBoard: View {
                 }
             }
             summary(c, upto: cur ?? n - 1).padding(.top, 2)
+            // 回放头几步外圈还没有星:中宫下半说一句为什么空着(安紫微那一步起不再出)
+            if !editing, let u = cur, let line = ZiweiText.emptyHint(t, upto: u) {
+                Text(line).font(Fonts.sys(11, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 6)
+                    .overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5) }
+            }
         }
         .padding(8)
         .frame(maxWidth: .infinity, alignment: .topLeading)
@@ -293,7 +324,7 @@ struct ZiweiBoard: View {
         let r = t.rule(s.ruleId)
         let tx = r?.isTongxing == true
         return VStack(alignment: .leading, spacing: 4) {
-            Text("第 \(i + 1) / \(n) 步 \u{B7} " + t.tag(for: s)).font(Fonts.sys(10.5, weight: .semibold, grow: Fonts.growGrid))
+            Text("第 \(i + 1) / \(n) 步 \u{B7} " + t.tag(for: s, brief: true)).font(Fonts.sys(10.5, weight: .semibold, grow: Fonts.growGrid))
                 .foregroundStyle(tx ? Color(UIColor.inkWarn) : accent).lineLimit(2).fixedSize(horizontal: false, vertical: true)
             Text(r?.name ?? "").font(Fonts.song(16, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
             Text(ZiweiText.display(s.result)).font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.text).lineSpacing(2)
