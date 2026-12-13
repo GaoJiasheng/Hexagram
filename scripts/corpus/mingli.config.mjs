@@ -11,6 +11,9 @@
 // ⚠ 版权闸:子平真诠殆知阁本标题虽作《子平真诠评注》,但扫描确认全文基本是沈孝瞻原文,仅夹带两处
 //   明确自报家门的「徐注：」(民国徐乐吾的评注,1948 年卒、评注 1936 年成,均在版权期内),经 dropParaRe
 //   剔除;书首「序」核实为乾隆四十一年(1776)胡焜倬原序(清人,非徐乐吾),保留并标题「原序」。
+import { readFileSync as _readFileSync, existsSync as _existsSync } from 'node:fs'
+const _typosFile = new URL('./shenfeng-typos.json', import.meta.url)
+const SHENFENG_TYPOS = _existsSync(_typosFile) ? JSON.parse(_readFileSync(_typosFile, 'utf8')) : []
 
 // 穷通宝鉴(殆知阁本):原书按五行(木火土金水)分部、每部再分阴阳二干,故「论木」「论金」等元素总论
 // 实为该元素阳干(甲/庚)那一章的开篇(不再另立「论甲木」「论庚金」标题——此为原书体例,徐乐吾评注本
@@ -830,6 +833,8 @@ export const BOOKS = [
     // 两张图(阳顺阴逆生旺死绝图、地支造化图)在源页被拍平成几百行单字碎片,读不成,也无从还原,整章不收(记 SOURCES.md)
     dropChapterRe: '^(阳顺阴逆生旺死绝图|地支造化图)$',
     typoFixes: SHENFENG_EDITOR,
+    // 录入层讹字(2026-12-14,代理找 + 独立复核、两边都认且有内证的才收;清单与依据在 shenfeng-typos.json,做法见 scripts/shenfeng-typo.mjs)
+    inlineFixes: SHENFENG_TYPOS,
     mergeGanzhiRuns: true,
     // 录入残留的半角逗号 / 冒号 / 句点,与点校本排命例时加的方括号「[ 丙戌，戊戌，甲午，己巳]」(括号内侧带空格)转全角(不动字)
     widenPunct: { ' [ ': '［', ' [': '［', '[ ': '［', ' ]': '］', '[': '［', ']': '］', ',': '，', ':': '：', '.': '。' },
