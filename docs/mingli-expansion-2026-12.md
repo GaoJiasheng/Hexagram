@@ -93,3 +93,9 @@ Codex 替代:概念卡写卡约 13 个 Codex 点(1 点 ≈ 35 万),词表约 1 �
 | 网站紫微页小修(回放中改日子、深色高亮、夹具瘦身、design-v24 补说明) | 60–120 万 | 0.2–0.4 |
 | 发版(网站 + 书桌 + 观象 TestFlight,千里命稿随网站) | — | 0.2–0.3 |
 | 合计 | | 2.9–4.7 |
+
+### 12-13 深夜 owner「都做完,上线网站,书桌 App 打 TestFlight」(观象 App 这次不打)——在跑
+- 概念卡写卡:Workflow `concepts-wf.js`(args `{argsFile: scripts/.desk-concepts/mingli/claude/args.json}`)58 张(7 张无原文段不做:liuyaoyongshen dongyaojihao liuyaojintui taiyangziwei taiyinziwei qishaziwei wuxingju)→ 完成后 `concepts-claude mingli collect` → `concepts-apply mingli` → check-data → 提交
+- 书桌紫微 Swift:代理在做(ZiweiRules / ZiweiKit / 606 例对拍 / 夹具瘦身 / 第 57 章入口),本地提交不推
+- 网站紫微页小修:代理在做(回放中改日子、深色高亮、design-v24 补节)
+- 都回来后:`ALLOW_BUNDLED_CHANGE` 视闸而定(内置六本若未变不必带)跑 `scripts/desk/notes-release.sh` → `apps/desk/ship.sh`;魁钺照书留着(owner 未回)
