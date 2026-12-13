@@ -4,10 +4,16 @@
 //   · what ≤ 40 字;规则表里不许出现断语字样(铁律:只排结构,不作断语)
 //   · 引擎 src/features/shared/ziwei/anxing.js 走全部 60 年干支 × 若干月日时 × 男女:每步的 ruleId 都在表里、
 //     qk 都能在该条 quotes 里找到(按局安紫微例外:歌诀只举了头几日,查不到就退回规则本身)
+//   · 异文读法 variants(目前只魁钺一条,引擎只认 kuiyue):id / label 齐、what ≤ 40 字无断语;lines 的键须是该条 quotes 的键、
+//     他本那句与本书那句等长而不同;place 按年干、先魁后钺两个地支,且 place 覆盖的年干恰是 lines 那几句所管的年干;
+//     魁钺歌诀的生肖逐句对落宫——本书各句对引擎默认结果、他本各句对传入该读法后的结果(用到的那一步须记 step.variant)
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const VERDICT_RE = /(吉|凶|祸|贵乡|贵方|主贵|富贵|夭|寿|灾|科甲|主科)/
+// 魁钺歌诀里的生肖 → 地支(「免」是底本讹字,当作「兔」)
+const ANIMAL = { 鼠: '子', 牛: '丑', 虎: '寅', 兔: '卯', 免: '卯', 龙: '辰', 蛇: '巳', 马: '午', 羊: '未', 猴: '申', 鸡: '酉', 狗: '戌', 猪: '亥' }
+const animals = (s) => [...s].filter((c) => ANIMAL[c]).map((c) => ANIMAL[c]).join('')
 
 export default async function check({ ROOT, err, info, readJson }) {
   const tag = '紫微安星'
@@ -38,6 +44,26 @@ export default async function check({ ROOT, err, info, readJson }) {
       if (VERDICT_RE.test(q.kw)) err(`${who} quotes.${k}: 有断语字样`)
       nQuote++
     }
+    const vids = new Set()
+    for (const v of r.variants || []) {
+      const vw = `${who} variants.${v.id}`
+      if (r.id !== 'kuiyue') err(`${vw}: 引擎只认魁钺的异文读法,别的规则加 variants 先改引擎`)
+      if (!v.id || vids.has(v.id)) err(`${vw}: id 缺或重复`)
+      vids.add(v.id)
+      if (!v.label) err(`${vw}: 缺 label`)
+      if (!v.what || v.what.length > 40) err(`${vw}: what 缺或超过 40 字`)
+      for (const f of [v.what, v.label, ...Object.values(v.lines || {})]) if (f && VERDICT_RE.test(f)) err(`${vw}: 有断语字样「${f.match(VERDICT_RE)[0]}」`)
+      if (!v.lines || !Object.keys(v.lines).length) err(`${vw}: 缺 lines(他本那几句)`)
+      for (const [k, line] of Object.entries(v.lines || {})) {
+        const book = r.quotes?.[k]?.kw
+        if (!book) err(`${vw}.lines.${k}: 该条 quotes 里没有这个键`)
+        else if (line === book || line.length !== book.length) err(`${vw}.lines.${k}: 他本「${line}」须与本书「${book}」等长而不同`)
+      }
+      for (const [g, zs] of Object.entries(v.place || {})) {
+        if (!'甲乙丙丁戊己庚辛壬癸'.includes(g) || g.length !== 1) err(`${vw}.place: 「${g}」不是天干`)
+        if (!Array.isArray(zs) || zs.length !== 2 || zs.some((z) => z.length !== 1 || !'子丑寅卯辰巳午未申酉戌亥'.includes(z))) err(`${vw}.place.${g}: 须为先魁后钺两个地支`)
+      }
+    }
   })
   for (const x of D.notCovered || []) if (!x.name) err(`${tag}: notCovered 缺 name`)
 
@@ -62,7 +88,33 @@ export default async function check({ ROOT, err, info, readJson }) {
     }
   }
   for (const m of bad) err(`${tag}: ${m}`)
+
+  // 魁钺:歌诀生肖逐句对落宫(本书 × 默认;他本 × 传入读法)
+  const ky = byId.get('kuiyue')
+  let nVar = 0
+  const kyOf = (res) => {
+    const at = (name) => res.palaces.find((p) => p.stars.some((s) => s.name === name))?.zhi
+    return { got: at('天魁') + at('天钺'), step: res.steps.find((s) => s.ruleId === 'kuiyue') }
+  }
+  for (let i = 0; i < 10; i++) {
+    const inp = { yearGan: GAN[i], yearZhi: ZHI[i], month: 1, day: 1, hour: 0, gender: '男' }
+    const d = kyOf(anxing(inp))
+    const bookLine = ky.quotes?.[d.step.qk]?.kw || ''
+    if (animals(bookLine).slice(-2) !== d.got) err(`${tag} kuiyue: ${GAN[i]}年本书「${bookLine}」与默认落宫 ${d.got} 不合`)
+    if (d.step.variant) err(`${tag} kuiyue: 不传读法时 ${GAN[i]}年的步骤不该带 variant`)
+    for (const v of ky.variants || []) {
+      const x = kyOf(anxing(inp, { variants: { kuiyue: v } }))
+      const line = v.lines?.[x.step.qk]
+      const over = v.place?.[GAN[i]]
+      if (!!line !== !!over) err(`${tag} kuiyue ${v.id}: ${GAN[i]}年 lines 与 place 不同管(一个有一个没有)`)
+      const want = line ? animals(line).slice(-2) : d.got
+      if (x.got !== want) err(`${tag} kuiyue ${v.id}: ${GAN[i]}年${line ? `他本「${line}」` : '(同本书)'}应落 ${want},引擎得 ${x.got}`)
+      if (!!x.step.variant !== !!over || (over && x.step.variant !== v.id)) err(`${tag} kuiyue ${v.id}: ${GAN[i]}年步骤的 variant 标记不对`)
+      if (over) nVar++
+    }
+  }
   for (const id of ids) if (!seen.has(id)) err(`${tag}: 规则 ${id} 引擎从未用到`)
   const tx = D.rules.filter((r) => r.source === '通行法').map((r) => r.name)
-  info(`${tag}: ${D.rules.length} 条规则(通行法 ${tx.length}:${tx.join('、')})· ${nQuote} 句分句原文 · 引擎 ${n} 盘逐步对表`)
+  const nv = D.rules.reduce((a, r) => a + (r.variants?.length || 0), 0)
+  info(`${tag}: ${D.rules.length} 条规则(通行法 ${tx.length}:${tx.join('、')})· ${nQuote} 句分句原文 · 异文读法 ${nv} 组(${nVar} 个年干另落)· 引擎 ${n} 盘逐步对表`)
 }

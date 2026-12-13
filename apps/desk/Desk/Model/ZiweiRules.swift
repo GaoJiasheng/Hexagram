@@ -159,6 +159,8 @@ enum ZiweiRules {
         var touched: [String]
         /// 规则表该条 quotes 的键(这一步具体用到的那句原文),无则 nil
         var qk: String?
+        /// 这一步用了异文读法(规则表 variants 的 id,如魁钺「taben」);照本书为 nil
+        var variant: String? = nil
     }
     struct Ju: Equatable { var name: String; var n: Int; var wuxing: String; var nayin: String }
     struct Chart {
@@ -179,6 +181,8 @@ enum ZiweiRules {
         var mingzhu: String
         var shenzhu: String
         var steps: [Step]
+        /// 传入的异文读法:规则 id → 读法 id(照本书为空)
+        var variants: [String: String] = [:]
         /// 阳男 / 阴女 / 阴男 / 阳女
         var yinyangName: String {
             let yang = (GanzhiRules.ganIndex(input.yearGan) ?? 0) % 2 == 0
@@ -193,7 +197,9 @@ enum ZiweiRules {
     // MARK: 安星
 
     /// 安十二宫诸星。不合法的输入(干支阴阳不配、月日越界、性别不是男女)给 nil。
-    static func anxing(_ input: Input) -> Chart? {
+    /// variants:异文读法,规则 id → 规则表该条 variants 里的一组(目前只认「kuiyue」);不给即照本书。
+    /// 用到异文的那一步记 variant = 该组 id、basis 后缀「(他本)」,qk 仍指本书那一句(与站内 anxing(input, { variants }) 同)。
+    static func anxing(_ input: Input, variants: [String: Table.Variant] = [:]) -> Chart? {
         let yearGan = input.yearGan, yearZhi = input.yearZhi, month = input.month, day = input.day, gender = input.gender, leap = input.leap
         guard let gi = GanzhiRules.ganIndex(yearGan), let yz = GanzhiRules.zhiIndex(yearZhi), gi % 2 == yz % 2,
               (1...12).contains(month), (1...30).contains(day), gender == "男" || gender == "女", (0..<12).contains(input.hour),
@@ -305,10 +311,13 @@ enum ZiweiRules {
         step("lucun", "禄存在" + z(lu), "年干" + yearGan, [lu], lucunQk[yearGan])
         put(lu + 1, "擎羊", "yangtuo"); put(lu - 1, "陀罗", "yangtuo")
         step("yangtuo", "擎羊" + z(lu + 1) + " 陀罗" + z(lu - 1), "禄存在" + z(lu) + ",前一位擎羊\u{3001}后一位陀罗", [lu + 1, lu - 1])
-        let (kuiZ, yueZ) = kuiyue[yearGan]!
+        let kyVar = variants["kuiyue"]
+        let kyOver = kyVar?.place[yearGan].flatMap { $0.count == 2 ? ($0[0], $0[1]) : nil }
+        let (kuiZ, yueZ) = kyOver ?? kuiyue[yearGan]!
         let kui = zi(kuiZ), yue = zi(yueZ)
         put(kui, "天魁", "kuiyue"); put(yue, "天钺", "kuiyue")
-        step("kuiyue", "天魁" + z(kui) + " 天钺" + z(yue), "年干" + yearGan, [kui, yue], kuiyueQk[yearGan])
+        step("kuiyue", "天魁" + z(kui) + " 天钺" + z(yue), "年干" + yearGan + (kyOver != nil ? "(" + (kyVar?.label ?? "") + ")" : ""), [kui, yue], kuiyueQk[yearGan])
+        if kyOver != nil { steps[steps.count - 1].variant = kyVar?.id }
         let jl = [zi(jielu[yearGan]!.0), zi(jielu[yearGan]!.1)]
         for p in jl { put(p, "截路", "jielu") }
         step("jielu", "截路在" + jl.map(z).joined(separator: "\u{3001}"), "年干" + yearGan, jl, wuhuQk[yearGan])
@@ -391,7 +400,8 @@ enum ZiweiRules {
                    changsheng: cs[i], boshi: bs[i], daxian: dx[i], xiaoxian: xx[i])
         }
         return Chart(input: input, month: m, shunNi: shunNi, palaces: palaces, mingGong: zhi[ming], shenGong: zhi[shen], ju: ju,
-                     ziwei: zhi[zw.pos], tianfu: zhi[tf], sihua: huaMap, mingzhu: mz, shenzhu: sz, steps: steps)
+                     ziwei: zhi[zw.pos], tianfu: zhi[tf], sihua: huaMap, mingzhu: mz, shenzhu: sz, steps: steps,
+                     variants: variants.mapValues(\.id))
     }
 
     // MARK: 公历 → 农历(与站内 lunar.js 同口径)
@@ -451,7 +461,17 @@ enum ZiweiRules {
             var kw: String?
             var note: String?
             var quotes: [String: Quote]?
+            /// 书中异文另给的读法(目前只魁钺「他本」);默认照本书
+            var variants: [Variant]?
             var isTongxing: Bool { source == "通行法" }
+        }
+        /// 一组异文读法:lines 对 quotes 的键(他本那一句),place 按年干的落宫(先魁后钺)。
+        struct Variant: Decodable, Equatable {
+            var id: String
+            var label: String
+            var what: String
+            var lines: [String: String]
+            var place: [String: [String]]
         }
         struct NotCovered: Decodable { var name: String; var why: String }
         var source: Source
@@ -459,6 +479,7 @@ enum ZiweiRules {
         var notCovered: [NotCovered]
         func rule(_ id: String) -> Rule? { rules.first { $0.id == id } }
         func index(_ id: String) -> Int? { rules.firstIndex { $0.id == id } }
+        func variant(_ rule: String, _ id: String) -> Variant? { self.rule(rule)?.variants?.first { $0.id == id } }
 
         /// 这一步挂哪句原文:有 qk 且该条 quotes 里有就用它,否则用规则本身的 kw;通行法查不到就 nil。
         func quote(for s: Step) -> Quote? {

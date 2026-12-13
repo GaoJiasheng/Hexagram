@@ -69,6 +69,10 @@ describe('按局安紫微:通行算法与章末歌诀所举之日', () => {
   it('木三局初一起龙(辰)初二牛(丑)', () => { expect([at(3, 1), at(3, 2)]).toEqual(['辰', '丑']) })
   it('金四局初一寻猪(亥)初二龙(辰)', () => { expect([at(4, 1), at(4, 2)]).toEqual(['亥', '辰']) })
   it('土五局初一午上、初二亥宫', () => { expect([at(5, 1), at(5, 2)]).toEqual(['午', '亥']) })
+  it('土五局初十:通行算法得卯,歌诀「十居辰上」作辰——不从歌诀,规则表 note 写明', () => {
+    expect(at(5, 10)).toBe('卯')
+    expect(table.rules.find((r) => r.id === 'ziwei').note).toContain('「十居辰上」')
+  })
   it('火六局初一酉、初二骑马(午)、初四龙(辰)', () => { expect([at(6, 1), at(6, 2), at(6, 4)]).toEqual(['酉', '午', '辰']) })
   it('日数整除时商从寅数起', () => {
     expect(at(2, 2)).toBe('寅'); expect(at(5, 5)).toBe('寅'); expect(at(6, 30)).toBe('午'); expect(at(2, 24)).toBe('丑')
@@ -132,6 +136,21 @@ describe('每条规则一例', () => {
   it('魁钺按年干(照本书:辛虎马、丙丁猪狗)', () => {
     const ky = (g, i) => { const x = run({ yearGan: g, yearZhi: ZHI[i] }); return where(x, '天魁') + where(x, '天钺') }
     expect(GAN.map(ky)).toEqual(['丑未', '子申', '亥戌', '亥戌', '丑未', '子申', '丑未', '寅午', '卯巳', '卯巳'])
+  })
+  it('魁钺他本(规则表 variants):辛马虎、丙丁猪鸡,其余同本书;用到的那一步记 variant', () => {
+    const v = table.rules.find((r) => r.id === 'kuiyue').variants.find((x) => x.id === 'taben')
+    const ky = (g, i) => {
+      const x = anxing({ ...base, yearGan: g, yearZhi: ZHI[i] }, { variants: { kuiyue: v } })
+      const s = x.steps.find((t) => t.ruleId === 'kuiyue')
+      return where(x, '天魁') + where(x, '天钺') + (s.variant ? '*' : '')
+    }
+    expect(GAN.map(ky)).toEqual(['丑未', '子申', '亥酉*', '亥酉*', '丑未', '子申', '丑未', '午寅*', '卯巳', '卯巳'])
+    const x = anxing({ ...base, yearGan: '辛', yearZhi: '未' }, { variants: { kuiyue: v } })
+    const s = x.steps.find((t) => t.ruleId === 'kuiyue')
+    expect([s.result, s.basis, s.qk]).toEqual(['天魁午 天钺寅', '年干辛(他本)', '辛'])
+    expect(x.variants).toEqual({ kuiyue: 'taben' })
+    // 不传即照本书,结果里也不带 variants
+    expect(run().variants).toBeUndefined()
   })
   it('截路按年干', () => {
     expect(all(r, '截路')).toEqual(['申', '酉'])

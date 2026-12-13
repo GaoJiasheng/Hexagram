@@ -123,6 +123,19 @@ const compact = (r) => {
   }
 }
 const cases = inputs.map((input) => compact(anxing(input)))
+
+// 异文读法(规则表 variants,目前只魁钺「他本」):每个年干取头两例,传入该读法再算一遍,逐项照 cases 的写法存,
+// 另记 v = 「规则 id:读法 id」与魁钺那一步的文字 kt = [result, basis]。默认读法的 cases 不受影响。
+const variantCases = []
+for (const r of table.rules) for (const v of r.variants || []) {
+  for (const g of GAN) {
+    for (const input of inputs.filter((x) => x.yearGan === g).slice(0, 2)) {
+      const res = anxing(input, { variants: { [r.id]: v } })
+      const st = res.steps.find((s) => s.ruleId === r.id)
+      variantCases.push({ v: `${r.id}:${v.id}`, kt: [st.result, st.basis], vs: st.variant ?? null, ...compact(res) })
+    }
+  }
+}
 for (const c of cases) for (const ch of c.r) if (B62.indexOf(ch) < 0 || B62.indexOf(ch) >= RULE_IDS.length) throw new Error('ruleId 不在表里')
 
 // 步骤文字:书中两例 + 每局一例补数为奇 / 偶 / 不补 + 闰月 + 男女各一,一字不差地对白话
@@ -195,8 +208,9 @@ const out = {
     textCases: '几例的步骤文字 [result, basis],白话一字不差',
     texts: '第 57 章规则落点所在段的原文,键为段号 p(从 1 起)',
     solar: 'ymdh 公历年月日时(钟表时);late = 23 点后算次日;out = [年干支, 月, 闰, 日, 时辰]',
+    variantCases: '传入异文读法(v = 规则 id:读法 id)后的结果,写法同 cases;kt = 该规则那一步的 [result, basis];vs = 该步记下的 variant(同本书的年干为 null)',
   },
-  coverage: { cases: cases.length, ju: stat((c) => c.ju[2]), leap: cases.filter((c) => c.in[2]).length, gender: stat((c) => c.in[5]), textCases: textCases.length, solar: solar.length },
+  coverage: { cases: cases.length, ju: stat((c) => c.ju[2]), leap: cases.filter((c) => c.in[2]).length, gender: stat((c) => c.in[5]), textCases: textCases.length, solar: solar.length, variantCases: variantCases.length },
   tableSha256: crypto.createHash('sha256').update(tableBytes).digest('hex'),
   ruleIds: RULE_IDS,
   palaceNames: PALACE_NAMES,
@@ -208,11 +222,12 @@ const out = {
   solar,
   textCases,
   cases,
+  variantCases,
 }
 // 一例一行,diff 也好读
-const { cases: cs, textCases: tc, solar: so, ...head } = out
+const { cases: cs, textCases: tc, solar: so, variantCases: vc, ...head } = out
 const lines = (arr) => arr.map((c) => '  ' + JSON.stringify(c)).join(',\n')
-const text = JSON.stringify(head, null, 1).replace(/\n}$/, ',\n "solar": [\n' + lines(so) + '\n ],\n "textCases": [\n' + lines(tc) + '\n ],\n "cases": [\n' + lines(cs) + '\n ]\n}\n')
+const text = JSON.stringify(head, null, 1).replace(/\n}$/, ',\n "solar": [\n' + lines(so) + '\n ],\n "textCases": [\n' + lines(tc) + '\n ],\n "cases": [\n' + lines(cs) + '\n ],\n "variantCases": [\n' + lines(vc) + '\n ]\n}\n')
 JSON.parse(text)
 fs.writeFileSync(OUT, text)
 console.log(`✓ ${cases.length} 例 → ${path.relative(ROOT, OUT)}(${(Buffer.byteLength(text) / 1024).toFixed(0)} KB)`, JSON.stringify(out.coverage))

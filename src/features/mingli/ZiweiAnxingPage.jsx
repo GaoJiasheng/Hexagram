@@ -17,6 +17,8 @@ const RULE_IX = Object.fromEntries(RULES.map((r, i) => [r.id, i]))
 const BY_ID = Object.fromEntries(RULES.map((r) => [r.id, r]))
 const CH = table.source.ch
 const paraHref = (p) => `/mingli/${table.source.slug}/${CH}?seg=${p - 1}#p${p}`
+// 魁钺异文:规则表 kuiyue.variants 的头一组(他本);默认照本书,开关在盘下
+const KY_VAR = BY_ID.kuiyue.variants?.[0] || null
 
 // 外圈十二宫在 4×4 格里的位置(巳午未申在上,寅丑子亥在下,顺时针)
 const POS = { 巳: [1, 1], 午: [1, 2], 未: [1, 3], 申: [1, 4], 辰: [2, 1], 酉: [2, 4], 卯: [3, 1], 戌: [3, 4], 寅: [4, 1], 丑: [4, 2], 子: [4, 3], 亥: [4, 4] }
@@ -37,6 +39,20 @@ function tagOf(rule, hasQuote) {
   return '本书'
 }
 
+// 魁钺那一步现用哪种读法(异文开关开着、这一年他本另落 / 开着但两本同句 / 照本书)
+function readingOf(step, taben) {
+  const rule = BY_ID[step.ruleId]
+  const v = rule.variants?.[0]
+  if (!v) return null
+  const book = step.qk != null ? rule.quotes?.[step.qk]?.kw : null
+  if (step.variant) {
+    const vv = rule.variants.find((x) => x.id === step.variant)
+    return { on: true, text: `现用${vv.label}:「${vv.lines[step.qk]}」${book ? `(本书作「${book}」)` : ''};${vv.what}。` }
+  }
+  if (taben) return { on: false, text: `现用${v.label}:这一年${v.label}与本书同句${book ? `「${book}」` : ''}。` }
+  return { on: false, text: `现照本书。${v.label}有异:${Object.values(v.lines).map((l) => `「${l}」`).join('')},打开盘下「魁钺从他本」可换。` }
+}
+
 function quoteOf(step) {
   const rule = BY_ID[step.ruleId]
   const q = step.qk != null ? rule.quotes?.[step.qk] : null
@@ -52,13 +68,14 @@ export default function ZiweiAnxingPage() {
   const [solar, setSolar] = useState({ date: '', time: '12:00', nextDay: true })
   const [editing, setEditing] = useState(false) // 回放中展开中宫的输入
   const [conv, setConv] = useState({ busy: false, err: '', text: '' })
+  const [taben, setTaben] = useState(false)    // 魁钺从他本(规则表 kuiyue.variants);默认照本书
   const stepRef = useRef(null)
 
   useEffect(() => { if (cur == null) setEditing(false) }, [cur])
 
   const res = useMemo(() => anxing({
     yearGan: inp.gz[0], yearZhi: inp.gz[1], month: inp.month, leap: inp.leap, day: inp.day, hour: inp.hour, gender: inp.gender,
-  }), [inp])
+  }, taben && KY_VAR ? { variants: { kuiyue: KY_VAR } } : {}), [inp, taben])
   const N = res.steps.length
   const upto = cur == null ? N - 1 : cur
   const shown = (ruleId) => RULE_IX[ruleId] <= upto
@@ -228,6 +245,23 @@ export default function ZiweiAnxingPage() {
         </div>
       </div>
 
+      {KY_VAR && (
+        <div className="zw-layers">
+          <div className="zw-f zw-f--sw">
+            <span id="zw-taben">魁钺从{KY_VAR.label}</span>
+            <button type="button" role="switch" aria-checked={taben} aria-labelledby="zw-taben"
+              className={`switch switch--sm${taben ? ' switch--on' : ''}`} onClick={() => setTaben(!taben)}>
+              <span className="switch__knob" />
+            </button>
+          </div>
+          <p className="zw-note">
+            {taben
+              ? <>天魁天钺现照{KY_VAR.label}:{KY_VAR.what}。</>
+              : <>天魁天钺照本书。{KY_VAR.label}有作{Object.values(KY_VAR.lines).map((l) => `「${l}」`).join('')}的,两说并存,这里不替你拍板。</>}
+          </p>
+        </div>
+      )}
+
       {selPal && (
         <section className="zw-detail" aria-live="polite">
           <h2 className="zw-h2">{selPal.gan}{selPal.zhi} · {selPal.name}{selPal.isShen ? '(身宫)' : ''}</h2>
@@ -240,6 +274,7 @@ export default function ZiweiAnxingPage() {
                 <button type="button" className="zw-link" onClick={() => goRule(s.rule)}>{BY_ID[s.rule].name}</button>
                 {s.hua && <button type="button" className="zw-link" onClick={() => goRule('sihua')}>生年四化 · 化{s.hua}</button>}
                 {BY_ID[s.rule].source === '通行法' && <em className="zw-tx">通行法</em>}
+                {res.steps.find((t) => t.ruleId === s.rule)?.variant && <em className="zw-var">{KY_VAR.label}</em>}
               </li>
             ))}
             <li><span className="zw-k">宫名 · 宫干</span>
@@ -294,7 +329,7 @@ export default function ZiweiAnxingPage() {
           <span className="zw-count">{cur == null ? `全盘 · 共 ${N} 步` : `第 ${cur + 1} / ${N} 步`}</span>
         </div>
 
-        {step && <StepCard step={step} innerRef={stepRef} />}
+        {step && <StepCard step={step} taben={taben} innerRef={stepRef} />}
 
         <ol className="zw-list">
           {res.steps.map((s, i) => {
@@ -342,8 +377,9 @@ export default function ZiweiAnxingPage() {
   )
 }
 
-function StepCard({ step, innerRef }) {
+function StepCard({ step, taben, innerRef }) {
   const rule = BY_ID[step.ruleId]
+  const reading = readingOf(step, taben)
   const q = quoteOf(step)
   const hasQk = step.qk != null && !!rule.quotes?.[step.qk]
   const tx = rule.source === '通行法'
@@ -353,6 +389,7 @@ function StepCard({ step, innerRef }) {
       <h3 className="zw-card__name">{rule.name}</h3>
       <p className="zw-card__what">{rule.what}。</p>
       <p className="zw-card__res"><b>{step.result}</b><span>{step.basis}</span></p>
+      {reading && <p className={`zw-card__reading${reading.on ? ' is-on' : ''}`}>{reading.text}</p>}
       {q ? (
         <blockquote className="zw-card__kw">
           「{q.kw}」

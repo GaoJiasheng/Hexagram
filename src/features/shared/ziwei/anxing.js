@@ -57,7 +57,8 @@ const XIAOXIAN_QI = { 寅午戌: '辰', 申子辰: '戌', 巳酉丑: '未', 亥�
 
 const LUCUN = { 甲: '寅', 乙: '卯', 丙: '巳', 戊: '巳', 丁: '午', 己: '午', 庚: '申', 辛: '酉', 壬: '亥', 癸: '子' }
 const LUCUN_QK = { 甲: '甲', 乙: '乙', 丙: '丙戊', 戊: '丙戊', 丁: '丁己', 己: '丁己', 庚: '庚', 辛: '辛', 壬: '壬', 癸: '癸' }
-// 魁钺:本书「甲戊庚牛羊,乙己鼠猴乡,六辛逢虎马,壬癸免(兔)蛇藏,丙丁猪狗位」,先魁后钺,照书
+// 魁钺:本书「甲戊庚牛羊,乙己鼠猴乡,六辛逢虎马,壬癸免(兔)蛇藏,丙丁猪狗位」,先魁后钺,照书;他本「六辛逢马虎」「丙丁猪鸡位」不写死在这里——
+// 在规则表 kuiyue.variants,调用方以 anxing(input, { variants: { kuiyue } }) 传入
 const KUIYUE = { 甲: ['丑', '未'], 戊: ['丑', '未'], 庚: ['丑', '未'], 乙: ['子', '申'], 己: ['子', '申'], 辛: ['寅', '午'], 壬: ['卯', '巳'], 癸: ['卯', '巳'], 丙: ['亥', '戌'], 丁: ['亥', '戌'] }
 const KUIYUE_QK = { 甲: '甲戊庚', 戊: '甲戊庚', 庚: '甲戊庚', 乙: '乙己', 己: '乙己', 辛: '辛', 壬: '壬癸', 癸: '壬癸', 丙: '丙丁', 丁: '丙丁' }
 const JIELU = { 甲: ['申', '酉'], 己: ['申', '酉'], 乙: ['午', '未'], 庚: ['午', '未'], 丙: ['辰', '巳'], 辛: ['辰', '巳'], 丁: ['寅', '卯'], 壬: ['寅', '卯'], 戊: ['子', '丑'], 癸: ['子', '丑'] }
@@ -122,8 +123,11 @@ function hourIndex(h) {
  * 安十二宫诸星。
  * @param {{yearGan:string, yearZhi:string, month:number, leap?:boolean, day:number, hour:string|number, gender:'男'|'女'}} input
  *   农历年干支、农历月(1–12)、是否闰月、农历日(1–30)、时辰、性别
+ * @param {{ variants?: { kuiyue?: { id:string, label:string, place:Object<string,[string,string]> } } }} [opts]
+ *   异文读法:取规则表该条 variants 里的一组原样传入(如魁钺「他本」)。不传即照本书。
+ *   用到异文的那一步另记 step.variant = 该组 id,basis 后缀「(他本)」;qk 仍指本书那一句。
  */
-export function anxing(input) {
+export function anxing(input, opts = {}) {
   const { yearGan, yearZhi, month, day, gender } = input || {}
   const leap = !!input?.leap
   if (!GAN.includes(yearGan)) throw new RangeError(`不是天干: ${yearGan}`)
@@ -244,9 +248,12 @@ export function anxing(input) {
   step('lucun', `禄存在${Z(lu)}`, `年干${yearGan}`, [lu], LUCUN_QK[yearGan])
   put(lu + 1, '擎羊', 'yangtuo'); put(lu - 1, '陀罗', 'yangtuo')
   step('yangtuo', `擎羊${Z(lu + 1)} 陀罗${Z(lu - 1)}`, `禄存在${Z(lu)},前一位擎羊、后一位陀罗`, [lu + 1, lu - 1])
-  const [kui, yue] = KUIYUE[yearGan].map((z) => ZHI.indexOf(z))
+  const kyVar = opts?.variants?.kuiyue
+  const kyOver = kyVar?.place?.[yearGan]
+  const [kui, yue] = (kyOver || KUIYUE[yearGan]).map((z) => ZHI.indexOf(z))
   put(kui, '天魁', 'kuiyue'); put(yue, '天钺', 'kuiyue')
-  step('kuiyue', `天魁${Z(kui)} 天钺${Z(yue)}`, `年干${yearGan}`, [kui, yue], KUIYUE_QK[yearGan])
+  step('kuiyue', `天魁${Z(kui)} 天钺${Z(yue)}`, kyOver ? `年干${yearGan}(${kyVar.label})` : `年干${yearGan}`, [kui, yue], KUIYUE_QK[yearGan])
+  if (kyOver) steps[steps.length - 1].variant = kyVar.id
   const jl = JIELU[yearGan].map((z) => ZHI.indexOf(z))
   for (const p of jl) put(p, '截路', 'jielu')
   step('jielu', `截路在${jl.map(Z).join('、')}`, `年干${yearGan}`, jl, WUHU_QK[yearGan])
@@ -331,6 +338,7 @@ export function anxing(input) {
   }))
   return {
     input: { yearGan, yearZhi, month, leap, day, hour: ZHI[h], gender },
+    ...(kyVar ? { variants: { kuiyue: kyVar.id } } : {}),
     month: m, shunNi,
     palaces, mingGong: ZHI[ming], shenGong: ZHI[shen],
     ju, ziwei: ZHI[zw.pos], tianfu: ZHI[tf],

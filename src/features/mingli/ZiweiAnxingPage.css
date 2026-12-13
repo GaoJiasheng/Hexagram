@@ -127,6 +127,14 @@
 .zw-card__src { display: block; margin-top: 4px; font-family: var(--font-sans); font-size: 0.78rem; color: var(--cinnabar); }
 .zw-card__none { margin: 0; color: var(--ink-soft); font-size: 0.86rem; }
 .zw-card__note { margin: 8px 0 0; font-size: 0.82rem; color: var(--ink-soft); line-height: 1.7; }
+.zw-card__reading { margin: 0 0 10px; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.7; }
+.zw-card__reading.is-on { color: var(--mingli); font-weight: 600; }
+
+/* 盘下:魁钺读法开关(照本书 / 他本) */
+.zw-layers { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 8px; }
+.zw-layers .zw-f--sw { gap: 8px; font-size: 0.86rem; color: var(--ink); flex: none; }
+.zw-layers .zw-note { margin: 0; flex: 1 1 240px; }
+.zw-var { color: var(--mingli); font-style: normal; border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; font-size: 0.76rem; }
 
 .zw-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 10px; }
 .zw-list button {
