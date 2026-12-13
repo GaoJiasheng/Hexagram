@@ -14,6 +14,8 @@ enum MingliForm: String, CaseIterable {
     case guagong, qigua
     /// 第 5 批后半:神峰通考的辟谬 → 立说对照、命理探原的八卷存缺与起例入口。
     case bolun, qili
+    /// 第 5 批收尾:紫微斗数全书的十二宫安星(ZiweiKit.swift;规则表随 App 带)。
+    case ziwei
 
     /// 这本书有哪一种形(数据不在就 nil,书首页照旧排结构图)。
     @MainActor static func of(_ book: String) -> MingliForm? {
@@ -29,6 +31,7 @@ enum MingliForm: String, CaseIterable {
         case "meihua": return st?.meihua.isEmpty == false ? .qigua : nil
         case "shenfeng": return st?.bolun == nil ? nil : .bolun
         case "tanyuan": return st?.qili == nil ? nil : .qili
+        case ZiweiRules.book: return ZiweiRules.table == nil ? nil : .ziwei
         default: return nil
         }
     }
@@ -44,6 +47,7 @@ enum MingliForm: String, CaseIterable {
         case .qigua: return "先天数 · 起卦三步"
         case .bolun: return "辟谬 → 立说"
         case .qili: return "全书八卷存缺 · 起例"
+        case .ziwei: return "十二宫安星"
         }
     }
     var note: String {
@@ -58,12 +62,13 @@ enum MingliForm: String, CaseIterable {
         case .qigua: return "书中占例给的数：先除八得上卦，加时再除八得下卦，总数除六得动爻。点一例看数落到环上哪一卦；段里的「演算」走完全程。只演算，不断卦。"
         case .bolun: return "这部书以辟谬立身：前十一篇先驳五星、合婚、子平旧格，再立动静、盖头、六亲、病药诸说。左列他驳的，右列他立的，点一条看原文。"
         case .qili: return "今人节本：卷一至卷四基本完整，卷五以下多有删节，卷六整卷不存。卷二讲年月日时、大运、命宫小限诸般怎么起，点一种照书中的例走一遍。"
+        case .ziwei: return ZiweiText.note
         }
     }
     /// 换掉书首页原来的结构图(真诠、穷通、三命);别的排在结构图前面,结构图照旧。
     var replacesOutline: Bool { self == .geju || self == .tiaohou || self == .rishi }
     /// 书首页上只放入口(点开整页):歌诀卡。
-    var isEntry: Bool { self == .gejue }
+    var isEntry: Bool { self == .gejue || self == .ziwei }
 }
 
 // MARK: 书首页那一块
@@ -84,7 +89,9 @@ struct MingliFormCard: View {
                 Text(form.title).font(Fonts.song(21, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
                 Text(form.note).font(Fonts.sys(13.5)).foregroundStyle(Ink.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             }
-            if form.isEntry {
+            if form == .ziwei {
+                ZiweiEntry(accent: accent) { more("ziwei") }
+            } else if form.isEntry {
                 GejueEntry(book: book, accent: accent) { more("gejue") }
             } else {
                 MingliFormBody(book: book, pack: pack, form: form, focus: nil, accent: accent, open: open)
@@ -135,6 +142,8 @@ struct MingliFormBody: View {
             if let b = st?.bolun { BolunBoard(b: b, speakers: st?.speakers ?? [:], pack: pack, accent: accent, open: open) }
         case .qili:
             if let q = st?.qili { QiliForm(q: q, pack: pack, accent: accent, focus: focus, open: open) }
+        case .ziwei:
+            ZiweiBoard(pack: pack, accent: accent, focus: focus, open: open)
         }
     }
 }

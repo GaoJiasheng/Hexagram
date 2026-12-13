@@ -1486,6 +1486,8 @@ final class ChapterLayout {
         let gualiSegMap = study?.gualiSegs(ch: ch.no) ?? [:]
         let gualiHeadMap = study?.gualiHeads(ch: ch.no) ?? [:]
         let meihuaSegMap = study?.meihuaSegs(ch: ch.no) ?? [:]
+        // 紫微十二宫安星(观数第 5 批收尾):《安身命例》里挂了安星规则的段 → 规则 id(规则表随 App 带,不走读法包;别的书、别的章是空表)
+        let ziweiSegMap: [Int: String] = style.bookID == ZiweiRules.book && ch.no == ZiweiRules.chapter ? (ZiweiRules.table?.segRules ?? [:]) : [:]
         // 章首段只标了卡、没标段名与层:这一章整篇是哪种文字(周易十翼各篇「传 · 系辞传」、庄子的内外杂篇),章题上方标出,可点出卡
         let headCardKey: String? = marks[0].flatMap { m in m.label == nil && m.layer == nil ? m.card : nil }
         let headCard = headCardKey.flatMap { study?.card($0) }
@@ -2256,6 +2258,22 @@ final class ChapterLayout {
                 chip.append(glyph("function", small * 0.95))
                 chip.append(NSAttributedString(string: "\u{2060}\u{2006}\u{2060}演\u{2060}算\u{2060}\u{2005}", attributes: [.font: tagFont]))
                 chip.addAttributes([.foregroundColor: style.accent, .kern: 0.5, .deskChip: "qigua|\(mi)", .deskCard: StudyEntry.qigua(mi).raw],
+                                   range: NSRange(location: 0, length: chip.length))
+                t.append(chip)
+                t.append(NSAttributedString(string: "\u{2004}", attributes: [.font: style.face.ui(style.fontSize)]))
+                t.addAttributes([.paragraphStyle: ps, .deskSeg: i], range: NSRange(location: 0, length: t.length))
+                para.insert(t, at: min(lead, para.length))
+            }
+            // 十二宫安星(紫微斗数全书第 57 章):这一段是哪条安星诀,段首一枚「安星」签(同「演算」签,插在段首、不进正文层),
+            // 点了出十二宫盘、回放停在这一步
+            if !isTitle, let rid = ziweiSegMap[i] {
+                let tagFont = UIFont.systemFont(ofSize: small, weight: .semibold)
+                let ps = para.attribute(.paragraphStyle, at: min(lead, max(para.length - 1, 0)), effectiveRange: nil) ?? os
+                let t = NSMutableAttributedString()
+                let chip = NSMutableAttributedString(string: "\u{2005}\u{2060}", attributes: [.font: tagFont])
+                chip.append(glyph("square.grid.3x3", small * 0.95))
+                chip.append(NSAttributedString(string: "\u{2060}\u{2006}\u{2060}安\u{2060}星\u{2060}\u{2005}", attributes: [.font: tagFont]))
+                chip.addAttributes([.foregroundColor: style.accent, .kern: 0.5, .deskChip: "ziwei|\(rid)", .deskCard: StudyEntry.form("ziwei:" + rid).raw],
                                    range: NSRange(location: 0, length: chip.length))
                 t.append(chip)
                 t.append(NSAttributedString(string: "\u{2004}", attributes: [.font: style.face.ui(style.fontSize)]))

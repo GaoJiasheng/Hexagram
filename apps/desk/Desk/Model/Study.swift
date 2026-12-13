@@ -1127,7 +1127,7 @@ enum StudyEntry {
         case .pillar: return "命例盘"
         case .prosody: return "逐字格律"
         case .fig: return "看图"
-        case .form: return "回到这本书的形"
+        case .form(let k): return k.hasPrefix("ziwei") ? "十二宫安星" : "回到这本书的形"
         case .guali: return "卦例盘"
         case .qigua: return "起卦演算"
         }

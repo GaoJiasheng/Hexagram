@@ -703,6 +703,9 @@ struct ReaderScreen: View {
                     let i = st.guali.indices.filter({ st.guali[$0].ch == model.current.ch })[safe: n] { sheet = .study(.guali(i)) }
             else if let n = env["DESK_QIGUA"].flatMap(Int.init), let st = StudyStore.pack(model.book.id),
                     let i = st.meihua.indices.filter({ st.meihua[$0].ch == model.current.ch })[safe: n] { sheet = .study(.qigua(i)) }
+            // 十二宫安星(紫微斗数全书):DESK_ZIWEI=<规则 id> 开十二宫盘、回放停在这一步;DESK_ZIWEI=all 看全盘
+            // (盘里另认 DESK_ZIWEI_IN=「丁丑|8|0|23|寅|女」、DESK_ZIWEI_STEP、DESK_ZIWEI_SEL、DESK_ZIWEI_SOLAR、DESK_ZIWEI_EDIT、DESK_ZIWEI_LIST,见 ZiweiBoard.init)
+            else if let z = env["DESK_ZIWEI"], model.book.id == ZiweiRules.book { sheet = .study(.form(z.isEmpty || z == "all" ? "ziwei" : "ziwei:" + z)) }
             // DESK_PILLAR_SEG=s:开当前章第 s 段那一处命例(走读截图按段找)
             else if let sg = env["DESK_PILLAR_SEG"].flatMap(Int.init), let st = StudyStore.pack(model.book.id),
                     let i = st.casePillars(ch: model.current.ch).first(where: { st.pillars[$0].seg == sg }) { sheet = .study(.pillar(i)) }
@@ -1307,6 +1310,11 @@ struct ReaderScreen: View {
                         model.touch(); model.follow(loc)
                     }
                     .padding(.top, 4)
+                }
+                // 紫微斗数全书卷二《安身命例》:章末一个「十二宫安星」入口(规则表随 App 带)
+                if model.book.id == ZiweiRules.book, r.ch == ZiweiRules.chapter, ZiweiRules.table != nil {
+                    ZiweiEntry(accent: theme.accentColor, title: "十二宫安星") { model.touch(); sheet = .study(.form("ziwei")) }
+                        .padding(.top, 4)
                 }
                 if last && next == nil {      // 手排次序的路径走到全书末章时还有下一处(帛书的次序:八十一章之后是第一章),先接着走
                     FinishButton(pack: model.pack, finish: {

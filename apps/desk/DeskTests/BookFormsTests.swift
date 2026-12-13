@@ -47,13 +47,17 @@ final class BookFormsTests: XCTestCase {
         XCTAssertEqual(k, "tiaohou:甲:寅")
         XCTAssertEqual(StudyEntry.form(k).raw, "@form:tiaohou:甲:寅")
         XCTAssertEqual(StudyRoute(StudyEntry.form("gejue")), .form("gejue"))
-        XCTAssertNil(StudyEntry("@form:ziwei"), "不认识的形不当入口")
+        XCTAssertNil(StudyEntry("@form:nosuch"), "不认识的形不当入口")
+        // 紫微十二宫安星(第 5 批收尾):阅读页「安星」签带规则 id
+        guard case .form(let zk)? = StudyEntry("@form:ziwei:ziwei-xi") else { return XCTFail("认不出「@form:ziwei:ziwei-xi」") }
+        XCTAssertEqual(zk, "ziwei:ziwei-xi")
+        XCTAssertEqual(StudyEntry.form(zk).actionName, "十二宫安星")
         XCTAssertNotEqual(StudyRoute.form("gejue").id, StudyRoute.form("geju").id)
     }
 
     func testFormKindsAndReplace() {
         XCTAssertEqual(Set(MingliForm.allCases.filter(\.replacesOutline)), [.geju, .tiaohou, .rishi])
-        XCTAssertEqual(MingliForm.allCases.filter(\.isEntry), [.gejue])
+        XCTAssertEqual(MingliForm.allCases.filter(\.isEntry), [.gejue, .ziwei])
         for f in MingliForm.allCases { XCTAssertFalse(f.note.range(of: "[吉凶贵贱]", options: .regularExpression) != nil, "\(f) 的交代不许有断语字") }
     }
 
