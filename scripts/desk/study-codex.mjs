@@ -44,7 +44,7 @@ const A = ['cantongqi']
 const F = ['tangshi300', 'songci300', 'songci-buyi', 'yuanqu', 'wuzhenpian']
 const G = ['shanghanlun', 'jinkui', 'bencaojing']
 const I = ['kewen', 'guwenguanzhi']
-const H = ['zhenquan', 'qiongtong', 'ditiansui', 'yuanhai', 'sanming', 'wuxingdayi', 'lixuzhong', 'luoluzi', 'yuzhao']
+const H = ['zhenquan', 'qiongtong', 'ditiansui', 'yuanhai', 'sanming', 'wuxingdayi', 'lixuzhong', 'luoluzi', 'yuzhao', 'shenfeng', 'tanyuan', 'zengshan', 'meihua', 'ziwei']
 export const CLASSES = { B, C, E, D, A, F, G, I, H }
 export const CLASS_OF = Object.fromEntries(Object.entries(CLASSES).flatMap(([k, ids]) => ids.map((b) => [b, k])))
 export const CLASS_NAME = { B: '语录对话', C: '论证篇章', E: '短章诵读', D: '寓言史事', A: '经传叠层', F: '诗词曲', G: '条文与表', I: '古文', H: '命理' }
