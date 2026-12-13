@@ -35,8 +35,25 @@ enum ZiweiText {
     static let tail = "安好之后各星「怎么看」，书里另有几十章，请去读书——这里只到安好为止。"
     static let noQuote = "底本的文字里没有这一步的安法。"
     static let detailHint = "点一宫，看这一宫的每颗星由哪条规则安来。"
+    static let introLabel = "怎么安"
+    static let zaLabel = "杂星"
+    static let tabenLabel = "魁钺从他本"
     /// 件里写死的字(单测扫断语字样)。
-    static let fixedLines: [String] = [note, entryLine, privacy, solarNote, tongxingHead, tongxingNote, diffHead, notCoveredHead, tail, noQuote, detailHint, "十二宫安星", "一步一步安", "公历换算", "三十八步一览"]
+    static let fixedLines: [String] = [note, entryLine, privacy, solarNote, tongxingHead, tongxingNote, diffHead, notCoveredHead, tail, noQuote, detailHint, "十二宫安星", "一步一步安", "公历换算", "三十八步一览", introLabel, zaLabel, tabenLabel]
+
+    /// 魁钺那一步现用哪种读法(异文开关):用了他本的年干给他本那句与本书那句;开着他本但这一年两本相同、或照本书时也各说一句。
+    static func readingLine(_ s: ZiweiRules.Step, table t: ZiweiRules.Table, taben: Bool) -> String? {
+        guard let r = t.rule(s.ruleId), let v = r.variants?.first else { return nil }
+        let book = s.qk.flatMap { r.quotes?[$0]?.kw }
+        if let id = s.variant, let vv = r.variants?.first(where: { $0.id == id }), let line = s.qk.flatMap({ vv.lines[$0] }) {
+            return "现用" + vv.label + "：「" + line + "」" + (book.map { "（本书作「" + $0 + "」）" } ?? "") + FW.semi + vv.what + "。"
+        }
+        if taben { return "现用" + v.label + "：这一年" + v.label + "与本书同句" + (book.map { "「" + $0 + "」" } ?? "") + "。" }
+        // 他本各句按本书歌诀里的先后排(与网站同序)
+        let pos = { (k: String) in r.quotes?[k].flatMap { q in r.kw?.range(of: q.kw).map { r.kw!.distance(from: r.kw!.startIndex, to: $0.lowerBound) } } ?? 99 }
+        let lines = v.lines.sorted { pos($0.key) < pos($1.key) }.map { "「" + $0.value + "」" }.joined()
+        return "现照本书。" + v.label + "有异：" + lines + "，打开「" + tabenLabel + "」可换。"
+    }
 
     /// 一宫读屏念的:「寅宫 命宫，紫微、天府……」
     static func palaceSpoken(_ p: ZiweiRules.Palace, chart: ZiweiRules.Chart, upto: Int? = nil) -> String {
@@ -60,6 +77,8 @@ struct ZiweiBoard: View {
     let pack: BookPack?
     let accent: Color
     var focus: String? = nil
+    /// 整页(表单里):自带滚动、题与「怎么安 ›」,手机上回放条钉在底边
+    var page: Bool = false
     var open: (StudyPack.Loc) -> Void
 
     @State private var input = ZiweiRules.Input.bookExample
@@ -72,6 +91,11 @@ struct ZiweiBoard: View {
     @State private var solarDate = ZiweiBoard.defaultDate
     @State private var nextDay = true
     @State private var convText: String?
+    /// 杂星一层:手机默认收(格里只出「杂 N」),iPad 默认摊开;回放到安杂星的那一步,这一步安的照样亮出来
+    @State private var zaOn = UIDevice.current.userInterfaceIdiom == .pad
+    /// 魁钺取他本(规则表 kuiyue.variants);默认照本书
+    @State private var taben = false
+    @State private var introOpen = false
     @Environment(\.accessibilityReduceMotion) private var sysReduce
     @Environment(\.horizontalSizeClass) private var hsc
     private var reduce: Bool { sysReduce || KitMotion.forceReduce }
@@ -83,8 +107,11 @@ struct ZiweiBoard: View {
         return g.date(from: c) ?? Date()
     }()
 
-    init(pack: BookPack?, accent: Color, focus: String? = nil, open: @escaping (StudyPack.Loc) -> Void) {
-        self.pack = pack; self.accent = accent; self.focus = focus; self.open = open
+    private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+    private var pinBar: Bool { page && isPhone }
+
+    init(pack: BookPack?, accent: Color, focus: String? = nil, page: Bool = false, open: @escaping (StudyPack.Loc) -> Void) {
+        self.pack = pack; self.accent = accent; self.focus = focus; self.page = page; self.open = open
         let start = focus.flatMap { f in ZiweiRules.table?.index(f) }
         _cur = State(initialValue: start)
         #if DEBUG
@@ -95,6 +122,10 @@ struct ZiweiBoard: View {
         if env["DESK_ZIWEI_SOLAR"] == "1" { _solarOpen = State(initialValue: true) }
         if env["DESK_ZIWEI_EDIT"] == "1" { _editing = State(initialValue: true) }
         if env["DESK_ZIWEI_LIST"] == "1" { _listOpen = State(initialValue: true) }
+        // DESK_ZIWEI_ZA=0|1 杂星一层;DESK_ZIWEI_TABEN=1 魁钺从他本;DESK_ZIWEI_INTRO=1 展开「怎么安」
+        if let za = env["DESK_ZIWEI_ZA"] { _zaOn = State(initialValue: za == "1") }
+        if env["DESK_ZIWEI_TABEN"] == "1" { _taben = State(initialValue: true) }
+        if env["DESK_ZIWEI_INTRO"] == "1" { _introOpen = State(initialValue: true) }
         #endif
     }
     /// 调试:「丁丑|8|0|23|寅|女」→ 输入。
@@ -104,30 +135,93 @@ struct ZiweiBoard: View {
         return ZiweiRules.Input(yearGan: String(p[0].prefix(1)), yearZhi: String(p[0].suffix(1)), month: m, leap: p[2] == "1", day: d, hour: h, gender: p[5])
     }
 
-    private var chart: ZiweiRules.Chart? { ZiweiRules.anxing(input) }
+    private var variants: [String: ZiweiRules.Table.Variant] {
+        guard taben, let v = table?.rule("kuiyue")?.variants?.first else { return [:] }
+        return ["kuiyue": v]
+    }
+    private var chart: ZiweiRules.Chart? { ZiweiRules.anxing(input, variants: variants) }
 
     var body: some View {
         if let c = chart, let t = table {
-            content(c, t)
+            if page { pageBody(c, t) } else { content(c, t, inlineBar: true) }
         } else {
             Text("规则表没有随 App 带上。").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
         }
     }
 
-    private func content(_ c: ZiweiRules.Chart, _ t: ZiweiRules.Table) -> some View {
+    /// 整页:题 + 「怎么安 ›」(一行,点开才是整段交代)+ 盘;手机上回放条钉在底边,盘上下滚它不动。
+    private func pageBody(_ c: ZiweiRules.Chart, _ t: ZiweiRules.Table) -> some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(MingliForm.ziwei.title).font(Fonts.song(24, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader)
+                    intro
+                    content(c, t, inlineBar: !pinBar)
+                    KitFoot().id("formEnd")
+                }
+                .frame(maxWidth: 820, alignment: .leading)
+                .padding(.horizontal, isPhone ? 14 : 20).padding(.top, isPhone ? 16 : 22).padding(.bottom, 22)
+                .frame(maxWidth: .infinity)
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if pinBar {
+                    replayBar(n: c.steps.count, pinned: true)
+                        .padding(.horizontal, 14).padding(.top, 8).padding(.bottom, 4)
+                        .frame(maxWidth: .infinity)
+                        .background(alignment: .top) {
+                            Ink.paper.overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5) }.ignoresSafeArea(edges: .bottom)
+                        }
+                }
+            }
+            #if DEBUG
+            // 调试:DESK_FORM_AT=end 一打开滚到底(截图看说明用)
+            .task {
+                guard ProcessInfo.processInfo.environment["DESK_FORM_AT"] == "end" else { return }
+                try? await Task.sleep(nanoseconds: 1_200_000_000)
+                proxy.scrollTo("formEnd", anchor: .bottom)
+            }
+            #endif
+        }
+    }
+
+    private var intro: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                withAnimation(KitMotion.fade(0.2)) { introOpen.toggle() }
+            } label: {
+                HStack(spacing: 3) {
+                    Text(ZiweiText.introLabel).font(Fonts.sys(14, weight: .semibold))
+                    Image(systemName: "chevron.right").font(.system(size: 10.5, weight: .bold))
+                        .rotationEffect(.degrees(introOpen ? 90 : 0)).accessibilityHidden(true)
+                }
+                .foregroundStyle(accent).frame(minHeight: 32).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(introOpen ? "已展开" : "已收起")
+            .accessibilityHint("展开安星次第的交代")
+            if introOpen {
+                Text(ZiweiText.note).font(Fonts.sys(14)).foregroundStyle(Ink.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                    .transition(.opacity)
+            }
+        }
+    }
+
+    private func content(_ c: ZiweiRules.Chart, _ t: ZiweiRules.Table, inlineBar: Bool) -> some View {
         let n = c.steps.count
         let upto = cur ?? n - 1
         let step = cur.flatMap { c.steps[safe: $0] }
         return VStack(alignment: .leading, spacing: 16) {
-            ZiweiGrid(chart: c, table: t, upto: upto, step: step, sel: sel, accent: accent, wide: hsc == .regular, reduce: reduce,
+            ZiweiGrid(chart: c, table: t, upto: upto, step: step, sel: sel, accent: accent, wide: hsc == .regular, reduce: reduce, zaOn: zaOn,
                       tap: { z in
                           UIImpactFeedbackGenerator(style: .light).impactOccurred()
                           withAnimation(KitMotion.fade(0.2)) { sel = sel == z ? nil : z }
                       }) {
                 center(c, t, step: step, n: n)
             }
-            replayBar(n: n)
-            if let step, let i = cur { ZiweiStepCard(step: step, index: i, total: n, table: t, pack: pack, accent: accent, open: open).id(i).transition(.opacity) }
+            layerRow
+            if inlineBar { replayBar(n: n) }
+            if let step, let i = cur { ZiweiStepCard(step: step, index: i, total: n, table: t, pack: pack, accent: accent, taben: taben, open: open).id(i).transition(.opacity) }
             if let z = sel, let p = c.palace(z) { palaceDetail(p, c, t) } else {
                 Text(ZiweiText.detailHint).font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
             }
@@ -148,9 +242,36 @@ struct ZiweiBoard: View {
         }
     }
 
+    // MARK: 层开关
+
+    /// 盘下一行:杂星一层、魁钺读法(照本书 / 他本)。字大放不下一行就上下两行。
+    private var layerRow: some View {
+        let za = KitSwitch(label: ZiweiText.zaLabel, isOn: Binding(get: { zaOn }, set: { v in
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            withAnimation(KitMotion.fade(0.2)) { zaOn = v }
+        }), accent: accent)
+        let ty = KitSwitch(label: ZiweiText.tabenLabel, isOn: Binding(get: { taben }, set: { v in
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            withAnimation(KitMotion.fade(0.25)) { taben = v }
+        }), accent: accent)
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 18) { za.fixedSize(); ty.fixedSize(); Spacer(minLength: 0) }
+            VStack(alignment: .leading, spacing: 0) { za; ty }
+        }
+    }
+
     // MARK: 中宫
 
-    @ViewBuilder private func center(_ c: ZiweiRules.Chart, _ t: ZiweiRules.Table, step: ZiweiRules.Step?, n: Int) -> some View {
+    /// 中宫只占当中两行两列的地方,不撑高盘;放不下就在自己那块里滚。
+    private func center(_ c: ZiweiRules.Chart, _ t: ZiweiRules.Table, step: ZiweiRules.Step?, n: Int) -> some View {
+        ViewThatFits(in: .vertical) {
+            centerBody(c, t, step: step, n: n)
+            ScrollView(.vertical, showsIndicators: true) { centerBody(c, t, step: step, n: n) }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    @ViewBuilder private func centerBody(_ c: ZiweiRules.Chart, _ t: ZiweiRules.Table, step: ZiweiRules.Step?, n: Int) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if let step, let i = cur, !editing {
                 miniStep(step, i: i, n: n, t: t)
@@ -162,11 +283,10 @@ struct ZiweiBoard: View {
                     }.buttonStyle(.plain)
                 }
             }
-            Spacer(minLength: 0)
-            summary(c, upto: cur ?? n - 1)
+            summary(c, upto: cur ?? n - 1).padding(.top, 2)
         }
         .padding(8)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
     }
 
     private func miniStep(_ s: ZiweiRules.Step, i: Int, n: Int, t: ZiweiRules.Table) -> some View {
@@ -319,12 +439,20 @@ struct ZiweiBoard: View {
 
     // MARK: 回放条
 
-    private func replayBar(n: Int) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                Text("一步一步安").font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(1.5).foregroundStyle(accent).accessibilityAddTraits(.isHeader)
-                Spacer()
-                Text(cur.map { "第 \($0 + 1) / \(n) 步" } ?? "全盘 \u{B7} 共 \(n) 步").font(Fonts.num(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
+    /// pinned:钉在底边的那一版(手机整页)——不要「一步一步安」那行题,步数挪到滑条右边。
+    private func replayBar(n: Int, pinned: Bool = false) -> some View {
+        let count = Text(cur.map { "第 \($0 + 1) / \(n) 步" } ?? "全盘 \u{B7} 共 \(n) 步").font(Fonts.num(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
+        let slider = Slider(value: Binding(get: { Double(cur ?? n - 1) }, set: { v in playing = false; cur = Int(v.rounded()) }), in: 0...Double(n - 1), step: 1)
+            .tint(accent)
+            .accessibilityLabel("跳到第几步")
+            .accessibilityValue("第 \((cur ?? n - 1) + 1) 步")
+        return VStack(alignment: .leading, spacing: pinned ? 4 : 8) {
+            if !pinned {
+                HStack(spacing: 8) {
+                    Text("一步一步安").font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(1.5).foregroundStyle(accent).accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    count
+                }
             }
             HStack(spacing: 8) {
                 barButton("从头", sym: "backward.end", enabled: true) { go(0) }
@@ -339,6 +467,7 @@ struct ZiweiBoard: View {
                 } label: {
                     Label(playing ? "停" : "自动走", systemImage: playing ? "pause.fill" : "play.fill")
                         .font(Fonts.sys(13, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(.white)
+                        .lineLimit(1).fixedSize()
                         .padding(.horizontal, 12).frame(minHeight: 40)
                         .background(accent, in: Capsule())
                 }
@@ -351,15 +480,17 @@ struct ZiweiBoard: View {
                     playing = false; cur = nil; editing = false
                 } label: {
                     Text("看全盘").font(Fonts.sys(13, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(cur == nil ? Ink.faint : accent)
+                        .lineLimit(1).minimumScaleFactor(0.8)
                         .padding(.horizontal, 10).frame(minHeight: 40)
                         .background(accent.opacity(cur == nil ? 0.04 : 0.1), in: Capsule())
                 }
                 .buttonStyle(.plain).disabled(cur == nil)
             }
-            Slider(value: Binding(get: { Double(cur ?? n - 1) }, set: { v in playing = false; cur = Int(v.rounded()) }), in: 0...Double(n - 1), step: 1)
-                .tint(accent)
-                .accessibilityLabel("跳到第几步")
-                .accessibilityValue("第 \((cur ?? n - 1) + 1) 步")
+            if pinned {
+                HStack(spacing: 10) { slider; count.lineLimit(1).fixedSize() }
+            } else {
+                slider
+            }
         }
     }
 
@@ -389,12 +520,13 @@ struct ZiweiBoard: View {
             Text("这一宫的每颗星由哪条规则安来——点规则名，回放到那一步。").font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
             ForEach(stars, id: \.self) { s in
                 detailRow {
-                    ZiweiStarTag(star: s, showHua: true, isNew: false, accent: accent, size: 14)
+                    ZiweiStarTag(star: s, showHua: true, isNew: false, accent: accent, size: 14, mainSize: 15)
                 } links: {
                     if s.rule == "huoling-shi" { ruleLink("huoling-qi", t) }
                     ruleLink(s.rule, t)
                     if let h = s.hua { ruleLink("sihua", t, label: (t.rule("sihua")?.name ?? "") + " \u{B7} 化" + h) }
                     if t.rule(s.rule)?.isTongxing == true { tongxingTag }
+                    if let vid = c.steps.first(where: { $0.ruleId == s.rule })?.variant, let v = t.variant(s.rule, vid) { variantTag(v.label) }
                 }
             }
             detailRow { kv("宫名 \u{B7} 宫干") } links: { ruleLink("gong12", t); ruleLink("gonggan", t) }
@@ -417,6 +549,13 @@ struct ZiweiBoard: View {
     }
     private func kv(_ s: String) -> some View {
         Text(s).font(Fonts.sys(13.5, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.text).frame(minHeight: 32)
+    }
+    private func variantTag(_ label: String) -> some View {
+        Text(label).font(Fonts.sys(11, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(accent)
+            .padding(.horizontal, 6).frame(minHeight: 22)
+            .background(accent.opacity(0.1), in: Capsule())
+            .padding(.vertical, 5)
+            .accessibilityLabel("这颗星照" + label + "安")
     }
     private var tongxingTag: some View {
         Text("通行法").font(Fonts.sys(11, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(Color(UIColor.inkWarn))
@@ -555,6 +694,7 @@ struct ZiweiGrid<Center: View>: View {
     let accent: Color
     let wide: Bool
     let reduce: Bool
+    var zaOn: Bool = true
     var tap: (String) -> Void
     @ViewBuilder var center: () -> Center
 
@@ -583,7 +723,7 @@ struct ZiweiGrid<Center: View>: View {
             let touched = step?.touched.contains(z) == true
             let isSel = sel == z
             Button { tap(z) } label: {
-                ZiweiCell(p: p, chart: chart, upto: upto, step: step, accent: accent, wide: wide, reduce: reduce)
+                ZiweiCell(p: p, chart: chart, upto: upto, step: step, accent: accent, wide: wide, reduce: reduce, zaOn: zaOn)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .background(touched ? accent.opacity(0.13) : Color.clear)
                     .overlay(Rectangle().stroke(Ink.line, lineWidth: 0.5))
@@ -598,8 +738,8 @@ struct ZiweiGrid<Center: View>: View {
     }
 }
 
-/// 盘的摆法:宽四等分;每一横行取这一行各宫要的高(至少 minCell);中宫占当中两行两列,中宫要得更高就把多出的匀给这两行。
-/// 子视图次序:十二宫照 order,末一个是中宫。
+/// 盘的摆法:宽四等分;外圈四行一样高——取十二宫里要得最高的那一宫(至少 minCell);中宫占当中两行两列,
+/// 只在这块地方里摆(放不下自己滚,见 ZiweiBoard.center),不再撑高当中两行。子视图次序:十二宫照 order,末一个是中宫。
 struct ZiweiBoardLayout: Layout {
     var minCell: CGFloat
     static let order = ["巳", "午", "未", "申", "辰", "酉", "卯", "戌", "寅", "丑", "子", "亥"]
@@ -607,16 +747,9 @@ struct ZiweiBoardLayout: Layout {
     static let slot: [(Int, Int)] = [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 3), (2, 0), (2, 3), (3, 0), (3, 1), (3, 2), (3, 3)]
 
     private func rows(_ w: CGFloat, _ subviews: Subviews) -> [CGFloat] {
-        var h = [CGFloat](repeating: minCell, count: 4)
-        for (i, s) in subviews.prefix(12).enumerated() {
-            let need = s.sizeThatFits(ProposedViewSize(width: w, height: nil)).height
-            h[Self.slot[i].0] = max(h[Self.slot[i].0], ceil(need))
-        }
-        if subviews.count > 12 {
-            let c = ceil(subviews[12].sizeThatFits(ProposedViewSize(width: w * 2, height: nil)).height)
-            if c > h[1] + h[2] { let extra = (c - h[1] - h[2]) / 2; h[1] += extra; h[2] += extra }
-        }
-        return h
+        var h = minCell
+        for s in subviews.prefix(12) { h = max(h, ceil(s.sizeThatFits(ProposedViewSize(width: w, height: nil)).height)) }
+        return [CGFloat](repeating: h, count: 4)
     }
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? 360
@@ -646,17 +779,29 @@ struct ZiweiCell: View {
     let accent: Color
     let wide: Bool
     let reduce: Bool
+    /// 杂星一层摊不摊开;收着时格里只出「杂 N」,回放到安杂星的那一步,这一步安的照样亮出来
+    var zaOn: Bool = true
 
     private func shown(_ id: String) -> Bool { (chart.step(id) ?? 99) <= upto }
 
     var body: some View {
-        let stars = p.stars.filter { shown($0.rule) }
+        let placed = p.stars.filter { shown($0.rule) }
             .sorted { (ZiweiRules.kindOrder.firstIndex(of: $0.kind) ?? 9) < (ZiweiRules.kindOrder.firstIndex(of: $1.kind) ?? 9) }
+        let stars = placed.filter { $0.kind != "杂" || zaOn || step?.ruleId == $0.rule }
+        let hiddenZa = placed.count - stars.count
         VStack(alignment: .leading, spacing: 3) {
             ChipFlow(spacing: wide ? 4 : 2) {
                 ForEach(stars, id: \.self) { s in
-                    ZiweiStarTag(star: s, showHua: shown("sihua"), isNew: step?.ruleId == s.rule || (step?.ruleId == "sihua" && s.hua != nil), accent: accent, size: wide ? 13.5 : 11.5)
+                    ZiweiStarTag(star: s, showHua: shown("sihua"), isNew: step?.ruleId == s.rule || (step?.ruleId == "sihua" && s.hua != nil), accent: accent,
+                                 size: wide ? 13.5 : 12, mainSize: wide ? 14.5 : 13.5)
                         .transition(reduce ? .opacity : .scale(scale: 0.5).combined(with: .opacity))
+                }
+                if hiddenZa > 0 {
+                    Text("杂 \(hiddenZa)").font(Fonts.sys(wide ? 11 : 10.5, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
+                        .lineLimit(1).fixedSize()
+                        .padding(.horizontal, 4).padding(.vertical, 0.5)
+                        .background(Ink.line.opacity(0.7), in: Capsule())
+                        .accessibilityHidden(true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -690,7 +835,7 @@ struct ZiweiCell: View {
     }
 
     private func tiny(_ s: String, color: Color = Ink.faint, num: Bool = false) -> some View {
-        Text(s).font(num ? Fonts.num(wide ? 11 : 9.5, weight: .medium, grow: Fonts.growGrid) : Fonts.sys(wide ? 10.5 : 9, grow: Fonts.growGrid))
+        Text(s).font(num ? Fonts.num(11, weight: .medium, grow: Fonts.growGrid) : Fonts.sys(10.5, grow: Fonts.growGrid))
             .foregroundStyle(color).lineLimit(1).fixedSize()
     }
 }
@@ -701,13 +846,16 @@ struct ZiweiStarTag: View {
     let showHua: Bool
     let isNew: Bool
     let accent: Color
+    /// 辅星、煞的字号(杂星再小 1.5)
     let size: CGFloat
+    /// 主星的字号(宋体加粗);不给即 size + 1
+    var mainSize: CGFloat? = nil
     var body: some View {
         let main = star.kind == "主星"
         let color: Color = isNew ? accent : (main || star.kind == "辅星" ? Ink.text : (star.kind == "煞" ? Ink.soft : Ink.faint))
         HStack(spacing: 1) {
             Text(star.name)
-                .font(main ? Fonts.song(size + 1, bold: true, grow: Fonts.growGrid) : Fonts.sys(star.kind == "杂" ? size - 1.5 : size, weight: star.kind == "辅星" ? .medium : .regular, grow: Fonts.growGrid))
+                .font(main ? Fonts.song(mainSize ?? size + 1, bold: true, grow: Fonts.growGrid) : Fonts.sys(star.kind == "杂" ? size - 1.5 : size, weight: star.kind == "辅星" ? .medium : .regular, grow: Fonts.growGrid))
                 .foregroundStyle(color)
                 .lineLimit(1).fixedSize()
             if showHua, let h = star.hua {
@@ -733,6 +881,8 @@ struct ZiweiStepCard: View {
     let table: ZiweiRules.Table
     let pack: BookPack?
     let accent: Color
+    /// 魁钺「他本」开着没有(卡上说现用哪种读法)
+    var taben: Bool = false
     var open: (StudyPack.Loc) -> Void
 
     var body: some View {
@@ -757,6 +907,10 @@ struct ZiweiStepCard: View {
             .padding(.vertical, 8).padding(.horizontal, 10)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(accent.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+            if let line = ZiweiText.readingLine(step, table: table, taben: taben) {
+                Text(line).font(Fonts.sys(13.5, weight: step.variant != nil ? .semibold : .regular, grow: Fonts.growGrid))
+                    .foregroundStyle(step.variant != nil ? accent : Ink.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+            }
             if let q {
                 quote(q)
                 FormGoButton(title: "读这一段 \u{B7} 第 \(q.p) 段", accent: accent) { open(StudyPack.Loc(ch: ZiweiRules.chapter, seg: q.p - 1, k: q.kw)) }

@@ -158,7 +158,10 @@ struct MingliFormPage: View {
 
     var body: some View {
         let parts = key.split(separator: ":", maxSplits: 1).map(String.init)
-        if let form = MingliForm(rawValue: parts.first ?? "") {
+        if MingliForm(rawValue: parts.first ?? "") == .ziwei {
+            // 十二宫安星自带整页:题下只一行「怎么安 ›」,盘紧跟在题下;手机上回放条钉在底边(ZiweiBoard.pageBody)
+            ZiweiBoard(pack: pack, accent: accent, focus: parts.count > 1 ? parts[1] : nil, page: true, open: jump)
+        } else if let form = MingliForm(rawValue: parts.first ?? "") {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {

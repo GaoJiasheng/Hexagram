@@ -31,6 +31,10 @@ final class ZiweiRulesTests: XCTestCase {
             var r: String
             var qk: [String?]
             var t: String
+            /// 只 variantCases 有:「规则 id:读法 id」、该规则那一步的 [result, basis]、该步记下的 variant
+            var v: String?
+            var kt: [String]?
+            var vs: String?
         }
         struct TextCase: Decodable { var `in`: [Val]; var steps: [[String]] }
         struct Solar: Decodable { var ymdh: [Int]; var late: Bool; var out: [Val] }
@@ -58,6 +62,7 @@ final class ZiweiRulesTests: XCTestCase {
         var solar: [Solar]
         var textCases: [TextCase]
         var cases: [Case]
+        var variantCases: [Case]
     }
     private static let fx: Fixture = {
         let url = Bundle(for: ZiweiRulesTests.self).url(forResource: "ziwei-fixtures", withExtension: "json")!
@@ -83,10 +88,77 @@ final class ZiweiRulesTests: XCTestCase {
         var firstDiff: String?
         var nDiff = 0
         for c in f.cases {
-            let inp = input(c.in)
-            var diffs: [String] = []
-            func eq<T: Equatable>(_ a: T, _ b: T, _ what: String) { if a != b { diffs.append("\(what):Swift \(a) · 站内 \(b)") } }
-            guard let r = Z.anxing(inp) else { diffs.append("Swift 排不出"); nDiff += 1; firstDiff = firstDiff ?? "\(c.in):排不出"; continue }
+            guard let r = Z.anxing(input(c.in)) else { nDiff += 1; firstDiff = firstDiff ?? "\(c.in):排不出"; continue }
+            let diffs = self.diffs(c, r)
+            if diffs.isEmpty { ok += 1 } else {
+                nDiff += 1
+                if firstDiff == nil { firstDiff = "\(c.in.map { "\($0.s)\($0.i == -1 ? "" : String($0.i))\($0.b ? "闰" : "")" }) \(diffs.first!)" }
+            }
+        }
+        print("紫微安星对拍:\(ok)/\(f.cases.count) 例逐项一致")
+        XCTAssertEqual(nDiff, 0, "第一处差异:\(firstDiff ?? "")")
+    }
+
+    /// 异文读法(魁钺「他本」):传入规则表里那一组后与站内逐项一致;魁钺那一步的文字、variant 标记一字不差;
+    /// 同本书的年干不带 variant,辛 / 丙 / 丁年落宫与默认不同。
+    func testVariantCasesMatchSite() throws {
+        let f = Self.fx
+        let t = try XCTUnwrap(Z.table)
+        XCTAssertEqual(f.variantCases.count, 20)
+        var nOver = 0
+        for c in f.variantCases {
+            let parts = try XCTUnwrap(c.v).split(separator: ":").map(String.init)
+            let v = try XCTUnwrap(t.variant(parts[0], parts[1]), "规则表里没有 \(c.v ?? "")")
+            let r = try XCTUnwrap(Z.anxing(input(c.in), variants: [parts[0]: v]))
+            let d = diffs(c, r)
+            XCTAssertTrue(d.isEmpty, "\(c.in.map(\.s)) \(d.first ?? "")")
+            let s = try XCTUnwrap(r.steps.first { $0.ruleId == parts[0] })
+            XCTAssertEqual([s.result, s.basis], c.kt)
+            XCTAssertEqual(s.variant, c.vs)
+            XCTAssertEqual(r.variants, [parts[0]: parts[1]])
+            if s.variant != nil {
+                nOver += 1
+                XCTAssertNotEqual(Z.anxing(input(c.in))!.whereIs("天钺"), r.whereIs("天钺"), "他本落宫应与本书不同")
+            }
+        }
+        XCTAssertGreaterThan(nOver, 0)
+        // 不传读法:照本书,不带 variant
+        XCTAssertTrue(Z.anxing(.bookExample)!.steps.allSatisfy { $0.variant == nil })
+        // 辛年:本书魁寅钺午 → 他本魁午钺寅;丙年钺戌 → 他本钺酉
+        let v = try XCTUnwrap(t.variant("kuiyue", "taben"))
+        let xin = Z.Input(yearGan: "辛", yearZhi: "未", month: 1, day: 1, hour: 0, gender: "男")
+        XCTAssertEqual([Z.anxing(xin)!.whereIs("天魁"), Z.anxing(xin)!.whereIs("天钺")], ["寅", "午"])
+        XCTAssertEqual([Z.anxing(xin, variants: ["kuiyue": v])!.whereIs("天魁"), Z.anxing(xin, variants: ["kuiyue": v])!.whereIs("天钺")], ["午", "寅"])
+        let bing = Z.Input(yearGan: "丙", yearZhi: "寅", month: 1, day: 1, hour: 0, gender: "男")
+        XCTAssertEqual(Z.anxing(bing, variants: ["kuiyue": v])!.whereIs("天钺"), "酉")
+        XCTAssertEqual(v.lines, ["辛": "六辛逢马虎", "丙丁": "丙丁猪鸡位"])
+    }
+
+    /// 魁钺那一步说现用哪种读法:照本书 / 开着他本、这一年另落 / 开着他本、这一年两本同句;别的步不说。
+    func testKuiyueReadingLine() throws {
+        let t = try XCTUnwrap(Z.table)
+        let v = try XCTUnwrap(t.variant("kuiyue", "taben"))
+        let xin = Z.Input(yearGan: "辛", yearZhi: "未", month: 1, day: 1, hour: 0, gender: "男")
+        let jia = Z.Input.bookExample
+        let ky = { (c: Z.Chart) in c.steps[c.step("kuiyue")!] }
+        let book = try XCTUnwrap(ZiweiText.readingLine(ky(Z.anxing(xin)!), table: t, taben: false))
+        XCTAssertTrue(book.hasPrefix("现照本书"), book)
+        XCTAssertTrue(book.contains("「六辛逢马虎」「丙丁猪鸡位」"), "他本两句按歌诀先后:\(book)")
+        let on = try XCTUnwrap(ZiweiText.readingLine(ky(Z.anxing(xin, variants: ["kuiyue": v])!), table: t, taben: true))
+        XCTAssertTrue(on.contains("现用他本") && on.contains("「六辛逢马虎」") && on.contains("本书作「六辛逢虎马」"), on)
+        let same = try XCTUnwrap(ZiweiText.readingLine(ky(Z.anxing(jia, variants: ["kuiyue": v])!), table: t, taben: true))
+        XCTAssertTrue(same.contains("与本书同句「甲戊庚牛羊」"), same)
+        let a = Z.anxing(jia)!
+        XCTAssertNil(ZiweiText.readingLine(a.steps[a.step("lucun")!], table: t, taben: true))
+        for s in [book, on, same] { for w in KitText.verdictWords { XCTAssertFalse(s.contains(w), "「\(w)」出现在:\(s)") } }
+    }
+
+    /// 一例与站内结果逐项比,返回差异(空 = 一致)。
+    private func diffs(_ c: Fixture.Case, _ r: Z.Chart) -> [String] {
+        let f = Self.fx
+        var diffs: [String] = []
+        func eq<T: Equatable>(_ a: T, _ b: T, _ what: String) { if a != b { diffs.append("\(what):Swift \(a) · 站内 \(b)") } }
+        do {
             eq(r.month, c.m, "归月"); eq(r.shunNi, c.sn, "顺逆")
             eq(r.mingGong, c.ming, "命宫"); eq(r.shenGong, c.shen, "身宫")
             eq(r.ju.n, c.ju[0].i, "局数"); eq(r.ju.nayin, c.ju[1].s, "纳音"); eq(r.ju.name, c.ju[2].s, "局名")
@@ -113,13 +185,8 @@ final class ZiweiRulesTests: XCTestCase {
             eq(r.steps.map(\.ruleId), c.r.map { f.ruleIds[Self.b62.firstIndex(of: $0)!] }, "步骤次序")
             eq(r.steps.map(\.qk), c.qk, "原文分句键")
             eq(r.steps.map { $0.touched.joined() }, c.t.components(separatedBy: "|"), "各步动到的宫")
-            if diffs.isEmpty { ok += 1 } else {
-                nDiff += 1
-                if firstDiff == nil { firstDiff = "\(c.in.map { "\($0.s)\($0.i == -1 ? "" : String($0.i))\($0.b ? "闰" : "")" }) \(diffs.first!)" }
-            }
         }
-        print("紫微安星对拍:\(ok)/\(f.cases.count) 例逐项一致")
-        XCTAssertEqual(nDiff, 0, "第一处差异:\(firstDiff ?? "")")
+        return diffs
     }
 
     /// 几例的步骤文字(白话那一句与怎么数来的)一字不差。

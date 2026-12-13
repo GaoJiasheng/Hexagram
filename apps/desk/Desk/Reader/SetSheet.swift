@@ -253,8 +253,10 @@ struct StudyBrowser: View {
         let gua: Bool = { if case .gua = start { return true }; return false }()
         // 拆这一卷:底下常驻的那一行要落在屏底,半档时会被截在屏外——一打开就给整张
         let dissect: Bool = { if case .dissect = start { return true }; return false }()
+        // 十二宫安星(「ziwei」「ziwei:<规则 id>」):半档只露盘的头一行——手机上也一打开就给整张(别的形照旧按 startDetent)
+        let ziwei: Bool = { if case .form(let k) = start { return k == "ziwei" || k.hasPrefix("ziwei:") }; return false }()
         // iPad(尤其横屏)的半档只露三四行:第二目录、汇读、小表一类在 iPad 上一律一打开就给整张;手机照旧按 startDetent
-        _detent = State(initialValue: gua || dissect || UIDevice.current.userInterfaceIdiom == .pad ? .large : startDetent)
+        _detent = State(initialValue: gua || dissect || ziwei || UIDevice.current.userInterfaceIdiom == .pad ? .large : startDetent)
     }
 
     private var study: StudyPack? { StudyStore.pack(book.id) }
@@ -268,6 +270,7 @@ struct StudyBrowser: View {
         if r != top {
             // 从卡进汇读 / 目录:表单拉高,列表要地方
             if top.isCard, !r.isCard { detent = .large }
+            if case .form(let k) = r, k == "ziwei" || k.hasPrefix("ziwei:") { detent = .large }
             stack.append(r)
         }
     }
