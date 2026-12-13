@@ -81,6 +81,15 @@ Codex 替代:概念卡写卡约 13 个 Codex 点(1 点 ≈ 35 万),词表约 1 �
 
 ### 12-13 晚 owner「自己直接做完,上线网站,打 TestFlight」——执行记录
 - [x] 读法包新五本:study-codex H 类加五本 → `study-claude <书> shape prep` → 五个 Opus 代理写 shape → collect → book 步自动落空 → study-apply → 主会话通读转正 `scripts/authored/desk-study/<书>.json`(已提交)
-- [ ] 紫微安星:代理在做「规则表 `src/data/mingli/ziwei-anxing.json` + 引擎 `src/features/shared/ziwei/` + vitest + 夹具 `apps/desk/DeskTests/Fixtures/ziwei-fixtures.json`(脚本 `scripts/desk/study/derive-ziwei-fixtures.mjs`)+ 闸 `scripts/lib/check-ziwei-anxing.mjs` + 网站页 `/mingli/ziwei/anxing`」,本地提交不推;之后另起代理照引擎与夹具写书桌 Swift 版(ZiweiRules + 十二宫盘 + 分步 + DeskTests 对拍 + 模拟器走查,别用 iPad Pro 11)
+- [x] 紫微安星网站版 d38ea931(规则 38 条,通行法 4 条:按局安紫微、天府、火铃顺数、大限起岁;歌诀核对土局「十居辰上」不合;魁钺「丙丁猪狗位」照书排钺在戌,待 owner 定)。原记:代理在做「规则表 `src/data/mingli/ziwei-anxing.json` + 引擎 `src/features/shared/ziwei/` + vitest + 夹具 `apps/desk/DeskTests/Fixtures/ziwei-fixtures.json`(脚本 `scripts/desk/study/derive-ziwei-fixtures.mjs`)+ 闸 `scripts/lib/check-ziwei-anxing.mjs` + 网站页 `/mingli/ziwei/anxing`」,本地提交不推;之后另起代理照引擎与夹具写书桌 Swift 版(ZiweiRules + 十二宫盘 + 分步 + DeskTests 对拍 + 模拟器走查,别用 iPad Pro 11)
 - [ ] 概念卡(12-13 深夜 owner「先停,不起新批」时停在这里):词表已审定合并 → `scripts/.desk-concepts/mingli/table.json` 272 个(原 207 + 增补 65:六爻 28、梅花 6、紫微 28、八字 3;旧表备份 `table.r1.json`;terms 已按 --top 4000 重备)。**下一步**从 `concepts-claude mingli prep` 起。原记:`concepts-prep mingli --top 600` 已重跑(旧 terms / table 备份为 `*.r1.json`);增补词表代理读 `scripts/.desk-concepts/mingli/add/in.json` 写 `add/out.json` → 主会话审 → 与 table.json 合并(existing 在前过 `sanitizeTable`)→ `concepts-claude mingli prep`(只备未核过的新卡)→ Workflow `scripts/desk/concepts-wf.js` → collect → `concepts-apply mingli`
 - [ ] 发版:`ALLOW_BUNDLED_CHANGE=1 scripts/desk/notes-release.sh`(若内置六本包又变)→ `apps/desk/ship.sh` → `./ship-ios.sh`;千里命稿随网站上(build 时 build-private-assets 自动出)
+
+### 12-13 深夜停后的剩余(owner 叫停时列)
+| 项 | 估 token | 周额度点 |
+|---|---|---|
+| 概念卡写卡 65 张(Sonnet 起草 + Opus 核查 → collect → apply) | 290–420 万 | 1–1.5 |
+| 书桌紫微 Swift 版(移植引擎 + 十二宫盘 / 分步 + 606 例对拍 + 挂第 57 章 + 模拟器走查) | 450–750 万 | 1.5–2.5 |
+| 网站紫微页小修(回放中改日子、深色高亮、夹具瘦身、design-v24 补说明) | 60–120 万 | 0.2–0.4 |
+| 发版(网站 + 书桌 + 观象 TestFlight,千里命稿随网站) | — | 0.2–0.3 |
+| 合计 | | 2.9–4.7 |
