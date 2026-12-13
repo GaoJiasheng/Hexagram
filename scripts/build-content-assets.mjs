@@ -303,21 +303,28 @@ function buildDaoduAssets(manifest, records) {
 // 谁接谁 · 在哪一步转了向 · 哪一支断了 · 这几本按什么顺序读。
 function buildSchoolAssets(manifest, records) {
   manifest.school ??= {}
+  // 一组里分出几支、各有来路的(观数:子平之外另有卜筮、紫微两支,2026-12-14),另写 school-<支>.json,
+  // 键「组/支」、页 /<组>/school/<支>;主篇 school.json 不变。
   for (const corpus of fs.readdirSync(SRC_DATA).sort()) {
-    const f = path.join(SRC_DATA, corpus, 'school.json')
-    if (!exists(f)) continue
-    const art = readJson(f)
-    manifest.school[corpus] = {
-      title: art.title || '', subtitle: art.subtitle || '',
-      path: `/content/school/${corpus}.json`,
+    const dir = path.join(SRC_DATA, corpus)
+    if (!fs.statSync(dir).isDirectory()) continue
+    const files = fs.readdirSync(dir).filter((n) => /^school(-[a-z]+)?\.json$/.test(n)).sort()
+    for (const name of files) {
+      const subKey = name.match(/^school-([a-z]+)\.json$/)?.[1] || null
+      const key = subKey ? `${corpus}/${subKey}` : corpus
+      const art = readJson(path.join(dir, name))
+      manifest.school[key] = {
+        title: art.title || '', subtitle: art.subtitle || '',
+        path: `/content/school/${subKey ? `${corpus}-${subKey}` : corpus}.json`,
+      }
+      writeJson(path.join(OUT_SCHOOL, `${subKey ? `${corpus}-${subKey}` : corpus}.json`), art)
+      // 导读页分享出去原本是裸链接 —— 收进 og 索引,爬虫来取时能拿到题与摘要
+      addRecord(records, {
+        id: `school:${key}`, kind: '来路', site: corpus,
+        title: art.title, subtitle: art.subtitle,
+        href: `${homeOf(corpus)}/school${subKey ? `/${subKey}` : ''}`, text: art.centralIdea,
+      })
     }
-    writeJson(path.join(OUT_SCHOOL, `${corpus}.json`), art)
-    // 导读页分享出去原本是裸链接 —— 收进 og 索引,爬虫来取时能拿到题与摘要
-    addRecord(records, {
-      id: `school:${corpus}`, kind: '来路', site: corpus,
-      title: art.title, subtitle: art.subtitle,
-      href: `${homeOf(corpus)}/school`, text: art.centralIdea,
-    })
   }
 }
 

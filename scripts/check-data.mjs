@@ -1014,10 +1014,21 @@ const guideCiteText = (corpus, slug, ch) => {
     guwen: 9000,   // C 类:讲「这本选本是怎么编出来的」(吴氏叔侄、康熙、与《文选》《古文辞类纂》的关系),不是流派史
     // 观数同 C 类:讲「子平这门学问怎么一步步成形、三派怎么分出来」,不是流派颂
     mingli: 9000 }
+  // 一组分几支的另写 school-<支>.json(观数 2026-12-14 起:卜筮、紫微各一篇),同一套规矩,底线按 SUB_FLOOR
+  const SUB_FLOOR = { 'mingli/bushi': 8000, 'mingli/ziwei': 8000 }
+  const schoolFiles = []
+  for (const c of Object.keys(FLOOR)) {
+    const dir = path.join(ROOT, `src/data/${c}`)
+    if (!fs.existsSync(dir)) continue
+    for (const n of fs.readdirSync(dir).filter((x) => /^school(-[a-z]+)?\.json$/.test(x)).sort()) {
+      const sub = n.match(/^school-([a-z]+)\.json$/)?.[1]
+      const label = sub ? `${c}/${sub}` : c
+      if (sub && !SUB_FLOOR[label]) { err(`school ${label}: 新的分支来路须在 SUB_FLOOR 登记字数底线`); continue }
+      schoolFiles.push({ corpus: c, label, f: path.join(dir, n), floor: sub ? SUB_FLOOR[label] : FLOOR[c] })
+    }
+  }
   let nSchool = 0, nBad = 0
-  for (const corpus of Object.keys(FLOOR)) {
-    const f = path.join(ROOT, `src/data/${corpus}/school.json`)
-    if (!fs.existsSync(f)) continue
+  for (const { corpus: base, label: corpus, f, floor } of schoolFiles) {
     nSchool++
     const a = JSON.parse(fs.readFileSync(f, 'utf8'))
     const blocks = Array.isArray(a.blocks) ? a.blocks : []
@@ -1030,20 +1041,20 @@ const guideCiteText = (corpus, slug, ch) => {
       if (n) err(`school ${corpus}: 用了 ${n} 个 ${t} 块 —— 家级导读是散文体,这三种块一律不用`)
     }
     const nChar = (JSON.stringify(blocks).match(/[\u4e00-\u9fff]/g) || []).length
-    if (nChar < FLOOR[corpus]) err(`school ${corpus}: 仅 ${nChar} 字,低于加厚档底线 ${FLOOR[corpus]}`)
+    if (nChar < floor) err(`school ${corpus}: 仅 ${nChar} 字,低于加厚档底线 ${floor}`)
     const vis = blocks.filter((b) => b.type === 'figure' || b.type === 'table').length
     if (vis < 4) err(`school ${corpus}: 图表仅 ${vis},少于 4(谱系图 + 对照表至少各一)`)
     for (const b of blocks) {
       if (b.type !== 'quote' || !b.original) continue
       if (!b.cite) { err(`school ${corpus}: quote 缺 cite(站外材料请在正文转述并标出处)`); nBad++; continue }
-      const chText = guideCiteText(b.cite.corpus || corpus, b.cite.slug, b.cite.ch)
+      const chText = guideCiteText(b.cite.corpus || base, b.cite.slug, b.cite.ch)
       if (chText == null) { err(`school ${corpus}: quote 指向不存在的章 ${b.cite.slug}#${b.cite.ch}`); nBad++; continue }
       if (!chText.includes(b.original)) {
         err(`school ${corpus}: 引文非 ${b.cite.slug}#${b.cite.ch} 原文子串「${b.original.slice(0, 14)}…」`); nBad++
       }
     }
   }
-  if (nSchool) infos.push(`家级导读: ${nSchool}/${Object.keys(FLOOR).length} 篇 · ${nBad} 坏引文`)
+  if (nSchool) infos.push(`家级导读: ${nSchool} 篇(${Object.keys(FLOOR).length} 组 + 分支 ${schoolFiles.filter((x) => x.label.includes('/')).length})· ${nBad} 坏引文`)
 }
 
 // ---------- 7b4. 导读里的「第 N 篇〈名〉」序号自核 ----------

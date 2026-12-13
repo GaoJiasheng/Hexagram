@@ -582,6 +582,7 @@ function AppContent() {
           <Route path="/mingli/learn/:topic" element={<MingliLearnTopicPage />} />
           <Route path="/mingli/:slug" element={<BookPage corpus="mingli" />} />
           <Route path="/mingli/school" element={<SchoolPage corpus="mingli" />} />
+          <Route path="/mingli/school/:sub" element={<SchoolPage corpus="mingli" />} />
           <Route path="/mingli/:slug/daodu" element={<DaoduPage corpus="mingli" />} />
           <Route path="/mingli/:slug/:chapter" element={<CorpusReadPage corpus="mingli" />} />
           {/* 读经站「我的」(Tier 2):续读 + 收藏 + 批注;静态段优先于 /:slug,顺序无关 */}

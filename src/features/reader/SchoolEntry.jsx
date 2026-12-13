@@ -7,7 +7,8 @@ import { SITE_MAP } from '../../sites/registry.js'
 // 家级导读入口(挂组首页书架之上)。点开走与白话/书级导读同款的右侧抽屉,⤢ 再进整页。
 // 位置在书架前:先知道这一架书是怎么来的,再挑一本读。
 // 没写该组导读时返回 null —— 组首页保持原样,不留空壳。
-export default function SchoolEntry({ corpus }) {
+export default function SchoolEntry({ corpus, sub = null, tag = '一家之来路' }) {
+  const key = sub ? `${corpus}/${sub}` : corpus
   const [meta, setMeta] = useState(null)
   const [data, setData] = useState(null)
   const [open, setOpen] = useState(false)
@@ -16,20 +17,20 @@ export default function SchoolEntry({ corpus }) {
   useEffect(() => {
     let alive = true
     setMeta(null); setData(null)
-    getSchoolMeta(corpus).then((m) => { if (alive) setMeta(m) })
+    getSchoolMeta(key).then((m) => { if (alive) setMeta(m) })
     return () => { alive = false }
-  }, [corpus])
+  }, [key])
 
   useEffect(() => {
     if (!open || data) return
     let alive = true
-    loadSchool(corpus).then((a) => { if (alive) setData(a) })
+    loadSchool(key).then((a) => { if (alive) setData(a) })
     return () => { alive = false }
-  }, [open, data, corpus])
+  }, [open, data, key])
 
   if (!meta) return null
 
-  const fullPath = `${SITE_MAP[corpus]?.home || `/${corpus}`}/school`
+  const fullPath = `${SITE_MAP[corpus]?.home || `/${corpus}`}/school${sub ? `/${sub}` : ''}`
   return (
     <>
       <a
@@ -41,7 +42,7 @@ export default function SchoolEntry({ corpus }) {
           e.preventDefault(); setOpen(true)
         }}
       >
-        <span className="daodu-entry__tag">一家之来路</span>
+        <span className="daodu-entry__tag">{tag}</span>
         <span className="daodu-entry__text">
           <span className="daodu-entry__title">{meta.title}</span>
           <span className="daodu-entry__sub">{meta.subtitle}</span>
@@ -53,7 +54,7 @@ export default function SchoolEntry({ corpus }) {
         seal="源"
         site={corpus}
         brand={meta.title}
-        chap="家级导读 · 一家之来路"
+        chap={`家级导读 · ${tag}`}
         data={data}
         empty="这一篇导读暂时无法载入。"
         onFull={() => { setOpen(false); navigate(fullPath) }}

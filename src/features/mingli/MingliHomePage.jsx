@@ -217,6 +217,7 @@ export default function MingliHomePage() {
             同属术数，但不看生辰，看起出来的卦：《增删卜易》讲六爻纳甲，《梅花易数》讲以数起卦、体用生克。
             书中卦例与断语照录照译，本站不替人起卦断事。
           </p>
+          <SchoolEntry corpus="mingli" sub="bushi" tag="这一支的来路" />
           <div className="mingli-path__row mingli-path__row--quad">
             {bushi.map((t) => <BookCard key={t.slug} t={t} />)}
           </div>
@@ -229,6 +230,7 @@ export default function MingliHomePage() {
           <p className="mingli-path__note">
             另一套体系：不用四柱干支论生克，而把诸星排进十二宫看。书中断语照录照译，不为之背书。
           </p>
+          <SchoolEntry corpus="mingli" sub="ziwei" tag="这一支的来路" />
           <div className="mingli-path__row mingli-path__row--quad">
             {ziwei.map((t) => <BookCard key={t.slug} t={t} />)}
           </div>

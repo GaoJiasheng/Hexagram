@@ -339,6 +339,7 @@ export function makeEntityChecker(ctx) {
     const book = p.slug !== undefined ? bookOf(c, p.slug) : null
     switch ('/' + rest.join('/')) {
       case '/school': return manifest.school?.[c] ? null : `${c} 组无家级导读`
+      case '/school/:sub': return manifest.school?.[`${c}/${p.sub}`] ? null : `${c} 组无「${p.sub}」一支的来路`
       case '/:slug': return book ? null : `${c} 组书目无「${p.slug}」(或尚 pending)`
       case '/:slug/daodu': return manifest.daodu?.[c]?.[p.slug] ? null : `${c}/${p.slug} 无书级导读`
       case '/:slug/:chapter':
@@ -543,6 +544,8 @@ async function main() {
     const DAODU_ALT = `${CORPUS_ALT}|yijing`
     m = href.match(new RegExp(`^/(${DAODU_ALT})/school$`))
     if (m) return !!manifest.school?.[m[1]]
+    m = href.match(new RegExp(`^/(${DAODU_ALT})/school/([a-z]+)$`))
+    if (m) return !!manifest.school?.[`${m[1]}/${m[2]}`]
 
     m = href.match(new RegExp(`^/(${DAODU_ALT})/([^/]+)/daodu$`))
     if (m) return !!manifest.daodu?.[m[1]]?.[m[2]]
