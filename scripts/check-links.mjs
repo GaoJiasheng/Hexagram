@@ -449,6 +449,8 @@ async function main() {
     '/xin/chuanxilu/renwu',
     '/fo/lineage',
     '/tangshi/tangshi300/matrix',
+    // 观数 · 紫微斗数十二宫安星
+    '/mingli/ziwei/anxing',
   '/rhyme',
   ])
   // 组包回流(docs/desk-reading-spec.md §7):概念卡页 / 带读 / 一站几组的汇总页是静态路由;典故页 /<组>/<书>/diangu 按 base/index.json 核书有没有典故表。

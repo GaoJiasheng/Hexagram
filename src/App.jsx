@@ -92,6 +92,7 @@ const DitiansuiCasesPage = lazy(() => import('./features/mingli/DitiansuiCasesPa
 const MingliConceptsPage = lazy(() => import('./features/mingli/MingliConceptsPage.jsx'))
 const YuanhaiGejuePage = lazy(() => import('./features/mingli/YuanhaiGejuePage.jsx'))
 const SanmingRishiPage = lazy(() => import('./features/mingli/SanmingRishiPage.jsx'))
+const ZiweiAnxingPage = lazy(() => import('./features/mingli/ZiweiAnxingPage.jsx'))
 const CorpusReadPage = lazy(() => import('./features/reader/CorpusReadPage.jsx'))
 const BaihuaPage = lazy(() => import('./features/reader/BaihuaPage.jsx'))
 const CorpusMePage = lazy(() => import('./features/reader/CorpusMePage.jsx'))
@@ -570,6 +571,7 @@ function AppContent() {
           <Route path="/mingli/concepts" element={<MingliConceptsPage />} />
           <Route path="/mingli/yuanhai/gejue" element={<YuanhaiGejuePage />} />
           <Route path="/mingli/sanming/rishi" element={<SanmingRishiPage />} />
+          <Route path="/mingli/ziwei/anxing" element={<ZiweiAnxingPage />} />
           <Route path="/mingli/ditiansui/cases" element={<DitiansuiCasesPage />} />
           <Route path="/mingli/ditiansui/cases/:id" element={<DitiansuiCasesPage />} />
           <Route path="/mingli/paipan" element={<PaipanPage />} />

@@ -454,6 +454,11 @@ function indexPages(records) {
     title: '体裁 × 诗人矩阵', subtitle: '唐诗三百首七十七家', href: '/tangshi/tangshi300/matrix',
     text: '唐诗三百首 诗人 体裁 矩阵 杜甫 李白 王维 李商隐 孟浩然 五古 七古 乐府 五律 七律 五绝 七绝',
   })
+  addRecord(records, {
+    id: 'page:ziwei-anxing', kind: '专题', site: 'mingli', siteTitle: '观数',
+    title: '十二宫安星', subtitle: '紫微斗数全书 · 安身命例', href: '/mingli/ziwei/anxing',
+    text: '紫微斗数 安星 十二宫 命宫 身宫 五行局 紫微 天府 十四主星 四化 长生 博士 大限 小限 命主 身主 安身命例',
+  })
   // 中医三件(design-v24 §13)
   addRecord(records, {
     id: 'page:bencao-matrix',
