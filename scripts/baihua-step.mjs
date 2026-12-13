@@ -10,7 +10,7 @@ import { execSync } from 'node:child_process'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const sh = (cmd) => execSync(cmd, { cwd: ROOT, encoding: 'utf8' })
 
-const CORPORA = ['guwen']   // 2026-10-01 owner:古文组(古文观止 222 + 课本古文补编 23)白话全铺,普通档;先前 mingli 已成
+const CORPORA = process.env.BAIHUA_CORPORA ? process.env.BAIHUA_CORPORA.split(',') : ['guwen']   // 2026-10-01 owner:古文组(古文观止 222 + 课本古文补编 23)白话全铺,普通档;先前 mingli 已成
 const CAP = 24                                 // 每批最多章数→单 workflow 并发(实际同时跑数由 runtime 封顶 min(16,核数-2))。owner 2026-06-23:服务端限流,降并发到 6 缓解(批次更多但更稳);限流过去可再调回 14
 const MAXATT = 3                              // 单章最多重试次数(防顽固章死循环)
 const ATT_FILE = path.join(ROOT, 'scripts/.baihua-attempts.json')
@@ -47,9 +47,9 @@ if (resultPath && fs.existsSync(resultPath)) {
     const nos = units.map((u) => u.no)
     const books = [...new Set(units.map((u) => `${u.corpus}/${u.book}`))].join(',')
     const subject = `feat(baihua): ${books} 白话 ${Math.min(...nos)}–${Math.max(...nos)}(产出 ${units.length} 章,落盘以 check-data 为准)`
-    sh('git add -A')
+    sh('git add src/data')   // 只收数据,不扫进未跟踪的 docs/review 等
     try {
-      sh(`git commit -q -m ${JSON.stringify(subject)} -m ${JSON.stringify('Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>')}`)
+      sh(`git commit -q -m ${JSON.stringify(subject)} -m ${JSON.stringify('Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>')}`)
       console.error('已提交:', subject)
     } catch { console.error('提交跳过(无变更)') }
   } catch (e) { console.error('提交步骤出错:', e.message) }
@@ -72,7 +72,8 @@ for (const corpus of CORPORA) {
     }
   } else {
     const texts = JSON.parse(fs.readFileSync(path.join(ROOT, `src/data/${corpus}/texts.json`), 'utf8')).filter((t) => t.status === 'done')
-    books = texts.map((t) => ({ slug: t.slug, nos: JSON.parse(fs.readFileSync(path.join(ROOT, `src/data/${corpus}/classics/${t.slug}.json`), 'utf8')).chapters.map((c) => c.no) }))
+    const only = process.env.BAIHUA_BOOKS ? process.env.BAIHUA_BOOKS.split(',') : null   // 2026-12-14:观数新四本按书名单铺(次序即名单次序)
+    books = (only ? only.map((s) => texts.find((t) => t.slug === s)).filter(Boolean) : texts).map((t) => ({ slug: t.slug, nos: JSON.parse(fs.readFileSync(path.join(ROOT, `src/data/${corpus}/classics/${t.slug}.json`), 'utf8')).chapters.map((c) => c.no) }))
   }
   for (const b of books) {
     const bp = path.join(ROOT, `src/data/${corpus}/baihua/${b.slug}.json`)
