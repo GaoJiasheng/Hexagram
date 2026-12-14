@@ -57,19 +57,18 @@ describe('命理探原 · 起例规则', () => {
     const a = clone(q); a.demos[4].exs[0].in.shi = -2
     expect(Q.checkQili(a, ty).join()).toMatch(/照规则算得/)
     const b = clone(q); b.demos[0].rules[0].k = '以雨水节为纲'
-    expect(Q.checkQili(b, ty).join()).toMatch(/不是第 14 章第 0 段原文的子串/)
+    expect(Q.checkQili(b, ty).join()).toMatch(/不是第 22 章第 0 段原文的子串/)
     const c = clone(q); c.demos[7].exs[0].out = '辛酉'
     expect(Q.checkQili(c, ty).join()).toMatch(/照规则算得/)
-    const d = clone(q); d.demos[4].exs[0].note = undefined
+    const d = clone(q); d.demos[4].exs[0].dk = '实历有十天欠三时'
     expect(Q.checkQili(d, ty).join()).toMatch(/须写 note/)
   })
-  it('八卷存缺:卷一到卷五、卷七卷八有章,卷六整卷无;缺篇照 SOURCES.md', () => {
+  it('全书门目:卷上五门、卷下九门,章段连续,订正本无缺篇', () => {
     const v = Q.deriveVols(ty)
-    expect(v.map((x) => x.name)).toEqual(['本原', '起例', '强弱', '宜忌', '化合刑冲', '先贤名论', '润德堂藏稿', '星家十要'])
-    expect(v[1]).toMatchObject({ from: 14, to: 30 })
-    expect(v[5].from).toBeUndefined()
-    expect(v[5].miss).toHaveLength(22)
-    expect(v[4].miss).toHaveLength(13)
+    expect(v.map((x) => x.name)).toEqual(['本原', '起例', '强弱', '宜忌', '用神', '化合冲刑', '评断', '六亲', '妇幼', '杂说', '先贤名论', '润德堂存稿', '星家十要', '星命丛谭'])
+    expect(v[1]).toMatchObject({ juan: '卷上', from: 22, to: 38 })
+    for (let i = 1; i < v.length; i++) expect(v[i].from).toBe(v[i - 1].to + 1)
+    expect(v.every((x) => x.miss.length === 0)).toBe(true)
   })
 })
 
@@ -108,13 +107,13 @@ describe('神峰通考 · 三种声音', () => {
     const z = clone(b); z.bingyao.pairs[0].yao = '金'
     expect(checkBolun(z, sf).join()).toMatch(/须都在原文/)
   })
-  it('本章图:神峰第 9–11 篇挂病药,探原卷二各篇挂各自的起例', () => {
+  it('本章图:神峰第 9–11 篇挂病药,探原起例门各篇挂各自的起例', () => {
     const extra = { bolun: deriveBolun(), qili: Q.deriveQili(ty) }
     const fs1 = deriveFigs(sf, extra).filter((f) => f.kit === 'bingyao')
     expect(fs1.map((f) => f.ch)).toEqual([9, 10, 11])
     expect(checkFigs(deriveFigs(sf, extra), sf, extra)).toEqual([])
     const fs2 = deriveFigs(ty, extra)
-    expect(fs2.filter((f) => f.kit === 'qili').map((f) => f.ch)).toEqual([14, 15, 16, 17, 18, 23, 24, 26, 27, 28, 30, 82])
+    expect(fs2.filter((f) => f.kit === 'qili').map((f) => f.ch)).toEqual([22, 23, 24, 25, 26, 31, 32, 34, 35, 36, 38])
     expect(checkFigs(fs2, ty, extra)).toEqual([])
     expect(checkFigs(fs2, ty, {}).join()).toMatch(/不在读法包 qili 里/)
   })

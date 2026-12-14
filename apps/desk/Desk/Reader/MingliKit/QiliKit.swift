@@ -2,10 +2,10 @@ import SwiftUI
 import UIKit
 
 // 观数组第 5 批后半:《命理探原》起例演示(规格 docs/desk-mingli-interactive-design.md §5 探原一行;数据 docs/desk-reading-spec.md §6.13 读法包 qili)。
-// 卷二「怎么起」的十一种(推年、推月、推日、推时、大运、命宫、小限、胎元、息、变、小运),按书里的话一步一步走:
+// 卷上起例门「怎么起」的十一种(推年、推月、推日、推时、大运、命宫、小限、胎元、息、变、小运),按书里的话一步一步走:
 // 每一步一句人话 + 一句原文(摘句加重)+ 一个图(干支一格一格数过去、手掌十二位上逆数顺数);最后一步对照「书里写的」。
 // 只用书中自己举的例(书里给的年、月、日、时与几天几时),不接读者生辰、不做输入器(书桌没有历法层);只排怎么起,不出判断。
-// 书首页的形:全书八卷存缺图(节本缺篇照 SOURCES.md)+ 起例入口,点一种在下面展开演示。
+// 书首页的形:全书门目图(1937 订正本卷上 / 卷下十四门,一格一篇)+ 起例入口,点一种在下面展开演示。
 
 enum QiliText {
     static let foot = "只演书里举的例\u{FF0C}不接生辰、不做输入。"
@@ -123,7 +123,7 @@ enum QiliSteps {
                 [rule(2), L(e.seg, e.qk)], .chips([.init(top: "起运", text: q.text, hi: true)]))
             let yun = QiliRules.dayunList(month: mo, forward: fw)
             let ages = QiliRules.dayunAges(start: q.years)
-            add("排大运", "从月柱**\(mo)**" + (fw ? "顺" : "逆") + "排，一步一柱、十年一易。", [rule(3), L(e.seg, e.yk)],
+            add("排大运", "从月柱**\(mo)**" + (fw ? "顺" : "逆") + "排，一步一柱、十年一易。", [rule(3), L(e.yseg ?? e.seg, e.yk)],
                 .chips([.init(top: "月柱", text: mo)] + yun.enumerated().map { i, g in .init(top: ages[i], text: g, hi: false) }))
         case "minggong":
             guard let yg = x.yearGan, let m = x.m, let h = x.h else { break }
@@ -501,7 +501,7 @@ struct PalmGrid: View {
     }
 }
 
-// MARK: 书首页的形:全书八卷存缺 + 起例入口
+// MARK: 书首页的形:全书门目 + 起例入口
 
 struct QiliForm: View {
     let q: StudyPack.Qili
@@ -510,21 +510,21 @@ struct QiliForm: View {
     var focus: String? = nil
     var open: (StudyPack.Loc) -> Void
     @State private var sel: String?
-    @State private var pick: String?      // 存缺图上点的那一格:「c<章>」或「m<卷>:<序>」
+    @State private var pick: String?      // 门目图上点的那一格:「c<章>」或「m<门>:<序>」
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 10) {
-                    legend(filled: true, "节本现存")
-                    legend(filled: false, "节本缺（只留篇名或整卷删去）")
+                    legend(filled: true, "一格一篇")
+                    if q.vols.contains(where: { !$0.miss.isEmpty }) { legend(filled: false, "缺篇") }
                 }
-                ForEach(q.vols, id: \.juan) { v in volRow(v) }
+                ForEach(q.vols, id: \.self) { v in volRow(v) }
                 appendixRow
                 if let pick { pickDetail(pick) }
             }
             VStack(alignment: .leading, spacing: 8) {
-                Text("卷二 · 起例").font(Fonts.sys(12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent).accessibilityAddTraits(.isHeader)
+                Text("卷上 · 起例门").font(Fonts.sys(12.5, weight: .semibold)).kerning(1.5).foregroundStyle(accent).accessibilityAddTraits(.isHeader)
                 Text("书里讲「怎么起」的十一种，点一种按书里的例一步一步走：").font(Fonts.sys(13)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                 ChipFlow(spacing: 8) {
                     ForEach(q.demos, id: \.key) { d in
@@ -578,7 +578,7 @@ struct QiliForm: View {
 
     private func volRow(_ v: StudyPack.Qili.Vol) -> some View {
         let chs = v.from.map { f in Array(f...(v.to ?? f)) } ?? []
-        let isQili = v.juan == "卷二"
+        let isQili = v.name == "起例"
         return HStack(alignment: .top, spacing: 8) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(v.juan).font(Fonts.sys(11.5, weight: .semibold)).foregroundStyle(isQili ? accent : Ink.soft)
@@ -591,7 +591,7 @@ struct QiliForm: View {
                 ForEach(chs, id: \.self) { c in square(filled: true, on: pick == "c\(c)", strong: isQili) { pick = pick == "c\(c)" ? nil : "c\(c)" }
                         .accessibilityLabel(pack.chapter(c)?.title ?? "第 \(c) 篇") }
                 ForEach(Array(v.miss.enumerated()), id: \.offset) { i, m in
-                    let key = "m\(v.juan):\(i)"
+                    let key = "m\(v.name):\(i)"
                     square(filled: false, on: pick == key, strong: false) { pick = pick == key ? nil : key }.accessibilityLabel("缺" + FW.comma + m.title)
                 }
             }
@@ -603,12 +603,12 @@ struct QiliForm: View {
     }
 
     private func volSpoken(_ v: StudyPack.Qili.Vol, _ n: Int) -> String {
-        var t: String = v.juan + v.name + FW.comma + "现存 \(n) 篇"
+        var t: String = v.juan + v.name + "门" + FW.comma + "\(n) 篇"
         if !v.miss.isEmpty { t += FW.comma + "缺 \(v.miss.count) 篇" }
         return t
     }
 
-    /// 卷外的:星命事实丛谈、补遗诸篇、跋。
+    /// 门外的:卷首诸序、题辞、凡例与书末两跋。
     @ViewBuilder private var appendixRow: some View {
         let inVol = Set(q.vols.flatMap { v in v.from.map { Array($0...(v.to ?? $0)) } ?? [] })
         let rest = pack.chapters.map(\.no).filter { !inVol.contains($0) && $0 > 0 }
@@ -616,7 +616,7 @@ struct QiliForm: View {
             HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("附").font(Fonts.sys(11.5, weight: .semibold)).foregroundStyle(Ink.soft)
-                    Text("丛谈 · 补遗 · 跋").font(Fonts.song(12.5, bold: true)).foregroundStyle(Ink.text).lineLimit(1).minimumScaleFactor(0.7)
+                    Text("序 · 跋").font(Fonts.song(12.5, bold: true)).foregroundStyle(Ink.text).lineLimit(1).minimumScaleFactor(0.7)
                 }
                 .frame(width: 70, alignment: .leading)
                 ChipFlow(spacing: 3) {
@@ -657,10 +657,10 @@ struct QiliForm: View {
             .padding(.horizontal, 10).background(accent.opacity(0.06), in: RoundedRectangle(cornerRadius: 9))
         } else if p.hasPrefix("m") {
             let parts = p.dropFirst().split(separator: ":")
-            if parts.count == 2, let v = q.vols.first(where: { $0.juan == String(parts[0]) }), let i = Int(parts[1]), let m = v.miss[safe: i] {
+            if parts.count == 2, let v = q.vols.first(where: { $0.name == String(parts[0]) }), let i = Int(parts[1]), let m = v.miss[safe: i] {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(v.juan + " · " + m.title).font(Fonts.song(15, bold: true)).foregroundStyle(Ink.text)
-                    Text(m.why + "\u{FF1B}本站所据为今人节本\u{FF0C}缺篇照底本调研所记\u{3002}").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                    Text(v.name + " · " + m.title).font(Fonts.song(15, bold: true)).foregroundStyle(Ink.text)
+                    Text(m.why + "\u{3002}").font(Fonts.sys(12.5)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(10).frame(maxWidth: .infinity, alignment: .leading)
                 .background(Ink.paper.opacity(0.8), in: RoundedRectangle(cornerRadius: 9))

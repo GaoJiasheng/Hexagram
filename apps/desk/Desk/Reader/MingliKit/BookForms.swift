@@ -12,7 +12,7 @@ enum MingliForm: String, CaseIterable {
     case geju, tiaohou, rishi, peishu, jiazi, gejue
     /// 第 5 批:增删卜易的八宫六十四卦盘、梅花易数的先天数环与起卦三步。
     case guagong, qigua
-    /// 第 5 批后半:神峰通考的辟谬 → 立说对照、命理探原的八卷存缺与起例入口。
+    /// 第 5 批后半:神峰通考的辟谬 → 立说对照、命理探原的全书门目与起例入口。
     case bolun, qili
     /// 第 5 批收尾:紫微斗数全书的十二宫安星(ZiweiKit.swift;规则表随 App 带)。
     case ziwei
@@ -46,7 +46,7 @@ enum MingliForm: String, CaseIterable {
         case .guagong: return "八宫六十四卦"
         case .qigua: return "先天数 · 起卦三步"
         case .bolun: return "辟谬 → 立说"
-        case .qili: return "全书八卷存缺 · 起例"
+        case .qili: return "全书门目 · 起例"
         case .ziwei: return "十二宫安星"
         }
     }
@@ -61,7 +61,7 @@ enum MingliForm: String, CaseIterable {
         case .guagong: return "装卦先认宫：八宫各八卦，本宫起、一世到五世、游魂、归魂。点一卦看它的宫与世应、六爻怎么装，与书里以它为本卦的卦例。只摆卦，不断卦。"
         case .qigua: return "书中占例给的数：先除八得上卦，加时再除八得下卦，总数除六得动爻。点一例看数落到环上哪一卦；段里的「演算」走完全程。只演算，不断卦。"
         case .bolun: return "这部书以辟谬立身：前十一篇先驳五星、合婚、子平旧格，再立动静、盖头、六亲、病药诸说。左列他驳的，右列他立的，点一条看原文。"
-        case .qili: return "今人节本：卷一至卷四基本完整，卷五以下多有删节，卷六整卷不存。卷二讲年月日时、大运、命宫小限诸般怎么起，点一种照书中的例走一遍。"
+        case .qili: return "1937 年订正本：分卷上、卷下，以门统篇，卷首诸序与书末两跋另列。起例门讲年月日时、大运、命宫小限诸般怎么起，点一种照书中的例走一遍。"
         case .ziwei: return ZiweiText.note
         }
     }

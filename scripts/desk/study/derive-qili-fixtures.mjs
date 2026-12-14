@@ -1,7 +1,7 @@
 // 观象 · 书桌:观数组第 5 批后半(命理探原起例演示、神峰通考驳论对照)的对拍夹具。
 //   node scripts/desk/study/derive-qili-fixtures.mjs
 // 写 apps/desk/DeskTests/Fixtures/qili-fixtures.json(幂等),Swift(DeskTests/QiliRulesTests)逐项比对 QiliRules:
-//   · demos   《命理探原》卷二起例:书中每一例给的数与书里写出的结果(scripts/desk/mingli-qili.mjs 的 DEMOS,闸已照书重算过);
+//   · demos   《命理探原》起例门:书中每一例给的数与书里写出的结果(scripts/desk/mingli-qili.mjs 的 DEMOS,闸已照书重算过);
 //   · texts   这些例与规则所在段的原文(Swift 回查 k);
 //   · site    站内 src/features/shared/ganzhi/ 同名规则:monthGan(五虎遁)、hourGan(五鼠遁)十干 × 十二支全表;
 //   · lunar   站内依赖 lunar-javascript 的八字(2020–2022 年逐 37 小时取样):胎元、胎息(= 推息)、命宫,
@@ -27,7 +27,7 @@ const texts = {}
 const put = (ch, seg) => { texts[`${ch}:${seg}`] = ty.chapters[ch - 1].segs[seg].o }
 for (const d of DEMOS) {
   for (const r of d.rules) put(d.ch, r.seg)
-  for (const e of d.exs) put(d.ch, e.seg)
+  for (const e of d.exs) { put(d.ch, e.seg); if (e.yseg != null) put(d.ch, e.yseg) }
   if (d.xin) put(d.xin.ch, d.xin.seg)
 }
 

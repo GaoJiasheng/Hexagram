@@ -1,6 +1,6 @@
 import Foundation
 
-/// 《命理探原》卷二起例的规则(观数第 5 批后半;规格 docs/desk-mingli-interactive-design.md §5 探原一行、docs/desk-reading-spec.md §6.13)。
+/// 《命理探原》起例门(卷上)的规则(观数第 5 批后半;规格 docs/desk-mingli-interactive-design.md §5 探原一行、docs/desk-reading-spec.md §6.13)。
 /// 纯函数,照书里的话:推年(立春为界、掌上捷法)· 推月(五虎遁)· 推日(历书顺数)· 推时(五鼠遁)· 推大运(顺逆、三日一岁)·
 /// 推命宫(手掌法、心算法)· 推小限(手掌法、心算法)· 推胎元(俞曲园、三命两说)· 推息 · 推变 · 推小运。
 /// 只用书里给的数(书桌没有历法层,不接生辰);与 scripts/desk/mingli-qili.mjs 同一口径,DeskTests/QiliRulesTests 拿书中 31 例、

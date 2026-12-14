@@ -642,7 +642,7 @@ struct StudyPack: Decodable {
             struct Pair: Decodable, Hashable { var bing: String; var yao: String; var at: Loc }
         }
     }
-    /// 命理探原卷二起例演示与全书八卷存缺(机算 + 策展,观数第 5 批后半;规格 §6.13)。演示的数一律是书里给的,规则由 QiliRules 现算。
+    /// 命理探原起例门演示与全书门目(字段名沿用节本时代的「八卷存缺」)(机算 + 策展,观数第 5 批后半;规格 §6.13)。演示的数一律是书里给的,规则由 QiliRules 现算。
     var qili: Qili?
     struct Qili: Decodable, Hashable {
         var demos: [Demo]
@@ -662,9 +662,11 @@ struct StudyPack: Decodable {
             var rule: Int?
             var note: String?
             var dk: String?; var qk: String?; var yk: String?; var mk: String?
+            /// 大运八步另起一段时(订正本列式在下一段)所在的段;nil 即同 seg
+            var yseg: Int?
             var input: In
             var out: Out
-            private enum CodingKeys: String, CodingKey { case seg, k, title, rule, note, dk, qk, yk, mk, input = "in", out }
+            private enum CodingKeys: String, CodingKey { case seg, k, title, rule, note, dk, qk, yk, mk, yseg, input = "in", out }
         }
         struct Moment: Decodable, Hashable { var m: Int; var d: Int; var h: String }
         struct In: Decodable, Hashable {

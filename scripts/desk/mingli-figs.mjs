@@ -98,7 +98,7 @@ const BOOK_TITLE_RULES = {
     { re: /^(为人占|物卦起例（端法后天起卦）)$/, kit: 'qigua', ex: 'laoren', why: '起卦演算 · 老人' },
     { re: /^占动物$/, kit: 'qigua', ex: 'niu', why: '起卦演算 · 牛鸣' },
   ],
-  // 第 5 批后半:神峰第 9–11 篇(病药说、四病、四药)挂病药结构;探原卷二起例各篇挂各自的演示(k 取章题里的字)
+  // 第 5 批后半:神峰第 9–11 篇(病药说、四病、四药)挂病药结构;探原起例门各篇挂各自的演示(k 取章题里的字)
   shenfeng: [
     { re: /^病药说类$/, kit: 'bingyao', why: '病药 · 四病四药', k: '病药' },
     { re: /^雕枯旺弱四病说类$/, kit: 'bingyao', s: { part: 'bing' }, why: '病药 · 四病', k: '四病' },
@@ -109,12 +109,11 @@ const BOOK_TITLE_RULES = {
     { re: /^推时法$/, kit: 'qili', li: 'shi' }, { re: /^推大运法$/, kit: 'qili', li: 'dayun' }, { re: /^推命宫法$/, kit: 'qili', li: 'minggong' },
     { re: /^推小限法$/, kit: 'qili', li: 'xiaoxian' }, { re: /^推胎元法$/, kit: 'qili', li: 'taiyuan' }, { re: /^推息法$/, kit: 'qili', li: 'xi' },
     { re: /^推变法$/, kit: 'qili', li: 'bian' }, { re: /^推小运法$/, kit: 'qili', li: 'xiaoyun' },
-    { re: /^补遗 · 心算命宫法$/, kit: 'qili', li: 'minggong', k: '心算命宫法' },
   ],
 }
 
-/** 章题去掉卷次与序号。 */
-export const bareTitle = (t) => String(t || '').replace(/^卷[一二三四五六七八九十]+\s*·\s*/, '').replace(/^[一二三四五六七八九十]+、/, '')
+/** 章题去掉卷次(卷一…、卷上 / 卷下)与序号。 */
+export const bareTitle = (t) => String(t || '').replace(/^卷[一二三四五六七八九十上下]+\s*·\s*/, '').replace(/^[一二三四五六七八九十]+、/, '')
   .replace(/^第[一二三四五六七八九十]+(?:者)?(?=论|释|辨|明|起)/, '').replace(/^[一二三四五六七八九十]+者/, '').trim()
 
 // ───────────────────────── 段尾规则:这一段本身是一张表 / 一首口诀 ─────────────────────────
