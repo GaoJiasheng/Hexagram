@@ -35930,6 +35930,865 @@
       }
     ]
   },
+  "117": {
+    "title": "白话梅花易数 · 卷三 · 观物趣时诀",
+    "subtitle": "同一个震卦，春天是花、夏天是响声——一条四十来字的「取象换义」规则",
+    "centralIdea": "卦象是一本一字多义的词典，季节是那句上下文：书中主张推算物类时先看时令，再从卦的众多象里挑出合时的那一个。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "卦起出来了，然后呢？一个震卦，在《说卦传》里能是雷、是龙、是长子、是大路、是青竹、是会叫的马……要猜一样看不见的东西，到底挑哪一个？《梅花易数》卷三这条只有四十来字的「观物趣时诀」，给出的答案是：先看现在是什么季节。"
+      },
+      {
+        "type": "p",
+        "text": "先说个谁都遇到过的场面。同样一个「冰」字，三伏天朋友在群里喊「来点冰」，你知道他要冷饮；腊月里家人发一句「路上有冰」，你知道是提醒你别摔跤。字没变，变的是季节，你脑子里自动换了义项。这条诀讲的就是这个动作——只不过古人换义项的对象，是八卦。"
+      },
+      {
+        "type": "h2",
+        "text": "先立骨架：这条诀在哪、说什么"
+      },
+      {
+        "type": "p",
+        "text": "出处是《梅花易数》卷三。全书旧题北宋邵雍（字尧夫，谥康节）所作，但今天通行的本子实出明人编集，书里不少篇目、口诀是后人陆续汇进去的，「邵子」只是挂名。这一条讲的是「算物」——也就是推算一件东西是什么，古人叫射覆、占物。全文只有一段，站内列作第 1 段。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "一处交代",
+        "items": [
+          "本站读《梅花易数》是文献研读：书里怎么起卦、怎么取象、怎么断，照录照讲；书中占验一律视为「书中所载」，不替它背书灵验，也不教人拿去起卦断事。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "标题里两个词值得先认一认。「趣时」的「趣」读 qū，通「趋」，趣时就是趋时、随时。这个词有来头，《系辞下》说「变通者，趣时者也」——变通，就是跟着时势走。「察理」是体察事理。连起来，就是一句方法论：推算物类，要跟着时令去想。"
+      },
+      {
+        "type": "h2",
+        "text": "补一课：数怎样变成卦"
+      },
+      {
+        "type": "p",
+        "text": "这条诀管的是起卦之后的一步。为了看清它在流程里的位置，先把梅花易数「以数起卦」的主干捋一遍——这是全书通用的算法，本章原文没有举数，这里只讲规则，不另编例子。"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "定先天八卦数",
+            "text": "乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。这是梅花易数换算的码表。",
+            "state": "done"
+          },
+          {
+            "title": "除八取卦",
+            "text": "取得两组数（书中多用年月日时，或字数、物数），各自除以八，余几就是几号卦，整除余零作坤八。一组作上卦、一组作下卦。",
+            "state": "done"
+          },
+          {
+            "title": "除六取动爻",
+            "text": "两数相加（或再加时数），除以六，余几就是第几爻动，余零作六爻。",
+            "state": "done"
+          },
+          {
+            "title": "本卦、互卦、变卦",
+            "text": "上下两卦合成本卦；取二三四爻、三四五爻成互卦；动爻阴阳翻转成变卦。",
+            "state": "done"
+          },
+          {
+            "title": "分体用、看生克，再取象",
+            "text": "不动的那一卦为体、动爻所在为用，书中看五行生克定吉凶；若是算物，还要从卦象里挑出这件东西是什么——观物趣时诀就落在这一步。",
+            "state": "now",
+            "badge": "本章"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "顺带一提，同属卜筮的《增删卜易》走的是另一条路：六爻纳甲，给每一爻配干支、配六亲，再看月建日辰定旺衰。时令在那里也要紧，但用来衡量爻的强弱；梅花易数这条诀则拿时令来挑「象」，思路明显更偏向直观的类比。"
+      },
+      {
+        "type": "h2",
+        "text": "逐句走读"
+      },
+      {
+        "type": "quote",
+        "original": "凡算物，趣时察理，无有不验。",
+        "translation": "凡推算物，依时令考察事理，没有不应验的。"
+      },
+      {
+        "type": "p",
+        "text": "开头一句就是总纲。脑回路是这样的：卦象是个「多义词」，单看卦，候选太多；季节是「上下文」，一加上去，就能把候选砍到一两个。所以要先「趣时」，再「察理」。"
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "label": "容易读岔",
+        "items": [
+          "「无有不验」是书中自许的口气，是这类口诀常见的体例话，不是验证结论。本站照录照译，不评灵否；读它的正确姿势是「书里这样主张」，而不是「这样就能猜中」。"
+        ]
+      },
+      {
+        "type": "quote",
+        "original": "以春得震、离为花",
+        "translation": "在春季得震、离为花"
+      },
+      {
+        "type": "p",
+        "text": "春天草木发芽。震在五行属木，《说卦传》讲震「其于稼也为反生」「为蕃鲜」，正是萌发、鲜亮的样子；离属火，为明、为文采，花开得光鲜灿烂，正合离象。一个管「长出来」，一个管「亮起来」，春天碰上这两个卦，书里就取「花」。"
+      },
+      {
+        "type": "quote",
+        "original": "夏得震为有声之物",
+        "translation": "夏季得震为有声之物"
+      },
+      {
+        "type": "p",
+        "text": "有意思的是同一个震卦，到了夏天就不再是花了。震的本象是雷，夏天正是打雷的季节，于是取它会响的一面——「有声之物」。这里最能看出「趣时」二字的分量：卦没换，季节一换，取的义项就跟着换。"
+      },
+      {
+        "type": "quote",
+        "original": "秋得兑为毁折成器之物",
+        "translation": "秋季得兑为毁折的成器之物"
+      },
+      {
+        "type": "p",
+        "text": "兑属金，《说卦传》明说兑「为毁折」。秋天是金气当令、收割肃杀的季节：庄稼被割断，金属被打造成器。所以秋天得兑，书里取「毁折成器之物」——既有「被折过、被加工过」的意思，又有「成了器具」的意思。站内译文作「毁折的成器之物」，两层意思都留着。"
+      },
+      {
+        "type": "quote",
+        "original": "冬得坤为无用土物也。",
+        "translation": "冬季得坤为无用的土物。"
+      },
+      {
+        "type": "p",
+        "text": "坤为地、属土。冬天土地封冻，种不了东西，于是取「无用土物」——土块、瓦砾一类派不上用场的东西。春天的土能长庄稼，冬天的土只剩一坨冻土，同一个坤，季节决定它「有没有用」。"
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox=\"0 0 640 280\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:18px\">观物趣时诀 · 四时取象</text><g><rect x=\"20\" y=\"50\" width=\"140\" height=\"210\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"90\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:22px\">春</text><text x=\"90\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:18px\">震 · 离</text><line x1=\"50\" y1=\"150\" x2=\"130\" y2=\"150\" style=\"stroke:var(--line)\"/><text x=\"90\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:20px\">花</text><text x=\"90\" y=\"235\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:12px\">草木萌发 · 明丽</text></g><g><rect x=\"175\" y=\"50\" width=\"140\" height=\"210\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"245\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:22px\">夏</text><text x=\"245\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:18px\">震</text><line x1=\"205\" y1=\"150\" x2=\"285\" y2=\"150\" style=\"stroke:var(--line)\"/><text x=\"245\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:18px\">有声之物</text><text x=\"245\" y=\"235\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:12px\">取震为雷</text></g><g><rect x=\"330\" y=\"50\" width=\"140\" height=\"210\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"400\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:22px\">秋</text><text x=\"400\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:18px\">兑</text><line x1=\"360\" y1=\"150\" x2=\"440\" y2=\"150\" style=\"stroke:var(--line)\"/><text x=\"400\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:16px\">毁折</text><text x=\"400\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:16px\">成器之物</text><text x=\"400\" y=\"235\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:12px\">取兑为毁折 · 金</text></g><g><rect x=\"485\" y=\"50\" width=\"140\" height=\"210\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"555\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:22px\">冬</text><text x=\"555\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:18px\">坤</text><line x1=\"515\" y1=\"150\" x2=\"595\" y2=\"150\" style=\"stroke:var(--line)\"/><text x=\"555\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:18px\">无用土物</text><text x=\"555\" y=\"235\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:12px\">取坤为地 · 冻土</text></g></svg>",
+        "caption": "四季各取一象：上为季节，中为所得之卦，下为书中所取之物；底部小字是本站对取象来由的解读（多据《说卦传》）。出《梅花易数》卷三「观物趣时诀」站内第 1 段。"
+      },
+      {
+        "type": "h2",
+        "text": "中心思想：卦是词典，时令是上下文"
+      },
+      {
+        "type": "p",
+        "text": "把四句放在一起看，规律就出来了：书里不是给每个卦定死一个物，而是让同一个卦随季节「换义项」。震在春是花、在夏是响声；兑在秋偏偏是折断与成器；坤在冬只剩无用的土。这条诀本质上是一条消歧规则——解决「一卦多象，挑哪个」的问题。"
+      },
+      {
+        "type": "pull",
+        "text": "卦是一本一字多义的词典，时令是那句上下文。"
+      },
+      {
+        "type": "callout",
+        "tone": "note",
+        "items": [
+          "打个比方：查字典，「打」字有打水、打伞、打车、打毛衣几十个义项，光看这一个字你说不出它的意思，放进句子才定得下来。梅花易数在这里把季节当成那句「句子」，把卦当成那个「打」字。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "为什么偏偏是这几个搭配？原文没解释。有一种常见的读法，可以借五行「旺相休囚」来理解：春天木旺、火相，所以震木、离火都在得势之时，取生机勃勃的花；夏天火旺而木已转「休」，震不再取草木，退回到雷声；秋天金旺，兑金当令，取金器、取毁折；冬天水旺而土「囚」，坤土被困，于是「无用」。这套对照是本站的解读，书里并没有这样明说，诸家讲法也不尽一致，放在这里只为帮助理解「为什么换义」。"
+      },
+      {
+        "type": "figure",
+        "ftype": "对比",
+        "svg": "<svg viewBox=\"0 0 640 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:17px\">一种读法：用旺相休囚看「为什么换义」</text><g style=\"font-size:15px\"><text x=\"90\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">季节</text><text x=\"230\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">所得之卦 · 五行</text><text x=\"380\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">当令状态</text><text x=\"530\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">书中取象</text></g><line x1=\"20\" y1=\"78\" x2=\"620\" y2=\"78\" style=\"stroke:var(--line)\"/><g style=\"font-size:15px\"><text x=\"90\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">春</text><text x=\"230\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--ink)\">震木 · 离火</text><text x=\"380\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--ink)\">木旺 · 火相</text><text x=\"530\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--ink)\">花</text><text x=\"90\" y=\"156\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">夏</text><text x=\"230\" y=\"156\" text-anchor=\"middle\" style=\"fill:var(--ink)\">震木</text><text x=\"380\" y=\"156\" text-anchor=\"middle\" style=\"fill:var(--ink)\">火旺 · 木休</text><text x=\"530\" y=\"156\" text-anchor=\"middle\" style=\"fill:var(--ink)\">有声之物</text><text x=\"90\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">秋</text><text x=\"230\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink)\">兑金</text><text x=\"380\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink)\">金旺</text><text x=\"530\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink)\">毁折成器之物</text><text x=\"90\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">冬</text><text x=\"230\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\">坤土</text><text x=\"380\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\">水旺 · 土囚</text><text x=\"530\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink)\">无用土物</text></g><line x1=\"20\" y1=\"128\" x2=\"620\" y2=\"128\" style=\"stroke:var(--line)\"/><line x1=\"20\" y1=\"174\" x2=\"620\" y2=\"174\" style=\"stroke:var(--line)\"/><line x1=\"20\" y1=\"220\" x2=\"620\" y2=\"220\" style=\"stroke:var(--line)\"/><text x=\"320\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:12px\">「当令状态」一栏为本站解读，原文未言</text></svg>",
+        "caption": "左右两栏是书里的（季节、得卦、取象），中间「当令状态」一栏是借五行旺相休囚补的一种理解，原文并未这样解释。出《梅花易数》卷三「观物趣时诀」。"
+      },
+      {
+        "type": "p",
+        "text": "还要看到这条诀的边界：它只举了四季五个搭配，八卦配四季本该有三十二种，其余的这条诀里都没说。后人若要补全，只能照着这个思路去类推——而类推出来的东西，各家往往不同，也无从一一验证。这正是读这类口诀时应当心里有数的地方。"
+      },
+      {
+        "type": "h2",
+        "text": "落地：读这条诀能带走什么"
+      },
+      {
+        "type": "list",
+        "items": [
+          "读古代的分类系统，留意它的「消歧规则」。八卦、五行之类的体系，一个符号挂着一长串象，真正决定怎么用的，往往是这类不起眼的附加规则。",
+          "遇到「无有不验」「百发百中」一类的话，把它当作口诀的体例和作者的自信来读，而不是当作证据。书里怎么主张，和事实上是否如此，是两件事。",
+          "体会古人的类比思维：春天对应萌发，秋天对应收割与金器，这套联想有它自己的内在逻辑，值得看懂；看懂它，是为了理解古人怎么想，不是拿去猜物断事。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "收束"
+      },
+      {
+        "type": "p",
+        "text": "回到那个「冰」字。夏天是冷饮，冬天是路滑——我们换义项的时候几乎不假思索。观物趣时诀做的，是把这个不假思索的动作，郑重其事地写成一条规则，套在八卦上：春震为花，夏震为声，秋兑为器，冬坤为土。规则灵不灵，本站不作评判；但它背后那句「趣时」——跟着时势变通——倒是从《系辞》一路传下来的老道理。"
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox=\"0 0 600 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"10\" y=\"10\" width=\"580\" height=\"280\" rx=\"12\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"300\" y=\"120\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:40px;letter-spacing:6px\">凡算物</text><text x=\"300\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:40px;letter-spacing:6px\">趣时察理</text><line x1=\"220\" y1=\"210\" x2=\"380\" y2=\"210\" style=\"stroke:var(--line)\"/><text x=\"300\" y=\"245\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:15px\">《梅花易数》卷三 · 观物趣时诀</text></svg>",
+        "caption": "本章总纲：推算物类，先看时令再察事理。出《梅花易数》卷三「观物趣时诀」站内第 1 段。"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《梅花易数》卷三「观物趣时诀」（站内第 1 段）。旧题宋邵雍撰，今本实出明人编集。",
+          "《周易·系辞下》：「变通者，趣时者也。」——「趣时」一词的来处。",
+          "《周易·说卦传》：震为雷、为蕃鲜，离为火，兑为毁折，坤为地——本章取象的背景。",
+          "五行旺相休囚之说为术数通例，文中用以辅助理解，属本站解读，非本章原文。",
+          "《增删卜易》（六爻纳甲）——文中对比其以月建日辰论爻之旺衰，与本诀以时令择象不同。"
+        ]
+      }
+    ]
+  },
+  "118": {
+    "title": "白话梅花易数 · 卷三 · 观物用易例",
+    "subtitle": "一笼一钟两道谜:看梅花易数怎样把卦象当作一张「万物分类表」来猜盖着的东西",
+    "centralIdea": "观物射覆不问吉凶、不用体用生克,只用动爻爻辞定细节、互卦与八卦类象定大类与形色——这是书中所载的取象推法,讲得通,也看得出它「事后总能对上」的弹性。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "有人把一样东西塞进笼子,又有人拿钟把一样东西扣住,然后对占者说:你猜。古人管这种游戏叫「射覆」——覆是盖住,射是猜中。《梅花易数》卷三〈观物用易例〉一共只有两段、二百来字,讲的就是这件事:不问吉凶,不问祸福,只问「盖着的是什么」。这一章短得像两张便条,却恰好把梅花易数「看卦取象」的那套脑回路,摊开得最清楚。"
+      },
+      {
+        "type": "p",
+        "text": "先说一个谁都玩过的场景。过年收到一只包得严严实实的快递盒,你掂一掂、摇一摇:有点沉,里面有东西滑来滑去,大概是瓶装的;盒子是长条的,那多半不是衣服。你脑子里其实在跑一张「分类表」——重量、形状、声音,每一条线索都在排除一部分可能。还有那个老游戏「二十个问题」:是活的吗?比面包箱大吗?能吃吗?每问一句,范围就收窄一圈。"
+      },
+      {
+        "type": "p",
+        "text": "〈观物用易例〉里的推法,结构上和这个很像。只不过古人手里那张分类表,不是重量和形状,而是八个卦各自挂着的一串「标签」:乾挂着圆、玉、金;兑挂着毁折、缺口;震挂着青色、竹木……先得出一个卦,再顺着卦上的标签去拼:是什么类?什么颜色?完好还是破损?这一章的两个例子,就是这张表怎么用的现场演示。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "先交代底细",
+        "items": [
+          "《梅花易数》旧题北宋邵雍(康节)所作,其实是明代人编集成书,托名邵雍。书前所讲的击鼠枕破、观梅占等故事,都是书里流传的说法,不当史实读。",
+          "本章两例的「开视之」结果,一律是「书中所载」。本文只讲书里怎么推、凭什么推,不评它灵不灵,也不教读者拿自家的事去起卦。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "一、先把骨架立起来"
+      },
+      {
+        "type": "p",
+        "text": "出处:《梅花易数》卷三〈观物用易例〉,站内共 2 段——站内第 1 段是「笼中物」,站内第 2 段是「钟下物」。两段格式一模一样:谁覆了什么→得了什么卦→怎么断→引哪句爻辞、看哪个互卦→打开一看,果然如何。"
+      },
+      {
+        "type": "p",
+        "text": "两句关键的爻辞都不是梅花易数自己写的,而是从《周易》经文里借来的:「拔茅茹,以其汇」是泰卦初九的爻辞;「鼎玉铉,大吉」是鼎卦上九的爻辞(《周易》原句还有「无不利」三字,本书只引到「大吉」)。换句话说,这一章是拿《周易》的爻辞当「谜底提示」来用。"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "茹(rú):草根相互牵连的样子。「拔茅茹」就是拔茅草时根连着根一起带出来。",
+          "汇(huì):同类、一类。「以其汇」,连同它的同类一起。",
+          "铉(xuàn):穿过鼎耳、用来抬鼎的杠子。「玉铉」是玉做的鼎杠,极言其贵重。",
+          "绦(tāo):丝线编成的带子。「玉绦环」大约是系在丝带上的玉环一类佩件。",
+          "射覆(shè fù):猜盖着的东西,汉代以来就有的游戏兼术数题目。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "二、补一课:数是怎样变成卦的"
+      },
+      {
+        "type": "p",
+        "text": "这一章本身没写起卦用的数——它一上来就是「算得地天泰之初变升」「得火风鼎之雷风恒」。但要看懂「之初变」「之」这些字,得先知道梅花易数整套起卦法长什么样。按书里卷首所讲的通例,大致是这样一条流水线:"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "先天八卦数",
+            "text": "乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。八个卦各配一个号码,这是后面一切换算的「编码表」。",
+            "state": "done"
+          },
+          {
+            "title": "除八取卦",
+            "text": "拿到一个数(年月日时、物数、字数等,书中各例取法不一),除以八,看余几,余几就是几号卦;整除余零,就当八,即坤。一个数定上卦,另一个数定下卦。",
+            "state": "done"
+          },
+          {
+            "title": "除六取动爻",
+            "text": "把上下卦的数(书中常再加上时辰数)合起来除以六,余几就是第几爻动;整除当六,即上爻。",
+            "state": "done"
+          },
+          {
+            "title": "本卦、互卦、变卦",
+            "text": "上下卦相叠为本卦;取本卦第二至四爻为下互、第三至五爻为上互,合成互卦;把动的那一爻阴阳翻转,得变卦。",
+            "state": "now"
+          },
+          {
+            "title": "分体用",
+            "text": "动爻所在的那个经卦为「用」,不动的那个为「体」,再看两者五行生克定吉凶。——但请留意,本章的两个例子根本没走到这一步。",
+            "state": "todo"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "既然本章没给数,我们就不替它编一个出来。能做的只是「倒着对编码表」:地天泰是坤上乾下,坤是八号、乾是一号,初爻动——也就是说,若照书中通例,那次起卦定上卦的数应当恰好被八整除、定下卦的数除八余一、合数除六余一。火风鼎是离上巽下,离三巽五,上爻动,合数应当被六整除。这只是按编码表反推「余数长什么样」,不是书里留下的原始数字。"
+      },
+      {
+        "type": "callout",
+        "tone": "note",
+        "label": "放到今天",
+        "items": [
+          "可以把先天八卦数想成一张只有八格的「转盘」:不管你手里的数是三还是三百,除以八取余,指针总会落在八格中的一格上。除六取动爻是另一张六格转盘。梅花易数的「以数起卦」,本质上就是用两三张小转盘,把任意一个数折叠成六十四卦乘六爻、共三百八十四种结果之一。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "顺带一提它和六爻纳甲(《增删卜易》那一路)的不同:纳甲法要给六个爻各配上干支,再排六亲、世应,看「用神」在日月下旺不旺;梅花易数这里不装干支,直接拿卦的形象说话。本章更是连体用生克也没用,是梅花易数里最「纯取象」的一种读法。"
+      },
+      {
+        "type": "h2",
+        "text": "三、第一例:笼子里装的是什么"
+      },
+      {
+        "type": "quote",
+        "original": "有人以笼盛物者，算得地天泰之初变升，互见震、兑，曰此必是草木类而生土中也。",
+        "translation": "有人用笼子盛着东西,推算得地天泰卦初爻变为升卦,互卦见震、兑,说:这必定是草木一类而生在土中的。"
+      },
+      {
+        "type": "p",
+        "text": "这一句交代了三样东西:本卦地天泰,动在初爻,变出地风升;互卦是震和兑。我们可以照着上面的流水线自己验一遍:泰卦自下而上是阳阳阳、阴阴阴。第二到第四爻是阳、阳、阴——下两爻阳、上一爻阴,是兑;第三到第五爻是阳、阴、阴——下一阳、上两阴,是震。所以「互见震、兑」,一点不错。初爻由阳变阴,下卦乾(三阳)变成巽(下一阴上两阳),上卦坤不动,于是成了坤上巽下的地风升。"
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox=\"0 0 720 384\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"360\" y=\"30\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--ink)\" font-weight=\"bold\">笼中物:地天泰 → 地风升</text><rect x=\"88\" y=\"60\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"126\" y=\"60\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"88\" y=\"73\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"126\" y=\"73\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"88\" y=\"86\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"126\" y=\"86\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"88\" y=\"99\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"88\" y=\"112\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"88\" y=\"125\" width=\"64\" height=\"7\" style=\"fill:var(--cinnabar)\"/><rect x=\"328\" y=\"60\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"366\" y=\"60\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"73\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"366\" y=\"73\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"86\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"99\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"366\" y=\"99\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"112\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"125\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"60\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"606\" y=\"60\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"73\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"606\" y=\"73\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"86\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"606\" y=\"86\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"99\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"112\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"125\" width=\"26\" height=\"7\" style=\"fill:var(--cinnabar)\"/><rect x=\"606\" y=\"125\" width=\"26\" height=\"7\" style=\"fill:var(--cinnabar)\"/><line x1=\"175\" y1=\"98\" x2=\"297\" y2=\"98\" style=\"stroke:var(--ink-soft);stroke-width:1.5\"/><polygon points=\"305,98 295,93 295,103\" style=\"fill:var(--ink-soft)\"/><text x=\"240\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--ink-soft)\">取 2–4、3–5 爻</text><line x1=\"415\" y1=\"98\" x2=\"537\" y2=\"98\" style=\"stroke:var(--ink-soft);stroke-width:1.5\"/><polygon points=\"545,98 535,93 535,103\" style=\"fill:var(--ink-soft)\"/><text x=\"480\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--ink-soft)\">动爻阴阳互换</text><text x=\"120\" y=\"160\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:var(--ink)\">本卦 · 地天泰</text><text x=\"360\" y=\"160\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:var(--ink)\">互卦 · 雷泽归妹</text><text x=\"600\" y=\"160\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:var(--ink)\">变卦 · 地风升</text><text x=\"120\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--ink-soft)\">坤上乾下,初爻动(朱色)</text><text x=\"360\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--ink-soft)\">上互震、下互兑</text><text x=\"600\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--ink-soft)\">下卦乾变巽</text><text x=\"360\" y=\"222\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">书中拿来「猜物」的三条线索</text><rect x=\"30\" y=\"234\" width=\"210\" height=\"70\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"135\" y=\"258\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--cinnabar)\">爻辞</text><text x=\"135\" y=\"282\" text-anchor=\"middle\" font-size=\"13\" style=\"fill:var(--ink)\">拔茅茹,以其汇 → 连根</text><rect x=\"260\" y=\"234\" width=\"210\" height=\"70\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"365\" y=\"258\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--cinnabar)\">互震</text><text x=\"365\" y=\"282\" text-anchor=\"middle\" font-size=\"13\" style=\"fill:var(--ink)\">书云「清(青)色」</text><rect x=\"490\" y=\"234\" width=\"210\" height=\"70\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"595\" y=\"258\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--cinnabar)\">互兑</text><text x=\"595\" y=\"282\" text-anchor=\"middle\" font-size=\"13\" style=\"fill:var(--ink)\">书云「黄根」</text><rect x=\"160\" y=\"324\" width=\"400\" height=\"44\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"360\" y=\"351\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">书中所载结果:草木连根,新采于土中</text></svg>",
+        "caption": "笼中物一例的推演链:泰卦初爻动(朱色)变升,互卦取第二至四爻为兑、第三至五爻为震;下排是书中拿来「猜物」的三条线索。出自《梅花易数》卷三〈观物用易例〉站内第 1 段,结果为书中所载。"
+      },
+      {
+        "type": "p",
+        "text": "断语一出口就是两层:「草木类」,而且「生土中」。书里没有一步一步交代这两层各从哪里来。按《说卦》的取象去推想:震为苍筤竹、为萑苇,巽为木,都和草木沾边;本卦上卦是坤,坤为地,「生土中」或许从这里来。但要强调,这几条是我们拿《说卦》替它补的思路,不是原文的话——原文自己给出的理由,只有下面两条。"
+      },
+      {
+        "type": "quote",
+        "original": "色青根黄，当连根之草木也。盖爻辞曰：「拔茅茹，以其汇。」",
+        "translation": "颜色青、根黄,应当是连根的草木。因为爻辞说:「拔茅茹,以其汇。」"
+      },
+      {
+        "type": "p",
+        "text": "这是全章最漂亮的一步。泰卦动的正好是初爻,而泰卦初九的爻辞恰恰就是「拔茅茹,以其汇」——拔茅草,根连着根带出来。于是「草木」这个大类,被这句爻辞进一步收窄成「连根的草木」。"
+      },
+      {
+        "type": "p",
+        "text": "脑回路是这样的:卦象给的是「大类」(草木),爻辞给的是「细节」(带根)。就像玩二十个问题,第一问问出「是植物」,第二问问出「整株带根」。动爻是哪一爻,就去翻那一爻的爻辞——这把《周易》三百八十四句爻辞,变成了三百八十四张「细节卡片」。"
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox=\"0 0 720 340\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"20\" y=\"20\" width=\"680\" height=\"300\" rx=\"14\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"360\" y=\"70\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">泰卦 · 初九</text><text x=\"360\" y=\"150\" text-anchor=\"middle\" font-size=\"44\" style=\"fill:var(--ink)\" letter-spacing=\"6\">拔茅茹,以其汇</text><line x1=\"250\" y1=\"185\" x2=\"470\" y2=\"185\" style=\"stroke:var(--cinnabar);stroke-width:1.5\"/><text x=\"360\" y=\"225\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">拔起一根茅草,根须连着根须,同类一并带起</text><text x=\"360\" y=\"262\" text-anchor=\"middle\" font-size=\"13\" style=\"fill:var(--ink-soft)\">《梅花易数》卷三〈观物用易例〉借这一句,断笼中之物「连根」</text><rect x=\"626\" y=\"268\" width=\"40\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-pure)\"/><text x=\"646\" y=\"294\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:var(--paper)\">观</text></svg>",
+        "caption": "金句卡:泰卦初九「拔茅茹,以其汇」。本章借这句爻辞,把笼中物从「草木」收窄为「连根」。爻辞原出《周易·泰》,引用见《梅花易数》卷三〈观物用易例〉站内第 1 段。"
+      },
+      {
+        "type": "quote",
+        "original": "乃曰：此乃干根之草木也，视之乃草木连根，新采于土中也。",
+        "translation": "于是说:这是带着干根的草木。打开一看,是连根的草木,新从土中采来的。"
+      },
+      {
+        "type": "p",
+        "text": "「视之」——打开笼子看。书中所载的结果是:果然是连根的草木,还是刚从土里采的。这里的「新采于土中」,正好回扣了前面断的「生土中」。"
+      },
+      {
+        "type": "quote",
+        "original": "互震为清色，兑为黄根也。",
+        "translation": "互卦震为青色,兑为黄根。"
+      },
+      {
+        "type": "p",
+        "text": "最后一句是补交代颜色的来历:青色从互卦震来,黄根从互卦兑来。前面的「色青根黄」到这里才算有了出处——书里的行文是先下断语、开视之后再回头补理由,这个顺序本身也值得留意。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "留意用字",
+        "items": [
+          "「互震为清色」的「清」,与前文「色青」对照,当是「青」字;站内译文也作「青色」。这是传本用字问题,照录不改。",
+          "震为青,在《说卦》里有依据(震为苍筤竹,苍筤即青色)。但「兑为黄」在《说卦》兑卦条下找不到——兑条列的是泽、少女、巫、口舌、毁折等;《说卦》里带「黄」字的反倒是震(「为玄黄」),易传里黄色又常与坤相连(《坤·文言》「天玄而地黄」)。所以「兑为黄根」更像本书自己的取意,诸家并不一致,这里如实标出,不替它圆。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "四、第二例:钟底下扣着什么"
+      },
+      {
+        "type": "quote",
+        "original": "又有以钟覆物者，令占之，得火风鼎之雷风恒。",
+        "translation": "又有人用钟罩住东西,让他占,得火风鼎变为雷风恒。"
+      },
+      {
+        "type": "p",
+        "text": "同样先验一遍卦。鼎卦是离上巽下,自下而上为阴阳阳、阳阴阳。「之雷风恒」,上卦由离变震、下卦巽不变:离是阳阴阳,震是阳阴阴,差别只在最上一爻,所以动的是上爻。再取互卦:第二到第四爻阳阳阳,是乾;第三到第五爻阳阳阴,是兑——和后文「互见乾、兑」对得上。"
+      },
+      {
+        "type": "quote",
+        "original": "乃曰：此有声价气势之物，虽圆而今毁缺矣。其色白而可用。",
+        "translation": "于是说:这是有声价气势之物,虽是圆的而如今已毁缺了。颜色白而可用。"
+      },
+      {
+        "type": "p",
+        "text": "这一回的断语分了四层:有身价、圆形、已经毁缺、白色。和上一例一样,先给结论。「有声价气势」——值钱、有来头——这层意思从哪里来?下一句马上揭晓。"
+      },
+      {
+        "type": "quote",
+        "original": "盖其辞曰：「鼎玉铉，大吉。」互见乾、兑，虽圆面毁也。",
+        "translation": "因为爻辞说:「鼎玉铉,大吉。」互卦见乾、兑,虽圆而已毁。"
+      },
+      {
+        "type": "p",
+        "text": "动在上爻,便翻鼎卦上九的爻辞:「鼎玉铉,大吉。」鼎本是礼器重器,配上玉做的鼎杠,「声价气势」就有了着落,「玉」这个材质也呼之欲出。"
+      },
+      {
+        "type": "p",
+        "text": "然后看互卦:乾在《说卦》里「为圜」(圜即圆)、「为玉」「为金」,所以说「圆」;兑在《说卦》里「为毁折」,所以说「毁」。圆的东西又带着毁折——一只破了的圆形玉器,形象就拼出来了。至于「其色白」,原文没交代出处;按五行旧说,乾、兑同属金,金色白,或可由此解,但这也是我们补的推想,不是原文的话。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "留意用字",
+        "items": [
+          "「虽圆面毁也」的「面」,与前文「虽圆而今毁缺矣」对照,当是「而」字之讹;站内译文作「虽圆而已毁」。照录原文,不改。"
+        ]
+      },
+      {
+        "type": "quote",
+        "original": "开视之，乃玉绦环，果破矣。",
+        "translation": "打开一看,是玉绦环,果然破了。"
+      },
+      {
+        "type": "p",
+        "text": "书中所载的结果:玉绦环,破了。圆——对;玉——对;毁缺——对。「可用」一层书里没再回头核。"
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox=\"0 0 720 384\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"360\" y=\"30\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--ink)\" font-weight=\"bold\">钟下物:火风鼎 → 雷风恒</text><rect x=\"88\" y=\"60\" width=\"64\" height=\"7\" style=\"fill:var(--cinnabar)\"/><rect x=\"88\" y=\"73\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"126\" y=\"73\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"88\" y=\"86\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"88\" y=\"99\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"88\" y=\"112\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"88\" y=\"125\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"126\" y=\"125\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"60\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"366\" y=\"60\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"73\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"86\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"99\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"112\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"328\" y=\"125\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"60\" width=\"26\" height=\"7\" style=\"fill:var(--cinnabar)\"/><rect x=\"606\" y=\"60\" width=\"26\" height=\"7\" style=\"fill:var(--cinnabar)\"/><rect x=\"568\" y=\"73\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"606\" y=\"73\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"86\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"99\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"112\" width=\"64\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"568\" y=\"125\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><rect x=\"606\" y=\"125\" width=\"26\" height=\"7\" style=\"fill:var(--ink)\"/><line x1=\"175\" y1=\"98\" x2=\"297\" y2=\"98\" style=\"stroke:var(--ink-soft);stroke-width:1.5\"/><polygon points=\"305,98 295,93 295,103\" style=\"fill:var(--ink-soft)\"/><text x=\"240\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--ink-soft)\">取 2–4、3–5 爻</text><line x1=\"415\" y1=\"98\" x2=\"537\" y2=\"98\" style=\"stroke:var(--ink-soft);stroke-width:1.5\"/><polygon points=\"545,98 535,93 535,103\" style=\"fill:var(--ink-soft)\"/><text x=\"480\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--ink-soft)\">动爻阴阳互换</text><text x=\"120\" y=\"160\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:var(--ink)\">本卦 · 火风鼎</text><text x=\"360\" y=\"160\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:var(--ink)\">互卦 · 泽天夬</text><text x=\"600\" y=\"160\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:var(--ink)\">变卦 · 雷风恒</text><text x=\"120\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--ink-soft)\">离上巽下,上爻动(朱色)</text><text x=\"360\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--ink-soft)\">下互乾、上互兑</text><text x=\"600\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--ink-soft)\">上卦离变震</text><text x=\"360\" y=\"222\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">书中拿来「猜物」的三条线索</text><rect x=\"30\" y=\"234\" width=\"210\" height=\"70\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"135\" y=\"258\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--cinnabar)\">爻辞</text><text x=\"135\" y=\"282\" text-anchor=\"middle\" font-size=\"13\" style=\"fill:var(--ink)\">鼎玉铉,大吉 → 玉</text><rect x=\"260\" y=\"234\" width=\"210\" height=\"70\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"365\" y=\"258\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--cinnabar)\">互乾</text><text x=\"365\" y=\"282\" text-anchor=\"middle\" font-size=\"13\" style=\"fill:var(--ink)\">圆(书中取意)</text><rect x=\"490\" y=\"234\" width=\"210\" height=\"70\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"595\" y=\"258\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--cinnabar)\">互兑</text><text x=\"595\" y=\"282\" text-anchor=\"middle\" font-size=\"13\" style=\"fill:var(--ink)\">毁缺(书中取意)</text><rect x=\"160\" y=\"324\" width=\"400\" height=\"44\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"360\" y=\"351\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">书中所载结果:玉绦环,果破</text></svg>",
+        "caption": "钟下物一例的推演链:鼎卦上爻动(朱色)变恒,互卦下乾上兑;爻辞给「玉」,乾给「圆」,兑给「毁」。出自《梅花易数》卷三〈观物用易例〉站内第 2 段,结果为书中所载。"
+      },
+      {
+        "type": "h2",
+        "text": "五、贯通:观物不问吉凶,只问「是什么」"
+      },
+      {
+        "type": "p",
+        "text": "把两例摆在一起看,这一章真正想教的东西就浮出来了。"
+      },
+      {
+        "type": "figure",
+        "ftype": "对比",
+        "svg": "<svg viewBox=\"0 0 720 384\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"360\" y=\"30\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--ink)\" font-weight=\"bold\">两例并看:同一套路数</text><text x=\"360\" y=\"70\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--cinnabar)\">笼中物</text><text x=\"590\" y=\"70\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--cinnabar)\">钟下物</text><rect x=\"20\" y=\"82\" width=\"680\" height=\"36\" style=\"fill:var(--paper-raised)\"/><text x=\"130\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">本卦 → 变卦</text><text x=\"360\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">泰 → 升</text><text x=\"590\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">鼎 → 恒</text><text x=\"130\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">动爻</text><text x=\"360\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">初爻(在下卦)</text><text x=\"590\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">上爻(在上卦)</text><rect x=\"20\" y=\"154\" width=\"680\" height=\"36\" style=\"fill:var(--paper-raised)\"/><text x=\"130\" y=\"178\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">所引爻辞</text><text x=\"360\" y=\"178\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">泰初九「拔茅茹」</text><text x=\"590\" y=\"178\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">鼎上九「鼎玉铉」</text><text x=\"130\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">互卦</text><text x=\"360\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">震、兑</text><text x=\"590\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">乾、兑</text><rect x=\"20\" y=\"226\" width=\"680\" height=\"36\" style=\"fill:var(--paper-raised)\"/><text x=\"130\" y=\"250\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">断出的「类」</text><text x=\"360\" y=\"250\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">草木</text><text x=\"590\" y=\"250\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">玉器</text><text x=\"130\" y=\"286\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">断出的「样子」</text><text x=\"360\" y=\"286\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">青色、黄根、连根</text><text x=\"590\" y=\"286\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">圆、白、毁缺</text><rect x=\"20\" y=\"298\" width=\"680\" height=\"36\" style=\"fill:var(--paper-raised)\"/><text x=\"130\" y=\"322\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">书中所载开视</text><text x=\"360\" y=\"322\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">连根草木,新采</text><text x=\"590\" y=\"322\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">玉绦环,已破</text><text x=\"130\" y=\"358\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">用没用体用生克</text><text x=\"360\" y=\"358\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">原文未用</text><text x=\"590\" y=\"358\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink)\">原文未用</text><line x1=\"20\" y1=\"52\" x2=\"700\" y2=\"52\" style=\"stroke:var(--line)\"/></svg>",
+        "caption": "两例并看:都是「本卦定位 → 动爻取爻辞 → 互卦补形色」,都没用体用生克。据《梅花易数》卷三〈观物用易例〉站内第 1、2 段整理,开视结果为书中所载。"
+      },
+      {
+        "type": "p",
+        "text": "第一,问题变了,工具就跟着变。梅花易数的主干是「体用生克」——分体卦、用卦,看五行相生相克,断事情的吉凶成败。可射覆不问吉凶,问的是「这是个什么东西」。于是本章把体用整个搁在一边,只用了三样:动爻的爻辞、互卦的卦象、八卦的类象。这说明在书的作者眼里,一个卦不是只能回答「好不好」,还能回答「是什么、什么样」。"
+      },
+      {
+        "type": "pull",
+        "text": "同一个卦,问吉凶时看生克;问「盖着的是什么」时,看的是形、色、类。"
+      },
+      {
+        "type": "p",
+        "text": "第二,三条线索分工明确。拿第一例说:卦象定大类(草木),爻辞定细节(连根),互卦定颜色(青、黄)。第二例:爻辞定材质与身价(玉),互卦定形状和状态(圆、毁)。如果说八卦类象是一本「词典」,那爻辞就是「例句」,互卦则像藏在一个词里面的「词根」——本卦是表面,互卦是从卦的腰身里抠出来的隐藏信息。"
+      },
+      {
+        "type": "p",
+        "text": "第三,这套方法为什么总能「对上」?这里要冷静看。八卦每一卦挂着的标签都很多:乾可以是圆、玉、金、父、首、马、寒、冰;兑可以是泽、少女、口舌、毁折、羊……一个卦给出的不是一个答案,而是一串候选。推断的人从里面挑——挑哪条,书里没有给出硬规则。再加上爻辞、互卦、变卦,可供挑选的标签成倍增长。结果出来以后,回头总能找到几条对得上的;对不上的那些(比如第二例变卦恒、第一例变卦升,书里都没用上),自然就不提了。"
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "label": "一处澄清",
+        "items": [
+          "说「这套推法有很大弹性」,不是说书在撒谎,而是说它的结构决定了:单靠书中所载的成功例子,没法检验它到底准不准。本章两例都只记了打开之后的「果然」,没有记失手的情形,这是这类占例书的通例。研习时把它当作「古人怎样用卦象分类世界」的材料来读,比追问它灵不灵更有收获。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "第四,书里的行文顺序也透露了这种弹性:两例都是先下断语,打开看过之后,才用「盖爻辞曰」「互见某某」回头补理由。第一例更是到全章最后一句,才交代颜色出自互卦。从写作上看,这是「解说一个已经发生的成功案例」,而不是「事前公开推理过程」。读的时候分清这两种文体,很重要。"
+      },
+      {
+        "type": "h2",
+        "text": "六、放回源流里看"
+      },
+      {
+        "type": "p",
+        "text": "射覆由来已久。《汉书·东方朔传》记汉武帝把守宫(壁虎)扣在盂下让术士猜,东方朔以《易》起卦射中;《三国志·管辂传》也有管辂射覆的故事。可见「用易卦猜覆物」在梅花易数之前就是一个固定题目,本书只是把它收进自己的体系,给出一种「以数起卦 + 卦象取类」的做法。这些史书故事本身也是传闻性质的记载,只能当作射覆传统的见证,不能当作术数灵验的证明。"
+      },
+      {
+        "type": "p",
+        "text": "在梅花易数内部,这一章和它讲体用的那些占例形成了一组对照:同样一套起卦流水线,下游可以接「生克断吉凶」,也可以接「取象断物」。后者完全靠《说卦》那一套类象系统撑着——这也解释了为什么梅花易数的书里总要附长长的「八卦万物类占」:那是观物取象的词典。至于每一卦该取哪个象,书中并无统一规则,诸家用法也不尽相同,这一点前面「兑为黄根」已经看到了。"
+      },
+      {
+        "type": "h2",
+        "text": "七、读完能带走什么"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "看清「卦象是一套分类标签」这个底层设计。八卦取象,本质上是古人把万物按形、色、性、用归成八类的尝试,和今天的分类学、关键词标签有相通之处。读《说卦》、读梅花易数的类占,可以当作一部古人的「世界分类表」来欣赏。",
+          "学会分辨「推理」与「事后解说」。本章的写法是先报结果、再补理由;生活里遇到任何「回头看全都对得上」的解释——无论是性格测试、运势文章还是事后诸葛亮式的复盘——都可以问一句:候选答案一共有多少?没对上的那些去哪儿了?",
+          "体会一个工具「换问题就换用法」。同一套卦,问吉凶走生克,问物件走取象。读古书时留意作者在什么问题下动用哪一部分工具,比记住结论更能读懂一本书。"
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "items": [
+          "本文演示的算式只用于看懂书中两例是怎么推出来的。站里不替读者起卦,也不建议拿身边的事去「射覆」或占断——书中占例的结果,都只是书中所载。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "收束"
+      },
+      {
+        "type": "p",
+        "text": "回到开头那只快递盒。我们摇一摇、掂一掂,靠的是重量和声音;〈观物用易例〉里的占者,靠的是一个卦,以及挂在卦上的一长串形象。两段文字,一笼一钟,一草一玉,把梅花易数「取象」那条路走了个来回:卦象给大类,爻辞给细节,互卦给形色。至于盒子打开之后为何「果然」,书里只写了它想让你看到的那一页——这,也正是读这类书时最该留在心里的一句。"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《梅花易数》卷三〈观物用易例〉站内第 1–2 段(旧题宋邵雍撰,实出明人编集)",
+          "《周易·泰》初九:「拔茅茹,以其汇,征吉。」",
+          "《周易·鼎》上九:「鼎玉铉,大吉,无不利。」",
+          "《周易·说卦》:乾为圜、为玉、为金;兑为毁折;震为苍筤竹、为萑苇;巽为木;坤为地",
+          "《汉书·东方朔传》射覆守宫事;《三国志·魏书·方技传》管辂射覆事(均为射覆传统之记载)",
+          "本书卷首起卦通例:先天八卦数、除八取卦、除六取动爻、互卦变卦、体用"
+        ]
+      }
+    ]
+  },
+  "119": {
+    "title": "白话梅花易数 · 卷三 · 万物戏验",
+    "subtitle": "猜手里攥着什么——一张八卦「物品分类表」,外加一把「当不当令」的尺子",
+    "centralIdea": "本章把八卦当成一张物品分类表:卦定「是哪一类东西」,季节旺衰(有气、无气)定「是好东西还是废料」,两把尺子一叠,就是书中射覆猜物的全部门道。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "有人把一只手攥成拳头伸到你面前:「猜,我手里是什么?」——这是小孩子玩的游戏,古人却把它玩成了一门学问,叫「射覆」。《梅花易数》卷三有一小章「万物戏验」,题目里就有个「戏」字:不是什么军国大事,是拿手里的小物件来「戏」一回、「验」一回。全章只有一段话,却是一张完整的「八卦物品分类表」。今天就把这张表摊开,看看古人的脑子是怎么从一个卦,一路推到「圆的、白的、值钱的」那一步的。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "先交代托名",
+        "items": [
+          "《梅花易数》旧题北宋邵雍(康节)所作,书中多处称「康节先生」;但今天能见到的本子实出明人编集,邵雍本人的著作里找不到这套起卦法。书前所载击鼠枕破、观梅占花之类,都是书里讲的传说,不能当史实读。本文只讲「书里怎么说、为什么这么说」,书中的占验一律是「书中所载」,不评灵不灵,更不教读者拿去猜自己的事。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "一、一个谁都玩过的游戏"
+      },
+      {
+        "type": "p",
+        "text": "过年回家,小侄子把双手背到身后,神秘兮兮地问:「左手还是右手?里面是什么?」你多半会先问几句:「硬的软的?能吃吗?什么颜色?」——这其实就是在给东西「分类」。你心里有一张看不见的表:能吃的、不能吃的,硬的、软的,值钱的、不值钱的。问够三四个问题,范围就缩得很小了。"
+      },
+      {
+        "type": "p",
+        "text": "《梅花易数》这一章做的,正是把这张「看不见的表」写成白纸黑字。只不过古人不靠一问一答,而是先起一个卦,再按卦去查表:卦说「乾」,就往「圆的、白的、硬的」那一栏去找;卦说「坎」,就往「黑的、软的、湿的」那一栏去找。表是现成的,卦是钥匙。"
+      },
+      {
+        "type": "callout",
+        "tone": "note",
+        "label": "放到今天",
+        "items": [
+          "这有点像超市的货架分区:先看你站在哪一排(生鲜区、五金区、文具区),再看这一排里哪件货是新到的、哪件是临期的。卦管「哪一排」,下面要讲的「有气无气」管「新货还是临期」。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "二、立个骨架:这一章在书里是什么位置"
+      },
+      {
+        "type": "p",
+        "text": "《梅花易数》前面几卷讲的是起卦算法和断卦通例:怎么把年月日时或者看到的数目变成一个卦,怎么分体卦、用卦,怎么看生克。到了卷三这一组「戏验」,书是在演示「同一套方法拿来猜东西」的用法。本章站内只有一段原文,分成三层意思:先逐卦列出物象(乾、坎、艮、震巽、离、坤、兑),再给出一条判「有用无用」的总则(按四季当令),最后补一句「空手」的特例。"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "物象层:每个卦对应一类东西的颜色、质地、来源。",
+          "旺衰层:「有气」「无气」决定同一类东西是成器的好物,还是折伤、朽烂的废物。",
+          "特例层:「六虚冲破」,则手里根本没东西。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "几个字先认一认:「射覆」的「覆」(fù)是盖住,「射」是猜中,合起来就是猜盖着的东西;「货」在这里是动词「卖」,「可货之物」就是能卖钱的东西;「折伤」的「折」读 zhé,断的意思。"
+      },
+      {
+        "type": "h2",
+        "text": "三、先补一课:书里的卦是怎么「起」出来的"
+      },
+      {
+        "type": "p",
+        "text": "本章只给了「卦→物」的对照,没有给起卦的数。要明白这张表怎么用,得先知道卦从哪儿来。按全书通行的说法,梅花易数是「以数起卦」,大致的流程如下。这里只讲书里的算法,本章没有现成的数,就不拿任何数来演算,更不劝读者拿自己手里的事去起一卦。"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "定先天八卦数",
+            "text": "书中用先天卦序给八卦编号:乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。这是把「数」换成「卦」的密码本。"
+          },
+          {
+            "title": "除八取卦",
+            "text": "拿一个数除以八,余几就是第几卦,整除取八(坤)。书中常用年月日之和定上卦,再加时辰数定下卦。"
+          },
+          {
+            "title": "除六取动爻",
+            "text": "把起卦所用的总数(年月日时之和)除以六,余几就是第几爻动,整除取第六爻。"
+          },
+          {
+            "title": "本卦、互卦、变卦",
+            "text": "上下卦合成本卦;取二至四爻、三至五爻另组「互卦」;动爻阴阳一翻,得「变卦」。"
+          },
+          {
+            "title": "分体用、看生克",
+            "text": "不动的那个单卦为「体」(代表问事的一方),有动爻的那个单卦为「用」(代表所占之事物),再看两者五行相生相克。"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "这一套和《增删卜易》那路六爻纳甲很不一样:纳甲要给六个爻配上干支、六亲、世应,看的是一个个爻;梅花则基本只拿八个单卦的「象」和五行生克说话,所以才有本章这种「一个卦一串物象」的写法——象,是梅花的主要语言。"
+      },
+      {
+        "type": "h2",
+        "text": "四、逐卦走读:八个格子里装了什么"
+      },
+      {
+        "type": "quote",
+        "original": "凡猜手中物，乾金为圆白之物。其色白，其性刚，为宝货之物，有气为无价物。",
+        "translation": "凡猜手中之物:乾金为圆而白的东西。其色白,其性刚,为宝货之物,有气则为无价之物。"
+      },
+      {
+        "type": "p",
+        "text": "第一格是乾。脑回路是这样的:乾为天,天是圆的,所以「圆」;乾属金,五行里金配白色,所以「白」;金是硬的,所以「刚」;金又是钱、是贵重的东西,所以「宝货」。四个特征,每一个都能顺着「天」或「金」推出来,并不神秘——它本质上是一种联想链。"
+      },
+      {
+        "type": "p",
+        "text": "最妙的是最后一句「有气为无价物」:同样是圆白坚硬的东西,如果这个乾卦「有气」,那就不只是值钱,而是「无价」。一颗白玻璃珠和一颗珍珠,形状颜色差不多,差的就是这口「气」。这句话先把全章的第二把尺子露了个头,后面还会细讲。"
+      },
+      {
+        "type": "quote",
+        "original": "坎为黑色，性柔，近水之物。",
+        "translation": "坎为黑色,性柔,是近水之物。"
+      },
+      {
+        "type": "p",
+        "text": "坎卦最短,三个特征:黑、柔、近水。坎为水,水在五行里配黑色(北方玄色);水无定形,所以「柔」;那么物件自然跟水沾边。乾和坎正好一对:一个白一个黑,一个刚一个柔,一个是天上的圆,一个是地上的水。把它们并排一放,你会发现古人的分类表本身就是讲对称的。"
+      },
+      {
+        "type": "quote",
+        "original": "又艮为土中之物，瓦石之类，有气为成器之物，其色黄。逢兑克，无气，折伤之物。",
+        "translation": "又艮为土中之物,瓦石之类,有气为成器之物,颜色黄;逢兑相克而无气,是折伤之物。"
+      },
+      {
+        "type": "p",
+        "text": "艮为山,山是土石堆起来的,所以是「土中之物,瓦石之类」;土色黄。这里第一次把「有气」「无气」两头都说全了:有气,是烧好的砖瓦、打磨好的石器,叫「成器」;无气,就是碎瓦断石,叫「折伤」。同一块石头,做成了石砚是成器,敲碎了就是废料——差别不在材质,在状态。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "一处存疑",
+        "items": [
+          "「逢兑克」三个字照原文录、照站内译文译。但按常见的五行生克,兑属金、艮属土,是土生金,并非金克土;这里的「克」字该怎么理解(是泛说受损,还是底本有讹),书中没有解释,本文不替古人圆说,只如实标出这处与五行通则对不上。"
+        ]
+      },
+      {
+        "type": "quote",
+        "original": "又巽、震为竹木，有气为有用之物，为可食之物；无气为竹木之属。遇兑之属可食，当时之果物，色青。有气柔，无气刚。",
+        "translation": "又巽、震为竹木,有气为有用之物、可吃之物;无气为竹木之类。遇兑之类为可吃之物,是应时的果物,颜色青。有气则柔,无气则刚。"
+      },
+      {
+        "type": "p",
+        "text": "震、巽在五行里都属木,所以合在一格:竹木之类。有气,是有用的、甚至能吃的东西(笋、果、菜都是「木」长出来的);无气,就只是一截竹木。遇上兑(兑为口、为金),书里说是「可食」的「当时之果物」——兑主口,口一沾,东西就成了能吃的;「当时」是应季的意思,颜色青。"
+      },
+      {
+        "type": "p",
+        "text": "末尾「有气柔,无气刚」很值得停一下。这是一句反直觉的话:木头有生气的时候是柔的(嫩枝能弯),没生气的时候反倒硬了(枯枝一折就断)。你在路边掰过柳条和枯枝就懂:活着的柔,死了的脆硬。古人把这个生活经验直接写进了分类表。"
+      },
+      {
+        "type": "quote",
+        "original": "震、巽遇坎为污湿物，或有气；如无气，为烂朽之木。",
+        "translation": "震、巽遇坎为污湿之物,或者有气;如无气,为腐朽之木。"
+      },
+      {
+        "type": "p",
+        "text": "木碰上水(坎),就湿了、脏了,所以「污湿物」。水本来生木,所以说「或有气」——水浇着的木头可能还活着;要是没了生气,那就是泡烂的朽木。这一句展示了物象怎样「叠加」:单看震巽是竹木,单看坎是近水之物,两者一碰,就推出「湿木」「朽木」这样更具体的东西。"
+      },
+      {
+        "type": "widget",
+        "kind": "wuxing",
+        "props": {
+          "center": "木",
+          "mode": "both"
+        },
+        "caption": "以木为中心看生克:水生木(震巽遇坎「或有气」)、木生火(离卦「有水有木而火焚之」)、金克木(巽震「遇兑」)。点各行看它与木的关系——本章几处物象叠加就是沿着这几条线推的。"
+      },
+      {
+        "type": "quote",
+        "original": "离色亦，性柔，有水有木，而火焚之，必炭之类。有气，为价值可货之物。",
+        "translation": "离色赤,性柔,有水有木而被火焚烧,必是炭一类。有气,为有价值可卖之物。"
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "label": "留意用字",
+        "items": [
+          "原文作「离色亦」,不成句;离为火、火色赤,站内译文按「赤」译出,当是「赤」字形近而讹。引文保留底本原字,读时按「赤」理解。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "离为火,色赤。「有水有木,而火焚之,必炭之类」这一句的脑回路特别像一道推理题:木头被火烧过,外头又见了水(浇灭),剩下什么?——炭。木生火,火烧木,水灭火,三个五行一叠,结论是一块黑乎乎的炭。有气,则是能卖钱的东西。"
+      },
+      {
+        "type": "quote",
+        "original": "坤为土中之物，色黄而性温。兑为毁折之物，带口。",
+        "translation": "坤为土中之物,色黄而性温。兑为毁折之物,带口。"
+      },
+      {
+        "type": "p",
+        "text": "坤为地,也是土中之物、色黄;和艮比,坤多了一个「性温」——大地厚实温和。兑在八卦象里本有「毁折」「口」之象,所以是缺损了的、带口子的东西。想想一个有豁口的碗、一个开了口的袋子,就是兑的样子。"
+      },
+      {
+        "type": "figure",
+        "ftype": "列举",
+        "svg": "<svg viewBox=\"0 0 720 470\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"360\" y=\"34\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:22px\">万物戏验 · 八卦物品分类表</text><g><rect x=\"20\" y=\"56\" width=\"160\" height=\"180\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"100\" y=\"92\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:26px\">乾</text><text x=\"100\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">圆 · 白 · 性刚</text><text x=\"100\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">宝货之物</text><text x=\"100\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">有气：无价物</text></g><g><rect x=\"195\" y=\"56\" width=\"160\" height=\"180\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"275\" y=\"92\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:26px\">坎</text><text x=\"275\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">黑 · 性柔</text><text x=\"275\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">近水之物</text></g><g><rect x=\"370\" y=\"56\" width=\"160\" height=\"180\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"450\" y=\"92\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:26px\">艮</text><text x=\"450\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">土中 · 瓦石 · 黄</text><text x=\"450\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">有气：成器之物</text><text x=\"450\" y=\"196\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">逢兑无气：折伤</text></g><g><rect x=\"545\" y=\"56\" width=\"160\" height=\"180\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"625\" y=\"92\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:26px\">震 巽</text><text x=\"625\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">竹木</text><text x=\"625\" y=\"156\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">有气：有用 · 可食</text><text x=\"625\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">遇兑：应时果物</text><text x=\"625\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">遇坎：污湿 · 朽木</text></g><g><rect x=\"20\" y=\"256\" width=\"160\" height=\"180\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"100\" y=\"292\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:26px\">离</text><text x=\"100\" y=\"326\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">赤 · 性柔</text><text x=\"100\" y=\"356\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">水木被火焚：炭</text><text x=\"100\" y=\"382\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">有气：可货之物</text></g><g><rect x=\"195\" y=\"256\" width=\"160\" height=\"180\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"275\" y=\"292\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:26px\">坤</text><text x=\"275\" y=\"326\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">土中之物</text><text x=\"275\" y=\"352\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">色黄 · 性温</text></g><g><rect x=\"370\" y=\"256\" width=\"160\" height=\"180\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"450\" y=\"292\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:26px\">兑</text><text x=\"450\" y=\"326\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">毁折之物</text><text x=\"450\" y=\"352\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">带口</text></g><g><rect x=\"545\" y=\"256\" width=\"160\" height=\"180\" rx=\"8\" style=\"fill:none;stroke:var(--cinnabar);stroke-dasharray:6 4\"/><text x=\"625\" y=\"300\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:17px\">六虚冲破</text><text x=\"625\" y=\"340\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:22px\">空手</text><text x=\"625\" y=\"380\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:13px\">特例：无物</text></g><text x=\"360\" y=\"460\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:13px\">表中各项全据本章原文;未写到的(如乾无气、坎有气)一律留空不补</text></svg>",
+        "caption": "本章逐卦列出的物象汇成一张表:卦定「哪一类东西」,「有气 / 无气」定它是成器还是折伤。原文没说到的格子一律空着——书里只写了这些。出自《梅花易数》卷三「万物戏验」。"
+      },
+      {
+        "type": "h2",
+        "text": "五、全章的枢纽:什么叫「有气」"
+      },
+      {
+        "type": "quote",
+        "original": "凡占物，以春震巽、夏离、秋乾兑、冬坎皆当以为可用之物，成器之物。否则为无用之物。",
+        "translation": "凡占物,春季的震巽、夏季的离、秋季的乾兑、冬季的坎,都应当作为可用之物、成器之物;否则为无用之物。"
+      },
+      {
+        "type": "p",
+        "text": "前面反复出现的「有气」「无气」,到这一句才交了底:所谓有气,说白了就是「当令」——这个卦的五行,正好是眼下这个季节当家的那一行。春天木旺,所以春天起出震巽(木),就是可用之物;夏天火旺,离当令;秋天金旺,乾兑当令;冬天水旺,坎当令。不当令的,就是「无用之物」。"
+      },
+      {
+        "type": "p",
+        "text": "这个脑回路其实很朴素:古人看万物,看的是「时」。春天的竹笋是鲜的、能吃的,到了秋冬,同一根竹子就老了、硬了,只能当柴烧。木在春天「有气」,在秋天「无气」——这不是卦的玄学,而是一个农耕社会天天看在眼里的事实,被搬进了卦的体系里。"
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox=\"0 0 640 430\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px\">四季当令 · 何卦「有气」</text><circle cx=\"320\" cy=\"225\" r=\"150\" style=\"fill:none;stroke:var(--line)\"/><circle cx=\"320\" cy=\"225\" r=\"62\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\"/><text x=\"320\" y=\"218\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:17px\">当令 = 有气</text><text x=\"320\" y=\"244\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">可用 · 成器</text><g><rect x=\"255\" y=\"52\" width=\"130\" height=\"58\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"320\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:16px\">春 · 木旺</text><text x=\"320\" y=\"100\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:17px\">震 巽</text></g><g><rect x=\"470\" y=\"196\" width=\"130\" height=\"58\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"535\" y=\"220\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:16px\">夏 · 火旺</text><text x=\"535\" y=\"244\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:17px\">离</text></g><g><rect x=\"255\" y=\"340\" width=\"130\" height=\"58\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"320\" y=\"364\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:16px\">秋 · 金旺</text><text x=\"320\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:17px\">乾 兑</text></g><g><rect x=\"40\" y=\"196\" width=\"130\" height=\"58\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"105\" y=\"220\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:16px\">冬 · 水旺</text><text x=\"105\" y=\"244\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:17px\">坎</text></g><text x=\"320\" y=\"420\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:13px\">原文此句未列坤、艮(土),书中未说明其当令之时</text></svg>",
+        "caption": "本章判「可用 / 无用」的总则:卦的五行正当季节之令即「有气」。春震巽、夏离、秋乾兑、冬坎,均照原文;坤艮二土卦此句未列。出自《梅花易数》卷三「万物戏验」。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "一处留白",
+        "items": [
+          "细看会发现这句只列了六个卦,坤、艮两个土卦不在其中。按旺衰的一般讲法,土常被说成旺于四季末月,但本章这句没有写,书里也没补说。本文不替原书补上这一条,只指出:八卦之中,这条总则实际只覆盖了六个。"
+        ]
+      },
+      {
+        "type": "pull",
+        "text": "同一个卦象,当令时是成器的好物,失令时是折伤的废料——全章的枢纽,就在「有气」两个字。"
+      },
+      {
+        "type": "h2",
+        "text": "六、最后一句:空手"
+      },
+      {
+        "type": "quote",
+        "original": "值六虚冲破，则必无物而空手矣。",
+        "translation": "遇上六虚冲破,则必定无物而空手。"
+      },
+      {
+        "type": "p",
+        "text": "猜物游戏里最狡猾的一招,是对方手里根本没东西。书里给这种情形留了一个出口:遇到「六虚冲破」,就是空手。「六虚」一词,《系辞》里有「周流六虚」,通常指卦的六个爻位;但「六虚冲破」在本章怎么判定、冲破的是什么,原文没有展开,站内译文也照字面译出。诸家对梅花书里这类术语的读法本就不一,这里不替书补一条规则。"
+      },
+      {
+        "type": "p",
+        "text": "不过从思路上看,这一句很有意思:一张分类表如果没有「查无此物」这一格,就永远会硬塞一个答案。古人在表的末尾留了「空手」,等于承认:有时候盒子里本来就是空的。"
+      },
+      {
+        "type": "h2",
+        "text": "七、贯通:一张表,两把尺"
+      },
+      {
+        "type": "p",
+        "text": "把整章合起来看,射覆猜物用的是两把尺子叠在一起。第一把是「象」:卦管类别,乾是圆白坚硬,坎是黑柔近水,艮坤是土石,震巽是竹木,离是火与炭,兑是有口有缺。第二把是「气」:看这个卦是不是当令,当令则成器、可用、值钱,不当令则折伤、朽烂、无用。再加上卦与卦相遇时的生克叠加(木遇水则湿,木遇金则成可食之果,木水火相逢则成炭),就能从一个卦推到一件相当具体的东西。"
+      },
+      {
+        "type": "callout",
+        "tone": "note",
+        "label": "设想一下",
+        "items": [
+          "这很像一份二维表格:横轴是八卦(什么材质),纵轴是旺衰(什么状态),交叉格子里就是答案。「圆的白的硬的 × 当令」=珍宝;「土石 × 不当令」=碎瓦。整章就是在填这张表的格子。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "这套写法也正好显出梅花易数的性格。前面说过,它不像六爻纳甲那样给每一爻配干支六亲,它的主要语言是「象」。象是什么?就是一个卦能牵出来的一长串联想:乾——天——圆——金——白——刚——贵。本章就是把这些联想按「东西」这个主题,一格一格排好。所以与其说这一章在教怎么猜,不如说它在展示梅花易数的「词典」:一个卦,在「物」这个话题下能翻译成哪些词。"
+      },
+      {
+        "type": "p",
+        "text": "射覆这个游戏本身来源很古。《汉书·东方朔传》记汉武帝让术数家们猜盂下所覆之物,诸家不中而东方朔射中、受了赏赐;《三国志》方技传里的管辂也以射覆知名。这些是史书所记的故事,至于猜中靠的是什么,史家并没给出一套可复核的方法。《梅花易数》这一章,可以看成明人把这个古老游戏纳入自家卦象体系的一种写法——书中称之为「戏验」,自己也承认是「戏」。"
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "label": "划清界限",
+        "items": [
+          "本章读的是一份古代的「卦象—物类」联想体系,它怎么排、为什么这样排,可以一条条讲清;但用它猜物能不能猜中,书里只有「书中所载」的说法,没有可以复核的记录,无从验证。本文不评灵不灵,也不建议拿这张表去猜、去占任何事。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "八、落地:读这一章能带走什么"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "看懂古人的分类思维:八卦在这里本质上是一张联想分类表,每一项都能顺着「卦的本象 + 五行配色配性」推出来。读梅花其他章节遇到「某卦为某物」,不妨也试着自己倒推那条联想链,比死记更省力。",
+          "「时」比「质」更要紧:同一材质,当令则成器、失令则折伤——这是本章最有意思的一层。它反映的是农耕时代看万物的方式:东西的价值随时令变化。读古书时留意这层「时」的观念,很多看似玄的说法就落了地。",
+          "读术数书要分两层:「书里怎么说」可以讲透,「说的准不准」另当别论。本章留着「逢兑克」与五行通则对不上、坤艮未列四季、「六虚冲破」不详这几处空白,正好提醒我们,古书本身也有缝隙,不必替它补圆。"
+        ]
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox=\"0 0 640 300\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"16\" y=\"16\" width=\"608\" height=\"268\" rx=\"10\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"320\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:15px\">梅花易数 · 卷三 · 万物戏验</text><text x=\"320\" y=\"138\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:30px\">有气为成器之物</text><text x=\"320\" y=\"188\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:17px\">同一块瓦石,当令则成器,失令则折伤</text><line x1=\"250\" y1=\"218\" x2=\"390\" y2=\"218\" style=\"stroke:var(--cinnabar)\"/><text x=\"320\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:15px\">卦定其类 · 时定其用</text></svg>",
+        "caption": "金句卡:「有气为成器之物」出自本章艮卦一句,是全章「有气 / 无气」这把尺子说得最完整的一处。出自《梅花易数》卷三「万物戏验」。"
+      },
+      {
+        "type": "h2",
+        "text": "九、收束"
+      },
+      {
+        "type": "p",
+        "text": "回到开头那只攥紧的拳头。我们猜的时候,问的是「硬的软的、能不能吃、什么颜色」;《梅花易数》猜的时候,查的是「哪一卦、当不当令」。两者本质上都是在给世界分类,只不过古人的分类表是用八卦写的,还多了一把叫「时令」的尺子。至于拳头里究竟是什么——这一章不负责保证猜中,它留下的是一份明代人如何用卦象给万物编目的记录。读懂这份编目,本身就比猜中更有意思。"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《梅花易数》卷三「万物戏验」,站内第 1 段(本章唯一一段,含逐卦物象、四季当令总则与「六虚冲破」一句)。",
+          "《梅花易数》旧题宋邵雍撰,今本实出明人编集;书中占验与击鼠、观梅等事皆为书中所载传说。",
+          "本文起卦流程(先天八卦数、除八取卦、除六取动爻、互卦变卦、体用)据全书通行说法概述,本章原文未给起卦之数。",
+          "「周流六虚」见《周易·系辞下》;射覆故事见《汉书·东方朔传》、《三国志·魏书·方技传》管辂事。",
+          "原文「离色亦」之「亦」,站内译文作「赤」,本文从之。"
+        ]
+      }
+    ]
+  },
   "120": {
     "title": "白话梅花易数 · 卷三 · 占卜十应诀",
     "subtitle": "同一个卦，明天再得一次怎么办？——《梅花易数》给体用生克加上的十个「此时此地」",
@@ -36363,6 +37222,791 @@
           "《周易·说卦传》：八卦取象（乾为马、坤为牛、乾为金为玉、乾坤生六子等），为本章外应、人事应取象之所本",
           "《增删卜易》（清野鹤老人撰、李文辉增删）：六爻纳甲、世应、六亲、月建日辰之法，用作对照",
           "本站《梅花易数》站内译文与题解"
+        ]
+      }
+    ]
+  },
+  "121": {
+    "title": "白话梅花易数 · 卷三 · 论事十大应（论日辰秘文）",
+    "subtitle": "来问事的人是走着来、站着、躺着还是光着脚——这一章把它们也算进了卦外",
+    "centralIdea": "本章把求占者当下的十种姿态与神情（行、立、坐、卧、担、券、裹头、跣足、喜、怒）当作卦外之「应」，再配上五行，分说官司、求财、疾病、来客；它是梅花易数「观物取象」的思路一路推到来人身上的一份口诀速查表，书中所载如此，其对应关系无从验证，诸条之间也不尽自洽。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "一个人推门进来，要问一件官司。他是快步走进来的，还是站在门口不肯坐？是一进门就歪着身子躺下，还是光着脚、怒气冲冲？《梅花易数》卷三有一小章，专门回答一个问题：这些样子，在占者眼里各算什么。它只有十条，每条开头一个字——行、立、坐、卧、担、券、裹头、跣足、喜、怒——后面跟着几句关于官司、钱财、疾病的断语。字数不多，却很能看出这部书的「脑回路」：卦是算出来的，但算卦的人眼睛并没有闭上。"
+      },
+      {
+        "type": "h2",
+        "text": "先从一个谁都经历过的瞬间说起"
+      },
+      {
+        "type": "p",
+        "text": "你去找领导请假，还没开口，领导抬头扫了你一眼：「脸色这么差，家里出事了？」你去看病，老大夫先不摸脉，看你是捂着肚子进来的，还是被人搀着进来的，心里已经有了个方向。饭店的服务员看客人进门的步子，就知道这桌是来谈事的还是来吃饭的。"
+      },
+      {
+        "type": "p",
+        "text": "人从来者的样子先读出一层信息，这是再日常不过的事。《梅花易数》做的，是把这种日常的「看一眼」，写成了一张固定的对照表：走着来的怎样，站着的怎样，躺着的怎样；再配上五行，官司怎样、财怎样、病怎样。日常的「看一眼」是活的，会随人随事修正；写成表格以后，它就成了口诀。这一章的有趣和可疑，都在这一步上。"
+      },
+      {
+        "type": "h2",
+        "text": "这一章是什么、在哪里"
+      },
+      {
+        "type": "p",
+        "text": "先交代书。《梅花易数》旧题北宋邵雍（康节）所作，但宋代书目不见著录，今本是明人编集而成，书中各卷体例不一，口诀、占例、杂论混在一起，是一部层层累积的术数汇编。书序里那些击鼠枕破、观梅占花的故事，是书中所载的传说，不能当邵雍的真实生平来读。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "托名交代",
+        "items": [
+          "本站把「邵雍著」当作旧题来记，不当作信史。本章题下自称「论日辰秘文」，「秘文」二字是术数书的惯用招牌，不说明它真有什么秘传来历。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "本章在卷三，题作「论事十大应」，副题「论日辰秘文」。所谓「应」，是这部书的一个核心词：卦象之外、与占事同时出现的种种征兆。书里别处讲过天时、方位、声音、颜色、来人言语等等「外应」，本章则把镜头收得最窄——只看来问事的这个人，他此刻的身体姿态、穿戴和脸色。"
+      },
+      {
+        "type": "p",
+        "text": "几个字先扫清：「跣足」的跣读 xiǎn，光着脚；「裹头」是头上包着巾布；「呕气」即今语「怄气」；「却月」意思是过了这个月病才退；「孝至」指有丧服之事到来；「阴人」旧指妇人，「小口」指小孩。「券」字在这里究竟指什么姿态，书中没有交代，旧本传抄或有讹误，本站不作臆改，照录原字。"
+      },
+      {
+        "type": "figure",
+        "ftype": "列举",
+        "svg": "<svg viewBox=\"0 0 640 400\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:20px\">论事十大应 · 十种来人之象</text><g style=\"font-size:15px\"><rect x=\"20\" y=\"60\" width=\"112\" height=\"130\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"76\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:24px\">行</text><text x=\"76\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">木旺文书</text><text x=\"76\" y=\"155\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">属火官司</text><rect x=\"144\" y=\"60\" width=\"112\" height=\"130\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"200\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:24px\">立</text><text x=\"200\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">官司不发</text><text x=\"200\" y=\"155\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">病不凶</text><rect x=\"268\" y=\"60\" width=\"112\" height=\"130\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"324\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:24px\">坐</text><text x=\"324\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">有讼不成</text><text x=\"324\" y=\"155\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">主和劝</text><rect x=\"392\" y=\"60\" width=\"112\" height=\"130\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"448\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:24px\">卧</text><text x=\"448\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">欲起必作</text><text x=\"448\" y=\"155\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">阴人事</text><rect x=\"516\" y=\"60\" width=\"112\" height=\"130\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"572\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:24px\">担</text><text x=\"572\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">被人自惊</text><text x=\"572\" y=\"155\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">四肢沉重</text><rect x=\"20\" y=\"210\" width=\"112\" height=\"130\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"76\" y=\"245\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:24px\">券</text><text x=\"76\" y=\"280\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">官司不成</text><text x=\"76\" y=\"305\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">心下不安</text><rect x=\"144\" y=\"210\" width=\"112\" height=\"130\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"200\" y=\"245\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:24px\">裹头</text><text x=\"200\" y=\"280\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">立见口舌</text><text x=\"200\" y=\"305\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">阴人小口</text><rect x=\"268\" y=\"210\" width=\"112\" height=\"130\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"324\" y=\"245\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:24px\">跣足</text><text x=\"324\" y=\"280\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">破财惊慌</text><text x=\"324\" y=\"305\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">有孝至</text><rect x=\"392\" y=\"210\" width=\"112\" height=\"130\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"448\" y=\"245\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:24px\">喜</text><text x=\"448\" y=\"280\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">外人劝和</text><text x=\"448\" y=\"305\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">求财不许</text><rect x=\"516\" y=\"210\" width=\"112\" height=\"130\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"572\" y=\"245\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:24px\">怒</text><text x=\"572\" y=\"280\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">外人欺凌</text><text x=\"572\" y=\"305\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">主破财</text></g><text x=\"320\" y=\"378\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:13px\">前五：身体姿态　·　中三：模样穿戴（「券」义未详）　·　后二：脸上神情</text></svg>",
+        "caption": "本章十条一览：每格摘该条两处断语，书中所载如此。出自《梅花易数》卷三「论事十大应」。"
+      },
+      {
+        "type": "h2",
+        "text": "先补一课：卦是怎么来的，应又是什么"
+      },
+      {
+        "type": "p",
+        "text": "要明白这一章站在哪儿，得先知道梅花易数平时怎么起卦。它的招牌做法是「以数起卦」：把眼前能数的东西——年月日时、字的笔画、物件的件数、声音的响数——变成数，再按先天八卦数（乾一、兑二、离三、震四、巽五、坎六、艮七、坤八）换成卦。"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "取数",
+            "text": "按书中所列之法取得两个数（如年月日之和为一数，再加时辰为另一数）。"
+          },
+          {
+            "title": "得上下卦",
+            "text": "各数除以八，看余数对应先天八卦数中的哪一卦；整除则取坤（八）。"
+          },
+          {
+            "title": "得动爻",
+            "text": "两数中的总数除以六，余几即第几爻动；整除则取第六爻。"
+          },
+          {
+            "title": "排本卦、互卦、变卦",
+            "text": "本卦是起出来的那一卦；取其二至四爻、三至五爻为互卦；动爻阴阳翻转得变卦。"
+          },
+          {
+            "title": "分体用、看生克",
+            "text": "动爻所在的那个经卦为「用」，不动的为「体」；再看用卦、互卦、变卦的五行对体卦是生是克。"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "这是书里反复讲的主干。但这部书从来不认为卦就是全部。它说，卦起出来之后，还要看「应」——同一时刻，耳朵听到什么、眼睛看到什么、来人带着什么。卦好比一张底片，应好比冲洗时打上的一缕光，书里的意思是两者合起来才读得出画面。本章就是这许多「应」里离占者最近的一种：来人自己的样子。"
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "label": "一处说明",
+        "items": [
+          "本章十条里没有一个数，也不涉及起卦的演算，所以这里只讲书中的规则，不另举数字演示。本文讲的是书里怎么说、为什么这么说，不是一份可以照着拿去占事的说明书。"
+        ]
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox=\"0 0 640 330\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:19px\">梅花易数里「卦」与「应」的位置</text><rect x=\"30\" y=\"55\" width=\"260\" height=\"190\" rx=\"10\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"160\" y=\"85\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:17px\">以数起卦</text><text x=\"160\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">取数 → 除八得上下卦</text><text x=\"160\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">总数除六得动爻</text><text x=\"160\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">本卦 · 互卦 · 变卦</text><text x=\"160\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">体用生克</text><rect x=\"350\" y=\"55\" width=\"260\" height=\"190\" rx=\"10\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"480\" y=\"85\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:17px\">卦外之应</text><text x=\"480\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">天时 · 方位 · 声音 · 颜色……</text><text x=\"480\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">本章：来人之象</text><text x=\"480\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">行立坐卧担 · 券裹头跣足</text><text x=\"480\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px\">喜怒 · 再配五行</text><line x1=\"160\" y1=\"245\" x2=\"300\" y2=\"280\" style=\"stroke:var(--line);stroke-width:1.5\"/><line x1=\"480\" y1=\"245\" x2=\"340\" y2=\"280\" style=\"stroke:var(--line);stroke-width:1.5\"/><rect x=\"240\" y=\"278\" width=\"160\" height=\"40\" rx=\"8\" style=\"fill:none;stroke:var(--cinnabar)\"/><text x=\"320\" y=\"304\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:15px\">合而断之（书中所载）</text></svg>",
+        "caption": "左边是全书反复讲的起卦主干，右边是卦外诸应；本章只占右栏中的一小格——来人自身之象。示意书中体系，不代表其断法可验。"
+      },
+      {
+        "type": "h2",
+        "text": "逐条走读：十种样子，十组断语"
+      },
+      {
+        "type": "p",
+        "text": "读之前先说一个贯穿全章的疑点：每条里反复出现「属木」「属火」「水土」，可书里没说「属」的是什么。题下既称「论日辰」，有可能指当天日辰的五行；也有可能指卦中体用的五行，或所问之事的五行。本章没有交代，各家读法也不一。本站译文按字面照译为「属木」「属火」，下文也不替原书补出主语。"
+      },
+      {
+        "type": "quote",
+        "original": "一行：问官事，属木，旺木有文书；属火，有官司；财金，财有至。",
+        "translation": "一、行：问官府之事，属木，木旺有文书；属火，有官司；财属金，财有到来。"
+      },
+      {
+        "type": "p",
+        "text": "第一条是「行」，来人是走着、动着的。走动的意象，书里接上的是「事在动」：木旺就有文书往来，属火则成官司，问财见金则财到。脑回路大概是这样——人在动，事也在动，动起来的事要么化成公文，要么化成争讼。木和文书挂钩，在术数书里很常见：木主生长、主文章，纸笔簿册也被归在木下。"
+      },
+      {
+        "type": "quote",
+        "original": "有客至问病，人火潮热，金水米浆。",
+        "translation": "有客来问病，人属火则潮热，属金水则米浆。"
+      },
+      {
+        "type": "p",
+        "text": "同一条后半问病：属火则潮热，属金水则「米浆」——大约是说只能进些米汤稀粥。火对热，水对稀汤，这是最直接的类比取象。这里照录书中原话，只说明它的取象逻辑，不涉及任何病症判断。"
+      },
+      {
+        "type": "quote",
+        "original": "二立：官司不发，木土无金，大小口舌，病不凶。",
+        "translation": "二、立：官司不发作，木土而无金，有大小口舌，病不凶。"
+      },
+      {
+        "type": "p",
+        "text": "「立」是站着不动。站着，事情就停在原地：官司不发作，只有大小口舌，病也不凶。和「行」一比，逻辑立刻清楚了——动则事发，静则事停。下半句「财水土，有贵人至，文书发动」，又让站着的人在水土之下等来贵人和文书，可见「静」也不是一概无事。"
+      },
+      {
+        "type": "quote",
+        "original": "三坐：问官司，有讼不成。主财属火，主和劝。",
+        "translation": "三、坐：问官司，有诉讼而不成。主财属火，主调停劝和。"
+      },
+      {
+        "type": "p",
+        "text": "「坐」比站更稳一层：有讼，但打不成；财属火则「和劝」，有人出来调停。坐下来谈，事情就往和解走——这几乎是一个现代人也能顺口说出的联想。后面「金败财，木得财」，以及病「却月」（过月方退）、「犯林木神，有祸不凶」，把五行和鬼神之说也一并搅了进来，是旧时民间术数的常见底色。"
+      },
+      {
+        "type": "callout",
+        "tone": "note",
+        "label": "设想一下",
+        "items": [
+          "把「行—立—坐」排成一列看：走着来的，事正在动；站着的，事停在半空；坐下的，事要落地成和。书里大约是用身体的「动静程度」去比附事情的「进展程度」，这正是梅花易数「观物取象」的老办法——只是这回观的「物」是人。"
+        ]
+      },
+      {
+        "type": "quote",
+        "original": "四卧：问官司侧睡者，欲起必作，主阴人事。",
+        "translation": "四、卧：问官司而侧睡的人，想起身必发作，主妇人之事。"
+      },
+      {
+        "type": "p",
+        "text": "「卧」又反了过来：侧身躺着的人，书里说「欲起必作」——一要起身，事就要发作。静到极处反而蓄着一个动，这是很典型的阴阳转化思路。「主阴人事」，大约因卧属阴，所以牵到妇人身上。五行这头：金有财，火则事发破财，土水无财难成，土木有财。注意这里的「水土」是坏的，到了第二条「立」却是有贵人、文书发动的好兆——同一对五行，换个姿态就换了说法。"
+      },
+      {
+        "type": "quote",
+        "original": "五担：官司被人自惊，与面说人成口舌。",
+        "translation": "五、担：官司是被人自相惊扰，当面与人说话就成口舌。"
+      },
+      {
+        "type": "p",
+        "text": "「担」是挑着担子来的。书里给了两层断语：一是官司多是自相惊扰、当面一说就成口舌；二是病有冲犯，「四肢沉重不能起」。后一层与担子压身的意象正好对得上，取象几乎是字面的。问音信见水土得财，金木则有客到来，又是另一套对应。"
+      },
+      {
+        "type": "quote",
+        "original": "六券：官司不成，火有财，水土有灾。",
+        "translation": "六、券：官司不成，属火有财，水土有灾。"
+      },
+      {
+        "type": "p",
+        "text": "「券」这一条，姿态本身书里没交代，前面已说过不作臆改。断语是：官司不成，火有财，水土有灾，心下不安，有贵人，主口舌，不凶。值得一提的是「火有财」——在全章其他各条里，火多和官司、破财、惊恐连在一起，这里却独主有财。这正好提醒读者：本章不是一张「火一律凶」的公式表，而是每条各自成句的口诀。"
+      },
+      {
+        "type": "quote",
+        "original": "七裹头：官司立见口舌。火，大官司；水土比和。",
+        "translation": "七、裹头：官司立刻见口舌。属火，是大官司；水土则比和。"
+      },
+      {
+        "type": "p",
+        "text": "「裹头」，头上包着巾布。这一条的断语是「口舌怄气」，病主「阴人小口灾」，即妇人小孩之灾。火是大官司，水土则「比和」——比和是术数行话，指五行相同、不生不克、彼此相安。「财无，小人分上」，财不在自己手里，落在小人身上。"
+      },
+      {
+        "type": "quote",
+        "original": "八跣足：官司破财，外人欺，心下惊慌。",
+        "translation": "八、跣足：官司破财，外人欺侮，心下惊慌。"
+      },
+      {
+        "type": "p",
+        "text": "光着脚来，旧时多半是出了急事、仓皇奔走，或者是守丧——古礼居丧有徒跣之仪。这条的两层断语恰好都能对上：官司上是破财、被欺、惊慌；病上是「有孝至」，丧服之事到来。属火主破财，属土不凶。这一条的取象最能看出古人的生活底子：脱了鞋这件事，在当时本身就带着慌乱或哀戚的意味。"
+      },
+      {
+        "type": "quote",
+        "original": "九喜：官司自己无主，外人有请，劝官司。有酒肉，别人事。",
+        "translation": "九、喜：官司自己没有主张，外人有请托，劝和官司。有酒肉，是别人的事。"
+      },
+      {
+        "type": "p",
+        "text": "最后两条从身体转到了脸上。「喜」是面带喜色：官司自己拿不定主意，有外人来请托劝和；有酒肉，但那是别人的事；口舌纷纷，求财不成，不凶。一张笑脸并不被读成「好事临门」，而是「事情不在你手里，热闹是别人的」——这个转折颇有意思，书里的「喜」更像是被人拉着走的随和。"
+      },
+      {
+        "type": "quote",
+        "original": "十怒：官司主外人欺凌，不见官，主破财。倚人脱卸，火惊病凶。",
+        "translation": "十、怒：官司主外人欺凌，不见官，主破财。倚靠他人脱身卸责，属火主惊，病凶。"
+      },
+      {
+        "type": "p",
+        "text": "「怒」与「喜」相对：外人欺凌，不见官，破财；要靠别人才能脱身卸责；属火主惊，病凶。怒气在脸上，书里读出的是受了欺压。喜是被人劝，怒是被人欺——两条放在一起，主语都不是来人自己，事情的主动权都在「外人」手里。"
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox=\"0 0 600 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"14\" y=\"14\" width=\"572\" height=\"272\" rx=\"14\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"300\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:14px\">梅花易数 · 卷三 · 论事十大应</text><text x=\"300\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:26px\">九喜：官司自己无主，</text><text x=\"300\" y=\"175\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:26px\">外人有请，劝官司。</text><line x1=\"220\" y1=\"205\" x2=\"380\" y2=\"205\" style=\"stroke:var(--cinnabar);stroke-width:1.5\"/><text x=\"300\" y=\"240\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:15px\">笑着来的人，事情的主意却不在他手里</text></svg>",
+        "caption": "金句卡：第九条「喜」。书中把面带喜色读成「事由外人劝和」，而非好事临门；此为书中所载之取象，不作灵验背书。"
+      },
+      {
+        "type": "h2",
+        "text": "十条合看：一张从「看人」长出来的口诀表"
+      },
+      {
+        "type": "p",
+        "text": "十条读完，可以退一步看它的整体样子。它有一条明线，也有许多断头。"
+      },
+      {
+        "type": "p",
+        "text": "明线是「以身比事」。行、担是动，事也在动——有文书、有官司、有自惊；立、坐是静，事也停——官司不发、讼而不成、主和劝；卧是静极而将动，所以「欲起必作」；跣足、裹头带着当时的生活意味——慌乱、守丧、包头遮掩；喜怒直接读成别人怎样待你——劝你或欺你。这条线背后，是梅花易数一贯的「万物皆可取象」：天上一片云、地上一声响能起卦，来人的一个姿势当然也能算作一种应。"
+      },
+      {
+        "type": "pull",
+        "text": "这一章把「象」的范围从天上地下，一路收到了来问事的那个人身上。"
+      },
+      {
+        "type": "p",
+        "text": "断头在五行。同是「水土」，在「立」里有贵人、文书发动，在「卧」里无财难成，在「担」里问信得财，在「券」里有灾，在「裹头」里比和；同是「火」，大多主官司、破财、惊，却在「坐」里主和劝、在「券」里主有财。各条五行的取义并不能归成一条统一的规则，也没有交代「属」的到底是日辰、卦还是事。这说明它更像是把若干条各自流传的口诀收在一处，而不是一套推出来的体系。"
+      },
+      {
+        "type": "p",
+        "text": "还有一个值得留意的地方：十条几乎都在讲官司。行是「问官事」，立、坐、卧、担、券、裹头、跣足、喜、怒，每一条第一句都落在官司上，其次才是财、病、客。这或许透露了这份口诀原本流传的场合——旧时找人问事，打官司是最让人坐立不安的一类，所以口诀先替这类人准备了答案。站在文献研习的角度，这比断语本身更有意思：它让我们看见，一份术数口诀是被什么样的问题「喂」大的。"
+      },
+      {
+        "type": "callout",
+        "tone": "note",
+        "label": "打个比方",
+        "items": [
+          "这张表有点像旧时店铺柜台下压着的一张「应对单」：客人怎么进门，伙计就照单上那一句先接话。单子写得越死，越省事，也越离开了眼前那个具体的人。本章的十条，就是这样一张被写死了的单子。"
+        ]
+      },
+      {
+        "type": "widget",
+        "kind": "wuxing",
+        "props": {
+          "center": "火",
+          "mode": "both"
+        },
+        "caption": "点开看五行生克的一般关系，再回头对照本章：同一个「火」，在各条里的取义并不一致——本章的五行用法是各条口诀自成其说，不是从这张生克图推出来的。"
+      },
+      {
+        "type": "p",
+        "text": "再往深一层说，这张表的内在逻辑，其实就是开头那个日常瞬间——领导看你脸色、大夫看你步子——被固定成了条文。日常的观察会被下一句话、下一个动作修正；而一旦成了「卧者欲起必作，主阴人事」这样的条文，它就不再接受修正，只等着被套用。这一步之后它说的话，没有任何办法检验：坐着来问的人官司是否真的「有讼不成」，书里没有给出任何可核查的记录，本站也不作灵验与否的判断。"
+      },
+      {
+        "type": "h2",
+        "text": "放到术数书的谱系里看"
+      },
+      {
+        "type": "p",
+        "text": "和同组另一部卜筮书《增删卜易》比，差别很明显。《增删卜易》走的是六爻纳甲一路：摇钱成卦，每爻配上地支和六亲，以世爻、应爻、用神为主，拿月建、日辰去衡量各爻的旺衰。它也讲「日辰」，但那个日辰是参与爻的旺相休囚计算的，是卦内的一环。本章题下也写着「论日辰」，内容却几乎全在来人的姿态神情上，与纳甲家那种严密的日辰用法并不是一回事。"
+      },
+      {
+        "type": "list",
+        "items": [
+          "起卦：梅花以数起卦（时间、字数、物数皆可），六爻纳甲多以钱摇卦。",
+          "核心：梅花看体用生克，纳甲看用神与世应。",
+          "卦外：梅花很看重外应——声音、方位、来人之象，本章即其一；纳甲更强调卦内的日月建对各爻的作用。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "也正因为梅花易数把外应抬得这么高，它在后世常被说成「心易」——起卦的数可以随手取，真正吃功夫的是占者临场的观察与联想。这个说法有它的道理，但也正好暴露了它的软肋：观察和联想越要紧，断语就越依赖占者个人，越难有统一的标准可以复核。本章十条各说各话的五行取义，就是这种软肋落在纸面上的样子。"
+      },
+      {
+        "type": "p",
+        "text": "这种「看来人」的思路，在旧时的相术、拆字、乃至中医的「望诊」里都有影子：古人普遍相信，人的形貌动静会把内里的事情透出来。但相似之处只到「重视观察」为止。医家的望诊与本章各有其源流，本章的断语是占事口诀，本站只作文献研习，不把它们当成一回事，也不据此下任何判断。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "版本存疑",
+        "items": [
+          "《梅花易数》今传诸本分卷与文字颇有出入，本章十条的字句、尤其「券」等字，各本或有异文。本站以所据底本照录，未作校改。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "读这一章，能带走什么"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "辨层次。同一部《梅花易数》里，起卦的算法是一层（规则明确、可复算），外应口诀是另一层（各条自成其说、彼此不尽一致）。读术数书时先分清自己在读哪一层，比囫囵吞下整本书要清楚得多。",
+          "看清「观察」与「定式」的分界。来人的样子透露信息，这是人人都有的常识；把它写成「某姿态主某事」的定式，就跨出了常识，进入了无从验证的地带。本章恰好是这条分界线的一个标本。",
+          "读其思路，不取其用。这一章值得研习的是古人怎样取象、怎样把身边一切都纳入「应」的框架；它不是一份可以拿来判断他人或自己之事的工具，本站也不作这样的用法提示。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "收束"
+      },
+      {
+        "type": "p",
+        "text": "回到开头那个推门进来的人。走着来的、站着的、坐下的、侧卧的、挑担的、包着头的、光着脚的、笑着的、怒着的——在《梅花易数》卷三的这一页上，他们每一个都被翻译成了一句关于官司、钱财和疾病的话。这些话照录在这里，书中所载如此；它们是否应验，书里没有给出凭据，我们也不替它作保。真正留下来值得看的，是那双眼睛：起卦的人算完了数，还要抬头看一看来人。这部书把这一看写成了口诀，我们今天读它，读的是这一看背后的古人心思。"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《梅花易数》卷三「论事十大应（论日辰秘文）」，本站原文第 1–10 段（旧题邵雍撰，实为明人编集）。",
+          "本站《梅花易数》译文与注释，同章。",
+          "以数起卦、体用生克之法：见本站《梅花易数》前卷相关各章。",
+          "六爻纳甲对照：本站《增删卜易》相关各章。"
+        ]
+      }
+    ]
+  },
+  "122": {
+    "title": "白话梅花易数 · 卷三 · 卦应（与前八卦类象，大同小异，观者可以互参）",
+    "subtitle": "一本「象」的字典：乾卦拆成十一门，其余七卦照录《说卦》",
+    "centralIdea": "「卦应」是梅花易数的类象对照表：起出卦只得到几个符号，要把符号读成人事，靠的是这张把八卦挂到万物上的表；乾一卦被细分为天文、官贵、疾病等十一门，示范了怎样把《说卦传》的古象按日常门类重新归档，而书自己也说象「随时有异，不拘于一」。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "起卦起出来的，只是几根爻、两个卦名。可「乾」到底指一位老人、一块金子、一场雪，还是一个脾气硬的上司？《梅花易数》卷三「卦应」这一章，就是回答这个问题的那本字典。它把乾拆成十一个门类，把其余七卦直接接上《说卦传》的原文。看懂这张表，就看懂了梅花易数「看象说话」最底层的零件。"
+      },
+      {
+        "type": "h2",
+        "text": "一个谁都有过的瞬间：输入法里的候选词"
+      },
+      {
+        "type": "p",
+        "text": "打开手机输入法，敲一个拼音「jin」，候选框里一下跳出一长串：金、今、近、进、紧、斤、禁……同一个音底下挂着几十个字。到底选哪个，输入法自己不知道，得看你前后在说什么——说天气，大概是「今天」；说首饰，大概是「金」；说路程，大概是「近」。"
+      },
+      {
+        "type": "p",
+        "text": "八卦在梅花易数里的处境，和这个拼音几乎一模一样。卦是起出来了，可一个「乾」字底下，挂着天、君、父、头、金、玉、冰、马、果子……几十个意思。占的人要从里面挑一个「对得上眼前这件事」的，这一步，书里叫取象。而「卦应」这一章，就是那个候选词表本身。"
+      },
+      {
+        "type": "callout",
+        "tone": "note",
+        "label": "设想一下",
+        "items": [
+          "如果说起卦是「打出拼音」，那么本章就是「词库」：它不负责告诉你选哪个字，只负责把一个卦能指的东西尽量列全、分好门类。挑哪一个，书里另有体用生克那一套来管。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "立个骨架：这一章在哪里，说了什么"
+      },
+      {
+        "type": "p",
+        "text": "先交代书的来历。《梅花易数》旧题北宋邵雍（字尧夫，谥康节）所作，书里还讲了他击破鼠枕、见枕中字，观梅占出女子折花之类的故事。这些故事都是书中所载的传说，不当史实读；学界一般认为此书是明代人编集而成的术数书，托名于邵雍。"
+      },
+      {
+        "type": "p",
+        "text": "再看这一章。标题后面跟着一句编者的交代：「与前八卦类象，大同小异，观者可以互参」——书里前面已经列过一份八卦类象，这里再给一份，两份大体相同、细处有出入，请读者对照着看。也就是说，编者自己就承认，这类对照表不止一个版本。"
+      },
+      {
+        "type": "p",
+        "text": "全章站内分作 20 段，结构很不均匀："
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "站内第 1 段：乾的总说，先录《说卦传》的乾象，再补《九家易》的四个逸象，然后讲乾在上下卦的不同、乾的性情与方位。",
+          "站内第 2 至 12 段：把乾拆成天文、天气、凶盗、官贵、身体、性情、声音、信音、事意、疾病、附药十一门，一门一行。",
+          "站内第 13 至 20 段：坤、震、巽、坎、离、艮、兑七卦，几乎逐字就是《说卦传》第十一章的原文，没有再分门类。"
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "版本存疑",
+        "items": [
+          "站内底本只给乾一卦细分了门类，其余七卦只录《说卦》原文。是原书本来只拿乾做示范，还是流传中后面七卦的细目脱落了，本站无从断定，这里如实说明。另外，第 18、19 两段本是一句「其于木也，为坚多节」，底本在「为」字后面断开了，读时连起来看即可。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "本章生僻字不少，先把读音摆出来，后面走读时就不再一一打断："
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "頄（qiú）：颧骨。",
+          "旉（fū）：花朵铺开。",
+          "苍筤（cāng láng）：青色的幼竹。",
+          "萑苇（huán wěi）：芦苇一类。",
+          "馵（zhù）：马后左足白。",
+          "的颡（dì sǎng）：额头有白斑。",
+          "矫輮（jiǎo róu）：把弯的弄直、把直的揉弯。",
+          "眚（shěng）：灾损。",
+          "蠃（luǒ）：螺；果蓏（guǒ luǒ）：瓜果。",
+          "阍寺（hūn sì）：守门人与宫中小臣。",
+          "黔喙（qián huì）：黑嘴。",
+          "刚卤（gāng lǔ）：坚硬的盐碱地。",
+          "乾卦（离卦那一条里读 gān）：干燥之卦。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "先补一课：类象是在哪一步登场的"
+      },
+      {
+        "type": "p",
+        "text": "要明白这张表的用处，得先知道梅花易数的卦是怎么来的。这一章本身没有占例，也没有给数，所以这里只把书中通行的算法讲个框架，不代入任何具体的数。"
+      },
+      {
+        "type": "p",
+        "text": "梅花易数和六爻、大衍筮法最大的不同，是它不摇钱、不揲蓍，而是「以数起卦」：把眼前碰到的东西——年月日时、字的笔画、物件的数目、听到的声响——折成数，再把数换成卦。换算用的是先天八卦数：乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "取数定上下卦",
+            "text": "取得的数除以八，看余数落在先天数的哪一卦；余数为零就当作八，即坤。一般先得上卦，再以另一数（或两数相加）同法得下卦。",
+            "state": "done"
+          },
+          {
+            "title": "除六定动爻",
+            "text": "把数（书中常用总数，有时再加上时辰数）除以六，余几就是第几爻动，余零当作六，即上爻动。",
+            "state": "done"
+          },
+          {
+            "title": "本卦、互卦、变卦",
+            "text": "起出的是本卦；取本卦第二至四爻为下互、第三至五爻为上互，组成互卦；把动爻阴阳翻转，得变卦。书里把三卦依次看作事情的起头、过程、结局。",
+            "state": "done"
+          },
+          {
+            "title": "分体用",
+            "text": "动爻所在的那个三画卦叫「用」，不动的那个叫「体」。书里以体代表占的人或主事一方，以用代表所占之事。",
+            "state": "done"
+          },
+          {
+            "title": "看生克",
+            "text": "按八卦五行——乾兑金、震巽木、坎水、离火、坤艮土——看用与体之间是相生、相克还是比和，书里据此论事之成败顺逆。",
+            "state": "done"
+          },
+          {
+            "title": "查类象",
+            "text": "到这里才用得上本章：用卦、互卦、变卦各是什么卦，就到对照表里找跟所占之事同一门类的象，把符号说成具体的人、物、事。",
+            "state": "now",
+            "badge": "本章"
+          }
+        ]
+      },
+      {
+        "type": "widget",
+        "kind": "wuxing",
+        "props": {
+          "center": "金",
+          "mode": "both"
+        },
+        "caption": "乾在五行属金。点开各行，看金生水、土生金、金克木、火克金这几条线——书中体用生克就是在这张图上比对的；图只排关系，不作判断。"
+      },
+      {
+        "type": "p",
+        "text": "顺带一提，同样是「卜筮」，《增删卜易》那一路的六爻纳甲走的是另一条路：铜钱摇出六爻，给每一爻配上干支（纳甲），再装六亲、定世应，主要看「用神」的旺衰动静。梅花易数则不装干支六亲，重在八卦本身的五行生克与类象，再参看起卦时眼前出现的「外应」。所以在梅花易数里，八卦类象表的分量要比在六爻里重得多——它几乎是断语的全部素材来源。"
+      },
+      {
+        "type": "h2",
+        "text": "逐段走读：乾，一个字撑开的世界"
+      },
+      {
+        "type": "quote",
+        "original": "乾为天、为圆、为君、为父、为首、为金、为玉、为寒、为冰、为大赤、为良马、为老马、为瘠马、为驳马、为木果。",
+        "translation": "乾象征天、象征圆、象征君主、象征父亲、象征头、象征金、象征玉、象征寒、象征冰、象征大红色、象征良马、象征老马、象征瘦马、象征毛色斑驳的马、象征树上的果实。"
+      },
+      {
+        "type": "p",
+        "text": "这一串不是梅花易数的发明，而是原封不动抄自《易传·说卦》第十一章。先别急着觉得它杂乱，顺着古人的脑回路走一遍，会发现它几乎是从「天」这一个字派生出来的："
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "天在最上、周而复始地转——所以为圆；天统领万物——所以在国是君、在家是父、在身是头。",
+          "天的德性是「健」、是纯刚——所以取最硬最纯的东西：金、玉。",
+          "乾在后天方位居西北，那是入冬的方向——所以为寒、为冰。",
+          "大赤是盛阳之色，纯阳之卦配最浓的红。",
+          "马的四种：良马、老马、瘠马、驳马，都在讲「健行」的不同样子；孔颖达疏的大意是，良马取其健之善，老马取其健之久，瘠马骨多、取其健之甚。",
+          "木果：果子圆、结在树梢，旧注说像星辰挂在天上。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "打个比方：这像是一个词根往外长出的派生词。「天」是词根，「圆」「君」「首」「金」都是它在不同领域里的投影。记住这个派生逻辑，后面那十一门就不难懂了。"
+      },
+      {
+        "type": "quote",
+        "original": "《九家易》云：「为龙、为直、为衣、为言。」",
+        "translation": "《九家易》说：「（乾）象征龙、象征直、象征衣、象征言。」"
+      },
+      {
+        "type": "p",
+        "text": "《九家易》相传是集汉代荀爽等九家《易》说的本子，原书已不传，有一批《说卦》里没有的卦象靠它保存下来，后人称为「逸象」。朱熹《周易本义》在《说卦》乾象之后也引了「荀九家」这四个象。龙取其飞腾在天，直取其刚而不曲，衣取其覆盖在上，言取其发号施令。梅花易数的编者把它们补在这里，说明这张表从一开始就是「拼」出来的：经典原文打底，再一层层往上加。"
+      },
+      {
+        "type": "quote",
+        "original": "如姤、遁、否、履、无妄、讼、同人七卦，乾在上，刚在外。如大有、泰、大壮、夬、需、大畜、小畜七卦，乾在下，刚于内。",
+        "translation": "如姤、遁、否、履、无妄、讼、同人七卦，乾在上卦，是刚在外。如大有、泰、大壮、夬、需、大畜、小畜七卦，乾在下卦，是刚在内。"
+      },
+      {
+        "type": "figure",
+        "ftype": "列举",
+        "svg": "<svg viewBox='0 0 680 260' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><rect x='10' y='10' width='660' height='240' rx='10' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='340' y='40' text-anchor='middle' style='fill:var(--ink);font-size:17px'>乾与另七卦相重：一上一下，各得七卦</text><text x='70' y='100' text-anchor='middle' style='fill:var(--cinnabar);font-size:15px'>乾在上</text><text x='70' y='120' text-anchor='middle' style='fill:var(--ink-soft);font-size:12px'>刚在外</text><text x='140' y='100' text-anchor='middle' style='fill:var(--ink);font-size:16px'>姤</text><text x='140' y='122' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>乾/巽</text><text x='218' y='100' text-anchor='middle' style='fill:var(--ink);font-size:16px'>遁</text><text x='218' y='122' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>乾/艮</text><text x='296' y='100' text-anchor='middle' style='fill:var(--ink);font-size:16px'>否</text><text x='296' y='122' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>乾/坤</text><text x='374' y='100' text-anchor='middle' style='fill:var(--ink);font-size:16px'>履</text><text x='374' y='122' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>乾/兑</text><text x='452' y='100' text-anchor='middle' style='fill:var(--ink);font-size:16px'>无妄</text><text x='452' y='122' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>乾/震</text><text x='530' y='100' text-anchor='middle' style='fill:var(--ink);font-size:16px'>讼</text><text x='530' y='122' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>乾/坎</text><text x='608' y='100' text-anchor='middle' style='fill:var(--ink);font-size:16px'>同人</text><text x='608' y='122' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>乾/离</text><line x1='40' y1='145' x2='640' y2='145' style='stroke:var(--line)'/><text x='70' y='185' text-anchor='middle' style='fill:var(--cinnabar);font-size:15px'>乾在下</text><text x='70' y='205' text-anchor='middle' style='fill:var(--ink-soft);font-size:12px'>刚于内</text><text x='140' y='185' text-anchor='middle' style='fill:var(--ink);font-size:16px'>大有</text><text x='140' y='207' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>离/乾</text><text x='218' y='185' text-anchor='middle' style='fill:var(--ink);font-size:16px'>泰</text><text x='218' y='207' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>坤/乾</text><text x='296' y='185' text-anchor='middle' style='fill:var(--ink);font-size:16px'>大壮</text><text x='296' y='207' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>震/乾</text><text x='374' y='185' text-anchor='middle' style='fill:var(--ink);font-size:16px'>夬</text><text x='374' y='207' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>兑/乾</text><text x='452' y='185' text-anchor='middle' style='fill:var(--ink);font-size:16px'>需</text><text x='452' y='207' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>坎/乾</text><text x='530' y='185' text-anchor='middle' style='fill:var(--ink);font-size:16px'>大畜</text><text x='530' y='207' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>艮/乾</text><text x='608' y='185' text-anchor='middle' style='fill:var(--ink);font-size:16px'>小畜</text><text x='608' y='207' text-anchor='middle' style='fill:var(--ink-faint);font-size:11px'>巽/乾</text><text x='340' y='238' text-anchor='middle' style='fill:var(--ink-soft);font-size:12px'>小字为「上卦/下卦」；另外七个经卦在上下两排里各出现一次</text></svg>",
+        "caption": "站内第 1 段所列的十四卦：乾与其余七卦相重，乾居上卦为「刚在外」，居下卦为「刚于内」。卦名据原文，上下卦为对应六十四卦的通行卦体。"
+      },
+      {
+        "type": "p",
+        "text": "这一句的脑回路很简单，却很要紧：同一个乾，放在外面和放在里面，意思不一样。乾在上卦，是刚强摆在外头、看得见；乾在下卦，是刚强藏在里头、垫在底下。重卦一共六十四个，除去乾自己，和乾相重的恰好十四个，编者一个不漏地列了出来。后面「事意」那一门说乾在上卦为体面人家、在下卦为强横之辈，就是从这里接下去的。"
+      },
+      {
+        "type": "quote",
+        "original": "乾坤刚柔，四发变八，惟六动随时有异，不拘于一。",
+        "translation": "乾坤刚柔，由四象发展变为八卦，只是六爻之动随时不同，不拘泥于一种。"
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox='0 0 600 300' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><rect x='12' y='12' width='576' height='276' rx='12' style='fill:var(--paper-raised);stroke:var(--line)'/><line x1='60' y1='70' x2='540' y2='70' style='stroke:var(--line)'/><text x='300' y='120' text-anchor='middle' style='fill:var(--ink);font-size:26px'>乾坤刚柔，四发变八，</text><text x='300' y='165' text-anchor='middle' style='fill:var(--ink);font-size:26px'>惟六动随时有异，不拘于一。</text><line x1='60' y1='205' x2='540' y2='205' style='stroke:var(--line)'/><text x='300' y='240' text-anchor='middle' style='fill:var(--ink-soft);font-size:14px'>《梅花易数》卷三 · 卦应</text><rect x='500' y='225' width='40' height='40' rx='4' style='fill:none;stroke:var(--cinnabar)'/><text x='520' y='252' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px'>象</text></svg>",
+        "caption": "站内第 1 段的这一句，是整张类象表的「使用说明」：表是死的，爻动随时而变，取哪个象不能拘于一种。"
+      },
+      {
+        "type": "p",
+        "text": "这是全章最值得停下来的一句。前面刚列完一大串象，编者马上补一句：别拿它当死表。乾坤刚柔从四象演为八卦，可六爻一动，处境随时不同，所以取象「不拘于一」。用前面输入法的比方说，就是候选词表给你了，但具体选哪个，要看你在打什么话。这句话等于提前承认：同一张表，不同的人、不同的事，会读出不同的东西。"
+      },
+      {
+        "type": "quote",
+        "original": "乾性温而刚直，位西北，不居子午而居戌亥。",
+        "translation": "乾的性情温和而刚直，方位在西北，不居子午而居戌亥。"
+      },
+      {
+        "type": "p",
+        "text": "这里用的是后天八卦的方位：离南、坎北、震东、兑西，乾在西北。十二地支排成一圈，子在正北、午在正南，西北那一格正对着戌、亥两支。所以说乾「不居子午而居戌亥」——它不占南北正位，而落在西北的角上。顺带一提，先天八卦图里乾是在正南的，这一句明白交代用的是后天方位，免得两套图读混。"
+      },
+      {
+        "type": "quote",
+        "original": "附于礼王，则为刚善，为明；不附于礼法，则为刚恶，为凶暴。",
+        "translation": "依附于礼法，就是刚而善，为光明；不依附于礼法，就是刚而恶，为凶暴。"
+      },
+      {
+        "type": "p",
+        "text": "前半句底本作「礼王」，后半句作「礼法」，前后对举，前者当是字讹，站内译文统一按「礼法」译出。意思是：同一股刚强，守着规矩就是刚善、光明，越出规矩就是刚恶、凶暴。脑回路像一把刀——在厨师手里切菜，在强盗手里伤人，刀还是那把刀。乾象里既有「君」「父」「朝贵」，下文又有「贼」「强横」，并不矛盾，就是这一句在打底。"
+      },
+      {
+        "type": "h2",
+        "text": "十一门：把《说卦》改装成一本生活分类账"
+      },
+      {
+        "type": "p",
+        "text": "从站内第 2 段起，画风一变：不再是《说卦》那种「为某、为某」的长串，而是像记账一样，按门类一行一行地列。这是梅花易数这类占书最有特色的地方——它要应付的是日常百事：问天气、问官司、问病、问信，所以要把古老的卦象重新归到这些问题底下。"
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox='0 0 640 430' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><line x1='320' y1='210' x2='320' y2='50' style='stroke:var(--line)'/><line x1='320' y1='210' x2='406' y2='75' style='stroke:var(--line)'/><line x1='320' y1='210' x2='466' y2='144' style='stroke:var(--line)'/><line x1='320' y1='210' x2='478' y2='233' style='stroke:var(--line)'/><line x1='320' y1='210' x2='441' y2='315' style='stroke:var(--line)'/><line x1='320' y1='210' x2='365' y2='363' style='stroke:var(--line)'/><line x1='320' y1='210' x2='275' y2='363' style='stroke:var(--line)'/><line x1='320' y1='210' x2='199' y2='315' style='stroke:var(--line)'/><line x1='320' y1='210' x2='162' y2='233' style='stroke:var(--line)'/><line x1='320' y1='210' x2='174' y2='144' style='stroke:var(--line)'/><line x1='320' y1='210' x2='234' y2='75' style='stroke:var(--line)'/><circle cx='320' cy='210' r='34' style='fill:var(--paper-raised);stroke:var(--cinnabar)'/><text x='320' y='219' text-anchor='middle' style='fill:var(--cinnabar);font-size:26px'>乾</text><rect x='272' y='37' width='96' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='320' y='55' text-anchor='middle' style='fill:var(--ink);font-size:13px'>天文·雪</text><rect x='358' y='62' width='96' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='406' y='80' text-anchor='middle' style='fill:var(--ink);font-size:13px'>天气·寒</text><rect x='418' y='131' width='96' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='466' y='149' text-anchor='middle' style='fill:var(--ink);font-size:13px'>凶盗·贼</text><rect x='430' y='220' width='96' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='478' y='238' text-anchor='middle' style='fill:var(--ink);font-size:13px'>官贵·朝贵</text><rect x='393' y='302' width='96' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='441' y='320' text-anchor='middle' style='fill:var(--ink);font-size:13px'>身体·顶</text><rect x='317' y='350' width='96' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='365' y='368' text-anchor='middle' style='fill:var(--ink);font-size:13px'>性情·刚健</text><rect x='227' y='350' width='96' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='275' y='368' text-anchor='middle' style='fill:var(--ink);font-size:13px'>声音·商</text><rect x='151' y='302' width='96' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='199' y='320' text-anchor='middle' style='fill:var(--ink);font-size:13px'>信音·召命</text><rect x='106' y='220' width='112' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='162' y='238' text-anchor='middle' style='fill:var(--ink);font-size:13px'>事意·形象之家</text><rect x='126' y='131' width='96' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='174' y='149' text-anchor='middle' style='fill:var(--ink);font-size:13px'>疾病·寒热</text><rect x='186' y='62' width='96' height='26' rx='5' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='234' y='80' text-anchor='middle' style='fill:var(--ink);font-size:13px'>附药·丸子</text><text x='320' y='415' text-anchor='middle' style='fill:var(--ink-soft);font-size:12px'>每门只摘一例，全文见站内第 2—12 段</text></svg>",
+        "caption": "乾卦的十一门：书中把《说卦》式的象重新归到天气、官事、疾病、音信等日常门类之下，每门各取一例示意，全文见站内第 2 至 12 段。"
+      },
+      {
+        "type": "p",
+        "text": "天文、天气两门最短：雪、老阳、寒。雪和寒接着前面的「寒」「冰」；老阳是筮法里的术语，大衍筮法揲出「九」叫老阳，纯阳之数，正配纯阳之卦。"
+      },
+      {
+        "type": "quote",
+        "original": "凶盗：军弓手、贼、强横、停尸。",
+        "translation": "凶险盗贼方面：军中弓手、贼、强横之徒、停放的尸体。"
+      },
+      {
+        "type": "p",
+        "text": "这一门就是前面「不附于礼法，则为刚恶」的落地：刚强走偏，就是贼、是强横之徒。军弓手，大概取乾属金、金为兵刃；停尸，书里没说理由，或许是从「寒」「冰」与金的肃杀之气联想而来——这只是推测，书中未作解释。"
+      },
+      {
+        "type": "quote",
+        "original": "官贵：朝贵、盐司、大守、座主。",
+        "translation": "官员贵人方面：朝中显贵、盐务官、太守、座主。"
+      },
+      {
+        "type": "p",
+        "text": "乾为君，往下顺推就是官场里地位高的人。「大守」即太守，古书常把「太」写作「大」。有意思的是「盐司」与「座主」：盐司是专管盐政的衙门官，座主是科举时代考中的人对主考官的称呼。这些都是很具体的官场用语，透露出这张表是按编者所处时代的社会生活编的，而不是从《周易》本身推出来的。"
+      },
+      {
+        "type": "p",
+        "text": "身体一门，乾为首，所以是头顶、面颊、颧骨；「頄」字见于夬卦九三爻辞「壮于頄」，指颧骨。性情一门「刚健正直、尊重、好高、战吉」，好高是乾的毛病一面，战吉则又是刚健的长处。声音一门「正、清、商」：古人以五音配五行，商音属金，乾属金，所以配商。"
+      },
+      {
+        "type": "quote",
+        "original": "信音：朝信改、召命、荐举、关升、义亲。",
+        "translation": "音信方面：朝廷来信改任、召见的诏命、荐举、升迁调动、结义之亲。"
+      },
+      {
+        "type": "p",
+        "text": "「信音」就是问消息、等音信时的取象。乾为君、为言（前面《九家易》的逸象），于是来自上头的文书——调任、召见、举荐、升迁——都归到乾下面。「义亲」大概取乾为父，引申为不是血亲却以父兄相待的关系。"
+      },
+      {
+        "type": "quote",
+        "original": "事意：上卦为形象之家，下卦为强横之辈。",
+        "translation": "事情的意象：乾在上卦为有体面形象的人家，在下卦为强横之辈。"
+      },
+      {
+        "type": "p",
+        "text": "这一句和前面「乾在上，刚在外」「乾在下，刚于内」是接着的：同一个乾，摆在上面，是撑得起门面的体面人家；压在下面，就成了强横之辈。位置一变，意思就变，这正是「随时有异，不拘于一」的一个具体例子。"
+      },
+      {
+        "type": "quote",
+        "original": "疾病：于太阳脉弦紧，天威所罚、上壅目熟、寒热。",
+        "translation": "疾病方面：太阳经脉象弦紧，是天威所罚，上部壅塞、眼目发热、忽冷忽热。"
+      },
+      {
+        "type": "p",
+        "text": "乾为首、为上，所以病象落在头面上部；乾为寒，所以有寒热。「目熟」站内译作眼目发热，疑「熟」与「热」形近而讹。「天威所罚」则是把乾为天直接搬到病因上，带着很浓的旧时观念。下一门附药只有两个字「丸子」——乾为圆，药丸也是圆的。"
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "label": "一处提醒",
+        "items": [
+          "这里的「疾病」「附药」是占书里的类象条目，是古人把卦象往各种事情上投射的产物，不是医学记录，更不是诊疗依据。本文只讲书里怎么写、为什么这样联想，读者有任何身体不适，请找医生。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "其余七卦：原样搬来的《说卦》"
+      },
+      {
+        "type": "p",
+        "text": "乾之后，书里不再分门，而是直接把《说卦传》第十一章的原文一卦一段地录进来。读这七段，不妨也像读乾那样，找它的「词根」。"
+      },
+      {
+        "type": "quote",
+        "original": "坤为地、为母、为布、为釜、为吝啬、为均、为子母牛、为大舆、为文、为众、为柄、其于地也为黑。",
+        "translation": "坤象征地、象征母亲、象征布、象征锅、象征吝啬、象征均平、象征带着小牛的母牛、象征大车、象征文采、象征众多、象征把柄，对于土地而言象征黑色。"
+      },
+      {
+        "type": "p",
+        "text": "坤的词根是「地」：地能承载、能包容、能生养。所以为母、为子母牛（母牛带着小牛，生养之象），为大舆（大车，承载），为釜（锅，能容纳、能把生的煮熟），为众（大地上万物众多）。吝啬则是「收藏而不施」的一面，均是大地对万物一视同仁的一面。它和乾恰好一一对着：乾为父、坤为母，乾为圆、坤为布（铺开的平面），乾为大赤、坤其于地也为黑。"
+      },
+      {
+        "type": "quote",
+        "original": "震为雷、为龙、为玄黄、为旉、为大涂、为长子、为决躁",
+        "translation": "震象征雷、象征龙、象征青黄相杂之色、象征花的铺展、象征大路、象征长子、象征决断躁动"
+      },
+      {
+        "type": "p",
+        "text": "震是一阳生在两阴之下，词根是「动」，是从底下冒出来的那一股劲：雷在地下发声，花朵铺开（旉），大路（大涂）四通八达，长子是父母之后第一个出来的。马的善鸣、举足，庄稼的「反生」（种子顶着壳破土而出），都是这股从下往上的冲劲。"
+      },
+      {
+        "type": "quote",
+        "original": "其于人也、为寡发、为广颡、为多白眼、为近利市三位、其究为躁卦。",
+        "translation": "对于人而言，象征头发稀少、象征额头宽阔、象征眼白多、象征近于牟利、在市场上居三位；它的终极为躁卦。"
+      },
+      {
+        "type": "p",
+        "text": "巽的词根是「入」与「风」：风无孔不入，所以为木（树根钻入土中）、为绳直、为工、为进退不果。这一句有一处需要交代：通行本《说卦传》作「为近利市三倍」，意思是做买卖能获三倍之利；此处底本作「三位」，站内译文按字面译出。两字形近，当以通行本为参照，但本文不改底本原字，只把异文摆出来。"
+      },
+      {
+        "type": "quote",
+        "original": "坎为水、为沟渎、为隐伏、为矫輮、为弓轮、其于人也、为加忧、为心病、为耳痛、为血卦、为赤",
+        "translation": "坎象征水、象征沟渠、象征隐伏、象征矫直揉曲、象征弓和车轮；对于人而言，象征增加忧愁、象征心病、象征耳痛、为血卦、象征赤色"
+      },
+      {
+        "type": "p",
+        "text": "坎是一阳陷在两阴之中，词根是「陷」与「水」：水往低处流，藏在沟渠、隐伏不见；把木头矫正、揉弯，做成弓和车轮，都要靠水与火的功夫。落到人身上，是陷在里面出不来的忧、心病；血像水一样在身体里流，所以为血卦、为赤。后面说「为月、为盗」，月是夜里的水之精，盗是隐伏在暗处的人。"
+      },
+      {
+        "type": "quote",
+        "original": "离为火、为日、为电、为中女、为甲胄、为戈兵、其于人也、为大腹、为乾卦、为鳖、为蟹、为蠃、为蚌、为龟、其于木也、为科上槁。",
+        "translation": "离象征火、象征日、象征电、象征中女、象征铠甲头盔、象征兵器；对于人而言，象征大腹，为干燥之卦，象征鳖、象征蟹、象征螺、象征蚌、象征龟；对于树木而言，象征中空而上部枯槁。"
+      },
+      {
+        "type": "p",
+        "text": "离的卦画是外两阳、中一阴，外实内虚，词根是「丽」（附着）与「明」。外实内虚的东西都归它：甲胄外坚，鳖、蟹、螺、蚌、龟都是硬壳包着软肉，大腹也是外鼓中空，树木则是中空而上部枯槁。这里的「乾卦」读作 gān，是火性干燥之意，和八卦里的乾（qián）不是一回事，最容易读岔。"
+      },
+      {
+        "type": "quote",
+        "original": "艮为山、为径路、为小石、为门阙、为果蓏、为阍寺、为指、为狗、为鼠、为黔喙之属",
+        "translation": "艮象征山、象征小路、象征小石、象征门楼宫阙、象征瓜果、象征守门的阍人与宫中的寺人、象征手指、象征狗、象征鼠、象征黑嘴一类的鸟兽"
+      },
+      {
+        "type": "p",
+        "text": "艮是一阳止于二阴之上，词根是「止」：山不动，门阙挡人，守门人阍寺管人出入，狗看门，手指能抓住、按住东西。山间小路、小石，都是山的零件。末句「其于木也，为坚多节」在站内断成了第 18、19 两段，树木坚硬多节，也是「止」——长到那里就停住、结成节。"
+      },
+      {
+        "type": "quote",
+        "original": "兑为泽、为少女、为巫、为口舌、为毁折、为附决、其于地也、为刚卤、为妾、为羊。",
+        "translation": "兑象征泽、象征少女、象征巫、象征口舌、象征毁坏折断、象征附着决断；对于土地而言，象征坚硬的盐碱地，象征妾、象征羊。"
+      },
+      {
+        "type": "p",
+        "text": "兑是一阴在两阳之上，卦形像一张开口，词根是「说」（悦）与「口」：泽水使万物喜悦，少女、巫靠口说话，口舌是非也出在口上。毁折、附决是兑属金、秋天草木折落之象；刚卤是泽水蒸干后留下的硬盐碱地。"
+      },
+      {
+        "type": "h2",
+        "text": "贯通：一张会生长的对照表"
+      },
+      {
+        "type": "p",
+        "text": "把整章连起来看，脉络就清楚了。它有三层："
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "最底层是《说卦传》：先秦到汉初的《易》学已经给每个卦挂上了一串象，这是经典原文，梅花易数原样照录。",
+          "第二层是汉代的逸象：《九家易》补出《说卦》里没有的龙、直、衣、言，后人收集起来，层层累加。",
+          "最上层是占书自己的门类：天文、官贵、疾病、信音……这是为了应付日常百事而重新归档，里面有盐司、座主这样带着时代印记的词，明显出于后人之手。"
+        ]
+      },
+      {
+        "type": "pull",
+        "text": "卦象不是一张查好就能用的死表，而是一张随用随长的联想网；本章自己说得明白：「不拘于一」。"
+      },
+      {
+        "type": "p",
+        "text": "所以「卦应」在书里的用处，是给占的人一套「从卦到事」的翻译词库。起卦得到符号，书里以体用生克定吉凶方向，再由类象把方向落成具体的人和物。这三步里，起卦和生克都有算法可循；唯独取象这一步，书里交给了「随时有异」——要靠占的人自己判断眼前这件事该取哪一门、哪一个。"
+      },
+      {
+        "type": "p",
+        "text": "这也正是这套方法在方法论上最难检验的地方。一个乾，可以是雪、是上司、是金子、是头疼、是一封调令。候选越多，事后就越容易对得上——说中了，是取象精当；没说中，可以说取错了象。编者在标题里说两份类象表「大同小异」，在正文里说「不拘于一」，坦白地承认了这一点。至于书中所载那些取象如神的占例，是灵验还是事后附会，书里无法自证，本文也不替它下结论。"
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "label": "一处澄清",
+        "items": [
+          "本文讲的是这张表是怎么编出来的、每个象从哪里联想而来，不是一份可以拿去起卦断事的使用手册。书里怎么断，照书讲；断得准不准，无从验证，本站不作背书。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "落地：读这一章，能带走什么"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "看懂一种古老的分类思维。古人不按物理成分分类，而按「性情相似」分类：凡是刚的、圆的、在上的，都归乾；凡是外硬内软的，都归离。读古书、读类书时，常会碰到这种归类法，认得它，许多看似莫名其妙的并列就讲得通了。",
+          "分清「经典原文」与「后人添加」。同一张表里，《说卦》、汉代逸象、后出的占书门类叠在一起。读任何一部托名古人的书，都值得像这样把层次一层层剥开，问一句：这句话是谁、在什么时候加上的。",
+          "认清联想与因果的分别。「乾为圆，药丸也圆」是联想，不是因果。这种联想在诗歌、修辞里很有意思，但它本身证明不了任何事——这条界线，读术数书时要时时记着。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "收束：回到那个候选框"
+      },
+      {
+        "type": "p",
+        "text": "回到开头那个输入法。拼音「jin」底下列着几十个字，输入法再聪明，也只能把候选摆出来；你要说的到底是「今天」还是「金子」，得由你自己的那句话决定。"
+      },
+      {
+        "type": "p",
+        "text": "《梅花易数》的「卦应」，就是这样一个候选框。它把一个乾撑开成天、君、父、金、雪、贼、朝贵、丸子，把其余七卦接回《说卦》的源头，然后留下一句「随时有异，不拘于一」。读懂这张表，就读懂了梅花易数怎样把几根爻说成一桩桩人间事——也就看清了，这套说法的灵活，恰恰也是它最无从检验的地方。"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《梅花易数》卷三「卦应」，站内第 1—20 段（旧题宋邵雍撰，实为明人编集）",
+          "《周易·说卦传》第十一章（本章乾象及坤、震、巽、坎、离、艮、兑七卦类象所本）",
+          "孔颖达《周易正义·说卦》疏（乾为良马、老马、瘠马诸象之释）",
+          "朱熹《周易本义·说卦》所引荀九家逸象（乾「为龙、为直、为衣、为言」）",
+          "《周易·夬》九三爻辞「壮于頄」（「頄」字释义）",
+          "《增删卜易》（六爻纳甲之法，用以对照梅花易数的起卦与断法）"
         ]
       }
     ]
