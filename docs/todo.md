@@ -38,7 +38,7 @@
 | 11a | 白话 神峰通考 缺 106 章(原文 8.4 万字) | 实耗约 2600 万 | **12-14 已成**(136/136) |
 | 11b | 白话 增删卜易 缺 106 章(7.1 万字) | 实耗约 2600 万 | **12-14 已成**(142/142) |
 | 11c | 白话 梅花易数 缺 101 章(2.7 万字) | 实耗约 2400 万 | **12-14 已成**(122/122) |
-| 11d | 白话 紫微斗数全书 缺 65 章(2.9 万字) | 约 1800 万 | 12-14 铺第一批 7–37(24 章);剩 38 起约 41 章,周额度到 38% 停在 40% 线前。续跑:`BAIHUA_CORPORA=mingli BAIHUA_BOOKS=ziwei node scripts/baihua-step.mjs` 后按 LAUNCH 起(脚本 >512KB 须拆半) |
+| 11d | 白话 紫微斗数全书缺 40 章 + 命理探原缺 135 章(**12-16 起改由 Codex 写**,owner 拍板) | Codex gpt-6-astra xhigh,约 7–8 万 token / 章,估 33–50 点;守卫 97% | 12-16:第 38 章(Codex 加厚第二稿,主会话改三处)已装。批跑 `scripts/desk/jobs/baihua-codex.mjs`(prep / run / stats / collect / mark,用法见文件头),写法照 38 章四条改法 + 防御句硬指标(≤10,闸 14);产物 `scripts/.desk-jobs/baihua-codex/out/`,Claude 分批抽读 → `collect` → `assemble-baihua.mjs` → `mark` → check-data → commit |
 | 11e | 白话 命理探原 换底本后约 150 篇(已有 25 篇要按新底本复核) | 约 4000 万 | 等 1b |
 | 12 | 命理探原整本 Codex 独立核查提案待审(12-15) | 审:Claude 主会话约 0.3–0.5 点 | Codex 已跑完(`scripts/desk/jobs/tanyuan-check.mjs`,76 单元约 200 万 token):改 297 · 存疑 41(译文 195 / 锚注 102 / 延伸 41),报告 `scripts/.desk-jobs/tanyuan-check/report.md`;试跑两单元抓到真错(序「醉醒」指醉醒子)。周额度 40% 线停审,12-21 重置后逐条审 → 译文改 `scripts/authored/mingli-translations.json` + fetch-corpus mingli(只许 tanyuan translation 变)、锚注改 `zhushi-anchored/tanyuan.json`、延伸改 `yanyi.json` → check-data |
 | 13 | ~~观数新五本典故~~ | — | **12-15 已做**(4b19218b:Codex 归并 + 写故事 + 复核,主会话审改;新 34 条、旧卡挂用处 6 处,a367–a400;新五本有了典故页) |

@@ -78,11 +78,18 @@ const instruction = (u) => {
 ━━━━━━━━━━━━━━━━━━━━
 【加厚版写法——同组已上线的一篇试写稿被人工审读挑出四个毛病,本篇一开始就避开】
 
-一 · 要「白话」,别写成研究笔记。不要「观念结构」「形象资源」「文本内部的技术尺度」这类论文腔。每个抽象处落一个具体比喻或生活场景(全篇 4–6 个,各管一处,别一个比喻贯到底,也别堆砌);多写「书的脑回路是这样的:……所以……于是……」式的推理链;句子短,少用「其」「之」「此」与长定语。下面是本站已上线同类篇的几段,**学语气与讲法,不抄内容**:
+一 · 要「白话」,别写成研究笔记。不要「观念结构」「形象资源」「文本内部的技术尺度」这类论文腔。每个抽象处落一个具体比喻或生活场景(各管一处,别一个比喻贯到底,也别堆砌);多写「书的脑回路是这样的:……所以……于是……」式的推理链;句子短,少用「其」「之」「此」与长定语。下面是本站已上线同类篇的几段,**学语气与讲法,不抄内容**:
 
 ${STYLE}
 
-二 · 免责话集中说一次。红线照守,但开头立骨架处用一个 callout(tone 取 mute 或 warn)交代「本站照录原书、不背书、不教排盘论命」,落地处再收一次,其余段落正常讲书,不要逐段挂「这不等于 / 这不证明 / 不能据此」。全篇这类否定式声明 ≤12 处。对女命、僧道、贵贱等旧时偏见的批判保留,讲一次讲透即可。
+二 · 免责话、防御句集中说一次,正文别「护着自己写」。红线照守,但开头立骨架处用一个 callout(tone 取 mute 或 warn)交代「本站照录原书、不背书、不教排盘论命」,落地处再收一次,其余段落正常讲书。对女命、僧道、贵贱等旧时偏见的批判保留,讲一次讲透即可。
+同组上一篇自动稿的毛病是满篇防御句:「不能」18 处、「并不」10 处,而本站同类好稿全篇只有 2–5 处。下面这类句子**一句都不要写**:
+  ✗「不能据此把这些话都坐实为陈抟亲授。」  ✗「这里并没有细说……因而也不必替它编出一段性格成长史。」
+  ✗「不过,比方到这一步就该停:……」  ✗「把接不上的地方留在眼前。」  ✗「相邻篇章能补充词义,也要各守自己的说话范围。」
+  ✗「不能径直换成现代医学上的疾病名」「并不是把人说成别的物种」(读者本来就不会这么想,不必预先辩解)
+要讲分歧就正面讲「这里有两种读法:一是……二是……,原文没交代哪种对」,一处说清,不要每段都退半步。
+**硬指标:正文(quote 与 figure 以外)里「不能 / 不宜 / 不该 / 不必 / 并不 / 并非 / 不等于 / 不代表 / 不意味 / 不证明」合计 ≤ 10 处;交稿前自己数一遍**(例:\`node -e 'const t=JSON.stringify(require("./result.json").blocks.filter(b=>b.type!=="quote"&&b.type!=="figure"));console.log((t.match(/不能|不宜|不该|不必|并不|并非|不等于|不代表|不意味|不证明/g)||[]).length)'\`),超了就把句子改成正面陈述。
+比喻要真用起来:全篇至少 5 处具体比喻或生活场景(「像……」「好比……」「打个比方」),每个比喻展开两三句讲到位,别一提就收。
 
 三 · 放回全书讲透。${DOMAIN[inp.book]}当前目录的 book.json 是《${bookTitle}》全书原文与站内译文(chapters[].no / title / paragraphs[].original / translation),**自己检索**与本章相关的别篇(同一星曜 / 术语 / 格局 / 人物),挑 6–15 句原话作互见材料。引别篇时:只能在 p 段里用「」行内引述并注明篇名(如「本书《某某》说……」),**不标段号**;quote 块只引本章原文;「站内第 N 段」只指本章。书里没有的具体规则(庙旺宫位、安星细节、格局成立条件)不要自己补,宁可多用书里的原话。
 
@@ -99,7 +106,7 @@ ${JSON.stringify(inp.schema)}`
 
 const JARGON = /题供|quote ?块|本稿|第[一二]稿|提示语|book\.json|result\.json|schema/
 const CURLY = /[“”‘’]/
-const NEG = /不等于|不证明|不代表|不意味着|不能据此|不可据此/g
+const NEG = /不能|不宜|不该|不必|并不|并非|不等于|不代表|不意味|不证明/g
 const textOf = (d) => JSON.stringify(d.blocks.filter((x) => x.type !== 'figure').map((x) => [x.text, x.items, x.original, x.translation, x.caption, x.steps]))
 
 function validate(u, r) {
@@ -118,7 +125,9 @@ function validate(u, r) {
   if (words < b.min) return { ok: false, why: `正文 ${words} 字,不足 ${b.min}` }
   if (figs + wid < b.minFig) return { ok: false, why: `图 ${figs}+件 ${wid},不足 ${b.minFig}` }
   if (r.featured || r.hero) { delete r.featured; delete r.hero }
-  const neg = (textOf(r).match(NEG) || []).length
+  const body = JSON.stringify(r.blocks.filter((x) => x.type !== 'figure' && x.type !== 'quote'))
+  const neg = (body.match(NEG) || []).length
+  if (neg > 14) return { ok: false, why: `防御句 ${neg} 处(限 10,宽容到 14)` }
   return { ok: true, out: { book: inp.book, no: inp.no, words, figs, widgets: wid, neg, data: r } }
 }
 
