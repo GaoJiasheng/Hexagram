@@ -54,6 +54,8 @@ export const BATCHES = {
   xindg: { kind: 'allusion', group: 'xin', books: inGroup('xin') },
   zhongyidg: { kind: 'allusion', group: 'zhongyi', books: inGroup('zhongyi') },
   minglidg: { kind: 'allusion', group: 'mingli', books: inGroup('mingli') },
+  // 2026-12-15 观数扩书五本补典故(minglidg 那一轮在 12-03,新五本还没进书桌);产出改号后并进 minglidg.json
+  minglidg2: { kind: 'allusion', group: 'mingli', books: ['shenfeng', 'tanyuan', 'zengshan', 'meihua', 'ziwei'] },
 }
 // 2026-12-02 推到其余几组:各组的红线(站内各组既定口径,CLAUDE.md「必守的规矩」)
 export const RED_OF_BATCH = {
