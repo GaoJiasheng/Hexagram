@@ -135,13 +135,15 @@ export function* walkSegs(bookId) {
 }
 
 // ———— Codex 子进程(照 notes-codex.mjs:stdin 关掉,不然 codex 会卡在等输入) ————
-export const TIMEOUT = 20 * 60 * 1000
+export const TIMEOUT = Number(process.env.CODEX_TIMEOUT_MIN || 20) * 60 * 1000
 export function runCodex(tag, instruction, files, { timeout = TIMEOUT } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `desk-concepts-${tag}-`))
   for (const [from, to] of files) fs.copyFileSync(from, path.join(tmp, to))
   const t0 = Date.now()
   return new Promise((resolve) => {
-    const p = spawn('codex', ['exec', '--skip-git-repo-check', '-C', tmp, '-s', 'workspace-write', instruction], { stdio: ['ignore', 'pipe', 'pipe'] })
+    // 换模型 / 推理强度只走环境变量(CODEX_MODEL、CODEX_EFFORT),不设则用 ~/.codex/config.toml 的默认
+    const extra = [...(process.env.CODEX_MODEL ? ['-m', process.env.CODEX_MODEL] : []), ...(process.env.CODEX_EFFORT ? ['-c', `model_reasoning_effort=${process.env.CODEX_EFFORT}`] : [])]
+    const p = spawn('codex', ['exec', ...extra, '--skip-git-repo-check', '-C', tmp, '-s', 'workspace-write', instruction], { stdio: ['ignore', 'pipe', 'pipe'] })
     let log = ''
     p.stdout.on('data', (d) => { log += d }); p.stderr.on('data', (d) => { log += d })
     const timer = setTimeout(() => p.kill('SIGKILL'), timeout)
