@@ -39,6 +39,21 @@
       ],
       "port": 8788,
       "autoPort": false
+    },
+    {
+      "name": "bh-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8791",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/private/tmp/claude-501/-Users-gavin-work-hexagram/28a9a0d6-cb56-4c13-b080-0e9cc409ebd2/scratchpad/bh"
+      ],
+      "port": 8791,
+      "autoPort": false
     }
   ]
 }
