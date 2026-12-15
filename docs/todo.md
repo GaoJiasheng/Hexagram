@@ -40,6 +40,8 @@
 | 11c | 白话 梅花易数 缺 101 章(2.7 万字) | 实耗约 2400 万 | **12-14 已成**(122/122) |
 | 11d | 白话 紫微斗数全书 缺 65 章(2.9 万字) | 约 1800 万 | 12-14 铺第一批 7–37(24 章);剩 38 起约 41 章,周额度到 38% 停在 40% 线前。续跑:`BAIHUA_CORPORA=mingli BAIHUA_BOOKS=ziwei node scripts/baihua-step.mjs` 后按 LAUNCH 起(脚本 >512KB 须拆半) |
 | 11e | 白话 命理探原 换底本后约 150 篇(已有 25 篇要按新底本复核) | 约 4000 万 | 等 1b |
+| 12 | 命理探原整本 Codex 独立核查提案待审(12-15) | 审:Claude 主会话约 0.3–0.5 点 | Codex 已跑完(`scripts/desk/jobs/tanyuan-check.mjs`,76 单元约 200 万 token):改 297 · 存疑 41(译文 195 / 锚注 102 / 延伸 41),报告 `scripts/.desk-jobs/tanyuan-check/report.md`;试跑两单元抓到真错(序「醉醒」指醉醒子)。周额度 40% 线停审,12-21 重置后逐条审 → 译文改 `scripts/authored/mingli-translations.json` + fetch-corpus mingli(只许 tanyuan translation 变)、锚注改 `zhushi-anchored/tanyuan.json`、延伸改 `yanyi.json` → check-data |
+| 13 | ~~观数新五本典故~~ | — | **12-15 已做**(4b19218b:Codex 归并 + 写故事 + 复核,主会话审改;新 34 条、旧卡挂用处 6 处,a367–a400;新五本有了典故页) |
 
 白话现状(12-14 核):除新五本外,全站白话只缺两处,都是定过的——三命通会精选 75 篇(定稿即精选)、五行大义 41/48(跳过 7 个表 / 段目章)、难经封关。
 **合计**:在跑 + 必做的 1a、1b、8 ≈ 12–13 点;之后白话 11 分批铺、每周拉到 95% 为止(owner 12-14 定);本周额度 79%,12-14 17:00 重置,1a 跨重置跑完。

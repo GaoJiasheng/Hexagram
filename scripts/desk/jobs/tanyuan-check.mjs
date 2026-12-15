@@ -89,8 +89,8 @@ function validate(u, r) {
     if (x.verdict === 'change') {
       const n = x.from ? text.split(x.from).length - 1 : 0
       if (n !== 1) { rec.verdict = 'doubt'; rec.why = `[from 在该层出现 ${n} 次,降为存疑] ` + rec.why }
-      else if (!x.to || x.to === x.from) return { ok: false, why: `${x.ch}.${x.seg} to 空或与 from 相同` }
-      else if (HALF.test(x.to) || /[“”‘’]/.test(x.to)) return { ok: false, why: `${x.ch}.${x.seg} to 有半角标点或弯引号` }
+      else if (!x.to || x.to === x.from) { rec.verdict = 'doubt'; rec.why = '[to 空或与 from 相同,降为存疑] ' + rec.why }
+      else if (HALF.test(x.to) || /[“”‘’]/.test(x.to)) { rec.verdict = 'doubt'; rec.why = '[to 有半角标点或弯引号,降为存疑] ' + rec.why }
       else rec.after = text.replace(x.from, x.to)
     }
     out.push(rec)
@@ -125,6 +125,16 @@ function report() {
 const o = cliOpts()
 if (o.cmd === 'prep') prep()
 else if (o.cmd === 'report') report()
+else if (o.cmd === 'revalidate') { // 用 fail/ 里 Codex 已交回的 result 重新校验(校验放宽后不必重跑)
+  for (const f of fs.readdirSync(path.join(DIR, 'fail')).filter((x) => x.endsWith('.result.json'))) {
+    const name = f.replace('.result.json', ''), outF = path.join(DIR, 'out', name + '.json')
+    if (fs.existsSync(outF)) continue
+    const v = validate({ name }, rj(path.join(DIR, 'fail', f)))
+    console.log(name, v.ok ? '✓' : '✗ ' + v.why)
+    if (v.ok) wj(outF, { unit: name, revalidated: true, ...v.out })
+  }
+  report()
+}
 else {
   const us = units()
   if (!us.length) { console.log('还没 prep'); process.exit(o.dryRun ? 1 : 0) }
