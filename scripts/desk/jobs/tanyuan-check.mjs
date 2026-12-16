@@ -122,9 +122,61 @@ function report() {
   console.log(`report:${units} 单元 · 改 ${tally.change} · 存疑 ${tally.doubt} · ${JSON.stringify(byLayer)} → ${path.relative(ROOT, path.join(DIR, 'report.md'))}`)
 }
 
+
+// apply(12-16):按 decisions.json 采纳 → 改真源;译文改动记 applied.json 供白话 quote.translation 同步(syncBaihua)。
+const EXTRA_T = { // 三处整段漏译(#84–86),主会话补
+  '30.45': '大运：十岁行辛卯运，二十岁壬辰，三十岁癸巳，四十岁甲午，五十岁乙未，六十岁丙申，七十岁丁酉，八十岁戊戌。',
+  '30.53': '大运：一岁行戊辰运，十一岁己巳，二十一岁庚午，三十一岁辛未，四十一岁壬申，五十一岁癸酉，六十一岁甲戌，七十一岁乙亥。',
+  '30.61': '大运：三岁行甲午运，十三岁乙未，二十三岁丙申，三十三岁丁酉，四十三岁戊戌，五十三岁己亥，六十三岁庚子，七十三岁辛丑。',
+}
+function writeLike(file, obj) { const raw = fs.readFileSync(file, 'utf8'); const ind = /^\{\n( +)"/.exec(raw)?.[1].length || 2; fs.writeFileSync(file, JSON.stringify(obj, null, ind) + (raw.endsWith('\n') ? '\n' : '')) }
+function apply() {
+  const props = rj(path.join(DIR, 'proposals.json')), dec = rj(path.join(DIR, 'decisions.json'))
+  const TF = path.join(ROOT, 'scripts/authored/mingli-translations.json'), ZF = path.join(ROOT, 'src/data/mingli/zhushi-anchored/tanyuan.json'), YF = path.join(ROOT, 'src/data/mingli/yanyi.json')
+  const T = rj(TF), Z = rj(ZF), Y = rj(YF)
+  const rej = new Set(dec.reject.map(Number)), applied = [], bad = []
+  const once = (s, f) => typeof s === 'string' && f && s.indexOf(f) >= 0 && s.indexOf(f) === s.lastIndexOf(f)
+  props.forEach((x, i) => {
+    if (rej.has(i)) return
+    const custom = Object.prototype.hasOwnProperty.call(dec.custom, String(i))
+    if (x.verdict !== 'change' && !custom) return
+    const to = custom ? dec.custom[String(i)] : x.to
+    if (!x.from) { bad.push(`#${i} 无 from`); return }
+    if (x.layer === 'translation') {
+      const arr = T.tanyuan[String(x.ch)], old = arr?.[x.seg]
+      if (!once(old, x.from)) { bad.push(`#${i} 译文 ${x.ch}.${x.seg} 找不到唯一「${x.from}」`); return }
+      arr[x.seg] = old.replace(x.from, to); applied.push({ i, ch: x.ch, seg: x.seg, from: x.from, to })
+    } else if (x.layer === 'note') {
+      const hits = (Z[String(x.ch)]?.[String(x.seg)] || []).filter((n) => n.term === x.term && (once(n.note, x.from) || once(n.reading, x.from)))
+      if (hits.length !== 1) { bad.push(`#${i} 锚注 ${x.ch}.${x.seg}「${x.term}」命中 ${hits.length}`); return }
+      const f = once(hits[0].note, x.from) ? 'note' : 'reading'; hits[0][f] = hits[0][f].replace(x.from, to)
+    } else if (x.layer === 'yanyi') {
+      const arr = Y.tanyuan[String(x.ch)] || [], k = arr.findIndex((s) => once(s, x.from))
+      if (k < 0) { bad.push(`#${i} 延伸 ${x.ch} 找不到唯一「${x.from}」`); return }
+      arr[k] = arr[k].replace(x.from, to)
+    }
+  })
+  for (const [k, v] of Object.entries(EXTRA_T)) { const [ch, seg] = k.split('.'); const arr = T.tanyuan[ch]; if (arr[seg]) { bad.push(`${k} 已有译文`); continue } arr[seg] = v; applied.push({ i: k, ch: +ch, seg: +seg, from: null, to: v }) }
+  writeLike(TF, T); writeLike(ZF, Z); writeLike(YF, Y)
+  wj(path.join(DIR, 'applied.json'), applied)
+  console.log(`译文改 ${applied.length} 处;未落:${bad.length}\n${bad.join('\n')}`)
+}
+// 白话里 quote.translation 跟着译文改(只动 applied 里的 from→to,按章)
+function syncBaihua() {
+  const BF = path.join(ROOT, 'src/data/mingli/baihua/tanyuan.json'), B = rj(BF)
+  let n = 0
+  for (const a of rj(path.join(DIR, 'applied.json'))) {
+    if (!a.from) continue
+    for (const b of B[String(a.ch)]?.blocks || []) if (b.type === 'quote' && typeof b.translation === 'string' && b.translation.includes(a.from)) { b.translation = b.translation.split(a.from).join(a.to); n++ }
+  }
+  writeLike(BF, B); console.log(`白话 quote.translation 同步 ${n} 处`)
+}
+
 const o = cliOpts()
 if (o.cmd === 'prep') prep()
 else if (o.cmd === 'report') report()
+else if (o.cmd === 'apply') apply()
+else if (o.cmd === 'sync-baihua') syncBaihua()
 else if (o.cmd === 'revalidate') { // 用 fail/ 里 Codex 已交回的 result 重新校验(校验放宽后不必重跑)
   for (const f of fs.readdirSync(path.join(DIR, 'fail')).filter((x) => x.endsWith('.result.json'))) {
     const name = f.replace('.result.json', ''), outF = path.join(DIR, 'out', name + '.json')

@@ -187,12 +187,56 @@ function mark(f) { // 装配后把这些章在 out 里标为已装,collect 不�
   }
 }
 
+
+// ── Opus 版(owner 2026-12-16:「用 Opus 把剩下的白话都写掉」,Claude 周额度 60% 为线)──
+// 同一份提示语,改成写到固定工作目录;一个 Claude 代理一章,读 prompt.md 照做、写 result.json、自查;
+// opus-check 用同一套 validate 收进 out/(格式与 Codex 产物一致,collect / mark 照用)。
+const OPUS = path.join(ROOT, 'scripts/.desk-jobs/baihua-opus')
+function opusPrep() {
+  const done = new Set(fs.existsSync(path.join(DIR, 'out')) ? fs.readdirSync(path.join(DIR, 'out')).map((f) => f.slice(0, -5)) : [])
+  const names = []
+  for (const u of units()) {
+    if (done.has(u.name)) continue
+    const wd = path.join(OPUS, u.name)
+    fs.mkdirSync(wd, { recursive: true })
+    fs.copyFileSync(path.join(DIR, 'book', u.name.split('-')[0] + '.json'), path.join(wd, 'book.json'))
+    let p = instruction(u)
+      .replace('只读当前目录与自查命令,不要改仓库里任何文件。', `只写 ${wd}/result.json 这一个文件,仓库里别的文件一概不改。`)
+      .split('require("./result.json")').join(`require("${wd}/result.json")`)
+      .split('当前工作目录的 result.json').join(`${wd}/result.json`)
+      .split('当前目录的 book.json').join(`${wd}/book.json`)
+      .split('当前工作目录').join(wd)
+    fs.writeFileSync(path.join(wd, 'prompt.md'), p)
+    names.push(u.name)
+  }
+  wj(path.join(OPUS, 'names.json'), names)
+  console.log(`→ ${names.length} 章:${names.join(' ')}`)
+}
+function opusCheck() {
+  if (!fs.existsSync(OPUS)) return
+  let ok = 0
+  for (const name of fs.readdirSync(OPUS).filter((x) => /^\w+-\d{3}$/.test(x)).sort()) {
+    const outp = path.join(DIR, 'out', name + '.json')
+    if (fs.existsSync(outp)) continue
+    const rp = path.join(OPUS, name, 'result.json')
+    if (!fs.existsSync(rp)) continue
+    let r; try { r = rj(rp) } catch (e) { console.log(`✗ ${name} result.json 解析失败`); continue }
+    const v = validate({ name }, r)
+    if (!v.ok) { console.log(`✗ ${name} ${v.why}`); continue }
+    wj(outp, { unit: name, ...v.out, tokens: 0, sec: 0, by: 'opus' })
+    ok++; console.log(`✓ ${name} ${v.out.words} 字 · ${v.out.figs} 图 · 免责 ${v.out.neg}`)
+  }
+  console.log(`收进 ${ok} 章`)
+}
+
 const o = cliOpts()
 const argv = process.argv.slice(2)
 if (o.cmd === 'prep') prep()
 else if (o.cmd === 'stats') stats()
 else if (o.cmd === 'collect') collect(argv)
 else if (o.cmd === 'mark') mark(argv[1])
+else if (o.cmd === 'opus-prep') opusPrep()
+else if (o.cmd === 'opus-check') opusCheck()
 else {
   const us = units()
   if (!us.length) { console.log('还没 prep'); process.exit(o.dryRun ? 1 : 0) }
