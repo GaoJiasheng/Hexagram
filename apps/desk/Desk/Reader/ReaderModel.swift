@@ -740,8 +740,8 @@ final class ReaderModel {
     }
 
     /// 换到一章:它还没学过就「上弦」,计时满这一章的读完时长那一拍给反馈。同一章在这次打开里只判一次。
-    private func arm() {
-        let src = chapter(current.ch).src
+    private func arm(_ ch: Int? = nil) {
+        let src = chapter(ch ?? current.ch).src
         guard armedFrom != src else { return }
         armedFrom = src
         armed = storedSec(src) < Stats.shared.learnedSec(src) ? src : nil
@@ -765,12 +765,67 @@ final class ReaderModel {
 
     // MARK: 学习时长
 
-    /// 阅读器到了前台、可见:开始计时(换章时 remember 里自动换段)。
+    /// 阅读器到了前台、可见:开始计时(换章时 remember 里自动换段)。沉浸阅读开着时按沉浸那一处计。
     func resume() {
         active = true
+        if let z = zenSpot {
+            clock.start(chapter(z.ch).src)
+            arm(z.ch)
+            zenArmDwell(z)
+            return
+        }
         clock.start(chapter(current.ch).src)
         armDwell()
         arm()
+    }
+
+    // MARK: 沉浸阅读(Zen,见 Reader/Zen)
+
+    /// 沉浸阅读开着时读到的那一处(章、这一屏各段);nil = 没开。阅读页的分页这时不动,退出时再落回来。
+    @ObservationIgnored private(set) var zenSpot: ZenSpot?
+    /// start / end:这一屏在头一段原文里的字(字数偏移),退出时落到那几个字所在的页、闪一下。
+    struct ZenSpot: Equatable { var ch: Int; var segs: [Int]; var start = 0; var end = 0 }
+
+    /// 沉浸阅读翻到一屏:记续读位置(章 + 这一屏的头一段)、计时换到这一章、这一屏显示满 3 秒把各段原文字数计入当天。
+    func zenLand(ch: Int, segs: [Int], start: Int = 0, end: Int = 0) {
+        guard pack.chapters.indices.contains(ch - 1), let first = segs.first else { return }
+        let z = ZenSpot(ch: ch, segs: segs, start: start, end: end)
+        zenSpot = z
+        ProgressStore.shared.set(book.id, ch: ch, seg: first)
+        guard active else { return }
+        clock.start(chapter(ch).src); clock.touch()
+        arm(ch)
+        zenArmDwell(z)
+    }
+
+    /// 退出沉浸阅读:阅读页落到最后读到的那几个字所在的页(长段切成几屏的,落到那一屏的句子那页),闪一下那一处。
+    func zenExit() {
+        guard let z = zenSpot else { return }
+        zenSpot = nil
+        dwell?.cancel(); dwell = nil
+        let seg = z.segs.first ?? 0
+        guard isLaidOut, (1...pack.chapters.count).contains(z.ch) else { jump(toChapter: z.ch, seg: seg); return }
+        returnPoint = nil
+        trail = nil
+        anchorSeg = seg
+        let l = layout(z.ch)
+        let r = z.end > z.start ? l.range(seg: seg, layer: "o", start: z.start, end: z.end) : nil
+        current = PageRef(ch: z.ch, page: r.map { l.page(forCharacter: $0.location) } ?? l.page(forSeg: seg))
+        layoutVersion += 1
+        remember()
+        if let r { DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { [weak l] in l?.flash(r) } }
+    }
+
+    private func zenArmDwell(_ z: ZenSpot) {
+        dwell?.cancel()
+        let item = DispatchWorkItem { [weak self] in
+            guard let self, self.active, self.zenSpot == z else { return }
+            let c = self.chapter(z.ch)
+            let segs = z.segs.compactMap { i in c.segs[safe: i].map { (seg: i, chars: Self.charCount($0.o)) } }
+            ReadDaysStore.shared.addChars(c.src, segs: segs)
+        }
+        dwell = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: item)
     }
 
     /// 退到后台、离开阅读器:结清。

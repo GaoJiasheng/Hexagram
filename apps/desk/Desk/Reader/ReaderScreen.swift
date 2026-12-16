@@ -54,6 +54,8 @@ struct ReaderScreen: View {
     @State private var deep: BaihuaTarget?
     /// 正开着的背诵(「背这一章」,全屏)。
     @State private var recite: ReciteTarget?
+    /// 正开着的沉浸阅读(「静」,全屏;见 Reader/Zen)。
+    @State private var zen: ZenTarget?
     /// 点开的互指预览条(页面底部浮出)。
     @State private var peek: XrefPeek?
     /// 轻点一段、展开的译文在本页露不出来时浮出的译文卡(见 TransCard.swift)。
@@ -212,6 +214,14 @@ struct ReaderScreen: View {
         .background { Color.clear.fullScreenCover(item: $other) { o in ReaderScreen(model: o.model) } }
         .background { Color.clear.fullScreenCover(item: $deep) { t in DeepScreen(target: t) } }
         .background { Color.clear.fullScreenCover(item: $recite) { t in ReciteScreen(target: t) } }
+        .background {
+            // 沉浸阅读:计时、续读照旧记在这本书上(model.zenLand),所以阅读页不暂停;收起时落回最后读到的那一段
+            Color.clear.fullScreenCover(item: $zen, onDismiss: { model.zenExit() }) { t in
+                ZenScreen(model: model, target: t) { loc in
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { goTo(loc) }
+                }
+            }
+        }
         .task { await BaihuaStore.shared.ensure(model.book) }
         .task { await StudyStore.ensure(model.book) }      // 清单上的读法包换了新版就补下(下不到照旧用本机 / 随 App 带的)
         .task { await BaseStore.shared.ensure(model.book) }      // 组包同理(只有挂了概念层的书有)
@@ -673,6 +683,7 @@ struct ReaderScreen: View {
                     model.unfold(ch: model.current.ch, from: a, to: b)
                 }
             }
+            else if env["DESK_OPEN"] == "zen" { openZen() }       // 沉浸阅读(DESK_ZEN_STEP / DESK_ZEN_NOTE / DESK_ZEN_CHROME 见 ZenScreen)
             else if env["DESK_OPEN"] == "toc" { if wide { tocPanel = true } else { sheet = .toc } }
             else if env["DESK_OPEN"] == "end" { model.jumpToEnd() }
             else if env["DESK_RESIZEBURST"] == "1" { model.debugResizeBurst() }
@@ -823,6 +834,7 @@ struct ReaderScreen: View {
                 if hasDeep { float("book.pages", label: model.book.deepLabel) { openDeepHere() } }
                 if hasArt { float(showArt ? "photo.fill" : "photo", label: showArt ? "隐藏插画" : "显示插画", on: showArt) { showArt.toggle() } }
                 if model.hasProsody { prosodyButton }
+                zenButton
                 translateButton
                 settingsButton
                 if let t = reciteT { float("text.quote", label: "背这一章") { model.touch(); recite = t } }
@@ -831,6 +843,7 @@ struct ReaderScreen: View {
                 tocButton
             } else {
                 if model.hasProsody { prosodyButton }
+                zenButton
                 translateButton
                 settingsButton
                 tocButton
@@ -862,6 +875,30 @@ struct ReaderScreen: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 4)
+    }
+
+    /// 「静」:进沉浸阅读(一屏一段,字放大,译注摊在同一屏),从当前页首那一处起。样子同「译」。
+    private var zenButton: some View {
+        Button { openZen() } label: {
+            Text("静").font(Fonts.song(15, bold: true)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
+                .foregroundStyle(Ink.text)
+                .background(.ultraThinMaterial, in: Circle())
+                .floatHit()
+        }
+        .accessibilityLabel("沉浸阅读")
+        .accessibilityHint("一屏读一段，字放大，译文与注释摊在同一屏")
+    }
+
+    private func openZen() {
+        model.touch()
+        guard model.building == nil else { return }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        let r = model.current
+        if model.isLaidOut, !model.isEndPage(r), let fp = model.layout(r.ch).firstPos(page: r.page) {
+            zen = ZenTarget(ch: r.ch, seg: fp.seg, offset: fp.off)
+        } else {
+            zen = ZenTarget(ch: r.ch, seg: model.isEndPageSafe ? max(model.chapter(r.ch).segs.count - 1, 0) : model.currentSeg)
+        }
     }
 
     private var translateButton: some View {
