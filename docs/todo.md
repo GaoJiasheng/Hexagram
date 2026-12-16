@@ -18,7 +18,7 @@
 - 额度:Claude 周额度约 81%(12-07 17:00 重置;红线 95%,owner 12-07 定,沿用);Codex 到 90% 已停,**12-10 约 15:46 重置**。
 
 - **12-07 下午至晚(owner「红线取消、一直跑」)做完、未发版**:读法第二轮转正后的两轮真数据走查(网站 531 页 × 4 外形、书桌 79 本)与全部修正;书桌手势(`docs/desk-gestures.md`)、观书交互打磨(`docs/books-interaction-polish.md`)、温故二期;网站背诵 / 自测 / 筛读 / 分行读 / 摊开,`drillRecs` 入云(网站 + 书桌,诗经按首成卡);译文疑误 1056 条(改 773)+ 5 块整块错位挪回;古文观止换标层 117 篇;宋词补小序 17 首;琵琶行课本版;三命纳音合段;墨子回声段、菜根谭编号段、知北游英文注、乾文言「乾乎」;全站用字(乾→干、异体、鬬、︰、延伸半角 1.1 万处);管线重抓逐字复现;测试稳定。npm test 1207、DeskTests 226 全过。**发版顺序**:网站(含 functions:reviews、drillRecs、增量同步)→ 书桌 → 观象 App;D1 无新迁移。
-- **这一轮留下的**:观书封面排法要服务端书目带 `coverStyle`(D1 迁移 + 重传书架,动线上,等 owner);网站要不要接划线 / 札记;围炉夜话约 16 句断段(合段不无损,只记);菜根谭几处疑录入错(无旁证);商君书白话 11 张图仍作「彊」(待重画);《河中石兽》不换(不在现行统编版);菜根谭段号前移致读者旧阅读位置错一段(无法迁移)。
+- **这一轮留下的**:观书封面排法要服务端书目带 `coverStyle`(D1 迁移 + 重传书架,动线上,等 owner);网站要不要接划线 / 札记;围炉夜话约 16 句断段(合段不无损,只记);菜根谭几处疑录入错(无旁证);商君书白话 11 张图「彊」已改「强」(12-16 7b1b79b2);《河中石兽》不换(不在现行统编版);菜根谭段号前移致读者旧阅读位置错一段(无法迁移)。
 
 ### 〇c · 12-14 理过的总账(12-14 晚重理)(带 token;口径:Claude 周额度 1 点 ≈ 300 万 token,Codex 1 点 ≈ 50–65 万)
 
@@ -28,7 +28,7 @@
 | # | 事 | 估算 | 状态 |
 |---|---|---|---|
 | 1a | 命理探原 1937 本全量转录 + 二录 + 裁定(310 页) | 实耗 2176 万(周额度 78%→93%,约 15 点) | **12-14 已成**:定稿 310 页、汉字 111567、存疑 275、□ 6;对出差异 2306 处,改 362、未决 211,记节本讹误 918 条;产物 `private/mingli/tanyuan/1937/{final,adj,A,B}/`(gitignore) |
-| 1b | 命理探原换底本(159 篇):结构挪层 fad38238/9fc88fbc/dfcde308 · 补新式标点 318d5656 · 新增 81 篇译注延 122bc257 · 旧篇译文补修 283 段 60c09203 · 新增篇筛读路径 + 起例引文对回 3d106bf9 · 延伸旧字形 2287216a | 实耗约 1100 万 | **12-14 已成**;详注 159 篇补齐 50308ae1(Codex 起草 41 单元到 97% 被守卫停,余 19 单元 Claude 起草,60 单元 opus 全核,新增 8654 条);余:网站读法页「歌诀」背诵仍是旧 10 条(书桌机取 32 条),待改真源 recite |
+| 1b | 命理探原换底本(159 篇):结构挪层 fad38238/9fc88fbc/dfcde308 · 补新式标点 318d5656 · 新增 81 篇译注延 122bc257 · 旧篇译文补修 283 段 60c09203 · 新增篇筛读路径 + 起例引文对回 3d106bf9 · 延伸旧字形 2287216a | 实耗约 1100 万 | **12-14 已成**;详注 159 篇补齐 50308ae1(Codex 起草 41 单元到 97% 被守卫停,余 19 单元 Claude 起草,60 单元 opus 全核,新增 8654 条);网站读法页「歌诀」背诵 12-16 改为 32 条(7b1b79b2) |
 | 2 | ~~神峰存疑二审~~ | — | **12-14 已做**(348c9a03,+25 处,合计 572;已上 1.35.46) |
 | 3 | ~~紫微魁钺默认改酉~~ | — | **12-14 已做**(7a401dbc,已上 1.35.46) |
 | 4 | ~~书桌紫微两处小粗糙~~ | — | **12-14 已做**(7a401dbc);书桌 TestFlight 未打 |
@@ -38,9 +38,9 @@
 | 11a | 白话 神峰通考 缺 106 章(原文 8.4 万字) | 实耗约 2600 万 | **12-14 已成**(136/136) |
 | 11b | 白话 增删卜易 缺 106 章(7.1 万字) | 实耗约 2600 万 | **12-14 已成**(142/142) |
 | 11c | 白话 梅花易数 缺 101 章(2.7 万字) | 实耗约 2400 万 | **12-14 已成**(122/122) |
-| 11d | 白话 命理探原缺 74 篇(紫微斗数全书 **12-16 已铺满 90/90**;均由 Codex 写,owner 12-16 拍板) | Codex gpt-6-astra xhigh,约 6–8 万 token / 章,实测周额度约 0.6 点 / 章 → 74 篇约 45 点;守卫 **90%**(owner 12-16「留 10%」) | 12-16 一夜:紫微 52 章 + 探原 81 篇入库(探原 85/159),Codex 到 90% 线停。**12-22 17:36 重置后续跑**:`rm scripts/.cache/codex-guard-stopped`,起守卫 `nohup bash scripts/desk/codex-quota.sh --guard 90 >> scripts/.desk-jobs/guard.log 2>&1 &`,再 `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=xhigh CODEX_TIMEOUT_MIN=45 CODEX_QUOTA_LINE=90 nohup node scripts/desk/jobs/baihua-codex.mjs run --concurrency 2 > scripts/.desk-jobs/baihua-codex/run.log 2>&1 &`(跳过已有 out/,不必重 prep;第 76 篇被守卫中途停,会重写)。每批 `stats` → 渲染查图(`scripts/.desk-jobs/baihua-trial/render.mjs`)→ 抽读 → `collect tanyuan` → `assemble-baihua.mjs` → `mark` → check-data → commit |
-| 11e | 白话 命理探原 换底本后约 150 篇(已有 25 篇要按新底本复核) | 约 4000 万 | 等 1b |
-| 12 | 命理探原整本 Codex 独立核查提案待审(12-15) | 审:Claude 主会话约 0.3–0.5 点 | Codex 已跑完(`scripts/desk/jobs/tanyuan-check.mjs`,76 单元约 200 万 token):改 297 · 存疑 41(译文 195 / 锚注 102 / 延伸 41),报告 `scripts/.desk-jobs/tanyuan-check/report.md`;试跑两单元抓到真错(序「醉醒」指醉醒子)。周额度 40% 线停审,12-21 重置后逐条审 → 译文改 `scripts/authored/mingli-translations.json` + fetch-corpus mingli(只许 tanyuan translation 变)、锚注改 `zhushi-anchored/tanyuan.json`、延伸改 `yanyi.json` → check-data |
+| 11d | 白话 命理探原缺 74 篇(紫微斗数全书 **12-16 已铺满 90/90**;均由 Codex 写,owner 12-16 拍板) | Opus 代理一章一个,约 17–20 万 token / 章 | 12-16 一夜:紫微 52 章 + 探原 81 篇入库(探原 85/159),Codex 到 90% 线停。**12-16 晚 owner 改由 Opus 写完余下 74 篇,全书 159/159(f4207935),周额度 45%→约 52%**。(原 Codex 续跑办法留作参考:`rm scripts/.cache/codex-guard-stopped`,起守卫 `nohup bash scripts/desk/codex-quota.sh --guard 90 >> scripts/.desk-jobs/guard.log 2>&1 &`,再 `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=xhigh CODEX_TIMEOUT_MIN=45 CODEX_QUOTA_LINE=90 nohup node scripts/desk/jobs/baihua-codex.mjs run --concurrency 2 > scripts/.desk-jobs/baihua-codex/run.log 2>&1 &`(跳过已有 out/,不必重 prep;第 76 篇被守卫中途停,会重写)。每批 `stats` → 渲染查图(`scripts/.desk-jobs/baihua-trial/render.mjs`)→ 抽读 → `collect tanyuan` → `assemble-baihua.mjs` → `mark` → check-data → commit) |
+| 11e | 白话 命理探原 换底本后约 150 篇(已有 25 篇要按新底本复核) | 约 4000 万 | **12-16 已成**(随 11d 全书 159/159) |
+| 12 | 命理探原整本 Codex 独立核查提案待审(12-15) **12-16 已审已落**(f4207935:采纳全部「改」、拒 4 条、9 处删节本旧句删除,存疑 41 条不改;决定 `scripts/.desk-jobs/tanyuan-check/decisions.json`) | 审:Claude 主会话约 0.3–0.5 点 | Codex 已跑完(`scripts/desk/jobs/tanyuan-check.mjs`,76 单元约 200 万 token):改 297 · 存疑 41(译文 195 / 锚注 102 / 延伸 41),报告 `scripts/.desk-jobs/tanyuan-check/report.md`;试跑两单元抓到真错(序「醉醒」指醉醒子)。周额度 40% 线停审,12-21 重置后逐条审 → 译文改 `scripts/authored/mingli-translations.json` + fetch-corpus mingli(只许 tanyuan translation 变)、锚注改 `zhushi-anchored/tanyuan.json`、延伸改 `yanyi.json` → check-data |
 | 13 | ~~观数新五本典故~~ | — | **12-15 已做**(4b19218b:Codex 归并 + 写故事 + 复核,主会话审改;新 34 条、旧卡挂用处 6 处,a367–a400;新五本有了典故页) |
 
 白话现状(12-14 核):除新五本外,全站白话只缺两处,都是定过的——三命通会精选 75 篇(定稿即精选)、五行大义 41/48(跳过 7 个表 / 段目章)、难经封关。
