@@ -13,7 +13,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT, getBook } from './concepts-lib.mjs'
-import { checkStudy, TOP_KEYS } from './check-desk-study.mjs'
+import { checkStudy, TOP_KEYS, makeBookGetter } from './check-desk-study.mjs'
 import { bookById, DESK_BOOKS } from './books.mjs'
 import { GIST_BAD_HEAD, GIST_MIN_SEG, META_RE, redFor, FORCE_OFF, CLASS_OF, CLASS_NAME } from './study-codex.mjs'
 
@@ -193,7 +193,10 @@ export function apply(ids, { dry = false } = {}) {
       keys.splice(at < 0 ? keys.length : at, 0, 'marks')
     }
     const next = Object.fromEntries(keys.map((k) => [k, merged[k]]))
-    const errs = checkStudy(next, getBook(id)).errors || []
+    // 只拦这次新带进来的错:真源本身在 build-study 之前就不全(如周易 v、背诵组)的那几条不算
+    const books = makeBookGetter()
+    const before = new Set(checkStudy(pack, getBook(id), { books }).errors || [])
+    const errs = (checkStudy(next, getBook(id), { books }).errors || []).filter((e) => !before.has(e))
     if (errs.length) { console.log(`✗ ${id}: 整包过闸 ${errs.length} 处不合,不写`); errs.slice(0, 10).forEach((e) => console.log('   ', e)); continue }
     // 照原文件的缩进写回(各书一份是 1 格一份是 2 格),免得一处段旨带出整份文件的 diff
     const raw = fs.readFileSync(path.join(AUTH, `${id}.json`), 'utf8')

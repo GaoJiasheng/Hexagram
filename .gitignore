@@ -97,6 +97,8 @@ scripts/.desk-notes/
 scripts/.desk-figs/
 scripts/.desk-concepts/
 scripts/.desk-study/
+scripts/.desk-gist/
+scripts/.desk-align/
 # Codex 排队活(scripts/desk/jobs/*.mjs prep 生成)的分片输入 / 输出与暂存成品
 scripts/.desk-jobs/
 public/desk/v1/*.jpg
