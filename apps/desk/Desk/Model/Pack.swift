@@ -138,6 +138,7 @@ struct Seg: Codable, Hashable {
     var label: String?   // 段名(易经):卦辞 · 彖 · 象 · 初九… · 用九 · 文言
     var line: Int?       // 易经爻辞与其小象:1…6(初爻为 1),用九 / 用六为 7
     var kind: String?    // "title":诗题段(诗经、唐诗的《X》),排成章内小标题
+    var ta: [Int]?       // 沉浸阅读逐句配译文:译文按原文各句切开的切点(UTF-16 下标,个数 = 原文句数 - 1);原文、译文句数本就相同的段不带
 }
 
 /// 一卦的卦画信息(易经 kind == "gua" 的章才有)。binary 自下而上,下标 0 是初爻。

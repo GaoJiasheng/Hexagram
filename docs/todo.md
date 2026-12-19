@@ -20,6 +20,15 @@
 - **12-07 下午至晚(owner「红线取消、一直跑」)做完、未发版**:读法第二轮转正后的两轮真数据走查(网站 531 页 × 4 外形、书桌 79 本)与全部修正;书桌手势(`docs/desk-gestures.md`)、观书交互打磨(`docs/books-interaction-polish.md`)、温故二期;网站背诵 / 自测 / 筛读 / 分行读 / 摊开,`drillRecs` 入云(网站 + 书桌,诗经按首成卡);译文疑误 1056 条(改 773)+ 5 块整块错位挪回;古文观止换标层 117 篇;宋词补小序 17 首;琵琶行课本版;三命纳音合段;墨子回声段、菜根谭编号段、知北游英文注、乾文言「乾乎」;全站用字(乾→干、异体、鬬、︰、延伸半角 1.1 万处);管线重抓逐字复现;测试稳定。npm test 1207、DeskTests 226 全过。**发版顺序**:网站(含 functions:reviews、drillRecs、增量同步)→ 书桌 → 观象 App;D1 无新迁移。
 - **这一轮留下的**:观书封面排法要服务端书目带 `coverStyle`(D1 迁移 + 重传书架,动线上,等 owner);网站要不要接划线 / 札记;围炉夜话约 16 句断段(合段不无损,只记);菜根谭几处疑录入错(无旁证);商君书白话 11 张图「彊」已改「强」(12-16 7b1b79b2);《河中石兽》不换(不在现行统编版);菜根谭段号前移致读者旧阅读位置错一段(无法迁移)。
 
+### 〇e · 12-20 进行中:沉浸阅读内容补齐 + 网站划线札记(owner:「2、3、4、5 都做了吧，先把内容侧搞完整。网站也做划线和札记，顺带观象 app。claude 红线 90%」)
+
+- **段旨**(19 本、16722 段,本草经按 FORCE_OFF 不做):`scripts/desk/gist-fill.mjs`(prep / check / apply / stats;工作目录 `scripts/.desk-gist/`)。道德经 78、三命通会 11 试写已合入 authored。其余 141 单元在 workflow `wf_34c01753-3ee` 跑(一单元一代理,写完自查到退出码 0);跑完 `node scripts/desk/gist-fill.mjs apply` → 抽读 → `npm run desk:packs`(或 build-study)→ 闸 → commit。apply 已改成保原文件缩进与键序。
+- **长段逐句译文**(3005 段):`scripts/desk/zen-split.mjs`(与 ZenDeck.swift 同一套切句规则)+ `scripts/desk/zen-align.mjs`(prep 已备 83 单元于 `scripts/.desk-align/`;代理把现成译文按原文句切成 n 截、一字不改;check 核拼回;apply 写 `scripts/authored/desk-align/<书>.json`)。build-desk-packs 的 `applyAlign` 把切点挂成段上 `ta`(译文 sha1 前 8 位对不上就不挂);Swift `Seg.ta` + `ZenDeck.cutTrans` 已接,`testCutTransFromTa`。段旨跑完再起这一批 workflow(一次只跑一个)。
+- **观数译文缺口**:核过,全是命例干支行、卦排、篇题、校记(本就不译),**没有真缺口**,不补。
+- **小尾巴**:子平真诠半角、iPad 表单档位、深色「关闭」都已在 12 月初做过(c8e4c053 等);这次只补隐语表点格后的出处列表在 iPad 大档里居中(BaseTableViews)。
+- **网站划线与札记**:交一个代理实现(读写 `highlights` 键、CSS Highlight API 画、选中浮条、点划线面板、札记页、book/no 对照表 + vitest),未提交;回来要审 diff、浏览器走查、再接观象 App(随网站,下次 TestFlight)。
+- 发版没放行。
+
 ### 〇c · 12-14 理过的总账(12-14 晚重理)(带 token;口径:Claude 周额度 1 点 ≈ 300 万 token,Codex 1 点 ≈ 50–65 万)
 
 > 下面是 〇b / 〇 / 一 三节去掉已做完的之后的合账,细节仍看各节原文。已划掉的旧账:drillRecs 入云(网站部分已随 1.35.44/45 上线,书桌未接、按原计划不急);

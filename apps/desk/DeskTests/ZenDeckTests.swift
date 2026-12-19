@@ -171,6 +171,27 @@ final class ZenDeckTests: XCTestCase {
         XCTAssertTrue(z.string.contains("\n"))
     }
 
+    /// 句数对不上的长段:有 ta(译文按原文各句切好的切点)就逐屏配译文,切点坏了退回整段。
+    func testCutTransFromTa() {
+        // 四句原文,每句 25 字上下 → 切成两屏;译文只有两句,句数对不上
+        let o = "甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥天地人。日月星辰山川草木鸟兽虫鱼金木水火土风云雷电。春夏秋冬东南西北上下左右前后远近高低大小多少。仁义礼智信忠孝悌忍让温良恭俭让宽信敏惠勇智。"
+        let t = "第一句的译文，第二句的译文。第三句的译文，第四句的译文。"
+        let t1 = (t as NSString).range(of: "第二").location, t3 = (t as NSString).range(of: "第四").location
+        let t2 = (t as NSString).range(of: "第三").location
+        func chap(_ ta: [Int]?) -> Chapter {
+            Chapter(no: 1, title: "", src: Src(corpus: "x", slug: "x", ch: 1), kind: nil, gua: nil,
+                    segs: [Seg(o: o, t: t, n: nil, label: nil, line: nil, kind: nil, ta: ta)], yanyi: nil, meta: nil, verse: nil)
+        }
+        let good = ZenDeck.units(chapter: chap([t1, t2, t3]))
+        XCTAssertGreaterThan(good.count, 1)
+        XCTAssertFalse(good.contains { $0.transWhole })
+        XCTAssertEqual(good.compactMap { $0.trans.first ?? nil }.joined(), t, "各屏译文拼回整段")
+        let bad = ZenDeck.units(chapter: chap([t2, t1, t3]))      // 切点不递增
+        XCTAssertTrue(bad.allSatisfy { $0.transWhole })
+        let none = ZenDeck.units(chapter: chap(nil))
+        XCTAssertTrue(none.allSatisfy { $0.transWhole })
+    }
+
     /// 段名不同(段落标签、读法包的层、节的起头)的两段不并。
     func testBoundariesNotCrossed() {
         func seg(_ o: String, label: String? = nil) -> Seg { Seg(o: o, t: nil, n: nil, label: label, line: nil, kind: nil) }

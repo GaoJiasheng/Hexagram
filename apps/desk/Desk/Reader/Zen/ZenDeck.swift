@@ -12,7 +12,7 @@ import Foundation
 // 6. 诗题段不单占一屏,当它后面各屏的眉题。
 // 7. 不跨:诗题、段名(卦辞 / 彖 / 初九…)、读法包的层(原注 / 任氏曰)、节的起头。
 //
-// 译文:整段一屏的照搬这段译文;切开的段,原文与译文句数一样多时逐句配,对不上就配整段译文(transWhole,页面标「整段译文」)。
+// 译文:整段一屏的照搬这段译文;切开的段,原文与译文句数一样多时逐句配;对不上的看内容包里的 ta(译文按原文各句切好的切点,scripts/desk/zen-align.mjs),再没有才配整段译文(transWhole,页面标「整段译文」)。
 
 /// 一屏里的一截:第几段、在那段原文里的哪几个字(utf16)。
 struct ZenPiece: Hashable {
@@ -123,6 +123,18 @@ enum ZenDeck {
         }
     }
 
+    /// 按 ta(各句译文切点)把译文分给各屏;切点不合用返回 nil。规则与 scripts/desk/zen-split.mjs 的 validTa 一致。
+    static func cutTrans(_ t: String, cuts ta: [Int], sentences n: Int, chunks: [ClosedRange<Int>]) -> [String]? {
+        let nt = t as NSString
+        guard ta.count == n - 1 else { return nil }
+        let bounds = [0] + ta + [nt.length]
+        for k in 1..<bounds.count where bounds[k] <= bounds[k - 1] || bounds[k] > nt.length { return nil }
+        return chunks.map { c in
+            nt.substring(with: NSRange(location: bounds[c.lowerBound], length: bounds[c.upperBound + 1] - bounds[c.lowerBound]))
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+    }
+
     /// 一段的边界键:键不同的两段不并到一屏(段名、周易的爻、读法包的层)。
     private static func boundaryKey(_ s: Seg, layer: String?) -> String {
         if let l = s.line { return "line\(l)" }
@@ -205,7 +217,9 @@ enum ZenDeck {
         guard cs.count > 1 else {
             return [ZenUnit(ch: c.no, pieces: [ZenPiece(seg: i, range: NSRange(location: 0, length: len))], trans: [t], title: title)]
         }
-        let aligned = t.flatMap { alignedTrans($0, sentences: ss.count, chunks: cs) }
+        let aligned = t.flatMap { t in
+            alignedTrans(t, sentences: ss.count, chunks: cs) ?? s.ta.flatMap { cutTrans(t, cuts: $0, sentences: ss.count, chunks: cs) }
+        }
         return cs.enumerated().map { k, r in
             let range = NSRange(location: ss[r.lowerBound].location, length: NSMaxRange(ss[r.upperBound]) - ss[r.lowerBound].location)
             return ZenUnit(ch: c.no, pieces: [ZenPiece(seg: i, range: range)], part: k, parts: cs.count,

@@ -25,7 +25,7 @@
 //                   base.art?  { file, bytes }:这一组「这门学问的来路」页的题图(base-art.<图>.<哈希>.jpg;组 → 图见 scripts/desk/base-art.mjs,
 //                   导出物 scripts/.cache/desk-art/base-export/<图>.jpg 先由 node scripts/desk/base-art.mjs 出;没有图的组不带)
 //   baihua          { file, bytes, chapters, figs, figsDone, essays?, subs? }:essays = 章级白话篇数、subs = 细粒度白话篇数(有细粒度时才写)
-// 核心包 `{ id, verse?, chapters: [{ no, title, src, kind?, gua?, verse?, segs: [{ o, t?, n?, label?, line?, kind? }], yanyi? }], version }`:
+// 核心包 `{ id, verse?, chapters: [{ no, title, src, kind?, gua?, verse?, segs: [{ o, t?, ta?, n?, label?, line?, kind? }], yanyi? }], version }`:
 //   seg.kind 'title'  诗题段(texts.json 设 poemTitles 的书里独立成段的《X》),App 排成章内小标题;原文照旧一字不差
 //   chapter.verse     只有部分章是韵文的书(texts.json 的 verseChapters)
 // 白话包见 docs/desk-baihua-spec.md;细粒度白话(「章-序」键:诗经一首一篇、传习录一条一篇)挂在所属章的 `subs` 里(§1.1)。
@@ -36,6 +36,7 @@ import { fileURLToPath } from 'node:url'
 import { checkStudy } from './desk/check-desk-study.mjs'
 import { figKey, checkFig } from './desk/fig-gate.mjs'
 import { DESK_BOOKS, CATEGORIES, COLLISIONS } from './desk/books.mjs'
+import { validTa } from './desk/zen-split.mjs'
 import { subChapter, isSubKey } from './lib/sub-chapter.mjs'
 import { artKeyFor, exportPath as baseArtExport } from './desk/base-art.mjs'
 import { deskWidget, CAP_REWRITES } from './desk/baihua-widgets.mjs'
@@ -352,7 +353,23 @@ function buildStudy(spec, body) {
 }
 
 // 写出一本书的包,返回 manifest 条目(meta0:站内 texts.json 的书目元数据;易经没有,用 spec 里的字段)
+/** 沉浸阅读逐句配译文:scripts/authored/desk-align/<书>.json(zen-align.mjs 产出)。译文改过(h 对不上)或切点不合用的段不挂,App 退回整段译文。 */
+function applyAlign(id, chapters) {
+  const f = `scripts/authored/desk-align/${id}.json`
+  if (!exists(f)) return
+  const A = read(f)
+  let on = 0, stale = 0
+  for (const c of chapters) for (const [i, s] of c.segs.entries()) {
+    const a = A[String(c.no)]?.[String(i)]
+    if (!a) continue
+    if (!s.t || a.h !== crypto.createHash('sha1').update(s.t).digest('hex').slice(0, 8) || !validTa(s.o, s.t, a.c)) { stale++; continue }
+    s.ta = a.c; on++
+  }
+  if (stale) console.log(`  ${id}:逐句译文 ${stale} 段已过时(译文改过),不挂;重跑 node scripts/desk/zen-align.mjs prep 补`)
+}
+
 function finish(spec, meta0, chapters, parts, chars) {
+  applyAlign(spec.id, chapters)
   const verse = !!meta0.verse
   const body = { id: spec.id, ...(verse ? { verse: true } : {}), chapters }
   const json = JSON.stringify(body)

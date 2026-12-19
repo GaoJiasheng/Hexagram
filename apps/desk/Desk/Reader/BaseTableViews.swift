@@ -343,7 +343,7 @@ struct BaseTableCellPage: View {
                 }
                 .frame(maxWidth: 640, alignment: .leading)
                 .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 28)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity)      // 宽表单(iPad 大档)里居中,不贴左只占半边
             }
         }
     }
