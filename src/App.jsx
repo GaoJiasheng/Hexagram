@@ -132,12 +132,13 @@ const AppMePage = lazy(() => import('./shell/AppPages.jsx').then((m) => ({ defau
 
 // 中立外壳路径(总门户 / 义理专题 / 百家争鸣):不套分站 nav/搜索/底栏,域名着陆豁免
 function isNeutralPath(p) {
-  return p === '/' || p === MASTER_PORTAL_PATH || p === '/concepts' || p === '/stats' || p === '/timeline' || p === '/renwu' || p === '/mingju' || p === '/rhyme' || p === '/privacy' || p === '/apps' || p === '/ba' || p === '/legal' || p === '/admin/stats' || p === '/debates' || p.startsWith('/debates/') || p === '/zhuzi' || p === '/books' || p.startsWith('/books/') || p.startsWith('/app/')
+  return p === '/' || p === MASTER_PORTAL_PATH || p === '/concepts' || p === '/stats' || p === '/zhaji' || p === '/timeline' || p === '/renwu' || p === '/mingju' || p === '/rhyme' || p === '/privacy' || p === '/apps' || p === '/ba' || p === '/legal' || p === '/admin/stats' || p === '/debates' || p.startsWith('/debates/') || p === '/zhuzi' || p === '/books' || p.startsWith('/books/') || p.startsWith('/app/')
 }
 // 全站设置浮层(Tier 0):任何站 nav 齿轮就地打开(主题/字号/译文 + 数据导出导入)
 const SettingsSheet = lazy(() => import('./features/SettingsSheet.jsx'))
 const Colophon = lazy(() => import('./features/Colophon.jsx'))
 const StatsPage = lazy(() => import('./features/StatsPage.jsx'))
+const ZhajiPage = lazy(() => import('./features/highlights/ZhajiPage.jsx'))
 const AppsPage = lazy(() => import('./features/AppsPage.jsx'))
 
 // 站点注册迁至 src/sites/registry.js(v14):平台读 manifest,加站零改平台代码
@@ -622,6 +623,7 @@ function AppContent() {
           <Route path={MASTER_PORTAL_PATH} element={<Navigate to="/" replace />} />
           <Route path="/concepts" element={<ConceptsPage />} />
           <Route path="/stats" element={<StatsPage />} />
+          <Route path="/zhaji" element={<ZhajiPage />} />
           <Route path="/rhyme" element={<RhymeBooksPage />} />
           <Route path="/timeline" element={<TimelinePage />} />
           <Route path="/renwu" element={<RenwuPage />} />

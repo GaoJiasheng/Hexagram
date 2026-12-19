@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SITE_MAP } from '../../sites/registry.js'
 import { bookBySlug, chapterHref } from './booksIndex.js'
-import { getCorpusMarks, getCorpusNotes, getReadingProgress } from '../yijing/storage.js'
+import { getCorpusMarks, getCorpusNotes, getReadingProgress, getHighlights } from '../yijing/storage.js'
 
 // 总门户「我的研读」(#142/B3)——跨组聚合续读 + 收藏 + 批注,补「同时读佛+儒+中医的人
 // 无处看全部足迹」的缺口。数据全在 localStorage(reading / corpusMarks / corpusNotes),
@@ -23,8 +23,9 @@ export default function PortalStudyTrail({ hideResume = false }) {
     .slice(0, 8)
   const marks = Object.values(getCorpusMarks()).filter((m) => bookBySlug(m.slug)).sort(byAtDesc)
   const notes = Object.values(getCorpusNotes()).filter((n) => bookBySlug(n.slug)).sort(byAtDesc)
+  const hlN = Object.keys(getHighlights()).length
 
-  if ((hideResume || !resume.length) && !marks.length && !notes.length) return null
+  if ((hideResume || !resume.length) && !marks.length && !notes.length && !hlN) return null
 
   return (
     <section className="portal-trail" aria-label="我的研读">
@@ -45,10 +46,11 @@ export default function PortalStudyTrail({ hideResume = false }) {
         </div>
       )}
 
-      {(marks.length > 0 || notes.length > 0) && (
+      {(marks.length > 0 || notes.length > 0 || hlN > 0) && (
         <p className="portal-trail__stats">
           {marks.length > 0 && <span>★ {marks.length} 收藏</span>}
           {notes.length > 0 && <span>✎ {notes.length} 批注</span>}
+          {hlN > 0 && <Link to="/zhaji">{hlN} 条划线 · 札记 →</Link>}
           <span className="portal-trail__hint">各站「我的」页见详情</span>
         </p>
       )}

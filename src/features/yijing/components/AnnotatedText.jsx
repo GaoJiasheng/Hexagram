@@ -6,6 +6,7 @@ import zhushiData from '../../../data/yijing/zhushi.json'
 import { useSettings } from '../SettingsContext.jsx'
 import { placeAnchors, mergeSpans } from '../../reader/xiangzhu.js'
 import { BaseRows, useBaseSpot } from '../../base/BaseSpot.jsx'
+import HighlightPopRow from '../../highlights/HighlightPopRow.jsx'
 
 // 按首字索引,同首字内长词优先(v4 §1.3 最长优先扫描)
 const byFirstChar = new Map()
@@ -179,6 +180,8 @@ function ZhuTerm({ entry, quiet = false, spot = null, text = '', at = 0, sayCls 
             <Link to={entry.qiao.to} className="zhushi__qiao">{entry.qiao.label}</Link>
           )}
           {spot && <BaseRows spot={spot} term={entry.term} text={text} start={at} end={at + entry.term.length} onPick={() => { gestureOpenedRef.current = false; setOpen(false) }} />}
+          {/* 划线整个落在注释词上时,点字先出这个气泡:多一行「划线 ›」去开那条划线的面板 */}
+          {spot && <HighlightPopRow spot={spot} text={text} start={at} end={at + entry.term.length} onPick={() => { gestureOpenedRef.current = false; setOpen(false) }} />}
           {/* 读法层:注释词正落在说话人的名字上(「有子」曰)——名字点开先出注,注里多一行去读法页看这个人的汇读 */}
           {say?.href && (
             <span className="zhushi__base">

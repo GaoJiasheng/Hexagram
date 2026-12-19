@@ -173,6 +173,7 @@ export default function MePage() {
       <div className="page-header">
         <h1 className="page-title">我的</h1>
         {(() => { const rs = computeStats(getReadDays(), [], { corpus: 'yijing' }).windows; return rs.all.sec > 0 ? <p className="me-read-line text-faint">本组累计 {fmtSec(rs.all.sec)} · 近 7 天 {fmtSec(rs.d7.sec)} · <Link to="/stats">研读统计 →</Link></p> : null })()}
+        <p className="me-read-line text-faint"><Link to="/zhaji">划线与札记 →</Link>(经传阅读页选中原文或译文即可划线)</p>
       </div>
 
       <div className="tabs">

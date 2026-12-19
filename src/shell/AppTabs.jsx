@@ -9,7 +9,7 @@ import { useBooksSecretTap } from '../features/books/booksSecretTap.js'
 // 手机形态不出这一条,沿用原来的手机底栏(各站栏目 + 搜索 + 我的)。
 
 const INDEX_PATHS = ['/app/index', '/mingju', '/renwu', '/timeline', '/concepts', '/rhyme']
-const ME_PATHS = ['/app/me', '/stats', '/about', '/privacy', '/ba', '/legal']
+const ME_PATHS = ['/app/me', '/stats', '/zhaji', '/about', '/privacy', '/ba', '/legal']
 
 // 每个标签记住自己最后停在哪一页(第二档):从「索引」切到「书房」再切回来,还在刚才那一页。
 // 点的是当前所在的标签 → 回到这个标签的根页(iOS 的习惯)。只记在本次会话里。

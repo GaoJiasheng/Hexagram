@@ -3,7 +3,7 @@ import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { SITE_MAP } from '../../sites/registry.js'
 import { corpusTexts } from './corpus.js'
 import { DAO_TEXTS } from '../dao/data.js'
-import { getCorpusMarks, getCorpusNotes, getReadingProgress, getStudyStats, getReadDays } from '../yijing/storage.js'
+import { getCorpusMarks, getCorpusNotes, getReadingProgress, getStudyStats, getReadDays, getHighlights } from '../yijing/storage.js'
 import { computeStats, fmtSec } from '../reading/readStats.js'
 
 // 收藏/批注累积里程碑文案(#149)——按总数给一句鼓励,温故之意
@@ -31,6 +31,8 @@ export default function CorpusMePage({ corpus }) {
   const marks = Object.values(getCorpusMarks()).filter((m) => m.corpus === corpus).sort((a, b) => (b.at || '').localeCompare(a.at || ''))
   const notes = Object.values(getCorpusNotes()).filter((n) => n.corpus === corpus).sort((a, b) => (b.at || '').localeCompare(a.at || ''))
   const stats = getStudyStats()
+  // 划线与批注(与书桌 App 同一份):本组几条,全部在 /zhaji
+  const hlN = Object.values(getHighlights()).filter((h) => h.corpus === corpus).length
   const progress = getReadingProgress()
   const rs = computeStats(getReadDays(), [], { corpus }).windows
   const resume = metas
@@ -50,6 +52,7 @@ export default function CorpusMePage({ corpus }) {
         {rs.all.sec > 0 && (
           <p className="me-read-line text-faint">本组累计 {fmtSec(rs.all.sec)} · 近 7 天 {fmtSec(rs.d7.sec)} · <Link to="/stats">研读统计 →</Link></p>
         )}
+        <p className="me-read-line text-faint"><Link to="/zhaji">划线与札记{hlN ? ` · 本组 ${hlN} 条` : ''} →</Link>(读经时选中原文或译文即可划线)</p>
         {milestoneText(stats.total) && <p className="me-milestone">{milestoneText(stats.total)}</p>}
       </div>
 

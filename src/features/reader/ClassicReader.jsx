@@ -16,6 +16,8 @@ import { BaseSpot, useBasePrefetch } from '../base/BaseSpot.jsx'
 import ChapterNeeds from '../base/ChapterNeeds.jsx'
 import { useReadLayer, planPara, pathPlan, groupForPath } from '../study/readLayer.js'
 import { SectionHead, StepHead, LabelLine, GistLine, ThesisLine, StanzaCompare, PathBar, SkipRow, LinesSwitch } from '../study/ReadLayer.jsx'
+import HighlightLayer from '../highlights/HighlightLayer.jsx'
+import { useHighlights } from '../highlights/useHighlights.js'
 
 // 本章注疏一览(Tier 1):遍历该章各段 anchors,折叠列出,替逐词悬停。
 function ChapterNotes({ chapter, getAnchors }) {
@@ -211,6 +213,11 @@ export default function ClassicReader({
     return () => ro?.disconnect()
   })
   const { shell } = useShell()
+  // 划线与批注(与书桌同一份,highlights 键):坐标沿用详注的 {corpus, slug};段容器带 data-hl-ch / data-hl-seg
+  const pageRef = useRef(null)
+  const allHighlights = useHighlights()
+  const hlCtx = xiangzhu
+  const bookHlCount = hlCtx ? Object.values(allHighlights).filter((h) => h.corpus === hlCtx.corpus && h.slug === hlCtx.slug).length : 0
   useEffect(() => {
     if (!single) return
     let raf = 0
@@ -400,6 +407,11 @@ export default function ClassicReader({
         </label>
       )}
       {toolbarExtra}
+      {hlCtx && (
+        <Link to="/zhaji" className="read-toolbar__zhaji" title="全部划线与批注(选中原文或译文即可划线)">
+          札记{bookHlCount > 0 ? ` · ${bookHlCount}` : ''}
+        </Link>
+      )}
     </div>
   )
 
@@ -503,7 +515,7 @@ export default function ClassicReader({
       : classic
     if (!markCtx) {
       return (
-        <div key={i} id={single ? `seg-${no}-${i}` : `p${i + 1}`} className={`read-para read-para--markable ${paraClass(no, p, i)}${rlCls}`}>
+        <div key={i} id={single ? `seg-${no}-${i}` : `p${i + 1}`} data-hl-ch={no} data-hl-seg={i} className={`read-para read-para--markable ${paraClass(no, p, i)}${rlCls}`}>
           {!single && <span id={`seg-${no}-${i}`} className="read-para__legacy-anchor" aria-hidden="true" />}
           {label && <span className="read-para__num">{label}</span>}
           <div className="read-para__body">{text}{renderParaExtra(no, p, i)}</div>
@@ -532,7 +544,7 @@ export default function ClassicReader({
     const isEditing = editing === key
     const copied = copiedSeg === `${no}-${i}`
     return (
-      <div key={i} id={single ? `seg-${no}-${i}` : `p${i + 1}`} className={`read-para read-para--markable ${marked ? 'read-para--marked' : ''} ${paraClass(no, p, i)}${rlCls}`}>
+      <div key={i} id={single ? `seg-${no}-${i}` : `p${i + 1}`} data-hl-ch={no} data-hl-seg={i} className={`read-para read-para--markable ${marked ? 'read-para--marked' : ''} ${paraClass(no, p, i)}${rlCls}`}>
         {!single && <span id={`seg-${no}-${i}`} className="read-para__legacy-anchor" aria-hidden="true" />}
         {label && <span className="read-para__num">{label}</span>}
         <div className="read-para__body">
@@ -629,7 +641,7 @@ export default function ClassicReader({
   }
 
   return (
-    <div className={`read-page ${single ? 'dao-single' : ''}`}>
+    <div ref={pageRef} className={`read-page ${single ? 'dao-single' : ''}`}>
       <nav className="read-toc" aria-label="章节目录" ref={tocRef}>
         <div className="read-toc__title">{tocBack}</div>
         {chapters.map((c) =>
@@ -843,6 +855,7 @@ export default function ClassicReader({
         })()}
       </main>
       {cardSeg && <QuoteCard {...cardSeg} onClose={() => setCardSeg(null)} />}
+      {hlCtx && <HighlightLayer rootRef={pageRef} corpus={hlCtx.corpus} slug={hlCtx.slug} chapters={chapters} all={allHighlights} />}
     </div>
   )
 }

@@ -428,6 +428,7 @@ async function main() {
     '/me',
     '/concepts',
     '/stats',
+    '/zhaji',
     '/timeline',
     '/renwu',
     '/debates',

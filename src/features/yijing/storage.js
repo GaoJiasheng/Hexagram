@@ -19,7 +19,7 @@ const SYNC_DEFAULTS = {
   corpusMarks: {},
   corpusNotes: {},
   readDays: {},   // 阅读时长日聚合(研读统计,2026-10-01):day|corpus|slug|ch|dev → {sec, n, at}
-  // 以下两键由原生 App「观象 · 书桌」写入(2026-11-22);网页端暂不使用,只原样收发、保住云端那份
+  // 以下两键由原生 App「观象 · 书桌」写入(2026-11-22);highlights 网页阅读页 2026-12 起也读写(见 getHighlights),finished 只原样收发
   highlights: {}, // 划线与批注:记录 id(UUID) → {book, corpus, slug, ch, no, layer, seg, start, end, text, color, note?, at} 或 {deleted:true, at}
   finished: {},   // 学完的书:'corpus:slug' → {at} 或 {deleted:true, at}
   reviews: {},    // 书桌「温故 · 温习」进度(2026-12-07):划线 id → 温习卡;'log|日|设备' → 记账。网页端同样只原样收发
@@ -262,6 +262,59 @@ export function saveCorpusNote(corpus, slug, ch, i, text, snippet) {
   else n[k] = { corpus, slug, ch, i, text, snippet: (snippet || '').slice(0, 60), at: new Date().toISOString() }
   set('corpusNotes', n)
   return withoutDeleted(n)
+}
+
+// ── 划线与批注(与原生 App「观象 · 书桌」同一份,键 highlights)──────────────
+// 记录 id(大写 UUID)→ {book, corpus, slug, ch, no, layer, seg, start, end, text, color, note?, at};删 = 墓碑 {deleted:true, at}。
+// 云同步逐条按 at 新者胜。网页只动自己点到的那一条:别的层(白话 b / b:<篇键>)、别的书的记录原样留着。
+function highlightMap() {
+  const v = get('highlights', {})
+  return v && typeof v === 'object' && !Array.isArray(v) ? v : {}
+}
+/** 活的划线:id → 记录(带上 id 字段,存的时候不带)。 */
+export function getHighlights() {
+  const out = {}
+  for (const [id, r] of Object.entries(highlightMap())) {
+    if (!r || typeof r !== 'object' || r.deleted === true) continue
+    out[id] = { ...r, id }
+  }
+  return out
+}
+const HL_FIELDS = ['book', 'corpus', 'slug', 'ch', 'no', 'layer', 'seg', 'start', 'end', 'text', 'color', 'note', 'at']
+function hlStored(r) {
+  const o = {}
+  for (const k of HL_FIELDS) if (r[k] !== undefined && r[k] !== null) o[k] = r[k]
+  if (typeof o.note === 'string' && !o.note.trim()) delete o.note
+  return o
+}
+/** 新加几条(跨段拆成的几条一起加,一次落盘)。recs 须带 id。 */
+export function addHighlights(recs) {
+  const m = highlightMap()
+  for (const r of recs) if (r?.id) m[r.id] = hlStored(r)
+  set('highlights', m)
+  return getHighlights()
+}
+/** 改一条(颜色 / 批注):记新时间;批注空了就去掉 note。已删或不存在的不动。 */
+export function updateHighlight(id, patch) {
+  const m = highlightMap()
+  const r = m[id]
+  if (!r || r.deleted === true) return getHighlights()
+  const next = { ...r, ...patch, at: new Date().toISOString() }
+  if (Object.hasOwn(patch, 'note')) {
+    const t = typeof patch.note === 'string' ? patch.note.trim() : ''
+    if (t) next.note = t; else delete next.note
+  }
+  m[id] = hlStored(next)
+  set('highlights', m)
+  return getHighlights()
+}
+/** 删一条:写墓碑(同步时别的设备也跟着删)。 */
+export function deleteHighlight(id) {
+  const m = highlightMap()
+  if (!m[id] || m[id].deleted === true) return getHighlights()
+  m[id] = { deleted: true, at: new Date().toISOString() }
+  set('highlights', m)
+  return getHighlights()
 }
 
 // ── Reading progress ──────────────────────────────────────
