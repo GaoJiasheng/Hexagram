@@ -45,8 +45,10 @@ struct TuRel: View {
                     // 横线按半宽退,竖线按圆半径退;下面有小字的,往下走的线从小字下面起
                     let flat = abs(pa.y - pb.y) < rowH * 0.3
                     let down = pb.y > pa.y + rowH * 0.3, up = pa.y > pb.y + rowH * 0.3
-                    let ra = flat ? half(a) + 4 * u : disc / 2 + (down && a["sub"]?.string != nil ? 20 : 4) * u
-                    let rb = flat ? half(b) + 4 * u : disc / 2 + (up && b["sub"]?.string != nil ? 20 : 4) * u
+                    // 斜线按竖向要让开的高度折算成沿线的长度,免得从小字上穿过去
+                    let sin = max(0.45, abs(pb.y - pa.y) / max(1, hypot(pb.x - pa.x, pb.y - pa.y)))
+                    let ra = flat ? half(a) + 4 * u : (down && a["sub"]?.string != nil ? (disc / 2 + 19 * u) / sin : disc / 2 + 4 * u)
+                    let rb = flat ? half(b) + 4 * u : (up && b["sub"]?.string != nil ? (disc / 2 + 19 * u) / sin : disc / 2 + 4 * u)
                     let (p, q) = trim(pa, pb, ra, rb)
                     let bend = CGFloat(l["bend"]?.number ?? 0) * u
                     TuArrow(a: p, b: q, kind: kind, bend: bend, blocked: l["no"]?.bool ?? false, u: u)

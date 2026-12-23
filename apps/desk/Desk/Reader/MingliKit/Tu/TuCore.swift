@@ -212,6 +212,7 @@ struct TuFig: View {
     var body: some View {
         if fig.kind == .cols, (2...3).contains(fig.cols.count) { cols }
         else if fig.kind == .rows, let most = fig.items.map({ $0.head.count }).max(), most > 0, most <= 9 { rows(most) }
+        else if fig.kind == .table { table }
         else { FigPlain(fig: fig, ctx: FigContext(accent: ctx.accent, accent2: ctx.accent2, book: nil, chapter: 0, width: ctx.width)) }
     }
     private var cols: some View {
@@ -236,6 +237,36 @@ struct TuFig: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true)
+    }
+    /// 表:列宽按各列最长的字数分,放不下就折行——图是整张画出来的,不能像白话页那样横着滑。
+    private var table: some View {
+        let u = ctx.u, rows = fig.rows, heads = fig.heads
+        let n = max(heads.count, rows.map(\.count).max() ?? 0)
+        let want = (0..<n).map { j -> CGFloat in
+            let most = (rows.map { $0[safe: j] ?? "" } + [heads[safe: j] ?? ""]).map { s in s.split(whereSeparator: { $0 == "\n" || $0 == " " }).map(\.count).max() ?? 0 }.max() ?? 0
+            return CGFloat(min(max(most, 2), 12)) + 1.4
+        }
+        let sum = max(1, want.reduce(0, +)), ws = want.map { ctx.width * $0 / sum }
+        func line(_ r: [String], head: Bool) -> some View {
+            HStack(alignment: .top, spacing: 0) {
+                ForEach(0..<n, id: \.self) { j in
+                    Text(r[safe: j] ?? "")
+                        .font(head ? ctx.sys(12.5, .semibold) : j == 0 ? ctx.song(14, bold: true) : ctx.sys(13))
+                        .foregroundStyle(head ? ctx.accent : j == 0 ? Ink.text : Ink.soft).lineSpacing(2 * u)
+                        .padding(.horizontal, 7 * u).padding(.vertical, 7 * u)
+                        .frame(width: ws[j], alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        return VStack(alignment: .leading, spacing: 0) {
+            if heads.contains(where: { !$0.isEmpty }) { line(heads, head: true).background(ctx.accent.opacity(0.11)) }
+            ForEach(Array(rows.enumerated()), id: \.offset) { i, r in
+                line(r, head: false).background(i % 2 == 1 ? ctx.accent.opacity(0.04) : .clear)
+                    .overlay(alignment: .top) { if i > 0 { Rectangle().fill(Ink.line).frame(height: 0.6) } }
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 9))
+        .overlay(RoundedRectangle(cornerRadius: 9).stroke(ctx.accent.opacity(0.2), lineWidth: 0.8))
     }
     private func rows(_ most: Int) -> some View {
         let u = ctx.u, hw = min(CGFloat(most) * 15 * u + 6, ctx.width * 0.44)
