@@ -360,7 +360,7 @@
    {
     "type": "figure",
     "ftype": "timeline",
-    "svg": "<svg viewBox=\"0 0 700 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n<text x=\"350\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:19px;font-weight:bold\">《传习录》卷中的成书流变</text>\n<line x1=\"60\" y1=\"120\" x2=\"640\" y2=\"120\" style=\"stroke:var(--line);stroke-width:2\"/>\n<circle cx=\"120\" cy=\"120\" r=\"7\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"120\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:14px;font-weight:bold\">正德十三年（1518）</text>\n<text x=\"120\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:13px\">薛侃初刻于虔州</text>\n<text x=\"120\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:12px;opacity:.75\">收课堂语录（今卷上之源）</text>\n<circle cx=\"350\" cy=\"120\" r=\"7\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"350\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:14px;font-weight:bold\">嘉靖三年（1524）</text>\n<text x=\"350\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:13px\">南大吉（元善）续刻于越</text>\n<text x=\"350\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:12px;opacity:.75\">增先生手书两册（今卷中之源）</text>\n<circle cx=\"580\" cy=\"120\" r=\"7\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"580\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:14px;font-weight:bold\">隆庆六年（1572）</text>\n<text x=\"580\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:13px\">钱德洪重编定本入《全书》</text>\n<text x=\"580\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:12px;opacity:.75\">去《答徐成之》，增答聂文蔚第二书</text>\n<text x=\"350\" y=\"220\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:12px;opacity:.7\">卷首钱德洪按语自述取舍缘由：「今所去取，裁之时义则然」</text>\n</svg>",
+    "svg": "<svg viewBox=\"0 0 700 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n<text x=\"350\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:19px;font-weight:bold\">《传习录》卷中的成书流变</text>\n<line x1=\"60\" y1=\"120\" x2=\"640\" y2=\"120\" style=\"stroke:var(--line);stroke-width:2\"/>\n<circle cx=\"120\" cy=\"120\" r=\"7\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"120\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:14px;font-weight:bold\">正德十三年（1518）</text>\n<text x=\"120\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:13px\">薛侃初刻于虔州</text>\n<text x=\"120\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:12px;opacity:.75\">收课堂语录（今卷上之源）</text>\n<circle cx=\"350\" cy=\"120\" r=\"7\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"350\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:14px;font-weight:bold\">嘉靖三年（1524）</text>\n<text x=\"350\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:13px\">南大吉（元善）续刻于越</text>\n<text x=\"350\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:12px;opacity:.75\">下册收先生手书八篇（今卷中之源）</text>\n<circle cx=\"580\" cy=\"120\" r=\"7\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"580\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:14px;font-weight:bold\">隆庆六年（1572）</text>\n<text x=\"580\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:13px\">钱德洪重编定本入《全书》</text>\n<text x=\"580\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:12px;opacity:.75\">去《答徐成之》，增答聂文蔚第二书</text>\n<text x=\"350\" y=\"220\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:12px;opacity:.7\">卷首钱德洪按语自述取舍缘由：「今所去取，裁之时义则然」</text>\n</svg>",
     "caption": "卷中的成书流变：从薛侃虔州初刻的课堂语录，到南大吉越中续刻收入手书，再到钱德洪重编、随《王文成公全书》行世的三卷定本。今天读到的卷中，取舍出自钱德洪之手。"
    },
    {
@@ -576,7 +576,7 @@
    },
    {
     "type": "p",
-    "text": "「乐是心之本体」很容易被念成心灵鸡汤，所以要把语境钉死：说这话的人被廷杖四十、贬到瘴疠之地的龙场驿，在那里给自己备过一具石椁、日夜端坐其中——他说的「乐」不是岁月静好，而是心的底色：哪怕在忧苦里，那个能感到「一口热汤真踏实」的能力本身，从未丢失。阳明说常人到处问「用什么办法能得到这个乐」，是「骑驴觅驴」——骑在驴背上满世界找驴。对着幸福学课程焦虑「我怎么还不幸福」的人，值得把这四个字抄下来。而这一组问答里最美的意象，是镜子——"
+    "text": "「乐是心之本体」很容易被念成心灵鸡汤，所以要把语境钉死：说这话的人被廷杖四十、贬到瘴疠之地的龙场驿，在那里给自己备过一具石椁、日夜端居静默——他说的「乐」不是岁月静好，而是心的底色：哪怕在忧苦里，那个能感到「一口热汤真踏实」的能力本身，从未丢失。阳明说常人到处问「用什么办法能得到这个乐」，是「骑驴觅驴」——骑在驴背上满世界找驴。对着幸福学课程焦虑「我怎么还不幸福」的人，值得把这四个字抄下来。而这一组问答里最美的意象，是镜子——"
    },
    {
     "type": "quote",
@@ -695,7 +695,7 @@
    },
    {
     "type": "p",
-    "text": "能学两百字的孩子，只教一百字——永远留三分余力。听起来「不够卷」，但阳明算的是另一笔账：留有余力，孩子才有「自得之美」——那种自己够到答案的甜。把甜留住，学习才是可持续的；把孩子榨干，是用一年的进度换掉一生的胃口。这条写给明代蒙馆的规矩，今天读来像是写给每一个辅导作业到深夜的家长。"
+    "text": "能学两百字的孩子，只教一百字——永远留一半余力。听起来「不够卷」，但阳明算的是另一笔账：留有余力，孩子才有「自得之美」——那种自己够到答案的甜。把甜留住，学习才是可持续的；把孩子榨干，是用一年的进度换掉一生的胃口。这条写给明代蒙馆的规矩，今天读来像是写给每一个辅导作业到深夜的家长。"
    },
    {
     "type": "h2",
@@ -739,7 +739,7 @@
     "type": "refs",
     "items": [
      "原文与译文：《传习录·卷中》，王守仁著，门人钱德洪编，本站「观心」阳明心学组录文（据通行本）",
-     "成书源流：正德十三年（1518）薛侃虔州初刻语录；嘉靖三年（1524）南大吉越中续刻增手书二册；隆庆六年（1572）钱德洪重编三卷定本随《王文成公全书》行世（卷首钱德洪按语自述去取）",
+     "成书源流：正德十三年（1518）薛侃虔州初刻语录；嘉靖三年（1524）南大吉越中续刻，下册增手书八篇；隆庆六年（1572）钱德洪重编三卷定本随《王文成公全书》行世（卷首钱德洪按语自述去取）",
      "参考：陈荣捷《王阳明传习录详注集评》；钱穆《阳明学述要》；《王阳明全集》（上海古籍出版社）",
      "站内互见：《大学》（格物致知本文）、《孟子》（尽心·必有事焉）、《近思录》（程朱一系之说，与本卷对读）、本站义理专题「格物致知」「人性之辨」"
     ]
@@ -753,7 +753,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "一个人临终前一年，把一生的学问收拢成四句话，在一座桥上交代给两个学生。这四句话后来吵了四百年，至今没吵完。《传习录》卷下，就是王阳明的最后一课：里面有那朵著名的深山之花，有满街的圣人，有天泉桥的夜话——还有一句最实在的底话：判断对错的那台仪器，你出厂就自带，只是你老不肯听它的。"
+    "text": "一个人临终前一年，把一生的学问收拢成四句话，在一座桥上交代给两个学生。这四句话后来吵了近五百年，至今没吵完。《传习录》卷下，就是王阳明的最后一课：里面有那朵著名的深山之花，有满街的圣人，有天泉桥的夜话——还有一句最实在的底话：判断对错的那台仪器，你出厂就自带，只是你老不肯听它的。"
    },
    {
     "type": "p",
@@ -831,7 +831,7 @@
    },
    {
     "type": "p",
-    "text": "那功夫在哪儿做？很多人的直觉是：找个安静地方。周末点上香薰，冥想App连续打卡三十天，内心一片澄澈，觉得自己脱胎换骨了——结果周一早会被领导当众点名批评，三秒破功，心态炸得比谁都响。这个现象，四百多年前陈九川就问过：静坐时觉得心挺收敛，一遇事就断了，怎么办？阳明的回答毫不客气："
+    "text": "那功夫在哪儿做？很多人的直觉是：找个安静地方。周末点上香薰，冥想App连续打卡三十天，内心一片澄澈，觉得自己脱胎换骨了——结果周一早会被领导当众点名批评，三秒破功，心态炸得比谁都响。这个现象，五百年前陈九川就问过：静坐时觉得心挺收敛，一遇事就断了，怎么办？阳明的回答毫不客气："
    },
    {
     "type": "quote",
@@ -946,7 +946,7 @@
    },
    {
     "type": "p",
-    "text": "更妙的是后文：又一天，年近七十来学的董萝石出游回来，兴奋地报告「今日见一异事」——「见满街人都是圣人」。同一句话！阳明这回却淡淡地说：「此亦常事耳，何足为异。」同问同答，回应完全相反。记录者点破了机关：王艮锋芒毕露、棱角未消，说「满街圣人」多少带着点居高临下的姿态——是「我」看出了他们是圣人；所以阳明反将一军：人家看你才像圣人呢，先收收你那个「看别人」的优越感。董萝石是真有所悟、少见多怪，所以阳明把他往平实处按：这本是常事，不必大惊小怪。一个要泼冷水，一个要撤兴奋剂，「皆反其言而进之」。这就是好老师：药不看贵贱，看对不对症。同一句话，对不同的人，可以是补药也可以是泻药。"
+    "text": "更妙的是后文：又一天，年近七十来学的董萝石出游回来，兴奋地报告「今日见一异事」——「见满街人都是圣人」。同一句话！阳明这回却淡淡地说：「此亦常事耳，何足为异。」同样的话，回应完全相反。记录者点破了机关：王艮锋芒毕露、棱角未消，说「满街圣人」多少带着点居高临下的姿态——是「我」看出了他们是圣人；所以阳明反将一军：人家看你才像圣人呢，先收收你那个「看别人」的优越感。董萝石是真有所悟、少见多怪，所以阳明把他往平实处按：这本是常事，不必大惊小怪。一个要泼冷水，一个要撤兴奋剂，「皆反其言而进之」。这就是好老师：药不看贵贱，看对不对症。同一句话，对不同的人，可以是补药也可以是泻药。"
    },
    {
     "type": "h2",
@@ -991,7 +991,7 @@
    },
    {
     "type": "p",
-    "text": "「悬空想个本体」，翻成今天的话：收藏了两百篇干货，一篇没读完；办了健身年卡，只去拍了张照；道理层面早已「悟」了，生活里一件实事不做。阳明说这个病「不是小小」，必须早说破。这个提醒后来不幸言中——阳明身后，王学一部分末流恰恰滑向了空谈心性，明末清初的学者对此批评极烈；东林党人顾宪成更是直接向「无善无恶」四字开火，认为它模糊了善恶界限。而王畿自己所记的《天泉证道纪》，与《传习录》此条在细节侧重上也不尽相同——四句教之争，某种意义上打了四百年。这里如实告诉你：争论存在，且没有终审判决；但至少在天泉桥这一晚，阳明本人的态度是清楚的——四句教「彻上彻下」，谁也不许丢下面两句。"
+    "text": "「悬空想个本体」，翻成今天的话：收藏了两百篇干货，一篇没读完；办了健身年卡，只去拍了张照；道理层面早已「悟」了，生活里一件实事不做。阳明说这个病「不是小小」，必须早说破。这个提醒后来不幸言中——阳明身后，王学一部分末流恰恰滑向了空谈心性，明末清初的学者对此批评极烈；东林党人顾宪成更是直接向「无善无恶」四字开火，认为它模糊了善恶界限。而王畿自己所记的《天泉证道纪》，与《传习录》此条在细节侧重上也不尽相同——四句教之争，某种意义上打了近五百年。这里如实告诉你：争论存在，且没有终审判决；但至少在天泉桥这一晚，阳明本人的态度是清楚的——四句教「彻上彻下」，谁也不许丢下面两句。"
    },
    {
     "type": "figure",
@@ -1066,7 +1066,7 @@
    },
    {
     "type": "p",
-    "text": "现在回头看，卷下这几百条问答其实只讲了一件事，可以串成一根线。起点：你有一台出厂自带、瞒不过的仪器（良知是尔自家底准则）。第一个推论：既然仪器在念头一动时就响，那红线就该划在念头处，念头即是行（知行合一，一念发动处便即是行了）。第二个推论：仪器不挑场地，静坐用得上，吵架也用得上，所以功夫不必躲进安静里，反而要在事上磨（人须在事上磨炼）；读书、考试、上班，事事皆可是功夫。第三层：这台仪器点亮的不只是是非，还有你的整个世界——深山的花因你而「一时明白」，天地万物因你的灵明而有高深吉凶；这份「明白」的本味是乐，大哭之后心安处的那种乐，不是硬挤的笑。"
+    "text": "现在回头看，卷下这一百多条问答其实只讲了一件事，可以串成一根线。起点：你有一台出厂自带、瞒不过的仪器（良知是尔自家底准则）。第一个推论：既然仪器在念头一动时就响，那红线就该划在念头处，念头即是行（知行合一，一念发动处便即是行了）。第二个推论：仪器不挑场地，静坐用得上，吵架也用得上，所以功夫不必躲进安静里，反而要在事上磨（人须在事上磨炼）；读书、考试、上班，事事皆可是功夫。第三层：这台仪器点亮的不只是是非，还有你的整个世界——深山的花因你而「一时明白」，天地万物因你的灵明而有高深吉凶；这份「明白」的本味是乐，大哭之后心安处的那种乐，不是硬挤的笑。"
    },
    {
     "type": "p",
@@ -1111,7 +1111,7 @@
      "陈荣捷《王阳明传习录详注集评》（台湾学生书局）：四句教、岩中花树诸条集评与版本考订",
      "邓艾民《传习录注疏》（上海古籍出版社）：卷下逐条注疏",
      "钱德洪等编《阳明先生年谱》（收入《王阳明全集》）：天泉证道时地与「此心光明」临终语出此",
-     "王畿《天泉证道纪》（《王龙溪先生全集》卷一）：四句教的另一记录，与本卷所记侧重不同，四百年争论之源",
+     "王畿《天泉证道纪》（《王龙溪先生全集》卷一）：四句教的另一记录，与本卷所记侧重不同，近五百年争论之源",
      "黄宗羲《明儒学案·姚江学案》：四句教后世评骘与王学分化脉络"
     ]
    }
@@ -1274,12 +1274,12 @@
    {
     "type": "figure",
     "ftype": "结构图",
-    "svg": "<svg viewBox=\"0 0 780 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><title>这本书是怎么来的</title><text x=\"390\" y=\"34\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"600\">《传习录》的身份：一份公开求订正的课堂笔记</text><line x1=\"60\" y1=\"52\" x2=\"720\" y2=\"52\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><rect x=\"60\" y=\"86\" width=\"150\" height=\"96\" rx=\"4\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"135\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">谁说的</text><text x=\"135\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">先生平日之言</text><line x1=\"216\" y1=\"134\" x2=\"268\" y2=\"134\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><path d=\"M268 134 l-9 -4.5 l0 9 z\" style=\"fill:var(--line)\"/><rect x=\"274\" y=\"86\" width=\"150\" height=\"96\" rx=\"4\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"349\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">谁记的</text><text x=\"349\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">门人徐爱备录</text><line x1=\"430\" y1=\"134\" x2=\"482\" y2=\"134\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><path d=\"M482 134 l-9 -4.5 l0 9 z\" style=\"fill:var(--line)\"/><rect x=\"488\" y=\"86\" width=\"150\" height=\"96\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1\"/><text x=\"563\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">给谁看</text><text x=\"563\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"19\">私示同志</text><text x=\"390\" y=\"228\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"18\">目的不是立教，是「相与考而正之」——一起校订</text><line x1=\"200\" y1=\"252\" x2=\"580\" y2=\"252\" style=\"stroke:var(--ink-faint)\" stroke-width=\"0.6\"/><text x=\"390\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"15\">所以它按对话发生的次序排，不按义理的层次排；</text><text x=\"390\" y=\"312\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"15\">同一问题对不同的人，说法可以不一样。</text></svg>",
+    "svg": "<svg viewBox=\"0 0 780 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><title>这本书是怎么来的</title><text x=\"390\" y=\"34\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"600\">《传习录》的身份：一份公开求订正的课堂笔记</text><line x1=\"60\" y1=\"52\" x2=\"720\" y2=\"52\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><rect x=\"60\" y=\"86\" width=\"150\" height=\"96\" rx=\"4\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"135\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">谁说的</text><text x=\"135\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">先生平日之言</text><line x1=\"216\" y1=\"134\" x2=\"268\" y2=\"134\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><path d=\"M268 134 l-9 -4.5 l0 9 z\" style=\"fill:var(--line)\"/><rect x=\"274\" y=\"86\" width=\"150\" height=\"96\" rx=\"4\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"349\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">谁记的</text><text x=\"349\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">门人徐爱备录</text><line x1=\"430\" y1=\"134\" x2=\"482\" y2=\"134\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><path d=\"M482 134 l-9 -4.5 l0 9 z\" style=\"fill:var(--line)\"/><rect x=\"488\" y=\"86\" width=\"150\" height=\"96\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1\"/><text x=\"563\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">给谁看</text><text x=\"563\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"19\">私示同志</text><text x=\"390\" y=\"228\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"18\">目的不是立教，是「相与考而正之」——一起校订</text><line x1=\"200\" y1=\"252\" x2=\"580\" y2=\"252\" style=\"stroke:var(--ink-faint)\" stroke-width=\"0.6\"/><text x=\"390\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"15\">所以它大体按记录者分编，不按义理的层次排；</text><text x=\"390\" y=\"312\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"15\">同一问题对不同的人，说法可以不一样。</text></svg>",
     "caption": "先生之言 → 门人备录 → 私示同志求订正。这条来历决定了全书的读法。"
    },
    {
     "type": "p",
-    "text": "这一点直接决定了该怎么读它：全书按对话发生的次序排，不按义理的层次排；同一个问题在不同场合、对着不同的人，说法可以不一样——因为阳明是冲着具体的人的具体毛病下药的（第四条里他自己说「正是对病的药」）。拿读教科书的办法去读，很容易觉得前后打架，其实是体裁认错了。"
+    "text": "这一点直接决定了该怎么读它：全书大体按记录者和书信分编，不按义理的层次排；同一个问题在不同场合、对着不同的人，说法可以不一样——因为阳明是冲着具体的人的具体毛病下药的（第四条里他自己说「正是对病的药」）。拿读教科书的办法去读，很容易觉得前后打架，其实是体裁认错了。"
    },
    {
     "type": "p",
@@ -1331,7 +1331,7 @@
    },
    {
     "type": "p",
-    "text": "这份坦白其实是一句邀请。他等于是在说：你接下来读到的东西如果让你不舒服，那很正常，我当年也一样；不舒服不是终点，是起点——底下那几十条对话，就是这堵墙被一点点撞开的记录。第一锤，落在下一条的「亲民」两个字上。"
+    "text": "这份坦白其实是一句邀请。他等于是在说：你接下来读到的东西如果让你不舒服，那很正常，我当年也一样；不舒服不是终点，是起点——底下那十几条对话，就是这堵墙被一点点撞开的记录。第一锤，落在下一条的「亲民」两个字上。"
    },
    {
     "type": "refs",
@@ -1702,7 +1702,7 @@
    },
    {
     "type": "p",
-    "text": "「旧说缠于胸中，尚有未脱然者」——这句话老实得可爱，也精准得可怕。道理上他已经点头了，可几十年的思维习惯还盘在胸口，没散。这是读书人最真实的状态：想通不等于转过来。"
+    "text": "「旧说缠于胸中，尚有未脱然者」——这句话老实得可爱，也精准得可怕。道理上他已经点头了，可二十来年的思维习惯还盘在胸口，没散。这是读书人最真实的状态：想通不等于转过来。"
    },
    {
     "type": "p",
@@ -1806,7 +1806,7 @@
    },
    {
     "type": "p",
-    "text": "这一条谈的是理在哪里，再隔一条谈的是知与行分不分家——先生的下一句名言，正从徐爱这份「旧说缠于胸中」的困惑里长出来。"
+    "text": "这一条谈的是理在哪里，下一条就要谈知与行分不分家——先生的下一句名言，正从徐爱这份「旧说缠于胸中」的困惑里长出来。"
    },
    {
     "type": "refs",
@@ -2202,7 +2202,7 @@
     "items": [
      "《尚书·大禹谟》：「人心惟危，道心惟微，惟精惟一，允执厥中。」先「精」，后「一」。",
      "《论语·雍也》：「君子博学于文，约之以礼。」先「博」，后「约」。",
-     "《孟子·尽心上》：「尽其心者，知其性也；知其性，则知天矣。」先尽心，后知性知天。"
+     "《孟子·尽心上》：「尽其心者，知其性也；知其性，则知天矣。」朱子读作知性在先，尽心在后。"
     ]
    },
    {
@@ -2251,7 +2251,7 @@
    },
    {
     "type": "p",
-    "text": "分歧的形状到这里终于露出来了。同样六个字，朱子读出的是**次第**——先精后一、先博后约，两截路；阳明读出的是**表里**——一件事的粗细两面，同时进行。"
+    "text": "分歧的形状到这里终于露出来了。同样这几个字，朱子读出的是**次第**——先精后一、先博后约，两截路；阳明读出的是**表里**——一件事的粗细两面，同时进行。"
    },
    {
     "type": "p",
@@ -2260,7 +2260,7 @@
    {
     "type": "figure",
     "ftype": "对比图",
-    "caption": "同样六个字，两种读法：读成先后，就是两截路；读成表里，就是一件事的两面。",
+    "caption": "同样几个字，两种读法：读成先后，就是两截路；读成表里，就是一件事的两面。",
     "svg": "<svg viewBox='0 0 640 235' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='160' y='28' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>读作「次第」：两截路</text><line x1='55' y1='95' x2='265' y2='95' style='stroke:var(--line);stroke-width:1.5'/><circle cx='70' cy='95' r='6' style='fill:var(--ink-soft)'/><circle cx='250' cy='95' r='6' style='fill:var(--ink-soft)'/><polygon points='168,88 184,95 168,102' style='fill:var(--ink-faint)'/><text x='70' y='127' text-anchor='middle' style='fill:var(--ink);font-size:19px'>博</text><text x='250' y='127' text-anchor='middle' style='fill:var(--ink);font-size:19px'>约</text><text x='160' y='72' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>先 —— 后</text><text x='160' y='160' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>博完了，才轮到约</text><line x1='320' y1='50' x2='320' y2='175' style='stroke:var(--line);stroke-dasharray:3 5'/><text x='480' y='28' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>读作「表里」：一件事的两面</text><rect x='372' y='62' width='216' height='70' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.5'/><line x1='480' y1='62' x2='480' y2='132' style='stroke:var(--line);stroke-dasharray:4 4'/><text x='426' y='106' text-anchor='middle' style='fill:var(--ink);font-size:19px'>博</text><text x='534' y='106' text-anchor='middle' style='fill:var(--ink);font-size:19px'>约</text><text x='480' y='160' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>同时进行，没有中间站</text><text x='320' y='212' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>「精是一之功，博是约之功」</text></svg>"
    },
    {
@@ -2320,7 +2320,7 @@
    },
    {
     "type": "p",
-    "text": "回头看整条，三个回合其实在同一根线上。**第一，「格物」到底是什么**：既然至善在心上，格物就只能是心上的功夫——去掉意念里不正的那一分，保全它本来的正，这就是「止于至善」正在被做的样子。它不是通往至善的一段引桥，它就是至善本身的着力处。"
+    "text": "回头看整条，几个回合其实在同一根线上。**第一，「格物」到底是什么**：既然至善在心上，格物就只能是心上的功夫——去掉意念里不正的那一分，保全它本来的正，这就是「止于至善」正在被做的样子。它不是通往至善的一段引桥，它就是至善本身的着力处。"
    },
    {
     "type": "p",
@@ -2508,7 +2508,7 @@
     "type": "figure",
     "ftype": "对比图",
     "caption": "一个「格」字的两种训读。朱子取「至」，功夫向外；阳明取《孟子》的「正」，功夫向内。两边都举得出经典依据，这场争论并未随明代结束。",
-    "svg": "<svg viewBox='0 0 640 250' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='320' y='30' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>「格物」的格，怎么讲</text><rect x='40' y='52' width='250' height='150' rx='5' style='fill:none;stroke:var(--line);stroke-width:1.2'/><text x='165' y='82' text-anchor='middle' style='fill:var(--ink);font-size:18px'>格 ＝ 至</text><text x='165' y='110' text-anchor='middle' style='fill:var(--ink-soft);font-size:14px'>即物而穷其理</text><text x='165' y='136' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>功夫向外：走到物上去</text><text x='165' y='160' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>今日格一物，明日格一物</text><text x='165' y='188' text-anchor='middle' style='fill:var(--ink-faint);font-size:12px'>朱熹《大学章句》</text><rect x='350' y='52' width='250' height='150' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.6'/><text x='475' y='82' text-anchor='middle' style='fill:var(--ink);font-size:18px'>格 ＝ 正</text><text x='475' y='110' text-anchor='middle' style='fill:var(--ink-soft);font-size:14px'>去其心之不正，以全其本体之正</text><text x='475' y='136' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>功夫向内：在意念所在处扳正</text><text x='475' y='160' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>无时无处不是存天理</text><text x='475' y='188' text-anchor='middle' style='fill:var(--ink-faint);font-size:12px'>本条所引《孟子·离娄上》</text><text x='320' y='232' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>同一个字，两条书证，两套功夫路线</text></svg>"
+    "svg": "<svg viewBox='0 0 640 250' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='320' y='30' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>「格物」的格，怎么讲</text><rect x='40' y='52' width='250' height='150' rx='5' style='fill:none;stroke:var(--line);stroke-width:1.2'/><text x='165' y='82' text-anchor='middle' style='fill:var(--ink);font-size:18px'>格 ＝ 至</text><text x='165' y='110' text-anchor='middle' style='fill:var(--ink-soft);font-size:14px'>即物而穷其理</text><text x='165' y='136' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>功夫向外：走到物上去</text><text x='165' y='160' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>一物一物穷究，积久贯通</text><text x='165' y='188' text-anchor='middle' style='fill:var(--ink-faint);font-size:12px'>朱熹《大学章句》</text><rect x='350' y='52' width='250' height='150' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.6'/><text x='475' y='82' text-anchor='middle' style='fill:var(--ink);font-size:18px'>格 ＝ 正</text><text x='475' y='110' text-anchor='middle' style='fill:var(--ink-soft);font-size:14px'>去其心之不正，以全其本体之正</text><text x='475' y='136' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>功夫向内：在意念所在处扳正</text><text x='475' y='160' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>无时无处不是存天理</text><text x='475' y='188' text-anchor='middle' style='fill:var(--ink-faint);font-size:12px'>本条所引《孟子·离娄上》</text><text x='320' y='232' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>同一个字，两条书证，两套功夫路线</text></svg>"
    },
    {
     "type": "quote",
@@ -2617,7 +2617,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "这一条在《传习录》里短得不起眼：加上徐爱的提问，统共二百八十七个字。但它拆的是一个横在中国读书人面前上千年的接缝——学问和做人，什么时候能接上。"
+    "text": "这一条在《传习录》里短得不起眼：加上徐爱的提问，统共二百一十四个字。但它拆的是一个横在中国读书人面前上千年的接缝——学问和做人，什么时候能接上。"
    },
    {
     "type": "p",
@@ -2667,7 +2667,7 @@
    },
    {
     "type": "p",
-    "text": "五个字，全条的门就开了。这不是随口一说：礼与理在古书里本就常相通训，宋儒讲「礼者，理也」也不是新话。但阳明把它推到了极处——他要的不是「礼合乎理」这种温和的关联，而是彻底同一。"
+    "text": "六个字，全条的门就开了。这不是随口一说：礼与理在古书里本就常相通训，宋儒讲「礼者，理也」也不是新话。但阳明把它推到了极处——他要的不是「礼合乎理」这种温和的关联，而是彻底同一。"
    },
    {
     "type": "quote",
@@ -2743,7 +2743,7 @@
    },
    {
     "type": "p",
-    "text": "最后他把这一对，接回上一条用过的另一对：《尚书·大禹谟》的「人心惟危，道心惟微，惟精惟一，允执厥中」。惟精是在细处一一辨别，惟一是守住那个一。而米淘得干净这件事，只能靠一粒一粒挑沙子来完成——挑沙子不是淘米的前置工序，它就是淘米本身。"
+    "text": "最后他把这一对，接回前面用过的另一对：《尚书·大禹谟》的「人心惟危，道心惟微，惟精惟一，允执厥中」。惟精是在细处一一辨别，惟一是守住那个一。而米淘得干净这件事，只能靠一粒一粒挑沙子来完成——挑沙子不是淘米的前置工序，它就是淘米本身。"
    },
    {
     "type": "p",
@@ -2801,7 +2801,7 @@
    },
    {
     "type": "p",
-    "text": "回到开头那个抽屉。摘录了三年却依旧遇事即失态，问题未必在读得不够多。按这一条的说法，是那些字从未在你正经历的事上落过地——它们始终是「文」，却从来没有回到「理」那一面去。阳明二百八十七个字要说的，无非是：这两面本来就是一样东西，别把它们放在两个抽屉里。"
+    "text": "回到开头那个抽屉。摘录了三年却依旧遇事即失态，问题未必在读得不够多。按这一条的说法，是那些字从未在你正经历的事上落过地——它们始终是「文」，却从来没有回到「理」那一面去。这二百一十四个字要说的，无非是：这两面本来就是一样东西，别把它们放在两个抽屉里。"
    },
    {
     "type": "figure",
@@ -3104,7 +3104,7 @@
    },
    {
     "type": "p",
-    "text": "先说「静时亦觉意思好」这五个字为什么靠不住。静的时候谁都觉得自己脾气很好——因为静的时候没有对手。"
+    "text": "先说「静时亦觉意思好」这七个字为什么靠不住。静的时候谁都觉得自己脾气很好——因为静的时候没有对手。"
    },
    {
     "type": "callout",
@@ -3145,7 +3145,7 @@
    },
    {
     "type": "p",
-    "text": "紧接着记的是另一问，原文只有五个字：「问上达工夫。」翻成大白话就是——「高段位那套怎么练？」「下学而上达」出自《论语·宪问》，孔子说自己「下学而上达」；到了后世，这两个字被切成了两截：下学是日常的洒扫应对、读书做事，上达是那点说不清道不明的高妙处。这个问法本身就藏着一个假设：低段位的我大概会了，请给我高级的。"
+    "text": "紧接着记的是另一问，原文只有五个字：「问上达工夫。」翻成大白话就是——「高段位那套怎么练？」「下学而上达」出自《论语·宪问》，孔子说自己「下学而上达」；到了后世，这句话被切成了两截：下学是日常的洒扫应对、读书做事，上达是那点说不清道不明的高妙处。这个问法本身就藏着一个假设：低段位的我大概会了，请给我高级的。"
    },
    {
     "type": "quote",
@@ -3412,7 +3412,7 @@
     "tone": "warn",
     "label": "另一处易读偏",
     "items": [
-     "「克去私欲」不等于禁欲、不等于压抑一切情绪。就在下一条（薛侃去花间草）阳明说得很清楚：「不作好恶，非是全无好恶，却是无知觉的人。」他要克的是那一分多余的私意，不是把人变成没有喜怒的木头——那恰恰又掉回槁木死灰里去了。"
+     "「克去私欲」不等于禁欲、不等于压抑一切情绪。在后面薛侃去花间草那一条里，阳明说得很清楚：「不作好恶，非是全无好恶，却是无知觉的人。」他要克的是那一分多余的私意，不是把人变成没有喜怒的木头——那恰恰又掉回槁木死灰里去了。"
     ]
    },
    {
@@ -3525,7 +3525,7 @@
    {
     "type": "figure",
     "ftype": "时间线",
-    "svg": "<svg viewBox='0 0 700 300' xmlns='http://www.w3.org/2000/svg' font-family='var(--font-serif)' style='width:100%;height:auto'>\n<text x='350' y='30' text-anchor='middle' font-size='20' style='fill:var(--ink)'>一桩公案的四百年</text>\n<line x1='50' y1='150' x2='650' y2='150' style='stroke:var(--line)' stroke-width='2'/>\n<circle cx='90' cy='150' r='7' style='fill:var(--cinnabar)'/>\n<text x='90' y='128' text-anchor='middle' font-size='14' style='fill:var(--cinnabar)'>1175</text>\n<text x='90' y='182' text-anchor='middle' font-size='13' style='fill:var(--ink)'>鹅湖之会</text>\n<text x='90' y='202' text-anchor='middle' font-size='12' style='fill:var(--ink-soft)'>朱陆当面辩</text>\n<circle cx='230' cy='150' r='7' style='fill:var(--cinnabar)'/>\n<text x='230' y='128' text-anchor='middle' font-size='14' style='fill:var(--cinnabar)'>1200</text>\n<text x='230' y='182' text-anchor='middle' font-size='13' style='fill:var(--ink)'>朱熹卒</text>\n<text x='230' y='202' text-anchor='middle' font-size='12' style='fill:var(--ink-soft)'>「晚年」自此成谜</text>\n<circle cx='370' cy='150' r='7' style='fill:var(--cinnabar)'/>\n<text x='370' y='128' text-anchor='middle' font-size='14' style='fill:var(--cinnabar)'>1508</text>\n<text x='370' y='182' text-anchor='middle' font-size='13' style='fill:var(--ink)'>龙场悟道</text>\n<text x='370' y='202' text-anchor='middle' font-size='12' style='fill:var(--ink-soft)'>阳明另立格物之说</text>\n<circle cx='510' cy='150' r='7' style='fill:var(--cinnabar)'/>\n<text x='510' y='128' text-anchor='middle' font-size='14' style='fill:var(--cinnabar)'>1518</text>\n<text x='510' y='182' text-anchor='middle' font-size='13' style='fill:var(--ink)'>《朱子晚年定论》</text>\n<text x='510' y='202' text-anchor='middle' font-size='12' style='fill:var(--ink-soft)'>辑朱子书信刊行</text>\n<circle cx='630' cy='150' r='7' style='fill:none;stroke:var(--cinnabar)' stroke-width='2'/>\n<text x='630' y='128' text-anchor='middle' font-size='14' style='fill:var(--cinnabar)'>嘉靖间</text>\n<text x='630' y='182' text-anchor='middle' font-size='13' style='fill:var(--ink)'>《学蔀通辨》</text>\n<text x='630' y='202' text-anchor='middle' font-size='12' style='fill:var(--ink-soft)'>陈建力驳取材</text>\n<text x='350' y='262' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>本条问答，正落在 1518 年那本小书的余波里</text>\n</svg>",
+    "svg": "<svg viewBox='0 0 700 300' xmlns='http://www.w3.org/2000/svg' font-family='var(--font-serif)' style='width:100%;height:auto'>\n<text x='350' y='30' text-anchor='middle' font-size='20' style='fill:var(--ink)'>一桩公案的四百年</text>\n<line x1='50' y1='150' x2='650' y2='150' style='stroke:var(--line)' stroke-width='2'/>\n<circle cx='90' cy='150' r='7' style='fill:var(--cinnabar)'/>\n<text x='90' y='128' text-anchor='middle' font-size='14' style='fill:var(--cinnabar)'>1175</text>\n<text x='90' y='182' text-anchor='middle' font-size='13' style='fill:var(--ink)'>鹅湖之会</text>\n<text x='90' y='202' text-anchor='middle' font-size='12' style='fill:var(--ink-soft)'>朱陆当面辩</text>\n<circle cx='230' cy='150' r='7' style='fill:var(--cinnabar)'/>\n<text x='230' y='128' text-anchor='middle' font-size='14' style='fill:var(--cinnabar)'>1200</text>\n<text x='230' y='182' text-anchor='middle' font-size='13' style='fill:var(--ink)'>朱熹卒</text>\n<text x='230' y='202' text-anchor='middle' font-size='12' style='fill:var(--ink-soft)'>「晚年」自此成谜</text>\n<circle cx='370' cy='150' r='7' style='fill:var(--cinnabar)'/>\n<text x='370' y='128' text-anchor='middle' font-size='14' style='fill:var(--cinnabar)'>1508</text>\n<text x='370' y='182' text-anchor='middle' font-size='13' style='fill:var(--ink)'>龙场悟道</text>\n<text x='370' y='202' text-anchor='middle' font-size='12' style='fill:var(--ink-soft)'>阳明另立格物之说</text>\n<circle cx='510' cy='150' r='7' style='fill:var(--cinnabar)'/>\n<text x='510' y='128' text-anchor='middle' font-size='14' style='fill:var(--cinnabar)'>1518</text>\n<text x='510' y='182' text-anchor='middle' font-size='13' style='fill:var(--ink)'>《朱子晚年定论》</text>\n<text x='510' y='202' text-anchor='middle' font-size='12' style='fill:var(--ink-soft)'>辑朱子书信刊行</text>\n<circle cx='630' cy='150' r='7' style='fill:none;stroke:var(--cinnabar)' stroke-width='2'/>\n<text x='630' y='128' text-anchor='middle' font-size='14' style='fill:var(--cinnabar)'>嘉靖间</text>\n<text x='630' y='182' text-anchor='middle' font-size='13' style='fill:var(--ink)'>《学蔀通辨》</text>\n<text x='630' y='202' text-anchor='middle' font-size='12' style='fill:var(--ink-soft)'>陈建力驳取材</text>\n<text x='350' y='262' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>本条问答，与 1518 年刊行的那本小书大致同时</text>\n</svg>",
     "caption": "从鹅湖到嘉靖：这一问一答落在整条链条的哪一环"
    },
    {
@@ -3543,7 +3543,7 @@
    {
     "type": "figure",
     "ftype": "对比",
-    "svg": "<svg viewBox='0 0 700 330' xmlns='http://www.w3.org/2000/svg' font-family='var(--font-serif)' style='width:100%;height:auto'>\n<text x='350' y='30' text-anchor='middle' font-size='20' style='fill:var(--ink)'>同一个「格物」，三种落点</text>\n<rect x='24' y='56' width='206' height='210' rx='9' style='fill:none;stroke:var(--line)' stroke-width='1.5'/>\n<text x='127' y='86' text-anchor='middle' font-size='17' style='fill:var(--cinnabar)'>朱熹</text>\n<text x='127' y='118' text-anchor='middle' font-size='15' style='fill:var(--ink)'>格，至也；物，事也</text>\n<text x='127' y='146' text-anchor='middle' font-size='15' style='fill:var(--ink)'>即物而穷其理</text>\n<text x='127' y='182' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>读书讲论、考索著述</text>\n<text x='127' y='208' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>皆是穷理之事</text>\n<text x='127' y='246' text-anchor='middle' font-size='15' style='fill:var(--cinnabar)'>重心：道问学</text>\n<rect x='247' y='56' width='206' height='210' rx='9' style='fill:none;stroke:var(--line)' stroke-width='1.5'/>\n<text x='350' y='86' text-anchor='middle' font-size='17' style='fill:var(--cinnabar)'>陆九渊</text>\n<text x='350' y='118' text-anchor='middle' font-size='15' style='fill:var(--ink)'>先立乎其大者</text>\n<text x='350' y='146' text-anchor='middle' font-size='15' style='fill:var(--ink)'>发明本心</text>\n<text x='350' y='182' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>讥对方支离</text>\n<text x='350' y='208' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>被讥为太简</text>\n<text x='350' y='246' text-anchor='middle' font-size='15' style='fill:var(--cinnabar)'>重心：尊德性</text>\n<rect x='470' y='56' width='206' height='210' rx='9' style='fill:none;stroke:var(--cinnabar)' stroke-width='2'/>\n<text x='573' y='86' text-anchor='middle' font-size='17' style='fill:var(--cinnabar)'>王阳明</text>\n<text x='573' y='118' text-anchor='middle' font-size='15' style='fill:var(--ink)'>格者，正也</text>\n<text x='573' y='146' text-anchor='middle' font-size='15' style='fill:var(--ink)'>正其不正以归于正</text>\n<text x='573' y='182' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>物在意之所在处</text>\n<text x='573' y='208' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>工夫收归自心</text>\n<text x='573' y='246' text-anchor='middle' font-size='15' style='fill:var(--cinnabar)'>重心：切己自修</text>\n<text x='350' y='306' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>三家分歧在「工夫从哪里下手」，不在「要不要读书」——此图只列各自落点，不判高下</text>\n</svg>",
+    "svg": "<svg viewBox='0 0 700 330' xmlns='http://www.w3.org/2000/svg' font-family='var(--font-serif)' style='width:100%;height:auto'>\n<text x='350' y='30' text-anchor='middle' font-size='20' style='fill:var(--ink)'>同一个「格物」，三种落点</text>\n<rect x='24' y='56' width='206' height='210' rx='9' style='fill:none;stroke:var(--line)' stroke-width='1.5'/>\n<text x='127' y='86' text-anchor='middle' font-size='17' style='fill:var(--cinnabar)'>朱熹</text>\n<text x='127' y='118' text-anchor='middle' font-size='15' style='fill:var(--ink)'>格，至也；物，犹事也</text>\n<text x='127' y='146' text-anchor='middle' font-size='15' style='fill:var(--ink)'>即物而穷其理</text>\n<text x='127' y='182' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>读书讲论、考索著述</text>\n<text x='127' y='208' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>皆是穷理之事</text>\n<text x='127' y='246' text-anchor='middle' font-size='15' style='fill:var(--cinnabar)'>重心：道问学</text>\n<rect x='247' y='56' width='206' height='210' rx='9' style='fill:none;stroke:var(--line)' stroke-width='1.5'/>\n<text x='350' y='86' text-anchor='middle' font-size='17' style='fill:var(--cinnabar)'>陆九渊</text>\n<text x='350' y='118' text-anchor='middle' font-size='15' style='fill:var(--ink)'>先立乎其大者</text>\n<text x='350' y='146' text-anchor='middle' font-size='15' style='fill:var(--ink)'>发明本心</text>\n<text x='350' y='182' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>讥对方支离</text>\n<text x='350' y='208' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>被讥为太简</text>\n<text x='350' y='246' text-anchor='middle' font-size='15' style='fill:var(--cinnabar)'>重心：尊德性</text>\n<rect x='470' y='56' width='206' height='210' rx='9' style='fill:none;stroke:var(--cinnabar)' stroke-width='2'/>\n<text x='573' y='86' text-anchor='middle' font-size='17' style='fill:var(--cinnabar)'>王阳明</text>\n<text x='573' y='118' text-anchor='middle' font-size='15' style='fill:var(--ink)'>格者，正也</text>\n<text x='573' y='146' text-anchor='middle' font-size='15' style='fill:var(--ink)'>正其不正以归于正</text>\n<text x='573' y='182' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>物在意之所在处</text>\n<text x='573' y='208' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>工夫收归自心</text>\n<text x='573' y='246' text-anchor='middle' font-size='15' style='fill:var(--cinnabar)'>重心：切己自修</text>\n<text x='350' y='306' text-anchor='middle' font-size='14' style='fill:var(--ink-soft)'>三家分歧在「工夫从哪里下手」，不在「要不要读书」——此图只列各自落点，不判高下</text>\n</svg>",
     "caption": "三种落点并列，此处只陈其异，不判其高下"
    },
    {
@@ -3624,7 +3624,7 @@
    },
    {
     "type": "p",
-    "text": "这一条是《传习录》卷上最长、也最要紧的一条，后世争了几百年的许多话头，源头都在这里。它的场面却极家常：薛侃在锄花圃里的草。"
+    "text": "这一条是《传习录》卷上较长、也极要紧的一条，后世争了几百年的许多话头，源头都在这里。它的场面却极家常：薛侃在锄花圃里的草。"
    },
    {
     "type": "quote",
@@ -3776,7 +3776,7 @@
     "type": "figure",
     "ftype": "金句卡",
     "svg": "<svg viewBox='0 0 700 300' xmlns='http://www.w3.org/2000/svg' font-family='var(--font-serif)' style='width:100%;height:auto'>\n<rect x='16' y='16' width='668' height='268' rx='10' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.5'/>\n<line x1='58' y1='60' x2='58' y2='240' style='stroke:var(--cinnabar)' stroke-width='3'/>\n<text x='96' y='106' font-size='33' style='fill:var(--ink)'>只在汝心，</text>\n<text x='96' y='160' font-size='33' style='fill:var(--ink)'>循理便是善，动气便是恶。</text>\n<text x='96' y='212' font-size='16' style='fill:var(--ink-soft)'>——《传习录·卷上》答薛侃问</text>\n<rect x='590' y='184' width='62' height='62' rx='6' style='fill:var(--cinnabar)'/>\n<text x='621' y='210' text-anchor='middle' font-size='19' style='fill:var(--paper-raised)'>循</text>\n<text x='621' y='234' text-anchor='middle' font-size='19' style='fill:var(--paper-raised)'>理</text>\n</svg>",
-    "caption": "这十一个字，是这一条的落脚处"
+    "caption": "这十四个字，是这一条的落脚处"
    },
    {
     "type": "p",
@@ -3866,7 +3866,7 @@
    },
    {
     "type": "p",
-    "text": "《传习录》分上、中、下三卷。上卷是徐爱、陆澄、薛侃等门人记下的课堂问答，下卷也多是门人所记的晚年语录；唯独中卷不同，收的是王阳明写给友人、学生的亲笔论学书信。编定者钱德洪（字洪甫，号绪山）是阳明晚年最重要的弟子之一，师门文献的整理大半出自他手。先把几个字的读音安顿好：诋（dǐ，诋毁）、遑遑（huáng huáng，惶急不安的样子）、纤芥（xiān jiè，细如芥子，喻极微小）、譊譊（náo náo，絮絮不休地说）。"
+    "text": "《传习录》分上、中、下三卷。上卷是徐爱、陆澄、薛侃等门人记下的课堂问答，下卷也多是门人所记的晚年语录；唯独中卷不同，主体是王阳明写给友人、学生的亲笔论学书信。编定者钱德洪（字洪甫，号绪山）是阳明晚年最重要的弟子之一，师门文献的整理大半出自他手。先把几个字的读音安顿好：诋（dǐ，诋毁）、遑遑（huáng huáng，惶急不安的样子）、纤芥（xiān jiè，细如芥子，喻极微小）、譊譊（náo náo，絮絮不休地说）。"
    },
    {
     "type": "p",
@@ -3979,7 +3979,7 @@
    },
    {
     "type": "p",
-    "text": "「万死一生」不是修辞。卷中这几封信写作的年代，阳明刚刚平定宁王之乱，功勋盖世反而招来猜忌构陷，他的学说也被守旧者斥为异端。钱德洪要说的是：那些从容不迫、条分缕析的信，是在这种处境里一封封写出来的。接着他用「一体同物之心」概括老师的执念——把天下人当作和自己同一个身体，别人的痛就是自己的痛，所以见人「日堕于夷狄禽兽而不觉」才急成那样。这不是客套的悼词，它其实解释了卷中的语气：那种一句追一句、非把话说到底不可的密度，来源不是好辩，是急。"
+    "text": "「万死一生」不是修辞。卷中这几封信，都写在阳明平定宁王之乱以后的几年里，功勋盖世反而招来猜忌构陷，他的学说也被守旧者斥为异端。钱德洪要说的是：那些从容不迫、条分缕析的信，是在这种处境里一封封写出来的。接着他用「一体同物之心」概括老师的执念——把天下人当作和自己同一个身体，别人的痛就是自己的痛，所以见人「日堕于夷狄禽兽而不觉」才急成那样。这不是客套的悼词，它其实解释了卷中的语气：那种一句追一句、非把话说到底不可的密度，来源不是好辩，是急。"
    },
    {
     "type": "figure",
@@ -4317,7 +4317,7 @@
    },
    {
     "type": "p",
-    "text": "《孟子·尽心上》原话是：「尽其心者，知其性也。知其性，则知天矣。存其心，养其性，所以事天也。夭寿不贰，修身以俟之，所以立命也。」（《传习录》此处写作「殀寿」，殀读 yāo，即「夭」，短命。）顾东桥抓住的是两个介词——尽心「由于」知性，致知「在于」格物：这两句都摆明了有个在先的条件。**他的潜台词是：您把入手处挪错了地方。**"
+    "text": "《孟子·尽心上》原话是：「尽其心者，知其性也。知其性，则知天矣。存其心，养其性，所以事天也。夭寿不贰，修身以俟之，所以立命也。」（「夭寿」旧本也写作「殀寿」，《传习录》此处即是，殀读 yāo，即「夭」，短命。）顾东桥抓住的是两个介词——尽心「由于」知性，致知「在于」格物：这两句都摆明了有个在先的条件。**他的潜台词是：您把入手处挪错了地方。**"
    },
    {
     "type": "h2",
@@ -4383,7 +4383,7 @@
    },
    {
     "type": "p",
-    "text": "「率天下而路」是《孟子》里的话，形容让天下人白白地奔走（本站译作「率领天下人走上歧路」）。阳明的意思很直白：入门那一级如果定得太高，学的人不是变得更好，是变得**没处下手**——于是只好去做那些看起来像在用功的事，读更多书、记更多条目，学问越做越大，心越来越荒。"
+    "text": "「率天下而路」是《孟子》里的话，形容让天下人白白地奔走（本站译作「率领天下人疲于奔走道路」）。阳明的意思很直白：入门那一级如果定得太高，学的人不是变得更好，是变得**没处下手**——于是只好去做那些看起来像在用功的事，读更多书、记更多条目，学问越做越大，心越来越荒。"
    },
    {
     "type": "p",
@@ -4617,7 +4617,7 @@
    },
    {
     "type": "p",
-    "text": "「物格而后知至，知至而后意诚」是阳明在这里引的《大学》（本站所据《礼记》古本作「物格而后知致，知致而后意诚」，文字小异）。在通行的读法里，这是一条**由外而内的进度条**：先把事物之理格明白，知识到位了，心意才诚得起来——所以要先去读书穷理。阳明这里把同一句话读成了另一种关系：**良知人人本有，但它的「致」不是先备齐、再拿去用的，是在做的过程中才推到底、亮出来的。**你没有真去照顾过一个老人，你「知道」的孝就永远是纸上那点；在事上做过一回、尽过一回，那份知才真的属于你，那颗心也才真的诚得起来。"
+    "text": "「物格而后知至，知至而后意诚」是阳明在这里引的《大学》（本站《大学》底本作「物格而后知致，知致而后意诚」，文字小异）。在通行的读法里，这是一条**由外而内的进度条**：先把事物之理格明白，知识到位了，心意才诚得起来——所以要先去读书穷理。阳明这里把同一句话读成了另一种关系：**良知人人本有，但它的「致」不是先备齐、再拿去用的，是在做的过程中才推到底、亮出来的。**你没有真去照顾过一个老人，你「知道」的孝就永远是纸上那点；在事上做过一回、尽过一回，那份知才真的属于你，那颗心也才真的诚得起来。"
    },
    {
     "type": "p",
@@ -4684,7 +4684,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "一位当过尚书的大学者写信给王阳明，问了个非常务实的问题：大道理谁都懂，可真到了事上，情形千变万化，差之毫厘谬以千里——这些细节难道不该先一样样讨论明白，好让自己临事不出错？问得极诚恳，也极像今天的我们。而阳明没有顺着答，他把问题整个掉了个头。"
+    "text": "一位后来官至尚书的文坛名家写信给王阳明，问了个非常务实的问题：大道理谁都懂，可真到了事上，情形千变万化，差之毫厘谬以千里——这些细节难道不该先一样样讨论明白，好让自己临事不出错？问得极诚恳，也极像今天的我们。而阳明没有顺着答，他把问题整个掉了个头。"
    },
    {
     "type": "p",
@@ -4883,7 +4883,7 @@
    },
    {
     "type": "p",
-    "text": "还得说破一个最容易的误会：**「良知犹规矩尺度」不等于「良知是天生装好的自动判断器」。**阳明说的是「良知诚致」，「诚」和「致」都是功夫字。规矩得有人立起来，尺子得摆正。他反对的是「预先讨论一套结论备用」，不是反对下功夫；恰恰相反，他要下的功夫更苦：不在书上，在每一件事、每一个当下的念头上。"
+    "text": "还得说破一个最容易的误会：**「良知犹规矩尺度」不等于「良知是天生装好的自动判断器」。**阳明说的是「良知诚致」，「诚」是果真，「致」才是功夫字。规矩得有人立起来，尺子得摆正。他反对的是「预先讨论一套结论备用」，不是反对下功夫；恰恰相反，他要下的功夫更苦：不在书上，在每一件事、每一个当下的念头上。"
    },
    {
     "type": "figure",
@@ -5773,7 +5773,7 @@
    },
    {
     "type": "p",
-    "text": "说到孝弟，他引了程颢这句老公案。差别在哪？孝弟是仁最先冒头的地方，不是仁的根。所以孟子讲「尧舜之道，孝弟而已矣」，是就着良知发见得最真切笃厚、谁也遮不住的那一处来提醒人，不是把道缩小成两个德目。"
+    "text": "说到孝弟，他引了程门这句老公案，信里记在明道名下，查《二程遗书》，其实是程颐的话。差别在哪？孝弟是仁最先冒头的地方，不是仁的根。所以孟子讲「尧舜之道，孝弟而已矣」，是就着良知发见得最真切笃厚、谁也遮不住的那一处来提醒人，不是把道缩小成两个德目。"
    },
    {
     "type": "h2",
@@ -5851,7 +5851,7 @@
      "《孟子·尽心上》首章「尽心知性知天／存心养性事天／殀寿不贰，修身以俟」",
      "《孟子·告子下》「尧舜之道，孝弟而已矣」",
      "《大学》格物、致知、诚意、正心",
-     "程颢语「行仁自孝弟始……谓之行仁之本则可」（《二程遗书》）",
+     "程颐语「行仁自孝弟始……谓之行仁之本则可」（《二程遗书》卷十八，阳明引作明道语）",
      "《中庸》「尊德性而道问学」"
     ]
    }
@@ -5872,7 +5872,7 @@
    },
    {
     "type": "h2",
-    "text": "这不是语录，是一封写给弟弟的家书"
+    "text": "这不是语录，是一篇写给弟弟的文章"
    },
    {
     "type": "p",
@@ -6168,7 +6168,7 @@
    },
    {
     "type": "p",
-    "text": "「其进自不能已」五个字是关键：喜悦不是给完成任务的奖赏，而是让学习自己往前跑的动力源。他随即配了一组对照——时雨春风沾被草木，无不萌动发越；若像冰霜剥落，则生意萧索，一天天枯下去。"
+    "text": "「其进自不能已」六个字是关键：喜悦不是给完成任务的奖赏，而是让学习自己往前跑的动力源。他随即配了一组对照——时雨春风沾被草木，无不萌动发越；若像冰霜剥落，则生意萧索，一天天枯下去。"
    },
    {
     "type": "figure",
@@ -6374,11 +6374,11 @@
    },
    {
     "type": "p",
-    "text": "先说一个今天的瞬间。你想改掉一个老毛病，上网一搜，搜出一整套方法论：先觉察，再记录，再复盘，再设目标，再拆解，再执行，再复盘。每一步单看都有道理，可它们像一堆买回来却装不到一起的零件——你照着做，越做越散，最后开始怀疑是不是顺序搞错了：到底该先觉察还是先动手？五百年前有个叫陈九川的读书人，卡在了一模一样的地方。只不过他手上那几个零件的名字叫「格物」「致知」「诚意」「明明德」，出自《大学》的八条目。"
+    "text": "先说一个今天的瞬间。你想改掉一个老毛病，上网一搜，搜出一整套方法论：先觉察，再记录，再复盘，再设目标，再拆解，再执行，再复盘。每一步单看都有道理，可它们像一堆买回来却装不到一起的零件——你照着做，越做越散，最后开始怀疑是不是顺序搞错了：到底该先觉察还是先动手？五百年前有个叫陈九川的读书人，卡在了一模一样的地方。只不过他手上那几个零件的名字叫「格物」「致知」「诚意」「明明德」，出自《大学》的三纲领、八条目。"
    },
    {
     "type": "h2",
-    "text": "骨架：三次见面，一个疙瘩"
+    "text": "骨架：两次见面，一个疙瘩"
    },
    {
     "type": "p",
@@ -6420,7 +6420,7 @@
    },
    {
     "type": "p",
-    "text": "己卯是正德十四年（1519）。这一年南昌发生了什么，读史的人都知道——宁王朱宸濠起兵。所谓「兵务倥偬」，就是阳明正在打这场仗的缝隙里给学生讲学。这个场景本身就是心学的一条注脚：它不在书斋里等太平，它就长在军务的缝里。"
+    "text": "己卯是正德十四年（1519）。这一年南昌发生了什么，读史的人都知道——宁王朱宸濠起兵。所谓「兵务倥偬」，就是阳明在这场变乱的军务缝隙里给学生讲学。这个场景本身就是心学的一条注脚：它不在书斋里等太平，它就长在军务的缝里。"
    },
    {
     "type": "h2",
@@ -6561,7 +6561,7 @@
    },
    {
     "type": "p",
-    "text": "四年，三次见面，一句话。九川的疙瘩之所以要用四年才解开，不是因为答案有多难，而是因为他一直在找一张更精细的流程图，而阳明递给他的是一句「别拆了」。从南京的江边到南昌的军营，这场问答的现场都不安静：一次在辩论中，一次在战事里。心学最初的样子，本来就不在安静的地方。"
+    "text": "四年，两次见面，一句话。九川的疙瘩之所以要用四年才解开，不是因为答案有多难，而是因为他一直在找一张更精细的流程图，而阳明递给他的是一句「别拆了」。从南京的江边到南昌的军营，这场问答的现场都不安静：一次在辩论中，一次在军务里。心学最初的样子，本来就不在安静的地方。"
    },
    {
     "type": "refs",
@@ -6870,7 +6870,7 @@
     "items": [
      "感觉说的是「我想要什么」，良知说的是「该不该」。这两者恰恰经常相反——最典型的处境就是你明知不该、却很想。若二者从不冲突，阳明也不必费这么大力气讲工夫了。",
      "感觉不怕被追问，它本来就以「我乐意」为理由；良知的标志却是「瞒他一些不得」——它出现在你不太敢细想的地方。会让你心虚的那个，才是它。",
-     "阳明给的动词是「不要欺他」，是克制，不是放纵。「善便存，恶便去」，四个字里有取有舍。跟着感觉走没有「去」这一半。"
+     "阳明给的动词是「不要欺他」，是克制，不是放纵。「善便存，恶便去」，六个字里有取有舍。跟着感觉走没有「去」这一半。"
     ]
    },
    {
@@ -7211,7 +7211,7 @@
    },
    {
     "type": "p",
-    "text": "把这半条接回性论，脉络就通了：既然性与气是一件，一个人的毛病就不是从别处飞来的异物，而是他这一个本体被遮住的样子——包括你自己。看别人如此，看自己也如此。责人的冲动之所以被判为「大私」，正因为它默认了自己站在遮蔽之外。"
+    "text": "把这半条接回性论，脉络就通了：既然性与气是一件，一个人的毛病就不是从别处飞来的异物，而是他这一个本体被遮住的样子——包括你自己。看别人如此，看自己也如此。责人的冲动之所以被判为「大己私」，正因为它默认了自己站在遮蔽之外。"
    },
    {
     "type": "h2",
@@ -7267,7 +7267,7 @@
    },
    {
     "type": "p",
-    "text": "这几条在《传习录》卷下靠后的部分，大抵出于阳明晚年居越（绍兴）讲学的一段时间。出场的门人很多：刘君亮、王汝中（王畿）、黄省曾、陆元静（陆澄）、何廷仁、黄正之、李侯璧、德洪（钱德洪）——最后这位就是《传习录》的编者，他把自己被老师说到冒冷汗的一幕也记了进去。（揜读 yǎn，同「掩」；恶慝读 è tè，恶念；粧同「装」；狷读 juàn；悚读 sǒng；肱读 gōng，手臂；滁读 chú。）"
+    "text": "这几条在《传习录》卷下的中段，大抵出于阳明晚年居越（绍兴）讲学的一段时间。出场的门人很多：刘君亮、王汝中（王畿）、黄省曾、陆元静（陆澄）、何廷仁、黄正之、李侯璧、德洪（钱德洪）——最后这位就是《传习录》的编者，他把自己被老师说到冒冷汗的一幕也记了进去。（揜读 yǎn，同「掩」；恶慝读 è tè，恶念；粧同「装」；狷读 juàn；悚读 sǒng；肱读 gōng，手臂；滁读 chú。）"
    },
    {
     "type": "h2",
@@ -7289,7 +7289,7 @@
    },
    {
     "type": "p",
-    "text": "这里用了「浮云遮日」的比喻——上一条里于中也用过云和太阳，说的是私欲遮住良知。同一组意象，两种用法：那一次云在里面，是要拨开的；这一次云在外面，是拨不拨都不影响的。分清云在里边还是外边，几乎就是分清了哪些事该下功夫、哪些事不必。"
+    "text": "这里用了「浮云遮日」的比喻——前面虔州那一条里，于中也用过云和太阳，说的是物欲遮住良心。同一组意象，两种用法：那一次云在里面，是要拨开的；这一次云在外面，是拨不拨都不影响的。分清云在里边还是外边，几乎就是分清了哪些事该下功夫、哪些事不必。"
    },
    {
     "type": "quote",
@@ -7461,7 +7461,7 @@
    },
    {
     "type": "p",
-    "text": "「医经折肱」用的是《左传》「三折肱知为良医」的典。这句话的重量在于说话人的身份：一个被门人奉为师门宗主的人，对着来问的学友直说「我这套话头改过几回」，还说自己是摔过才知道病理的。后世论阳明有「学三变、教三变」之说（黄宗羲《明儒学案》），而这一段，是他本人的版本。"
+    "text": "「医经折肱」用的是《左传》「三折肱知为良医」的典。这句话的重量在于说话人的身份：一个被门人奉为师门宗主的人，对着来问的学友直说「我这套话头改过几回」，还说自己是摔过才知道病理的。门人钱德洪说「先生之学凡三变，其为教也亦三变」（《刻文录叙说》），而这一段，是他本人的版本。"
    },
    {
     "type": "pull",
@@ -7520,7 +7520,7 @@
      "《论语·子张》叔孙武叔毁仲尼；《论语·先进》曾点言志（侍坐章）；《论语·子路》狂狷",
      "《孟子·离娄上》「有求全之毁，有不虞之誉」",
      "《左传·定公十三年》「三折肱知为良医」",
-     "黄宗羲《明儒学案·姚江学案》论阳明学之三变、教之三变"
+     "钱德洪《刻文录叙说》论阳明学之三变、教之三变；黄宗羲《明儒学案·姚江学案》论学成前后各有三变"
     ]
    }
   ]
@@ -7799,7 +7799,7 @@
    },
    {
     "type": "p",
-    "text": "先说一个你大概被问过的问题：深山里一朵花，没有任何人看见它，它开了又落了。它算不算存在？这问题今天有更时髦的版本——没人看的时候月亮还在吗、树倒了没人听见算不算有声音。约五百年前的一个下午，一位学生指着山岩上的花树，把这问题问给了王阳明。"
+    "text": "先说一个你大概被问过的问题：深山里一朵花，没有任何人看见它，它开了又落了。它算不算存在？这问题今天有更时髦的版本——没人看的时候月亮还在吗、树倒了没人听见算不算有声音。约五百年前的一天，一位学生指着山岩间的花树，把这问题问给了王阳明。"
    },
    {
     "type": "h2",
@@ -7933,7 +7933,7 @@
    },
    {
     "type": "p",
-    "text": "阳明早年正是照这条路走的。他在《传习录》里自述过一段：年轻时要做圣贤，就去格庭前的竹子，一连格了七天，理没格出来，人先病倒了。后来他转向「心即理」，才有了这条与朱子的分岔——理不在花上等你，理在你与花相接的那一处。"
+    "text": "阳明早年正是照这条路走的。他在《传习录》里自述过一段：年轻时要做圣贤，就去格亭前的竹子，一连格了七天，理没格出来，人先病倒了。后来他转向「心即理」，才有了这条与朱子的分岔——理不在花上等你，理在你与花相接的那一处。"
    },
    {
     "type": "p",
@@ -7972,7 +7972,7 @@
     "tone": "warn",
     "label": "慎用标签",
     "items": [
-     "「唯心／唯物」是十九世纪之后才成形的一套分类。明代人争的不是「世界由什么构成」，而是「心与物如何贯通、功夫该从哪里下手」。把近代标签贴上去，答案还没出来，问题已经被换掉了。"
+     "「唯心／唯物」是近代从西方传进来的一套分类。明代人争的不是「世界由什么构成」，而是「心与物如何贯通、功夫该从哪里下手」。把近代标签贴上去，答案还没出来，问题已经被换掉了。"
     ]
    },
    {
@@ -8051,7 +8051,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "有一种回答，比长篇大论更重。学生一口气说了一段颇为精巧的话，先生只回了一个字：「然。」——是这样。这一个字，比后面所有的展开都更值得琢磨。"
+    "text": "有一种回答，比长篇大论更重。学生接着先生刚讲完的意思，说了一段颇为精巧的话，先生只回了一个字：「然。」——是这样。这一个字，比后面所有的展开都更值得琢磨。"
    },
    {
     "type": "p",
@@ -8059,7 +8059,7 @@
    },
    {
     "type": "p",
-    "text": "中国思想史上关于人性最著名的那场分歧，被这位学生一句话安顿成了这幅画面。"
+    "text": "中国思想史上关于人性最著名的那场分歧，被这对师生一前一后两句话安顿成了这幅画面。"
    },
    {
     "type": "h2",
@@ -8077,7 +8077,7 @@
    },
    {
     "type": "p",
-    "text": "这句话的精巧在于：它没有判孟子对、荀子错，而是说两人**下手的地方不同**。这在明代不算寻常。朱子学一系里，荀子基本是被判出局的——性恶论与「性即理」根本冲突，连带着荀子整个人都少被认真对待。学生这句话，等于给荀子重新安了一个位置。"
+    "text": "这句话的精巧在于：它没有判孟子对、荀子错，而是说两人**下手的地方不同**。这在明代不算寻常。朱子学一系里，荀子基本是被判出局的——性恶论与「性即理」根本冲突，连带着荀子整个人都少被认真对待。源头与流弊的分法，其实是先生上一段答话里先提的，他说荀子「也未可尽说他不是，只是见得未精耳」。师生这一来一回，等于给荀子重新安了一个位置。"
    },
    {
     "type": "callout",
@@ -8100,7 +8100,7 @@
    },
    {
     "type": "p",
-    "text": "关键在于：两人嘴里的「性」，其实不是同一层东西。孟子指的是**端**——那点还没长开的萌芽；荀子指的是**欲**——那些实实在在会把人推走的本能。所以他们不完全是正面对撞，更像各说了一头。学生那句「源头／流弊」，正是把这一层挑明了。"
+    "text": "关键在于：两人嘴里的「性」，其实不是同一层东西。孟子指的是**端**——那点还没长开的萌芽；荀子指的是**欲**——那些实实在在会把人推走的本能。所以他们不完全是正面对撞，更像各说了一头。先生先提、学生接过去的「源头／流弊」，正是把这一层挑明了。"
    },
    {
     "type": "p",
@@ -8252,7 +8252,7 @@
    },
    {
     "type": "p",
-    "text": "先生只说了「然」。他没有借这个机会讲一通性善性恶，也没有替谁翻案。因为对他来说，孟荀之辨的意义不在于谁赢——在于你听完之后，手往哪儿伸。"
+    "text": "先生只说了「然」。性善性恶他上一段刚讲过，说「性无定体，论亦无定体」，这里便不再重复，也没有替谁翻案。因为对他来说，孟荀之辨的意义不在于谁赢——在于你听完之后，手往哪儿伸。"
    },
    {
     "type": "p",
@@ -8268,7 +8268,7 @@
     "type": "figure",
     "ftype": "对比图",
     "svg": "<svg viewBox=\"0 0 660 300\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto\">\n<text x=\"330\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:18px\">同一条河，两处下手</text>\n<path d=\"M60 108 C 200 84, 460 148, 610 124\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"2\"/>\n<path d=\"M60 130 C 200 106, 460 170, 610 146\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"1\"/>\n<circle cx=\"88\" cy=\"112\" r=\"9\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"88\" y=\"86\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-family:var(--font-serif);font-size:15px\">源头</text>\n<circle cx=\"576\" cy=\"132\" r=\"9\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"1.6\"/>\n<text x=\"576\" y=\"106\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:15px\">末流</text>\n<text x=\"150\" y=\"196\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:17px\">孟　子</text>\n<text x=\"150\" y=\"224\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:15px\">从源头上说性</text>\n<text x=\"150\" y=\"250\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:15px\">指着泉眼说：水本是清的</text>\n<text x=\"150\" y=\"276\" style=\"fill:var(--ink-faint);font-family:var(--font-serif);font-size:14px\">要人用功在源头上明彻</text>\n<line x1=\"404\" y1=\"182\" x2=\"404\" y2=\"284\" style=\"stroke:var(--ink-faint)\" stroke-width=\"0.8\" stroke-dasharray=\"4 4\"/>\n<text x=\"440\" y=\"196\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:17px\">荀　子</text>\n<text x=\"440\" y=\"224\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:15px\">从流弊上说性</text>\n<text x=\"440\" y=\"250\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:15px\">指着浑汤说：这就是水</text>\n<text x=\"440\" y=\"276\" style=\"fill:var(--ink-faint);font-family:var(--font-serif);font-size:14px\">功夫只在末流上救正</text>\n</svg>",
-    "caption": "孟荀之别，学生一句话安顿在同一条河的两处：分歧不在水是什么，在手往哪里伸。"
+    "caption": "孟荀之别，师生两句话安顿在同一条河的两处：分歧不在水是什么，在手往哪里伸。"
    },
    {
     "type": "figure",
@@ -8349,7 +8349,7 @@
    },
    {
     "type": "p",
-    "text": "董萝石即董澐，是以宿儒之年投入阳明门下的。他说出的内容和汝止一字不差，语气却完全两样：他是惊的、迟疑的，所以称之为「异事」。"
+    "text": "董萝石即董澐，本以能诗闻名，六十八岁才投到阳明门下。他说出的内容和汝止一字不差，语气却完全两样：他是惊的、迟疑的，所以称之为「异事」。"
    },
    {
     "type": "p",
@@ -8466,7 +8466,7 @@
    },
    {
     "type": "p",
-    "text": "「满街人都是圣人」这六个字，重心落在「满街」上还是落在「我看见」上，是两条完全不同的路。"
+    "text": "「满街人都是圣人」这七个字，重心落在「满街」上还是落在「我看见」上，是两条完全不同的路。"
    },
    {
     "type": "p",
@@ -8504,7 +8504,7 @@
    },
    {
     "type": "p",
-    "text": "前面几段刀刀见骨，这里忽然这样软。记录者把它留了下来，大概正因为这一句里没有道理，只有一个人送走朋友之后，坐在船上的怅然。"
+    "text": "前面几段刀刀见骨，这里忽然这样软。记录者把它留了下来，大概正因为这一句里没有道理，只有一个人送走朋友之后，坐在灯下的怅然。"
    },
    {
     "type": "p",
@@ -8545,7 +8545,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "四句话，二十个字，说在一座桥上。说完第二年，说话的人就死在了归途的船上。这二十个字成了此后一百年儒门最大的战场——而争的，恰恰是他临走前反复叮嘱的那两个字：宗旨。"
+    "text": "四句话，三十个字，说在一座桥上。说完第二年，说话的人就死在了归途的船上。这三十个字成了此后一百年儒门最大的战场——而争的，恰恰是他临走前反复叮嘱的那两个字：宗旨。"
    },
    {
     "type": "p",
@@ -8708,7 +8708,7 @@
     "items": [
      "**龙溪一路**发挥四无与现成良知，讲得高、讲得快、也讲得动人，影响远及泰州一脉，成为晚明思想最活跃的一股力量。",
      "**绪山一路**守住四句教，重实地功夫，教法平稳可循，也被人讥为不够透彻。",
-     "明末刘宗周对王学末流下过两句极重的断语——「猖狂者参之以情识，而一是皆良；超洁者荡之以玄虚，而夷良于贼」（黄宗羲《明儒学案》录其语）。两句话正好各点一边的病。"
+     "明末刘宗周对王学末流下过两句极重的断语——「猖狂者参之以情识，而一是皆良；超洁者荡之以玄虚，而夷良于贼」（黄宗羲《明儒学案》录其语）。两句话说的都是讲良知讲偏了的病，后人多以为前一句指泰州一路，后一句指龙溪一路。"
     ]
    },
    {
@@ -8717,7 +8717,7 @@
    },
    {
     "type": "p",
-    "text": "还有一层更要紧的：**这一夜本身有两份记载。**除了《传习录》这条（钱德洪所记），王龙溪也留下了一篇《天泉证道纪》，两者在细节和侧重上并不一致，龙溪本中阳明对「四无」的肯定要明确得多。两位记录者都是当事人，各记各的。学界对以何者为准讨论了很久，至今没有定论。此外，明末刘宗周等人甚至怀疑「无善无恶」一句是否为阳明的定说。"
+    "text": "还有一层更要紧的：**这一夜本身不止一份记载。**除了《传习录》这条（钱德洪所记），王龙溪的文集里也有一篇《天泉证道纪》，相传由门人据他的讲述整理，两者在细节和侧重上并不一致，龙溪本中阳明对「四无」的肯定要明确得多。两边的说法都来自当事人，各有各的侧重。学界对以何者为准讨论了很久，至今没有定论。此外，明末刘宗周等人甚至怀疑「无善无恶」一句是否为阳明的定说。"
    },
    {
     "type": "callout",
@@ -8762,7 +8762,7 @@
    },
    {
     "type": "h2",
-    "text": "桥、船、二十个字"
+    "text": "桥、船、三十个字"
    },
    {
     "type": "p",
@@ -8776,7 +8776,7 @@
     "type": "figure",
     "ftype": "金句卡",
     "svg": "<svg viewBox=\"0 0 620 340\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto\">\n<rect x=\"10\" y=\"10\" width=\"600\" height=\"320\" rx=\"3\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.5\"/>\n<rect x=\"26\" y=\"26\" width=\"568\" height=\"288\" rx=\"2\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"0.8\"/>\n<text x=\"320\" y=\"80\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:15px\">四　句　教</text>\n<text x=\"320\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-family:var(--font-serif);font-size:25px;letter-spacing:3px\">无善无恶是心之体</text>\n<text x=\"320\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:25px;letter-spacing:3px\">有善有恶是意之动</text>\n<text x=\"320\" y=\"214\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:25px;letter-spacing:3px\">知善知恶是良知</text>\n<text x=\"320\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:25px;letter-spacing:3px\">为善去恶是格物</text>\n<line x1=\"240\" y1=\"282\" x2=\"400\" y2=\"282\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"320\" y=\"304\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:14px\">丁亥九月·天泉桥·《传习录·卷下》</text>\n</svg>",
-    "caption": "四句教二十字：一条从体到用的路，缺哪一句路都断。"
+    "caption": "四句教三十字：一条从体到用的路，缺哪一句路都断。"
    },
    {
     "type": "figure",
@@ -8787,7 +8787,7 @@
    {
     "type": "figure",
     "ftype": "流变图",
-    "svg": "<svg viewBox=\"0 0 680 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto\">\n<text x=\"340\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:18px\">一夜之后：两条路各自走远</text>\n<circle cx=\"86\" cy=\"120\" r=\"8\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"86\" y=\"98\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-family:var(--font-serif);font-size:14px\">天泉桥</text>\n<text x=\"86\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:13px\">丁亥九月</text>\n<text x=\"86\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-family:var(--font-serif);font-size:12px\">次年先生卒于归途</text>\n<path d=\"M104 116 C 200 70, 260 66, 330 66\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"1.2\"/>\n<path d=\"M104 126 C 200 176, 260 180, 330 180\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"1.2\"/>\n<text x=\"420\" y=\"60\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:16px\">龙溪一路：发挥四无、现成良知</text>\n<text x=\"420\" y=\"86\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:14px\">讲得高而快，影响远及泰州</text>\n<text x=\"420\" y=\"176\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:16px\">绪山一路：守四句教、重实地功夫</text>\n<text x=\"420\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:14px\">教法平稳，被讥为不够透彻</text>\n<line x1=\"40\" y1=\"234\" x2=\"640\" y2=\"234\" style=\"stroke:var(--ink-faint)\" stroke-width=\"0.8\"/>\n<text x=\"340\" y=\"258\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:14px\">明末刘宗周分别指其弊：猖狂者参之以情识／超洁者荡之以玄虚</text>\n<text x=\"340\" y=\"276\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-family:var(--font-serif);font-size:12px\">（各家评断此处并陈，不判高下）</text>\n</svg>",
+    "svg": "<svg viewBox=\"0 0 680 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto\">\n<text x=\"340\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:18px\">一夜之后：两条路各自走远</text>\n<circle cx=\"86\" cy=\"120\" r=\"8\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"86\" y=\"98\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-family:var(--font-serif);font-size:14px\">天泉桥</text>\n<text x=\"86\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:13px\">丁亥九月</text>\n<text x=\"86\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-family:var(--font-serif);font-size:12px\">次年先生卒于归途</text>\n<path d=\"M104 116 C 200 70, 260 66, 330 66\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"1.2\"/>\n<path d=\"M104 126 C 200 176, 260 180, 330 180\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"1.2\"/>\n<text x=\"420\" y=\"60\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:16px\">龙溪一路：发挥四无、现成良知</text>\n<text x=\"420\" y=\"86\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:14px\">讲得高而快，影响远及泰州</text>\n<text x=\"420\" y=\"176\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif);font-size:16px\">绪山一路：守四句教、重实地功夫</text>\n<text x=\"420\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:14px\">教法平稳，被讥为不够透彻</text>\n<line x1=\"40\" y1=\"234\" x2=\"640\" y2=\"234\" style=\"stroke:var(--ink-faint)\" stroke-width=\"0.8\"/>\n<text x=\"340\" y=\"258\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-family:var(--font-serif);font-size:14px\">明末刘宗周指王学末流两弊：猖狂者参之以情识／超洁者荡之以玄虚</text>\n<text x=\"340\" y=\"276\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-family:var(--font-serif);font-size:12px\">（各家评断此处并陈，不判高下）</text>\n</svg>",
     "caption": "天泉一夜之后，两条路各自走远；各家评断此处并陈，不判高下。"
    },
    {
