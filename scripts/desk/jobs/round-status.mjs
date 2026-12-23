@@ -32,7 +32,8 @@ const NEW14 = new Set(['ru--liji', 'fo--baiyujing', 'xin--xiangshan', 'fa--guanz
 const rows = [
   ['bh', '三命通会、难经白话', 'Claude', bh, bhNames.length, '篇', 16.5, true],
   ['codex', '全站译注核查 · Codex 段(到 95% 停)', 'Codex', byCodex, codexTotal, '单元', 2.9, true],
-  ['mingli', '书桌命理:原文旁的图与结构图', 'Claude', state.mingli?.done || 0, 1, '项', 800, false],
+  ['mingli', '书桌命理:画图 1012 张', 'Claude', state.mingli?.done || 0, 1, '项', 800, false],
+  ['tureview', '书桌命理:图意独立复核', 'Claude', state.tureview?.done || 0, 25, '份', 8, false],
   ['tr', '新 14 部译文、注释、延伸(含象山断句)', 'Claude', state.tr?.done ?? Math.floor((state.tr?.wfs || []).reduce((a, id) => a + wfDone(id), 0) / 2), 173, '份', 23.3, true],
   ['claude', '全站译注核查 · Claude 接手段', 'Claude', byClaude, order.length - codexTotal, '单元', 8, false],
   // 已分片的按片数;命理十三本等接手段核完再分,先按提案密度估 +170 片
@@ -43,7 +44,7 @@ const rows = [
   ['study', '新 14 部读法', 'Claude', NEW.filter((s) => fs.existsSync(path.join(ROOT, `scripts/authored/desk-study/${s}.json`)) || fs.existsSync(path.join(ROOT, `scripts/.desk-study/_staged/${s}.json`))).length, 14, '部', 25, false],
   ['reg', '新 14 部题图、时间轴、人物志、上架', 'Codex 出图 / Claude', state.reg?.done || 0, 1, '项', 150, false],
   ['yiwu', '命理译文疑误与己巳误字核改', 'Claude', ls(path.join(J, 'yiwu/out')).filter((f) => f.endsWith('.json')).length, ls(path.join(J, 'yiwu/in')).length || 16, '片', 10, false],
-  ['gist', '段旨补薄(6 部)', 'Claude', state.gist?.done || 0, 1400, '条', 0.2, false],
+  ['gist', '段旨补薄(6 部 1964 段)', 'Claude', ['yanshi', 'jinsilu', 'mengzi', 'weiluyehua', 'xiaochuangyouji', 'yuanqu'].reduce((n, k) => n + ls(path.join(ROOT, 'scripts/.desk-gist', k, 'out')).filter((f) => f.endsWith('.json')).length, 0), 19, '份', 12, false],
   ['ship', '总验收、发一版', 'Claude', state.ship?.done || 0, 1, '项', 200, false],
 ]
 // 占周套餐 %:Claude 1 点 ≈ 190 万 token(12-16 实测);Codex 按本窗口「已用 % ÷ 已核单元」现算
