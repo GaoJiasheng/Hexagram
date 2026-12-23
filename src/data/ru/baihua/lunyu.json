@@ -2156,12 +2156,12 @@
    },
    {
     "type": "quote",
-    "original": "子曰：『志于道，狎于德，依于仁，游于艺。』",
-    "translation": "先生说：「立志追求道，熟习于德，依靠仁，优游于六艺之中。」"
+    "original": "子曰：『志于道，据于德，依于仁，游于艺。』",
+    "translation": "先生说：「立志追求道，据守着德，依靠仁，优游于六艺之中。」"
    },
    {
     "type": "p",
-    "text": "这是孔子给「怎么做学问」开的总纲，三个字一组，层层递进。（说明一句：站内底本此句作「狎于德」，通行本多作「据于德」，「据」是持守、站稳的意思，文意更顺；读时可参照，本站如实保留底本用字。）我们把这四句翻成现代人易懂的「为学四阶」："
+    "text": "这是孔子给「怎么做学问」开的总纲，三个字一组，层层递进。（说明一句：「据」是持守、站稳的意思；郭店楚简里这一句作「狎于德」，「狎」是亲近、熟习，读时可以参照。）我们把这四句翻成现代人易懂的「为学四阶」："
    },
    {
     "type": "p",
@@ -2417,7 +2417,7 @@
      "原文出处：《论语·述而第七》全三十七章。本文所引原文逐字取自本站经文（src/data/ru/classics/lunyu.json，第7篇），白话译文与站内译文一致。",
      "底本说明：《论语》今本源出西汉张禹所定的「张侯论」，东汉郑玄据以参校齐、古二论作注，南宋朱熹取以入《四书》。本站《论语》二十篇，由孔子弟子及再传弟子辑录，约成书于战国初期（见站内撰人小传）。",
      "篇章定位与延伸：参本站《述而》篇延伸——「多记孔子自述其志与日常容止」「集中呈现孔子的教学方法」「篇中数章可与史事相参」（在齐闻韶、桓魋之厄、五十学《易》异说）。",
-     "异文备考：「据于德」本站底本作「狎于德」，通行本多作「据于德」，文中如实标出；「五十以学《易》」一句历来有「易/亦」异文与断句异说，《史记》载孔子晚年喜《易》「韦编三绝」可参，确解学界无定论（见站内延伸）。",
+     "异文备考：「据于德」郭店楚简《语丛三》作「狎于德」，文中已标出；「五十以学《易》」一句历来有「易/亦」异文与断句异说，《史记》载孔子晚年喜《易》「韦编三绝」可参，确解学界无定论（见站内延伸）。",
      "释读取向：本文取思想史与文本细读视角，讲孔子其人其学，不作现代成功学、职场话术的附会；异解如实并存，不替读者拍板。"
     ]
    }
@@ -6632,8 +6632,8 @@
    },
    {
     "type": "quote",
-    "original": "子曰：「不教而杀谓之虐；不戒视成谓之暴；慢令致期谓之贼；犹之与人也，出纳之吝，谓之贪。」",
-    "translation": "孔子说：「事先不教导，百姓犯错就杀，这叫残虐；事先不告诫，却要求一下子做成，这叫凶暴；命令下达迟缓，却限定期限苛求，这叫贼害；同样是给人财物，在支出发放时却很吝啬，这叫贪。」"
+    "original": "子曰：「不教而杀谓之虐；不戒视成谓之暴；慢令致期谓之贼；犹之与人也，出纳之吝，谓之有司。」",
+    "translation": "孔子说：「事先不教导，百姓犯错就杀，这叫残虐；事先不告诫，却要求一下子做成，这叫凶暴；命令下达迟缓，却限定期限苛求，这叫贼害；同样是给人财物，在支出发放时却很吝啬，这叫小吏的做派。」"
    },
    {
     "type": "p",
@@ -6641,12 +6641,12 @@
    },
    {
     "type": "p",
-    "text": "「不戒视成谓之暴」——事先不打招呼、不给准备，却要求立刻做成，这叫凶暴。「慢令致期谓之贼」——号令迟迟才下来，却死死卡着原定的期限苛求按期完成，这叫「贼害」，等于把自己的迟误转嫁成对下面的逼迫。最后「出纳之吝谓之贪」最堪玩味：同样是该给人的财物，到了真要发放的时候却抠抠搜搜、能少给就少给。末尾这个「贪」字要交代一句：传世本都作「有司」，是说这么做只是管账小吏的做派，不合为政者的体统；本站所据的底本，照近年学者用楚简校读的意见改成了「贪」。照「贪」来读，该给的不爽快给，也算一种贪。"
+    "text": "「不戒视成谓之暴」——事先不打招呼、不给准备，却要求立刻做成，这叫凶暴。「慢令致期谓之贼」——号令迟迟才下来，却死死卡着原定的期限苛求按期完成，这叫「贼害」，等于把自己的迟误转嫁成对下面的逼迫。最后「出纳之吝，谓之有司」最堪玩味：同样是该给人的财物，到了真要发放的时候却抠抠搜搜、能少给就少给。「有司」是管具体事务的小吏：账房先生抠紧一点还说得过去，为政的人也这样，就不成体统了。近年有学者用新出的楚简校读，认为这两个字原是一个「贪」字，那样读，就是说该给的不爽快给也算一种贪，可备一说。"
    },
    {
     "type": "figure",
     "ftype": "列举",
-    "svg": "<svg viewBox=\"0 0 640 360\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\" font-weight=\"bold\">五美 · 四恶 · 一张清单</text><text x=\"165\" y=\"58\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\" font-weight=\"bold\">五美(尊崇)</text><text x=\"165\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">惠而不费 · 给利不耗费</text><text x=\"165\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">劳而不怨 · 役使不招怨</text><text x=\"165\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">欲而不贪 · 有求不贪婪</text><text x=\"165\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">泰而不骄 · 安泰不骄横</text><text x=\"165\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">威而不猛 · 威严不凶猛</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"330\" style=\"stroke:var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"475\" y=\"58\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"15\" font-weight=\"bold\">四恶(屏除)</text><text x=\"475\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">虐 · 不教而杀</text><text x=\"475\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">暴 · 不戒视成</text><text x=\"475\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">贼 · 慢令致期</text><text x=\"475\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">贪 · 出纳之吝</text><text x=\"320\" y=\"260\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">五美的句式都是「A 而不 B」——好品质用过头便滑向反面</text><text x=\"320\" y=\"285\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">四恶条条切中:刑罚先有教化,给予不可吝啬</text><text x=\"320\" y=\"316\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12.5\">《论语 · 尧曰第二十》子张问政章</text></svg>",
+    "svg": "<svg viewBox=\"0 0 640 360\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\" font-weight=\"bold\">五美 · 四恶 · 一张清单</text><text x=\"165\" y=\"58\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\" font-weight=\"bold\">五美(尊崇)</text><text x=\"165\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">惠而不费 · 给利不耗费</text><text x=\"165\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">劳而不怨 · 役使不招怨</text><text x=\"165\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">欲而不贪 · 有求不贪婪</text><text x=\"165\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">泰而不骄 · 安泰不骄横</text><text x=\"165\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">威而不猛 · 威严不凶猛</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"330\" style=\"stroke:var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"475\" y=\"58\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"15\" font-weight=\"bold\">四恶(屏除)</text><text x=\"475\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">虐 · 不教而杀</text><text x=\"475\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">暴 · 不戒视成</text><text x=\"475\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">贼 · 慢令致期</text><text x=\"475\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\">有司 · 出纳之吝</text><text x=\"320\" y=\"260\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">五美的句式都是「A 而不 B」——好品质用过头便滑向反面</text><text x=\"320\" y=\"285\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">四恶条条切中:刑罚先有教化,给予不可吝啬</text><text x=\"320\" y=\"316\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12.5\">《论语 · 尧曰第二十》子张问政章</text></svg>",
     "caption": "列举：孔子答子张「五美四恶」。五美是「既要……又不要……」的平衡之道，四恶是为政者的四条底线。这是把抽象仁政拆成可操作条目的范本。（原文见《论语·尧曰第二十》第二章）"
    },
    {

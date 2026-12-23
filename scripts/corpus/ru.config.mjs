@@ -103,7 +103,12 @@ export const BOOKS = [
   { slug: 'lunyu', title: '论语', pages: LUNYU_PAGES, exactChapters: 20, dropParaRe: '^注解：',
     // 季氏篇「齐景公有马千驷」章首,维基编者按程子错简说把颜渊篇「诚不以富，亦祇以异」二句用括号移附于此;
     // 通行本(朱熹集注、杨伯峻)章首即「齐景公」,括注是编者所加不是经文,剔去(2026-12-07,书桌复走「』）」残留)
-    inlineFixes: [{ ch: 16, from: '（『诚不以富，亦祇以异。』）齐景公', to: '齐景公', reason: '剔维基编者据错简说移附的括注' }] },
+    inlineFixes: [{ ch: 16, from: '（『诚不以富，亦祇以异。』）齐景公', to: '齐景公', reason: '剔维基编者据错简说移附的括注' },
+      // 维基编者据出土文献或今人论文径改的四处(页内脚注自陈「傳世本作某」),本站底本取通行本,改回(2026-12-24)
+      { ch: 4, from: '不患莫己知，未为可知也', to: '不患莫己知，求为可知也', reason: '编者据定州汉简改,传世本作「求」' },
+      { ch: 7, from: '狎于德', to: '据于德', reason: '编者据郭店楚简改,传世本作「据」' },
+      { ch: 16, from: '隐居以成其志', to: '隐居以求其志', reason: '编者据安大简改,传世本作「求」' },
+      { ch: 20, from: '出纳之吝，谓之贪', to: '出纳之吝，谓之有司', reason: '编者据今人校读楚简改,传世本作「有司」' }] },
   { slug: 'mengzi', widenPunct: '!', title: '孟子', pages: MENGZI_PAGES, exactChapters: 14 },
   { slug: 'daxue', title: '大学', pages: ['禮記/大學'], exactChapters: 1 },
   { slug: 'zhongyong', title: '中庸', pages: ['禮記/中庸'], exactChapters: 1 },
@@ -119,7 +124,9 @@ export const BOOKS = [
   // 近思录:卷首泄漏的卷名单词段(道体/为学…)dropParaRe 剔;卷首提要(此卷论…)为注本所加、底本含,保留。
   { slug: 'jinsilu', title: '近思录', pages: JINSI_PAGES, chapterTitles: JINSI_TITLES, dropParaRe: '^(道体|为学|致知|存养|克己|家道|出处|治体|制度|处事|教学|警戒|辨异端|观圣贤)$', exactChapters: 14 },
   // 儒扩(Wave 7):诗经,五经之一,groupPages 按国风/什归组(30 组,305 首)。
-  { slug: 'shijing', title: '诗经', groupPages: SHIJING_GROUPS, exactChapters: 30 },
+  { slug: 'shijing', title: '诗经', groupPages: SHIJING_GROUPS, exactChapters: 30,
+    // 《陈风·墓门》:维基编者从段玉裁说、据阜阳汉简把「訊」径改作「誶」,传世《毛诗》作「讯」,改回(2026-12-24)
+    inlineFixes: [{ ch: 12, from: '歌以谇之', to: '歌以讯之', reason: '编者从段玉裁说改字,传世本作「讯」' }] },
   // 儒扩(2026-12-23):《礼记》选本,见上。
   { slug: 'liji', title: '礼记（选）', pages: LIJI.map(([p]) => `禮記/${p}`), chapterTitles: LIJI.map(([, t]) => t), exactChapters: LIJI.length,
     paraBreaks: 'scripts/sources/ru/liji-breaks.json', splitLong: 300,
