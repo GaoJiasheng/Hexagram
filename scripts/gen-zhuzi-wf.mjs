@@ -27,6 +27,8 @@ const BOOKS = [
   ['mingli', 'yuanhai'], ['mingli', 'zhenquan'], ['mingli', 'ditiansui'], ['mingli', 'qiongtong'],
   ['mingli', 'sanming'], ['mingli', 'wuxingdayi'], ['mingli', 'lixuzhong'], ['mingli', 'luoluzi'], ['mingli', 'yuzhao'],
   // 2026-12 扩书(docs/mingli-expansion-2026-12.md):八字两本 + 卜筮两本 + 紫微一本
+  // 新书五部(2026-12-23):底本已接,译完才上架;象山是白文,连断句一起做
+  ['ru', 'liji'], ['fo', 'baiyujing'], ['xin', 'xiangshan'], ['fa', 'guanzi'], ['dao', 'baopuzi'],
   // 蒙学(观蒙,2026-12-23 立):九部童蒙读物,红线见 TIELU_MENG
   ['meng', 'sanzijing'], ['meng', 'baijiaxing'], ['meng', 'qianziwen'], ['meng', 'dizigui'], ['meng', 'zengguang'],
   ['meng', 'shenglvqimeng'], ['meng', 'liwengduiyun'], ['meng', 'youxueqionglin'], ['meng', 'longwenbianying'],
@@ -40,7 +42,7 @@ const [MODEL_T, MODEL_V] = MODELS_ARG ? MODELS_ARG.split(',') : []
 const ONLY_SET = ONLY ? new Set(ONLY.split(',')) : null
 const SEL = ONLY_SET ? BOOKS.filter(([c, s]) => ONLY_SET.has(s) || ONLY_SET.has(c)) : BOOKS
 // 四库白文(无标点)的书:译注代理须先断句,产出 punctuated(见 scripts/lib/punct-layer.mjs 的硬不变式)
-const PUNCT_BOOKS = new Set(['sanming', 'lixuzhong', 'yuzhao'])
+const PUNCT_BOOKS = new Set(['sanming', 'lixuzhong', 'yuzhao', 'xiangshan'])
 const SPLIT = 50 // 单元最大段;>55 段的章按此切片
 // 可选:--chapters=4,7 只为这几章生成(补译/重译用;须与单个 slug 连用)
 const CH_ARG = (process.argv.find((a) => a.startsWith('--chapters=')) || '').slice('--chapters='.length)
@@ -52,6 +54,23 @@ const UN_SET = UN_ARG ? new Set(UN_ARG.split(',')) : null
 // 产出后在 workflow 里按篇拆回普通单元,装配器无感。为三命通会卷六(150 篇、每篇两百来字)而设——
 // 一篇一个代理时,每个代理的固定开销(系统提示 + CLAUDE.md)远大于正文,合包省掉约八成。
 const BUNDLE = Number((process.argv.find((a) => a.startsWith('--bundle=')) || '').slice('--bundle='.length)) || 0
+// 可选:--maxchars=3500 按字数切片(2026-12-23):礼记、抱朴子一篇动辄七八千字而不足 55 段,整篇压给一个代理译文会越写越粗
+const MAXC = Number((process.argv.find((a) => a.startsWith('--maxchars=')) || '').slice('--maxchars='.length)) || 0
+const slicesOf = (c) => {
+  const out = []
+  let s = 0, size = 0
+  const total = c.paragraphs.reduce((a, p) => a + p.original.length, 0)
+  const cap = MAXC && total > MAXC ? total / Math.ceil(total / MAXC) : Infinity   // 均分,免得末片只剩一两段
+  c.paragraphs.forEach((p, i) => {
+    if (i > s && (i - s >= SPLIT || size + p.original.length / 2 > cap)) { out.push([s, i]); s = i; size = 0 }
+    size += p.original.length
+  })
+  out.push([s, c.paragraphs.length])
+  // 碎尾巴并回前一片
+  const last = out[out.length - 1]
+  if (out.length > 1 && size < 800 && last[1] - out[out.length - 2][0] <= SPLIT + 15) { out[out.length - 2][1] = last[1]; out.pop() }
+  return out
+}
 const units = []
 // 切片首末段的开头几个字:写进提示语当**锚**。只说「下标 50 到 99」时,个别代理按 1 起理解,整片译文错一段
 // (2026-09-19 渊海第 57/58 篇、穷通第 7 章共 4 个切片中招);给了锚就没有歧义。
@@ -66,7 +85,10 @@ for (const [corpus, slug] of SEL) {
     if (CH_SET && !CH_SET.has(c.no)) continue
     const n = c.paragraphs.length
     const title = c.title || `第${c.no}章`
-    if (n <= 55) {
+    const over = MAXC && c.paragraphs.reduce((a, p) => a + p.original.length, 0) > MAXC
+    if (over) {
+      for (const [s, e] of slicesOf(c)) units.push({ corpus, book: slug, no: c.no, title, start: s, end: e - 1, yanyi: s === 0, punct: PUNCT_BOOKS.has(slug), head: headOf(c, s), tail: headOf(c, e - 1), paras: parasOf(c, s, e - 1) })
+    } else if (n <= 55) {
       units.push({ corpus, book: slug, no: c.no, title, start: 0, end: n - 1, yanyi: true, punct: PUNCT_BOOKS.has(slug), head: headOf(c, 0), tail: headOf(c, n - 1), paras: parasOf(c, 0, n - 1), _c: c })
     } else {
       for (let s = 0; s < n; s += SPLIT) {
@@ -141,6 +163,7 @@ const CN = { hanfeizi: '韩非子', shangjunshu: '商君书', shenzi: '慎子', 
   yuanhai: '渊海子平', zhenquan: '子平真诠', ditiansui: '滴天髓阐微', qiongtong: '穷通宝鉴',
   sanming: '三命通会', wuxingdayi: '五行大义', lixuzhong: '李虚中命书', luoluzi: '珞琭子三命消息赋', yuzhao: '玉照定真经',
   shenfeng: '神峰通考', tanyuan: '命理探原', zengshan: '增删卜易', meihua: '梅花易数', ziwei: '紫微斗数全书',
+  liji: '礼记', baiyujing: '百喻经', xiangshan: '象山语录', guanzi: '管子', baopuzi: '抱朴子内篇',
   sanzijing: '三字经', baijiaxing: '百家姓', qianziwen: '千字文', dizigui: '弟子规', zengguang: '增广贤文', shenglvqimeng: '声律启蒙', liwengduiyun: '笠翁对韵', youxueqionglin: '幼学琼林', longwenbianying: '龙文鞭影' }
 const REF = {
   fa: '陈奇猷《韩非子集释》、王先慎《韩非子集解》、蒋礼鸿《商君书锥指》',
@@ -199,6 +222,14 @@ const TIELU_MENG = '【铁律·蒙学研习】蒙学取教育史与文献研习�
   + '三纲、夫为妻纲、女德、体罚(「挞无怨」)、宿命与轻贱妇女的俗谚一律照译,不删不讳、不软化;延伸如实说明那是什么时代的什么规矩,**不美化、不辩护,也不拿今天的话去骂**。'
   + '注疏:只注读不懂的(僻字、专名、典故、名物、称谓、职官),每条 ≤40 字、term 须原文精确子串、无 ref;典故须写出是谁的什么事,拿不准出处的写「出处待考」,不凭记忆编。'
   + '延伸:讲成书与撰人(有异说的如实说)、在塾中的用法、所涉典故与制度、后来进了俗语的句子;传说标「相传」。'
+// 新书五部(2026-12-23)的分书规矩:参考注本按书给(组里的 REF 是给旧书写的,不对口)
+const NEW5 = {
+  liji: ' 参郑玄注、孔颖达《礼记正义》、孙希旦《礼记集解》、朱彬《礼记训纂》。礼制思想史与文献视角:器物、服制、丧祭仪节、职官照译,注疏点明是何物何制;郑、孔与后人说法不一处译文取主流一解、注疏写「一说」;男女、尊卑、丧服等差照译照注,不美化不辩护、不作现代礼仪或育儿教程;延伸讲该篇成篇年代的诸说、与《仪礼》《荀子》等书的关系。',
+  baiyujing: ' 参大正藏本与通行校注。一则两段(故事、寓意):故事照实译,保留其笑话味而不添枝节;寓意段照译佛家说法,注疏释名相(外道、无常、布施、持戒等)与音译词;延伸讲这则譬喻讲的是哪一种糊涂、譬喻文学的体例或后来的流传,**不作劝善鸡汤、不宣化、不下果报断语**。中古汉语口语词(如「便」「即」「都」「何以」类虚词,「将无」「正尔」)按当时用法译。',
+  xiangshan: ' 参《象山先生全集》与《宋元学案·象山学案》。宋代讲学口语照译成今天的话,不改成文言腔也不添议论;师弟子问答分清谁问谁答;所引《论语》《孟子》《易》《书》等语注疏点明出处;人名字号(晦翁、元晦、伯敏、敏求等)注明是谁;朱陆异同如实讲,不替哪一边判输赢;心学思想史视角,不作鸡汤。断句时语录里的「先生云」「某」「曰」与引文起讫要分清。',
+  guanzi: ' 参旧题房玄龄(或以为尹知章)注、戴望《管子校正》、郭沫若等《管子集校》、黎翔凤《管子校注》。成书非一人一时,延伸如实说明该篇的年代与学派归属诸说;轻重、国蓄、准、权、三本四固、心术、精气等术语注疏释之;校勘有异说处译文从站内底本字面、注疏写「一说」;经济与治术条目只讲书里怎么说,不比附现代经济政策、不作政治影射、不作权术教程。',
+  baopuzi: ' 参王明《抱朴子内篇校释》、《四库全书》本。**方术史与思想史文献视角:丹方、服食、辟谷、行炁、房中、符箓、禁咒照原典字面译,不补步骤、不换算剂量、不说明可行与否的操作细节;注疏只释名物(矿物、草木、器具、人名、书名)与出典,凡涉铅、汞、砷(丹砂、水银、雄黄、曾青、矾石等)的,注明其为有毒矿物;延伸讲道教史、科技史与书目史,不下成仙长生断语、不作养生指导、不劝信。** 葛洪的论辩要译出问难与答辩的层次;神仙传说照译,人物注明见于何书。',
+}
 const FILE = (c, b) => '/Users/gavin/work/hexagram/src/data/' + c + '/classics/' + b + '.json'
 
 function styleRule(u) {
@@ -215,6 +246,10 @@ function styleRule(u) {
       longwenbianying: '四字一句一典:译文须补出是谁的什么事(四字本身不成句意),只补典故本文所有的,出处入注疏。底本四支、十二文两韵有脱文,不要自行补句。',
     }
     return TIELU_MENG + ' 参' + REF.meng + '。 ' + MENG_NOTE[u.book]
+  }
+  if (NEW5[u.book]) {
+    const iron = { fo: TIELU_FO, dao: TIELU_DAO }[u.corpus] || TIELU
+    return iron + NEW5[u.book]
   }
   if (u.corpus === 'guwen') {
     if (u.book === 'kewen') {
@@ -336,7 +371,7 @@ function translatePrompt(u) {
     '按 schema 产出:\\n' +
     '1) translations:数组,长度必须恰为 ' + len + ',与本片段各段下标对应。平实直译、一段对一段;不增义、不删、不合并、不臆解;禁鸡汤/拔高/现代政治影射/权术发挥口吻。\\n' +
     '2) zhushi:对象,key 为**本片段内的相对下标字符串**("0".."' + (len - 1) + '",即 translations 的下标,不是原文绝对下标)。每段挑 0–4 个值得注的词(生僻字、人名地名、典故、名物制度、术语、通假;长词专名优先),{term, reading?, note}。**term 必须是对应段 original 的精确连续子串**;note≤40 汉字,训诂体;不加 ref/链接字段。无可注的段不出 key。\\n' +
-    '3) yanyi:' + (u.parts ? ('**数组长度恰为 ' + u.parts.length + ',第 k 条对应第 k 篇**(按上面〔篇〕分界的次序,一篇一段,不可合并、不可漏篇)。每条讲该篇在全书中的位置、所采旧说的来历或与站内他书的异同(参' + REF[u.corpus] + ');60–140 字,极短的篇可更短;守铁律,不空泛说教。') : u.yanyi ? ('1–2 段本章/篇级延伸,讲此篇义理要点、著名文句、相关人物与源流(参' + REF[u.corpus] + ');脱锚分级,守思想史铁律不作现实政治影射/权术发挥,不空泛说教。每段 80–160 字。') : '本片段不出延伸,返回空数组 []。') + '\\n\\n' +
+    '3) yanyi:' + (u.parts ? ('**数组长度恰为 ' + u.parts.length + ',第 k 条对应第 k 篇**(按上面〔篇〕分界的次序,一篇一段,不可合并、不可漏篇)。每条讲该篇在全书中的位置、所采旧说的来历或与站内他书的异同(参' + (NEW5[u.book] ? '上列注本' : REF[u.corpus]) + ');60–140 字,极短的篇可更短;守铁律,不空泛说教。') : u.yanyi ? ('1–2 段本章/篇级延伸,讲此篇义理要点、著名文句、相关人物与源流(参' + REF[u.corpus] + ');脱锚分级,守思想史铁律不作现实政治影射/权术发挥,不空泛说教。每段 80–160 字。') : '本片段不出延伸,返回空数组 []。') + '\\n\\n' +
     selfCheck(u) +
     '只返回结构化结果。'
 }
@@ -350,6 +385,7 @@ function verifyPrompt(u, draft) {
   const isShi = u.corpus === 'tangshi' || u.corpus === 'songci' || u.corpus === 'yuanqu' || u.corpus === 'guwen'   // 古文同诗:不鸡汤、不注主旨
   const fixT = isShi
     ? '译文里凡属解读(点明情怀、主旨、寓意、艺术效果)的半截一律删去,只留字面直译;典故解释从译文移入注疏;注疏里凡注情感/主旨者删;词牌曲牌首见而未注明「调名,与内容无关」者补注'
+    : u.book === 'baopuzi' ? '注疏/延伸中删去服食修炼的步骤、剂量、功效说明与成仙长生断语,漏注有毒的矿物补注'
     : u.corpus === 'zhongyi' ? '注疏/延伸中删去诊疗指导、方药功效用法用量、病症/疗效断语、养生医嘱'
       : u.corpus === 'meng' ? '注疏/延伸中删去劝人照做、国学鸡汤、为旧规矩辩护或拔高的措辞;译文把旧观念软化或讳去的,改回照译'
       : u.corpus === 'mingli' ? '注疏/延伸中删去对命例中人的吉凶评判、任何「你可据此判断自己……」式套用指引、预测性断语(原典自身的断语如「此造必贵」属照译范围,不删)'
@@ -357,6 +393,7 @@ function verifyPrompt(u, draft) {
           : isRealMoulue ? '注疏/延伸中删去处世权术施用教程或成功学鸡汤式过度引申的措辞'
             : '删去鸡汤、拔高、现代政治影射、权术/厚黑发挥'
   const fixY = isShi ? '心灵鸡汤/励志格言/人生启示/处世哲理发挥、把生平当诗意唯一解、把传说当史实(相传者须标「相传」)'
+    : u.book === 'baopuzi' ? '养生指导/丹方可行性/成仙断语'
     : u.corpus === 'zhongyi' ? '诊疗医嘱/功效宣称'
       : u.corpus === 'meng' ? '劝人照做、国学鸡汤、美化三纲女德体罚的措辞、没有出处的典故'
       : u.corpus === 'mingli' ? '教读者拿去断命的套用指引、预测性断语'
@@ -421,7 +458,7 @@ for (const r of ok) {
 return flat
 `
 
-const outName = `scripts/.${ONLY || 'zhuzi'}-translate-wf.js`
+const outName = `scripts/.${ONLY && ONLY.length > 40 ? 'multi' : ONLY || 'zhuzi'}-translate-wf.js`
 fs.writeFileSync(path.join(ROOT, outName), script)
 console.log(`生成 ${units.length} 单元 → ${outName}`)
 const byCorpus = {}

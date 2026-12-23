@@ -45,6 +45,7 @@ export const BOOKS = [
   { slug: 'daxuewen', title: '大学问', pages: ['大學問'], exactChapters: 1 },
   // 心学扩(2026-12-23):陆九渊《象山语录》,见上。
   { slug: 'xiangshan', title: '象山语录', sbck: XIANGSHAN, exactChapters: 7,
+    punctLayer: true,   // 刻本无标点 → 断句另存 scripts/authored/xin-punct.json(2026-12-23,随译注一起做)
     // 录文误字,据四库本同处与文义订:「骨象脆切磋之工精细」论「如切如磋」,治骨角曰切磋;「细细圣会去」=理会;
     // 「举䀲翁语」=晦翁(朱熹);「曾晢」是曾皙的名,字从白。
     phraseFixes: [...XIANGSHAN_JI, ['骨象脆', '骨角脆'], ['细细圣会', '细细理会'], ['举䀲翁', '举晦翁'], ['曾晢', '曾皙']],
