@@ -58,7 +58,8 @@ run_device() {   # run_device <udid> <dir 名>
   shoot "$u" "$dir" 06-zhouyi 9 DESK_DEMO=reader DESK_BOOK=yijing DESK_CH=1
   shoot "$u" "$dir" 03-bookhome 10 DESK_DEMO=home DESK_BOOK=zhuangzi
   shoot "$u" "$dir" 01-desk 10 DESK_DEMO=seed DESK_STATS=1 DESK_BOOK=zhuangzi
-  shoot "$u" "$dir" 02-catalog 9 DESK_DEMO=seed DESK_BOOK=zhuangzi DESK_OPEN=catalog
+  # 1.0.1 起「添书」换成沉浸阅读(添书是一列收起的门类,没什么看头)
+  shoot "$u" "$dir" 02-zen 12 DESK_DEMO=reader DESK_HL=1 DESK_OPEN=zen DESK_ZEN_CHROME=1
   shoot "$u" "$dir" 09-stats 8 DESK_STATS=1 DESK_OPEN=stats
   # 最后一张:导入一本自己写的书(书包标准的公开示例《摆的道理》),看它的书首页
   # 1.0.1 起去掉(商店每尺寸限 10 张,owner 12-07 定去导入这张):shoot "$u" "$dir" 08-import 10 DESK_IMPORT="$SAMPLE" DESK_DEMO=home DESK_BOOK=u-pendulum-sample-5e1c2a90
