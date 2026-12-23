@@ -116,7 +116,7 @@
    - 三命通会第 10 篇纳音约 52 处「乙丑金。」与说明分段:`joinParas` 合段 + 各层重排,约 30–50 万 token;或轻做只标小题。
 3. **挑图**:6 张典籍封面重画候选(围炉夜话、宋词三百首、维摩诘经、阿弥陀经、慎子、传习录;`scripts/.cache/desk-art/<书>/cover.png`,旧图 `cover.old.png`);九个新概念组「来路」题图候选 36 张(`scripts/.cache/desk-art/base/base-<组>-<i>.png`)。挑完我导出入库。
 4. **抽看内容**(都过了闸、主会话抽读过):概念卡(Claude 写的理学 115、内丹 86 等;Codex 写的九组 453)、典故故事、小史、十课;第二轮读法 22 本(通读汇总 `docs/review/staged-2026-12-07/README.md`);导读核查汇总 `docs/review/daodu-check-2026-12-07/README.md`。
-5. 早先没回的:六张读法卡过目(`desk-reading-spec.md` §3);难经维持没有白话和插画;手机上要不要「本篇 N 节」入口;两批插画样图意见(`docs/review/art-2026-11-23*/`);deskbook skill 装不装;商店文案(`desk-appstore.md` §1);观书 153 本要不要也按「一本书一种读法」重做(要就先出方案)。
+5. 早先没回的:六张读法卡过目(`desk-reading-spec.md` §3);难经维持没有白话和插画;手机上要不要「本篇 N 节」入口;两批插画样图意见(`docs/review/art-2026-11-23*/`);deskbook skill 装不装;商店文案(`desk-appstore.md` §1);~~观书 153 本要不要也按「一本书一种读法」重做~~(owner 12-23 定:**不做**,读法只给古籍;84 本已全有)。
 6. Sign in with Apple 三个 secret(`APPLE_TEAM_ID` / `APPLE_KEY_ID` / `APPLE_PRIVATE_KEY`,步骤在 `desk-backend-notes.md`)。没配的后果:用户注销账号时不会通知 Apple 撤销授权。
 7. **背诵 / 自测记录入云 `drillRecs`(12-07,本地已提交、未发)**:发版顺序——**网站(含 functions)先发**,书桌以后若接这个键(评估与做法在 `docs/sync-delta.md`「drillRecs」节,这次没接),书桌包必须晚于网站且按回包 `keys` 判断再推。不需要 D1 迁移。同批还有背诵触屏手势、分行读对句两栏、「这是谁说的」长段按书拆片。
 
