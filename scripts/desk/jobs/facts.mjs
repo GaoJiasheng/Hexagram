@@ -12,7 +12,7 @@ const GROUP = { liji: 'ru', baiyujing: 'fo', xiangshan: 'xin', guanzi: 'fa', bao
 const groupOf = (slug) => GROUP[slug] || fs.readdirSync(path.join(ROOT, 'src/data')).find((g) => fs.existsSync(path.join(ROOT, 'src/data', g, 'baihua', slug + '.json')))
 const fileOf = (slug) => path.join(ROOT, 'src/data', groupOf(slug), 'baihua', slug + '.json')
 // 编号 = 书名-章;书名里可带连字符,章可以是「组-序」:zhuangzi-neipian-3 / chuanxilu-1-12
-const split = (id) => { const m = id.match(/^(.*?[a-z])-(\d+(?:-\d+)?)$/); return [m[1], /-/.test(m[2]) ? m[2] : String(Number(m[2]))] }
+const split = (id) => { const m = id.match(/^(.*?[a-z](?:300)?)-(\d+(?:-\d+)?)$/); return [m[1], /-/.test(m[2]) ? m[2] : String(Number(m[2]))] }
 const [cmd, arg] = process.argv.slice(2)
 
 const chapters = (d) => d.chapters || d

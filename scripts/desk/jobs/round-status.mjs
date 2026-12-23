@@ -46,6 +46,7 @@ const rows = [
   ['facts2', '三命、难经白话的站外史实核查(411 篇)', 'Claude', ls(path.join(J, 'facts-2/out')).filter((f) => f.endsWith('.json')).length, 83, '片', 20, false],
   ['facts3', '老书白话的站外史实核查(读者最多的 365 篇,加做)', 'Claude', ls(path.join(J, 'facts-3/out')).filter((f) => f.endsWith('.json')).length, 83, '片', 22, false],
   ['facts4', '古文观止白话的站外史实核查(222 篇,加做)', 'Claude', ls(path.join(J, 'facts-4/out')).filter((f) => f.endsWith('.json')).length, 45, '片', 22, false],
+  ['facts5', '唐诗三百首白话的站外史实核查(320 篇,加做)', 'Claude', ls(path.join(J, 'facts-5/out')).filter((f) => f.endsWith('.json')).length, 64, '片', 22, false],
   ['yiwu2', '白话作者报的站内译注疑误核改', 'Claude', state.yiwu2?.done || 0, 1, '项', 100, false],
   ['svgart', '书桌 App 直接画白话原图(6959 张此前只显示图注,加做)', 'Claude', state.svgart?.done || 0, 1, '项', 400, false],
   ['reg', '新 14 部题图、上架(时间轴、人物志已做)', 'Codex 出图 / Claude', state.reg?.done || 0, 1, '项', 150, false],
