@@ -16,8 +16,9 @@ const bhNames = [...fs.readFileSync(path.join(ROOT, 'scripts/.baihua-opus-wf.js'
 const bh = bhNames.filter((n) => fs.existsSync(path.join(J, 'baihua-opus', n, 'result.json'))).length
 const order = R(path.join(J, 'site-check/order.json'), [])
 const outs = ls(path.join(J, 'site-check/out')).filter((f) => f.endsWith('.json'))
-const byClaude = outs.filter((f) => R(path.join(J, 'site-check/out', f))?.by === 'claude').length
-const byCodex = outs.length - byClaude
+const collected = outs.filter((f) => R(path.join(J, 'site-check/out', f))?.by === 'claude').length
+const byCodex = outs.length - collected
+const byClaude = collected + ls(path.join(J, 'site-check-claude')).filter((n) => n.includes('~') && !outs.includes(n + '.json') && fs.existsSync(path.join(J, 'site-check-claude', n, 'result.json'))).length
 const quota = Number(execSync('bash scripts/desk/codex-quota.sh', { cwd: ROOT, encoding: 'utf8' }).trim()) || 0
 const codexTotal = byClaude || state.takeover ? byCodex : Math.min(order.length, Math.round(byCodex / Math.max(quota, 1) * 95))
 const NEW = ['liji', 'baiyujing', 'xiangshan', 'guanzi', 'baopuzi', 'sanzijing', 'baijiaxing', 'qianziwen', 'dizigui', 'zengguang', 'shenglvqimeng', 'liwengduiyun', 'youxueqionglin', 'longwenbianying']
