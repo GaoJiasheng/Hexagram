@@ -1,6 +1,6 @@
 import SwiftUI
 
-// 结构类与示意类的画法。数据格式见 docs/desk-reading-spec.md §6.13;每种画法一个视图,只读数据,不藏状态(不点也看得懂)。
+// 结构类与示意类的画法。数据格式见 docs/desk-reading-spec.md §6.14;每种画法一个视图,只读数据,不藏状态(不点也看得懂)。
 
 private func trim(_ a: CGPoint, _ b: CGPoint, _ ra: CGFloat, _ rb: CGFloat) -> (CGPoint, CGPoint) {
     let dx = b.x - a.x, dy = b.y - a.y, l = max(hypot(dx, dy), 1)
@@ -20,7 +20,7 @@ struct TuRel: View {
         let mx = nodes.compactMap { $0["x"]?.number }.max() ?? 0
         let ys = nodes.compactMap { $0["y"]?.number }, y0 = ys.min() ?? 0, my = (ys.max() ?? 0) - y0
         let u = ctx.u, disc = 40 * u
-        let hasSub = nodes.contains { $0["sub"]?.string != nil }
+        let hasSub = nodes.contains { $0["sub"]?.string != nil || $0["icon"] != nil }
         let rowH = (hasSub ? 94 : 76) * u
         let w = min(ctx.width, CGFloat(mx + 1) * 132 * u)
         let cw = w / CGFloat(mx + 1)
@@ -28,7 +28,7 @@ struct TuRel: View {
         let X = Dictionary(nodes.map { ($0["id"]?.string ?? $0["t"]?.string ?? "", $0["x"]?.number ?? 0) }, uniquingKeysWith: { a, _ in a })
         let bows = links.map { l -> CGFloat in CGFloat((l["bend"]?.number ?? 0) * ((X[l["b"]?.string ?? ""] ?? 0) >= (X[l["a"]?.string ?? ""] ?? 0) ? 1 : -1)) * u }
         let upPad = max(0, (bows.max() ?? 0) - disc / 2 + 12 * u), downPad = max(0, -(bows.min() ?? 0) - disc / 2 - (hasSub ? 16 : 0) * u + 12 * u)
-        let h = CGFloat(my) * rowH + disc + (hasSub ? 20 : 4) * u + upPad + downPad
+        let h = CGFloat(my) * rowH + disc + (hasSub ? (nodes.contains { $0["icon"] != nil } ? 26 : 20) : 4) * u + upPad + downPad
         let at: (JSONValue) -> CGPoint = { n in
             CGPoint(x: cw * (CGFloat(n["x"]?.number ?? 0) + 0.5), y: upPad + rowH * CGFloat((n["y"]?.number ?? 0) - y0) + disc / 2 + 1)
         }
@@ -308,7 +308,12 @@ struct TuZhi: View {
                         .frame(width: (on ? 28 : 22) * u, height: (on ? 28 : 22) * u)
                         .background(on ? TuColor.of(z) : Ink.card, in: Circle())
                 }.position(p)
-                if let t = d["notes"]?[z]?.string { Text(t).font(ctx.sys(10.5)).foregroundStyle(Ink.soft).fixedSize().position(x: P(z, r + 21 * u).x, y: P(z, r + 21 * u).y) }
+                if let t = d["notes"]?[z]?.string {
+                    // 小字越长,左右两侧越要往外让(按字数折半宽),上下两头不变
+                    let q = P(z, r + 21 * u), side = (q.x - P(z, 0).x) / max(r + 21 * u, 1)
+                    Text(t).font(ctx.sys(10.5)).foregroundStyle(Ink.soft).fixedSize()
+                        .position(x: q.x + side * CGFloat(max(0, t.count - 1)) * 5.4 * u, y: q.y)
+                }
             }
             if let t = d["center"]?.string { Text(t).font(ctx.song(14, bold: true)).foregroundStyle(Ink.text).multilineTextAlignment(.center).frame(width: r) }
         }
