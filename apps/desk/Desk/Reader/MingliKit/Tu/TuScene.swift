@@ -34,8 +34,10 @@ struct TuScene: View {
     var body: some View {
         let main = d["main"]?.string ?? "甲", with = d["with"]?.strings ?? [], z = d["zhi"]?.string
         let si = z.flatMap { Self.season[$0] }
-        let w = min(ctx.width, 460 * ctx.u), h = max(148 * ctx.u, w * 0.4)
         let ps = Self.places(with)
+        // 同一边站了两样的,景放高些、小画缩一点,上面那样的字才不压着下面那样
+        let crowd = ps.indices.contains { i in ps.indices.contains { j in i != j && abs(ps[i].x - ps[j].x) < 0.3 } }
+        let w = min(ctx.width, 460 * ctx.u), h = max((crowd ? 184 : 148) * ctx.u, w * (crowd ? 0.46 : 0.4))
         let sky = si.map { Self.tint[$0] } ?? Ink.soft
         VStack(spacing: 8 * ctx.u) {
             ZStack {
@@ -52,10 +54,10 @@ struct TuScene: View {
                             .position(x: w * (0.08 + 0.105 * CGFloat(i)), y: h * [0.16, 0.38, 0.1, 0.3, 0.08, 0.34, 0.14, 0.4, 0.2][i])
                     }
                 }
-                figure(main, size: h * 0.55, label: 15).position(x: w / 2, y: h * 0.52)
+                figure(main, size: h * (crowd ? 0.46 : 0.55), label: 15).position(x: w / 2, y: h * 0.52)
                 ForEach(Array(with.enumerated()), id: \.offset) { i, g in
-                    figure(g, size: h * 0.32, label: 12, order: with.count > 1 ? i + 1 : nil)
-                        .position(x: w * ps[i].x, y: h * ps[i].y + h * 0.03)
+                    figure(g, size: h * (crowd ? 0.25 : 0.32), label: 12, order: with.count > 1 ? i + 1 : nil)
+                        .position(x: w * ps[i].x, y: h * (crowd ? (ps[i].y < 0.4 ? 0.2 : 0.68) : ps[i].y + 0.03))
                 }
             }
             .frame(width: w, height: h)
@@ -106,12 +108,15 @@ struct TuXiangView: View {
         let items = d["items"]?.array ?? []
         let most = max(1, Int(ctx.width / (92 * ctx.u)))
         // 一行放得下就一行;放不下时上下两行数目尽量匀(五样排三、二,不排四、一)
-        let per = items.count <= most ? max(items.count, 1) : min(most, Int((Double(items.count) / (Double(items.count) / Double(most)).rounded(.up)).rounded(.up)))
+        let lines = max(1, (items.count + most - 1) / most)
+        let per = max(1, (items.count + lines - 1) / lines)
+        // 每行几样:余下的摊给前几行(十样排 3、3、2、2,不排 3、3、3、1)
+        let starts = (0..<lines).map { i in (0..<i).reduce(0) { $0 + items.count / lines + ($1 < items.count % lines ? 1 : 0) } } + [items.count]
         let cw = (ctx.width - CGFloat(per - 1) * 8 * ctx.u) / CGFloat(per)
         VStack(spacing: 12 * ctx.u) {
-            ForEach(Array(stride(from: 0, to: items.count, by: per)), id: \.self) { s in
+            ForEach(0..<lines, id: \.self) { i in
                 HStack(alignment: .top, spacing: 8 * ctx.u) {
-                    ForEach(Array(items[s..<min(s + per, items.count)].enumerated()), id: \.offset) { _, it in cell(it).frame(width: cw) }
+                    ForEach(Array(items[starts[i]..<starts[i + 1]].enumerated()), id: \.offset) { _, it in cell(it).frame(width: cw) }
                 }
             }
         }
