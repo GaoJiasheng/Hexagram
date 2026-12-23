@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { ALL_BOOKS, bookByTitle, globalBookRefs } from './booksIndex.js'
+import { SITES } from '../../sites/registry.js'
 import { linkifyBooks } from './linkifyBooks.jsx'
 
 describe('booksIndex 全站书目索引(#139 底座)', () => {
@@ -34,6 +35,16 @@ describe('booksIndex 全站书目索引(#139 底座)', () => {
     expect(bookByTitle('老子')?.title).toBe('道德经') // 别名
     expect(bookByTitle('周易')?.href).toBe('/classics')
     expect(bookByTitle('查无此书')).toBeNull()
+  })
+
+  it('globalBookRefs 不把别组读者带进门户未露出的组;该组内部照常互链', () => {
+    for (const s of SITES.filter((x) => x.portalHidden)) {
+      const from = globalBookRefs({ excludeCorpus: 'ru', excludeSlug: 'lunyu' })
+      expect(from.some((r) => r.to.startsWith(s.home + '/'))).toBe(false)
+      const own = ALL_BOOKS.filter((b) => b.corpus === s.key)
+      const inside = globalBookRefs({ excludeCorpus: s.key, excludeSlug: own[0].slug })
+      expect(inside.filter((r) => r.to.startsWith(s.home + '/')).length).toBeGreaterThanOrEqual(own.length - 1)
+    }
   })
 
   it('globalBookRefs 排除当前书(不自链),跨组可达对面书', () => {

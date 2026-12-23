@@ -21,7 +21,7 @@ const CONTACT = path.join(CACHE, 'og-cards-contact.jpg')
 // 组 → index.css 的主色 token(与 registry.accent 同一套)
 const GROUP_TOKEN = {
   dao: 'azure', ru: 'confucian', fo: 'buddha', xin: 'xinxue', fa: 'legalist', mo: 'mohist', bing: 'military',
-  zong: 'zongheng', zhongyi: 'zhongyi', moulue: 'moulue', mingli: 'mingli', guwen: 'guwen',
+  zong: 'zongheng', zhongyi: 'zhongyi', moulue: 'moulue', mingli: 'mingli', guwen: 'guwen', meng: 'meng',
   tangshi: 'tangshi', songci: 'songci', yuanqu: 'yuanqu',
 }
 // 站点卡右侧叠放的三张代表题图(第一张压在最上)

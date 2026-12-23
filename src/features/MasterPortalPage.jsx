@@ -64,6 +64,7 @@ export default function MasterPortalPage() {
     { key: 'zhuzi', label: '诸子', note: '百家之言', keys: ['fa', 'mo', 'bing', 'zong', 'moulue'] },
     { key: 'fangshu', label: '方术', note: '医经术数', keys: ['zhongyi', 'mingli'] },
     { key: 'jibu', label: '集部', note: '诗词曲文', keys: ['tangshi', 'songci', 'yuanqu', 'guwen'] },
+    { key: 'xiaoxue', label: '蒙学', note: '塾中读本', keys: ['meng'] },   // portalHidden 时整格不出;放出后正好补满集部那一行的第五格
   ]
   // App 外壳(平板 / 宽屏):一屏看全的「书房」,不出主张文案与长书架(docs/ipad-app-plan.md §4.1)
   if (appLayout) {

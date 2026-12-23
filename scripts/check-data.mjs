@@ -242,6 +242,7 @@ const zongBooks = checkReadingCorpus('纵横', 'zong', '篇')
 const zhongyiBooks = checkReadingCorpus('中医', 'zhongyi', '篇')
 const moulueBooks = checkReadingCorpus('谋略', 'moulue', '篇')
 const mingliBooks = checkReadingCorpus('观数', 'mingli', '章')
+const mengBooks = checkReadingCorpus('蒙学', 'meng', '节')
 
 // ---------- 3z. 观数(mingli)组版权闸(2026-09-19 立项)----------
 // 四部命理典籍里,子平真诠/穷通宝鉴维基文库没有,取殆知阁电子本(scripts/sources/mingli/,
@@ -693,6 +694,7 @@ if (fs.existsSync(glossaryPath)) {
   checkCorpusAnchors('中医', 'zhongyi', zhongyiBooks, false)
   checkCorpusAnchors('谋略', 'moulue', moulueBooks, false)
   checkCorpusAnchors('观数', 'mingli', mingliBooks, false)
+  checkCorpusAnchors('蒙学', 'meng', mengBooks, false)
 
   // 覆盖率报告(信息项,断点续作的进度仪表;分母为可注单元总数)
   const xiaoxiangTotal = 64 * 6 + 2
@@ -1014,7 +1016,8 @@ const guideCiteText = (corpus, slug, ch) => {
     tangshi: 9000, songci: 9000, yuanqu: 9000,
     guwen: 9000,   // C 类:讲「这本选本是怎么编出来的」(吴氏叔侄、康熙、与《文选》《古文辞类纂》的关系),不是流派史
     // 观数同 C 类:讲「子平这门学问怎么一步步成形、三派怎么分出来」,不是流派颂
-    mingli: 9000 }
+    mingli: 9000,
+    meng: 9000 }   // C 类:讲「蒙学这一类书是怎么来的」(字书 → 三百千 → 塾规与对韵),不是国学颂
   // 一组分几支的另写 school-<支>.json(观数 2026-12-14 起:卜筮、紫微各一篇),同一套规矩,底线按 SUB_FLOOR
   const SUB_FLOOR = { 'mingli/bushi': 8000, 'mingli/ziwei': 8000 }
   const schoolFiles = []
@@ -1262,7 +1265,7 @@ const guideCiteText = (corpus, slug, ch) => {
 
 // ---------- 8c. 白话模块(design-v22)校验 ----------
 {
-  const corpora = ['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'yijing', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli']
+  const corpora = ['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'yijing', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng']
   const chCache = {}
   // 一卦全经传原文作引文子串池:hexAllOriginal 已提到 7b3 之前(导读引文同用)
   const pieceCache = {}

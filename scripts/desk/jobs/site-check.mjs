@@ -17,16 +17,18 @@ const MAX_CHARS = 2600
 const SKIP = new Set(['mingli/tanyuan'])
 // 先核读者最多、错了最伤的;命理大书殿后
 const ORDER = ['yijing', 'ru', 'dao', 'fo', 'xin', 'guwen', 'tangshi', 'songci', 'yuanqu', 'fa', 'mo', 'bing', 'zong', 'moulue', 'zhongyi', 'mingli']
-const NAME = { yijing: '易经', ru: '儒家', dao: '道家道教', fo: '佛教', xin: '阳明心学', guwen: '古文', tangshi: '唐诗', songci: '宋词', yuanqu: '元曲', fa: '法家', mo: '墨家', bing: '兵家', zong: '纵横家', moulue: '谋略处世', zhongyi: '中医', mingli: '命理' }
+const NAME = { yijing: '易经', ru: '儒家', dao: '道家道教', fo: '佛教', xin: '阳明心学', guwen: '古文', tangshi: '唐诗', songci: '宋词', yuanqu: '元曲', fa: '法家', mo: '墨家', bing: '兵家', zong: '纵横家', moulue: '谋略处世', zhongyi: '中医', mingli: '命理', meng: '蒙学' }
 const TERMS = {
   yijing: '卦爻辞、象数、爻位(当位、应、比、乘承)、十翼用语', ru: '名物、礼制、人名字号、朱注通行义', dao: '道家与丹道用语(丹道隐语按字面直译,不演工法)', fo: '佛教名相、梵汉音译、公案偈颂', xin: '良知、格物等心学术语,弟子名号',
   guwen: '官制、地名、典故、通假、活用', tangshi: '典故、地名、诗题人物', songci: '词牌、典故、本事', yuanqu: '曲牌、方言俗语', fa: '法术势、名辩', mo: '墨经名辩、守城器械', bing: '兵制、阵法、战例', zong: '战国人名、国名、年代', moulue: '史实、人名、典故',
   zhongyi: '脉证、经络、病名、方名', mingli: '十神、六亲、格局、神煞、生克、十二长生、纳音、星名',
+  meng: '典故出处、人名、姓氏、称谓、名物',
 }
 const RED = {
   yijing: '只讲经传怎么说;我方文字不下吉凶断语、不作算命口吻。', ru: '守思想史视角,不作鸡汤、成功学。', dao: '研习不宣化:不下福报、成仙断语,不演工法。', fo: '研习不宣化:不下果报断语、不劝皈信。', xin: '守思想史视角,不作鸡汤、成功学。',
   guwen: '不作励志格言,不作现代政治影射。', fa: '不作现代政治影射,不作权术教程。', mo: '不作现代政治影射。', bing: '不作兵法实操教程。', zong: '不作权术教程。', moulue: '不作权术教程;托名伪书须点明托名,不为它张目。',
   zhongyi: '研习不诊疗:原文照译,锚注与延伸不述功效用量、不下疗效断语。', mingli: '研习不断命:原典断语照译;锚注与延伸不替人下断语、不教人套用。',
+  meng: '教育史与文献视角,不作鸡汤、不劝人照做;旧观念注明其时代,不美化。',
 }
 const src = (...p) => path.join(ROOT, 'src/data', ...p)
 

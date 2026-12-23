@@ -17,6 +17,7 @@ export const CATEGORY_OF = {
   fa: '法', mo: '墨', bing: '兵', zong: '纵横', moulue: '谋略',
   zhongyi: '中医', mingli: '命理',
   tangshi: '诗词曲', songci: '诗词曲', yuanqu: '诗词曲', guwen: '古文',
+  meng: '蒙学',
 }
 export const CATEGORIES = [...new Set(Object.values(CATEGORY_OF))]
 
@@ -84,7 +85,9 @@ export const COLLISIONS = []
 function deriveBooks() {
   const out = []
   const taken = new Set(FIRST_SIX.map((b) => b.id))
-  const derived = allBooks().filter((b) => !SIX_SLUGS.has(b.id))
+  // 站内还没放出来的组(registry portalHidden,如译注未做的蒙学)不进书桌书目;放出后自动跟上
+  const hidden = new Set(SITES.filter((s) => s.portalHidden).map((s) => s.key))
+  const derived = allBooks().filter((b) => !SIX_SLUGS.has(b.id) && !hidden.has(b.corpus))
   const slugCount = {}
   for (const b of derived) slugCount[b.slug] = (slugCount[b.slug] || 0) + 1
   for (const { corpus, slug } of derived) {

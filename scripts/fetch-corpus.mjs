@@ -600,6 +600,79 @@ function extractExcerpt(wt, ex) {
   return { paras, warn }
 }
 
+// ---------- 蒙学组(meng,2026-12-23)专用的几项 ----------
+// 蒙书多是整齐的韵语,维基文库各页的版式却各不相同(一行两句以全角空格相隔 / 一行四句以「、」相隔 / 一联一行、一首之间空行)。
+// 下面几项把它们归成同一种形态:一段 = 一个可以单独对译的意群,段内按句读断行(texts.json 的 verse)。**一律只动分段与标点,不动字。**
+// 他书不设这些项则零影响。
+//
+// pickVariants([[主, 取], …]):源页的异文模板 {{另|主|异}} 通用规则取首参;首参不是通行读法时,点名改取次参。
+// 「取」必须就写在该页那个模板里(多个异文以、相隔,取其一)——不许填页上没有的字;每条须恰命中 1 处,否则报错。
+function applyPickVariants(wikitext, picks, title, errors) {
+  let t = wikitext
+  for (const [main, want] of picks) {
+    let n = 0
+    t = t.replace(/\{\{另\d?\|([^|{}]*)\|([^{}]*)\}\}/g, (whole, a, b) => {
+      if (a !== main || !b.split(/[|、]/).includes(want)) return whole
+      n++
+      return want
+    })
+    if (n !== 1) errors.push(`${title}: pickVariants「${main}→${want}」命中 ${n} 处(须恰 1)`)
+  }
+  return t
+}
+// linesFromTemplate('++')(三字经):经文每四句装在 {{++|…}} 里,其外全是今人的白话讲解——只取模板里的字,一个模板一行。
+function linesFromTemplate(wikitext, name) {
+  const re = new RegExp(`\\{\\{${reEscape(name)}\\|([^{}]*)\\}\\}`, 'g')
+  return [...wikitext.matchAll(re)].map((m) => m[1].replace(/\s*\n\s*/g, '\u3000')).join('\n')
+}
+// stanzaLines(声律启蒙 / 笠翁对韵):一首对子分写数行、首与首之间空一行——同一首的几行并成一行(一段)。
+function joinStanzas(wikitext) {
+  const out = []
+  let cur = ''
+  const flush = () => { if (cur) out.push(cur, ''); cur = '' }
+  for (const raw of stripHeaderBlock(wikitext).split('\n')) {
+    const line = raw.replace(/<\/?poem>/g, '')
+    const bare = line.replace(/^[*#:;\s\u3000]+/, '').trimEnd()
+    if (!bare) { flush(); continue }
+    if (/^=+.*=+$/.test(bare) || /^(\[\[|\{\{(?!另))/.test(bare)) { flush(); out.push(bare); continue }
+    cur += bare
+  }
+  flush()
+  return out.join('\n')
+}
+// verseGroups([{title, paras:[段首字…]} | {title, start, every}]):把逐行的韵语按意群并段、分章(段界章界是本站的编辑层)。
+// 段首字须依次、各恰好落在一行的行首,否则报错;every:N 则自 start 起每 N 行一段(百家姓)。
+function groupVerses(lines, groups, title, errors) {
+  const at = (h, from) => {
+    const hits = lines.map((l, i) => (l.startsWith(h) ? i : -1)).filter((i) => i >= 0)
+    if (hits.length !== 1) { errors.push(`${title}: verseGroups「${h}」命中 ${hits.length} 行(须恰 1)`); return -1 }
+    if (hits[0] < from) { errors.push(`${title}: verseGroups「${h}」次序不对`); return -1 }
+    return hits[0]
+  }
+  let from = 0
+  const starts = []   // {i, title?}
+  for (const [gi, g] of groups.entries()) {
+    const heads = g.paras || [g.start]
+    for (const [k, h] of heads.entries()) {
+      const i = at(h, from)
+      if (i < 0) return []
+      if (!gi && !k && i !== 0) errors.push(`${title}: verseGroups 首段「${h}」之前还有 ${i} 行没有归段`)
+      starts.push({ i, title: k ? null : g.title, every: g.every })
+      from = i + 1
+    }
+  }
+  const chapters = []
+  starts.forEach((s, n) => {
+    const end = n + 1 < starts.length ? starts[n + 1].i : lines.length
+    if (s.title) chapters.push({ no: chapters.length + 1, title: s.title, paragraphs: [] })
+    const step = s.every || end - s.i
+    for (let i = s.i; i < end; i += step) {
+      chapters[chapters.length - 1].paragraphs.push({ original: lines.slice(i, Math.min(end, i + step)).join(''), translation: null })
+    }
+  })
+  return chapters
+}
+
 async function main() {
   const { BOOKS } = await import(path.join(ROOT, `scripts/corpus/${key}.config.mjs`))
   const OUT_DIR = path.join(ROOT, `src/data/${key}/classics`)
@@ -811,6 +884,9 @@ async function main() {
           .map((l) => l.replace(/^[!|]\s*/, '').split(/\s*(?:!!|\|\|)\s*/).map((x) => x.replace(/'''?/g, '').trim()).filter(Boolean).join(' '))
           .join('\n'))
       }
+      if (book.pickVariants) wikitext = applyPickVariants(wikitext, book.pickVariants, book.title, errors)
+      if (book.linesFromTemplate) wikitext = linesFromTemplate(wikitext, book.linesFromTemplate)
+      if (book.stanzaLines) wikitext = joinStanzas(wikitext)
       if (book.headingLineRe) {
         const re = new RegExp(book.headingLineRe)
         wikitext = wikitext.split('\n').map((line) => {
@@ -845,6 +921,47 @@ async function main() {
     if (book.stopParaRe) {
       const re = new RegExp(book.stopParaRe)
       for (const c of chapters) { const idx = c.paragraphs.findIndex((p) => re.test(p.original)); if (idx >= 0) c.paragraphs = c.paragraphs.slice(0, idx) }
+    }
+    // versePunct(三字经 / 百家姓 / 千字文 / 弟子规):源页一行数句,句间只以全角空格或「、」相隔、行末无标点——
+    // 句间改「，」、行末补「。」。标点是本站所加(蒙书的句读由字数定死,不涉断句分歧),字不动。
+    if (book.versePunct) {
+      for (const c of chapters) for (const p of c.paragraphs) p.original = p.original.split(/[\s\u3000、]+/).filter(Boolean).join('，') + '。'
+    }
+    // verseGroups:逐行韵语并段、分章,见 groupVerses
+    if (book.verseGroups) {
+      const lines = chapters.flatMap((c) => c.paragraphs.map((p) => p.original))
+      chapters.splice(0, chapters.length, ...groupVerses(lines, book.verseGroups, book.title, errors))
+    }
+    // joinOpenEnd(增广贤文):源页一句一行,偶有一句谚语的上下两截分成两行——行末停在「；」「，」上即知没有说完,并入下一段。
+    if (book.joinOpenEnd) {
+      for (const c of chapters) {
+        const out = []
+        for (const p of c.paragraphs) {
+          if (out.length && /[；，]$/.test(out[out.length - 1].original)) out[out.length - 1].original += p.original
+          else out.push(p)
+        }
+        c.paragraphs = out
+      }
+    }
+    // coupletComma({at, except:{上句首字: n 或 [n1,n2]}})(声律启蒙):每首末一联「甲；乙。」源页句中不断,通行本在第 4 字后断一下
+    // (「两鬓风霜，途次早行之客；一蓑烟雨，溪边晚钓之翁。」)。照此补逗号;个别句式不同的在 except 里点名字数。只加标点。
+    if (book.coupletComma) {
+      const { at, except = {} } = book.coupletComma
+      const used = new Set()
+      let n = 0
+      for (const c of chapters) for (const p of c.paragraphs) {
+        p.original = p.original.replace(/([^，。；！？]{9,})；([^，。；！？]{9,})(?=。$)/, (whole, a, b) => {
+          const key = Object.keys(except).find((h) => a.startsWith(h))
+          if (key) used.add(key)
+          const k = key ? except[key] : at
+          if ([...a].length !== [...b].length) warnings.push(`${book.title}·${c.title}: 末联两句字数不等「${whole}」`)
+          n++
+          const cut = (x) => [0, ...[k].flat()].map((from, i, arr) => x.slice(from, arr[i + 1])).join('，')
+          return `${cut(a)}；${cut(b)}`
+        })
+      }
+      for (const h of Object.keys(except)) if (!used.has(h)) warnings.push(`${book.title}: coupletComma.except「${h}」未命中`)
+      console.log(`  末联补逗号: ${n} 处`)
     }
     // stripInnerSpaces(古文观止):吴氏评注以 {{*|…}} 内联夹在字与字之间,模板剔掉后留下半角空格,
     // 落在词中间(「遂恶 之」「亟 请于武公」「大 叔」),译注的 term 子串会被它切断。汉字/中文标点之间的

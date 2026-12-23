@@ -260,5 +260,47 @@
         ]
       }
     ]
+  },
+  "meng": {
+    "zonesTitle": "四类书，各管一件事",
+    "basis": {
+      "label": "本站所分",
+      "note": "按各书的用处分四区，不是古人的定次；旧时塾中多从「三百千」读起。取教育史与文献视角，书里的旧观念照录照注，不劝人照做。"
+    },
+    "zones": [
+      {
+        "title": "识字",
+        "note": "「三百千」：三字、四字一句，靠押韵记字。",
+        "slugs": [
+          "sanzijing",
+          "baijiaxing",
+          "qianziwen"
+        ]
+      },
+      {
+        "title": "伦常",
+        "note": "一部塾规、一部俗谚，都带着明清社会的规矩与世故，读时先放回它的时代。",
+        "slugs": [
+          "dizigui",
+          "zengguang"
+        ]
+      },
+      {
+        "title": "声律",
+        "note": "依平声三十韵编的对子书，教学童辨声调、学对仗。",
+        "slugs": [
+          "shenglvqimeng",
+          "liwengduiyun"
+        ]
+      },
+      {
+        "title": "故实",
+        "note": "把典故编成对句韵语，一部分类，一部按韵。",
+        "slugs": [
+          "youxueqionglin",
+          "longwenbianying"
+        ]
+      }
+    ]
   }
 }
