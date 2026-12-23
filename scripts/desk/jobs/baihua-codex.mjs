@@ -16,12 +16,13 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { ROOT, jobDir, rj, wj, len, runUnits, cliOpts } from './jobs-lib.mjs'
 
-const JOB = 'baihua-codex'
+const JOB = process.env.BAIHUA_JOB || 'baihua-codex'   // 另起一批用别的名,互不清空(12-24 新 14 部用 baihua-new)
 const DIR = jobDir(JOB)
-const BOOKS = ['ziwei', 'tanyuan', 'nanjing', 'sanming']   // 次序即跑的次序
-const CORPUS = { nanjing: 'zhongyi' }
+const NEWB = { liji: ['ru', '礼记'], baiyujing: ['fo', '百喻经'], xiangshan: ['xin', '象山语录'], guanzi: ['fa', '管子'], baopuzi: ['dao', '抱朴子内篇'], sanzijing: ['meng', '三字经'], baijiaxing: ['meng', '百家姓'], qianziwen: ['meng', '千字文'], dizigui: ['meng', '弟子规'], zengguang: ['meng', '增广贤文'], shenglvqimeng: ['meng', '声律启蒙'], liwengduiyun: ['meng', '笠翁对韵'], youxueqionglin: ['meng', '幼学琼林'], longwenbianying: ['meng', '龙文鞭影'] }
+const BOOKS = process.env.BAIHUA_BOOKS ? process.env.BAIHUA_BOOKS.split(',') : ['ziwei', 'tanyuan', 'nanjing', 'sanming']   // 次序即跑的次序
+const CORPUS = { nanjing: 'zhongyi', ...Object.fromEntries(Object.entries(NEWB).map(([k, v]) => [k, v[0]])) }
 const corpusOf = (b) => CORPUS[b] || 'mingli'
-const TITLE = { ziwei: '紫微斗数全书', tanyuan: '命理探原', nanjing: '难经', sanming: '三命通会' }
+const TITLE = { ziwei: '紫微斗数全书', tanyuan: '命理探原', nanjing: '难经', sanming: '三命通会', ...Object.fromEntries(Object.entries(NEWB).map(([k, v]) => [k, v[1]])) }
 
 const pubOf = (book) => { const f = path.join(ROOT, `src/data/${corpusOf(book)}/baihua/${book}.json`); return fs.existsSync(f) ? rj(f) : {} }
 function parseWf(book) {
@@ -56,6 +57,8 @@ function prep() {
 // 三命卷六有几十条一两句话的格局(最短 16 字),照 6000 字写只会注水:另设两档短的
 const band = (c, book) => book === 'sanming' && c < 60 ? { words: '约 2200–3200 字(原文只有一两句:讲清这个格怎么成立、为什么取这个名、与邻近哪几格同类或相对即可,宁短勿注水)', min: 1700, figs: '2–3 张', minFig: 2 }
   : book === 'sanming' && c < 150 ? { words: '约 3500–5000 字(原文很短,宁短勿注水)', min: 2700, figs: '3–4 张', minFig: 3 }
+  : corpusOf(book) === 'meng' ? { words: '约 3500–5500 字(原文是给孩子念的短句:讲清典故、教法与时代,宁短勿注水)', min: 2600, figs: '3–5 张', minFig: 3 }
+  : book === 'baiyujing' ? { words: '约 2800–4200 字(一则短故事:讲清故事、笑点在哪、它说的是哪一种糊涂、今天在哪里还会遇见,宁短勿注水)', min: 2200, figs: '2–4 张', minFig: 2 }
   : c < 150 ? { words: '约 6000–8500 字', min: 4500, figs: '5–7 张', minFig: 4 }
   : c < 1500 ? { words: '约 8000–11000 字', min: 6000, figs: '6–8 张', minFig: 5 }
   : { words: '约 9000–12000 字(长章:分几段,每段挑关键句深读,次要句并讲带过,不必逐句翻全篇)', min: 6500, figs: '6–8 张', minFig: 5 }
@@ -69,12 +72,34 @@ const STYLE = `> 玩过角色扮演游戏的人都见过角色卡。最上面一
 
 const DOMAIN = {
   nanjing: '难经这一层要讲透:这一难问的是什么、答案怎样推出来(脉、藏府、经络、荣卫、五输、补泻哪一层),与《素问》《灵枢》相关说法的同异(他书只可概述,不要编造他书原句),在八十一难的分组里居什么位置、与前后哪几难相接。守「研习不诊疗」:只讲古人的说理与医学史,不述疗效、不教诊脉用针、不作养生建议。',
+  liji: '礼记这一层要讲透:本篇讲的是哪一类礼(仪节、丧祭、制度、通论),那套仪节实际怎样做、背后的道理是什么、谁在问谁在答;成篇年代与归属有几说的如实讲;不作现代礼仪教程。',
+  baiyujing: '譬喻这一层要讲透:故事好笑在哪、寓意段把它比作什么、佛家原来要说的那个意思;不劝信、不讲果报,也不写成励志故事。',
+  xiangshan: '心学这一层要讲透:本录里反复出现的几个意思(先立其大、发明本心、辨志、减担)各由哪一条说出;与朱熹的分歧照两边的话讲,不判输赢;不作鸡汤。本篇很长,挑关键的几组条目深读。',
+  guanzi: '管子这一层要讲透:本篇主张什么、靠什么道理推出来、放在当时解决什么问题;它在书里属哪一家的话(法、道、阴阳、轻重),成篇年代的诸说;不影射现代政治、不当权术教程。',
+  baopuzi: '抱朴子这一层要讲透:葛洪在跟谁辩、对方的理由是什么、他怎样驳;方术记载按科技史与宗教史讲,涉铅汞砷的写明有毒,不述做法、剂量与功效,不下成仙长生断语。',
+  ...Object.fromEntries(['sanzijing', 'baijiaxing', 'qianziwen', 'dizigui', 'zengguang', 'shenglvqimeng', 'liwengduiyun', 'youxueqionglin', 'longwenbianying'].map((k) => [k, '蒙学这一层要讲透:这一节教学童什么、怎么教(识字、对仗、典故、规矩),关键典故各讲清是谁的什么事、见于何书;旧规矩与旧观念照实说明时代,不美化、不劝人照做;拿不准的出处写待考,不编。'])),
   sanming: '三命这一层要讲透:本篇的术语 / 格局 / 神煞在八字体系里属哪一层(干支五行、纳音、十神、格局、神煞、古法禄命),万民英引了哪些前人歌诀与说法、怎样取舍,书里自举的例造怎样印证(只照书里说的讲,不替例主下断语),与本书别篇相同或相对的格。底本有异体与误字,释义以站内译文为准。',
   ziwei: '斗数这一层要讲透:星曜在体系里的归类(北斗 / 南斗、主星 / 助星 / 煞星)、与谁成对、被谁制化、庙旺与会照怎样改写本章的断语;赋论里的格局名若本书没有,只能说「后世常称」。',
   tanyuan: '子平这一层要讲透:本篇讲的术语在八字体系里的位置(干支五行、十神、格局、用神、神煞、纳音等哪一层),袁树珊引了谁、按语怎样取舍前人,与本书别篇及《渊海子平》《三命通会》《子平真诠》《滴天髓》的异同(他书只可概述,不要编造他书原句)。',
 }
 
+// 免责 callout 里那一句,按书换(命理各书与难经沿用原句)
+const DISCLAIM = {
+  liji: '本站照录原书,讲古代礼制与思想,旧时的尊卑男女之别照实说明时代,不当现代礼仪教程',
+  baiyujing: '本站照录原书,当譬喻文学与佛教文献来读,不劝信、不讲果报',
+  xiangshan: '本站照录原书,放回宋代理学的争论里读,不当励志语录',
+  guanzi: '本站照录原书,放回战国的语境里读,不影射今天、不当权术教程',
+  baopuzi: '本站照录原书,当宗教史与科技史文献来读;书中丹药多含铅、汞、砷,有毒,不可仿制、不可服食',
+  ...Object.fromEntries(Object.entries(NEWB).filter(([, v]) => v[0] === 'meng').map(([k]) => [k, '本站照录原书,当教育史文献来读,旧时的规矩与观念说明时代,不劝人照做'])),
+}
+const MING = (b) => !NEWB[b]
 const BASICS = {
+  liji: '《礼记》是什么书、大小戴之分、三礼是哪三部、郑玄注与孔颖达疏、本站只选了若干篇——',
+  baiyujing: '《百喻经》旧题僧伽斯那撰、求那毗地译,故事加寓意的两段体例、「痴华鬘」的书名——',
+  xiangshan: '陆九渊其人、鹅湖之会、朱陆异同的大略、语录由几位门人分录——',
+  guanzi: '《管子》旧题管仲而实非一人一时之作、稷下学派、经言外言内言等分组、本站只选了若干篇——',
+  baopuzi: '葛洪其人、内篇外篇之分、丹药有毒的提醒、「抱朴子」是自号——',
+  ...Object.fromEntries(Object.entries(NEWB).filter(([, v]) => v[0] === 'meng').map(([k, v]) => [k, `蒙学是什么、《${v[1]}》的编者与年代、它的句式体例——`])),
   nanjing: '寸口脉与寸关尺、三焦命门之争、《难经》旧题秦越人与问答体例、五行配五藏的基础表、与《内经》的关系——',
   sanming: '万民英其人与本书的汇辑体例、四库本的来历、干支五行与纳音入门、十神总表、古法以年为主与子平以日为主之别——',
   ziwei: '三方四正(本宫 + 两三合宫 + 对宫)、十二宫是什么、庙旺利陷是什么、斗数与子平八字的区别、南斗 / 北斗与主星 / 助星 / 煞星的分类、旧题陈抟实为明清间成书——',
@@ -108,7 +133,7 @@ const instruction = (u) => {
 
 ${STYLE}
 
-二 · 免责话、防御句集中说一次,正文别「护着自己写」。红线照守,但开头立骨架处用一个 callout(tone 取 mute 或 warn)交代「本站照录原书、不背书、不教排盘论命」,落地处再收一次,其余段落正常讲书。对女命、僧道、贵贱等旧时偏见的批判保留,讲一次讲透即可。
+二 · 免责话、防御句集中说一次,正文别「护着自己写」。红线照守,但开头立骨架处用一个 callout(tone 取 mute 或 warn)交代「${DISCLAIM[inp.book] || '本站照录原书、不背书、不教排盘论命'}」,落地处再收一次,其余段落正常讲书。对${MING(inp.book) ? '女命、僧道、贵贱等' : ''}旧时偏见的批判保留,讲一次讲透即可。
 同组上一篇自动稿的毛病是满篇防御句:「不能」18 处、「并不」10 处,而本站同类好稿全篇只有 2–5 处。下面这类句子**一句都不要写**:
   ✗「不能据此把这些话都坐实为陈抟亲授。」  ✗「这里并没有细说……因而也不必替它编出一段性格成长史。」
   ✗「不过,比方到这一步就该停:……」  ✗「把接不上的地方留在眼前。」  ✗「相邻篇章能补充词义,也要各守自己的说话范围。」
@@ -117,15 +142,15 @@ ${STYLE}
 **硬指标:正文(quote 与 figure 以外)里「不能 / 不宜 / 不该 / 不必 / 并不 / 并非 / 不等于 / 不代表 / 不意味 / 不证明」合计 ≤ 10 处;交稿前自己数一遍**(例:\`node -e 'const t=JSON.stringify(require("./result.json").blocks.filter(b=>b.type!=="quote"&&b.type!=="figure"));console.log((t.match(/不能|不宜|不该|不必|并不|并非|不等于|不代表|不意味|不证明/g)||[]).length)'\`),超了就把句子改成正面陈述。
 比喻要真用起来:全篇至少 5 处具体比喻或生活场景(「像……」「好比……」「打个比方」),每个比喻展开两三句讲到位,别一提就收。
 
-三 · 放回全书讲透。${DOMAIN[inp.book]}当前目录的 book.json 是《${bookTitle}》全书原文与站内译文(chapters[].no / title / paragraphs[].original / translation),**自己检索**与本章相关的别篇(同一星曜 / 术语 / 格局 / 人物),挑 6–15 句原话作互见材料。引别篇时:只能在 p 段里用「」行内引述并注明篇名(如「本书《某某》说……」),**不标段号**;quote 块只引本章原文;「站内第 N 段」只指本章。书里没有的具体规则(庙旺宫位、安星细节、格局成立条件)不要自己补,宁可多用书里的原话。
+三 · 放回全书讲透。${DOMAIN[inp.book]}当前目录的 book.json 是《${bookTitle}》全书原文与站内译文(chapters[].no / title / paragraphs[].original / translation),**自己检索**与本章相关的别篇(同一${MING(inp.book) ? '星曜 / 术语 / 格局 / 人物' : '话题 / 术语 / 人物 / 典故'}),挑 6–15 句原话作互见材料。引别篇时:只能在 p 段里用「」行内引述并注明篇名(如「本书《某某》说……」),**不标段号**;quote 块只引本章原文;「站内第 N 段」只指本章。书里没有的具体${MING(inp.book) ? '规则(庙旺宫位、安星细节、格局成立条件)' : '事实(年代、出处、人物事迹、仪节或名物细节)拿不准的'}不要自己补,宁可多用书里的原话。
 
 四 · 引号一律用直角「」,引号里再套用『』,全文不出现 “ ” ‘ ’。
 
 五 · 别和同书别章撞车。读者会一章接一章往下读,同一套开场、同一张基础图连看几十遍就成了套路。
-${BASICS[inp.book]}这些基础前面各章已经讲过:正文一两句带过即可(可说「本书前面几篇已讲过」),**不要再为它们画图、不要再单开一节讲**。
-每张图都要画**本章独有**的东西(本章的条目、句式、星曜 / 宫位 / 人物、本章自己的分组与对照)——把章名换掉还成立的图不算数。
+${BASICS[inp.book]}${NEWB[inp.book] && inp.no === 1 ? '本篇是全书第一篇,这些基础就在这里交代:开头用一小节讲清,后面各篇不再重讲;仍以本篇原文为主。' : '这些基础' + (NEWB[inp.book] ? '由第一篇' : '前面各章已经') + '讲过:正文一两句带过即可(可说「本书' + (NEWB[inp.book] ? '第一篇' : '前面几篇') + '已讲过」),**不要再为它们画图、不要再单开一节讲**。'}
+每张图都要画**本章独有**的东西(本章的条目、句式、${MING(inp.book) ? '星曜 / 宫位 / 人物' : '人物、器物、场景'}、本章自己的分组与对照)——把章名换掉还成立的图不算数。
 开头的共情场景与全篇框架也要换新:下面是本书已写好各章的副题,**别再用相近的立意与比喻**(尤其「转弯」「截图」「名片」「角色卡」这几个已经用滥了):
-${siblings(inp)}
+${siblings(inp) || '(同书各篇正同时在写,看不到彼此的副题:开头的场景、贯穿的比喻与副题,一律从本篇独有的人物、器物或那一句话里长出来;「刷手机」「朋友圈」「开会」「点外卖」「老板」这类谁都会先想到的场景不用。)'}
 
 另外:图要「能直观看到的东西」——${b.figs},类型散开(关系图、对照表、流程 / 条件分支、分组表、时间或次序示意等,金句卡必出 1 张),每张有实际信息量;SVG 文字不重叠不出框,连线别被方框盖住,颜色只用 CSS 变量。refs 与正文里不要出现任何写作过程的说法(「题供」「quote 块」「本稿」「提示」「book.json」之类),读者只看得到文章。
 ━━━━━━━━━━━━━━━━━━━━
@@ -203,7 +228,7 @@ function mark(f) { // 装配后把这些章在 out 里标为已装,collect 不�
 // ── Opus 版(owner 2026-12-16:「用 Opus 把剩下的白话都写掉」,Claude 周额度 60% 为线)──
 // 同一份提示语,改成写到固定工作目录;一个 Claude 代理一章,读 prompt.md 照做、写 result.json、自查;
 // opus-check 用同一套 validate 收进 out/(格式与 Codex 产物一致,collect / mark 照用)。
-const OPUS = path.join(ROOT, 'scripts/.desk-jobs/baihua-opus')
+const OPUS = path.join(ROOT, 'scripts/.desk-jobs', process.env.BAIHUA_JOB ? process.env.BAIHUA_JOB + '-opus' : 'baihua-opus')
 function opusPrep() {
   const done = new Set(fs.existsSync(path.join(DIR, 'out')) ? fs.readdirSync(path.join(DIR, 'out')).map((f) => f.slice(0, -5)) : [])
   const names = []
