@@ -34,7 +34,7 @@ const rows = [
   ['claude', '全站译注核查 · Claude 接手段', 'Claude', byClaude, order.length - codexTotal, '单元', 8, false],
   // 已分片的按片数;命理十三本等接手段核完再分,先按提案密度估 +170 片
   ['audit', '审核查提案并改进站', 'Claude', ls(path.join(J, 'site-check/audit/out')).filter((f) => f.endsWith('.json')).length, ls(path.join(J, 'site-check/audit/in')).filter((f) => f.endsWith('.json')).length + (state.auditMingli ? 0 : 170), '片', 7, false],
-  ['newbh', '新 14 部白话', 'Claude', state.newbh?.done || 0, 317, '篇', 16.5, false],
+  ['newbh', '新 14 部白话', 'Claude', ls(path.join(J, 'baihua-new-opus')).filter((n) => fs.existsSync(path.join(J, 'baihua-new-opus', n, 'result.json'))).length, 317, '篇', 16.5, false],
   ['notes', '新 14 部详注', 'Claude', count('xiangzhu'), 14, '部', 300, false],
   ['daodu', '新 14 部导读', 'Claude', count('daodu'), 14, '部', 20, false],
   ['study', '新 14 部读法', 'Claude', NEW.filter((s) => fs.existsSync(path.join(ROOT, `scripts/authored/desk-study/${s}.json`))).length, 14, '部', 25, false],
