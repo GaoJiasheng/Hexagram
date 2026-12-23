@@ -28,10 +28,10 @@
 | B | 观数新五本白话复核 649 章 | Claude(`baihua-review-*`,批名 ml1223) | 12-23 21:33 起,跑完 `baihua-review-apply.mjs ml1223 <.output>` |
 | C | 新书五部:礼记选 · 抱朴子内篇 · 管子选 · 百喻经 · 象山语录 | 底本 + 译注延 Claude;详注、白话 Codex | 待接底本 |
 | D | 新组:蒙学(三字经 百家姓 千字文 弟子规 增广贤文 声律启蒙 笠翁对韵 幼学琼林 龙文鞭影)先做;史(史记 / 通鉴选篇)随后 | 同上 | 蒙学底本 12-23 起接 |
-| E | 三命通会白话补满 339 章 | Codex | A 之后 |
-| F | 难经白话 81 章(owner 12-23 放行,原封关) | Codex | A 之后 |
+| E / F | 三命通会白话补满 339 章 + 难经 81 章(owner 12-23 放行,原封关) | Claude(Codex 一个窗口连 A 都跑不完:1 点≈33 万 token,A 要约 106 点) | 样稿 3 篇(Codex)已收在 `baihua-codex/out`;其余 417 篇排在 B 之后:`Workflow scripts/.baihua-opus-wf.js` → `baihua-codex.mjs opus-check` → `collect` → `assemble-baihua` → `mark`。三命短格另设短档 |
 | 抽检 | 段旨 926 条错 26(命理 3%、其余 1%)已改;逐句译文 3527 句错 5 | Codex | `jobs/qc-recheck.mjs` 复查命理段旨 1.5 万条 + 可疑切点 1561 处,跑完 apply |
-| 1–7 | 发版 · 抽检段旨与逐句译文 · 易经卦页划线 · 分行读划线 · 周易 6 条站外引文 · 两个 App 送审 · 观书封面排法 | Claude | 先抽检再发版;送审在发版之后 |
+| 审 A 的提案 | 每本核完即审 | Claude | `site-check-audit.mjs prep` → `site-check-audit-wf.js` → `check` → `apply --dry` → `apply` → `verify` |
+| 1–7 | **12-23 晚:网站 v1.35.48 已上线**(D1 迁移 0010、153 本封面排法一并);两个 TestFlight 在打;**送审前要 owner 点头**:旧审核备注说「没有占卜 / 排盘」不属实(推演工作台、八字排盘台、紫微安星),新备注已照实写并更正,书桌商店描述也要改。原列:发版 · 抽检段旨与逐句译文 · 易经卦页划线 · 分行读划线 · 周易 6 条站外引文 · 两个 App 送审 · 观书封面排法 | Claude | 先抽检再发版;送审在发版之后 |
 
 安卓 APK 仍等 keystore。观书不做「一本书一种读法」(同日定)。
 
