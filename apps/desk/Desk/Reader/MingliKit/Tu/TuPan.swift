@@ -71,13 +71,13 @@ struct TuPan: View {
             let p = CGPoint(x: a.x + off, y: a.y + s * (half + 2 * u)), q = CGPoint(x: b.x - off, y: b.y + s * (half + 2 * u))
             let bend = (b.x > a.x ? 1 : -1) * (up ? 1 : -1) * (6 + 11 * span) * u * 0.92
             TuArrow(a: p, b: q, kind: l.r, bend: bend, blocked: l.no, u: u * 0.9)
-            badge(l).position(TuArrow.mid(p, q, bend: bend))
+            badge(l).position(TuArrow.point(p, q, bend: bend, at: l.no ? 0.26 : 0.5))
         } else {
             let v: CGFloat = b.y > a.y ? 1 : -1
             let dx = b.x - a.x, sx = dx == 0 ? 0 : (dx > 0 ? 1 : -1) * 9 * u
             let p = CGPoint(x: a.x + sx, y: a.y + v * (half + 2 * u)), q = CGPoint(x: b.x - sx, y: b.y - v * (half + 2 * u))
             TuArrow(a: p, b: q, kind: l.r, blocked: l.no, u: u * 0.9)
-            badge(l).position(x: (p.x + q.x) / 2 + (dx == 0 ? 10 * u : 0), y: (p.y + q.y) / 2)
+            badge(l).position(x: (p.x + q.x) / 2 + (dx == 0 || l.no ? 13 * u : 0), y: (p.y + q.y) / 2)
         }
     }
     private func badge(_ l: Link) -> some View {

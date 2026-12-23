@@ -120,10 +120,10 @@ struct TuRel: View {
             let m = TuArrow.mid(p, q, bend: bend)
             let half = CGSize(width: (CGFloat(t.count) * 12.5 + 5) * u / 2, height: 9 * u)
             func box(_ c: CGPoint) -> CGRect { CGRect(x: c.x - half.width, y: c.y - half.height, width: half.width * 2, height: half.height * 2) }
-            var c = CGPoint(x: m.x, y: bend == 0 ? m.y - 11 * u : m.y + (no ? 14 * u : 0))
+            var c = CGPoint(x: m.x, y: bend == 0 ? m.y - (no ? 16 : 11) * u : m.y + (no ? 16 * u : 0))
             if bend == 0, abs(p.y - q.y) >= 1 {
                 let len = max(1, hypot(q.x - p.x, q.y - p.y)), n = CGVector(dx: -(q.y - p.y) / len, dy: (q.x - p.x) / len)
-                let off = abs(n.dx) * half.width + abs(n.dy) * half.height + (no ? 6 : 2) * u
+                let off = abs(n.dx) * half.width + abs(n.dy) * half.height + (no ? 8 : 2) * u
                 var best = CGFloat.greatestFiniteMagnitude
                 for f in [0.5, 0.4, 0.6, 0.3, 0.7] as [CGFloat] {
                     for side in [1, -1] as [CGFloat] {
@@ -354,7 +354,7 @@ struct TuHill: View {
 
 // MARK: zhi 支环连线
 
-/// d.links [{ a [支…], r 合冲刑害…, t? }] · d.lit [支…] · d.notes { 支: 小字 } · d.center。没点到的支退淡。
+/// d.links [{ a [支…], r 合冲刑害…, t?, no? 不成(虚线打叉), dim? 退淡 }] · d.lit [支…] · d.notes { 支: 小字 } · d.center。没点到的支退淡。
 struct TuZhi: View {
     let d: JSONValue
     let ctx: TuCtx
@@ -371,8 +371,8 @@ struct TuZhi: View {
             Circle().strokeBorder(Ink.line, lineWidth: 1).frame(width: r * 2, height: r * 2)
             ForEach(Array(links.enumerated()), id: \.offset) { _, l in
                 let zs = l["a"]?.strings ?? [], k = TuRelKind(rawValue: l["r"]?.string ?? "") ?? .to
-                let col = zs.count == 3 ? (TuColor.wx(l["wx"]?.string) ?? k.color) : k.color
-                if zs.count == 3 {
+                let col = zs.count == 3 ? (TuColor.wx(l["wx"]?.string) ?? k.color) : k.color, no = l["no"]?.bool ?? false
+                Group { if zs.count == 3 {
                     Path { p in p.addLines(zs.map { P($0, r - 15 * u) }); p.closeSubpath() }.fill(col.opacity(0.13))
                     Path { p in p.addLines(zs.map { P($0, r - 15 * u) }); p.closeSubpath() }.stroke(col, style: StrokeStyle(lineWidth: 1.8 * u, lineJoin: .round))
                     if let t = l["t"]?.string { let ps = zs.map { P($0, r) }, m = CGPoint(x: ps.map(\.x).reduce(0, +) / 3, y: ps.map(\.y).reduce(0, +) / 3)
@@ -380,9 +380,10 @@ struct TuZhi: View {
                         let f: CGFloat = hypot(m.x - c, m.y - c) > r * 0.5 ? 0.56 : 1
                         label(t, col).position(x: c + (m.x - c) * f, y: c + (m.y - c) * f) }
                 } else if zs.count == 2 {
-                    TuArrow(a: P(zs[0], r - 16 * u), b: P(zs[1], r - 16 * u), kind: k, blocked: l["no"]?.bool ?? false, u: u)
-                    if let t = l["t"]?.string { let a = P(zs[0], r), b = P(zs[1], r); let f: CGFloat = k == .chong ? 0.32 : 0.5; label(t, col).position(x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f) }
-                }
+                    TuArrow(a: P(zs[0], r - 16 * u), b: P(zs[1], r - 16 * u), kind: k, blocked: no, u: u)
+                    // 打叉的线,字让开正中那个叉
+                    if let t = l["t"]?.string { let a = P(zs[0], r), b = P(zs[1], r); let f: CGFloat = k == .chong || no ? 0.32 : 0.5; label(t, col).position(x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f) }
+                } }.opacity(l["dim"]?.bool == true ? 0.35 : 1)
             }
             ForEach(GanzhiRules.zhi, id: \.self) { z in
                 let on = used.contains(z), p = P(z, r)
@@ -398,7 +399,7 @@ struct TuZhi: View {
                         .position(x: q.x + side * CGFloat(max(0, t.count - 1)) * 5.4 * u, y: q.y)
                 }
             }
-            if let t = d["center"]?.string { Text(t).font(ctx.song(14, bold: true)).foregroundStyle(Ink.text).multilineTextAlignment(.center).frame(width: r) }
+            if let t = TuText.lines(d["center"]) { Text(t).font(ctx.song(14, bold: true)).foregroundStyle(Ink.text).multilineTextAlignment(.center).frame(width: r) }
         }
         .frame(width: side, height: side)
     }
@@ -436,7 +437,7 @@ struct TuBar: View {
 
 // MARK: gong 十二宫格
 
-/// d.cells { 支: 字(宫名或星名)} · d.main 支(那一宫)· d.san true = 从 main 画三方四正 · d.center 中间的字 · d.lit [支…] · d.path [支…] 依次走的箭头。
+/// d.cells { 支: 字(宫名或星名)} · d.main 支(那一宫)· d.san true = 从 main 画三方四正 · d.center 中间的字(一行一个,字符串换行或数组都行)· d.lit [支…] · d.path [支…] 依次走的箭头。
 struct TuGong: View {
     let d: JSONValue
     let ctx: TuCtx
@@ -473,8 +474,8 @@ struct TuGong: View {
                     TuArrow(a: p, b: q, kind: .to, u: u * 0.85)
                 }
             }
-            if let t = d["center"]?.string {
-                Text(t).font(ctx.song(14, bold: true)).foregroundStyle(Ink.text).multilineTextAlignment(.center).lineSpacing(3)
+            if let t = TuText.lines(d["center"]) {
+                Text(t).font(ctx.song(14, bold: true)).foregroundStyle(Ink.text).multilineTextAlignment(.center).lineSpacing(3).fixedSize()
                     .padding(4).background(Ink.card.opacity(san ? 0.85 : 0), in: RoundedRectangle(cornerRadius: 4)).position(x: w / 2, y: ch * 2)
             }
         }

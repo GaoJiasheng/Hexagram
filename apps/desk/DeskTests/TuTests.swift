@@ -188,4 +188,36 @@ final class TuTests: XCTestCase {
         XCTAssertFalse(ZenDeck.holds("原文里没有的字句", unit: unit(0), seg: 0, in: ch))
         XCTAssertTrue(ZenDeck.holds("原文里没有的字句", unit: unit(1), seg: 0, in: ch))
     }
+
+    // MARK: 中间几行字、上色、线上的点
+
+    func testTextLinesAcceptsStringOrArray() throws {
+        func v(_ s: String) throws -> JSONValue { try JSONDecoder().decode(JSONValue.self, from: Data(s.utf8)) }
+        XCTAssertEqual(TuText.lines(try v("\"甲\\n乙\"")), "甲\n乙")
+        XCTAssertEqual(TuText.lines(try v("[\"男从寅起\",\"女从申起\"]")), "男从寅起\n女从申起")
+        XCTAssertNil(TuText.lines(try v("[]"))); XCTAssertNil(TuText.lines(try v("\"\""))); XCTAssertNil(TuText.lines(nil))
+    }
+
+    /// 真源里凡中间写了字的十二宫图、支环图,那几个字都取得出来。
+    func testEveryCenterReads() throws {
+        var n = 0
+        for s in try sources() { for v in s.tu where v["center"] != nil {
+            n += 1; XCTAssertNotNil(TuText.lines(v["center"]), "\(s.book) \(v["title"]?.string ?? "")")
+        } }
+        XCTAssertGreaterThan(n, 0)
+    }
+
+    /// 「子孙」的子不是子水。
+    func testColorSkipsKinNames() {
+        XCTAssertEqual(TuColor.of("子孙"), Ink.text)
+        XCTAssertNotEqual(TuColor.of("子水"), Ink.text)
+    }
+
+    func testArrowPoint() {
+        let a = CGPoint(x: 0, y: 0), b = CGPoint(x: 100, y: 0)
+        let m = TuArrow.point(a, b, bend: 20, at: 0.5), n = TuArrow.mid(a, b, bend: 20)
+        XCTAssertEqual(m.x, n.x, accuracy: 0.01); XCTAssertEqual(m.y, n.y, accuracy: 0.01)
+        XCTAssertEqual(TuArrow.point(a, b, bend: 20, at: 0), a)
+        XCTAssertLessThan(TuArrow.point(a, b, bend: 20, at: 0.26).x, m.x - 10)
+    }
 }

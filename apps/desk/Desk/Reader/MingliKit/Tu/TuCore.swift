@@ -98,10 +98,21 @@ enum TuColor {
     /// 字的颜色:干支、五行字按五行;卦、十神等用墨色。
     static func of(_ t: String) -> Color {
         guard let c = t.first.map(String.init) else { return Ink.text }
+        if notWuxing.contains(t) { return Ink.text }
         if t.count <= 2, let w = GanzhiRules.wuxingOf(c) ?? (GanzhiRules.wuxing.contains(c) ? c : nil) { return WuxingColor.of(w) }
         return Ink.text
     }
+    /// 打头的字碰巧是干支、五行字,说的却不是它(「子孙」不是子水)。
+    static let notWuxing: Set<String> = ["子孙", "子息", "子女", "子平", "未来", "金银", "土地"]
     static func wx(_ w: String?) -> Color? { w.flatMap { WuxingColor.ui[$0] }.map { Color($0) } }
+}
+
+enum TuText {
+    /// 几行字:字符串(自带换行)或数组(一项一行)。
+    static func lines(_ v: JSONValue?) -> String? {
+        let s = v?.string ?? v?.array.map { $0.compactMap(\.string).joined(separator: "\n") }
+        return s?.isEmpty == false ? s : nil
+    }
 }
 
 /// 关系的线:生(顺)实线、泄同生、克朱线、合双线、冲折线、护 / 助虚线、不(拦住了)虚线打叉。
@@ -128,6 +139,11 @@ struct TuArrow: View {
     var blocked = false
     var u: CGFloat = 1
 
+    /// 线上的一点(f 从 0 到 1):编号要让开正中那个叉时用。
+    static func point(_ a: CGPoint, _ b: CGPoint, bend: CGFloat, at f: CGFloat) -> CGPoint {
+        let m = mid(a, b, bend: bend), c = CGPoint(x: 2 * m.x - (a.x + b.x) / 2, y: 2 * m.y - (a.y + b.y) / 2), g = 1 - f
+        return CGPoint(x: g * g * a.x + 2 * g * f * c.x + f * f * b.x, y: g * g * a.y + 2 * g * f * c.y + f * f * b.y)
+    }
     static func mid(_ a: CGPoint, _ b: CGPoint, bend: CGFloat) -> CGPoint {
         let dx = b.x - a.x, dy = b.y - a.y, l = max(hypot(dx, dy), 1)
         return CGPoint(x: (a.x + b.x) / 2 + dy / l * bend, y: (a.y + b.y) / 2 - dx / l * bend)
@@ -249,7 +265,7 @@ struct TuFig: View {
         let n = max(heads.count, rows.map(\.count).max() ?? 0)
         let want = (0..<n).map { j -> CGFloat in
             let most = (rows.map { $0[safe: j] ?? "" } + [heads[safe: j] ?? ""]).map { s in s.split(whereSeparator: { $0 == "\n" || $0 == " " }).map(\.count).max() ?? 0 }.max() ?? 0
-            return CGFloat(min(max(most, 2), 12)) + 1.4
+            return CGFloat(min(max(most, 2), 12)) + (most <= 2 ? 2 : 1.4)   // 两个字的表头不许折成一竖列
         }
         let sum = max(1, want.reduce(0, +)), ws = want.map { ctx.width * $0 / sum }
         func line(_ r: [String], head: Bool) -> some View {
