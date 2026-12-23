@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 站内译文 / 锚注 / 白话引文译文的标点归正(2026-12-24):半角 → 全角(widenProse),弯引号 → 直角引号(按嵌套定「」『』)。
+// 站内译文 / 锚注 / 白话引文译文 / 详注说明的标点归正(2026-12-24):半角 → 全角(widenProse),弯引号 → 直角引号(按嵌套定「」『』)。
 //   node scripts/widen-translations-punct.mjs [--write]
 // 译文改真源 scripts/authored/<组>-translations.json 与生成物 classics 两处;原文、断句层不动。
 // 护栏:去掉标点与空白后逐字相等;引语跨段的(前段开、后段收)按方向直换。
@@ -48,6 +48,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       else for (const ch of Object.values(o)) for (const ns of Object.values(ch)) for (const n of ns) n.note = fix(n.note, t)
       save(D(g, dir, f), o)
     }
+  }
+  // 详注(xiangzhu):只动说明 d / x,落点 k 与读音 r 不碰
+  for (const g of fs.readdirSync(D())) if (fs.existsSync(D(g, 'xiangzhu'))) for (const f of fs.readdirSync(D(g, 'xiangzhu')).filter((x) => x.endsWith('.json'))) {
+    const o = rj(D(g, 'xiangzhu', f)), t = `详注 ${g}/${f.slice(0, -5)}#`
+    const walk = (v) => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') { if (typeof v.k === 'string' && typeof v.d === 'string') { v.d = fix(v.d, t); v.x = fix(v.x, t) } else Object.values(v).forEach(walk) } }
+    walk(o); save(D(g, 'xiangzhu', f), o)
   }
   const e = Object.entries(stat).sort((a, b) => b[1] - a[1]); console.log(W ? '已写' : '(只列)', e.reduce((a, x) => a + x[1], 0), '处 ·', e.slice(0, 24).map((x) => x.join(' ')).join(' · '))
   console.log('护栏拦下', odd.length); console.log(odd.slice(0, 14).join('\n'))
