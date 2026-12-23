@@ -149,7 +149,7 @@ export function checkTu(tu, book) {
       case 'yao': for (const g of [t.ben, ...(t.bian ? [t.bian] : [])]) if (!GUA_NAMES.has(g)) err(`卦名「${g}」要用单称(姤、同人……)`); for (const m of t.marks || []) if (!(m.p >= 1 && m.p <= 6)) err('marks[].p 1–6'); break
       case 'pan': {
         if (!(t.p?.length === 4 && t.p.every((p) => GAN.includes(p[0]) && ZHI.includes(p[1])))) err('p 要四柱')
-        else if (!t.p.every((p) => inText(p) || (inText(p[0]) && inText(p[1])))) err('四柱不在这一段里(用 from 往前带)')
+        else if (!t.p.every((p) => { const z = text.replace(/夘/g, '卯'); return z.includes(p) || (z.includes(p[0]) && z.includes(p[1])) })) err('四柱不在这一段里(用 from 往前带)')
         const cell = (c) => /^[gz][0-3]$/.test(c || '')
         for (const l of t.links || []) if (!cell(l.a) || !cell(l.b)) err(`线 ${l.a}→${l.b} 的格不对`)
         for (const x of [...(t.lit || []), ...(t.notes || []).map((n2) => n2.c)]) if (!cell(x)) err(`格「${x}」不对`)
