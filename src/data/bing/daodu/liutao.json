@@ -264,7 +264,7 @@
     },
     {
       "type": "h2",
-      "text": "八根长短不同的木符"
+      "text": "八枚长短不同的符"
     },
     {
       "type": "p",
@@ -272,7 +272,7 @@
     },
     {
       "type": "p",
-      "text": "最有意思的是《阴符》《阴书》两篇，它们记下的大概是中国典籍里最早的一套军事保密通信办法。《阴符》说，君主与主将之间预先约定八种符节，用长度传递消息：大胜克敌的符长一尺，破军擒将九寸，降城得邑八寸，却敌报远七寸，警众坚守六寸，请粮益兵五寸，败军亡将四寸，失利亡士三寸。捷报最长，噩耗最短，只看长短，不着一字。凡传符者中途稽留、或走漏了消息，一律处死。"
+      "text": "最有意思的是《阴符》《阴书》两篇，它们记下的是中国典籍里很早的一套军事保密通信办法。《阴符》说，君主与主将之间预先约定八种符节，用长度传递消息：大胜克敌的符长一尺，破军擒将九寸，降城得邑八寸，却敌报远七寸，警众坚守六寸，请粮益兵五寸，败军亡将四寸，失利亡士三寸。捷报最长，噩耗最短，只看长短；符用什么做、上面写不写字，书里没有交代。凡传符者中途稽留、或走漏了消息，一律处死。"
     },
     {
       "type": "quote",
@@ -283,8 +283,8 @@
     {
       "type": "figure",
       "ftype": "对照",
-      "caption": "八根长短不同的木符，长的报捷、短的报败，中间不写一个字。这套办法的巧处在于：即使符落到敌人手里，不知道约定，也只是八根长短不一的木片。",
-      "svg": "<svg viewBox='0 0 640 352' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='320' y='24' text-anchor='middle' style='fill:var(--ink)' font-size='17'>阴符八等</text><text x='320' y='44' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>长者报捷，短者报败；符上无字，唯以长短为言</text><text x='140' y='71' text-anchor='end' style='fill:var(--cinnabar)' font-size='12'>大胜克敌</text><rect x='150' y='56' width='300' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.3'/><text x='458' y='71' style='fill:var(--cinnabar)' font-size='11.5'>一尺</text><text x='140' y='101' text-anchor='end' style='fill:var(--ink)' font-size='12'>破军擒将</text><rect x='150' y='86' width='270' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='428' y='101' style='fill:var(--ink-soft)' font-size='11.5'>九寸</text><text x='140' y='131' text-anchor='end' style='fill:var(--ink)' font-size='12'>降城得邑</text><rect x='150' y='116' width='240' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='398' y='131' style='fill:var(--ink-soft)' font-size='11.5'>八寸</text><text x='140' y='161' text-anchor='end' style='fill:var(--ink)' font-size='12'>却敌报远</text><rect x='150' y='146' width='210' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='368' y='161' style='fill:var(--ink-soft)' font-size='11.5'>七寸</text><text x='140' y='191' text-anchor='end' style='fill:var(--ink)' font-size='12'>警众坚守</text><rect x='150' y='176' width='180' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='338' y='191' style='fill:var(--ink-soft)' font-size='11.5'>六寸</text><text x='140' y='221' text-anchor='end' style='fill:var(--ink)' font-size='12'>请粮益兵</text><rect x='150' y='206' width='150' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='308' y='221' style='fill:var(--ink-soft)' font-size='11.5'>五寸</text><text x='140' y='251' text-anchor='end' style='fill:var(--ink)' font-size='12'>败军亡将</text><rect x='150' y='236' width='120' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='278' y='251' style='fill:var(--ink-soft)' font-size='11.5'>四寸</text><text x='140' y='281' text-anchor='end' style='fill:var(--cinnabar)' font-size='12'>失利亡士</text><rect x='150' y='266' width='90' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.3'/><text x='248' y='281' style='fill:var(--cinnabar)' font-size='11.5'>三寸</text><rect x='16' y='300' width='608' height='44' rx='6' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1' stroke-dasharray='4 4'/><text x='320' y='320' text-anchor='middle' style='fill:var(--ink)' font-size='12'>《阴书》：事情说不清时改用书信——一封信拆成三份，三人各持一份分道而行</text><text x='320' y='336' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>「三发而一知」，三份合起来才读得通，中途截获一份也没有用</text></svg>"
+      "caption": "八枚长短不同的符，长的报捷、短的报败。这套办法的巧处在于：即使符落到敌人手里，不知道约定，也看不出长短代表什么。",
+      "svg": "<svg viewBox='0 0 640 352' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='320' y='24' text-anchor='middle' style='fill:var(--ink)' font-size='17'>阴符八等</text><text x='320' y='44' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>长者报捷，短者报败；符以长短为言</text><text x='140' y='71' text-anchor='end' style='fill:var(--cinnabar)' font-size='12'>大胜克敌</text><rect x='150' y='56' width='300' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.3'/><text x='458' y='71' style='fill:var(--cinnabar)' font-size='11.5'>一尺</text><text x='140' y='101' text-anchor='end' style='fill:var(--ink)' font-size='12'>破军擒将</text><rect x='150' y='86' width='270' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='428' y='101' style='fill:var(--ink-soft)' font-size='11.5'>九寸</text><text x='140' y='131' text-anchor='end' style='fill:var(--ink)' font-size='12'>降城得邑</text><rect x='150' y='116' width='240' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='398' y='131' style='fill:var(--ink-soft)' font-size='11.5'>八寸</text><text x='140' y='161' text-anchor='end' style='fill:var(--ink)' font-size='12'>却敌报远</text><rect x='150' y='146' width='210' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='368' y='161' style='fill:var(--ink-soft)' font-size='11.5'>七寸</text><text x='140' y='191' text-anchor='end' style='fill:var(--ink)' font-size='12'>警众坚守</text><rect x='150' y='176' width='180' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='338' y='191' style='fill:var(--ink-soft)' font-size='11.5'>六寸</text><text x='140' y='221' text-anchor='end' style='fill:var(--ink)' font-size='12'>请粮益兵</text><rect x='150' y='206' width='150' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='308' y='221' style='fill:var(--ink-soft)' font-size='11.5'>五寸</text><text x='140' y='251' text-anchor='end' style='fill:var(--ink)' font-size='12'>败军亡将</text><rect x='150' y='236' width='120' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1.1'/><text x='278' y='251' style='fill:var(--ink-soft)' font-size='11.5'>四寸</text><text x='140' y='281' text-anchor='end' style='fill:var(--cinnabar)' font-size='12'>失利亡士</text><rect x='150' y='266' width='90' height='20' rx='3' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.3'/><text x='248' y='281' style='fill:var(--cinnabar)' font-size='11.5'>三寸</text><rect x='16' y='300' width='608' height='44' rx='6' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1' stroke-dasharray='4 4'/><text x='320' y='320' text-anchor='middle' style='fill:var(--ink)' font-size='12'>《阴书》：事情说不清时改用书信——一封信拆成三份，三人各持一份分道而行</text><text x='320' y='336' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>「三发而一知」，三份合起来才读得通，中途截获一份也没有用</text></svg>"
     },
     {
       "type": "p",
@@ -404,7 +404,7 @@
     },
     {
       "type": "p",
-      "text": "站内每一篇都配有白话讲解与逐句注疏，读到某句想深究，点进那一篇即可。这篇导读的用处，只是让你在进去之前先知道：手里这部书挂着一个周初老人的名字，实际成于战国至西汉之间；它被怀疑了八百年，又被两座汉墓里的竹简救了回来；而它最要紧的那句话，其实与打仗无关。"
+      "text": "站内每一篇都配有白话讲解与逐句注疏，读到某句想深究，点进那一篇即可。这篇导读的用处，只是让你在进去之前先知道：手里这部书挂着一个周初老人的名字，大致成于战国，至迟西汉前期已经编定；它被怀疑了八百年，又被两座汉墓里的竹简救了回来；而它最要紧的那句话，其实与打仗无关。"
     },
     {
       "type": "refs",
