@@ -52,9 +52,12 @@ const PUA_FIX = new Map([['\uF6E3', '無'], ['\uE789', '昺'], ['\uF069', '啘']
 const PUA_FIX_RE = /[\uF6E3\uE789\uF069]/g
 // 末尾 fixForms(scripts/lib/char-forms.mjs,2026-12-07):「乾」读 gān 的词按语境转「干」(卦名 / 专名照留),
 // OpenCC 不转的异体残留(衞 鬭 鄕 呉 黒…)归规范简体。存量走 scripts/fix-char-forms.mjs,两边同一张表。
-export const t2s = (s) => fixForms(bmpForm(t2sRaw(s.replace(PUA_FIX_RE, (c) => PUA_FIX.get(c)).replaceAll('乾', '\uE000').replace(KEEP_RE, (c) => KEEP_TRAD.get(c)))
+// 「覆」:OpenCC 的词表会把不少「覆」并进「复」(覆杯→复杯、顛覆上下→颠复上下、覆帱→复帱)。规范字里只有
+// 反覆 / 重覆 / 回覆 / 答覆 / 覆命 / 覆按 一类归「复」,倾覆、覆盖义仍写「覆」(2026-12-24;存量 19 处已按底本改回)。
+const FU_RE = /(?<![反重回答覆])覆(?![命按核信覆])/g
+export const t2s = (s) => fixForms(bmpForm(t2sRaw(s.replace(PUA_FIX_RE, (c) => PUA_FIX.get(c)).replaceAll('乾', '\uE000').replace(FU_RE, '\uF8F0').replace(KEEP_RE, (c) => KEEP_TRAD.get(c)))
   .replace(BACK_RE, (c) => KEEP_BACK.get(c) || c)
-  .replaceAll('\uE000', '乾').replaceAll('遯', '遁').replaceAll('隂', '阴')))
+  .replaceAll('\uF8F0', '覆').replaceAll('\uE000', '乾').replaceAll('遯', '遁').replaceAll('隂', '阴')))
 export const keptTraditional = () => [...KEEP_TRAD.keys()]
 // 反向表:OpenCC 会把某个 BMP 繁体字转成的扩展区简体字 → 那个繁体字。给「字已经是扩展区形」的入口用
 //(四库本的 SKchar 缺字表直接给出 𡒄 这类本字;源页里偶有编者手打的扩展区字),与 t2s 的保留规则一致。
