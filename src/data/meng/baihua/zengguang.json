@@ -1,0 +1,729 @@
+{
+  "1": {
+    "title": "白话增广贤文 · 上集",
+    "subtitle": "一桌流水席，四百三十三条老话：它们为什么挨着坐，又为什么老吵架",
+    "centralIdea": "上集把来路各异、常常互相顶撞的老话按韵脚串在一起，「该怎样」和「往往怎样」并排摆着，两头都递到孩子手里，中间取哪一截，留给他日后自己去认。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "村里办喜事，摆的是流水席，一拨人吃完起身，下一拨坐下接着吃。一个七八岁的孩子挨着大人坐，碗里堆着肉，耳朵里灌着话。左边的叔公拍拍他：「人善被人欺」，做人别太老实。右边的姑婆隔着桌子顶回来：瞎教，「善有善报，恶有恶报」。对面的表舅喝红了脸，举着杯子插嘴：「今朝有酒今朝醉」嘛。孩子嚼着肉，想问一句到底听谁的，没人理他。"
+      },
+      {
+        "type": "p",
+        "text": "他还不知道，三位长辈背的是同一本书，而且是同一集。《增广贤文》上集四百三十三条，将近五千字，本身就是这么一桌席：孔子坐着，李白坐着，和尚、药铺伙计、挑担的脚夫也坐着，一人一句，说完就算，谁也不等别人点头。旧时的先生，就把这桌热闹话端给了开蒙不久的孩子。"
+      },
+      {
+        "type": "h2",
+        "text": "先认一认这本书"
+      },
+      {
+        "type": "quote",
+        "original": "昔时贤文，诲汝谆谆。集韵增广，多见多闻。",
+        "translation": "从前的贤人留下的话，恳切不倦地教诲你。把这些押韵的句子汇集起来、增补推广，好让你多见多闻。"
+      },
+      {
+        "type": "p",
+        "text": "开头十六个字，把书名和做法都交代了。「昔时贤文」是从前贤人留下的话，书就拿这四个字当名字，叫《昔时贤文》，也叫《古今贤文》。「谆谆」是一遍一遍不嫌烦地说。「集韵」是把押韵的句子收到一处，「增广」是再添上一些。下集开头讲得更白：「前人俗语，言浅理深」，「补遗增广，集成书文」。这是一本收集老话的书。"
+      },
+      {
+        "type": "p",
+        "text": "紧接着的「观今宜鉴古，无古不成今」，说的是收老话干什么用。「鉴」是镜子，今天的事看不清，就拿从前的事照一照。"
+      },
+      {
+        "type": "p",
+        "text": "谁收的？撰人不详。能摸到的早期脚印在戏里：明代汤显祖《牡丹亭》有一出《闺塾》，丫鬟春香陪小姐上学，一上场就抱怨「昔氏贤文，把人禁杀」，嫌这书把人管得死死的。由此推算，万历年间这类书已经进了书房，而且很惹学生烦。后来的人不断往里添，清代同治年间又有周希陶重订一遍。好比一锅老汤，路过的人都往里加一把料，熬了几百年，头一个点火的是谁，早没人记得了。所以各种本子的条数、次序出入很大，没有定本。本站用的是维基文库所录《增广昔时贤文》，分上下两集，跟坊间常见的短本不一样。"
+      },
+      {
+        "type": "p",
+        "text": "旧时专给孩子开蒙的书，后人统称「蒙学」书，「蒙」是还没开窍的意思。《三字经》《百家姓》《千字文》主要管认字和常识，《增广贤文》教的是另一门课：出了书房，人跟人怎么打交道。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "items": [
+          "本站照录原书，把它当教育史和社会史的文献来读。里面的世故话、认命话、轻看女子的话，是旧时俗谚的实录，讲到时会说明年代，不劝人照做。",
+          "四百三十三条是本站分段的数目，原书各条本来就各自独立。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "有几个字先把音认准：「出外方知少主人」的「少」读 shǎo，是缺少；「知过君子」的「知」同「智」；「狗彘」的「彘」读 zhì，就是猪；「饿殍」读 è piǎo，饿死的人；「釜甑」的「甑」读 zèng，蒸饭的家什；「落箨」的「箨」读 tuò，笋壳；「玉韫石」的「韫」读 yùn，藏在里面。"
+      },
+      {
+        "type": "h2",
+        "text": "四百条老话，串在韵脚上"
+      },
+      {
+        "type": "p",
+        "text": "把前五十九条的最后一个字挨个抄下来，这本书的编法就露出来了。"
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox=\"0 0 640 340\" role=\"img\" aria-label=\"上集前五十九条的末字\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"24\" y=\"30\" text-anchor=\"start\" style=\"font-size:15px;fill:var(--ink-soft)\">前五十九条，每条只取最后一个字</text><text x=\"70\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">闻</text><text x=\"117\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">今</text><rect x=\"147\" y=\"48\" width=\"34\" height=\"34\" style=\"fill:none;stroke:var(--ink);stroke-width:1.4\"/><text x=\"164\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink);font-weight:700\">心</text><circle cx=\"211\" cy=\"65\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"211\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><rect x=\"241\" y=\"48\" width=\"34\" height=\"34\" style=\"fill:none;stroke:var(--ink);stroke-width:1.4\"/><text x=\"258\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink);font-weight:700\">心</text><text x=\"305\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">音</text><rect x=\"335\" y=\"48\" width=\"34\" height=\"34\" style=\"fill:none;stroke:var(--ink);stroke-width:1.4\"/><text x=\"352\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink);font-weight:700\">心</text><text x=\"399\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">金</text><text x=\"446\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">金</text><rect x=\"476\" y=\"48\" width=\"34\" height=\"34\" style=\"fill:none;stroke:var(--ink);stroke-width:1.4\"/><text x=\"493\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink);font-weight:700\">心</text><text x=\"540\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">荫</text><rect x=\"570\" y=\"48\" width=\"34\" height=\"34\" style=\"fill:none;stroke:var(--ink);stroke-width:1.4\"/><text x=\"587\" y=\"72\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink);font-weight:700\">心</text><text x=\"70\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">金</text><rect x=\"100\" y=\"96\" width=\"34\" height=\"34\" style=\"fill:none;stroke:var(--ink);stroke-width:1.4\"/><text x=\"117\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink);font-weight:700\">心</text><text x=\"164\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">深</text><rect x=\"194\" y=\"96\" width=\"34\" height=\"34\" style=\"fill:none;stroke:var(--ink);stroke-width:1.4\"/><text x=\"211\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink);font-weight:700\">心</text><text x=\"258\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">针</text><circle cx=\"305\" cy=\"113\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"305\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"352\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">贫</text><circle cx=\"399\" cy=\"113\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"399\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"446\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">亲</text><circle cx=\"493\" cy=\"113\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"493\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"540\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">春</text><circle cx=\"587\" cy=\"113\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"587\" y=\"120\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"70\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">贫</text><circle cx=\"117\" cy=\"161\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"117\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"164\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">真</text><circle cx=\"211\" cy=\"161\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"211\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"258\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">亲</text><circle cx=\"305\" cy=\"161\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"305\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"352\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">真</text><circle cx=\"399\" cy=\"161\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"399\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"446\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">身</text><text x=\"493\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">尘</text><circle cx=\"540\" cy=\"161\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"540\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"587\" y=\"168\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">春</text><circle cx=\"70\" cy=\"209\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"70\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"117\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">臣</text><circle cx=\"164\" cy=\"209\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"164\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"211\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">仁</text><circle cx=\"258\" cy=\"209\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"258\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"305\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-faint)\">偏</text><line x1=\"293\" y1=\"223\" x2=\"317\" y2=\"223\" style=\"stroke:var(--ink-faint);stroke-width:1.2;stroke-dasharray:3 3\"/><circle cx=\"352\" cy=\"209\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"352\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"399\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">勤</text><circle cx=\"446\" cy=\"209\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"446\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"493\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">城</text><circle cx=\"540\" cy=\"209\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"540\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><rect x=\"570\" y=\"192\" width=\"34\" height=\"34\" style=\"fill:none;stroke:var(--ink);stroke-width:1.4\"/><text x=\"587\" y=\"216\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink);font-weight:700\">心</text><text x=\"70\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">亲</text><circle cx=\"117\" cy=\"257\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"117\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"164\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">邻</text><circle cx=\"211\" cy=\"257\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"211\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"258\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">新</text><circle cx=\"305\" cy=\"257\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"305\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><circle cx=\"352\" cy=\"257\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"352\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"399\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">亲</text><circle cx=\"446\" cy=\"257\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"446\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"493\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--ink-soft)\">珍</text><circle cx=\"540\" cy=\"257\" r=\"18\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"540\" y=\"264\" text-anchor=\"middle\" style=\"font-size:20px;fill:var(--cinnabar);font-weight:700\">人</text><text x=\"26\" y=\"71\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-faint)\">1</text><text x=\"26\" y=\"119\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-faint)\">13</text><text x=\"26\" y=\"167\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-faint)\">25</text><text x=\"26\" y=\"215\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-faint)\">37</text><text x=\"26\" y=\"263\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-faint)\">49</text><line x1=\"24\" y1=\"290\" x2=\"616\" y2=\"290\" style=\"stroke:var(--line);stroke-width:1\"/><circle cx=\"60\" cy=\"314\" r=\"11\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"82\" y=\"320\" text-anchor=\"start\" style=\"font-size:15px;fill:var(--cinnabar)\">「人」二十二条</text><rect x=\"230\" y=\"303\" width=\"22\" height=\"22\" style=\"fill:none;stroke:var(--ink);stroke-width:1.4\"/><text x=\"262\" y=\"320\" text-anchor=\"start\" style=\"font-size:15px;fill:var(--ink)\">「心」八条</text><line x1=\"390\" y1=\"322\" x2=\"412\" y2=\"322\" style=\"stroke:var(--ink-faint);stroke-width:1.2;stroke-dasharray:3 3\"/><text x=\"422\" y=\"320\" text-anchor=\"start\" style=\"font-size:15px;fill:var(--ink-soft)\">「偏」，明显掉队的一条</text></svg>",
+        "caption": "上集第 1 至 59 段的末字，左侧小字是每行起头的段号。「人」「心」合起来三十条，占了一半还多。"
+      },
+      {
+        "type": "p",
+        "text": "从「多见多闻」念到「醒眼看醉人」，五十九条差不多一个韵到底，明显掉队的只有「莫怨太阳偏」。落在「人」字上的二十二条，落在「心」字上的八条。照写律诗的规矩，「人」和「心」分属两个韵部，这里混着押，用的是口头上顺耳的押法。编书的人大概没存心点题，韵脚却替他交了底：翻来覆去讲的，就是「人心」两个字。"
+      },
+      {
+        "type": "p",
+        "text": "再往下，绳子换了一根。从「济人须济急时无」起，「书」「夫」「鱼」「余」串起三十来条；到「人无远虑，必有近忧」前后，又换成「忧」「流」「愁」「头」；到「得高歌处且高歌」，再换「多」「高」「磨」「梭」。句子也剪得齐整：七个字一对的一百四十五条，五个字一对的一百二十八条，四个字一对的九十八条，加起来占了八成多。像「近水知鱼性，近山识鸟音」，水对山，鱼对鸟，性对音，背熟了，顺手把对对子也练了。"
+      },
+      {
+        "type": "p",
+        "text": "书的脑回路是这样的：孩子开蒙先靠耳朵记，所以句子要押韵；要押韵，所以谁挨着谁先看尾音；于是意思相反的两句话，只要韵脚对得上，就成了邻居。好比院子里一根晾衣绳，夹子只管夹得牢不牢，绸衫旁边挂着破袜子，绳子没意见。后面要看的那些架，有好几场就是这么吵起来的。"
+      },
+      {
+        "type": "h2",
+        "text": "席上坐着些什么人"
+      },
+      {
+        "type": "p",
+        "text": "先认座上客。孔子的话最多，「三人同行」「人无远虑」「君子固穷」「人而无信」，都从《论语》来，有十来条。孟子、老子、李白、杜甫也各有座位。可是没有一条标着名字，好比客人进了门，全都脱了官服换便装，谁是圣人谁是脚夫，光看衣裳认不出来。"
+      },
+      {
+        "type": "quote",
+        "original": "始吾于人也，听其言而信其行。",
+        "translation": "起初我对于人，听了他的话，就相信他的行为。"
+      },
+      {
+        "type": "p",
+        "text": "这是孔子生气时说的话，见《论语·公冶长》。学生宰予大白天睡觉，孔子说，从前我听人说什么，就信他会做什么。书里下一条接着抄：「今吾于人也，听其言而观其行」，如今我听完了，还得看他怎么做。宰予的名字没有抄，睡觉的事也没有提。孩子记住的是一条看人的办法，那个打瞌睡的学生被留在了原书里。"
+      },
+      {
+        "type": "quote",
+        "original": "近水楼台先得月，向阳花木早逢春。",
+        "translation": "靠近水边的楼台先得到月光，向着太阳的花木早早逢上春天。"
+      },
+      {
+        "type": "p",
+        "text": "这一联也有故事。宋人俞文豹《清夜录》记，范仲淹在杭州做官，身边的下属多得到他推荐，苏麟在外县当差，轮不着，就献诗说了这两句：靠水的楼台先照见月亮，朝阳的花木先等到春天。范仲淹看懂了，也推荐了他。原诗后一句通行作「向阳花木易为春」，到这里成了「早逢春」。"
+      },
+      {
+        "type": "figure",
+        "ftype": "对比",
+        "svg": "<svg viewBox=\"0 0 640 322\" role=\"img\" aria-label=\"六句诗文进书后的改字\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"88\" y=\"34\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft)\">出处</text><text x=\"272\" y=\"34\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft)\">原来这样说</text><text x=\"520\" y=\"34\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft)\">到了上集</text><line x1=\"16\" y1=\"48\" x2=\"624\" y2=\"48\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"16\" y=\"80\" text-anchor=\"start\" style=\"font-size:15px;fill:var(--ink-soft)\">李白《把酒问月》</text><text x=\"272\" y=\"80\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\"><tspan style=\"fill:var(--cinnabar);font-weight:700\">今</tspan>人不见<tspan style=\"fill:var(--cinnabar);font-weight:700\">古</tspan>时月</text><line x1=\"370\" y1=\"74\" x2=\"410\" y2=\"74\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><path d=\"M404 70 L411 74 L404 78\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:1.2\"/><text x=\"520\" y=\"80\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\"><tspan style=\"fill:var(--cinnabar);font-weight:700\">古</tspan>人不见<tspan style=\"fill:var(--cinnabar);font-weight:700\">今</tspan>时月</text><line x1=\"16\" y1=\"96\" x2=\"624\" y2=\"96\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:2 4\"/><text x=\"16\" y=\"124\" text-anchor=\"start\" style=\"font-size:15px;fill:var(--ink-soft)\">苏麟献范仲淹诗</text><text x=\"272\" y=\"124\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\">向阳花木<tspan style=\"fill:var(--cinnabar);font-weight:700\">易为</tspan>春</text><line x1=\"370\" y1=\"118\" x2=\"410\" y2=\"118\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><path d=\"M404 114 L411 118 L404 122\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:1.2\"/><text x=\"520\" y=\"124\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\">向阳花木<tspan style=\"fill:var(--cinnabar);font-weight:700\">早逢</tspan>春</text><line x1=\"16\" y1=\"140\" x2=\"624\" y2=\"140\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:2 4\"/><text x=\"16\" y=\"168\" text-anchor=\"start\" style=\"font-size:15px;fill:var(--ink-soft)\">罗隐《自遣》</text><text x=\"272\" y=\"168\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\">明日愁来明日<tspan style=\"fill:var(--cinnabar);font-weight:700\">愁</tspan></text><line x1=\"370\" y1=\"162\" x2=\"410\" y2=\"162\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><path d=\"M404 158 L411 162 L404 166\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:1.2\"/><text x=\"520\" y=\"168\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\">明日愁来明日<tspan style=\"fill:var(--cinnabar);font-weight:700\">忧</tspan></text><line x1=\"16\" y1=\"184\" x2=\"624\" y2=\"184\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:2 4\"/><text x=\"16\" y=\"212\" text-anchor=\"start\" style=\"font-size:15px;fill:var(--ink-soft)\">李商隐《乐游原》</text><text x=\"272\" y=\"212\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\"><tspan style=\"fill:var(--cinnabar);font-weight:700\">只是近黄昏</tspan></text><line x1=\"370\" y1=\"206\" x2=\"410\" y2=\"206\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><path d=\"M404 202 L411 206 L404 210\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:1.2\"/><text x=\"520\" y=\"212\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\"><tspan style=\"fill:var(--cinnabar);font-weight:700\">只恐不多时</tspan></text><line x1=\"16\" y1=\"228\" x2=\"624\" y2=\"228\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:2 4\"/><text x=\"16\" y=\"256\" text-anchor=\"start\" style=\"font-size:15px;fill:var(--ink-soft)\">《老子》七十三章</text><text x=\"272\" y=\"256\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\">天<tspan style=\"fill:var(--cinnabar);font-weight:700\">网</tspan>恢恢，疏而不<tspan style=\"fill:var(--cinnabar);font-weight:700\">失</tspan></text><line x1=\"370\" y1=\"250\" x2=\"410\" y2=\"250\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><path d=\"M404 246 L411 250 L404 254\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:1.2\"/><text x=\"520\" y=\"256\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\">天<tspan style=\"fill:var(--cinnabar);font-weight:700\">眼</tspan>恢恢，疏而不<tspan style=\"fill:var(--cinnabar);font-weight:700\">漏</tspan></text><line x1=\"16\" y1=\"272\" x2=\"624\" y2=\"272\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:2 4\"/><text x=\"16\" y=\"300\" text-anchor=\"start\" style=\"font-size:15px;fill:var(--ink-soft)\">《临济录》</text><text x=\"272\" y=\"300\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\">路逢<tspan style=\"fill:var(--cinnabar);font-weight:700\">剑</tspan>客须呈剑</text><line x1=\"370\" y1=\"294\" x2=\"410\" y2=\"294\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><path d=\"M404 290 L411 294 L404 298\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:1.2\"/><text x=\"520\" y=\"300\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink)\">路逢<tspan style=\"fill:var(--cinnabar);font-weight:700\">侠</tspan>客须呈剑</text></svg>",
+        "caption": "六句话进书前后的字句，红字是改动的地方。依次见站内第 37、36、132、395、195、187 段。"
+      },
+      {
+        "type": "p",
+        "text": "字为什么会变？多半是口口相传走了样。好比河滩上的石头，滚一程磨掉一点棱角，磨到后来，人人握着都顺手。也有像是迁就韵脚的：李商隐写「只是近黄昏」，这里作「只恐不多时」，下一条恰好收在「金榜题名时」，两个「时」字一接，嘴上就顺了。代价也看得见，「近黄昏」里有一片天色，「不多时」只剩一声叹气。"
+      },
+      {
+        "type": "quote",
+        "original": "黄芩无假，阿魏无真。",
+        "translation": "黄芩没有假货，阿魏没有真货。"
+      },
+      {
+        "type": "p",
+        "text": "席上还有生意人。这八个字是药材行里的老经验：黄芩出产多，价钱贱，没人费工夫造假；阿魏是西域来的树脂，难得，市面上多是假货。《本草纲目》讲阿魏时就引过这句谚语。它夹在几条迎宾待客的话中间，前后不搭。孩子念到这里多半要问「阿魏是什么」，先生就得停下来讲一段药材。一句老话像墙上一枚钉子，看着小，能挂住一堂课。"
+      },
+      {
+        "type": "h2",
+        "text": "左邻右舍，吵起来了"
+      },
+      {
+        "type": "quote",
+        "original": "万般皆是命，半点不由人。",
+        "translation": "一切都是命，半点由不得人。"
+      },
+      {
+        "type": "quote",
+        "original": "一年之计在于春，一日之计在于晨；一家之计在于和，一生之计在于勤。",
+        "translation": "一年的打算在于春天，一天的打算在于清晨；一家的打算在于和睦，一生的打算在于勤劳。"
+      },
+      {
+        "type": "p",
+        "text": "这两条紧挨着。上一条说全是命，人半点做不了主；下一条说年要早打算，天要早起床，一辈子要靠勤快。孩子早上念完，该躺回去还是该下地？书里一个字也没解释。它俩能坐到一起，靠的是「人」和「勤」押韵。"
+      },
+      {
+        "type": "p",
+        "text": "说命的这一头，还有一条更响亮："
+      },
+      {
+        "type": "quote",
+        "original": "时来风送滕王阁，运去雷轰荐福碑。",
+        "translation": "时运来了，风会把人送到滕王阁；时运去了，雷会把荐福碑轰碎。"
+      },
+      {
+        "type": "p",
+        "text": "两个故事，一顺一背。王勃去看父亲，相传江上起了神风，一夜把船送到南昌，正赶上滕王阁的宴会，他当场写成《滕王阁序》，名满天下。另一个是穷书生，宋人笔记说范仲淹想帮他，备好纸墨，让他去拓荐福寺的碑文卖钱，谁知当天夜里一声雷，把碑劈碎了。风和雷都是天上的事，一个人被抬上去，一个人被打下来。讲给孩子听，比讲「命运」两个字管用得多。"
+      },
+      {
+        "type": "p",
+        "text": "本集还说「死生有命，富贵在天」，这是《论语》里子夏宽慰朋友的话。可翻到下集，又冒出一条「富贵非关天地，祸福不是鬼神」，正好跟它顶上了牛。"
+      },
+      {
+        "type": "quote",
+        "original": "钱财如粪土，仁义值千金。",
+        "translation": "钱财如同粪土，仁义价值千金。"
+      },
+      {
+        "type": "quote",
+        "original": "不信但看筵中酒，杯杯先敬有钱人。",
+        "translation": "不信的话，只看筵席上的酒，一杯一杯都先敬有钱的人。"
+      },
+      {
+        "type": "p",
+        "text": "钱也有两张脸。先说钱财像粪土，往后数十九条，酒席上的杯子就一只只朝有钱人举过去了。下集还要添一句：「有钱能说话，无钱话不灵。」"
+      },
+      {
+        "type": "p",
+        "text": "细看，这两句说的是两件事。「仁义值千金」说的是该怎样，「先敬有钱人」说的是往往怎样。好比渡口竖着木牌，写着「先来先上」，牌子底下的人照样挤成一团。牌子是真的，挤也是真的。只教前一句，孩子到了渡口要发懵；只教后一句，他会以为世上从来没有过那块牌子。"
+      },
+      {
+        "type": "figure",
+        "ftype": "对比",
+        "svg": "<svg viewBox=\"0 0 640 404\" role=\"img\" aria-label=\"上集里互相顶撞的五对话\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><line x1=\"252\" y1=\"52\" x2=\"288\" y2=\"52\" style=\"stroke:var(--line);stroke-width:1.2\"/><line x1=\"352\" y1=\"52\" x2=\"388\" y2=\"52\" style=\"stroke:var(--line);stroke-width:1.2\"/><circle cx=\"320\" cy=\"52\" r=\"24\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"320\" y=\"60\" text-anchor=\"middle\" style=\"font-size:22px;fill:var(--cinnabar);font-weight:700\">钱</text><text x=\"240\" y=\"46\" text-anchor=\"end\" style=\"font-size:17px;fill:var(--ink)\">钱财如粪土，</text><text x=\"240\" y=\"71\" text-anchor=\"end\" style=\"font-size:17px;fill:var(--ink)\">仁义值千金。</text><text x=\"400\" y=\"46\" text-anchor=\"start\" style=\"font-size:17px;fill:var(--ink)\">不信但看筵中酒，</text><text x=\"400\" y=\"71\" text-anchor=\"start\" style=\"font-size:17px;fill:var(--ink)\">杯杯先敬有钱人。</text><line x1=\"60\" y1=\"91\" x2=\"580\" y2=\"91\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:2 5\"/><line x1=\"252\" y1=\"130\" x2=\"288\" y2=\"130\" style=\"stroke:var(--line);stroke-width:1.2\"/><line x1=\"352\" y1=\"130\" x2=\"388\" y2=\"130\" style=\"stroke:var(--line);stroke-width:1.2\"/><circle cx=\"320\" cy=\"130\" r=\"24\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"320\" y=\"138\" text-anchor=\"middle\" style=\"font-size:22px;fill:var(--cinnabar);font-weight:700\">命</text><text x=\"240\" y=\"124\" text-anchor=\"end\" style=\"font-size:17px;fill:var(--ink)\">一家之计在于和，</text><text x=\"240\" y=\"149\" text-anchor=\"end\" style=\"font-size:17px;fill:var(--ink)\">一生之计在于勤。</text><text x=\"400\" y=\"124\" text-anchor=\"start\" style=\"font-size:17px;fill:var(--ink)\">万般皆是命，</text><text x=\"400\" y=\"149\" text-anchor=\"start\" style=\"font-size:17px;fill:var(--ink)\">半点不由人。</text><line x1=\"60\" y1=\"169\" x2=\"580\" y2=\"169\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:2 5\"/><line x1=\"252\" y1=\"208\" x2=\"288\" y2=\"208\" style=\"stroke:var(--line);stroke-width:1.2\"/><line x1=\"352\" y1=\"208\" x2=\"388\" y2=\"208\" style=\"stroke:var(--line);stroke-width:1.2\"/><circle cx=\"320\" cy=\"208\" r=\"24\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"320\" y=\"216\" text-anchor=\"middle\" style=\"font-size:22px;fill:var(--cinnabar);font-weight:700\">善</text><text x=\"240\" y=\"202\" text-anchor=\"end\" style=\"font-size:17px;fill:var(--ink)\">善恶到头终有报，</text><text x=\"240\" y=\"227\" text-anchor=\"end\" style=\"font-size:17px;fill:var(--ink)\">只争来早与来迟。</text><text x=\"400\" y=\"202\" text-anchor=\"start\" style=\"font-size:17px;fill:var(--ink)\">人善被人欺，</text><text x=\"400\" y=\"227\" text-anchor=\"start\" style=\"font-size:17px;fill:var(--ink)\">马善被人骑。</text><line x1=\"60\" y1=\"247\" x2=\"580\" y2=\"247\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:2 5\"/><line x1=\"252\" y1=\"286\" x2=\"288\" y2=\"286\" style=\"stroke:var(--line);stroke-width:1.2\"/><line x1=\"352\" y1=\"286\" x2=\"388\" y2=\"286\" style=\"stroke:var(--line);stroke-width:1.2\"/><circle cx=\"320\" cy=\"286\" r=\"24\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"320\" y=\"294\" text-anchor=\"middle\" style=\"font-size:22px;fill:var(--cinnabar);font-weight:700\">心</text><text x=\"240\" y=\"280\" text-anchor=\"end\" style=\"font-size:17px;fill:var(--ink)\">知己知彼，</text><text x=\"240\" y=\"305\" text-anchor=\"end\" style=\"font-size:17px;fill:var(--ink)\">将心比心。</text><text x=\"400\" y=\"280\" text-anchor=\"start\" style=\"font-size:17px;fill:var(--ink)\">逢人且说三分话，</text><text x=\"400\" y=\"305\" text-anchor=\"start\" style=\"font-size:17px;fill:var(--ink)\">未可全抛一片心。</text><line x1=\"60\" y1=\"325\" x2=\"580\" y2=\"325\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:2 5\"/><line x1=\"252\" y1=\"364\" x2=\"288\" y2=\"364\" style=\"stroke:var(--line);stroke-width:1.2\"/><line x1=\"352\" y1=\"364\" x2=\"388\" y2=\"364\" style=\"stroke:var(--line);stroke-width:1.2\"/><circle cx=\"320\" cy=\"364\" r=\"24\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"320\" y=\"372\" text-anchor=\"middle\" style=\"font-size:22px;fill:var(--cinnabar);font-weight:700\">酒</text><text x=\"240\" y=\"358\" text-anchor=\"end\" style=\"font-size:17px;fill:var(--ink)\">药能医假病，</text><text x=\"240\" y=\"383\" text-anchor=\"end\" style=\"font-size:17px;fill:var(--ink)\">酒不解真愁。</text><text x=\"400\" y=\"358\" text-anchor=\"start\" style=\"font-size:17px;fill:var(--ink)\">三杯通大道，</text><text x=\"400\" y=\"383\" text-anchor=\"start\" style=\"font-size:17px;fill:var(--ink)\">一醉解千愁。</text></svg>",
+        "caption": "同在上集、互相顶撞的五对话。左边依次是站内第 13、44、156、3、134 段，右边是第 32、43、153、10、138 段。命字那一对是紧邻。"
+      },
+      {
+        "type": "p",
+        "text": "最热闹的是酒，本集有十七条提到它。罗隐的「今朝有酒今朝醉」刚落座，隔一条就是「药能医假病，酒不解真愁」，再隔三条，李白又站起来：「三杯通大道，一醉解千愁。」三位说的都是实情。一位在说杯子刚放下的那一刻，一位在说第二天早晨，李白说的是月亮底下只有他一个人的时候。还有一条最冷：「若要断酒法，醒眼看醉人。」想戒酒，自己别喝，坐在旁边看别人醉一回。"
+      },
+      {
+        "type": "pull",
+        "text": "一句说该怎样，一句说往往怎样，隔着一个韵脚，挨着坐。"
+      },
+      {
+        "type": "h2",
+        "text": "坐在下首的人"
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox=\"0 0 640 316\" role=\"img\" aria-label=\"骑马、骑驴、挑担的三个人走在一条路上\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"44\" text-anchor=\"middle\" style=\"font-size:23px;fill:var(--ink);font-weight:700\">别人骑马我骑驴，仔细思量我不如，</text><text x=\"320\" y=\"80\" text-anchor=\"middle\" style=\"font-size:23px;fill:var(--ink);font-weight:700\">待我回头看，还有挑脚汉。</text><line x1=\"40\" y1=\"240\" x2=\"600\" y2=\"240\" style=\"stroke:var(--ink-soft);stroke-width:1.4\"/><circle cx=\"520\" cy=\"240\" r=\"7\" style=\"fill:var(--ink)\"/><text x=\"520\" y=\"272\" text-anchor=\"middle\" style=\"font-size:18px;fill:var(--ink)\">骑马的</text><circle cx=\"320\" cy=\"240\" r=\"7\" style=\"fill:var(--cinnabar)\"/><text x=\"320\" y=\"272\" text-anchor=\"middle\" style=\"font-size:18px;fill:var(--cinnabar);font-weight:700\">骑驴的我</text><circle cx=\"120\" cy=\"240\" r=\"7\" style=\"fill:var(--ink)\"/><text x=\"120\" y=\"272\" text-anchor=\"middle\" style=\"font-size:18px;fill:var(--ink)\">挑脚汉</text><path d=\"M334 226 Q420 150 506 224\" style=\"fill:none;stroke:var(--ink-soft);stroke-width:1.4\"/><path d=\"M495 220 L507 226 L506 212\" style=\"fill:none;stroke:var(--ink-soft);stroke-width:1.4\"/><path d=\"M306 226 Q220 150 134 224\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><path d=\"M145 220 L133 226 L134 212\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.4\"/><text x=\"420\" y=\"170\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft)\">往前看：我不如</text><text x=\"220\" y=\"170\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--cinnabar)\">回头看：还有人</text><text x=\"600\" y=\"300\" text-anchor=\"end\" style=\"font-size:13px;fill:var(--ink-faint)\">路朝这边走 →</text></svg>",
+        "caption": "站内第 409 段。一条路上三个人，骑驴的先看前面，再看后面，叹气的理由就少了一半。"
+      },
+      {
+        "type": "p",
+        "text": "唐代王梵志有一首诗，也写骑驴的人回头看见担柴汉，意思跟这条相近。说话的人骑着驴，不上不下。全集里很多话都是从这个位置说出来的，甚至更低。"
+      },
+      {
+        "type": "quote",
+        "original": "八字衙门向南开，有理无钱莫进来。",
+        "translation": "八字形的衙门朝南敞开，有理而没有钱，就不要进来。"
+      },
+      {
+        "type": "p",
+        "text": "旧时衙门大门两边的墙斜着往外撇，像个「八」字。门朝南敞着，看样子是给人讲理的地方，进去先要钱。站在官的位置上，说不出这句话；只有揣着状纸在门外转过几圈的人，才说得这么准。「官清书吏瘦，神灵庙祝肥」也是从旁边看来的：官老爷清廉，手下抄文书的就捞不着油水；神灵验，看庙的香火钱就多。下集接着叹：「官清难逃猾吏手，衙门少有念佛人！」明清的州县官有任期，又要避开本籍，经手钱粮文书的吏员却多是本地人，官清了，底下也未必清。"
+      },
+      {
+        "type": "p",
+        "text": "还有「架上碗儿轮流转，媳妇自有做婆时」。碗在架上轮着用，媳妇熬着熬着也就成了婆婆。听着是宽慰，细想有点凉：轮到她做婆婆那天，架子上又摆上了一只新碗。"
+      },
+      {
+        "type": "p",
+        "text": "所以本集那些发冷的话，多半是挨过白眼的人留下的记录。好比老屋墙上的水渍，看得出哪年发过大水，水涨到多高。留着它，是为了记得水来过。"
+      },
+      {
+        "type": "h2",
+        "text": "从鸡叫到半夜，一天怎么过"
+      },
+      {
+        "type": "p",
+        "text": "除了人情，书里也教过日子的钟点。把散在各处、带时辰的话排到一条线上，就是旧时的一天。"
+      },
+      {
+        "type": "figure",
+        "ftype": "时间线",
+        "svg": "<svg viewBox=\"0 0 640 336\" role=\"img\" aria-label=\"上集里带时辰的话排成一天\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><line x1=\"20\" y1=\"170\" x2=\"620\" y2=\"170\" style=\"stroke:var(--ink-soft);stroke-width:1.4\"/><line x1=\"45\" y1=\"165\" x2=\"45\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"45\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink-soft)\">寅</text><line x1=\"95\" y1=\"165\" x2=\"95\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"95\" y=\"196\" text-anchor=\"middle\" style=\"font-size:18px;fill:var(--cinnabar);font-weight:700\">卯</text><line x1=\"145\" y1=\"165\" x2=\"145\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"145\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink-soft)\">辰</text><line x1=\"195\" y1=\"165\" x2=\"195\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"195\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink-soft)\">巳</text><line x1=\"245\" y1=\"165\" x2=\"245\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"245\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink-soft)\">午</text><line x1=\"295\" y1=\"165\" x2=\"295\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"295\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink-soft)\">未</text><line x1=\"345\" y1=\"165\" x2=\"345\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"345\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink-soft)\">申</text><line x1=\"395\" y1=\"165\" x2=\"395\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"395\" y=\"196\" text-anchor=\"middle\" style=\"font-size:18px;fill:var(--cinnabar);font-weight:700\">酉</text><line x1=\"445\" y1=\"165\" x2=\"445\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"445\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink-soft)\">戌</text><line x1=\"495\" y1=\"165\" x2=\"495\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"495\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink-soft)\">亥</text><line x1=\"545\" y1=\"165\" x2=\"545\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"545\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink-soft)\">子</text><line x1=\"595\" y1=\"165\" x2=\"595\" y2=\"175\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"595\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink-soft)\">丑</text><line x1=\"45\" y1=\"64\" x2=\"45\" y2=\"162\" style=\"stroke:var(--line);stroke-width:1.2\"/><text x=\"24\" y=\"56\" text-anchor=\"start\" style=\"font-size:16px;fill:var(--ink)\">鸡鸣早看天</text><line x1=\"145\" y1=\"112\" x2=\"145\" y2=\"162\" style=\"stroke:var(--line);stroke-width:1.2\"/><text x=\"100\" y=\"104\" text-anchor=\"start\" style=\"font-size:16px;fill:var(--ink)\">一日之计在于晨</text><line x1=\"345\" y1=\"64\" x2=\"345\" y2=\"162\" style=\"stroke:var(--line);stroke-width:1.2\"/><text x=\"345\" y=\"56\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink)\">未晚先投宿</text><line x1=\"495\" y1=\"112\" x2=\"495\" y2=\"162\" style=\"stroke:var(--line);stroke-width:1.2\"/><text x=\"495\" y=\"104\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink)\">夜眠八尺</text><line x1=\"545\" y1=\"64\" x2=\"545\" y2=\"162\" style=\"stroke:var(--line);stroke-width:1.2\"/><text x=\"545\" y=\"56\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink)\">半夜敲门心不惊</text><rect x=\"95\" y=\"226\" width=\"300\" height=\"30\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"245.0\" y=\"247\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar)\">莫饮卯时酒，昏昏醉到酉</text><rect x=\"395\" y=\"270\" width=\"225\" height=\"30\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"507.5\" y=\"291\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink)\">莫骂酉时妻，一夜受孤凄</text><text x=\"95\" y=\"322\" text-anchor=\"start\" style=\"font-size:14px;fill:var(--ink-faint)\">卯时：早晨五点到七点</text><text x=\"620\" y=\"322\" text-anchor=\"end\" style=\"font-size:14px;fill:var(--ink-faint)\">酉时：傍晚五点到七点</text></svg>",
+        "caption": "上集里带钟点的话排成一天。横条的长短就是话里说的后果：一杯早酒醉掉整个白天，一句傍晚的骂冷掉整个夜里。见站内第 205、44、192、193、348、112 段；没有写明时辰的，位置是大致摆放。"
+      },
+      {
+        "type": "p",
+        "text": "「未晚先投宿，鸡鸣早看天」是赶路人的话：天没黑就找店，鸡一叫就看天色。没有路灯和天气预报的年头，这十个字关系到今晚睡在床上还是睡在野地里。下集的「早起三光，迟起三慌」，讲的也是早起的好处。"
+      },
+      {
+        "type": "p",
+        "text": "「莫饮卯时酒」和「莫骂酉时妻」是一对，算的都是后账。早上那杯酒，赔进去一个白天；天快黑时骂妻子一句，赔进去一个晚上。留意后一条的算盘打在谁身上：怕的是丈夫一夜没人理睬，妻子挨骂委屈不委屈，话里没有提。"
+      },
+      {
+        "type": "p",
+        "text": "家里的口粮也有一条，「鸡豚狗彘之畜，无失其时。数家之口，可以无饥矣」，出自《孟子·梁惠王上》。原文是「数口之家」，几口人的一户人家；这里两个字换了位置，成了「几家的人口」。先生口里念，学生手里抄，经书也会像这样错开一步。"
+      },
+      {
+        "type": "h2",
+        "text": "有几句，得连着年代一起看"
+      },
+      {
+        "type": "quote",
+        "original": "在家由父，出嫁从夫。",
+        "translation": "女子在娘家听从父亲，出嫁后服从丈夫。"
+      },
+      {
+        "type": "p",
+        "text": "这是「三从」里的两条，来历在《仪礼·丧服》：「未嫁从父，既嫁从夫，夫死从子。」本集顺着这条线往下说，「贤妇令夫贵，恶妇令夫败」，家业兴了，体面归丈夫；家业败了，账记在妻子头上。又有「世间痛恨事，最毒淫妇心」，同一件事只骂女的。下集更直白：「妻子如衣服，弟兄似手足」，「男子有德便是才，女子无才便是德」。满桌客人谈论女子，席上却没有给女子留一把椅子。这些话出自男尊女卑的年代，进塾背它的也多是男孩，背熟了带回家去，就成了家里的规矩。"
+      },
+      {
+        "type": "p",
+        "text": "劝学的话也带着年代的戳子。「世上万般皆下品，思量唯有读书高」，「书中自有千锺粟，书中自有颜如玉」，说的是科举：考中了有俸禄，有美人。种地的、做工的、挑担的，一句话全归了「下品」。有意思的是下集自己来拆台：「诗书必读，不可做官。」"
+      },
+      {
+        "type": "p",
+        "text": "还有「莫怨天来莫怨人，五行八字命生成」。旧时相信人的穷富由出生时辰定下，这话对吃不饱的人是一句安慰，也是一只捂住嘴的手，他本来想问的那句「凭什么」，就咽回去了。"
+      },
+      {
+        "type": "h2",
+        "text": "只抄了一半的那句话"
+      },
+      {
+        "type": "quote",
+        "original": "隐恶扬善，执其两端。",
+        "translation": "隐去别人的恶处，宣扬别人的善处；把握住事情的两端。"
+      },
+      {
+        "type": "p",
+        "text": "这八个字出自《礼记·中庸》，是孔子称赞舜的话：替人遮住短处，宣扬长处，把事情的两头都拿在手里。原文后面还有半句，「用其中于民」，拿住了两头，再取当中合适的用到百姓身上。本集抄到「两端」就停了笔，「用其中」没有抄。"
+      },
+      {
+        "type": "p",
+        "text": "偏偏这就是整本书的模样。钱的两头、命的两头、酒的两头、交心和防人的两头，全摆在桌上；中间该取哪一截，没有写。好比老药铺那面百子柜，几百个小抽屉，热药凉药都备着，抽屉上只写药名，没写你得的是什么病。塾里有先生帮着抓药，出了塾门，就得自己认症候。"
+      },
+      {
+        "type": "p",
+        "text": "这桌客人里，也有几位知道自己的话有边。一位说「人各有心，心各有见」。一位说「愚者千虑，必有一得，智者千虑，必有一失」，这是《史记·淮阴侯列传》里的话：韩信打下赵国，向俘虏来的谋士李左车讨主意，李左车拿它自谦，意思是我的话您拣着听。"
+      },
+      {
+        "type": "p",
+        "text": "把前面几步连起来看：收话的人只管收，所以什么人的话都有；排话的靠韵脚，所以对头成了邻居；念话的是孩子，先囫囵记下，等遇上事再翻出来比一比。《三字经》像一位先生站着讲课，从头到尾一个主意。《增广贤文》是一屋子人同时开口，它教给孩子的头一件事，就是大人们自己也没有商量好。"
+      },
+      {
+        "type": "h2",
+        "text": "读完可以带走的三样"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "听到一句老话，找一找它对面的那句。「人善被人欺」往后数三条，就是「善恶到头终有报」。两句都听过，才看得出说话的人站在哪一头。",
+          "查一查它在老家是怎么说的。「近水楼台」原是一个下属在讨推荐，「听其言而观其行」背后有个大白天睡觉的宰予，「执其两端」后面还缺着半句。",
+          "分清「该怎样」和「往往怎样」。「先敬有钱人」是把酒席上的情形记了下来，记下来和叫好是两回事。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "至于三从、八字、拿俸禄和美人劝人读书，都是那个年代的印记。留在书里，后来的人才看得清，当年的孩子耳朵里灌进过什么。"
+      },
+      {
+        "type": "quote",
+        "original": "只此呈示，万无一失。",
+        "translation": "只要照这里所写给大家看的去做，便万无一失。"
+      },
+      {
+        "type": "p",
+        "text": "这是上集最后一条。四百多位客人吵到天黑，末了有人站起来拱拱手：照着这些做，万无一失。往前翻四十来条，刚有人说过「智者千虑，必有一失」，也没谁笑话他。"
+      },
+      {
+        "type": "p",
+        "text": "席散了，孩子趴在桌边睡着了，被大人背着往回走。满桌的话他只记住了三五句，都是押韵的。哪一句顶用，要等他自己上了路才知道。桌上倒有人早替他说过这个意思：「书到用时方恨少，事非经过不知难。」"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《增广贤文·上集》，原文与译文据本站（底本为维基文库《增广昔时贤文》页，分段从本站）",
+          "本书互见：《下集》",
+          "书名与流传：汤显祖《牡丹亭·闺塾》「昔氏贤文，把人禁杀」；清同治间周希陶重订本",
+          "《论语》：《公冶长》《述而》《卫灵公》《为政》《颜渊》；《孟子·梁惠王上》；《礼记·中庸》「执其两端，用其中于民」；《仪礼·丧服》；《老子》七十三章",
+          "诗句出处：李白《把酒问月》《月下独酌》、罗隐《自遣》、李商隐《乐游原》；苏麟诗见俞文豹《清夜录》；王梵志诗；《临济录》",
+          "故事出处：王勃滕王阁事与荐福碑事，均为后世相传；李左车语见《史记·淮阴侯列传》；阿魏谚语见《本草纲目》"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "白话增广贤文 · 下集",
+    "subtitle": "晴天塞进包里的那把伞：家门、店门、衙门和门外的路",
+    "centralIdea": "下集的俗话多半站在家门、店门、衙门和路口说出，说话的是没有靠山、输不起的普通人；认出每句话是谁在哪道门边说的，那些互相打架的句子就各有了着落。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "出远门那天早上，天晴得一丝云都没有。行李已经拉上拉链，家里人又追到门口，硬塞进来一把伞，外加两个煮鸡蛋。你说用不着，对方说：「带着，又不沉。」"
+      },
+      {
+        "type": "p",
+        "text": "你站在门槛上，一只脚在里，一只脚在外，心里嫌麻烦，手上还是接了。几百年前也有人在门口这样塞东西，塞的时候嘴里念着八个字，后来被收进了《增广贤文》的下集。"
+      },
+      {
+        "type": "quote",
+        "original": "晴带雨伞，饱带饥粮。",
+        "translation": "晴天也带着雨伞，吃饱了也带着备饥的粮食。"
+      },
+      {
+        "type": "p",
+        "text": "晴天想到雨，饱的时候想到饿。这句话只有站在门口说才有分量：在屋里，伞就挂在墙上，饭就在锅里，用不着提醒；一出门，头顶上那片瓦就没了。顺着这个门口往下读，会发现下集三百零三段俗话，多半都站在某一道门的边上。"
+      },
+      {
+        "type": "h2",
+        "text": "三道门，一条路"
+      },
+      {
+        "type": "p",
+        "text": "先交代它在书里的位置。《增广贤文》是什么书、撰人为什么不详，本书第一篇已讲过。上集四百三十三段，以诗句和处世的感慨见长；下集接着往下添，开头两段自己报了家门。"
+      },
+      {
+        "type": "quote",
+        "original": "前人俗语，言浅理深。",
+        "translation": "前人留下的俗话，言辞浅白而道理深长。"
+      },
+      {
+        "type": "quote",
+        "original": "补遗增广，集成书文。",
+        "translation": "补上遗漏、增加篇幅，汇集起来编成了这部书。"
+      },
+      {
+        "type": "p",
+        "text": "「补遗」是补漏，「增广」是加料。加进来的料更土，也更硬：怎么赊账，怎么收债，衙门里谁说了算，新手几年能出师。它还留下一点年代的痕迹，有一段说「皇帝坐北京，以理统天下」，明朝永乐年间才迁都北京，清朝沿用，可见这是明清人的口气。"
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox=\"0 0 720 436\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><path d=\"M20 52 L130 18 L240 52\" style=\"fill:none;stroke:var(--ink-soft);stroke-width:2\"/><rect x=\"30\" y=\"56\" width=\"200\" height=\"226\" rx=\"2\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"130\" y=\"90\" text-anchor=\"middle\" style=\"font-size:23px;fill:var(--ink);\">家门</text><text x=\"130\" y=\"114\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-soft);\">关起来过日子</text><line x1=\"54\" y1=\"128\" x2=\"206\" y2=\"128\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"130\" y=\"158\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">隔壁岂无耳</text><text x=\"130\" y=\"190\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">家丑不可外传</text><text x=\"130\" y=\"222\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">弟兄同心土变金</text><text x=\"130\" y=\"254\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">慈母多误子</text><path d=\"M250 52 L360 18 L470 52\" style=\"fill:none;stroke:var(--ink-soft);stroke-width:2\"/><rect x=\"260\" y=\"56\" width=\"200\" height=\"226\" rx=\"2\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"360\" y=\"90\" text-anchor=\"middle\" style=\"font-size:23px;fill:var(--ink);\">店门</text><text x=\"360\" y=\"114\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-soft);\">开着门赚钱</text><line x1=\"284\" y1=\"128\" x2=\"436\" y2=\"128\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"360\" y=\"158\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">人无喜色休开店</text><text x=\"360\" y=\"190\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">买卖不饶针</text><text x=\"360\" y=\"222\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">宁卖现二，莫卖赊三</text><text x=\"360\" y=\"254\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">收债如讨</text><path d=\"M480 52 L590 18 L700 52\" style=\"fill:none;stroke:var(--ink-soft);stroke-width:2\"/><rect x=\"490\" y=\"56\" width=\"200\" height=\"226\" rx=\"2\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"590\" y=\"90\" text-anchor=\"middle\" style=\"font-size:23px;fill:var(--cinnabar);\">衙门</text><text x=\"590\" y=\"114\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-soft);\">能不进就不进</text><line x1=\"514\" y1=\"128\" x2=\"666\" y2=\"128\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"590\" y=\"158\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">官清难逃猾吏手</text><text x=\"590\" y=\"190\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">衙门深似海</text><text x=\"590\" y=\"222\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">当官皆一般</text><text x=\"590\" y=\"254\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">愚人官断</text><line x1=\"20\" y1=\"282\" x2=\"700\" y2=\"282\" style=\"stroke:var(--ink-soft);stroke-width:2\"/><line x1=\"130\" y1=\"283\" x2=\"130\" y2=\"322\" style=\"stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:4 4\"/><line x1=\"360\" y1=\"283\" x2=\"360\" y2=\"322\" style=\"stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:4 4\"/><line x1=\"590\" y1=\"283\" x2=\"590\" y2=\"322\" style=\"stroke:var(--ink-faint);stroke-width:1.4;stroke-dasharray:4 4\"/><rect x=\"20\" y=\"324\" width=\"680\" height=\"96\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"64\" y=\"379\" text-anchor=\"middle\" style=\"font-size:22px;fill:var(--cinnabar);\">路上</text><line x1=\"108\" y1=\"340\" x2=\"108\" y2=\"404\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"250\" y=\"362\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">在家千日好，出门处处难</text><text x=\"250\" y=\"394\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">货离乡贵，人离乡贱</text><text x=\"540\" y=\"362\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">出门看天色，进门看脸色</text><text x=\"540\" y=\"394\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink);\">晴带雨伞，饱带饥粮</text></svg>",
+        "caption": "下集三百零三段没有分类，这里按说话的地方归了归：家门、店门、衙门，外加门外的一条路。各句均出自本集。"
+      },
+      {
+        "type": "p",
+        "text": "几个容易卡住的字先认一认：箍（gū）井，用砖石一圈圈砌井壁；赊（shē），先拿货后给钱；篙（gāo），撑船的长竿；獐（zhāng），一种像鹿而胆小的兽；嫁奁（lián），嫁妆；凫（fú）水，游水；「八合米」的合读 gě，十合为一升。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "先说一句",
+        "items": [
+          "本站照录原书，把它当教育史和社会史的文献来读。书里关于命、关于女子、关于管教的旧话，照原样译出，讲到时说明时代，不劝人照做。",
+          "这个本子有几处字疑有讹误：「事宽则园」的「园」当作「圆」，「无口过是」的「是」疑为「易」，「一言而让他人之祸」的「让」疑为「酿」。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "旧书里的话，怎样磨成了口头话"
+      },
+      {
+        "type": "p",
+        "text": "孩子念它，先得的是字和对子。「瓜熟蒂落，水到渠成」，瓜对水，熟对到，蒂对渠，落对成，八个字拆开是四副小对子。上半句一出口，下半句自己就跟上来，背起来像踩楼梯，左脚踏稳了，右脚知道往哪儿放。"
+      },
+      {
+        "type": "p",
+        "text": "孩子未必知道的是，嘴里这些大白话，有不少原本住在很高深的书里。它们像河滩上的石头：从山上下来时有棱有角，被一代代人的嘴冲刷，磨圆了，也磨掉了来历。"
+      },
+      {
+        "type": "figure",
+        "ftype": "对照表",
+        "svg": "<svg viewBox=\"0 0 720 460\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"100\" y=\"30\" text-anchor=\"middle\" style=\"font-size:14px;fill:var(--ink-soft);\">出自</text><text x=\"300\" y=\"30\" text-anchor=\"middle\" style=\"font-size:14px;fill:var(--ink-soft);\">旧籍里原来的说法</text><text x=\"575\" y=\"30\" text-anchor=\"middle\" style=\"font-size:14px;fill:var(--cinnabar);\">磨成下集里的俗话</text><line x1=\"16\" y1=\"46\" x2=\"704\" y2=\"46\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"100\" y=\"85\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft);\">《淮南子·人间训》</text><text x=\"300\" y=\"74\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">祸与福同门</text><text x=\"300\" y=\"98\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">利与害为邻</text><line x1=\"400\" y1=\"80\" x2=\"452\" y2=\"80\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"460,80 451,75 451,85\" style=\"fill:var(--ink-faint)\"/><text x=\"575\" y=\"74\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">祸与福同门</text><text x=\"575\" y=\"98\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">利与害同城</text><line x1=\"16\" y1=\"112\" x2=\"704\" y2=\"112\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"100\" y=\"151\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft);\">《战国策·齐策四》</text><text x=\"300\" y=\"140\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">安步以当车</text><text x=\"300\" y=\"164\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">无罪以当贵</text><line x1=\"400\" y1=\"146\" x2=\"452\" y2=\"146\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"460,146 451,141 451,151\" style=\"fill:var(--ink-faint)\"/><text x=\"575\" y=\"140\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">缓步当车</text><text x=\"575\" y=\"164\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">无祸当福</text><line x1=\"16\" y1=\"178\" x2=\"704\" y2=\"178\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"100\" y=\"217\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft);\">《南史·吕僧珍传》</text><text x=\"300\" y=\"206\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">一百万买宅</text><text x=\"300\" y=\"230\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">千万买邻</text><line x1=\"400\" y1=\"212\" x2=\"452\" y2=\"212\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"460,212 451,207 451,217\" style=\"fill:var(--ink-faint)\"/><text x=\"575\" y=\"206\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">千贯买田</text><text x=\"575\" y=\"230\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">万贯结邻</text><line x1=\"16\" y1=\"244\" x2=\"704\" y2=\"244\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"100\" y=\"283\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft);\">唐·朱湾咏酒筹诗</text><text x=\"300\" y=\"272\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">一朝权入手</text><text x=\"300\" y=\"296\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">看取令行时</text><line x1=\"400\" y1=\"278\" x2=\"452\" y2=\"278\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"460,278 451,273 451,283\" style=\"fill:var(--ink-faint)\"/><text x=\"575\" y=\"272\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">一朝权在手</text><text x=\"575\" y=\"296\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">便把令来行</text><line x1=\"16\" y1=\"310\" x2=\"704\" y2=\"310\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"100\" y=\"349\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft);\">宋·苏轼诗</text><text x=\"300\" y=\"338\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">为鼠常留饭</text><text x=\"300\" y=\"362\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">怜蛾不点灯</text><line x1=\"400\" y1=\"344\" x2=\"452\" y2=\"344\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"460,344 451,339 451,349\" style=\"fill:var(--ink-faint)\"/><text x=\"575\" y=\"338\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">爱鼠常留饭</text><text x=\"575\" y=\"362\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">怜蛾灯罩纱</text><line x1=\"16\" y1=\"376\" x2=\"704\" y2=\"376\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"100\" y=\"415\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft);\">宋·黄庭坚诗</text><text x=\"300\" y=\"404\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">百战百胜不如一忍</text><text x=\"300\" y=\"428\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">万言万当不如一默</text><line x1=\"400\" y1=\"410\" x2=\"452\" y2=\"410\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"460,410 451,405 451,415\" style=\"fill:var(--ink-faint)\"/><text x=\"575\" y=\"404\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">百战百胜不如无争</text><text x=\"575\" y=\"428\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--cinnabar);\">万言万中不如一默</text><line x1=\"16\" y1=\"442\" x2=\"704\" y2=\"442\" style=\"stroke:var(--line);stroke-width:1\"/></svg>",
+        "caption": "六句俗话的来路。左边是旧籍里的说法，右边是下集里的样子，差别就在那几个被换掉的字上。「千贯买田」一条是意思相通，文字已经离得较远。"
+      },
+      {
+        "type": "p",
+        "text": "挑三块石头看看。第一块是「千贯买田，万贯结邻」。《南史》里说，有个叫宋季雅的人，把房子买在吕僧珍家隔壁。吕僧珍问花了多少钱，他说一千一百万。对方嫌贵，他答：一百万买宅，千万买邻。房价里的大头，买的是隔壁那个人。"
+      },
+      {
+        "type": "p",
+        "text": "第二块是「一朝权在手，便把令来行」。今天一听，眼前就是个刚上任就抖威风的人。唐人朱湾有两句很像的诗，写的却是酒席上掷筹行令的热闹，那个「令」是酒令。离了酒席，这句话才慢慢变了脸。"
+      },
+      {
+        "type": "p",
+        "text": "第三块最有意思。苏轼的诗说，心疼老鼠，常给它留口饭；可怜飞蛾，干脆不点灯，自己摸黑坐着。到了下集："
+      },
+      {
+        "type": "quote",
+        "original": "爱鼠常留饭，怜蛾灯罩纱。",
+        "translation": "爱惜老鼠，常常给它留饭；怜悯飞蛾，给灯罩上纱。"
+      },
+      {
+        "type": "p",
+        "text": "灯还是要点的，罩一层纱就行。诗人可以为一只蛾子黑着坐一晚上，过日子的人还得就着灯缝衣裳、记账。于是俗话替他想了个两全的办法。改了几个字，说话的人就从诗人换成了当家的。"
+      },
+      {
+        "type": "h2",
+        "text": "家门里：先管住一张嘴"
+      },
+      {
+        "type": "p",
+        "text": "进了家门，下集念叨最多的是嘴。"
+      },
+      {
+        "type": "quote",
+        "original": "群居防口，独坐防心。",
+        "translation": "与众人相处，要提防自己的口；独自坐着，要提防自己的心。"
+      },
+      {
+        "type": "quote",
+        "original": "隔壁岂无耳，窗外岂无人？",
+        "translation": "隔壁难道没有耳朵，窗外难道没有人？"
+      },
+      {
+        "type": "p",
+        "text": "「祸从口出，病从口入」「蚊虫遭扇打，只因嘴伤人」，都是一个意思。蚊子那句尤其好玩：蚊子挨打，是因为它的嘴叮了人；人挨打，常常也是。"
+      },
+      {
+        "type": "p",
+        "text": "嘴为什么这样要紧？书的脑回路是这样的：从前的人多半在一条巷子里住一辈子，搬不走；今天说漏一句，明天传遍全村，后天借米、借牛、请人抬轿，要找的还是这些人。所以话说出口，像水泼在自家门槛上，自己天天要从那儿踩过去。于是有了「当面留一线，过后好相见」：给对方留个台阶，等于给明天还得碰面的自己留条路。"
+      },
+      {
+        "type": "p",
+        "text": "对外守着嘴，对内讲的是抱团。「父子竭力山成玉，弟兄同心土变金」，把一家人看作一双手，拢起来才有劲。可书里也没把家说得多甜，同一集还有一句很凉的：「炎凉世态，富贵更甚于贫贱；嫉妒人心，骨肉更甚于外人！」弟兄争起财产来，「家不穷不止」。讲和睦的话和讲翻脸的话收在一处，两样事它都见过。"
+      },
+      {
+        "type": "p",
+        "text": "家门里还有一批话，今天读着硌人，得放在一起讲透。"
+      },
+      {
+        "type": "quote",
+        "original": "男子有德便是才，女子无才便是德。",
+        "translation": "男子有德行就是有才，女子没有才学就是有德。"
+      },
+      {
+        "type": "p",
+        "text": "同一个「德」字，两头的秤不一样。男子有德，就算他有才；女子要没才，才算她有德。一个是加分，一个是拿掉。这话明末已经流行，张岱的文章里引作陈继儒的话。它背后是一套旧规矩：读书是为了应考做官，考场不收女子，女子识字作诗便被看成多余，甚至被看成招事。"
+      },
+      {
+        "type": "p",
+        "text": "照这个思路往下，「治家不用佞妇」「悍妇必欺夫」防的是妻子开口；「妻子如衣服，弟兄似手足」干脆把人比成了可以换的物件。后面这句，《三国演义》里是刘备说的：张飞丢了徐州，刘备的家眷陷在城里，张飞羞得要自刎，刘备拿这话劝他。话是劝兄弟的，代价算在了城里那几个女人头上。"
+      },
+      {
+        "type": "p",
+        "text": "书里也夸女子，「好妇一家之珍」「妻贤何愁家不富」。细看那把尺子，量的是她给这个家添了多少。夸和贬，都是站在夫家的门里说的。这是旧时宗族社会的眼光，孩子跟着识字，也就跟着把它念熟了。"
+      },
+      {
+        "type": "h2",
+        "text": "店门前：落袋的二，账上的三"
+      },
+      {
+        "type": "p",
+        "text": "出了家门，拐个弯就是铺子。下集的生意经讲得很具体，具体到几分利。"
+      },
+      {
+        "type": "quote",
+        "original": "宁卖现二，莫卖赊三。",
+        "translation": "宁可收现钱卖二，不要赊账卖三。"
+      },
+      {
+        "type": "p",
+        "text": "现钱卖，只赚二分；赊给人，账面上赚三分。算术题谁都会，三比二大。可俗话选了二。它的脑回路是把钱分成两种：一种在自己抽屉里，一种在别人嘴上。别人嘴上的三分，好比树上的三只鸟，数得清，抓不着；抽屉里那两分，明天一早就能拿去进货。"
+      },
+      {
+        "type": "p",
+        "text": "赊了会怎样？隔了二十几段，下集把后面几步也写了，而且一段紧接一段，刚好是一条越走越深的路。"
+      },
+      {
+        "type": "figure",
+        "ftype": "流程图",
+        "svg": "<svg viewBox=\"0 0 720 494\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"270\" y=\"14\" width=\"180\" height=\"50\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft);stroke-width:1.2\"/><text x=\"360\" y=\"45\" text-anchor=\"middle\" style=\"font-size:18px;fill:var(--ink);\">货卖出去了</text><line x1=\"360\" y1=\"64\" x2=\"360\" y2=\"86\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><line x1=\"150\" y1=\"86\" x2=\"540\" y2=\"86\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><line x1=\"150\" y1=\"86\" x2=\"150\" y2=\"106\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"150,114 145,105 155,105\" style=\"fill:var(--ink-faint)\"/><line x1=\"540\" y1=\"86\" x2=\"540\" y2=\"106\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"540,114 535,105 545,105\" style=\"fill:var(--ink-faint)\"/><rect x=\"50\" y=\"116\" width=\"200\" height=\"72\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"150\" y=\"145\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink);\">收现钱：宁卖现二</text><text x=\"150\" y=\"172\" text-anchor=\"middle\" style=\"font-size:14px;fill:var(--ink-soft);\">只得二分，已在手里</text><rect x=\"420\" y=\"116\" width=\"240\" height=\"72\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"540\" y=\"145\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink);\">记账上：莫卖赊三</text><text x=\"540\" y=\"172\" text-anchor=\"middle\" style=\"font-size:14px;fill:var(--ink-soft);\">说是三分，钱在别人手里</text><line x1=\"150\" y1=\"188\" x2=\"150\" y2=\"210\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"150,218 145,209 155,209\" style=\"fill:var(--ink-faint)\"/><rect x=\"50\" y=\"220\" width=\"200\" height=\"50\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"150\" y=\"251\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">明早照常开门</text><line x1=\"540\" y1=\"188\" x2=\"540\" y2=\"210\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"540,218 535,209 545,209\" style=\"fill:var(--ink-faint)\"/><rect x=\"420\" y=\"220\" width=\"240\" height=\"72\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"540\" y=\"249\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink);\">上门去要：收债如讨</text><text x=\"540\" y=\"276\" text-anchor=\"middle\" style=\"font-size:14px;fill:var(--ink-soft);\">债主倒像个讨饭的</text><line x1=\"540\" y1=\"292\" x2=\"540\" y2=\"314\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"540,322 535,313 545,313\" style=\"fill:var(--ink-faint)\"/><rect x=\"420\" y=\"324\" width=\"240\" height=\"72\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"540\" y=\"353\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--cinnabar);\">告状讨钱，海底摸盐</text><text x=\"540\" y=\"380\" text-anchor=\"middle\" style=\"font-size:14px;fill:var(--ink-soft);\">盐化在海里，捞不出来</text><line x1=\"540\" y1=\"396\" x2=\"540\" y2=\"418\" style=\"stroke:var(--ink-faint);stroke-width:1.4\"/><polygon points=\"540,426 535,417 545,417\" style=\"fill:var(--cinnabar)\"/><rect x=\"420\" y=\"428\" width=\"240\" height=\"50\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"540\" y=\"459\" text-anchor=\"middle\" style=\"font-size:18px;fill:var(--cinnabar);\">衙门深似海</text><text x=\"150\" y=\"345\" text-anchor=\"middle\" style=\"font-size:14px;fill:var(--ink-soft);\">左边走两步就到头</text><text x=\"150\" y=\"370\" text-anchor=\"middle\" style=\"font-size:14px;fill:var(--ink-soft);\">右边一步比一步深</text></svg>",
+        "caption": "把「宁卖现二，莫卖赊三」「放债如施，收债如讨」「告状讨钱，海底摸盐」「衙门深似海」四段连起来，就是一笔赊账的去向。"
+      },
+      {
+        "type": "p",
+        "text": "「放债如施，收债如讨」，八个字里身份掉了个个儿：借出去那天像施舍的老爷，要回来那天像讨饭的乞丐。上集也有一句，「世上若要人情好，赊去物件莫取钱」，要想人情好，赊出去的东西就别去收钱了。听着大方，其实是苦笑。"
+      },
+      {
+        "type": "p",
+        "text": "比本钱更稳的，是手艺。"
+      },
+      {
+        "type": "quote",
+        "original": "家有良田万顷，不如薄艺在身；艺多不养家，食多嚼不赢。",
+        "translation": "家里有良田万顷，不如自己身上有一点小手艺；手艺学得多而杂，反而养不了家，东西吃得多了，嚼也嚼不过来。"
+      },
+      {
+        "type": "p",
+        "text": "前半截从一句老谚来，《颜氏家训》里引作「积财千万，不如薄伎在身」。田会遭水，会被夺，手艺长在手上，走到哪儿带到哪儿。后半截马上又拧回来：手艺也别贪多，吃得太多，嚼不过来。学多久才算会？「初入行业，三年事成；初吃馒头，三年口生。」吃了三年，嘴里还觉得生，这是老师傅说给急着出师的徒弟听的。"
+      },
+      {
+        "type": "p",
+        "text": "铺子里的话还有一股好笑劲儿。「豆腐多了是包水，梢公多了打烂船」，掌舵的人一多，各往各的方向扳，船就上了礁石。「修起庙来鬼都老，拾得秤来姜卖完」，等秤找到了，姜已经卖光了。讲时机、讲分工，都不用讲道理，摆一块豆腐、一杆秤，孩子就懂了。"
+      },
+      {
+        "type": "h2",
+        "text": "衙门口：看得最冷的一道门"
+      },
+      {
+        "type": "p",
+        "text": "第三道门，下集写得最冷。"
+      },
+      {
+        "type": "quote",
+        "original": "官清难逃猾吏手，衙门少有念佛人！",
+        "translation": "官长清廉，也难逃脱奸猾吏员的手段；衙门里面，少有念佛的人！"
+      },
+      {
+        "type": "p",
+        "text": "官是清的，也没用。为什么？明清的州县官有任期，又要回避本籍，到任时人生地不熟；经手文书钱粮的吏员，多半是本地人，几十年泡在里头。好比外地请来一位新船长，船上哪块板子松、哪条绳子是假的，只有老水手知道。船长再正派，船往哪儿漂，水手能做一半的主。"
+      },
+      {
+        "type": "p",
+        "text": "上集讲同一道门，说的是「八字衙门向南开，有理无钱莫进来」，又说「一字入公门，九牛拔不出」。下集接着算账："
+      },
+      {
+        "type": "quote",
+        "original": "家有三亩田，不离衙门前，乡间无强汉，衙门就饿饭。",
+        "translation": "家里有三亩田，就离不开衙门门前；乡间若是没有强横的汉子，衙门里的人就要饿肚子。"
+      },
+      {
+        "type": "p",
+        "text": "有田就要纳粮应差，田界水沟又容易起官司，所以种田人躲不开衙门。衙门里的人呢，靠乡间有人闹事吃饭。两头一凑，这句话把官府说成了一门要有客人上门的生意。"
+      },
+      {
+        "type": "p",
+        "text": "冷到底的是连着的三段：「诗书必读，不可做官」，「为人莫当官，当官皆一般」，再一句："
+      },
+      {
+        "type": "quote",
+        "original": "换了你我去，恐比他还贪。",
+        "translation": "换了你我去当，恐怕比他还要贪。"
+      },
+      {
+        "type": "p",
+        "text": "骂贪官的话满街都是，骂到最后把自己也算进去，就少见了。这一句的眼光从人身上挪到了位子上：那把椅子是斜的，谁坐上去都往下出溜。要知道，这是给孩子念的书。上集还在说「十年窗下无人问，一举成名天下知」，催人往考场奔；念到下集，有人在考场那头的门口摇头。旧时读书人家的盼头和小百姓对官府的怕，同一个孩子一并背了下来。"
+      },
+      {
+        "type": "p",
+        "text": "也有留了口气的话：「官吏清廉如修行，书差方便如行善」。清廉被比作修行，正说明在说话人眼里，它像出家一样难得。"
+      },
+      {
+        "type": "h2",
+        "text": "门外那条路：两句话吵起来了"
+      },
+      {
+        "type": "p",
+        "text": "过了三道门，剩下的就是路。"
+      },
+      {
+        "type": "quote",
+        "original": "货离乡贵，人离乡贱。",
+        "translation": "货物离了本乡就贵，人离了本乡就贱。"
+      },
+      {
+        "type": "quote",
+        "original": "树挪死，人挪活。",
+        "translation": "树挪了地方会死，人挪了地方能活。"
+      },
+      {
+        "type": "p",
+        "text": "这两段紧挨着，却在吵架。前一句说，货运到外乡值钱，人到了外乡就不值钱：没人认得你，没人替你说话。后一句说，树挪了窝会死，人挪了窝反倒能活。到底走还是不走？"
+      },
+      {
+        "type": "p",
+        "text": "把说话的人找出来，架就劝开了。头一句，是已经在外头碰过壁的人说的；第二句，是家里实在待不下去的人说的。一个在路上回头望，一个在门口往外看。他们都没说错，只是站在同一道门槛的两边。"
+      },
+      {
+        "type": "pull",
+        "text": "每句俗话都站在一道门的某一边，找到说话的人，才听得懂那句话。"
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox=\"0 0 720 282\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"20\" y=\"16\" width=\"680\" height=\"250\" rx=\"10\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><path d=\"M70 146 Q150 40 230 146 Q210 130 190 146 Q170 130 150 146 Q130 130 110 146 Q90 130 70 146 Z\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:2.4\"/><path d=\"M150 92 L150 212 Q150 228 164 228 Q178 228 178 214\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:2.4\"/><text x=\"460\" y=\"112\" text-anchor=\"middle\" style=\"font-size:38px;fill:var(--ink);letter-spacing:6px\">晴带雨伞</text><text x=\"460\" y=\"170\" text-anchor=\"middle\" style=\"font-size:38px;fill:var(--ink);letter-spacing:6px\">饱带饥粮</text><line x1=\"340\" y1=\"196\" x2=\"580\" y2=\"196\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"460\" y=\"226\" text-anchor=\"middle\" style=\"font-size:15px;fill:var(--ink-soft);\">《增广贤文·下集》</text></svg>",
+        "caption": "出远门前塞进包里的八个字，出自《增广贤文·下集》。"
+      },
+      {
+        "type": "p",
+        "text": "吵得最凶的，是关于命的那几句。"
+      },
+      {
+        "type": "quote",
+        "original": "命中只有八合米，走遍天下不满升。",
+        "translation": "命里只有八合米，走遍天下也凑不满一升。"
+      },
+      {
+        "type": "quote",
+        "original": "天意违可以人回，命早定可以心挽。",
+        "translation": "天意相违，可以靠人力挽回；命运早定，可以用心志挽转。"
+      },
+      {
+        "type": "p",
+        "text": "一段说，命里只有八合米，走遍天下也凑不满一升；另一段说，天意不顺，人能扳回来，命早定了，心也能挽过来。上集里也有同样两拨人，一拨说「万事不由人计较，一生都是命安排」，一拨说「善恶随人作，祸福自己招」。"
+      },
+      {
+        "type": "figure",
+        "ftype": "示意图",
+        "svg": "<svg viewBox=\"0 0 720 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"80\" y=\"34\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--ink-soft);\">全归命</text><text x=\"640\" y=\"34\" text-anchor=\"middle\" style=\"font-size:17px;fill:var(--cinnabar);\">全归人</text><line x1=\"60\" y1=\"56\" x2=\"652\" y2=\"56\" style=\"stroke:var(--ink-soft);stroke-width:2\"/><polygon points=\"664,56 655,51 655,61\" style=\"fill:var(--ink-soft)\"/><circle cx=\"90\" cy=\"56\" r=\"6\" style=\"fill:var(--ink-soft)\"/><line x1=\"90\" y1=\"64\" x2=\"90\" y2=\"92\" style=\"stroke:var(--ink-faint);stroke-width:1.2;stroke-dasharray:3 3\"/><rect x=\"14\" y=\"92\" width=\"152\" height=\"88\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"90\" y=\"120\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">该在水中死</text><text x=\"90\" y=\"144\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">不在岸上亡</text><text x=\"90\" y=\"168\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-soft);\">说给办丧事的人</text><circle cx=\"225\" cy=\"56\" r=\"6\" style=\"fill:var(--ink-soft)\"/><line x1=\"225\" y1=\"64\" x2=\"225\" y2=\"196\" style=\"stroke:var(--ink-faint);stroke-width:1.2;stroke-dasharray:3 3\"/><rect x=\"149\" y=\"196\" width=\"152\" height=\"88\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"225\" y=\"224\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">命中只有八合米</text><text x=\"225\" y=\"248\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">走遍天下不满升</text><text x=\"225\" y=\"272\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-soft);\">说给白忙一场的人</text><circle cx=\"360\" cy=\"56\" r=\"6\" style=\"fill:var(--ink-soft)\"/><line x1=\"360\" y1=\"64\" x2=\"360\" y2=\"92\" style=\"stroke:var(--ink-faint);stroke-width:1.2;stroke-dasharray:3 3\"/><rect x=\"284\" y=\"92\" width=\"152\" height=\"88\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"360\" y=\"120\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">谋事在人</text><text x=\"360\" y=\"144\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">成事在天</text><text x=\"360\" y=\"168\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-soft);\">说给刚做完的人</text><circle cx=\"495\" cy=\"56\" r=\"6\" style=\"fill:var(--cinnabar)\"/><line x1=\"495\" y1=\"64\" x2=\"495\" y2=\"196\" style=\"stroke:var(--ink-faint);stroke-width:1.2;stroke-dasharray:3 3\"/><rect x=\"419\" y=\"196\" width=\"152\" height=\"88\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"495\" y=\"224\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">天意违可以人回</text><text x=\"495\" y=\"248\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">命早定可以心挽</text><text x=\"495\" y=\"272\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-soft);\">说给还想再试的人</text><circle cx=\"630\" cy=\"56\" r=\"6\" style=\"fill:var(--cinnabar)\"/><line x1=\"630\" y1=\"64\" x2=\"630\" y2=\"92\" style=\"stroke:var(--ink-faint);stroke-width:1.2;stroke-dasharray:3 3\"/><rect x=\"554\" y=\"92\" width=\"152\" height=\"88\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"630\" y=\"120\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">富贵非关天地</text><text x=\"630\" y=\"144\" text-anchor=\"middle\" style=\"font-size:16px;fill:var(--ink);\">祸福不是鬼神</text><text x=\"630\" y=\"168\" text-anchor=\"middle\" style=\"font-size:13px;fill:var(--ink-soft);\">说给正要动手的人</text></svg>",
+        "caption": "把下集谈命的五段排在一条线上，左边全归命，右边全归人。每张卡片末行是本站设想的听话人，供体会语气。"
+      },
+      {
+        "type": "p",
+        "text": "放回说话的当口就明白了。人还没动手，要的是劲，于是有「富贵非关天地，祸福不是鬼神」，有「不怕慢，只怕站」。人忙了一年，一场水全冲走了，要的是个交代，于是有「八合米」。这像一个家里的药抽屉，提神的和止疼的放在一格，看当时哪儿难受。"
+      },
+      {
+        "type": "p",
+        "text": "只是那包止疼的，药性要说清楚。旧时水旱、瘟疫、租税，哪样都能让人白干一年，认命的话能让人睡着觉。它也顺手把人间的不公平说成了天生的，教人不再往下问。这是宿命话在旧时代的两面，书里都留着。"
+      },
+      {
+        "type": "h2",
+        "text": "没有靠山的人，怎样算这笔账"
+      },
+      {
+        "type": "p",
+        "text": "现在把三道门和一条路连起来看，会发现说话的多半是同一种人：敲衙门的，不是坐衙门的；讨债的，不是有势力赖账的；在外乡看人脸色的，不是给人脸色看的。"
+      },
+      {
+        "type": "p",
+        "text": "这种人算账，有个共同的底子：输不起。书的脑回路就是从这里长出来的。本钱薄，所以钱要现的；没人撑腰，所以话要少说；田保不住，所以手艺得随身；明天还要见面，所以今天留一线；天会变，所以晴天也背着伞。一条一条看是零碎的精明，连起来看，像走夜路的人伸着一只手在前面探，每一步都先摸摸有没有坑。"
+      },
+      {
+        "type": "p",
+        "text": "它的窄处也从同一个底子来。总怕吃亏，就容易走到「事不关己不劳心」；总怕丢脸，就有「家丑不可外传」，把受了委屈的人也关在门里。周到和狭窄，是同一把伞的里子和面子。"
+      },
+      {
+        "type": "p",
+        "text": "所以下集的好看，正在于它没有把这些磨平。它让赊账的苦、告状的怕、离乡的贱，还有对女子的偏见，都用原来的嗓门说话。官修的史书里，很难听到这么多小人物同时开口。"
+      },
+      {
+        "type": "h2",
+        "text": "读的时候，多问三句"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "**一问来路。**俗话磨得太圆，来历常常丢了。「婚姻论财，夫妻之道」就是一例：旧题隋人王通的《中说》里，说的是婚娶论财乃「夷虏之道」，意思正好相反。是传抄走了样，还是有人故意反着说，待考。",
+          "**二找对头。**这部书里，几乎每句话都有一句跟它抬杠的。读到「货离乡贵，人离乡贱」，去找「树挪死，人挪活」；读到上集的「官清书吏瘦」，再看下集的「官清难逃猾吏手」。两句摆在一起，才看得见事情有几面。",
+          "**三认说话人。**这话是坐着的人说的，还是站着的人说的？是动身前说的，还是跌倒后说的？认出来，一句干巴巴的格言就又变回了一个人。"
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "label": "一处提醒",
+        "items": [
+          "这三问是读旧书的办法。书里的主意是给几百年前那几道门准备的，讲女德、讲认命的那些话，留作了解旧时观念的材料就好。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "回到门口"
+      },
+      {
+        "type": "p",
+        "text": "下集收尾时，编书人也站到了门口，像送孩子出门一样叮嘱了几句。"
+      },
+      {
+        "type": "quote",
+        "original": "勤奋读，苦发奋，走遍天涯如游刃。",
+        "translation": "勤奋读书，刻苦发奋，走遍天涯都能像游刃一样自如。"
+      },
+      {
+        "type": "p",
+        "text": "「游刃」是《庄子》里庖丁解牛的典故，刀在骨头缝里走，宽宽绰绰。编书人盼着孩子念完这些话，走到天边也能这样自在。可翻回前面看，三百来段里写满了赊不回的账、进不得的门、看不完的脸色，哪一样都不宽绰。"
+      },
+      {
+        "type": "p",
+        "text": "大概正因为知道外头不宽绰，才要在门口多塞几句。塞伞的人心里也清楚，天是晴的，伞多半用不上。那句「带着，又不沉」，说的是伞，也是这一整本俗话。"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《增广贤文·下集》，本站原文与译文（底本为维基文库《增廣昔時賢文》页）",
+          "《增广贤文·上集》：「八字衙门向南开」「一字入公门」「十年窗下无人问」「官清书吏瘦」「世上若要人情好」「万事不由人计较」「善恶随人作」诸条",
+          "《淮南子·人间训》：「祸与福同门，利与害为邻。」",
+          "《战国策·齐策四》颜斶辞谢齐宣王语",
+          "《南史·吕僧珍传》宋季雅买宅事",
+          "《颜氏家训·勉学》引谚「积财千万，不如薄伎在身」",
+          "朱湾咏酒筹诗；苏轼《次韵定慧钦长老见寄》；黄庭坚「百战百胜不如一忍，万言万当不如一默」",
+          "《三国演义》第十五回刘备劝张飞语；《中说》论婚娶论财语；《庄子·养生主》庖丁解牛"
+        ]
+      }
+    ]
+  }
+}

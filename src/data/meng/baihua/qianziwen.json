@@ -1,0 +1,1429 @@
+{
+  "1": {
+    "title": "白话千字文 · 天地与治世",
+    "subtitle": "一袋不重样的纸片，先摸出一张「天」",
+    "centralIdea": "一千个互不重复的散字，被周兴嗣从天象、物产、上古帝王一路排到太平治世；孩子认的是字，一并收下的是一套给世界排座次的办法。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "递给你一个布袋，里头是一千张小纸片，每张一个字，没有重样的。要求是：全部用上，一张不剩；四个字一句，隔句押韵；念出来还得说得通。你会先摸哪一张？一千五百年前真有人接过这么一个布袋。他摸出来放在第一格的，是「天」。"
+      },
+      {
+        "type": "h2",
+        "text": "拼字牌玩到最后"
+      },
+      {
+        "type": "p",
+        "text": "玩过拼字牌的人都记得收尾时的难受。开局手气好，「天」「月」「金」「玉」随便一搭就是好词。越往后越窘，手里剩下几张怪字，跟谁都不挨着，眼睁睁看着别人出完。"
+      },
+      {
+        "type": "p",
+        "text": "《千字文》就是一副必须出完的牌，而且一出手就是一千张。它的结尾也真像收尾：最后一篇《田园与日用》末了两句是「谓语助者，焉哉乎也」，四个虚字，没有实在意思，凑成一句「叫作语气词的，就是这几个」。读到这里很多人会笑出来，像看见有人把最后四张怪牌一把拍在桌上。"
+      },
+      {
+        "type": "p",
+        "text": "这一篇是开局。三十六句，一百四十四个字，好字都还在手里。看他怎么出牌，就能看出整部书的打法。"
+      },
+      {
+        "type": "h2",
+        "text": "一千张纸片，一个白了头的人"
+      },
+      {
+        "type": "p",
+        "text": "先说这副牌的来历。编者周兴嗣，南朝梁人，《梁书·文学传》里有他的传，说梁武帝看重他的文笔，好几篇文章都点名要他写，其中一篇就叫《次韵王羲之书千字》。「次韵」在这里是编排成韵文的意思。也就是说，字是现成的，出自王羲之的笔迹；周兴嗣干的活是排队。"
+      },
+      {
+        "type": "p",
+        "text": "细节是唐朝人补上的。李绰的《尚书故实》讲，梁武帝要教王子们写字，叫殷铁石从王羲之的字里拓出一千个不重复的，一字一张纸，零零碎碎没有次序；武帝就把周兴嗣找来，说你有才思，替我把它编成韵文。周兴嗣一个晚上编完交上去，鬓发全白，赏赐很厚。一夜白头属于笔记里的传闻，《梁书》没有写。不过这个传闻抓得很准：凡是试过拿固定的字凑句子的人，都信这活能把头发熬白。"
+      },
+      {
+        "type": "p",
+        "text": "所以它起初是一本字帖的稿子，后来才成了识字课本。一千个字四字一句，正好二百五十句。每个字只露一次面，孩子背完一遍，就等于和一千个字各打了一次照面，一个都没有白念。旧时塾里常把它和《三字经》《百家姓》放在一起，合称「三百千」。"
+      },
+      {
+        "type": "p",
+        "text": "你也许会较真：简体的《千字文》里明明有重字。眼力不错。这一篇里就藏着四个：云、昆、巨、发，后面几篇都会再见一次。把它们换回繁体，谜就解开了。"
+      },
+      {
+        "type": "figure",
+        "ftype": "字形对照",
+        "svg": "<svg viewBox=\"0 0 640 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:17px;\">简体里看着重了，繁体里本是两张纸片</text><text x=\"90\" y=\"92\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:38px;\">云</text><line x1=\"82\" y1=\"104\" x2=\"55\" y2=\"130\" style=\"stroke:var(--line);stroke-width:1.4\"/><line x1=\"98\" y1=\"104\" x2=\"125\" y2=\"130\" style=\"stroke:var(--line);stroke-width:1.4\"/><rect x=\"23\" y=\"132\" width=\"64\" height=\"84\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"55\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:28px;\">雲</text><text x=\"55\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">雲腾致雨</text><rect x=\"93\" y=\"132\" width=\"64\" height=\"84\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"125\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:28px;\">云</text><text x=\"125\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">禅主云亭</text><text x=\"55\" y=\"238\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:13px;\">本篇</text><text x=\"125\" y=\"238\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:11.5px;\">都邑与功业</text><text x=\"243\" y=\"92\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:38px;\">昆</text><line x1=\"235\" y1=\"104\" x2=\"208\" y2=\"130\" style=\"stroke:var(--line);stroke-width:1.4\"/><line x1=\"251\" y1=\"104\" x2=\"278\" y2=\"130\" style=\"stroke:var(--line);stroke-width:1.4\"/><rect x=\"176\" y=\"132\" width=\"64\" height=\"84\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"208\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:28px;\">崑</text><text x=\"208\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">玉出崑冈</text><rect x=\"246\" y=\"132\" width=\"64\" height=\"84\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"278\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:28px;\">昆</text><text x=\"278\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">昆池碣石</text><text x=\"208\" y=\"238\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:13px;\">本篇</text><text x=\"278\" y=\"238\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:11.5px;\">都邑与功业</text><text x=\"397\" y=\"92\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:38px;\">巨</text><line x1=\"389\" y1=\"104\" x2=\"362\" y2=\"130\" style=\"stroke:var(--line);stroke-width:1.4\"/><line x1=\"405\" y1=\"104\" x2=\"432\" y2=\"130\" style=\"stroke:var(--line);stroke-width:1.4\"/><rect x=\"330\" y=\"132\" width=\"64\" height=\"84\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"362\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:28px;\">巨</text><text x=\"362\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">剑号巨阙</text><rect x=\"400\" y=\"132\" width=\"64\" height=\"84\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"432\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:28px;\">鉅</text><text x=\"432\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">鉅野洞庭</text><text x=\"362\" y=\"238\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:13px;\">本篇</text><text x=\"432\" y=\"238\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:11.5px;\">都邑与功业</text><text x=\"550\" y=\"92\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:38px;\">发</text><line x1=\"542\" y1=\"104\" x2=\"515\" y2=\"130\" style=\"stroke:var(--line);stroke-width:1.4\"/><line x1=\"558\" y1=\"104\" x2=\"585\" y2=\"130\" style=\"stroke:var(--line);stroke-width:1.4\"/><rect x=\"483\" y=\"132\" width=\"64\" height=\"84\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"515\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:28px;\">發</text><text x=\"515\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">周發殷汤</text><rect x=\"553\" y=\"132\" width=\"64\" height=\"84\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"585\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:28px;\">髮</text><text x=\"585\" y=\"202\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">盖此身髮</text><text x=\"515\" y=\"238\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:13px;\">本篇</text><text x=\"585\" y=\"238\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:11.5px;\">修身与人伦</text><text x=\"320\" y=\"278\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">上：今天的简体　下：周兴嗣手里的两张字</text></svg>",
+        "caption": "本篇里的「云、昆、巨、发」在后文都会再出现一次，写成繁体原是不同的字。全书这样的字共六个，另两个是「并」和「戚」。"
+      },
+      {
+        "type": "p",
+        "text": "不许重复，还意味着有些常用字会落选。翻遍全书，找不到「春」，找不到「北」，也没有「山」和「花」。写得出「秋收冬藏」，写不出「春生夏长」；有岳、有岩、有岫，独独没有最简单的那个「山」。这些空缺跟漏掉的拼图块一样，提醒我们手里这副牌是别人发的。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "label": "怎么读这一篇",
+        "items": [
+          "原文不分节，四节和节名是本站所加。本站照录原书，当教育史文献来读：里面的帝王观念和对四方部族的说法属于一千五百年前，讲到时说明时代，不劝人照做。",
+          "几个字音：昃 zè，宿 xiù，柰 nài，阙 què，遐迩 xiá ěr。「率宾」的率读 shuài。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "第一段：抬头看天"
+      },
+      {
+        "type": "quote",
+        "original": "天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。",
+        "translation": "天是青黑色的，地是黄色的；宇宙广大而混沌。太阳升到正中就偏西，月亮圆满了就亏缺；星辰按各自的位次排列散布。"
+      },
+      {
+        "type": "p",
+        "text": "第一个反应多半是：天怎么会是黑的？「玄」是青黑色。这句话的底子在《周易》，坤卦《文言》说「天玄而地黄」。想想乡下没有路灯的夜晚，抬头看见的那种颜色，深得发青，望不到底，就是「玄」。脚下是黄土，一个往上无底，一个踩着实在，天地就这么分开了。"
+      },
+      {
+        "type": "p",
+        "text": "「宇宙」也比今天的意思细。道家的《文子》里有一句解释：「往古来今谓之宙，四方上下谓之宇」。一个管空间，一个管时间。孩子跟着念四个字，嘴里已经装下了所有的地方和所有的日子。"
+      },
+      {
+        "type": "p",
+        "text": "接着给这片大空场挂上灯。太阳到了正中就往西歪，叫「昃」；月亮圆了就开始缺，叫「盈」。这也是《周易》的老话，丰卦说「日中则昃，月盈则食」。周兴嗣的办法是把一整句压成两个字，好比把一床棉被抽成真空袋：背的时候只占巴掌大一块，等先生一讲，哗地弹开，里头是整段《周易》。这本书处处都是这种真空袋。"
+      },
+      {
+        "type": "quote",
+        "original": "寒来暑往，秋收冬藏。闰余成岁，律吕调阳。",
+        "translation": "寒天来了，暑天过去；秋天收割，冬天储藏。用历年积下的余日设置闰月，凑成完整的年岁；用律吕十二管来调和阴阳。"
+      },
+      {
+        "type": "p",
+        "text": "灯亮了，钟就走起来。「寒来暑往」出自《系辞》的「寒往则暑来，暑往则寒来」。「秋收冬藏」是一句流传很广的话的后半截，《文子》《鬼谷子》里都有完整的「春生夏长，秋收冬藏」。"
+      },
+      {
+        "type": "p",
+        "text": "「闰余成岁」是这一段最难的四个字，拿零钱罐来想就通了。月亮圆缺十二回，大约三百五十四天；太阳走完一年，大约三百六十五天。每年差出十一天上下，像找回来的零钱。零钱不能扔，丢进罐子里攒着，攒两三年够一个月了，就拿出来添一个闰月。古人算得很细，十九年里添七个闰月，两本账就基本对平。没有这个罐子，用不了多少年，正月就会跑到大热天去。"
+      },
+      {
+        "type": "p",
+        "text": "「律吕」是十二根定音的竹管，六根属阳叫律，六根属阴叫吕。古人把十二个音和十二个月配在一起，觉得音准了，节气的阴阳也就顺了。于是推理是这样接上的：天上有日月，日月走出了寒暑，寒暑要靠历法来记，历法又和音律通着。天，就这样一步步变成了人能数、能听的东西。这句有一处异文，隋朝僧人智永写的本子作「律召调阳」，「召」和「吕」草书长得像，两种写法都有人主张。"
+      },
+      {
+        "type": "h2",
+        "text": "第二段：低头捡宝贝"
+      },
+      {
+        "type": "quote",
+        "original": "云腾致雨，露结为霜。金生丽水，玉出昆冈。",
+        "translation": "云气升腾，化成了雨；露水凝结，变成了霜。黄金产在丽水，美玉出自昆仑山。"
+      },
+      {
+        "type": "p",
+        "text": "视线从天上落下来，先碰到的是雨和霜。「露结为霜」让人想起《诗经·蒹葭》的「白露为霜」。照今天的说法，霜多半是水汽直接凝成的冰晶，古人早起看见草叶上昨天是露、今天是霜，就认作同一样东西变的。"
+      },
+      {
+        "type": "p",
+        "text": "再往下是地里的矿。「金生丽水」四个字读来金光闪闪，它背后的故事却吓人。《韩非子》说：「荆南之地，丽水之中生金，人多窃采金。」官府定的刑罚是抓住就在闹市处死，尸首多到把河水都堵住了，偷金的还是不断。韩非讲这个故事是要说明，人人都觉得自己未必被抓到，重刑也就吓不住人。先生讲到这里，学童大概再也忘不掉「丽」字怎么写。"
+      },
+      {
+        "type": "p",
+        "text": "「玉出昆冈」指昆仑山产玉。《尚书》里有一句「火炎昆冈，玉石俱焚」，山上起了火，好玉和石头一起烧掉。今天还在用的「玉石俱焚」，老家就在这座山。"
+      },
+      {
+        "type": "quote",
+        "original": "剑号巨阙，珠称夜光。果珍李柰，菜重芥姜。",
+        "translation": "宝剑中有名的叫巨阙，明珠中著称的是夜光。果品里珍贵的是李子和柰子，蔬菜里看重的是芥菜和生姜。"
+      },
+      {
+        "type": "p",
+        "text": "巨阙是越王的剑，相传铸剑的人叫欧冶子。《荀子·性恶》数古代的好剑，「干将、莫邪、巨阙、辟闾」排成一串。荀子紧跟着说，这些剑不磨就不快，没有人使力气就切不断东西。「夜光」是会在夜里发亮的宝珠，常和隋侯救蛇的传说连在一起：隋侯救了一条受伤的大蛇，蛇后来衔来一颗明珠报答他。"
+      },
+      {
+        "type": "p",
+        "text": "刚摸过宝剑宝珠，下一句就进了厨房。李子，柰子（沙果、花红一类），芥菜，生姜。这一步跨得很可爱，就像参观完珍宝馆，出门拐角是个菜市场。为什么挑中芥和姜？原文没说。两样都有冲鼻子的辣味，《论语》也记孔子「不撤姜食」，饭桌上一直留着姜。对孩子来说，巨阙一辈子见不着，姜每天都见得着，一远一近，书就和家里的灶台接上了。"
+      },
+      {
+        "type": "quote",
+        "original": "海咸河淡，鳞潜羽翔。",
+        "translation": "海水是咸的，河水是淡的；鱼在水底潜游，鸟在空中飞翔。"
+      },
+      {
+        "type": "p",
+        "text": "这八个字是全篇最干净的一句，没有典故，不用先生讲，尝一口、看一眼就懂。它又偷偷教了一招：不说鱼，说「鳞」；不说鸟，说「羽」。拿身上最显眼的一样东西来叫它，好比小孩管邻居叔叔叫「大胡子」。"
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox=\"0 0 640 280\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"20\" y=\"20\" width=\"600\" height=\"240\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><rect x=\"34\" y=\"34\" width=\"572\" height=\"212\" rx=\"4\" style=\"fill:none;stroke:var(--line);stroke-width:0.6\"/><text x=\"320\" y=\"115\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:42px;letter-spacing:10px\">海咸河淡</text><text x=\"320\" y=\"175\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:42px;letter-spacing:10px\">鳞潜羽翔</text><line x1=\"260\" y1=\"198\" x2=\"380\" y2=\"198\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"320\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:15px;\">《千字文》· 天地与治世</text></svg>",
+        "caption": "八个字装下四样东西：海、河、鱼、鸟。全篇最不需要解释的一句。"
+      },
+      {
+        "type": "p",
+        "text": "这一段还是一堂不挂牌子的对仗课。云对露，金对玉，剑对珠，果对菜，海对河，鳞对羽。每一对都是同类里挑两个，字的位置也一一卡住：「生」对「出」，「号」对「称」，「珍」对「重」。像衣服上的扣子和扣眼，一粒对一个。孩子还不知道什么叫对仗，嘴巴已经先习惯了。往后学《声律启蒙》《笠翁对韵》，练的就是这门手艺。"
+      },
+      {
+        "type": "figure",
+        "ftype": "对位表",
+        "svg": "<svg viewBox=\"0 0 640 360\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"210\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:15px;\">出句</text><text x=\"480\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:15px;\">对句</text><text x=\"62\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">天上落的</text><rect x=\"124.0\" y=\"48\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"144.0\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">云</text><rect x=\"168.0\" y=\"48\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"188.0\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">腾</text><rect x=\"212.0\" y=\"48\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"232.0\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">致</text><rect x=\"256.0\" y=\"48\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"276.0\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">雨</text><rect x=\"394.0\" y=\"48\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"414.0\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">露</text><rect x=\"438.0\" y=\"48\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"458.0\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">结</text><rect x=\"482.0\" y=\"48\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"502.0\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">为</text><rect x=\"526.0\" y=\"48\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"546.0\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">霜</text><line x1=\"304\" y1=\"67\" x2=\"386\" y2=\"67\" style=\"stroke:var(--line);stroke-width:1.4\"/><text x=\"62\" y=\"123\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">地里挖的</text><rect x=\"124.0\" y=\"97\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"144.0\" y=\"123\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">金</text><rect x=\"168.0\" y=\"97\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"188.0\" y=\"123\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">生</text><rect x=\"212.0\" y=\"97\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"232.0\" y=\"123\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">丽</text><rect x=\"256.0\" y=\"97\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"276.0\" y=\"123\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">水</text><rect x=\"394.0\" y=\"97\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"414.0\" y=\"123\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">玉</text><rect x=\"438.0\" y=\"97\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"458.0\" y=\"123\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">出</text><rect x=\"482.0\" y=\"97\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"502.0\" y=\"123\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">昆</text><rect x=\"526.0\" y=\"97\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"546.0\" y=\"123\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">冈</text><line x1=\"304\" y1=\"116\" x2=\"386\" y2=\"116\" style=\"stroke:var(--line);stroke-width:1.4\"/><text x=\"62\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">人手里的</text><rect x=\"124.0\" y=\"146\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"144.0\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">剑</text><rect x=\"168.0\" y=\"146\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"188.0\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">号</text><rect x=\"212.0\" y=\"146\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"232.0\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">巨</text><rect x=\"256.0\" y=\"146\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"276.0\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">阙</text><rect x=\"394.0\" y=\"146\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"414.0\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">珠</text><rect x=\"438.0\" y=\"146\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"458.0\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">称</text><rect x=\"482.0\" y=\"146\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"502.0\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">夜</text><rect x=\"526.0\" y=\"146\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"546.0\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">光</text><line x1=\"304\" y1=\"165\" x2=\"386\" y2=\"165\" style=\"stroke:var(--line);stroke-width:1.4\"/><text x=\"62\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">嘴里尝的</text><rect x=\"124.0\" y=\"195\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"144.0\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">果</text><rect x=\"168.0\" y=\"195\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"188.0\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">珍</text><rect x=\"212.0\" y=\"195\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"232.0\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">李</text><rect x=\"256.0\" y=\"195\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"276.0\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">柰</text><rect x=\"394.0\" y=\"195\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"414.0\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">菜</text><rect x=\"438.0\" y=\"195\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"458.0\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">重</text><rect x=\"482.0\" y=\"195\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"502.0\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">芥</text><rect x=\"526.0\" y=\"195\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"546.0\" y=\"221\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">姜</text><line x1=\"304\" y1=\"214\" x2=\"386\" y2=\"214\" style=\"stroke:var(--line);stroke-width:1.4\"/><text x=\"62\" y=\"270\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">水的味道</text><rect x=\"168.0\" y=\"244\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"188.0\" y=\"270\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">海</text><rect x=\"212.0\" y=\"244\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"232.0\" y=\"270\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">咸</text><rect x=\"438.0\" y=\"244\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"458.0\" y=\"270\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">河</text><rect x=\"482.0\" y=\"244\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"502.0\" y=\"270\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">淡</text><line x1=\"260\" y1=\"263\" x2=\"430\" y2=\"263\" style=\"stroke:var(--line);stroke-width:1.4\"/><text x=\"62\" y=\"319\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">水下天上</text><rect x=\"168.0\" y=\"293\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"188.0\" y=\"319\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">鳞</text><rect x=\"212.0\" y=\"293\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"232.0\" y=\"319\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">潜</text><rect x=\"438.0\" y=\"293\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"458.0\" y=\"319\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:21px;\">羽</text><rect x=\"482.0\" y=\"293\" width=\"40\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"502.0\" y=\"319\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">翔</text><line x1=\"260\" y1=\"312\" x2=\"430\" y2=\"312\" style=\"stroke:var(--line);stroke-width:1.4\"/></svg>",
+        "caption": "第二段十句，拆成六副「扣子和扣眼」。红字是每组打头的那样东西，后面的字也按位置相对。"
+      },
+      {
+        "type": "h2",
+        "text": "第三段：人登场了"
+      },
+      {
+        "type": "quote",
+        "original": "龙师火帝，鸟官人皇。始制文字，乃服衣裳。",
+        "translation": "有用龙来命名百官的伏羲，有用火来命名百官的神农；有用鸟来命名百官的少昊，还有人皇。这时开始创制文字，人们于是穿上衣裳。"
+      },
+      {
+        "type": "p",
+        "text": "天有了，地有了，东西也摆齐了，该有人来用。头八个字像一串神怪的外号，其实讲的是官名。《左传·昭公十七年》记着一场饭局：小国的国君郯子来鲁国做客，席间有人问他，听说你的祖先少昊拿鸟来当官名，是怎么回事？郯子就一五一十讲开了：黄帝用云，炎帝用火，太皞用龙；到我祖先少昊即位的时候，正好有凤鸟飞来，于是用鸟。"
+      },
+      {
+        "type": "p",
+        "text": "他还报了一份名单。管历法的叫凤鸟氏，管春分秋分的叫玄鸟氏，也就是燕子，燕子春分来、秋分去，正好当差；管刑狱的叫爽鸠氏，那是一种鹰。听着像幼儿园分班，燕子班、老鹰班，细想每只鸟都和它的差事对得上。孔子当时二十多岁，听说以后专门跑去向郯子请教。四个字「鸟官人皇」，塞进了这么一屋子鸟。"
+      },
+      {
+        "type": "figure",
+        "ftype": "关系图",
+        "svg": "<svg viewBox=\"0 0 640 330\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"115\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:15px;\">本篇八个字里的四位</text><text x=\"475\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:15px;\">少昊朝廷里的五种鸟</text><rect x=\"20\" y=\"48\" width=\"190\" height=\"56\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"52\" y=\"83\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:19px;\">龙师</text><text x=\"144\" y=\"82\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13.5px;\">伏羲：官名用龙</text><rect x=\"20\" y=\"116\" width=\"190\" height=\"56\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"52\" y=\"151\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:19px;\">火帝</text><text x=\"144\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13.5px;\">神农：官名用火</text><rect x=\"20\" y=\"184\" width=\"190\" height=\"56\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"52\" y=\"219\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:19px;\">鸟官</text><text x=\"144\" y=\"218\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13.5px;\">少昊：官名用鸟</text><rect x=\"20\" y=\"252\" width=\"190\" height=\"56\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"52\" y=\"287\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:19px;\">人皇</text><text x=\"144\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13.5px;\">传说中的三皇之一</text><line x1=\"210\" y1=\"212\" x2=\"330\" y2=\"70\" style=\"stroke:var(--cinnabar);stroke-width:1.2\"/><rect x=\"330\" y=\"48\" width=\"290\" height=\"44\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"376\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:17px;\">凤鸟氏</text><text x=\"520\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">管历法</text><line x1=\"210\" y1=\"212\" x2=\"330\" y2=\"123\" style=\"stroke:var(--cinnabar);stroke-width:1.2\"/><rect x=\"330\" y=\"101\" width=\"290\" height=\"44\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"376\" y=\"129\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:17px;\">玄鸟氏</text><text x=\"520\" y=\"129\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">管春分、秋分</text><line x1=\"210\" y1=\"212\" x2=\"330\" y2=\"176\" style=\"stroke:var(--cinnabar);stroke-width:1.2\"/><rect x=\"330\" y=\"154\" width=\"290\" height=\"44\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"376\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:17px;\">祝鸠氏</text><text x=\"520\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">司徒，管教化民众</text><line x1=\"210\" y1=\"212\" x2=\"330\" y2=\"229\" style=\"stroke:var(--cinnabar);stroke-width:1.2\"/><rect x=\"330\" y=\"207\" width=\"290\" height=\"44\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"376\" y=\"235\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:17px;\">鸤鸠氏</text><text x=\"520\" y=\"235\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">司空，管水土工程</text><line x1=\"210\" y1=\"212\" x2=\"330\" y2=\"282\" style=\"stroke:var(--cinnabar);stroke-width:1.2\"/><rect x=\"330\" y=\"260\" width=\"290\" height=\"44\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"376\" y=\"288\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:17px;\">爽鸠氏</text><text x=\"520\" y=\"288\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:14px;\">司寇，管刑狱盗贼</text></svg>",
+        "caption": "「龙师火帝，鸟官人皇」说的四位，以及郯子报出的少昊官名（举五种，据《左传·昭公十七年》）。"
+      },
+      {
+        "type": "p",
+        "text": "有了官，还要有字和衣服。造字的传说归在仓颉名下，本站同组的《幼学琼林》说「上古结绳记事，苍颉制字代绳」。衣裳则见《系辞》：「黄帝、尧、舜垂衣裳而天下治」。周兴嗣把这两件事并排放着：字让话留得住，衣让人有了样子。一本教认字的书，写到这里等于顺手交代了自己的出身，字就是从这儿来的。后面《田园与日用》又写「恬笔伦纸」，蒙恬造笔，蔡伦造纸，把字、笔、纸凑齐了。"
+      },
+      {
+        "type": "quote",
+        "original": "推位让国，有虞陶唐。吊民伐罪，周发殷汤。",
+        "translation": "把君位让出、把国家交给贤人的，是虞舜和唐尧。抚慰百姓、讨伐有罪之君的，是周武王姬发和商王成汤。"
+      },
+      {
+        "type": "p",
+        "text": "八个字讲完两种换君主的办法：一种是让，一种是打。让的是尧和舜，尧传舜，舜传禹。打的是汤和武王，汤推翻夏桀，武王推翻商纣，「发」是武王的名字。「吊」是慰问，「吊民」就是去安抚受苦的百姓。《孟子》说汤出兵是「诛其君而吊其民，若时雨降」，像旱天里等来的一场雨。"
+      },
+      {
+        "type": "p",
+        "text": "仔细看，这里的时间是倒着的。尧在舜前面，书里却先说有虞（舜）后说陶唐（尧）；汤比武王早了好几百年，书里却先说周发后说殷汤。《三字经》讲同一段历史就老老实实排：「唐有虞，号二帝」。周兴嗣难道记错了？看句尾就明白了：荒、张、藏、阳、霜、冈、光……一路都是 ang 的音，「唐」和「汤」必须站在最后。这就像拍合影，按个子排还是按年纪排，只能选一样。他选了好听。"
+      },
+      {
+        "type": "figure",
+        "ftype": "次序对照",
+        "svg": "<svg viewBox=\"0 0 640 310\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:15px;\">传说与史书里的先后</text><rect x=\"35\" y=\"46\" width=\"120\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"95\" y=\"73\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:19px;\">唐尧</text><text x=\"95\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">让位给舜</text><rect x=\"185\" y=\"46\" width=\"120\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"245\" y=\"73\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:19px;\">虞舜</text><text x=\"245\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">让位给禹</text><rect x=\"335\" y=\"46\" width=\"120\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"395\" y=\"73\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:19px;\">商汤</text><text x=\"395\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">伐夏桀</text><rect x=\"485\" y=\"46\" width=\"120\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"545\" y=\"73\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:19px;\">周武王</text><text x=\"545\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:13px;\">伐商纣</text><line x1=\"155\" y1=\"76\" x2=\"177\" y2=\"76\" style=\"stroke:var(--line);stroke-width:1.4\"/><polygon points=\"177,71 185,76 177,81\" style=\"fill:var(--line)\"/><line x1=\"305\" y1=\"76\" x2=\"327\" y2=\"76\" style=\"stroke:var(--line);stroke-width:1.4\"/><polygon points=\"327,71 335,76 327,81\" style=\"fill:var(--line)\"/><line x1=\"455\" y1=\"76\" x2=\"477\" y2=\"76\" style=\"stroke:var(--line);stroke-width:1.4\"/><polygon points=\"477,71 485,76 477,81\" style=\"fill:var(--line)\"/><line x1=\"95\" y1=\"106\" x2=\"245\" y2=\"206\" style=\"stroke:var(--cinnabar);stroke-width:1.3\"/><line x1=\"245\" y1=\"106\" x2=\"95\" y2=\"206\" style=\"stroke:var(--cinnabar);stroke-width:1.3\"/><line x1=\"395\" y1=\"106\" x2=\"545\" y2=\"206\" style=\"stroke:var(--cinnabar);stroke-width:1.3\"/><line x1=\"545\" y1=\"106\" x2=\"395\" y2=\"206\" style=\"stroke:var(--cinnabar);stroke-width:1.3\"/><rect x=\"35\" y=\"206\" width=\"120\" height=\"48\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"95\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">有虞</text><rect x=\"185\" y=\"206\" width=\"120\" height=\"48\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"245\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">陶<tspan style=\"fill:var(--cinnabar)\">唐</tspan></text><rect x=\"335\" y=\"206\" width=\"120\" height=\"48\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2\"/><text x=\"395\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">周发</text><rect x=\"485\" y=\"206\" width=\"120\" height=\"48\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"545\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:21px;\">殷<tspan style=\"fill:var(--cinnabar)\">汤</tspan></text><text x=\"320\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:15px;\">《千字文》里念出来的先后：「唐」「汤」落在句尾，押住这一韵</text></svg>",
+        "caption": "上排是历史传说的先后，下排是书里念出来的先后。两处颠倒，都是为了让「唐」「汤」落在押韵的位置。"
+      },
+      {
+        "type": "p",
+        "text": "这一套说法在当时是正统，古书里也有拆台的。《韩非子·说疑》借人之口讲：「舜偪尧，禹偪舜，汤放桀，武王伐纣。」四位全是臣子逼走君主的，天下人却在夸他们。齐宣王也拿武王伐纣的事问过孟子，臣子杀国君行吗？孟子答：「闻诛一夫纣矣，未闻弑君也。」一边说是犯上，一边说那人早就不配叫国君。《千字文》给孩子的是其中一个答案，四字一句，没有留出争论的位置。"
+      },
+      {
+        "type": "h2",
+        "text": "第四段：坐着就治好了天下"
+      },
+      {
+        "type": "quote",
+        "original": "坐朝问道，垂拱平章。爱育黎首，臣伏戎羌。遐迩一体，率宾归王。",
+        "translation": "君主坐在朝堂上询问治国之道，垂衣拱手，政事便辨明有序。爱护养育百姓，使戎、羌各族臣服。远近成为一个整体，四境之内都来归顺君王。"
+      },
+      {
+        "type": "p",
+        "text": "江山到手，怎么管？书里画的是一个很清闲的君主：坐着，问问道理，袖子垂着，两手一拱，事情就清楚了。「垂拱」和「平章」都出自《尚书》。这幅画的意思是，用对了人，立好了规矩，最上面那位就可以少动手。好比一个乐队指挥，自己一个音都不吹，台下却各就各位。"
+      },
+      {
+        "type": "p",
+        "text": "接下来三句，由近到远画圈：先是「黎首」，自家百姓；再是「戎羌」，西边的部族；最后「遐迩一体」，远近全成一家。「臣伏戎羌」把周边部族当成等着归顺的对象，这是古代王朝以自己为中心看四方的老眼光，学童当年也就跟着这么念。"
+      },
+      {
+        "type": "p",
+        "text": "放回周兴嗣的年代，这几句还有一层滋味。他是南朝人，皇帝住在建康，也就是今天的南京；北方是北魏的天下，长安、洛阳都不在梁朝手里。下一篇《都邑与功业》开口就是「都邑华夏，东西二京」，写得富丽堂皇，写的却是当时梁朝管不到的两座城。这样看，「遐迩一体」更像挂在墙上的一幅旧地图，颜色涂得匀匀的，窗外是另一个样子。"
+      },
+      {
+        "type": "p",
+        "text": "「率宾归王」也有故事。它压缩的是《诗经·北山》的「率土之滨，莫非王臣」。单看是一句大气的宣言，可《北山》下面紧接着是「大夫不均，我从事独贤」：活儿派得不公平，就我一个人累死累活。孟子专门替这首诗澄清过，说它讲的是「劳于王事而不得养父母也」。一句加班人的牢骚，剪掉后半截，成了颂歌。"
+      },
+      {
+        "type": "quote",
+        "original": "鸣凤在竹，白驹食场。化被草木，赖及万方。",
+        "translation": "凤凰在竹林间鸣叫，白驹在场圃上吃草。教化覆盖到草木，恩泽遍及万方。"
+      },
+      {
+        "type": "p",
+        "text": "最后回到安安静静的画面。凤凰叫了，按老话那是太平的信号。《诗经·卷阿》唱「凤皇鸣矣，于彼高冈。梧桐生矣，于彼朝阳」，凤凰本来配的是梧桐。这里换成了竹，智永的写本又作「在树」。梧桐去哪儿了？翻到《田园与日用》就找到了：「枇杷晚翠，梧桐早凋」。一个字只有一张纸片，梧桐用在了那边，这边的凤凰就得另找地方落脚。"
+      },
+      {
+        "type": "p",
+        "text": "白驹是一匹小白马，出自《诗经·白驹》：「皎皎白驹，食我场苗。絷之维之，以永今朝。」主人舍不得客人走，说你的马吃了我园子里的苗，我要把它拴住，好让你多留一个早晨。把这个典故放在「归王」后面，意思就活了：贤人来了，国家留得住他。"
+      },
+      {
+        "type": "p",
+        "text": "「化被草木」的「被」是盖上的意思，跟被子的被是一个字。好处像一床大被子，先盖住人，再盖住草木，一直盖到天边。从「天地」出发，到「万方」落脚，第一篇走完了。"
+      },
+      {
+        "type": "h2",
+        "text": "合起来看：给世界排一次座位"
+      },
+      {
+        "type": "p",
+        "text": "现在退几步，看看四段的次序：天，物，人，治。先有场地，再有东西，然后有人，最后有秩序。周兴嗣拿到的是一袋散字，散字本身没有先后。他要是只顾押韵，完全可以把姜放在天前面，把凤凰放在盐水边上。他偏给每个字找了座位，而且座位之间说得出道理。"
+      },
+      {
+        "type": "p",
+        "text": "脑回路是这样的：孩子要认一千个字，一个个硬记，就像往空屋子里扔一千件杂物，扔进去就找不着了。那就先打一排柜子。天文放一格，物产放一格，古人放一格，朝廷放一格。字搁进格子里，再想找，顺着柜子走就行。所以这本书教的是字，附送的是一张世界的平面图：抬头有什么，脚下有什么，谁在我们前面活过，外面的人怎么管事。"
+      },
+      {
+        "type": "pull",
+        "text": "字是散的，次序是人给的；孩子记住了次序，也就一并收下了排次序的人怎么看世界。"
+      },
+      {
+        "type": "p",
+        "text": "后半句值得多看一眼。柜子不是空的，打柜子的人把自己的看法也钉了进去：君主排在自然之后、万民之上，四方理所当然要来归顺，让位和征伐各有榜样。这是南朝宫廷里的眼光，它本来就是替皇帝教王子编的。后来几十代孩子坐在乡村塾馆里念，念的还是这间宫廷里打的柜子。"
+      },
+      {
+        "type": "p",
+        "text": "有意思的是，人们后来真拿它当柜子用。因为一千个字各不相同、次序又人人会背，它成了现成的编号。佛经一函一函用它排架，科举考场的号舍也用它排号，「天」字、「地」字、「玄」字、「黄」字，一路排下去。俗语说「天字第一号」，根子就在这里。编号的人才不管天是不是玄色，他们看中的恰好是周兴嗣守住的那条死规矩：不重样。"
+      },
+      {
+        "type": "h2",
+        "text": "带走三把小钥匙"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "遇到不懂的字，先找它对面坐着谁。不认识「柰」，看它前面是「李」，对面是「芥姜」，大致就猜得到是能吃的。对仗的书，自带半本字典。",
+          "遇到次序古怪的地方，先看句尾。舜在尧前、武王在汤前，都是韵脚拉过去的。读韵文多留这个心眼，能省下不少冤枉的疑问。",
+          "遇到一句漂亮的四字话，去翻它是从哪儿剪下来的。「率宾归王」后面藏着一肚子牢骚，「金生丽水」后面是一条堵住的河。剪掉的部分，往往比留下的更有意思。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "这三把钥匙开的是书，后面三篇会一直用得上。书里关于君王和四方的那些话，照它的年代去听就好。"
+      },
+      {
+        "type": "h2",
+        "text": "第一张牌"
+      },
+      {
+        "type": "p",
+        "text": "回到那个布袋。这一篇的韵从「荒」字起，十八个韵脚走到「方」，中间没有换过；它还要一直押进下一篇《修身与人伦》，到「墨悲丝染，诗赞羔羊」才歇。同一个调子念过两百个字，难怪后来的人只要听见开头四个字，嘴就自己接下去了。"
+      },
+      {
+        "type": "p",
+        "text": "一千张纸片，总要有一张先落下。摸到「天」，把它放在第一格，旁边搁上「地」，底下的九百九十八个字就都有了可以站的地方。传说那天早上他的头发白了；纸片一张也没有剩。"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《千字文》，南朝梁周兴嗣次韵，本站「天地与治世」一篇；互见本书《修身与人伦》《都邑与功业》《田园与日用》。底本据维基文库，分节为本站所加。",
+          "编者与成书：《梁书·文学传·周兴嗣》；一夜编成、鬓发皆白之说见唐李绰《尚书故实》，属传闻。",
+          "天象与历法：《周易·坤·文言》《周易·丰·彖》《周易·系辞下》；《文子》；《鬼谷子·持枢》。",
+          "物产与器物：《诗经·秦风·蒹葭》；《韩非子·内储说上》；《尚书·胤征》；《荀子·性恶》；《论语·乡党》；欧冶子铸巨阙见《越绝书》，隋侯珠传说见《搜神记》。",
+          "上古帝王：《左传·昭公十七年》郯子论官名；《孟子·梁惠王下》；《韩非子·说疑》；《三字经》《幼学琼林·制作》。",
+          "治世：《尚书·尧典》《尚书·武成》；《诗经》之《小雅·北山》《小雅·白驹》《大雅·卷阿》；《孟子·万章上》。",
+          "异文：「律吕」智永写本作「律召」，「在竹」智永写本作「在树」。"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "白话千字文 · 修身与人伦",
+    "subtitle": "墨子看人染丝，叹了一口气",
+    "centralIdea": "这一节把孩子看作还没下缸的白丝：先认清料子从哪里来，再一条条上规矩，再看身边同缸的是谁，最后问慌乱、落难、心动的时候颜色还在不在。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "一件新买的红T恤，和三件白衬衫一起进了洗衣机。四十分钟后掀开盖子，白衬衫全成了粉的。你把它们捞出来又洗一遍，再洗一遍，粉是淡了些，白却回不来了。两千多年前，墨子站在染丝的人旁边，看的差不多就是这一幕。他叹了一口气。这口气后来被《千字文》压成四个字，交给刚识字的孩子去背：「墨悲丝染」。"
+      },
+      {
+        "type": "p",
+        "text": "人身上也有这种事。去外地住上一年，回家一张嘴，家里人笑你口音变了；跟一个爱抖腿的同桌坐满一学期，自己的腿也跟着抖起来。变的时候没有知觉，等别人指出来，颜色已经上去了。《千字文》讲修身和人伦的这一节，操心的就是这个：一个孩子，会被什么染上，又靠什么守住。"
+      },
+      {
+        "type": "h2",
+        "text": "镜头从天上落到自己身上"
+      },
+      {
+        "type": "p",
+        "text": "上一节讲天地、讲帝王，末尾是「化被草木，赖及万方」，镜头架得极高。到了这一节，开口就是「盖此身发」，一下子推到孩子自己的皮肤和头发上。「盖」是发语词，好比说书人开讲前的那声「话说」。从这里往下六十六句、二百六十四个字，全在讲一个人怎么立身、怎么跟别人相处。成书的来历，本书第一篇已经讲过，这里直接看它怎么铺。"
+      },
+      {
+        "type": "p",
+        "text": "书的脑回路，照着染丝的工序看最清楚，一共四步："
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "认料子",
+            "text": "身体从哪里来，用什么规矩来管（第1段）"
+          },
+          {
+            "title": "上颜色",
+            "text": "改过、守信、惜时、谨慎，然后有名声、有官做（第2–6段）"
+          },
+          {
+            "title": "看同缸",
+            "text": "夫妇、师傅、母亲、姑伯叔、兄弟、朋友，周围都是谁（第7段到第8段前半）"
+          },
+          {
+            "title": "拧一把",
+            "text": "慌乱的时候、倒霉的时候、心动的时候，颜色掉不掉（第8段后半到第9段）"
+          }
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "items": [
+          "本站照录原书，当教育史文献来读。这一节里有守贞、夫唱妇随、尽忠献命一类旧规矩，它们说明的是那个时代怎么教孩子，这里照实译出、讲清来历，不劝人照做。"
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "note",
+        "label": "留意字音",
+        "items": [
+          "「温凊」的「凊」读 qìng，两点水，意思是凉，和「清」是两个字。",
+          "「贞絜」的「絜」读 jié，同「洁」。",
+          "「自縻」的「縻」读 mí，本是拴牛的绳子，引申为系住。",
+          "「罔」读 wǎng，「靡恃」的「靡」读 mǐ，两个字在这里都是「别」。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "一件别人织了好几年的毛衣"
+      },
+      {
+        "type": "quote",
+        "original": "盖此身发，四大五常。恭惟鞠养，岂敢毁伤。",
+        "translation": "人的这副身体毛发，由四大构成，以五常为准则。恭敬地想到父母的养育，怎么敢让它毁坏损伤。"
+      },
+      {
+        "type": "p",
+        "text": "「四大五常」是两张单子。「五常」清楚，是仁、义、礼、智、信。「四大」有两种读法：旧注多指地、水、火、风，这是佛家讲身体由什么凑成；另外《道德经》二十五章也有一个「域中有四大」，说的是道、天、地、王。这里紧跟着「身发」，照前一种读更顺。于是一张单子写物料，一张单子写规矩，合起来才算一个人。"
+      },
+      {
+        "type": "p",
+        "text": "后两句是从《孝经》第一章化出来的：「身体发肤，受之父母，不敢毁伤，孝之始也。」它的推理是这样走的：身体是父母给的，所以它有一半是父母的心血，所以你磕坏了它，疼的是两边的人。打个比方，你身上穿着一件毛衣，是家里人一针一针织了好几年才织成的。你穿着它去爬树，袖口刮开一道口子，心里一紧，紧的多半是「回去怎么跟她说」。「鞠」就是养，《诗经·蓼莪》里有「母兮鞠我」，也是这个字。"
+      },
+      {
+        "type": "quote",
+        "original": "女慕贞絜，男效才良。",
+        "translation": "女子要仰慕贞洁，男子要效法有才有德的人。"
+      },
+      {
+        "type": "p",
+        "text": "接下来两句，把孩子分成了两队。同样是找榜样，男孩领到的是「才」和「良」，女孩领到的是「贞」。一边往外长本事，一边往里守名节。对仗工整得很，不公平也工整得很：上下句字数一样，分到的路宽窄差得远。这是当时对女子的规矩，孩子识这八个字，也就连同这份分工一起背了下来。"
+      },
+      {
+        "type": "h2",
+        "text": "十个「不」字，十张脸"
+      },
+      {
+        "type": "quote",
+        "original": "知过必改，得能莫忘。罔谈彼短，靡恃己长。",
+        "translation": "知道有过错就一定改正，学到了本领就不要忘掉。不要谈论别人的短处，不要倚仗自己的长处。"
+      },
+      {
+        "type": "p",
+        "text": "料子认完，开始立规矩。头两句像是从《论语》里各剪一片拼起来的：孔子说「过则勿惮改」，子夏说「月无忘其所能」。后两句更像东汉崔瑗《座右铭》开头那两句的改写，原话是「无道人之短，无说己之长」。"
+      },
+      {
+        "type": "p",
+        "text": "立规矩免不了说「别」，而《千字文》的字用过一次就不再用。这就像下棋，「不」这枚子落了盘就收不回来，下一处要说「不」，得另找一枚。于是这一节里出现了很奇特的一景：表示「别」「没有」「哪里敢」的字前后用了十个，个个长得不一样。孩子背完这一节，等于顺手领走了一整盒否定字。"
+      },
+      {
+        "type": "figure",
+        "ftype": "列举",
+        "svg": "<svg viewBox=\"0 0 640 342\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"30\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">这一节里十个说「不」的字</text><rect x=\"20\" y=\"48\" width=\"112\" height=\"134\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"76\" y=\"100\" text-anchor=\"middle\" font-size=\"38\" style=\"fill:var(--cinnabar)\">岂</text><text x=\"76\" y=\"134\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">岂敢毁伤</text><text x=\"76\" y=\"162\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">哪里敢</text><rect x=\"142\" y=\"48\" width=\"112\" height=\"134\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"198\" y=\"100\" text-anchor=\"middle\" font-size=\"38\" style=\"fill:var(--cinnabar)\">莫</text><text x=\"198\" y=\"134\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">得能莫忘</text><text x=\"198\" y=\"162\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">别</text><rect x=\"264\" y=\"48\" width=\"112\" height=\"134\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"320\" y=\"100\" text-anchor=\"middle\" font-size=\"38\" style=\"fill:var(--cinnabar)\">罔</text><text x=\"320\" y=\"134\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">罔谈彼短</text><text x=\"320\" y=\"162\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">别</text><rect x=\"386\" y=\"48\" width=\"112\" height=\"134\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"442\" y=\"100\" text-anchor=\"middle\" font-size=\"38\" style=\"fill:var(--cinnabar)\">靡</text><text x=\"442\" y=\"134\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">靡恃己长</text><text x=\"442\" y=\"162\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">别</text><rect x=\"508\" y=\"48\" width=\"112\" height=\"134\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"564\" y=\"100\" text-anchor=\"middle\" font-size=\"38\" style=\"fill:var(--cinnabar)\">难</text><text x=\"564\" y=\"134\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">器欲难量</text><text x=\"564\" y=\"162\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">没法</text><rect x=\"20\" y=\"194\" width=\"112\" height=\"134\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"76\" y=\"246\" text-anchor=\"middle\" font-size=\"38\" style=\"fill:var(--cinnabar)\">非</text><text x=\"76\" y=\"280\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">尺璧非宝</text><text x=\"76\" y=\"308\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">算不得</text><rect x=\"142\" y=\"194\" width=\"112\" height=\"134\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"198\" y=\"246\" text-anchor=\"middle\" font-size=\"38\" style=\"fill:var(--cinnabar)\">不</text><text x=\"198\" y=\"280\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">川流不息</text><text x=\"198\" y=\"308\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">不</text><rect x=\"264\" y=\"194\" width=\"112\" height=\"134\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"320\" y=\"246\" text-anchor=\"middle\" font-size=\"38\" style=\"fill:var(--cinnabar)\">无</text><text x=\"320\" y=\"280\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">籍甚无竟</text><text x=\"320\" y=\"308\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">没有</text><rect x=\"386\" y=\"194\" width=\"112\" height=\"134\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"442\" y=\"246\" text-anchor=\"middle\" font-size=\"38\" style=\"fill:var(--cinnabar)\">弗</text><text x=\"442\" y=\"280\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">造次弗离</text><text x=\"442\" y=\"308\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">不</text><rect x=\"508\" y=\"194\" width=\"112\" height=\"134\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"564\" y=\"246\" text-anchor=\"middle\" font-size=\"38\" style=\"fill:var(--cinnabar)\">匪</text><text x=\"564\" y=\"280\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:var(--ink)\">颠沛匪亏</text><text x=\"564\" y=\"308\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">不</text></svg>",
+        "caption": "十个表示否定的字，按出场先后排列：大字是用字，中间是它所在的句子，底下是这里的意思。「不」「非」「无」今天天天用，「罔」「靡」「弗」「匪」多半要到古书里才碰得上。"
+      },
+      {
+        "type": "quote",
+        "original": "信使可覆，器欲难量。",
+        "translation": "诚信要经得起验证，器量要大得难以度量。"
+      },
+      {
+        "type": "p",
+        "text": "这两句容易读岔。「信使」在这里拆开念：信，要使它可以覆验。《论语》里有子说过「信近于义，言可复也」，意思相通。守信好比写借条，过了一年翻出来，数目、日子、签名一样样还对得上，这才叫「可覆」。「器欲难量」说的是度量，《世说新语》里郭林宗夸黄宪「其器深广，难测量也」，说这人像一片大水塘，澄也澄不清，搅也搅不浑。「欲」是要，不是欲望。"
+      },
+      {
+        "type": "h2",
+        "text": "墨子那口气，和一件羊皮袄"
+      },
+      {
+        "type": "quote",
+        "original": "墨悲丝染，诗赞羔羊。",
+        "translation": "墨子为白丝被染色而悲叹，《诗经》里有赞美羔羊的诗篇。"
+      },
+      {
+        "type": "p",
+        "text": "八个字，两个故事。前一个见于《墨子·所染》：墨子看人染丝，叹道「染于苍则苍，染于黄则黄」，丢进青缸就青，丢进黄缸就黄，「故染不可不慎也」。他叹的是丝，心里想的是人。紧接着他就数起古代君王来，说舜身边是许由、伯阳，染得好；桀身边是干辛、推哆，染坏了。同样是一国之君，差别在泡进了哪口缸。"
+      },
+      {
+        "type": "p",
+        "text": "后一个见于《诗经·召南》的《羔羊》：「羔羊之皮，素丝五紽，退食自公，委蛇委蛇。」一位官员穿着羔羊皮的袄子，从公门下班回家吃饭，走得从容自在。旧说这首诗是赞美大夫节俭正直。"
+      },
+      {
+        "type": "p",
+        "text": "把两个典故并排看，有个细节很好玩：诗里缝皮袄用的正是「素丝」，也就是白丝。一根白丝进了染缸，墨子叹气；另一根白丝缝在做官人的袄子上，还是白的，诗人唱歌。编书的人是不是有意这样配，他没有留下话；这层对照是我们读出来的，只是摆在一起实在合适。"
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox=\"0 0 640 350\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"10\" y=\"10\" width=\"620\" height=\"330\" rx=\"10\" style=\"fill:none;stroke:var(--line)\"/><rect x=\"96\" y=\"150\" width=\"154\" height=\"76\" rx=\"10\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar);stroke-width:1.5\"/><path d=\"M150 40 C 146 80, 156 110, 150 150\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:2\"/><path d=\"M150 150 C 144 172, 156 186, 150 208\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:3\"/><path d=\"M159 40 C 155 80, 165 110, 159 150\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:2\"/><path d=\"M159 150 C 153 172, 165 186, 159 208\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:3\"/><path d=\"M168 40 C 164 80, 174 110, 168 150\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:2\"/><path d=\"M168 150 C 162 172, 174 186, 168 208\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:3\"/><path d=\"M177 40 C 173 80, 183 110, 177 150\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:2\"/><path d=\"M177 150 C 171 172, 183 186, 177 208\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:3\"/><path d=\"M186 40 C 182 80, 192 110, 186 150\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:2\"/><path d=\"M186 150 C 180 172, 192 186, 186 208\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:3\"/><path d=\"M195 40 C 191 80, 201 110, 195 150\" style=\"fill:none;stroke:var(--ink-faint);stroke-width:2\"/><path d=\"M195 150 C 189 172, 201 186, 195 208\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:3\"/><path d=\"M430 52 L396 74 L376 146 L402 154 L414 116 L414 222 L526 222 L526 116 L538 154 L564 146 L544 74 L510 52 L470 88 Z\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft);stroke-width:1.5\"/><line x1=\"470\" y1=\"88\" x2=\"470\" y2=\"222\" style=\"stroke:var(--ink-soft);stroke-width:1.2\"/><line x1=\"460\" y1=\"106\" x2=\"480\" y2=\"114\" style=\"stroke:var(--ink-faint);stroke-width:3\"/><line x1=\"460\" y1=\"130\" x2=\"480\" y2=\"138\" style=\"stroke:var(--ink-faint);stroke-width:3\"/><line x1=\"460\" y1=\"154\" x2=\"480\" y2=\"162\" style=\"stroke:var(--ink-faint);stroke-width:3\"/><line x1=\"460\" y1=\"178\" x2=\"480\" y2=\"186\" style=\"stroke:var(--ink-faint);stroke-width:3\"/><line x1=\"460\" y1=\"202\" x2=\"480\" y2=\"210\" style=\"stroke:var(--ink-faint);stroke-width:3\"/><line x1=\"320\" y1=\"40\" x2=\"320\" y2=\"300\" style=\"stroke:var(--line);stroke-width:1.2\"/><text x=\"173\" y=\"262\" text-anchor=\"middle\" font-size=\"30\" letter-spacing=\"4\" style=\"fill:var(--cinnabar)\">墨悲丝染</text><text x=\"470\" y=\"262\" text-anchor=\"middle\" font-size=\"30\" letter-spacing=\"4\" style=\"fill:var(--ink)\">诗赞羔羊</text><text x=\"173\" y=\"294\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">白丝下缸，提起来已经变色</text><text x=\"470\" y=\"294\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink-soft)\">白丝缝袄，五道针脚还是白的</text><text x=\"320\" y=\"326\" text-anchor=\"middle\" font-size=\"14\" style=\"fill:var(--ink-soft)\">《千字文》· 修身与人伦</text></svg>",
+        "caption": "同是白丝，两种去处。左边出自《墨子·所染》，右边出自《诗经·召南·羔羊》「素丝五紽」。"
+      },
+      {
+        "type": "p",
+        "text": "四个字怎么装得下一个故事？它本来就没打算装下。蒙学里的典故像晒干的香菇，看着小小一朵，先生拿水一泡，整个儿就胀开了：墨子是谁，他站在哪儿，丝怎么变的色，舜和桀又是怎么回事。孩子背的是干货，听的是发开以后的那一碗。"
+      },
+      {
+        "type": "h2",
+        "text": "回声会来，光阴不来"
+      },
+      {
+        "type": "quote",
+        "original": "空谷传声，虚堂习听。祸因恶积，福缘善庆。",
+        "translation": "空旷的山谷会传送声音，空荡的厅堂里能反复听到回声。灾祸是因为恶事积累而来，福分是因为行善的吉庆而来。"
+      },
+      {
+        "type": "p",
+        "text": "在没人的体育馆里拍一下手，声音会从四面墙上回来。书拿这件事打比方：你做了什么、说了什么，周围越空，回来的越响。《周易·系辞》有段话可以搭着读：「君子居其室，出其言善，则千里之外应之。」顺着这条线，后两句就接上了：恶事会攒，善事也会攒，攒够了就有回响。「恶积」对得上《系辞》的「恶不积不足以灭身」，「善庆」对得上《文言》的「积善之家，必有余庆」。善恶必有报应，是古人对祸福的一种解释，照录在此；从用字上看，这两句压着力气说的是那个「积」字。"
+      },
+      {
+        "type": "quote",
+        "original": "尺璧非宝，寸阴是竞。",
+        "translation": "直径一尺的璧玉算不得宝贝，一寸光阴却应当争取。"
+      },
+      {
+        "type": "p",
+        "text": "这句话的底子在《淮南子·原道训》，说圣人看轻一尺的玉璧，看重一寸的日影，理由是「时难得而易失也」。「寸阴」的「阴」是影子，日影挪一寸，就是那么一小会儿。算盘是这样打的：玉丢了，还有再得一块的机会；影子挪过去，谁也推不回来。所以越小的那个反而越贵。本书末尾还会再催一遍：「年矢每催，曦晖朗曜。」年月像箭，一支接一支。"
+      },
+      {
+        "type": "h2",
+        "text": "从父亲牵到君主的一根线"
+      },
+      {
+        "type": "quote",
+        "original": "资父事君，曰严与敬。孝当竭力，忠则尽命。",
+        "translation": "用侍奉父亲的心来侍奉君主，要讲的是严肃和恭敬。尽孝应当竭尽力量，尽忠就要献出生命。"
+      },
+      {
+        "type": "p",
+        "text": "这里的逻辑得慢慢看。《孝经·士章》说「资于事父以事君而敬同」，「资」是取用。推理是：孩子没见过君主，但天天见父亲；对父亲有敬，这份敬是现成的；把它搬过去用在君主身上，忠就有了。好比教孩子认大海，先端一盆水给他看。家是小号的国，国是大号的家，那个时代的秩序就是靠这根线缝起来的。"
+      },
+      {
+        "type": "p",
+        "text": "再看分量。《论语》里子夏的话是「事父母，能竭其力；事君，能致其身」，《千字文》前半意思照旧，后半换成「尽命」，把命直接写了上去，话说得更死。教一个刚识字的孩子「忠则尽命」，这是帝制时代的教法，放在当时的君臣关系里才看得明白。"
+      },
+      {
+        "type": "quote",
+        "original": "临深履薄，夙兴温凊。",
+        "translation": "要像面临深渊、脚踩薄冰那样小心；要早早起身，侍奉父母冬天温暖、夏天清凉。"
+      },
+      {
+        "type": "p",
+        "text": "「临深履薄」出自《诗经·小旻》：「战战兢兢，如临深渊，如履薄冰。」《论语》记曾子病重，把学生叫到床前，说看看我的脚，看看我的手，接着念的就是这几句诗，然后松了一口气：这辈子总算没把身体弄坏。你看，这就和开头的「岂敢毁伤」扣上了。「温凊」出自《礼记·曲礼》的「冬温而夏凊」，冬天替父母把铺盖弄暖，夏天替父母把席子弄凉。《三字经》里「香九龄，能温席」的黄香，做的是同一件事。"
+      },
+      {
+        "type": "quote",
+        "original": "容止若思，言辞安定。",
+        "translation": "仪容举止像在沉思那样庄重，言语对答要安详稳定。"
+      },
+      {
+        "type": "p",
+        "text": "这两句是《礼记》开篇那几个字「俨若思，安定辞」拆开重拼的。前面还有「似兰斯馨，如松之盛」「川流不息，渊澄取映」，兰、松、流水、深潭，四样东西从气味、姿态、动、静各说一面德行。再往后是「笃初诚美，慎终宜令」，开头好，收尾也要好。《诗经》早就叹过「靡不有初，鲜克有终」，开头人人有，结尾少有人有。"
+      },
+      {
+        "type": "quote",
+        "original": "存以甘棠，去而益咏。",
+        "translation": "人们留着召公歇息过的甘棠树；他虽已离去，人们却更加歌咏他。"
+      },
+      {
+        "type": "p",
+        "text": "修身修到这里，书递出了奖品：「学优登仕，摄职从政」，学好了去做官。这是从子夏的「学而优则仕」来的。做官做成什么样算好？它举的例子是一棵树。召公当年在棠梨树下歇过脚，他走了以后，百姓舍不得动那棵树，《诗经·甘棠》唱道「勿翦勿伐」。就像一位老师调走多年，他坐过的那把旧藤椅还摆在原处，谁也没提过要扔。对比一下后面讲功臣的那节「策功茂实，勒碑刻铭」，一个刻在石头上，一个长在树上，两种留名的办法，孩子都背到了。"
+      },
+      {
+        "type": "h2",
+        "text": "同一口缸里都有谁"
+      },
+      {
+        "type": "quote",
+        "original": "乐殊贵贱，礼别尊卑。上和下睦，夫唱妇随。",
+        "translation": "音乐按身份贵贱而有不同，礼仪按地位尊卑而有区别。在上的与在下的和睦相处，丈夫倡导，妻子跟随。"
+      },
+      {
+        "type": "p",
+        "text": "讲完自己，开始讲周围的人。头一句先把格子画好。音乐怎么分贵贱？古代乐舞排成的行列叫「佾」，按《左传》的说法，天子用八，诸侯用六，大夫用四，士用二。鲁国的季氏是大夫，在自家庭院里排出八佾来跳，孔子气得说「是可忍也，孰不可忍也」。连院子里站几排人跳舞，都是身份证明。"
+      },
+      {
+        "type": "p",
+        "text": "「夫唱妇随」的「唱」同「倡」，是领头。今天这个词多用来夸夫妻合拍，原来讲的却是谁走前面、谁跟后面。这一节派给女子的角色有三个：守贞的、跟随的、在家做「母仪」的；到本书末节又添一个，「妾御绩纺，侍巾帷房」，纺线、递手巾。那个时代的课本替女子留的位置，大体就是这些。"
+      },
+      {
+        "type": "figure",
+        "ftype": "关系图",
+        "svg": "<svg viewBox=\"0 0 640 420\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><line x1=\"320\" y1=\"212\" x2=\"320\" y2=\"48\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><line x1=\"320\" y1=\"212\" x2=\"110\" y2=\"110\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><line x1=\"320\" y1=\"212\" x2=\"530\" y2=\"110\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><line x1=\"320\" y1=\"212\" x2=\"90\" y2=\"212\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><line x1=\"320\" y1=\"212\" x2=\"550\" y2=\"212\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><line x1=\"320\" y1=\"212\" x2=\"110\" y2=\"314\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><line x1=\"320\" y1=\"212\" x2=\"530\" y2=\"314\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><line x1=\"320\" y1=\"212\" x2=\"320\" y2=\"376\" style=\"stroke:var(--ink-faint);stroke-width:1.2\"/><rect x=\"242\" y=\"18\" width=\"156\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"320\" y=\"43\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--cinnabar)\">君</text><text x=\"320\" y=\"66\" text-anchor=\"middle\" font-size=\"14.5\" style=\"fill:var(--ink)\">严与敬 · 尽命</text><rect x=\"32\" y=\"80\" width=\"156\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"110\" y=\"105\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--cinnabar)\">父</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" font-size=\"14.5\" style=\"fill:var(--ink)\">竭力 · 温凊</text><rect x=\"452\" y=\"80\" width=\"156\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"530\" y=\"105\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--cinnabar)\">傅</text><text x=\"530\" y=\"128\" text-anchor=\"middle\" font-size=\"14.5\" style=\"fill:var(--ink)\">外受傅训</text><rect x=\"12\" y=\"182\" width=\"156\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"90\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--cinnabar)\">母</text><text x=\"90\" y=\"230\" text-anchor=\"middle\" font-size=\"14.5\" style=\"fill:var(--ink)\">入奉母仪</text><rect x=\"472\" y=\"182\" width=\"156\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"550\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--cinnabar)\">夫妇</text><text x=\"550\" y=\"230\" text-anchor=\"middle\" font-size=\"14.5\" style=\"fill:var(--ink)\">夫唱妇随</text><rect x=\"32\" y=\"284\" width=\"156\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"110\" y=\"309\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--cinnabar)\">姑伯叔</text><text x=\"110\" y=\"332\" text-anchor=\"middle\" font-size=\"14.5\" style=\"fill:var(--ink)\">诸姑伯叔</text><rect x=\"452\" y=\"284\" width=\"156\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"530\" y=\"309\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--cinnabar)\">兄弟</text><text x=\"530\" y=\"332\" text-anchor=\"middle\" font-size=\"14.5\" style=\"fill:var(--ink)\">同气连枝</text><rect x=\"242\" y=\"346\" width=\"156\" height=\"60\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"320\" y=\"371\" text-anchor=\"middle\" font-size=\"18\" style=\"fill:var(--cinnabar)\">朋友</text><text x=\"320\" y=\"394\" text-anchor=\"middle\" font-size=\"14.5\" style=\"fill:var(--ink)\">切磨箴规</text><circle cx=\"320\" cy=\"212\" r=\"50\" style=\"fill:var(--paper);stroke:var(--cinnabar);stroke-width:2\"/><text x=\"320\" y=\"208\" text-anchor=\"middle\" font-size=\"22\" style=\"fill:var(--ink)\">此身</text><text x=\"320\" y=\"230\" text-anchor=\"middle\" font-size=\"13\" style=\"fill:var(--ink-soft)\">孩子自己</text></svg>",
+        "caption": "这一节给孩子画的人际图。每个方框上面是关系，下面是原文给它配的话。八条线里，只有朋友那条讲的是互相打磨，其余各条都带着上下、内外或血缘的安排。"
+      },
+      {
+        "type": "quote",
+        "original": "诸姑伯叔，犹子比儿。孔怀兄弟，同气连枝。",
+        "translation": "还有各位姑母、伯父、叔父；侄儿也比照自己的儿子看待。兄弟之间要深深关怀，因为同受一气，如同枝条相连。"
+      },
+      {
+        "type": "p",
+        "text": "「犹子」就是侄儿，来头却是丧服。《礼记·檀弓》说「兄弟之子犹子也，盖引而进之也」。古人用丧服的轻重标记亲疏，像一圈一圈的年轮，侄子本来在外面一圈，礼把他往里拉了一圈，和儿子站到一起。"
+      },
+      {
+        "type": "p",
+        "text": "「孔怀」更有意思。《诗经·常棣》说「死丧之威，兄弟孔怀」，「孔」是很，「怀」是思念，整句是说遇到死丧这样可怕的事，最牵挂你的是兄弟。后来的文人图省事，直接拿「孔怀」当兄弟的代称。《颜氏家训》为这事数落过陆机，说他信里写「有如孔怀」，照字面就成了「好像很想念」，实在不通。"
+      },
+      {
+        "type": "quote",
+        "original": "交友投分，切磨箴规。",
+        "translation": "结交朋友要意气相合，互相切磋琢磨、劝诫规正。"
+      },
+      {
+        "type": "p",
+        "text": "「切磨」出自《诗经·淇奥》的「如切如磋，如琢如磨」，本是加工骨、角、玉、石的手艺活。磨玉得有另一块硬东西来蹭，蹭的时候会响、会掉粉。所以书里的好朋友带一点硌人：「箴规」就是当面说你不对。这也接回了墨子那口缸，父母兄弟是生来就在里面的，朋友是少数能由自己挑的颜色。"
+      },
+      {
+        "type": "h2",
+        "text": "拧一把，看它掉不掉"
+      },
+      {
+        "type": "quote",
+        "original": "仁慈隐恻，造次弗离。节义廉退，颠沛匪亏。",
+        "translation": "仁爱、慈善、恻隐之心，在匆忙仓促时也不能离开。节操、正义、廉洁、谦退，在困顿流离时也不能亏缺。"
+      },
+      {
+        "type": "p",
+        "text": "颜色上没上牢，晾在架子上看不出来，得下水拧。书挑了两种拧法：「造次」是手忙脚乱，「颠沛」是跌倒落难。这一对来自《论语·里仁》：「君子无终食之间违仁，造次必于是，颠沛必于是。」道理很实在。端着一碗汤走平地，谁都稳；有人从背后撞你一下，汤还在不在碗里，才见手上的功夫。顺便一提，今天说「造次」是冒失、失礼，这里还是「仓促之间」的老意思。"
+      },
+      {
+        "type": "quote",
+        "original": "性静情逸，心动神疲。守真志满，逐物意移。",
+        "translation": "本性安静，情绪就安逸；心念躁动，精神就疲倦。守住本真，志意就充实；追逐外物，心意就随之转移。"
+      },
+      {
+        "type": "p",
+        "text": "最后一拧在心里，没有人推你，是你自己动了。《礼记·乐记》说「人生而静，天之性也；感于物而动，性之欲也」，《庄子·渔父》说「慎守其真」，这几句的味道就从那边来。好比一个人进集市买盐，看见糖人停一停，看见耍猴的停一停，天黑了空着手回家，腿还酸得要命。「逐物意移」，累就累在一路都在换目标。"
+      },
+      {
+        "type": "quote",
+        "original": "坚持雅操，好爵自縻。",
+        "translation": "坚定地保持高雅的操守，好的爵位自然会系到身上。"
+      },
+      {
+        "type": "p",
+        "text": "收尾这句藏着一次换义。「好爵」出自《周易》中孚卦：「我有好爵，吾与尔靡之。」本站译作「我有美酒，愿与你共享」，爵是酒器。到了《千字文》，酒杯变成了官位，「共享」的「靡」换成「系住」的「縻」：你把操守守住，官位自己会来拴你。讲了一整节德行，最后落到的好处还是做官，和前面「学优登仕」是同一条路。当时读书人眼里的前程长什么样，这四个字说得很坦白。"
+      },
+      {
+        "type": "figure",
+        "ftype": "古今义对比",
+        "svg": "<svg viewBox=\"0 0 640 316\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"90\" y=\"34\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:var(--ink-soft)\">词</text><text x=\"270\" y=\"34\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:var(--ink-soft)\">这一节里的意思</text><text x=\"515\" y=\"34\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:var(--ink-soft)\">今天的用法</text><line x1=\"20\" y1=\"48\" x2=\"620\" y2=\"48\" style=\"stroke:var(--ink-soft);stroke-width:1.5\"/><text x=\"90\" y=\"82\" text-anchor=\"middle\" font-size=\"19\" style=\"fill:var(--cinnabar)\">川流不息</text><text x=\"270\" y=\"82\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink)\">像河水长流，说德行不断</text><text x=\"515\" y=\"82\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink)\">车马行人往来不停</text><line x1=\"20\" y1=\"102\" x2=\"620\" y2=\"102\" style=\"stroke:var(--line);stroke-width:1.2\"/><text x=\"90\" y=\"134\" text-anchor=\"middle\" font-size=\"19\" style=\"fill:var(--cinnabar)\">造次</text><text x=\"270\" y=\"134\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink)\">仓促、匆忙之间</text><text x=\"515\" y=\"134\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink)\">冒失、失礼</text><line x1=\"20\" y1=\"154\" x2=\"620\" y2=\"154\" style=\"stroke:var(--line);stroke-width:1.2\"/><text x=\"90\" y=\"186\" text-anchor=\"middle\" font-size=\"19\" style=\"fill:var(--cinnabar)\">夫唱妇随</text><text x=\"270\" y=\"186\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink)\">丈夫领头，妻子跟从</text><text x=\"515\" y=\"186\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink)\">夫妻合拍、感情好</text><line x1=\"20\" y1=\"206\" x2=\"620\" y2=\"206\" style=\"stroke:var(--line);stroke-width:1.2\"/><text x=\"90\" y=\"238\" text-anchor=\"middle\" font-size=\"19\" style=\"fill:var(--cinnabar)\">志满</text><text x=\"270\" y=\"238\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink)\">志意充实，是好话</text><text x=\"515\" y=\"238\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink)\">志得意满，多带贬义</text><line x1=\"20\" y1=\"258\" x2=\"620\" y2=\"258\" style=\"stroke:var(--line);stroke-width:1.2\"/><text x=\"90\" y=\"290\" text-anchor=\"middle\" font-size=\"19\" style=\"fill:var(--cinnabar)\">好爵</text><text x=\"270\" y=\"290\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink)\">《周易》里是美酒，这里是官位</text><text x=\"515\" y=\"290\" text-anchor=\"middle\" font-size=\"15\" style=\"fill:var(--ink)\">日常已不用</text></svg>",
+        "caption": "五个词的古今两副样子。「志满」一项尤其值得对照：《礼记·曲礼》说「志不可满」，是告诫别自满；这里的「守真志满」却是说心里充实，同两个字，一贬一褒。"
+      },
+      {
+        "type": "h2",
+        "text": "耳朵先知道换了话题"
+      },
+      {
+        "type": "p",
+        "text": "这一节没有小标题，古书也没有分段，背书的孩子怎么知道讲到哪儿了？靠韵脚。前七个韵脚「常、伤、良、忘、长、量、羊」接着上一节的韵，一路是 ang。念到「克念作圣」，嘴形忽然收住，往后十五个韵脚换成了另一种声音。念到「礼别尊卑」又换一次，一直用到末尾的「縻」。"
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox=\"0 0 640 284\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"20\" y=\"34\" text-anchor=\"start\" font-size=\"16\" style=\"fill:var(--ink)\">讲身体、讲规矩</text><text x=\"620\" y=\"34\" text-anchor=\"end\" font-size=\"14\" style=\"fill:var(--ink-soft)\">阳韵，接着上一节 · 7 个</text><rect x=\"20.0\" y=\"46\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-faint)\"/><text x=\"38.5\" y=\"73\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">常</text><rect x=\"60.2\" y=\"46\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-faint)\"/><text x=\"78.7\" y=\"73\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">伤</text><rect x=\"100.4\" y=\"46\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-faint)\"/><text x=\"118.9\" y=\"73\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">良</text><rect x=\"140.60000000000002\" y=\"46\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-faint)\"/><text x=\"159.1\" y=\"73\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">忘</text><rect x=\"180.8\" y=\"46\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-faint)\"/><text x=\"199.3\" y=\"73\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">长</text><rect x=\"221.0\" y=\"46\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-faint)\"/><text x=\"239.5\" y=\"73\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">量</text><rect x=\"261.20000000000005\" y=\"46\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-faint)\"/><text x=\"279.7\" y=\"73\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">羊</text><text x=\"20\" y=\"126\" text-anchor=\"start\" font-size=\"16\" style=\"fill:var(--ink)\">讲德行、惜时、忠孝、名声</text><text x=\"620\" y=\"126\" text-anchor=\"end\" font-size=\"14\" style=\"fill:var(--ink-soft)\">古读去声 · 15 个</text><rect x=\"20.0\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"38.5\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">圣</text><rect x=\"60.2\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"78.7\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">正</text><rect x=\"100.4\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"118.9\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">听</text><rect x=\"140.60000000000002\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"159.1\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">庆</text><rect x=\"180.8\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"199.3\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">竞</text><rect x=\"221.0\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"239.5\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">敬</text><rect x=\"261.20000000000005\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"279.7\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">命</text><rect x=\"301.40000000000003\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"319.9\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">凊</text><rect x=\"341.6\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"360.1\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">盛</text><rect x=\"381.8\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"400.3\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">映</text><rect x=\"422.0\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"440.5\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">定</text><rect x=\"462.20000000000005\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"480.7\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">令</text><rect x=\"502.40000000000003\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"520.9\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">竟</text><rect x=\"542.6\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"561.1\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">政</text><rect x=\"582.8000000000001\" y=\"138\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--cinnabar-bg);stroke:var(--cinnabar)\"/><text x=\"601.3\" y=\"165\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">咏</text><text x=\"20\" y=\"218\" text-anchor=\"start\" font-size=\"16\" style=\"fill:var(--ink)\">讲人伦、讲守心</text><text x=\"620\" y=\"218\" text-anchor=\"end\" font-size=\"14\" style=\"fill:var(--ink-soft)\">支韵 · 11 个</text><rect x=\"20.0\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"38.5\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">卑</text><rect x=\"60.2\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"78.7\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">随</text><rect x=\"100.4\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"118.9\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">仪</text><rect x=\"140.60000000000002\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"159.1\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">儿</text><rect x=\"180.8\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"199.3\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">枝</text><rect x=\"221.0\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"239.5\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">规</text><rect x=\"261.20000000000005\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"279.7\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">离</text><rect x=\"301.40000000000003\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"319.9\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">亏</text><rect x=\"341.6\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"360.1\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">疲</text><rect x=\"381.8\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"400.3\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">移</text><rect x=\"422.0\" y=\"230\" width=\"37\" height=\"40\" rx=\"4\" style=\"fill:var(--paper);stroke:var(--ink);stroke-width:1.4\"/><text x=\"440.5\" y=\"257\" text-anchor=\"middle\" font-size=\"20\" style=\"fill:var(--ink)\">縻</text></svg>",
+        "caption": "本节三十三个韵脚，按念出来的先后排列，换韵的地方差不多就是换话题的地方。中间一组今天念来有平有去，如「听」「咏」，古音都可归在去声里押韵。"
+      },
+      {
+        "type": "p",
+        "text": "这就像坐火车打瞌睡，没看站牌，听见轮子声从平地变成过桥，也晓得到江边了。先生用不着说「下面讲第二部分」，孩子嘴里的声音已经替他说了。"
+      },
+      {
+        "type": "h2",
+        "text": "缸、丝、颜色"
+      },
+      {
+        "type": "p",
+        "text": "现在把整节拧成一根线。它对人的看法，全在「墨悲丝染」四个字里：人生下来像白丝，好坏要看后来泡在哪里。因为这样想，所以它先叫你爱惜料子；因为料子会吃色，所以一条一条规矩赶早往上加；因为颜色多半是旁边人给的，所以父母、师傅、兄弟、朋友挨个点名；又因为染上了还会掉，所以最后要在慌乱、落难、心动三个关口上各拧一把。"
+      },
+      {
+        "type": "p",
+        "text": "这套想法也解释了蒙学为什么要趁小。课本自己就是一口缸：孩子还不懂「忠则尽命」「女慕贞絜」是什么分量，声音已经先进去了。编书的人担心孩子被别处染坏，于是抢先染上自己选定的颜色。里面有改过、守信、惜时，也有尊卑和守贞，一缸下去，分不开。今天隔着一千多年回头看，倒是可以把颜色一样样认出来。"
+      },
+      {
+        "type": "p",
+        "text": "读完这一节，有三样东西可以随手带走："
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "一串钥匙。甘棠、孔怀、犹子、切磨、造次、临深履薄，日后在古诗文和旧书信里碰见，晓得它们各开哪扇门。",
+          "一种读法。同一节里，「罔谈彼短」是对谁都说得通的话，「夫唱妇随」是给某个位置的人定的规矩。两类话押着同一套韵，读的时候可以分开看。",
+          "一个问题。墨子看见的是丝，问的是缸。换到自己身上，也可以问一句：我现在这个颜色，是从哪儿来的？"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "回到那台洗衣机。粉了的白衬衫还是能穿，只是每次穿上，你都会想起那天是跟谁一起洗的。墨子叹的那口气，大概也就这么长。下一节，书把孩子从家里领出去，抬头看见的是「都邑华夏，东西二京」。"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《千字文》「修身与人伦」一节，原文与译文据本站；四节的划分为本站所加。互见：本书「天地与治世」「都邑与功业」「田园与日用」各节。",
+          "《墨子·所染》；《诗经》之《召南·羔羊》《召南·甘棠》《卫风·淇奥》《小雅·常棣》《小雅·小旻》《小雅·蓼莪》《大雅·荡》。",
+          "《孝经》之《开宗明义章》《士章》；《论语》之《学而》《八佾》《里仁》《泰伯》《子罕》《子张》。",
+          "《礼记》之《曲礼上》《檀弓上》《乐记》；《周易》中孚卦九二、坤卦《文言》、《系辞》上下；《道德经》二十五章；《庄子·渔父》。",
+          "《淮南子·原道训》（尺璧寸阴）；《左传·隐公五年》（舞佾之数）；崔瑗《座右铭》，收入《文选》；《世说新语·德行》（黄宪）；《颜氏家训·文章》（论「孔怀」）；《三字经》（黄香温席）。",
+          "韵脚归部参照《平水韵》。"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "白话千字文 · 都邑与功业",
+    "subtitle": "先抄门牌，再敲门：二百四十个字，走完两座京城和一张去不了的地图",
+    "centralIdea": "这一节用一韵到底的六十句，领着学童从京城走到边塞，把宫殿、典籍、功臣、山川的名字先存进嘴里，故事留给先生和日后的书去打开；它同时也把那个时代心目中的「天下」和座次一并教了下去。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "小时候跟着老人走过一条老街的人，大概都记得这种走法。老人一路走一路报：这是陈木匠家，那是下过南洋的李家，拐角那扇绿门，当年出过一个读书人。报完就往前走，一句不多讲。孩子只记住了一串门牌，门后头是什么事，要过好些年，问过好多回，才一扇一扇打开。《千字文》这一节，走的就是这样一条街。"
+      },
+      {
+        "type": "p",
+        "text": "只是这条街大得出奇。街口是洛阳和长安，街尾是巨野泽和洞庭湖。中间有宫殿、藏书楼、将相的府第、贵人的车队、记功的石碑，还站着从大禹到钟繇的十七位古人。全长六十句，二百四十个字。平均下来，一个人、一座山，往往只分到一两个字。"
+      },
+      {
+        "type": "p",
+        "text": "孩子念着念着就会拦住先生问：「磻溪」是谁？「绮」又是谁？这一问，课才真正开始。"
+      },
+      {
+        "type": "h2",
+        "text": "街口立着的几句话"
+      },
+      {
+        "type": "p",
+        "text": "《千字文》怎么编成、谁编的，本书第一篇已经讲过。这里只说位置：全书在本站分成四节，这是第三节。第一节《天地与治世》从天地讲到圣王，第二节《修身与人伦》讲怎么做人，那一节里有一句「学优登仕，摄职从政」，书读好了，就去做官。"
+      },
+      {
+        "type": "p",
+        "text": "那么，做官的人会看见什么？书的脑回路就从这里往下走：做官得去京城，所以先写两座都城；都城里有宫殿，于是推门进殿；殿里有书有人，于是写到藏书和将相；将相凭什么住大宅子？凭功劳，于是请出历史上立过功的人；功劳最后落在哪里？落在疆土上，于是末尾展开一张山川地图。六十句看着像一堆名词，中间其实有一根线牵着。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "items": [
+          "本站照录原书，当教育史文献来读。文中的世袭俸禄、封邑、以战功论英雄，都是那个时代的观念，讲清楚来历，不劝人照做。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "动身之前，先把几个容易念错的字过一遍："
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "邙 máng，泾 jīng，楹 yíng（殿前的柱子），弁 biàn（一种礼冠）",
+          "毂 gǔ（车轮的中心），磻 pán，虢 guó，碣 jié，岫 xiù（山洞）",
+          "「楼观」的观念 guàn，指高台上的楼阁；「傅说」的说念 yuè；「路侠」的侠通「夹」",
+          "「家给」的给念 jǐ，「更霸」的更念 gēng，轮流的意思"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "第一站：两座京城，先看靠着什么"
+      },
+      {
+        "type": "quote",
+        "original": "都邑华夏，东西二京。背邙面洛，浮渭据泾。",
+        "translation": "华夏的都城，有东、西两座京城。东京洛阳背靠邙山，面对洛水；西京长安临近渭水，依凭泾水。"
+      },
+      {
+        "type": "p",
+        "text": "介绍一座城，可以说它多大、多富、住了多少人。这四句一样都没说，只说它靠着谁。「背」和「面」是人的身体才有的动作，好比一个人坐在太师椅上，后背贴着邙山，脸朝着洛水。洛阳就这样坐下来了。长安旁边没写山，写的是两条河：「浮」和「据」，一个像漂在水边，一个像伸手按住。八个字，四个动词，两座城各有各的姿势。"
+      },
+      {
+        "type": "figure",
+        "ftype": "示意图",
+        "svg": "<svg viewBox=\"0 0 640 372\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"10\" y=\"40\" width=\"300\" height=\"270\" rx=\"4\" stroke-width=\"1\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><rect x=\"330\" y=\"40\" width=\"300\" height=\"270\" rx=\"4\" stroke-width=\"1\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"160\" y=\"26\" font-size=\"17\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">东京 · 洛阳</text><text x=\"480\" y=\"26\" font-size=\"17\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">西京 · 长安</text><path d=\"M40 118 L82 72 L112 104 L152 60 L196 108 L232 76 L278 118\" stroke-width=\"2\" style=\"fill:none;stroke:var(--ink-soft)\"/><text x=\"160\" y=\"136\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">邙山</text><rect x=\"105\" y=\"160\" width=\"110\" height=\"62\" rx=\"2\" stroke-width=\"2\" style=\"fill:none;stroke:var(--ink)\"/><text x=\"160\" y=\"197\" font-size=\"17\" text-anchor=\"middle\" style=\"fill:var(--ink)\">洛阳城</text><path d=\"M30 254 q21.666666666666668 -10 43.333333333333336 0 q21.666666666666668 10 43.333333333333336 0 q21.666666666666668 -10 43.333333333333336 0 q21.666666666666668 10 43.333333333333336 0 q21.666666666666668 -10 43.333333333333336 0 q21.666666666666668 10 43.333333333333336 0\" stroke-width=\"2\" style=\"fill:none;stroke:var(--ink-soft)\"/><text x=\"160\" y=\"287\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">洛水</text><text x=\"40\" y=\"197\" font-size=\"13\" text-anchor=\"start\" style=\"fill:var(--cinnabar)\">背靠山</text><text x=\"280\" y=\"197\" font-size=\"13\" text-anchor=\"end\" style=\"fill:var(--cinnabar)\">脸朝水</text><path d=\"M350 150 q21.833333333333332 -10 43.666666666666664 0 q21.833333333333332 10 43.666666666666664 0 q21.833333333333332 -10 43.666666666666664 0 q21.833333333333332 10 43.666666666666664 0 q21.833333333333332 -10 43.666666666666664 0 q21.833333333333332 10 43.666666666666664 0\" stroke-width=\"2\" style=\"fill:none;stroke:var(--ink-soft)\"/><text x=\"364\" y=\"180\" font-size=\"14\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\">渭水</text><path d=\"M362 66 C420 74 440 100 500 106 S572 126 592 151\" stroke-width=\"2\" style=\"fill:none;stroke:var(--ink-soft)\"/><text x=\"470\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">泾水</text><rect x=\"425\" y=\"196\" width=\"110\" height=\"62\" rx=\"2\" stroke-width=\"2\" style=\"fill:none;stroke:var(--ink)\"/><text x=\"480\" y=\"233\" font-size=\"17\" text-anchor=\"middle\" style=\"fill:var(--ink)\">长安城</text><text x=\"480\" y=\"287\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">两条水在城的北边会合</text><text x=\"160\" y=\"336\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">背邙面洛</text><text x=\"480\" y=\"336\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">浮渭据泾</text><text x=\"320\" y=\"360\" font-size=\"12\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">上北下南，只示方位</text></svg>",
+        "caption": "两座京城的坐法。洛阳夹在邙山与洛水之间；长安挨着渭水，泾水从西北来，汇进渭水。据「背邙面洛，浮渭据泾」所画，只示方位，不按比例。"
+      },
+      {
+        "type": "p",
+        "text": "教学童，这种句子特别好使。「背邙」对「面洛」，「浮渭」对「据泾」，动词对动词，地名对地名，念顺了，对仗的手感也有了。东汉的班固写过《两都赋》，张衡写过《二京赋》，铺开来都是长篇大文章。到了这里，两座城压到八个字，像把一大锅汤收成一小碗浓汁。日后读到那些大赋，舌头已经先认得这个味道。"
+      },
+      {
+        "type": "p",
+        "text": "不过有件事，念书的孩子未必知道。编书的周兴嗣是南朝梁的人，梁的都城在建康，就是今天的南京。那时候洛阳是北魏的都城，长安也在北魏手里。换句话说，开口第一句「都邑华夏，东西二京」，说的是两座寻常梁朝人去不了的城。这条街，从街口起就铺在书里。"
+      },
+      {
+        "type": "h2",
+        "text": "第二站：殿门一开，传出来的是《诗经》"
+      },
+      {
+        "type": "quote",
+        "original": "肆筵设席，鼓瑟吹笙。升阶纳陛，弁转疑星。",
+        "translation": "铺开竹筵，摆设坐席，弹起瑟，吹起笙。百官登上台阶，走进殿陛，冠上的玉饰转动，让人疑心是星星。"
+      },
+      {
+        "type": "p",
+        "text": "这几句写宫里的宴会。有意思的是，热闹是现写的，词却大半是借来的。「肆筵设席」四个字，一字不差地见于《诗经·大雅·行苇》；「鼓瑟吹笙」见于《小雅·鹿鸣》，原诗上一句就是「我有嘉宾」；「弁转疑星」化的是《卫风·淇奥》里的「会弁如星」，说君子帽子接缝处的玉闪得像星。"
+      },
+      {
+        "type": "p",
+        "text": "这好比办酒席，桌椅碗筷是从老祖宅里搬来的。孩子现在只管坐下吃，等哪天翻开《诗经》，读到《鹿鸣》，会忽然愣一下：这张桌子我坐过。蒙书常用这个办法：先让句子住进嘴里，出处以后再来认领。"
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox=\"0 0 640 364\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"20\" y=\"20\" width=\"600\" height=\"330\" rx=\"4\" stroke-width=\"1\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><rect x=\"230\" y=\"70\" width=\"180\" height=\"110\" rx=\"2\" stroke-width=\"2\" style=\"fill:none;stroke:var(--ink)\"/><text x=\"320\" y=\"104\" font-size=\"18\" text-anchor=\"middle\" style=\"fill:var(--ink)\">正殿</text><text x=\"320\" y=\"130\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">② 甲帐对楹</text><text x=\"320\" y=\"156\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">③ 鼓瑟吹笙</text><rect x=\"150\" y=\"84\" width=\"62\" height=\"82\" rx=\"4\" stroke-width=\"1\" style=\"fill:none;stroke:var(--ink-soft)\"/><text x=\"181\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">丙舍</text><text x=\"181\" y=\"142\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">①</text><rect x=\"428\" y=\"84\" width=\"62\" height=\"82\" rx=\"4\" stroke-width=\"1\" style=\"fill:none;stroke:var(--ink-soft)\"/><text x=\"459\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">丙舍</text><text x=\"459\" y=\"142\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">①</text><line x1=\"270\" y1=\"196\" x2=\"370\" y2=\"196\" stroke-width=\"2\" style=\"stroke:var(--ink)\"/><line x1=\"260\" y1=\"208\" x2=\"380\" y2=\"208\" stroke-width=\"2\" style=\"stroke:var(--ink)\"/><line x1=\"250\" y1=\"220\" x2=\"390\" y2=\"220\" stroke-width=\"2\" style=\"stroke:var(--ink)\"/><text x=\"320\" y=\"246\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">④ 升阶纳陛</text><circle cx=\"270\" cy=\"274\" r=\"4\" style=\"fill:var(--cinnabar)\"/><circle cx=\"295\" cy=\"266\" r=\"4\" style=\"fill:var(--cinnabar)\"/><circle cx=\"320\" cy=\"274\" r=\"4\" style=\"fill:var(--cinnabar)\"/><circle cx=\"345\" cy=\"266\" r=\"4\" style=\"fill:var(--cinnabar)\"/><circle cx=\"370\" cy=\"274\" r=\"4\" style=\"fill:var(--cinnabar)\"/><text x=\"320\" y=\"302\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">⑤ 弁转疑星</text><text x=\"320\" y=\"322\" font-size=\"12\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">冠上玉饰一转，亮成一片</text><rect x=\"36\" y=\"84\" width=\"88\" height=\"96\" rx=\"4\" stroke-width=\"1\" style=\"fill:none;stroke:var(--ink-soft)\"/><text x=\"80\" y=\"114\" font-size=\"16\" text-anchor=\"middle\" style=\"fill:var(--ink)\">广内殿</text><text x=\"80\" y=\"138\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">藏书</text><text x=\"80\" y=\"162\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">⑥ 右通</text><rect x=\"516\" y=\"84\" width=\"88\" height=\"96\" rx=\"4\" stroke-width=\"1\" style=\"fill:none;stroke:var(--ink-soft)\"/><text x=\"560\" y=\"114\" font-size=\"16\" text-anchor=\"middle\" style=\"fill:var(--ink)\">承明殿</text><text x=\"560\" y=\"138\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">文臣著述</text><text x=\"560\" y=\"162\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">⑦ 左达</text><text x=\"80\" y=\"204\" font-size=\"12\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">西</text><text x=\"560\" y=\"204\" font-size=\"12\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">东</text><text x=\"320\" y=\"50\" font-size=\"12\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">北</text><text x=\"320\" y=\"342\" font-size=\"12\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">南 · 百官由此上殿</text></svg>",
+        "caption": "跟着原文的次序进宫：①到⑦是「丙舍傍启」至「左达承明」八句依次提到的东西。古代宫殿坐北朝南，殿上的人面向南方，所以右手是西，左手是东。示意图，非考古复原。"
+      },
+      {
+        "type": "p",
+        "text": "再看八句的走法。先是两旁偏殿的门开了，再是帐幕对着柱子，酒席铺好，乐声起来，百官上台阶。然后分两路：右边通广内，左边到承明。「甲帐」有个来头，相传汉武帝用珍宝装饰帐子，分甲乙两等，甲帐供神，乙帐自己用。广内是汉代宫里藏书的地方，承明是文臣写文章的地方。宴席散了，脚步停在书房门口，下一站自然就是书。"
+      },
+      {
+        "type": "h2",
+        "text": "第三站：书房，然后是一条全是大宅的街"
+      },
+      {
+        "type": "quote",
+        "original": "既集坟典，亦聚群英。杜稿钟隶，漆书壁经。",
+        "translation": "这里既收集了三坟五典这类古书，也聚集了众多英才。有杜度的草书手稿和钟繇的隶书真迹，有漆写的竹简和孔宅墙壁中发现的经书。"
+      },
+      {
+        "type": "p",
+        "text": "书房里四样宝贝，四个字一摆就完。「坟典」是三坟五典，传说里最老的书，名字见于《左传·昭公十二年》，内容早没人见过。「杜稿」是东汉杜度的草书，「钟隶」是三国魏钟繇的隶书。最有故事的是「壁经」：汉代鲁恭王要扩建宫室，拆孔子的老宅，拆到墙里，掉出一批古文写的经书。好比翻修老屋，敲开一堵墙，里头砌着曾祖父的信。先生讲到这儿，底下多半没人打瞌睡。"
+      },
+      {
+        "type": "quote",
+        "original": "府罗将相，路侠槐卿。户封八县，家给千兵。",
+        "translation": "府第里罗列着将相，道路两旁排列着公卿。每户功臣有八县的封地，每家配给上千名士兵。"
+      },
+      {
+        "type": "p",
+        "text": "出了书房上大街，两边全是大人物的宅子。「槐卿」也是一块门牌：周代朝廷外面种三棵槐树，最高的三位大臣面对槐树站，后来「槐」就成了三公的代称。《古文观止》里苏轼那篇《三槐堂铭》，讲的也是这棵树。"
+      },
+      {
+        "type": "p",
+        "text": "接着是车队：高帽子，飘带，肥马，轻车。原文老老实实写了四个字，「世禄侈富」，世世代代领俸禄，阔气惯了。这是当时人眼里的体面，也是孩子被指着看的前程。同一本书的下一节《田园与日用》开头却说「治本于农，务兹稼穑」，还写到「饱饫烹宰，饥厌糟糠」：饱的时候连鱼肉都嫌腻，饿的时候有酒糟米糠也知足。八个县的粮食从哪儿来，把两节放在一起看，答案就出来了。种地的人，在这条街上没有门牌。"
+      },
+      {
+        "type": "quote",
+        "original": "策功茂实，勒碑刻铭。",
+        "translation": "谋划的功业盛大而真实，刻在石碑上，写成铭文。"
+      },
+      {
+        "type": "p",
+        "text": "车队走到尽头是一块碑。把功劳刻上石头，最出名的一回是东汉窦宪打败北匈奴，在燕然山刻石，执笔的正是写《两都赋》的班固。不过上一节《修身与人伦》还讲过另一种留名：「存以甘棠，去而益咏」。召公在甘棠树下歇过，人走了，百姓舍不得砍那棵树，还编成歌来唱。一种名声刻在石头上，一种长在树上，全书两样都收了。"
+      },
+      {
+        "type": "h2",
+        "text": "第四站：一个字后面，站着一个人"
+      },
+      {
+        "type": "quote",
+        "original": "磻溪伊尹，佐时阿衡。奄宅曲阜，微旦孰营。",
+        "translation": "磻溪的吕尚和商初的伊尹，都辅佐了当时的君主，伊尹官居阿衡。据有曲阜一带作为居地，若不是周公旦，谁能经营？"
+      },
+      {
+        "type": "p",
+        "text": "从这里起，门牌密了起来。第一节说过「吊民伐罪，周发殷汤」，讲的是周武王和商汤两位开国的君主。到这一节，轮到他们身边的人出场：吕尚帮周，伊尹帮汤。先认东家，隔了一节再认掌柜，前后正好接上。"
+      },
+      {
+        "type": "p",
+        "text": "麻烦在于四个字一句，名字放不下。怎么办？剪。有的留名，有的留姓，有的干脆拿他钓鱼的那条水来顶。磻溪就是一条水，相传吕尚在那里垂钓，遇见了周文王。"
+      },
+      {
+        "type": "figure",
+        "ftype": "分组表",
+        "svg": "<svg viewBox=\"0 0 640 354\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"10\" y=\"10\" width=\"620\" height=\"334\" rx=\"4\" stroke-width=\"1\" style=\"fill:var(--paper-raised);stroke:var(--line)\"/><text x=\"100\" y=\"40\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">剪法</text><text x=\"270\" y=\"40\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">书里剩下的字</text><text x=\"370\" y=\"40\" font-size=\"14\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\">门后面的人</text><line x1=\"10\" y1=\"56\" x2=\"630\" y2=\"56\" stroke-width=\"1.5\" style=\"stroke:var(--ink-soft)\"/><text x=\"100\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">只留名</text><text x=\"270\" y=\"87\" font-size=\"19\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">旦 · 说 · 何</text><text x=\"370\" y=\"86\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink)\">周公旦、傅说、萧何</text><line x1=\"24\" y1=\"104\" x2=\"616\" y2=\"104\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"100\" y=\"134\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">留名，四人连排</text><text x=\"270\" y=\"135\" font-size=\"19\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">起翦颇牧</text><text x=\"370\" y=\"134\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink)\">白起、王翦、廉颇、李牧</text><line x1=\"24\" y1=\"152\" x2=\"616\" y2=\"152\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"100\" y=\"182\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">只留姓</text><text x=\"270\" y=\"183\" font-size=\"19\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">杜 · 钟 · 韩</text><text x=\"370\" y=\"182\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink)\">杜度、钟繇、韩非</text><line x1=\"24\" y1=\"200\" x2=\"616\" y2=\"200\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"100\" y=\"230\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">留开头一个字</text><text x=\"270\" y=\"231\" font-size=\"19\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">绮</text><text x=\"370\" y=\"230\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink)\">绮里季（替「商山四皓」出场）</text><line x1=\"24\" y1=\"248\" x2=\"616\" y2=\"248\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"100\" y=\"278\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">拿地方顶人</text><text x=\"270\" y=\"279\" font-size=\"19\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">磻溪</text><text x=\"370\" y=\"278\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink)\">吕尚（在这条水边钓鱼）</text><line x1=\"24\" y1=\"296\" x2=\"616\" y2=\"296\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"100\" y=\"326\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">拿官名点人</text><text x=\"270\" y=\"327\" font-size=\"19\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">阿衡</text><text x=\"370\" y=\"326\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink)\">伊尹（商代官名）</text></svg>",
+        "caption": "这一节把人名装进四字句的六种剪法。「何」是萧何，「旦」是周公旦，单看一个字谁也猜不出，得有人在旁边讲。"
+      },
+      {
+        "type": "p",
+        "text": "这套剪法，第四节还会接着用：「布射僚丸，嵇琴阮啸」，四个字里塞两个人、两样绝活。好处是省字，坏处是没人讲就成了天书。所以这部书从来离不开先生。书给钥匙孔，钥匙在先生嘴里。"
+      },
+      {
+        "type": "quote",
+        "original": "桓公匡合，济弱扶倾。绮回汉惠，说感武丁。",
+        "translation": "齐桓公匡正天下、会合诸侯，救助弱小，扶持将倾的国家。绮里季等人挽回了汉惠帝的太子之位，傅说感应了商王武丁的梦。"
+      },
+      {
+        "type": "p",
+        "text": "来敲三扇门。「匡合」两个字，是从《论语·宪问》夫子的两句话里各抠了一个字：「一匡天下」和「桓公九合诸侯」。说「一匡天下」的那一章里，还有一句「微管仲，吾其被发左衽矣」，没有管仲，我们恐怕要披着头发、衣襟朝左开了。上面「微旦孰营」的「微」，正是这个「微」，意思是「要不是」。"
+      },
+      {
+        "type": "p",
+        "text": "「绮回汉惠」是一出宫廷戏。刘邦想废掉太子刘盈，太子这边照张良的主意，请来商山里四位白胡子老人。刘邦自己请了多年都请不动的人，如今站在太子身后，他一看就明白太子羽翼已成，废立的事作罢。事见《史记·留侯世家》。四位老人，书里只请「绮」一个字当代表。"
+      },
+      {
+        "type": "p",
+        "text": "「说感武丁」最像故事书。商王武丁梦见一位贤人，醒来派人照着模样去找，找到了傅说，请他做相。《孟子》说「傅说举于版筑之间」，版筑就是夯土筑墙。整条街上那么多宫墙，提到名字的人里，亲手筑过墙的大概只有他。"
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox=\"0 0 640 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"20\" y=\"16\" width=\"600\" height=\"248\" rx=\"6\" stroke-width=\"1.5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\"/><rect x=\"28\" y=\"24\" width=\"584\" height=\"232\" rx=\"4\" stroke-width=\"1\" style=\"fill:none;stroke:var(--line)\"/><text x=\"320\" y=\"104\" font-size=\"36\" text-anchor=\"middle\" style=\"fill:var(--ink)\">俊乂密勿</text><text x=\"320\" y=\"158\" font-size=\"36\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">多士寔宁</text><line x1=\"270\" y1=\"182\" x2=\"370\" y2=\"182\" stroke-width=\"1\" style=\"stroke:var(--ink-faint)\"/><text x=\"320\" y=\"211\" font-size=\"15\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">贤能的人勤勉努力，有这众多人才，国家才得以安宁</text><text x=\"320\" y=\"238\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">《千字文·都邑与功业》</text></svg>",
+        "caption": "把前面几扇门收在一处的两句。「多士寔宁」化自《诗经·大雅·文王》的「济济多士，文王以宁」，寔同「实」。"
+      },
+      {
+        "type": "p",
+        "text": "敲完门，书自己做了小结：「俊乂密勿，多士寔宁」。俊乂是贤能的人，密勿是勤勉的样子。国家安稳，靠的是一群人埋头出力。前面宫殿再高，也得有人撑着，这一句才是大梁。"
+      },
+      {
+        "type": "h2",
+        "text": "第五站：打仗的人，和没写出来的下半截"
+      },
+      {
+        "type": "quote",
+        "original": "假途灭虢，践土会盟。何遵约法，韩弊烦刑。",
+        "translation": "晋国向虞国借路，灭掉了虢国；又在践土召集诸侯会盟。萧何遵奉简约的法令，韩非困死于烦苛的刑法。"
+      },
+      {
+        "type": "p",
+        "text": "「假途灭虢」后来成了成语，四个字只报了半截，门后是一整套连环计。《古文观止》里《宫之奇谏假道》那篇就讲这件事："
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "送礼借路",
+            "text": "晋国拿良马和美玉送给虞国，要借虞国的路去打虢国。"
+          },
+          {
+            "title": "有人看穿",
+            "text": "虞国大夫宫之奇劝国君别借，说虞和虢就像嘴唇和牙齿，「唇亡齿寒」。国君没听。"
+          },
+          {
+            "title": "灭虢",
+            "text": "晋军穿过虞国，把虢国灭了。书里的四个字到此为止。"
+          },
+          {
+            "title": "回头灭虞",
+            "text": "晋军回程驻在虞国，顺手把虞国也灭了。这一步，要靠先生补。",
+            "badge": "书外"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "下一句「践土会盟」，说的是晋文公在城濮打赢楚国，召诸侯到践土结盟，见《左传·僖公二十八年》。前一句是晋献公的手段，后一句是晋文公的排场，父子两代的事挨着念，「晋楚更霸」的「晋」是怎么霸起来的，就有了眉目。这里的「更」是轮流，像两个人抢一把椅子，你坐一阵，我坐一阵。"
+      },
+      {
+        "type": "p",
+        "text": "「何遵约法」和「韩弊烦刑」是一副对子，拿「约」对「烦」，一简一繁，一褒一贬。细看史书，事情更绕一些：约法三章是刘邦进关中时定的，《汉书·刑法志》说三章后来不够用，萧何才参照秦法编成九章；韩非呢，《史记》记他死在秦国狱中，是李斯派人送去的毒药。四个字的对子像剪影，轮廓一眼认得，五官就看不见了。"
+      },
+      {
+        "type": "quote",
+        "original": "起翦颇牧，用军最精。宣威沙漠，驰誉丹青。",
+        "translation": "白起、王翦、廉颇、李牧，用兵最为精通。他们的威名远扬到沙漠，声誉借图画流传。"
+      },
+      {
+        "type": "p",
+        "text": "四位名将，一人一个字，两个秦国的，两个赵国的，当年是对手，在这里排成一队。「丹青」是红和青两种颜料，借来指画像。真正在北边跟匈奴打出威名的是李牧，《史记》说他常年驻守代地、雁门。巧的是，下一段地图上就有「雁门」。"
+      },
+      {
+        "type": "p",
+        "text": "画像上看不到的，是他们后来怎样。照《史记》的记载，白起在长平坑杀赵国降卒，最后被秦王赐剑自尽；李牧遭人离间，死在赵王手里；廉颇流落他乡，死在楚地。书只写「最精」，没写代价。古代童蒙课本讲打仗，大多停在功名这一面，今天读到这里，正好把下半截也看一看。"
+      },
+      {
+        "type": "h2",
+        "text": "最后一站：一张去不了的地图"
+      },
+      {
+        "type": "quote",
+        "original": "九州禹迹，百郡秦并。岳宗泰岱，禅主云亭。",
+        "translation": "九州都有大禹治水的足迹，上百个郡由秦的兼并而来。五岳以泰山为尊，祭地的禅礼主要在云云山和亭亭山举行。"
+      },
+      {
+        "type": "p",
+        "text": "街走到头，眼前忽然空了，是一片江山。开头两句讲这片地怎么来的：大禹一步一步走出来，秦国一郡一郡并进来。「百郡」是取个整数，秦刚统一时分三十六郡，郡数过百要到汉代。「禅」是帝王在泰山下的小山祭地，「云亭」两个字又是剪出来的：云云山，亭亭山。古人相信，天下坐稳了要去跟天地打声招呼，这是他们对皇权来历的一套讲法。另外「岳宗泰岱」有的本子作「恒岱」，那就成了恒山和泰山两座。"
+      },
+      {
+        "type": "quote",
+        "original": "雁门紫塞，鸡田赤城。昆池碣石，巨野洞庭。旷远绵邈，岩岫杳冥。",
+        "translation": "有雁门关和长城，有鸡田和赤城。有昆明池和碣石山，有巨野泽和洞庭湖。土地空旷辽远，绵延无际；山岩洞穴幽深昏暗。"
+      },
+      {
+        "type": "p",
+        "text": "八个地名一口气报完，一个动词都没有，像火车上听报站。紫塞是长城，崔豹《古今注》说秦筑长城的土是紫色的，所以叫这个名字。鸡田在西北塞外。赤城在哪儿，旧说不一，至今待考。昆池是汉武帝在长安城外挖的昆明池，用来练水军。"
+      },
+      {
+        "type": "p",
+        "text": "把前面那件事接回来：梁朝人念这张地图，泰山、雁门、碣石、巨野，当时都在北魏境内，除去说不清的赤城，稳稳落在自己这边的只有洞庭。一群南方孩子摇头晃脑，背的近乎是一张汉朝人的旧地图。第一节说「遐迩一体，率宾归王」，远近一家，都来归附。眼前的天下是两半，课本里的天下是整的。这大概是这一节最耐琢磨的地方：路断了，门牌还在，一代代孩子照旧念下去。"
+      },
+      {
+        "type": "h2",
+        "text": "三十个韵脚，一根绳子"
+      },
+      {
+        "type": "p",
+        "text": "这么多不相干的名字，孩子怎么记得住？靠声音。把这一节每两句的最后一个字抽出来，一共三十个："
+      },
+      {
+        "type": "figure",
+        "ftype": "韵脚表",
+        "svg": "<svg viewBox=\"0 0 640 398\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"20\" y=\"10\" width=\"600\" height=\"30\" rx=\"4\" stroke-width=\"1\" style=\"fill:none;stroke:var(--line)\"/><text x=\"320\" y=\"31\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">上一节收尾的韵脚：疲 · 移 · 縻</text><rect x=\"20\" y=\"50\" width=\"600\" height=\"306\" rx=\"4\" stroke-width=\"1.5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\"/><text x=\"46\" y=\"84\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\">两座京城</text><text x=\"230\" y=\"86\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">京</text><text x=\"314\" y=\"86\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">泾</text><text x=\"398\" y=\"86\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">惊</text><text x=\"482\" y=\"86\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">灵</text><line x1=\"40\" y1=\"99\" x2=\"600\" y2=\"99\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"46\" y=\"126\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\">殿上宴会</text><text x=\"230\" y=\"128\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">楹</text><text x=\"314\" y=\"128\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">笙</text><text x=\"398\" y=\"128\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">星</text><text x=\"482\" y=\"128\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">明</text><line x1=\"40\" y1=\"141\" x2=\"600\" y2=\"141\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"46\" y=\"168\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\">藏书与府第</text><text x=\"230\" y=\"170\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">英</text><text x=\"314\" y=\"170\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">经</text><text x=\"398\" y=\"170\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">卿</text><text x=\"482\" y=\"170\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">兵</text><line x1=\"40\" y1=\"183\" x2=\"600\" y2=\"183\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"46\" y=\"210\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\">车马与石碑</text><text x=\"230\" y=\"212\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">缨</text><text x=\"314\" y=\"212\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">轻</text><text x=\"398\" y=\"212\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">铭</text><line x1=\"40\" y1=\"225\" x2=\"600\" y2=\"225\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"46\" y=\"252\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\">辅佐的人</text><text x=\"230\" y=\"254\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">衡</text><text x=\"314\" y=\"254\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">营</text><text x=\"398\" y=\"254\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">倾</text><text x=\"482\" y=\"254\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">丁</text><text x=\"566\" y=\"254\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">宁</text><line x1=\"40\" y1=\"267\" x2=\"600\" y2=\"267\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"46\" y=\"294\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\">争霸与名将</text><text x=\"230\" y=\"296\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">横</text><text x=\"314\" y=\"296\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">盟</text><text x=\"398\" y=\"296\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">刑</text><text x=\"482\" y=\"296\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">精</text><text x=\"566\" y=\"296\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">青</text><line x1=\"40\" y1=\"309\" x2=\"600\" y2=\"309\" stroke-width=\"1\" style=\"stroke:var(--line)\"/><text x=\"46\" y=\"336\" font-size=\"15\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\">山川地图</text><text x=\"230\" y=\"338\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">并</text><text x=\"314\" y=\"338\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">亭</text><text x=\"398\" y=\"338\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">城</text><text x=\"482\" y=\"338\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">庭</text><text x=\"566\" y=\"338\" font-size=\"23\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">冥</text><rect x=\"20\" y=\"366\" width=\"600\" height=\"30\" rx=\"4\" stroke-width=\"1\" style=\"fill:none;stroke:var(--line)\"/><text x=\"320\" y=\"387\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">下一节开头的韵脚：穑 · 稷 · 陟</text></svg>",
+        "caption": "这一节三十个韵脚，从「京」到「冥」一路押到底；前一节的末尾、后一节的开头都是别的韵。用今天的普通话念，三十个字仍然全落在 ing 和 eng 上。"
+      },
+      {
+        "type": "p",
+        "text": "从「京」到「冥」，二百四十个字没有换过韵。好比晾衣裳，衣裳有长有短、有新有旧，绳子只有一根，一提绳头，整排都跟着起来。忘了「鸡田」后面是什么，嘴里那个 ing 的音会帮着往外拽：赤城，对了，赤城。原文本来不分节，本站在这里断开，断口恰好也是换韵的地方，念的人用耳朵就听得出来：换地方了。"
+      },
+      {
+        "type": "p",
+        "text": "有几个字得顺着韵念才对味。「困横」的横念 héng，说的是战国时连横的策略；「秦并」的并，照韵念平声，像「兵」。"
+      },
+      {
+        "type": "h2",
+        "text": "这条街到底教了什么"
+      },
+      {
+        "type": "p",
+        "text": "回头看，这一节同时干着三件事。第一件是识字，车、帐、碑、郡、塞、池，都是第一节讲天地时用不上的字。第二件是攒典故，《诗经》《左传》《论语》《史记》里的人和事，各留一两个字在孩子嘴里。第三件藏得最深，是给孩子一个「天下」的样子：中间是京城，京城里是君臣，君臣外面是疆土，谁算大人物，功劳怎么算，都排好了座次。"
+      },
+      {
+        "type": "pull",
+        "text": "名字先住进来，故事后来才敲门。"
+      },
+      {
+        "type": "p",
+        "text": "先记名字、后懂意思，听着像死记硬背。可放在那个年头想一想：一个村塾里也许只有几本书，孩子手边没有地图，也没有辞典。先让他把几十个名字背熟，等于先在墙上钉好一排钉子。以后听先生讲一段《史记》，看一出戏，过一座庙，新听来的东西才有地方挂。钉子本身不好看，也不能当衣裳穿，墙上有它没它，差别却很大。"
+      },
+      {
+        "type": "p",
+        "text": "座次这件事，今天就看得出偏处了。街上全是帝王将相，筑墙的、种地的、当兵的，都没有姓名；连「家给千兵」里那上千个人，也只是一户人家的排场。它教的是那个时代认得的天下，教得很有效，也把那个时代看不见的人，一起教漏了。"
+      },
+      {
+        "type": "h2",
+        "text": "读完可以带走的"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "读这一节，先挑声音，后挑意思。顺着三十个韵脚念通一遍，再回头查人名，比一上来逐字啃要省力。",
+          "碰到四个字的老话，多问一句「然后呢」。「假途灭虢」的然后是灭虞，「用军最精」的然后，是三位名将晚景凄凉，故事常常在后半截。",
+          "看一份名单，也看看名单上缺了谁。这一节是六世纪初一位南朝文臣眼里的天下，当史料读，漏掉的和写上的同样有话说。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "那条老街，后来的人多半还会再走一遍。陈木匠家的门也许早换了，可只要还记得那是陈木匠家，就总有机会停下来问一句：他当年，做过些什么？《千字文》报完了六十句门牌，末了停在「岩岫杳冥」，山洞深深，里面黑着，看不清。这倒像是给孩子留的话：名字都告诉你了，灯，以后自己点。"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《千字文·都邑与功业》（本章原文、译文与注释）",
+          "本书《天地与治世》《修身与人伦》《田园与日用》（互见句）",
+          "《诗经》：《大雅·行苇》「肆筵设席」、《小雅·鹿鸣》「鼓瑟吹笙」、《卫风·淇奥》「会弁如星」、《大雅·文王》「济济多士，文王以宁」",
+          "《论语·宪问》「一匡天下」「桓公九合诸侯」「微管仲」章；《孟子·告子下》「傅说举于版筑之间」",
+          "《左传》：僖公五年（假途灭虢）、僖公二十八年（践土之盟）、昭公十二年（三坟五典）；《古文观止·宫之奇谏假道》",
+          "《史记》：《殷本纪》《留侯世家》《老子韩非列传》《白起王翦列传》《廉颇蔺相如列传》；《汉书·刑法志》；《后汉书·窦宪传》（燕然刻石）",
+          "班固《两都赋》、张衡《二京赋》；崔豹《古今注》（紫塞）；苏轼《三槐堂铭》"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "白话千字文 · 田园与日用",
+    "subtitle": "韵脚换一次，场面换一处：从种谷交粮走到一盆洗澡水、四个语气词",
+    "centralIdea": "这一节看着杂，其实韵脚一换，场面就换：田里与官场、园子、屋里、手艺与光阴。前三节讲过天地、立身和功业，末一节把学童领回家门口，用过日子的次序去认手边的字，最后以「焉哉乎也」收尾。",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "一碗汤刚出锅，你端起来往桌边走。头一步还好，第二步指尖开始发烫，第三步只想赶紧撒手。碗一搁稳，两只手立刻去捏耳垂。这点狼狈，一千五百年前就有人写进了课本，只用了四个字：执热愿凉。写它的，正是那本用「天地玄黄」开头的《千字文》。"
+      },
+      {
+        "type": "p",
+        "text": "一本从宇宙洪荒讲起的书，讲到最后，讲起了烫手的东西、身上的泥垢、吃饱了嫌肉腻、大白天睡个午觉。头一回读到这里的人多半会愣一下：前面还是帝王将相、名山大川，怎么忽然走进了别人家的厨房和澡房？"
+      },
+      {
+        "type": "p",
+        "text": "更叫人摸不着头脑的是它的次序。种地挨着做官，做官挨着辞官；刚看完荷花，又去逛书摊；祭完祖宗写信，写完信洗澡，洗完澡跑出来一群受惊的驴。有点像外婆家的五斗橱，拉开一格是针线，再拉开一格是药方、粮票和一把旧钥匙。这一节就是《千字文》的五斗橱。东西看着杂，其实每一格都有把手，这个把手要用耳朵去找。"
+      },
+      {
+        "type": "h2",
+        "text": "耳朵先听出来的四间屋"
+      },
+      {
+        "type": "p",
+        "text": "这是全书的末一节，八十八句，三百五十二个字，占了三分之一还多，四节里数它最长。原书一路写下来，中间没有小标题，也没有空行。可是有一样东西一直在悄悄分段，那就是韵脚。"
+      },
+      {
+        "type": "p",
+        "text": "打个比方：你闭着眼睛跟人走进一座老宅，脚下先是土路，沙沙的；接着是石子径，咯吱响；再上木地板，咚咚的。谁也没报站，你却知道换地方了。《千字文》的韵脚就是脚下的声音。这一节前后换了几次韵，每换一次，眼前的场面也跟着换。"
+      },
+      {
+        "type": "figure",
+        "ftype": "结构图",
+        "svg": "<svg viewBox=\"0 0 480 430\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"10\" y=\"14\" width=\"460\" height=\"72\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><circle cx=\"44\" cy=\"50\" r=\"22\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.5\"/><text x=\"44\" y=\"57\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">职</text><text x=\"82\" y=\"39\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\">田里、官场、辞官</text><text x=\"82\" y=\"62\" font-size=\"15\" style=\"fill:var(--ink-soft)\">穑稷陟直敕色植极即逼</text><text x=\"456\" y=\"40\" font-size=\"14\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\">80 字</text><rect x=\"82\" y=\"72\" width=\"216\" height=\"5\" style=\"fill:var(--cinnabar);opacity:.55\"/><rect x=\"10\" y=\"96\" width=\"460\" height=\"72\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><circle cx=\"44\" cy=\"132\" r=\"22\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.5\"/><text x=\"44\" y=\"139\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">萧</text><text x=\"82\" y=\"121\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\">独居、园子</text><text x=\"82\" y=\"144\" font-size=\"15\" style=\"fill:var(--ink-soft)\">寥遥招条凋摇霄</text><text x=\"456\" y=\"122\" font-size=\"14\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\">56 字</text><rect x=\"82\" y=\"154\" width=\"151.20000000000002\" height=\"5\" style=\"fill:var(--cinnabar);opacity:.55\"/><rect x=\"10\" y=\"178\" width=\"460\" height=\"72\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><circle cx=\"44\" cy=\"214\" r=\"22\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.5\"/><text x=\"44\" y=\"221\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">阳</text><text x=\"82\" y=\"203\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\">书摊、饭桌、内室、祭祀</text><text x=\"82\" y=\"226\" font-size=\"15\" style=\"fill:var(--ink-soft)\">箱墙肠糠粮房煌床觞康尝惶详凉骧亡</text><text x=\"456\" y=\"204\" font-size=\"14\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\">128 字</text><rect x=\"82\" y=\"236\" width=\"345.6\" height=\"5\" style=\"fill:var(--cinnabar);opacity:.55\"/><rect x=\"10\" y=\"260\" width=\"460\" height=\"72\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><circle cx=\"44\" cy=\"296\" r=\"22\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.5\"/><text x=\"44\" y=\"303\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">啸</text><text x=\"82\" y=\"285\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\">巧艺、光阴、仪容</text><text x=\"82\" y=\"308\" font-size=\"15\" style=\"fill:var(--ink-soft)\">啸钓妙笑曜照劭庙眺诮</text><text x=\"456\" y=\"286\" font-size=\"14\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\">80 字</text><rect x=\"82\" y=\"318\" width=\"216\" height=\"5\" style=\"fill:var(--cinnabar);opacity:.55\"/><rect x=\"10\" y=\"342\" width=\"460\" height=\"72\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><circle cx=\"44\" cy=\"378\" r=\"22\" style=\"fill:none;stroke:var(--cinnabar);stroke-width:1.5\"/><text x=\"44\" y=\"385\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">马</text><text x=\"82\" y=\"367\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\">语助词</text><text x=\"82\" y=\"390\" font-size=\"15\" style=\"fill:var(--ink-soft)\">者也</text><text x=\"456\" y=\"368\" font-size=\"14\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\">8 字</text><rect x=\"82\" y=\"400\" width=\"21.6\" height=\"5\" style=\"fill:var(--cinnabar);opacity:.55\"/></svg>",
+        "caption": "《田园与日用》的换韵地图。圆圈里是韵部名，第二行是全部韵脚字，横条的长短是这一段的字数，合计三百五十二字。韵部依平水韵；场面的名目是本篇归纳的。"
+      },
+      {
+        "type": "p",
+        "text": "头一间屋的韵脚今天听着最散：穑念 sè，稷念 jì，直念 zhí，逼念 bī。它们在古音里同属入声职韵，字音短促，收得很急。换成粤语来念，这十个字的收尾仍旧整整齐齐。念得出来，就等于摸到了那条土路。"
+      },
+      {
+        "type": "callout",
+        "tone": "mute",
+        "items": [
+          "这一节里有交粮、有婢妾、有嫡长子继承，也有诛杀贼盗。本站照录原书，把它当一份南朝留下来的识字教材来读：旧规矩照实讲，注明它的时代，不劝人照做。《千字文》的编者和体例，本书第一篇已经讲过。"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "第一间：从田里到官场，再把官印解下来"
+      },
+      {
+        "type": "quote",
+        "original": "治本于农，务兹稼穑。俶载南亩，我艺黍稷。",
+        "translation": "治国的根本在于农业，要致力于播种和收获。开始在向阳的田地里耕作，我种下黍子和谷子。"
+      },
+      {
+        "type": "p",
+        "text": "稼（jià）是播种，穑（sè）是收割，两个字合起来就是一年的农活。俶载（chù zǎi）是动手开干。后两句都从《诗经》搬来：「俶载南亩」见《小雅·大田》，「我艺黍稷」见《小雅·楚茨》，诗里写作「我蓺黍稷」。孩子背的是课本，背进肚子的已经是两行诗。"
+      },
+      {
+        "type": "p",
+        "text": "这里还藏着一件好玩的事。全书一千个字，每个字只许露一次面，「我」字当然也只有一次。它没有出现在修身那一节，也没有出现在帝王将相中间，偏偏落在这里：我，在种谷子。"
+      },
+      {
+        "type": "quote",
+        "original": "税熟贡新，劝赏黜陟。",
+        "translation": "庄稼成熟后缴纳赋税，把新谷进贡；对耕作者加以劝勉奖赏，按成绩贬退或提升。"
+      },
+      {
+        "type": "p",
+        "text": "黜陟（chù zhì），一个是降，一个是升。书的脑回路是这样的：粮食是国家的底子，所以要有人种；种出来要交税，所以要有人管；管得好坏得有个说法，所以有赏有罚、有升有降。短短八个字，镜头已经从田埂挪进了衙门。本书《天地与治世》说「秋收冬藏」，那是老天爷的时间表；到了这里，同一个秋天多出一张税单。"
+      },
+      {
+        "type": "p",
+        "text": "接下来讲人在衙门里怎么站稳。先请出两位榜样。一位是孟轲，就是孟子，取他的质朴；一位是史鱼，春秋时卫国的大夫，取他的直。《论语·卫灵公》里孔子夸过他：「直哉史鱼！邦有道，如矢；邦无道，如矢。」国家太平，他直得像箭；国家乱了，他还是直得像箭。"
+      },
+      {
+        "type": "quote",
+        "original": "聆音察理，鉴貌辨色。",
+        "translation": "听人说话要审察其中的道理，看人容貌要辨别他的神色。"
+      },
+      {
+        "type": "p",
+        "text": "奇怪的是，刚夸完直，马上教人察言观色。这两样怎么摆在一起？可以想想老船工。船头要对准一个方向，这是直；眼睛却得时时盯着水纹，这是察。只会直着开，早晚撞上礁石。史鱼给的是船头，后面这几句给的是看水的眼睛。"
+      },
+      {
+        "type": "quote",
+        "original": "省躬讥诫，宠增抗极。",
+        "translation": "反省自己，留意别人的讥讽和告诫；荣宠增加时，要防备到了极点。"
+      },
+      {
+        "type": "p",
+        "text": "看水看到最后，看见的是最险的一段：越来越得宠。这好比爬梯子，脚下每高一级，风就大一点，到了顶上那一级，再抬脚就踩空了。所以紧接着就是下梯子的话。"
+      },
+      {
+        "type": "quote",
+        "original": "殆辱近耻，林皋幸即。两疏见机，解组谁逼。",
+        "translation": "临近危险和耻辱时，幸而可以退到山林水边。疏广、疏受看出了事情的苗头，解下官印辞官而去，又有谁逼迫他们呢？"
+      },
+      {
+        "type": "p",
+        "text": "殆（dài）是危险，皋（gāo）是水边的地。底下垫着的是《道德经》四十四章的「知足不辱，知止不殆，可以长久」。两疏是西汉的疏广和侄子疏受，一个做太子太傅，一个做太子少傅，叔侄同时教太子，风光到了头，两人一齐告老还乡，事见《汉书·疏广传》。组是系官印的丝带，解组，就是把那根带子解下来。同是蒙学书，《幼学琼林》干脆拿它当词条教：「告致仕曰解组。」"
+      },
+      {
+        "type": "p",
+        "text": "韩愈后来在《送杨少尹序》里还替他们补过送别的场面：「公卿设供张，祖道都门外，车数百两。」几百辆车停在城门外，路边的人看着看着就哭了。"
+      },
+      {
+        "type": "p",
+        "text": "最有力的是末尾那个「谁逼」。本书《修身与人伦》说过「学优登仕，摄职从政」，那是上台的路；《都邑与功业》里「高冠陪辇，驱毂振缨」，那是台上的风光。到这里，书把下台的门也指给孩子看，还特意说明，门是自己推开的。"
+      },
+      {
+        "type": "h2",
+        "text": "第二间：没了公文的人，有了一个园子"
+      },
+      {
+        "type": "quote",
+        "original": "索居闲处，沉默寂寥。求古寻论，散虑逍遥。欣奏累遣，戚谢欢招。",
+        "translation": "独自居住，悠闲度日，沉默不语，寂静清淡。探求古人的事，寻找他们的议论，排遣思虑，自在逍遥。喜悦进来，牵累就打发走了；忧愁辞去，欢乐就招来了。"
+      },
+      {
+        "type": "p",
+        "text": "韵脚一换，调子立刻慢下来。前面是短促的入声，这里是寥、遥、招，尾音拖得长长的，像把一扇重门慢慢推上。"
+      },
+      {
+        "type": "p",
+        "text": "「欣奏累遣，戚谢欢招」八个字写得很有意思。它把心情写成了客人：高兴递了帖子进门，累赘就被打发走；忧愁起身告辞，快活便被招呼进来。心就是一间客厅，座位有限，来一位就得走一位。索居（suǒ jū）是独住，《礼记·檀弓上》里子夏说过「吾离群而索居亦已久矣」，那是一句认错的话，怪自己离开朋友太久。到了这里，同一个词成了清福。顺带一提，「戚谢欢招」的「戚」是忧愁，繁体写作「慼」，和后面「亲戚故旧」的「戚」原本是两个字，简化以后才碰了面。"
+      },
+      {
+        "type": "p",
+        "text": "心里安静了，眼睛才看得见院子。"
+      },
+      {
+        "type": "quote",
+        "original": "渠荷的历，园莽抽条。枇杷晚翠，梧桐早凋。",
+        "translation": "池塘里的荷花光彩鲜明，园中的草木抽出枝条。枇杷到岁晚仍然青翠，梧桐却早早凋落。"
+      },
+      {
+        "type": "figure",
+        "ftype": "时间线",
+        "svg": "<svg viewBox=\"0 0 480 322\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"155\" y=\"30\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">春</text><text x=\"245\" y=\"30\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">夏</text><line x1=\"200\" y1=\"42\" x2=\"200\" y2=\"318\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:3 4\"/><text x=\"335\" y=\"30\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">秋</text><line x1=\"290\" y1=\"42\" x2=\"290\" y2=\"318\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:3 4\"/><text x=\"425\" y=\"30\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">冬</text><line x1=\"380\" y1=\"42\" x2=\"380\" y2=\"318\" style=\"stroke:var(--line);stroke-width:1;stroke-dasharray:3 4\"/><text x=\"14\" y=\"76\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\">园中草木</text><rect x=\"114\" y=\"54\" width=\"172\" height=\"34\" rx=\"17\" style=\"fill:var(--paper-raised)\"/><rect x=\"114\" y=\"54\" width=\"172\" height=\"34\" rx=\"17\" style=\"fill:var(--cinnabar);fill-opacity:.16;stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"200\" y=\"76\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">抽条、长满</text><text x=\"14\" y=\"130\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\">渠中荷花</text><rect x=\"204\" y=\"108\" width=\"82\" height=\"34\" rx=\"17\" style=\"fill:var(--paper-raised)\"/><rect x=\"204\" y=\"108\" width=\"82\" height=\"34\" rx=\"17\" style=\"fill:var(--cinnabar);fill-opacity:.16;stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"245\" y=\"130\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">的历</text><text x=\"14\" y=\"184\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\">梧桐</text><rect x=\"114\" y=\"162\" width=\"172\" height=\"34\" rx=\"17\" style=\"fill:var(--paper-raised)\"/><rect x=\"114\" y=\"162\" width=\"172\" height=\"34\" rx=\"17\" style=\"fill:var(--cinnabar);fill-opacity:.16;stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"200\" y=\"184\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">一树绿叶</text><text x=\"14\" y=\"184\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\"></text><rect x=\"296\" y=\"162\" width=\"78\" height=\"34\" rx=\"17\" style=\"fill:var(--paper-raised)\"/><rect x=\"296\" y=\"162\" width=\"78\" height=\"34\" rx=\"17\" style=\"fill:none;fill-opacity:.16;stroke:var(--cinnabar);stroke-width:1.2;stroke-dasharray:4 4\"/><text x=\"335\" y=\"184\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">早凋</text><text x=\"14\" y=\"238\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\">枇杷</text><rect x=\"114\" y=\"216\" width=\"352\" height=\"34\" rx=\"17\" style=\"fill:var(--paper-raised)\"/><rect x=\"114\" y=\"216\" width=\"352\" height=\"34\" rx=\"17\" style=\"fill:var(--cinnabar);fill-opacity:.16;stroke:var(--cinnabar);stroke-width:1.2\"/><text x=\"290\" y=\"238\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">一路绿到岁晚，叫晚翠</text><text x=\"14\" y=\"292\" font-size=\"16\" font-weight=\"700\" style=\"fill:var(--ink)\">陈根落叶</text><rect x=\"296\" y=\"270\" width=\"170\" height=\"34\" rx=\"17\" style=\"fill:var(--paper-raised)\"/><rect x=\"296\" y=\"270\" width=\"170\" height=\"34\" rx=\"17\" style=\"fill:none;fill-opacity:.16;stroke:var(--cinnabar);stroke-width:1.2;stroke-dasharray:4 4\"/><text x=\"381\" y=\"292\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">委翳、飘摇</text></svg>",
+        "caption": "一个园子的四季。实框是青绿，虚框是凋落：梧桐退得最早，枇杷守到最后。原文只点了「早」「晚」两个字，各占哪几季是按草木的习性标的。"
+      },
+      {
+        "type": "p",
+        "text": "的历，读 dì lì，光彩鲜明的样子。这两组对子，正是旧时教孩子对句的好样子：水里对陆上，抽芽对开花，早对晚，凋对翠，枇杷和梧桐又都是木字旁的两个字。孩子一口气认下四个带「木」的字，还顺便知道了哪种树冬天不掉叶子。「枇杷晚翠」四个字后来有了自己的命，昆明有座园子就叫晚翠园，汪曾祺写过一篇《晚翠园曲会》，说园名就是从《千字文》里摘的。"
+      },
+      {
+        "type": "quote",
+        "original": "陈根委翳，落叶飘摇。游鹍独运，凌摩绛霄。",
+        "translation": "老根枯萎倒伏，落叶随风飘荡。鹍鸟独自翱翔，直上高空，迫近赤色的云霄。"
+      },
+      {
+        "type": "p",
+        "text": "园子里根枯叶落，眼看要写出一派萧条，它忽然把头一抬：一只大鸟正往红色的高云里去。鹍（kūn）是古书里像鹤的大鸟，也有人说同《庄子》里的「鲲」。低头是烂在地里的根，抬头是飞到顶上的鸟，一上一下，园子就大了。"
+      },
+      {
+        "type": "h2",
+        "text": "第三间：书摊、饭桌、洗澡水"
+      },
+      {
+        "type": "p",
+        "text": "韵脚换成阳韵，声音敞亮起来：箱、墙、肠、糠，张开嘴就有。这一段最长，写的全是屋里的事。"
+      },
+      {
+        "type": "quote",
+        "original": "耽读玩市，寓目囊箱。易輶攸畏，属耳垣墙。",
+        "translation": "王充沉迷读书，在街市的书铺里流连，眼睛所看的都是书袋书箱。说话轻率是应当畏惧的，要防着墙外有人贴耳偷听。"
+      },
+      {
+        "type": "p",
+        "text": "在书摊前赖着不走的，是东汉的王充，后来写《论衡》的那一位。《后汉书》本传说他家里穷，没有书，就常到洛阳的书铺去看人家卖的书，看一遍就能背下来。搬到今天，就是坐在书店地板上看完一整本的那种人。"
+      },
+      {
+        "type": "p",
+        "text": "下一句转去管嘴。輶（yóu）是轻，易輶就是说话轻飘飘。「属耳」的「属」读 zhǔ，贴着的意思，出自《诗经·小雅·小弁》：「君子无易由言，耳属于垣。」俗话里的「隔墙有耳」，说的就是这幅画面。《修身与人伦》里已经叮嘱过「罔谈彼短」，那里讲的是厚道；这里讲的是安全，墙那边真的可能有人。"
+      },
+      {
+        "type": "quote",
+        "original": "具膳餐饭，适口充肠。饱饫烹宰，饥厌糟糠。",
+        "translation": "准备饭菜，用餐吃饭，适合口味、填饱肚子就行。饱的时候，连烹煮宰杀的鱼肉也吃腻；饿的时候，有酒糟米糠也就满足。"
+      },
+      {
+        "type": "p",
+        "text": "饫（yù）是吃饱吃腻，「厌」在这里是满足。谁都有过这种经验：宴席散场前端上来的那条鱼，没人动筷子；爬山爬到下午两点，半块冷饼吃出了肉味。鱼没变，饼也没变，变的是肚子。前面《天地与治世》报过一份菜单，「果珍李柰，菜重芥姜」，教的是东西的名字；到了饭桌上，教的是吃东西的人。"
+      },
+      {
+        "type": "quote",
+        "original": "亲戚故旧，老少异粮。妾御绩纺，侍巾帷房。纨扇圆洁，银烛炜煌。",
+        "translation": "亲戚和旧友来了，老人和年少的人要用不同的饭食款待。婢妾从事纺织，在内室捧着巾帕侍奉主人。绢制的扇子又圆又洁白，银白的蜡烛辉煌明亮。"
+      },
+      {
+        "type": "p",
+        "text": "「老少异粮」有老规矩作底，《礼记·王制》说「五十异粻，六十宿肉」，粻就是粮，人到五十，饭食要另备细软的。"
+      },
+      {
+        "type": "p",
+        "text": "再往下，这户人家的底细就露出来了。有婢妾纺线、捧手巾，点银烛，睡象牙装饰的床，这可不是普通农家。开头那句「我艺黍稷」，下田的多半另有其人。这里的田园，是有田庄、有仆妾的人家眼里的田园；把侍妾和扇子、蜡烛排在一串里数过去，在那个时代的课本里是平常事，今天读来扎眼，也正好让人看清当年的门第。"
+      },
+      {
+        "type": "quote",
+        "original": "昼眠夕寐，蓝笋象床。弦歌酒宴，接杯举觞。矫手顿足，悦豫且康。",
+        "translation": "白天小睡，夜晚安寝，有青竹编的席子和象牙装饰的床。奏乐唱歌，摆设酒宴，接过杯子，举起酒器。举手顿脚地起舞，心中喜悦而且安康。"
+      },
+      {
+        "type": "p",
+        "text": "蓝笋是青竹篾编的席子。这里的「昼眠」值得会心一笑。《论语·公冶长》里，学生宰予白天睡觉，孔子气得说「朽木不可雕也」。同样是睡午觉，书院里挨骂，退休以后躺在竹席上，就成了福气。酒宴也有两副面孔：《都邑与功业》写宫里是「肆筵设席，鼓瑟吹笙」，官员按台阶排着走；家里喝酒，手舞足蹈也没人管。"
+      },
+      {
+        "type": "quote",
+        "original": "嫡后嗣续，祭祀烝尝。稽颡再拜，悚惧恐惶。",
+        "translation": "嫡长子继承家业，延续后代，按时举行秋冬等四时祭祀。叩头至地，拜了又拜，心怀恭敬戒惧和惶恐。"
+      },
+      {
+        "type": "p",
+        "text": "刚才还在跳舞，一转身全家跪下了。嫡（dí）指正妻，也指正妻生的孩子，《幼学琼林》讲得最直白：「正妻谓之嫡，众妾谓之庶。」家业和祭祀归嫡长子，是宗法社会的继承规矩，婢妾生的孩子排在后头。烝（zhēng）是冬祭，尝是秋祭，稽颡（qǐ sǎng）是额头碰地，旧礼里极重的一种。有意思的是，《楚茨》那首诗也是从「我蓺黍稷」一路写到「以往烝尝」：地里长出粮食，粮食酿酒做饭，酒饭端给祖宗。这一节把种地放在开头，把祭祀放在后半，中间塞进去的是一整个家。"
+      },
+      {
+        "type": "quote",
+        "original": "笺牒简要，顾答审详。骸垢想浴，执热愿凉。",
+        "translation": "书信要简明扼要，回答问话要审慎周详。身上有了污垢就想洗澡，手里拿着热东西就希望凉下来。"
+      },
+      {
+        "type": "p",
+        "text": "写信要短，答话要细，为什么一个求少，一个求多？信是自己开口，啰嗦了浪费人家工夫；答话是人家在问，说漏了要误事。一短一细，都是替对面那个人着想。"
+      },
+      {
+        "type": "p",
+        "text": "然后就到了开头那碗汤。骸是身体，垢是泥。「执热」有两种读法：一种是手里拿着烫东西；一种是人苦于炎热，一身暑气。站内译文取前一种。它的出处是《诗经·大雅·桑柔》：「谁能执热，逝不以濯。」诗里说的是治国，国事烫手，得赶紧用对法子，孟子也引过这两句来劝人行仁政。到了《千字文》，大道理被卸下来，只剩一双烫红的手。一句说治国的诗，就这样变回了过日子的话。"
+      },
+      {
+        "type": "figure",
+        "ftype": "金句卡",
+        "svg": "<svg viewBox=\"0 0 480 250\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"12\" y=\"12\" width=\"456\" height=\"226\" rx=\"10\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar);stroke-width:1.5\"/><rect x=\"20\" y=\"20\" width=\"440\" height=\"210\" rx=\"6\" style=\"fill:none;stroke:var(--line);stroke-width:1\"/><text x=\"240\" y=\"92\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\" letter-spacing=\"6\" style=\"fill:var(--ink)\">骸垢想浴</text><text x=\"240\" y=\"142\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\" letter-spacing=\"6\" style=\"fill:var(--cinnabar)\">执热愿凉</text><line x1=\"180\" y1=\"164\" x2=\"300\" y2=\"164\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"240\" y=\"192\" font-size=\"15\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">身上有泥就想洗澡，手里烫了就盼着凉</text><text x=\"240\" y=\"216\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">《千字文 · 田园与日用》</text></svg>",
+        "caption": "从「宇宙洪荒」写到一盆洗澡水。这八个字里没有圣贤，也没有功业，三岁孩子和八十老人都听得懂。"
+      },
+      {
+        "type": "quote",
+        "original": "驴骡犊特，骇跃超骧。诛斩贼盗，捕获叛亡。",
+        "translation": "驴子、骡子、牛犊、公牛，受惊跳跃，昂首奔驰。诛杀盗贼，捕捉叛乱逃亡的人。"
+      },
+      {
+        "type": "p",
+        "text": "犊（dú）是小牛，特是公牛，骧（xiāng）是昂头飞奔。洗澡后头怎么跟着牲口，牲口后头怎么跟着贼？把十六个字当一组镜头看就通了：前一半都在跑，后一半都在追。栏里的牲口惊了要拦，家里进了贼要抓。「诛斩」二字下得很重，这是当时官府的口气。为一家一户的安稳日子，墙外站着的是刀。"
+      },
+      {
+        "type": "h2",
+        "text": "第四间：八个手艺人，和一支催人的箭"
+      },
+      {
+        "type": "p",
+        "text": "韵脚换到啸韵，头一个韵脚字刚好就是「啸」。一口气出来八个人，每人只分到两个字：前一个是人，后一个是本事。这是给孩子的压缩包，先背下来，往后每遇到一个人，就解开一格。"
+      },
+      {
+        "type": "quote",
+        "original": "布射僚丸，嵇琴阮啸。恬笔伦纸，钧巧任钓。释纷利俗，并皆佳妙。",
+        "translation": "吕布善于射箭，熊宜僚善于抛弄弹丸；嵇康善于弹琴，阮籍善于长啸。蒙恬造笔，蔡伦造纸；马钧心思巧妙，任公子善于钓鱼。他们有的化解纷争，有的便利世俗，都是美好巧妙的。"
+      },
+      {
+        "type": "figure",
+        "ftype": "分组表",
+        "svg": "<svg viewBox=\"0 0 480 344\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"10\" y=\"12\" width=\"148\" height=\"320\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><text x=\"84\" y=\"42\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">释纷</text><text x=\"84\" y=\"63\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">替人解开争端</text><line x1=\"24\" y1=\"74\" x2=\"144\" y2=\"74\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"84\" y=\"102\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">吕布 · 射</text><text x=\"84\" y=\"124\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">一箭劝退两家兵</text><text x=\"84\" y=\"143\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">三国志</text><text x=\"84\" y=\"180\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">熊宜僚 · 丸</text><text x=\"84\" y=\"202\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">弄丸而两家难解</text><text x=\"84\" y=\"221\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">庄子 · 徐无鬼</text><rect x=\"166\" y=\"12\" width=\"148\" height=\"320\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><text x=\"240\" y=\"42\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">利俗</text><text x=\"240\" y=\"63\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">方便大家过日子</text><line x1=\"180\" y1=\"74\" x2=\"300\" y2=\"74\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"240\" y=\"102\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">蒙恬 · 笔</text><text x=\"240\" y=\"124\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">旧说由他造笔</text><text x=\"240\" y=\"143\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">旧说</text><text x=\"240\" y=\"180\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">蔡伦 · 纸</text><text x=\"240\" y=\"202\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">改进造纸</text><text x=\"240\" y=\"221\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">后汉书</text><text x=\"240\" y=\"258\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">马钧 · 巧</text><text x=\"240\" y=\"280\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">翻车、指南车</text><text x=\"240\" y=\"299\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">三国志注</text><rect x=\"322\" y=\"12\" width=\"148\" height=\"320\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><text x=\"396\" y=\"42\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">佳妙</text><text x=\"396\" y=\"63\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">自成一绝</text><line x1=\"336\" y1=\"74\" x2=\"456\" y2=\"74\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"396\" y=\"102\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">嵇康 · 琴</text><text x=\"396\" y=\"124\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">临刑弹广陵散</text><text x=\"396\" y=\"143\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">世说新语</text><text x=\"396\" y=\"180\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">阮籍 · 啸</text><text x=\"396\" y=\"202\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">啸声传数百步</text><text x=\"396\" y=\"221\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">世说新语</text><text x=\"396\" y=\"258\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--ink)\">任公子 · 钓</text><text x=\"396\" y=\"280\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">五十头牛作饵</text><text x=\"396\" y=\"299\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">庄子 · 外物</text></svg>",
+        "caption": "八位能人按原文「释纷利俗，并皆佳妙」分成三栏。原文没有明说谁归哪一类，这是按各人的故事试排的。"
+      },
+      {
+        "type": "p",
+        "text": "射箭怎么算「释纷」？吕布的箭射的是一场仗。纪灵领兵来打刘备，吕布夹在中间做和事佬，叫人在营门口竖起一支戟，说好一箭射中戟上的小枝，两边就各自收兵。箭到，兵退。抛弹丸的熊宜僚也一样，《庄子·徐无鬼》说「市南宜僚弄丸而两家之难解」。一个手里是弓，一个手里是球，办成的都是劝架。"
+      },
+      {
+        "type": "p",
+        "text": "笔和纸要多说一句。蒙恬造笔、蔡伦造纸，《幼学琼林》也这么教：「笔乃蒙恬所造，纸乃蔡伦所为。」考古却挖出过战国的毛笔，西汉遗址里也见过早期的纸，所以今天通常说，蔡伦是把造纸的法子大大改进了的人。蒙学书喜欢给每件东西找一位发明人，好处是好记：一物配一人，像给每把钥匙拴上名牌。"
+      },
+      {
+        "type": "p",
+        "text": "任公子的故事最夸张。《庄子·外物》说他用「五十犗以为饵」，蹲在会稽山上，把钩甩进东海，一年没有动静；钓上来以后，制河（就是钱塘江）以东、苍梧以北的人都吃够了这条鱼。《都邑与功业》里也有一串压缩的人名，「起翦颇牧，用军最精」，四位名将共用一个本事。到了这里，八个人八样，没有一样靠杀人。"
+      },
+      {
+        "type": "quote",
+        "original": "毛施淑姿，工颦妍笑。年矢每催，曦晖朗曜。",
+        "translation": "毛嫱、西施姿容美好，皱眉也好看，笑起来也动人。岁月像箭一样，常常催促人；日光明亮照耀。"
+      },
+      {
+        "type": "p",
+        "text": "颦（pín）是皱眉。皱眉也好看，说的是西施，典出《庄子·天运》：西施心口疼，皱着眉走过村里，邻家丑女看了也学着捧心皱眉，吓得富人关门、穷人搬家。那句「东施效颦」就从这里长出来。"
+      },
+      {
+        "type": "p",
+        "text": "美人后面紧跟一支箭，年矢就是「年」这支箭。刚写完世上最好看的脸，立刻提醒你时间在飞，这一下切得很快。《修身与人伦》说「尺璧非宝，寸阴是竞」，拿玉来比时间，是劝人抢；这里拿箭来比，箭在身后，人是被赶着走的。"
+      },
+      {
+        "type": "quote",
+        "original": "璇玑悬斡，晦魄环照。指薪修祜，永绥吉劭。",
+        "translation": "北斗高悬，不断旋转；月亮由暗转明，循环照耀。像薪尽火传那样修善积福，便可长久平安，吉祥美好。"
+      },
+      {
+        "type": "p",
+        "text": "斡（wò）是旋转，祜（hù）是福。人被箭催着走，北斗和月亮却是一圈一圈地转，去了还来。人没有这个本事，怎么办？书里递过来一根柴。「指薪」出自《庄子·养生主》的结尾：「指穷于为薪，火传也，不知其尽也。」柴会烧光，火能接到下一根柴上。庄子说的是生死，《千字文》给它派了新差事：你这根柴烧完了，积下的好处传给后人。这是古人积善传家的老想法，和《修身与人伦》的「祸因恶积，福缘善庆」是一条线。"
+      },
+      {
+        "type": "h2",
+        "text": "最后一格抽屉，只剩四个虚字"
+      },
+      {
+        "type": "quote",
+        "original": "矩步引领，俯仰廊庙。束带矜庄，徘徊瞻眺。孤陋寡闻，愚蒙等诮。",
+        "translation": "迈着端正的步子，伸着脖颈，一举一动都像在朝廷宗庙里那样恭敬。衣带束得整齐，神态端庄；来回走动，向远处瞻望。学识浅陋、见闻稀少，就和愚昧无知的人一样被人讥笑。"
+      },
+      {
+        "type": "p",
+        "text": "书快合上了，镜头忽然转向念书的孩子：把腰带系好，步子走方，头抬起来。诮（qiào）是讥笑，「孤陋寡闻」出自《礼记·学记》的「独学而无友，则孤陋而寡闻」，说的是没有同学切磋，见识就窄。"
+      },
+      {
+        "type": "p",
+        "text": "这里有个前后照应。这一节开头，两疏从朝廷里走出来；这一节末尾，学童又练着往「廊庙」里走。一个解带子，一个系带子。旧时识字的一大出路是做官，所以课本结尾摆的还是朝堂的姿势。"
+      },
+      {
+        "type": "quote",
+        "original": "谓语助者，焉哉乎也。",
+        "translation": "称作语助词的，是焉、哉、乎、也这几个字。"
+      },
+      {
+        "type": "p",
+        "text": "想象一副木活字，每个字只有一枚，用掉就没有了。周兴嗣手里就是这样一副字。前面的虚字早就各自上了岗：「如松之盛」用掉了「之」，「去而益咏」用掉了「而」，「勉其祗植」用掉了「其」，「治本于农」用掉了「于」。到最后还剩几枚专门放在句尾的字，它们单独站着什么也不指。他排字的草稿没有传下来，从成品看，这一手收得真漂亮：既然塞不进故事里，那就直接介绍它们自己。"
+      },
+      {
+        "type": "figure",
+        "ftype": "列举",
+        "svg": "<svg viewBox=\"0 0 480 292\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><rect x=\"10\" y=\"12\" width=\"226\" height=\"128\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><text x=\"48\" y=\"70\" font-size=\"42\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">焉</text><text x=\"82\" y=\"60\" font-size=\"15\" font-weight=\"700\" style=\"fill:var(--ink)\">指「在那里头」</text><line x1=\"24\" y1=\"88\" x2=\"222\" y2=\"88\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"24\" y=\"110\" font-size=\"14\" style=\"fill:var(--ink)\">「三人行，必有我师焉」</text><text x=\"222\" y=\"129\" font-size=\"12.5\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\">论语 · 述而</text><rect x=\"244\" y=\"12\" width=\"226\" height=\"128\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><text x=\"282\" y=\"70\" font-size=\"42\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">哉</text><text x=\"316\" y=\"60\" font-size=\"15\" font-weight=\"700\" style=\"fill:var(--ink)\">赞叹，声音扬起来</text><line x1=\"258\" y1=\"88\" x2=\"456\" y2=\"88\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"258\" y=\"110\" font-size=\"14\" style=\"fill:var(--ink)\">「直哉史鱼」</text><text x=\"456\" y=\"129\" font-size=\"12.5\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\">论语 · 卫灵公</text><rect x=\"10\" y=\"152\" width=\"226\" height=\"128\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><text x=\"48\" y=\"210\" font-size=\"42\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">乎</text><text x=\"82\" y=\"200\" font-size=\"15\" font-weight=\"700\" style=\"fill:var(--ink)\">发问，等人点头</text><line x1=\"24\" y1=\"228\" x2=\"222\" y2=\"228\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"24\" y=\"250\" font-size=\"14\" style=\"fill:var(--ink)\">「不亦说乎」</text><text x=\"222\" y=\"269\" font-size=\"12.5\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\">论语 · 学而</text><rect x=\"244\" y=\"152\" width=\"226\" height=\"128\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-width:1\"/><text x=\"282\" y=\"210\" font-size=\"42\" font-weight=\"700\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\">也</text><text x=\"316\" y=\"200\" font-size=\"15\" font-weight=\"700\" style=\"fill:var(--ink)\">下判断，一锤定音</text><line x1=\"258\" y1=\"228\" x2=\"456\" y2=\"228\" style=\"stroke:var(--line);stroke-width:1\"/><text x=\"258\" y=\"250\" font-size=\"14\" style=\"fill:var(--ink)\">「仁者，人也」</text><text x=\"456\" y=\"269\" font-size=\"12.5\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\">中庸</text></svg>",
+        "caption": "「焉哉乎也」各管一种口气。例句取自《论语》和《中庸》；四个字用法都很多，这里各举最好认的一种。「直哉史鱼」正是前面「史鱼秉直」的出处。"
+      },
+      {
+        "type": "p",
+        "text": "这四个字像炒菜的盐，单吃没有意思，少了又不成味。学童把它们记住，合上《千字文》去翻《论语》，头一句就能碰上「不亦说乎」。连韵脚也为它们单独换了一次，「者」和「也」自成一对，像唱完一出戏，敲一声收场锣。"
+      },
+      {
+        "type": "h2",
+        "text": "五斗橱为什么放在最后"
+      },
+      {
+        "type": "p",
+        "text": "现在可以回头看那个「杂」字了。前三节各有一个大题目：天地怎么来，人怎么立身，国家的城池功业有多大。大题目讲完，手里还有一大把字没着落：糠、墙、扇、床、驴、骡、泥垢、洗澡。它们进不了庙堂，可是孩子推开家门，满眼都是它们。"
+      },
+      {
+        "type": "p",
+        "text": "于是书换了一种串法。大道理靠道理来串，日用的东西就靠过日子来串。顺着四间屋走一遍，正好跟着一个人过完半辈子：种地交粮，做官小心，见好就收，回家看园子，逛书摊，吃饭，宴客，祭祖，洗澡，看管牲口，佩服几位手艺人，忽然发现日子像箭，最后回过头教孩子站直、认字。"
+      },
+      {
+        "type": "pull",
+        "text": "讲天地的书，最后落在一盆洗澡水和四个语气词上。"
+      },
+      {
+        "type": "p",
+        "text": "这也说明了编书人的一层心思。字有高低贵贱吗？在一千字的名额面前，「糠」和「皇」各占一个，分量一样。《都邑与功业》写「世禄侈富，车驾肥轻」，热闹归热闹，孩子回家要认的头一个字，恐怕还是饭碗的「饭」。把日用放在末尾，好比远足归来，看过了山川城阙，最后一步总要踩在自家门槛上。"
+      },
+      {
+        "type": "h2",
+        "text": "读这一节，有三个趁手的办法"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "先听韵脚。出声念，念到「寥」「箱」「啸」，嗓子会自己变调，那里就是换场的地方。找到这几处，三百多字就散成了四小段。",
+          "再看偏旁。餐、饭、饱、饫、饥是一桌，枇、杷、梧、桐是一院，绩、纺、纨是一架织机，驴、骡、骇、骧是一栏牲口。生字成群结队，比一个一个认省力。",
+          "然后问出处。四个字读着别扭，常常因为它是从别处剪来的：「执热」后面有《桑柔》，「指薪」后面有《庄子》，「异粮」后面有《礼记》。顺着线头去翻原书，意思就活了。"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "至于嫡庶、婢妾、诛斩这几处，放在南朝的门第社会里看就明白了，它们是那个时代的家当，和象牙床、银蜡烛一起留在橱里。"
+      },
+      {
+        "type": "h2",
+        "text": "放下那碗汤"
+      },
+      {
+        "type": "p",
+        "text": "下回再端起一碗滚烫的汤，手忙脚乱去捏耳垂的时候，可以想起这四个字：执热愿凉。周兴嗣要在一千个字里安放日月星辰、尧舜禹汤，名额紧得要命，还是匀出八个字，给了身上的泥和手里的烫。"
+      },
+      {
+        "type": "p",
+        "text": "书到这里，字用完了，剩下焉、哉、乎、也。前三个是叹气和发问，末一个是「也」，说完了，就是这样。"
+      },
+      {
+        "type": "refs",
+        "items": [
+          "《千字文·田园与日用》原文、译文与注释（本站）；互见《天地与治世》《修身与人伦》《都邑与功业》三节。",
+          "《诗经》：《小雅·大田》《小雅·楚茨》《小雅·小弁》《大雅·桑柔》（本站）。",
+          "《论语》：《学而》《公冶长》《述而》《卫灵公》；《孟子·离娄上》；《中庸》；《礼记》：《檀弓上》《王制》《学记》（本站）。",
+          "《道德经》四十四章；《庄子》：《养生主》《天运》《徐无鬼》《外物》（本站）。",
+          "《幼学琼林》：《文臣》《夫妇》《制作》；韩愈《送杨少尹序》，见《古文观止》（本站）。",
+          "《汉书·疏广传》（两疏辞官）；《后汉书》王充传、蔡伦传；《三国志·魏书·吕布传》（辕门射戟），《杜夔传》裴松之注（马钧）；《世说新语》：《雅量》《栖逸》（嵇康、阮籍）。",
+          "汪曾祺《晚翠园曲会》（「枇杷晚翠」的后世回响）。",
+          "韵部依《平水韵》；四段场面的划分为本篇归纳。"
+        ]
+      }
+    ]
+  }
+}
