@@ -46,6 +46,7 @@ pnpm-debug.log*
 # 生成的临时 workflow 脚本(由 gen-zhuzi-wf.mjs / gen-baihua-wf.mjs 产出,可重生)
 scripts/.*-translate-wf.js
 scripts/.baihua-*-wf.js
+scripts/.site-check-claude-wf.js
 
 # Stray root-level fetch cache (recon)
 .cache/

@@ -168,9 +168,55 @@ function report() {
   console.log(`report:${dn}/${all} 单元 · 改 ${ch} · 存疑 ${db} → ${path.relative(ROOT, path.join(DIR, 'summary.md'))}`)
 }
 
+// ── Claude 接手(Codex 到额度线后):题目与 validate 同一套,只接 out/ 里还没有的单元 ──
+//   claude-prep [N]   给每个未核单元备 .desk-jobs/site-check-claude/<单元>/{input.json,prompt.md},并生成 scripts/.site-check-claude-wf.js
+//   claude-check 名   代理自查:只核不收;不带名 = 把合格的全部收进 out/
+const CL = path.join(ROOT, 'scripts/.desk-jobs/site-check-claude')
+const outF = (name) => path.join(DIR, 'out', name + '.json')
+function claudePrep(limit) {
+  const names = units().map((u) => u.name).filter((n) => !fs.existsSync(outF(n))).slice(0, limit || undefined)
+  for (const n of names) {
+    const wd = path.join(CL, n)
+    fs.mkdirSync(wd, { recursive: true })
+    fs.copyFileSync(path.join(DIR, 'in', n + '.json'), path.join(wd, 'input.json'))
+    const p = instruction({ name: n })
+      .split('当前目录的 input.json').join(`${wd}/input.json`)
+      .split('当前目录的 result.json').join(`${wd}/result.json`)
+      .replace('只读当前目录、只写 result.json;不联网', `只读 ${wd}/input.json、只写 ${wd}/result.json,仓库里别的文件不看也不改;不联网`)
+    if (p.includes('当前目录的')) throw new Error('prompt 里还有「当前目录」没换掉')
+    fs.writeFileSync(path.join(wd, 'prompt.md'), `${p}\n写完后自查:cd ${ROOT} && node scripts/desk/jobs/site-check.mjs claude-check '${n}'\n报「✗」或有「[from 出现…]」「[落点对不上]」一类记号的,改对再查一遍。\n`)
+  }
+  fs.writeFileSync(path.join(ROOT, 'scripts/.site-check-claude-wf.js'), `export const meta = { name: 'site-check-claude', description: '全站译注独立核查:接 Codex 没核完的 ${names.length} 个单元,一单元一个代理,只出提案', phases: [{ title: '核' }] }
+const DIR = ${JSON.stringify(CL)}
+const NAMES = ${JSON.stringify(names)}
+const S = { type: 'object', properties: { ok: { type: 'boolean' }, note: { type: 'string' } }, required: ['ok', 'note'] }
+phase('核')
+const r = await parallel(NAMES.map((n) => () => agent(\`读 \${DIR}/\${n}/prompt.md,照它逐段核完这一单元,提案写到 \${DIR}/\${n}/result.json(已有合格的就只跑自查),再用里面的自查命令跑到没有 ✗。只写这一个文件。最后按 schema 交回:ok = 自查是否通过,note = 要主会话知道的事(没有就空串)。\`, { label: n, phase: '核', schema: S, model: 'opus' }).then((x) => x && { n, ...x })))
+return { done: r.filter((x) => x && x.ok).length, of: NAMES.length, bad: NAMES.filter((n, i) => !(r[i] && r[i].ok)), notes: r.filter((x) => x && x.note).map((x) => x.n + ' ' + x.note) }
+`)
+  console.log(`→ 接手 ${names.length} 单元 · 工作流 scripts/.site-check-claude-wf.js`)
+}
+function claudeCheck(only) {
+  if (!fs.existsSync(CL)) return console.log('还没 claude-prep')
+  let ok = 0, bad = 0, none = 0
+  for (const n of only ? [only] : fs.readdirSync(CL).filter((x) => x.includes('~')).sort()) {
+    if (!only && fs.existsSync(outF(n))) continue
+    const f = path.join(CL, n, 'result.json')
+    if (!fs.existsSync(f)) { none++; if (only) console.log('✗ 还没有 result.json'); continue }
+    let r, v; try { r = rj(f); v = validate({ name: n }, r) } catch (e) { v = { ok: false, why: '不是合法 JSON:' + e.message } }
+    if (!v.ok) { bad++; console.log(`✗ ${n}:${v.why}`); continue }
+    ok++
+    if (only) { for (const x of v.out.issues) if (/^\[/.test(x.why)) console.log(`  ${x.ch}·${x.seg} ${x.layer} ${x.why.slice(0, 80)}`); console.log(`✓ ${n} 改 ${v.out.issues.filter((x) => x.verdict === 'change').length} · 存疑 ${v.out.issues.filter((x) => x.verdict === 'doubt').length}`) }
+    else wj(outF(n), { unit: n, by: 'claude', ...v.out })
+  }
+  if (!only) { console.log(`收 ${ok} · 不合 ${bad} · 未交 ${none}`); report() }
+}
+
 const o = cliOpts()
 if (o.cmd === 'prep') prep(process.argv.slice(3).filter((a) => a.includes('/')))
 else if (o.cmd === 'report') report()
+else if (o.cmd === 'claude-prep') claudePrep(Number(process.argv[3]) || 0)
+else if (o.cmd === 'claude-check') claudeCheck(process.argv[3])
 else if (o.cmd === 'show') console.log(instruction({ name: process.argv[3] }))
 else {
   const us = units()
