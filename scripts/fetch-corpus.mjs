@@ -9,6 +9,8 @@ import { validPunctuated } from './lib/punct-layer.mjs'
 import { applySwap } from './lib/punct-swap.mjs'
 import { widenPunct } from './lib/punct-width.mjs'
 import { BOOK_FORMS, bookForm } from './lib/char-forms.mjs'
+import { applyParaBreaks, splitLong } from './lib/para-breaks.mjs'
+import { parseSbck, sbckPages } from './lib/sbck.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -612,10 +614,11 @@ async function main() {
   const allPages = BOOKS.flatMap((b) => (b.localFile ? [] : b.groupPages
     ? b.groupPages.flatMap((g) => g.pages.map((p) => (typeof p === 'string' ? p : p.page)))
     : b.excerpts ? [...new Set(b.excerpts.map((x) => x.page))]
+    : b.sbck ? b.sbck.scans.flatMap(sbckPages)
     : b.pages).concat((b.prefaceExcerpts || []).flatMap((x) => x.pages || [x.page])))
   // 四庫全書本的书另需抓一张缺字对照表(维基文库自有的 Module:SKchar,见 skqsTransform 说明);
   // 它与经文页走同一个缓存,不另建数据文件。没有 skqs 书(也没有取自四庫扫描页的序摘录)时不抓。
-  const needSkChar = BOOKS.some((b) => b.skqs || (b.prefaceExcerpts || []).some((x) => x.skchar))
+  const needSkChar = BOOKS.some((b) => b.skqs || b.sbck || (b.prefaceExcerpts || []).some((x) => x.skchar))
   const pages = await fetchPages(needSkChar ? [...allPages, SKCHAR_MOD] : allPages)
   const skMap = needSkChar ? parseSkCharTable(pages[SKCHAR_MOD]) : {}
   if (needSkChar) console.log(`已载入 ${SKCHAR_MOD} 缺字表 ${Object.keys(skMap).length} 条`)
@@ -707,6 +710,26 @@ async function main() {
     // 给起止标记——标记按**清洗后的简体文本**匹配(与 fetch-shili 同法),起始须唯一、终止取起始之后首个命中,
     // 落在段中间就把那一段从标记处切开。joinLines:诗体排版(<poem> 一行一句、洛神赋「::」一行一句)按空行归段。
     // 出处/作者(source)与学段(grade)直接写进章对象,目录与阅读页题下用。
+    // sbck(象山语录,2026-12-23):四部叢刊本扫描校对页,按版面录文(一栏一行、无标点),分条规则见 lib/sbck.mjs。
+    // chapters:[{title, start}] 按段首切章;skFix 补 Module:SKchar 只给了拆字、没给通行字的编号。
+    if (book.sbck) {
+      const { scans, dropLineRe, skFix = {}, chapters: defs } = book.sbck
+      const resolve = (id) => {
+        const ch = skFix[id] ?? skcharResolve(skMap[id])?.ch
+        skqsStat.skchar++
+        if (!ch) { skqsStat.skcharLost++; skqsStat.lostIds.add(id) }
+        return ch ?? '□'
+      }
+      const paras = parseSbck(scans.flatMap(sbckPages).map((p) => pages[p] ?? ''), { resolve, dropLineRe: new RegExp(dropLineRe) }).map((t) => t2s(t))
+      let k = 0
+      for (const [i, d] of defs.entries()) {
+        const next = defs[i + 1]
+        const end = next ? paras.findIndex((t, j) => j > k && t.startsWith(next.start)) : paras.length
+        if (!paras[k]?.startsWith(d.start) || end < 0) { errors.push(`${book.title}: 切章「${d.title}」段首「${d.start}」对不上`); break }
+        chapters.push({ no: chapters.length + 1, title: d.title, paragraphs: paras.slice(k, end).map((t) => ({ original: t, translation: null })) })
+        k = end
+      }
+    } else
     if (book.excerpts) {
       for (const ex of book.excerpts) {
         const wt = pages[ex.page]
@@ -840,6 +863,13 @@ async function main() {
       const re = new RegExp(`(?<=${CJK})[ \\u3000]+(?=${CJK})`, 'gu')
       for (const c of chapters) for (const p of c.paragraphs) p.original = p.original.replace(re, '')
     }
+    // paraBreaks(礼记选 / 百喻经,2026-12-23):按「段首表」重定段界,只切不改字,见 lib/para-breaks.mjs。他书不设则零影响。
+    if (book.paraBreaks) {
+      const table = JSON.parse(fs.readFileSync(path.join(ROOT, book.paraBreaks), 'utf8'))
+      console.log(`  段首表分段:${applyParaBreaks(chapters, table, book.title, errors)} 段`)
+    }
+    // splitLong(N,2026-12-23 起的新书用):同下面的 splitLongParas,但按「字」计长、末块过短并回前一块;旧书的段界已定,不换过来。
+    if (book.splitLong) console.log(`  长段分段(>${book.splitLong} 字):${splitLong(chapters, book.splitLong)} 段被拆`)
     // splitLongParas(N):底本把一整篇排成一段(报任安书 2800 余字一段),译文/白话/收藏都按段索引,一段太长就没法读。
     // 按句末标点(。！？及其后紧随的」』)切成句子,再贪心攒成 ≤N 字的段;单句超 N 不硬拆。**只分段不动字**,
     // 与断句层同理:段界是本站的编辑层,底本文字一个不改。他书不设此项则零影响。
@@ -1145,6 +1175,31 @@ async function main() {
     }
     // titleFixes([{from,to,reason}]):个别章题整题归正(宋词第 179 首是链接式标题 [[青玉案 (辛棄疾)]],
     // 带出半角括号,与全书「词牌（作者）」体例不一)。from 须与章题整题相等,未命中报 warning。只动章题,不动正文。
+    // phraseFixes([[讹, 正]…]):按书归正之后的短语级校改(象山语录:四部叢刊本「己 / 已 / 巳」不分),每条至少命中一处,否则报错。
+    if (book.phraseFixes) {
+      let n = 0
+      for (const [from, to] of book.phraseFixes) {
+        let hit = 0
+        for (const c of chapters) for (const p of c.paragraphs) {
+          const k = p.original.split(from).length - 1
+          if (k) { p.original = p.original.split(from).join(to); hit += k }
+        }
+        if (!hit) errors.push(`${book.title}: phraseFixes「${from}」未命中`)
+        n += hit
+      }
+      console.log(`  短语校改: ${n} 处`)
+    }
+    // splitAt([段首…]):底本里过长的一条在这些字之前再切(象山语录:白文没有句读,splitLongParas 用不上)。
+    // 段首取归正之后的字,须在全书恰出现一次且落在段中;只切不改字。
+    if (book.splitAt) {
+      for (const h of book.splitAt) {
+        const hits = chapters.flatMap((c) => c.paragraphs.map((p, i) => [c, i, p.original.indexOf(h)]).filter((x) => x[2] >= 0))
+        if (hits.length !== 1 || hits[0][2] === 0) { errors.push(`${book.title}: splitAt「${h}」命中 ${hits.length} 段(须恰一段且在段中)`); continue }
+        const [c, i, at] = hits[0]
+        const p = c.paragraphs[i]
+        c.paragraphs.splice(i, 1, { ...p, original: p.original.slice(0, at) }, { ...p, original: p.original.slice(at) })
+      }
+    }
     if (book.titleFixes) {
       for (const f of book.titleFixes) {
         const hits = chapters.filter((c) => c.title === f.from)
@@ -1211,7 +1266,7 @@ async function main() {
     const paraTotal = chapters.reduce((n, c) => n + c.paragraphs.length, 0)
     const ganzhiInfo = ganzhiStat ? `,命例 ${ganzhiStat.nMerged} 处(${ganzhiStat.nWithDayun} 带大运)` : ''
     let skqsInfo = ''
-    if (book.skqs) {
+    if (book.skqs || book.sbck) {
       skqsInfo = `,缺字还原 ${skqsStat.skchar}(其中按描述字定 ${skqsStat.skcharApprox})`
       if (skqsStat.skcharLost) {
         skqsInfo += `、仍缺 ${skqsStat.skcharLost} 作□`

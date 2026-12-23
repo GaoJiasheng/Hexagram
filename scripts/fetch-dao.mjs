@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { t2s, clean, isJunk as isJunkBase, createFetcher } from './lib/wikisource.mjs'
 import { widenPunct } from './lib/punct-width.mjs'
 import { BOOK_FORMS, bookForm } from './lib/char-forms.mjs'
+import { splitLong } from './lib/para-breaks.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE_FILE = path.join(ROOT, 'scripts/.cache/wikisource.json') // 与易经管线共享缓存
@@ -156,6 +157,50 @@ const BOOKS = [
   },
   // 洞玄灵宝定观经:短经,单页无小节,全篇一章(末附七言颂)。
   { slug: 'dingguanjing', title: '洞玄灵宝定观经', pages: ['洞玄靈寶定觀經'], mergeChapters: true, exactChapters: 1 },
+  // 抱朴子内篇(2026-12-23):葛洪,二十卷,一卷一章。底本「抱朴子/卷01…卷20」(清孙星衍校本一系的录文,有现代标点;
+  // 与《四庫全書》本全文逐字对校过,明显的录文 / 转码讹字在下面订正,两本各自成文的异文一律照底本)。
+  // 源页另有「附錄」(佚文、序跋),不是内篇正文,不收。卷十七各处「（圖片，N張符文）」是符图占位,剔。
+  // 本书谈丹药、符箓、辟谷:原典照录;注疏与延伸守道组铁律(不宣化、不演工法、不述服食用量、不下成仙断语),同黄庭 / 悟真。
+  {
+    slug: 'baopuzi',
+    title: '抱朴子内篇',
+    pages: Array.from({ length: 20 }, (_, i) => `抱朴子/卷${String(i + 1).padStart(2, '0')}`),
+    perPageChapter: true,
+    titles: ['卷一 畅玄', '卷二 论仙', '卷三 对俗', '卷四 金丹', '卷五 至理', '卷六 微旨', '卷七 塞难', '卷八 释滞', '卷九 道意', '卷十 明本', '卷十一 仙药', '卷十二 辨问', '卷十三 极言', '卷十四 勤求', '卷十五 杂应', '卷十六 黄白', '卷十七 登涉', '卷十八 地真', '卷十九 遐览', '卷二十 祛惑'],
+    exactChapters: 20,
+    splitLong: 300,
+    junkRe: /^（图片，/,
+    // 源页的拆字 / 私用区字 / 断掉的标记(「<米台>」会被清洗当成标签整段剔掉),改成本字;字形据四庫本同处
+    rawFixes: [
+      { page: '抱朴子/卷01', from: '紛糸柔蜲<蟲，', to: '紛糅蜲蛇，' },
+      { page: '抱朴子/卷06', from: '{山罪}嵬', to: '嶵嵬' },
+      { page: '抱朴子/卷07', from: '蛣<蟲屈>', to: '蛣𧌑' },
+      { page: '抱朴子/卷08', from: '木玄鳥*>之', to: '木䲻之' },
+      { page: '抱朴子/卷12', from: '清{{PUA|\ue67f}}哉', to: '清腸哉' },
+      { page: '抱朴子/卷12', from: '履{{PUA|\ue607}}登幢', to: '履絙登幢' },
+      { page: '抱朴子/卷15', from: '<米台><米甫>', to: '𥹋䊇' },
+      { page: '抱朴子/卷15', from: '玉<米台>丸', to: '玉𥹋丸' },
+      { page: '抱朴子/卷16', from: '釜钅曆大戟', to: '釜䥶大戟' },
+      { page: '抱朴子/卷16', from: '於钅曆中', to: '於䥶中' },
+      { page: '抱朴子/卷17', from: '<口父>咀', to: '㕮咀' },
+      { page: '抱朴子/卷17', from: '{藟系}名山', to: '虆名山' },
+      { page: '抱朴子/卷20', from: '鷦明鳥*>', to: '鷦明' },
+    ],
+    // 卷二十三处「項●都」即项曼都(四庫本作「㬅」,「曼」的异体)
+    errata: [['●', '曼'], ['戊巳', '戊己']],   // 「戊己」误作「戊巳」三处
+    inlineFixes: [
+      { ch: 1, from: '藻棁。。奋', to: '藻棁。奋', reason: '底本重句号' },
+      { ch: 2, from: '水蛎为蛉', to: '水蛎为蛤', reason: '据四庫本,「蛤」讹「蛉」' },
+      { ch: 3, from: '狝猴寿', to: '猕猴寿', reason: '「獼」讹「獮」' },
+      { ch: 4, from: '娥眉山緌山', to: '峨眉山绥山', reason: '据四庫本' },
+      { ch: 10, from: '袛足速困', to: '祗足速困', reason: '据四庫本,「祗」讹「袛」' },
+      { ch: 11, from: '未夬丸', to: '未央丸', reason: '据四庫本,「央」讹「夬」' },
+      { ch: 13, from: '宾士而喘逆', to: '奔驰而喘逆', reason: '底本「賓士」是转码时把「奔馳」误当车名所致,据四庫本' },
+      { ch: 14, from: '亻敝然', to: '徶然', reason: '底本拆字,据四庫本' },
+      { ch: 19, from: '生扆血', to: '生驼血', reason: '据四庫本' },
+      { ch: 20, from: '遗至当', to: '遗至富', reason: '据四庫本,「富」讹「當」' },
+    ],
+  },
 ]
 
 // ---------- 单页解析 ----------
@@ -234,7 +279,13 @@ async function main() {
     let chapters = []
     if (book.perPageChapter) {
       for (const page of book.pages) {
-        const sub = parsePage(pages[page], warnings, page, book)
+        // rawFixes(抱朴子,2026-12-23):[[源页原串, 改成]…],在解析之前改源码里的拆字 / 占位标记(「<米台>」会被当成标签剔掉),每条须恰命中一处
+        let src = pages[page]
+        for (const fx of (book.rawFixes ?? []).filter((x) => x.page === page)) {
+          if (src.split(fx.from).length !== 2) errors.push(`${page}: rawFixes「${fx.from}」命中 ${src.split(fx.from).length - 1} 处(须恰一处)`)
+          else src = src.replace(fx.from, () => fx.to)
+        }
+        const sub = parsePage(src, warnings, page, book)
         const title = t2s(page.split('/')[1] ?? page)
         const paragraphs = sub.flatMap((c) => c.paragraphs)
         if (paragraphs.length) chapters.push({ no: chapters.length + 1, title, paragraphs })
@@ -273,6 +324,17 @@ async function main() {
     if (book.chapterTitles) {
       chapters.forEach((c, i) => { if (!c.title && book.chapterTitles[i]) c.title = book.chapterTitles[i] })
     }
+
+    // titles:整套章题直接给定(抱朴子:源页名只是「卷01」),与只补空位的 chapterTitles 不同
+    if (book.titles) chapters.forEach((c, i) => { c.title = book.titles[i] ?? c.title })
+    // inlineFixes:{ch, from, to, reason},段内勘误,每条须恰命中一处(与 fetch-corpus 同一约定);splitLong:过长的段按句末切开
+    for (const fx of book.inlineFixes ?? []) {
+      const hits = (chapters[fx.ch - 1]?.paragraphs ?? []).filter((p) => p.original.includes(fx.from))
+      const n = hits.reduce((k, p) => k + p.original.split(fx.from).length - 1, 0)
+      if (n !== 1) { errors.push(`${book.title}: inlineFixes 第 ${fx.ch} 章「${fx.from}」命中 ${n} 处(须恰一处)`); continue }
+      hits[0].original = hits[0].original.replace(fx.from, () => fx.to)
+    }
+    if (book.splitLong) splitLong(chapters, book.splitLong)
 
     if (book.exactChapters && chapters.length !== book.exactChapters) {
       errors.push(`${book.title}: 应恰 ${book.exactChapters} 章,实得 ${chapters.length}`)
