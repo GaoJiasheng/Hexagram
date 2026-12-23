@@ -26,7 +26,7 @@
 |---|---|---|---|
 | A | 全站译文 / 锚注 / 延伸独立核查(90 本 296 万字、1446 单元;命理探原已核过除外) | Codex gpt-6.3-astra high → Claude 审提案再改真源 | `scripts/desk/jobs/site-check.mjs`(prep / run / report);守跑 `keep.sh site-check 14`;12-23 21:31 起。12-27 09:17 Codex 重置,没跑完的接着跑 |
 | B | 观数新五本白话复核 649 章 | Claude(`baihua-review-*`,批名 ml1223) | 12-23 21:33 起,跑完 `baihua-review-apply.mjs ml1223 <.output>` |
-| C | 新书五部:礼记选 · 抱朴子内篇 · 管子选 · 百喻经 · 象山语录 | 底本 + 译注延 Claude;详注、白话 Codex | 待接底本 |
+| C | 新书五部:礼记选 · 抱朴子内篇 · 管子选 · 百喻经 · 象山语录 | 底本 + 译注延 Claude;详注、白话 Codex | 底本已接(分支 `worktree-agent-a183a2b40add3383c`,5dd346d4;礼记 24 篇 / 百喻经 98 则 / 象山 7 录 / 管子 23 篇 / 抱朴子 20 卷),两个 App 打完包后合并;定:百喻经一则一章、三处缺文留缺;礼记不收缁衣(源页是竹简异文);象山先断句再译;未译完前 status=pending。下一步译注延 |
 | D | 新组:蒙学(三字经 百家姓 千字文 弟子规 增广贤文 声律启蒙 笠翁对韵 幼学琼林 龙文鞭影)先做;史(史记 / 通鉴选篇)随后 | 同上 | 蒙学底本 12-23 起接 |
 | E / F | 三命通会白话补满 339 章 + 难经 81 章(owner 12-23 放行,原封关) | Claude(Codex 一个窗口连 A 都跑不完:1 点≈33 万 token,A 要约 106 点) | 样稿 3 篇(Codex)已收在 `baihua-codex/out`;其余 417 篇排在 B 之后:`Workflow scripts/.baihua-opus-wf.js` → `baihua-codex.mjs opus-check` → `collect` → `assemble-baihua` → `mark`。三命短格另设短档 |
 | 抽检 | 段旨 926 条错 26(命理 3%、其余 1%)已改;逐句译文 3527 句错 5 | Codex | `jobs/qc-recheck.mjs` 复查命理段旨 1.5 万条 + 可疑切点 1561 处,跑完 apply |
