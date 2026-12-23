@@ -590,8 +590,8 @@ struct BaihuaScreen: View {
             .padding(.top, 14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 1) }
-        case .fig(let cap, let fig):
-            FigBlockView(cap: cap, fig: fig, ctx: FigContext(accent: accent, accent2: theme.accent2Color, book: book, chapter: no, width: col))
+        case .fig(let cap, let fig, let draw):
+            FigBlockView(cap: cap, fig: fig, draw: draw, ctx: FigContext(accent: accent, accent2: theme.accent2Color, book: book, chapter: no, width: col))
         case .widget(let w):
             BHWidgetBlock(w: w, accent: accent, accent2: theme.accent2Color, width: col)
         case .h3(let x):
@@ -1029,7 +1029,7 @@ struct BaihuaScreen: View {
 extension BHChapter {
     /// 正文字数(估读时长用)。
     var charCount: Int { blocks.reduce(0) { $0 + $1.charCount } }
-    var figCount: Int { blocks.filter { if case .fig(_, let f) = $0 { return f != nil } else { return false } }.count }
+    var figCount: Int { blocks.filter { if case .fig(_, let f, let d) = $0 { return f != nil || d != nil } else { return false } }.count }
     var mediaCount: Int { blocks.filter { if case .video = $0 { return true } else { return false } }.count }
 }
 

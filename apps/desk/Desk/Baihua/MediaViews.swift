@@ -66,37 +66,60 @@ struct ZoomImageScreen: View {
     let url: URL
     let alt: String
     let cap: String?
-    @Environment(\.dismiss) private var dismiss
     @State private var img: UIImage?
 
     var body: some View {
+        ZoomChrome(cap: cap, dark: true, ground: .black) {
+            if let img { ZoomView(natural: img.size) { let v = UIImageView(image: img); v.contentMode = .scaleAspectFit; return v }.ignoresSafeArea().accessibilityLabel(alt) }
+            else { ProgressView().tint(.white).frame(maxWidth: .infinity, maxHeight: .infinity) }
+        }
+        .task { let u = url; img = await Task.detached { Downsample.image(u, maxPixel: 4096) }.value }
+    }
+}
+
+/// 全屏看图的外框:底色、右上角收起、底下一行图注。照片用黑底白字;白话里照原图画的图(SvgArtZoom)用书的纸色。
+struct ZoomChrome<Content: View>: View {
+    let cap: String?
+    let dark: Bool
+    let ground: Color
+    @ViewBuilder let content: Content
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
         ZStack(alignment: .topTrailing) {
-            Color.black.ignoresSafeArea()
-            if let img { ZoomView(image: img).ignoresSafeArea().accessibilityLabel(alt) } else { ProgressView().tint(.white).frame(maxWidth: .infinity, maxHeight: .infinity) }
+            ground.ignoresSafeArea()
+            content
             Button { dismiss() } label: {
-                Image(systemName: "xmark").font(Fonts.sys(15, weight: .bold)).foregroundStyle(.white)
-                    .frame(width: 40, height: 40).background(.black.opacity(0.5), in: Circle())
+                Image(systemName: "xmark").font(Fonts.sys(15, weight: .bold)).foregroundStyle(dark ? .white : Ink.text)
+                    .frame(width: 40, height: 40).background(dark ? AnyShapeStyle(.black.opacity(0.5)) : AnyShapeStyle(.regularMaterial), in: Circle())
             }
             .accessibilityLabel("收起")
             .padding(16)
         }
         .overlay(alignment: .bottom) {
             if let cap {
-                Text(cap).font(Fonts.sys(14)).foregroundStyle(.white).multilineTextAlignment(.center)
-                    .padding(.horizontal, 14).padding(.vertical, 8).background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 10))
+                Text(cap).font(Fonts.sys(14)).foregroundStyle(dark ? .white : Ink.soft).multilineTextAlignment(.center)
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .background(dark ? AnyShapeStyle(.black.opacity(0.55)) : AnyShapeStyle(.regularMaterial), in: RoundedRectangle(cornerRadius: 10))
                     .padding(.horizontal, 24).padding(.bottom, 24)
+                    .allowsHitTesting(false)
             }
         }
         .statusBarHidden(true)
-        .task { let u = url; img = await Task.detached { Downsample.image(u, maxPixel: 4096) }.value }
     }
 }
 
-private struct ZoomView: UIViewRepresentable {
-    let image: UIImage
+/// 双指缩放、双击放大 / 复原、拖动。content 只建一次;natural 是它的原始宽高(只用比例)。
+/// open:打开后先放到几倍(1 = 整张看全;照原图画的图在手机上字小,一打开就放到看得清)。
+struct ZoomView: UIViewRepresentable {
+    let natural: CGSize
+    var maxZoom: CGFloat = 6
+    var open: (_ fitted: CGFloat) -> CGFloat = { _ in 1 }
+    let content: () -> UIView
 
     final class Coordinator: NSObject, UIScrollViewDelegate {
-        let iv = UIImageView()
+        var iv = UIView()
+        var opened = false
         func viewForZooming(in s: UIScrollView) -> UIView? { iv }
         func scrollViewDidZoom(_ s: UIScrollView) { center(s) }
         func center(_ s: UIScrollView) {
@@ -118,23 +141,33 @@ private struct ZoomView: UIViewRepresentable {
         let s = FitScrollView()
         s.delegate = context.coordinator
         s.minimumZoomScale = 1
-        s.maximumZoomScale = 6
+        s.maximumZoomScale = maxZoom
         s.showsHorizontalScrollIndicator = false
         s.showsVerticalScrollIndicator = false
         s.backgroundColor = .clear
         s.contentInsetAdjustmentBehavior = .never
-        let iv = context.coordinator.iv
-        iv.image = image
-        iv.contentMode = .scaleAspectFit
+        let iv = content()
+        context.coordinator.iv = iv
+        let natural = natural, open = open, co = context.coordinator
+        let still = UIAccessibility.isReduceMotionEnabled
         s.addSubview(iv)
         s.onLayout = { [weak s] in
             guard let s, s.zoomScale == 1 else { return }
-            let sz = image.size, b = s.bounds.size
+            let sz = natural, b = s.bounds.size
             guard sz.width > 0, b.width > 0 else { return }
             let k = min(b.width / sz.width, b.height / sz.height)
             iv.frame = CGRect(x: 0, y: 0, width: sz.width * k, height: sz.height * k)
             s.contentSize = iv.frame.size
-            context.coordinator.center(s)
+            co.center(s)
+            let z = min(open(k), s.maximumZoomScale)
+            guard !co.opened, z > 1.05 else { return }
+            co.opened = true
+            // 先让人看见整张,再放到看得清的大小(落在图的上半、左右居中)
+            DispatchQueue.main.asyncAfter(deadline: .now() + (still ? 0 : 0.35)) { [weak s] in
+                guard let s, s.zoomScale == 1, !s.isZooming, !s.isDragging else { return }
+                let w = b.width / z, h = b.height / z
+                s.zoom(to: CGRect(x: (sz.width * k - w) / 2, y: 0, width: w, height: min(h, sz.height * k)), animated: !still)
+            }
         }
         let dt = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.doubleTap(_:)))
         dt.numberOfTapsRequired = 2

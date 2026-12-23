@@ -2,7 +2,7 @@
 // 「观象 · 书桌」内容包构建(docs/desk-app-plan.md §4)。只读 src/data,产出 public/desk/v1/:
 //   manifest.json                  可订的书:书名、体裁模板、章数、字数、主题色、包文件名(带内容哈希)
 //   <id>.<hash>.json               一本书的核心包:各章原文 / 译文 / 注释 / 延伸
-//   <id>.baihua.<hash>.json        这本书的白话深读(格式见 docs/desk-baihua-spec.md;图解是结构化数据,不带 SVG)
+//   <id>.baihua.<hash>.json        这本书的白话深读(格式见 docs/desk-baihua-spec.md;图解是结构化数据,没有的压成绘图指令,不带 SVG)
 // 书桌 App 与网站、现有 App 的构建互不依赖,唯一的共同点是 src/data 这份内容。
 // 约定:
 //   · 书桌里的「一本书」可以由站内几个 slug 拼成(庄子 = 内 / 外 / 杂篇);每章带 src {corpus, slug, ch},
@@ -24,7 +24,7 @@
 //                   (DESK_STUDY=0 时与读法包一同不带);格式见 docs/desk-reading-spec.md §6.4b
 //                   base.art?  { file, bytes }:这一组「这门学问的来路」页的题图(base-art.<图>.<哈希>.jpg;组 → 图见 scripts/desk/base-art.mjs,
 //                   导出物 scripts/.cache/desk-art/base-export/<图>.jpg 先由 node scripts/desk/base-art.mjs 出;没有图的组不带)
-//   baihua          { file, bytes, chapters, figs, figsDone, essays?, subs? }:essays = 章级白话篇数、subs = 细粒度白话篇数(有细粒度时才写)
+//   baihua          { file, bytes, chapters, figs, figsDone, figsDrawn?, essays?, subs? }:figs = 图数、figsDone = 有结构化数据的、figsDrawn = 照原图画的(绘图指令);essays = 章级白话篇数、subs = 细粒度白话篇数(有细粒度时才写)
 // 核心包 `{ id, verse?, chapters: [{ no, title, src, kind?, gua?, verse?, segs: [{ o, t?, ta?, n?, label?, line?, kind? }], yanyi? }], version }`:
 //   seg.kind 'title'  诗题段(texts.json 设 poemTitles 的书里独立成段的《X》),App 排成章内小标题;原文照旧一字不差
 //   chapter.verse     只有部分章是韵文的书(texts.json 的 verseChapters)
@@ -35,6 +35,7 @@ import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { checkStudy } from './desk/check-desk-study.mjs'
 import { figKey, checkFig } from './desk/fig-gate.mjs'
+import { svgArt } from './desk/svg-art.mjs'
 import { DESK_BOOKS, CATEGORIES, COLLISIONS } from './desk/books.mjs'
 import { validTa } from './desk/zen-split.mjs'
 import { subChapter, isSubKey } from './lib/sub-chapter.mjs'
@@ -158,7 +159,8 @@ function buildBook(spec) {
 
 // ── 白话深读 ──────────────────────────────────────────────────────────
 // 按每章的 src 去站内白话(src/data/<corpus>/baihua/<slug>.json)里取,块归一成 docs/desk-baihua-spec.md §1 的十一种(交互件 widget 见 §1.2)。
-// 图解:scripts/authored/desk-figs/<id>.json 里有、且过闸的才带 fig;其余只带 cap。
+// 图解:scripts/authored/desk-figs/<id>.json 里有、且过闸的带 fig;其余由 desk/svg-art.mjs 把 SVG 压成绘图指令带 draw(§2.1),压不了的构建报错。
+const svgWarns = []     // 原图的小毛病(属性写重、变量没定义……):照浏览器的样子画了,构建末尾列出来
 const baihuaCache = new Map()
 const baihuaOf = (corpus, slug) => {
   const p = `src/data/${corpus}/baihua/${slug}.json`
@@ -195,6 +197,14 @@ function normBlocks(srcBlocks, where, figs, R, fc, wctx = {}) {
         fc.n++
         const blk = { t: 'fig', cap: b.caption || '' }
         const fig = b.svg ? figs[figKey(b.svg)] : null
+        if (b.svg && !fig) {
+          try {
+            const r = svgArt(b.svg, srcBlocks.map((o) => o.svg).filter(Boolean))
+            blk.draw = r.draw
+            fc.drawn++
+            for (const w of new Set(r.warns)) svgWarns.push(`${where} 图「${(b.caption || '').slice(0, 16)}」:${w}`)
+          } catch (e) { err(`${where}:图「${(b.caption || '').slice(0, 16)}」画不了 —— ${e.message}`) }
+        }
         if (fig) {
           const bad = checkFig(fig, b.svg)
           if (bad.length) err(`${where}:图解 ${figKey(b.svg)} 未过闸 —— ${bad[0]}`)
@@ -239,7 +249,7 @@ function buildBaihua(spec, chapters) {
   const figs = exists(`scripts/authored/desk-figs/${spec.id}.json`) ? read(`scripts/authored/desk-figs/${spec.id}.json`) : {}
   const R = rep(spec.id)
   const out = {}
-  const fc = { n: 0, done: 0 }
+  const fc = { n: 0, done: 0, drawn: 0 }
   let nSubs = 0
   const used = new Map()   // 白话文件 → 用上的键(没用上的报出来)
   // 交互件里的站内章链接 → 书桌本书里的那一章
@@ -290,7 +300,7 @@ function buildBaihua(spec, chapters) {
   const file = `${spec.id}.baihua.${crypto.createHash('sha1').update(json).digest('hex').slice(0, 10)}.json`
   fs.writeFileSync(path.join(OUT, file), json)
   const essays = Object.values(out).filter((e) => e.blocks).length
-  return { file, bytes: Buffer.byteLength(json), chapters: n, figs: fc.n, figsDone: fc.done, ...(nSubs ? { essays, subs: nSubs } : {}) }
+  return { file, bytes: Buffer.byteLength(json), chapters: n, figs: fc.n, figsDone: fc.done, ...(fc.drawn ? { figsDrawn: fc.drawn } : {}), ...(nSubs ? { essays, subs: nSubs } : {}) }
 }
 
 const classicCache = new Map()
@@ -605,7 +615,7 @@ const kb = (n) => `${(n / 1024).toFixed(0)} KB`
 for (const b of books) {
   const R = rep(b.id)
   const bits = [`${b.chapters} ${b.unit}`, `${b.segs} 段`, `${b.chars} 字`, kb(b.bytes), `译 ${b.layers.trans} · 注 ${b.layers.notes} · 详注 ${b.layers.xiang}`]
-  if (b.baihua) bits.push(`白话 ${b.baihua.essays ?? b.baihua.chapters} 章${b.baihua.subs ? ` + ${b.baihua.subs} 篇细分` : ''} ${kb(b.baihua.bytes)} 图解 ${b.baihua.figsDone}/${b.baihua.figs}`)
+  if (b.baihua) bits.push(`白话 ${b.baihua.essays ?? b.baihua.chapters} 章${b.baihua.subs ? ` + ${b.baihua.subs} 篇细分` : ''} ${kb(b.baihua.bytes)} 图解 ${b.baihua.figsDone}${b.baihua.figsDrawn ? ` + 原图 ${b.baihua.figsDrawn}` : ''}/${b.baihua.figs}`)
   else bits.push('无白话')
   if (R.titles) bits.push(`诗题 ${R.titles}`)
   if (b.verse) bits.push('韵文')
@@ -628,6 +638,7 @@ console.log(`门类:${byCat}`)
     console.log(`交互件:落地 ${sum(widgetTally.landed)} · 丢弃 ${sum(widgetTally.dropped)}(${kinds.map((k) => `${k} ${widgetTally.landed[k] || 0}/${widgetTally.dropped[k] || 0}`).join(' · ')});图注改写 ${widgetTally.capChanged} 处`)
   }
 }
+if (svgWarns.length) console.log(`原图有小毛病(已照浏览器的样子画)${svgWarns.length} 处:\n  ${svgWarns.join('\n  ')}`)
 if (COLLISIONS.length) console.log(`id 撞名:${COLLISIONS.join(';')}`)
 console.log(`合计 ${books.length} 本 · 核心包 ${(books.reduce((n, b) => n + b.bytes, 0) / 1048576).toFixed(1)} MB · 白话包 ${(books.reduce((n, b) => n + (b.baihua?.bytes || 0), 0) / 1048576).toFixed(1)} MB · 共 ${(total / 1048576).toFixed(1)} MB;随 App 带 ${books.filter((b) => b.bundled).length} 本(${(books.filter((b) => b.bundled).reduce((n, b) => n + b.bytes, 0) / 1048576).toFixed(1)} MB)`)
 console.log(`→ ${path.relative(ROOT, OUT)}/manifest.json(${books.length} 本)`)

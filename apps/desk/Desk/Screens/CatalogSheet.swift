@@ -386,7 +386,7 @@ struct CatalogSheet: View {
         }
         if let bh = b.baihua {
             p.append(bh.subs.map { s in (bh.essays ?? 0) > 0 ? "白话 \(bh.essays!) \(b.unit) + \(s) 篇" : "白话 \(s) 篇" } ?? say("白话", bh.chapters))
-            if (bh.figsDone ?? 0) > 0 { p.append("图解 \(bh.figsDone!)") }
+            if bh.figsShown > 0 { p.append("图解 \(bh.figsShown)") }
         }
         return p.isEmpty ? nil : p.joined(separator: " · ")
     }

@@ -12,10 +12,13 @@ struct BaihuaInfo: Codable, Hashable {
     var chapters: Int
     var figs: Int?
     var figsDone: Int?
+    var figsDrawn: Int?   // 照原图画的(绘图指令)张数;旧清单没有
     var essays: Int?      // 章级白话篇数(有细粒度白话时才写)
     var subs: Int?        // 细粒度白话篇数(诗经一首一篇、传习录一条一篇…)
     /// 一共几篇白话
     var total: Int { (essays ?? chapters) + (subs ?? 0) }
+    /// 看得见的图有几张:原生版式的加照原图画的
+    var figsShown: Int { (figsDone ?? 0) + (figsDrawn ?? 0) }
 }
 
 /// 任意 JSON 值:图解的字段形态多变(字符串 / 数组 / 对象混用),先整个吃进来再按需取。
@@ -274,7 +277,8 @@ enum BHBlock: Hashable {
     case list(ordered: Bool, items: [String])
     case outline([BHNode])
     case refs([String])
-    case fig(cap: String, fig: Fig?)
+    /// 图解:有结构化数据的走原生版式(fig);没有的照原图画(draw,docs/desk-baihua-spec.md §2.1);两样都没有的只剩图注
+    case fig(cap: String, fig: Fig?, draw: SvgDraw? = nil)
     case img(BHMedia)
     case video(BHMedia)
     case code(String, lang: String?)
@@ -315,8 +319,9 @@ enum BHBlock: Hashable {
         case "fig":
             let f = v["fig"].flatMap { f -> Fig? in if case .object = f { return Fig(f) } else { return nil } }
             let cap = v["cap"]?.string ?? ""
-            guard f != nil || !cap.isEmpty else { return nil }
-            self = .fig(cap: cap, fig: f)
+            let d = f == nil ? v["draw"].flatMap(SvgDraw.init) : nil
+            guard f != nil || d != nil || !cap.isEmpty else { return nil }
+            self = .fig(cap: cap, fig: f, draw: d)
         case "img", "video":
             guard let ctx, let url = ctx.media(v["src"]?.string) else { return nil }
             let isVideo = v["t"]?.string == "video"
