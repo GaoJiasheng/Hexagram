@@ -1,0 +1,50 @@
+import { describe, it, expect } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
+import { checkTu, TU_KINDS, TU_ICONS } from './desk/mingli-tu.mjs'
+
+const book = { chapters: [{ no: 1, segs: [{ o: '甲木参天，脱胎要火。' }, { o: '子午冲，火炽乘龙。' }] }] }
+const base = { ch: 1, seg: 0, k: '甲木参天', title: '一棵大树', kind: 'xiang', items: [{ icon: 'tree', t: '甲', o: '甲木参天' }, { icon: 'sun', t: '丙', o: '脱胎要火' }] }
+const errs = (over) => checkTu([{ ...base, ...over }], book).join('\n')
+
+describe('原文旁的图:闸', () => {
+  it('好的一条过', () => expect(checkTu([base], book)).toEqual([]))
+  it('k 与 o 必须是原文子串', () => {
+    expect(errs({ k: '甲木叁天' })).toContain('不在这一段原文里')
+    expect(errs({ items: [{ icon: 'tree', t: '甲', o: '乙木虽柔' }, { icon: 'sun', t: '丙' }] })).toContain('原文字句「乙木虽柔」')
+  })
+  it('from 往前带几段', () => {
+    expect(errs({ seg: 1, k: '甲木参天' })).toContain('不在')
+    expect(errs({ seg: 1, from: 0 })).toBe('')
+  })
+  it('画法、小画、卦名、字段名写错都拦下', () => {
+    expect(errs({ kind: 'hologram' })).toContain('不认识')
+    expect(errs({ items: [{ icon: 'dragon', t: '辰' }, { icon: 'sun', t: '丙' }] })).toContain('没有')
+    expect(errs({ kind: 'yao', items: undefined, ben: '天风姤' })).toContain('单称')
+    expect(errs({ kind: 'fig', items: undefined, fig: { kind: 'cols', items: [{ head: 'a' }] } })).toContain('cols')
+    expect(errs({ kind: 'fig', items: undefined, fig: { kind: 'table', head: ['a', 'b'], rows: [['a', 'b']] } })).toContain('heads')
+  })
+  it('我方文字不下断语;半角标点拦下', () => {
+    expect(errs({ say: '你的命大富大贵' })).toContain('断语')
+    expect(errs({ say: '春天,树' })).toContain('半角')
+  })
+  it('坡的几处与「俗说 / 书里」两栏:缺项拦下', () => {
+    expect(errs({ kind: 'hill', items: undefined, pts: [{ t: '春', n: '旺', h: 1 }, { t: '夏', n: '休', h: 0.5 }] })).toBe('')
+    expect(errs({ kind: 'hill', items: undefined, pts: [{ t: '春', n: '旺', h: 3 }, { t: '夏', n: '休', h: 0.5 }] })).not.toBe('')
+    expect(errs({ kind: 'vs', items: undefined, l: { head: '俗说', items: [{ icon: 'tree', t: '甲' }] } })).not.toBe('')
+  })
+  it('一段至多两张', () => expect(checkTu([base, base, base], book).join()).toContain('最多两张'))
+})
+
+describe('真源:每张写明凭哪几句原文', () => {
+  const dir = path.resolve(import.meta.dirname, 'authored/desk-tu')
+  for (const f of fs.readdirSync(dir)) it(f, () => {
+    for (const t of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).tu) expect(t.basis?.length, `${f} ${t.ch}-${t.seg} ${t.title}`).toBeGreaterThan(0)
+  })
+})
+
+describe('闸与 App 认的是同一张表', () => {
+  const swift = (f) => fs.readFileSync(path.resolve(import.meta.dirname, '../apps/desk/Desk', f), 'utf8')
+  it('画法', () => { const s = swift('Model/Tu.swift'); for (const k of TU_KINDS) expect(s).toMatch(new RegExp(`case [^\\n]*\\b${k}\\b`)) })
+  it('小画', () => { const s = swift('Reader/MingliKit/Tu/TuIcons.swift'); for (const k of TU_ICONS) expect(s).toMatch(new RegExp(`\\b${k}\\b`)) })
+})
