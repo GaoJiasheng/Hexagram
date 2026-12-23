@@ -9,7 +9,7 @@ export default function XinHomePage() {
       corpus="xin"
       texts={texts}
       title="阳明心学"
-      subtitle={<>《传习录》《大学问》：心即理、知行合一、致良知——王阳明讲学语录与论学书信。<LineageEntry /></>}
+      subtitle={<>《传习录》《大学问》：心即理、知行合一、致良知；另收《象山语录》，看早三百年的陆九渊怎么讲本心。<LineageEntry /></>}
       basePath="/xin"
       brand="观心"
     />

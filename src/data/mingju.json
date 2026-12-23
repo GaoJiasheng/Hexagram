@@ -81,6 +81,17 @@
   "cited": 3
  },
  {
+  "q": "先立乎其大者",
+  "label": "《象山语录·语录上·傅子云录》",
+  "corpus": "xin",
+  "slug": "xiangshan",
+  "ch": 1,
+  "from": null,
+  "cited": 2,
+  "hash": "seg-1-41",
+  "part": 2
+ },
+ {
   "q": "此心无私欲之蔽，即是天理，不须外面添一分",
   "label": "传习录·卷上",
   "corpus": "xin",
@@ -214,6 +225,16 @@
   "ch": 57,
   "from": "junmin",
   "cited": 2
+ },
+ {
+  "q": "苛政猛于虎也",
+  "label": "柳宗元《捕蛇者说》",
+  "corpus": "guwen",
+  "slug": "guwenguanzhi",
+  "ch": 146,
+  "from": null,
+  "cited": 2,
+  "hash": "seg-146-1"
  },
  {
   "q": "君子去仁，恶乎成名",
@@ -585,6 +606,97 @@
   "cited": 2
  },
  {
+  "q": "我不欲下二重之屋，先可为我作最上屋",
+  "label": "《百喻经·三重楼喻》",
+  "corpus": "fo",
+  "slug": "baiyujing",
+  "ch": 10,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-10-0"
+ },
+ {
+  "q": "愚人无智便空食盐",
+  "label": "《百喻经·愚人食盐喻》",
+  "corpus": "fo",
+  "slug": "baiyujing",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "玄者，自然之始祖，而万殊之大宗也",
+  "label": "《抱朴子·畅玄》",
+  "corpus": "dao",
+  "slug": "baopuzi",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "欲求仙者，要当以忠孝和顺仁信为本",
+  "label": "《抱朴子·对俗》",
+  "corpus": "dao",
+  "slug": "baopuzi",
+  "ch": 3,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-3-16"
+ },
+ {
+  "q": "我命在我不在天，还丹成金亿万年",
+  "label": "《抱朴子·黄白》",
+  "corpus": "dao",
+  "slug": "baopuzi",
+  "ch": 16,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-16-8"
+ },
+ {
+  "q": "丹砂烧之成水银，积变又还成丹砂",
+  "label": "《抱朴子·金丹》",
+  "corpus": "dao",
+  "slug": "baopuzi",
+  "ch": 4,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-4-4",
+  "part": 1
+ },
+ {
+  "q": "志诚坚果，无所不济，疑则无功",
+  "label": "《抱朴子·微旨》",
+  "corpus": "dao",
+  "slug": "baopuzi",
+  "ch": 6,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-6-4"
+ },
+ {
+  "q": "夫有因无而生焉，形须神而立焉",
+  "label": "《抱朴子·至理》",
+  "corpus": "dao",
+  "slug": "baopuzi",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-0"
+ },
+ {
+  "q": "泥壤易消者也，而陶之为瓦，则与二仪齐其久焉",
+  "label": "《抱朴子·至理》",
+  "corpus": "dao",
+  "slug": "baopuzi",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-3"
+ },
+ {
   "q": "是其曲弥高，其和弥寡。",
   "label": "《楚辞·宋玉对楚王问》",
   "corpus": "guwen",
@@ -593,6 +705,226 @@
   "from": null,
   "cited": 1,
   "hash": "seg-73-0"
+ },
+ {
+  "q": "人有短，切莫揭，人有私，切莫说",
+  "label": "《弟子规·泛爱众》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 6,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-6-6"
+ },
+ {
+  "q": "置冠服，有定位，勿乱顿，致污秽",
+  "label": "《弟子规·谨》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 4,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-4-3"
+ },
+ {
+  "q": "凡出言，信为先",
+  "label": "《弟子规·信》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-0"
+ },
+ {
+  "q": "见人善，即思齐",
+  "label": "《弟子规·信》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-7"
+ },
+ {
+  "q": "过能改，归于无，倘掩饰，增一辜",
+  "label": "《弟子规·信》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-14"
+ },
+ {
+  "q": "心有疑，随札记，就人问，求确义",
+  "label": "《弟子规·余力学文》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 8,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-8-5"
+ },
+ {
+  "q": "宽为限，紧用功，工夫到，滞塞通",
+  "label": "《弟子规·余力学文》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 8,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-8-4"
+ },
+ {
+  "q": "弟子规，圣人训，首孝弟，次谨信",
+  "label": "《弟子规·总叙》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "令则行，禁则止",
+  "label": "《管子·立政》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 4,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-4-19"
+ },
+ {
+  "q": "四维不张，国乃灭亡",
+  "label": "《管子·牧民》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "城郭沟渠不足以固守",
+  "label": "《管子·牧民》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-9"
+ },
+ {
+  "q": "知予之为取者，政之宝也",
+  "label": "《管子·牧民》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-4"
+ },
+ {
+  "q": "仓廪实则知礼节，衣食足则知荣辱",
+  "label": "《管子·牧民》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "政之所兴，在顺民心；政之所废，在逆民心",
+  "label": "《管子·牧民》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-4"
+ },
+ {
+  "q": "凡道，无根无茎，无叶无荣",
+  "label": "《管子·内业》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 20,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-20-3"
+ },
+ {
+  "q": "思之思之，又重思之。思之而不通，鬼神将通之",
+  "label": "《管子·内业》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 20,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-20-6"
+ },
+ {
+  "q": "不为爱亲危其社稷",
+  "label": "《管子·七法》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 6,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-6-5"
+ },
+ {
+  "q": "一年之计，莫如树谷；十年之计，莫如树木；终身之计，莫如树人",
+  "label": "《管子·权修》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 3,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-3-6"
+ },
+ {
+  "q": "心之在体，君之位也",
+  "label": "《管子·心术上》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 13,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-13-0"
+ },
+ {
+  "q": "毋代马走，使尽其力。毋代鸟飞，使弊其羽翼",
+  "label": "《管子·心术上》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 13,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-13-0"
+ },
+ {
+  "q": "疑今者察之古，不知来者视之往",
+  "label": "《管子·形势》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 2,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-2-5"
+ },
+ {
+  "q": "凡治国之道，必先富民",
+  "label": "《管子·治国》",
+  "corpus": "fa",
+  "slug": "guanzi",
+  "ch": 19,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-19-0"
  },
  {
   "q": "国人莫敢言，道路以目。",
@@ -615,6 +947,249 @@
   "hash": "seg-36-0"
  },
  {
+  "q": "君子不以辞尽人",
+  "label": "《礼记·表记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 18,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-18-26"
+ },
+ {
+  "q": "君子贵人而贱己，先人而后己",
+  "label": "《礼记·坊记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 17,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-17-4"
+ },
+ {
+  "q": "温柔敦厚，诗教也",
+  "label": "《礼记·经解》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 13,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-13-0"
+ },
+ {
+  "q": "德成而上，艺成而下",
+  "label": "《礼记·乐记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 11,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-11-40",
+  "part": 2
+ },
+ {
+  "q": "凡音之起，由人心生也",
+  "label": "《礼记·乐记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 11,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-11-0",
+  "part": 1
+ },
+ {
+  "q": "治世之音安以乐，其政和",
+  "label": "《礼记·乐记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 11,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-11-2",
+  "part": 1
+ },
+ {
+  "q": "饮食男女，人之大欲存焉",
+  "label": "《礼记·礼运》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 7,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-7-22"
+ },
+ {
+  "q": "人不独亲其亲，不独子其子",
+  "label": "《礼记·礼运》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 7,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-7-1"
+ },
+ {
+  "q": "大道之行也，天下为公，选贤与能，讲信修睦",
+  "label": "《礼记·礼运》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 7,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-7-1"
+ },
+ {
+  "q": "临财毋苟得，临难毋苟免",
+  "label": "《礼记·曲礼上》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-2"
+ },
+ {
+  "q": "入竟而问禁，入国而问俗，入门而问讳",
+  "label": "《礼记·曲礼上》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-46"
+ },
+ {
+  "q": "敖不可长，欲不可从，志不可满，乐不可极",
+  "label": "《礼记·曲礼上》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-1"
+ },
+ {
+  "q": "礼尚往来。往而不来，非礼也；来而不往，亦非礼也",
+  "label": "《礼记·曲礼上》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-6"
+ },
+ {
+  "q": "不宝金玉，而忠信以为宝",
+  "label": "《礼记·儒行》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 20,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-20-1"
+ },
+ {
+  "q": "不临深而为高，不加少而为多",
+  "label": "《礼记·儒行》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 20,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-20-9"
+ },
+ {
+  "q": "儒有可亲而不可劫也，可近而不可迫也，可杀而不可辱也",
+  "label": "《礼记·儒行》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 20,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-20-2"
+ },
+ {
+  "q": "不学操缦，不能安弦",
+  "label": "《礼记·学记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 10,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-10-5"
+ },
+ {
+  "q": "学然后知不足，教然后知困",
+  "label": "《礼记·学记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 10,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-10-2"
+ },
+ {
+  "q": "独学而无友，则孤陋而寡闻",
+  "label": "《礼记·学记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 10,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-10-8"
+ },
+ {
+  "q": "教也者，长善而救其失者也",
+  "label": "《礼记·学记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 10,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-10-10"
+ },
+ {
+  "q": "玉不琢，不成器。人不学，不知道",
+  "label": "《礼记·学记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 10,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-10-1"
+ },
+ {
+  "q": "善问者如攻坚木，先其易者，后其节目",
+  "label": "《礼记·学记》",
+  "corpus": "ru",
+  "slug": "liji",
+  "ch": 10,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-10-14"
+ },
+ {
+  "q": "山花对海树，赤日对苍穹",
+  "label": "《笠翁对韵·一东》",
+  "corpus": "meng",
+  "slug": "liwengduiyun",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "天对地，雨对风。大陆对长空",
+  "label": "《笠翁对韵·一东》",
+  "corpus": "meng",
+  "slug": "liwengduiyun",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
   "q": "求闻之若此，不若无闻也。",
   "label": "《吕氏春秋·穿井得一人》",
   "corpus": "guwen",
@@ -623,6 +1198,156 @@
   "from": null,
   "cited": 1,
   "hash": "seg-5-0"
+ },
+ {
+  "q": "天地玄黄，宇宙洪荒",
+  "label": "《千字文·天地与治世》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "寒来暑往，秋收冬藏",
+  "label": "《千字文·天地与治世》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "知过必改，得能莫忘",
+  "label": "《千字文·修身与人伦》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 2,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-2-1"
+ },
+ {
+  "q": "尺璧非宝，寸阴是竞",
+  "label": "《千字文·修身与人伦》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 2,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-2-3"
+ },
+ {
+  "q": "川流不息，渊澄取映",
+  "label": "《千字文·修身与人伦》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 2,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-2-4"
+ },
+ {
+  "q": "坚持雅操，好爵自縻",
+  "label": "《千字文·修身与人伦》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 2,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-2-8"
+ },
+ {
+  "q": "勤有功，戏无益",
+  "label": "《三字经·劝学》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 6,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-6-2"
+ },
+ {
+  "q": "幼而学，壮而行",
+  "label": "《三字经·劝学》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 6,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-6-1"
+ },
+ {
+  "q": "昔孟母，择邻处",
+  "label": "《三字经·人之初》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-1"
+ },
+ {
+  "q": "人之初，性本善，性相近，习相远",
+  "label": "《三字经·人之初》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "养不教，父之过，教不严，师之惰",
+  "label": "《三字经·人之初》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-2"
+ },
+ {
+  "q": "玉不琢，不成器，人不学，不知义",
+  "label": "《三字经·人之初》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-3"
+ },
+ {
+  "q": "来鸿对去燕，宿鸟对鸣虫",
+  "label": "《声律启蒙·一东》",
+  "corpus": "meng",
+  "slug": "shenglvqimeng",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "云对雨，雪对风，晚照对晴空",
+  "label": "《声律启蒙·一东》",
+  "corpus": "meng",
+  "slug": "shenglvqimeng",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "两鬓风霜，途次早行之客；一蓑烟雨，溪边晚钓之翁",
+  "label": "《声律启蒙·一东》",
+  "corpus": "meng",
+  "slug": "shenglvqimeng",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
  },
  {
   "q": "友人惭，下车引之。元方入门不顾。",
@@ -643,6 +1368,264 @@
   "from": null,
   "cited": 1,
   "hash": "seg-1-0"
+ },
+ {
+  "q": "六经注我，我注六经",
+  "label": "《象山语录·语录上·傅子云录》",
+  "corpus": "xin",
+  "slug": "xiangshan",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-30",
+  "part": 1
+ },
+ {
+  "q": "学苟知本，六经皆我注脚",
+  "label": "《象山语录·语录上·傅子云录》",
+  "corpus": "xin",
+  "slug": "xiangshan",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-4",
+  "part": 1
+ },
+ {
+  "q": "宇宙不曾限隔人，人自限隔宇宙",
+  "label": "《象山语录·语录上·傅子云录》",
+  "corpus": "xin",
+  "slug": "xiangshan",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-49",
+  "part": 2
+ },
+ {
+  "q": "收拾精神，自作主宰",
+  "label": "《象山语录·语录下·包扬录》",
+  "corpus": "xin",
+  "slug": "xiangshan",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-109",
+  "part": 3
+ },
+ {
+  "q": "激厉奋迅，决破罗网，焚烧荆棘，荡夷污泽",
+  "label": "《象山语录·语录下·包扬录》",
+  "corpus": "xin",
+  "slug": "xiangshan",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-68",
+  "part": 2
+ },
+ {
+  "q": "若某则不识一个字，亦须还我堂堂地做个人",
+  "label": "《象山语录·语录下·包扬录》",
+  "corpus": "xin",
+  "slug": "xiangshan",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-5",
+  "part": 1
+ },
+ {
+  "q": "学者须是打叠田地净洁，然后令他奋发植立",
+  "label": "《象山语录·语录下·包扬录》",
+  "corpus": "xin",
+  "slug": "xiangshan",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-173",
+  "part": 5
+ },
+ {
+  "q": "为学患无疑，疑则有进",
+  "label": "《象山语录·语录下·黄元吉录》",
+  "corpus": "xin",
+  "slug": "xiangshan",
+  "ch": 7,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-7-1"
+ },
+ {
+  "q": "人生天地间，为人自当尽人道",
+  "label": "《象山语录·语录下·詹阜民录》",
+  "corpus": "xin",
+  "slug": "xiangshan",
+  "ch": 6,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-6-0"
+ },
+ {
+  "q": "沧海桑田，谓世事之多变",
+  "label": "《幼学琼林·地舆》",
+  "corpus": "meng",
+  "slug": "youxueqionglin",
+  "ch": 2,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-2-12"
+ },
+ {
+  "q": "混沌初开，乾坤始奠",
+  "label": "《幼学琼林·天文》",
+  "corpus": "meng",
+  "slug": "youxueqionglin",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-0"
+ },
+ {
+  "q": "日月五星，谓之七政；天地与人，谓之三才",
+  "label": "《幼学琼林·天文》",
+  "corpus": "meng",
+  "slug": "youxueqionglin",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-2"
+ },
+ {
+  "q": "气之轻清上浮者为天，气之重浊下凝者为地",
+  "label": "《幼学琼林·天文》",
+  "corpus": "meng",
+  "slug": "youxueqionglin",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-1"
+ },
+ {
+  "q": "路遥知马力，日久见人心",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-15",
+  "part": 1
+ },
+ {
+  "q": "酒逢知己饮，诗向会人吟",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-3",
+  "part": 1
+ },
+ {
+  "q": "相识满天下，知心能几人？",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-3",
+  "part": 1
+ },
+ {
+  "q": "钱财如粪土，仁义值千金",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-12",
+  "part": 1
+ },
+ {
+  "q": "读书须用意，一字值千金",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-8",
+  "part": 1
+ },
+ {
+  "q": "莫道君行早，更有早行人",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-38",
+  "part": 1
+ },
+ {
+  "q": "一年之计在于春，一日之计在于晨",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-43",
+  "part": 2
+ },
+ {
+  "q": "近水楼台先得月，向阳花木早逢春",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-35",
+  "part": 1
+ },
+ {
+  "q": "有意栽花花不发，无心插柳柳成荫",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-10",
+  "part": 1
+ },
+ {
+  "q": "画虎画皮难画骨，知人知面不知心",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-11",
+  "part": 1
+ },
+ {
+  "q": "长江后浪推前浪，世上新人赶旧人",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-34",
+  "part": 1
  },
  {
   "q": "父母之爱子，则为之计深远",
@@ -4932,16 +5915,6 @@
   "hash": "seg-41-11"
  },
  {
-  "q": "苛政猛于虎也",
-  "label": "柳宗元《捕蛇者说》",
-  "corpus": "guwen",
-  "slug": "guwenguanzhi",
-  "ch": 146,
-  "from": null,
-  "cited": 1,
-  "hash": "seg-146-1"
- },
- {
   "q": "千山鸟飞绝，万径人踪灭。",
   "label": "柳宗元《江雪》",
   "corpus": "tangshi",
@@ -5984,15 +6957,6 @@
   "slug": "mengzi",
   "ch": 11,
   "from": "renxing",
-  "cited": 1
- },
- {
-  "q": "先立乎其大者，则其小者不能夺也",
-  "label": "孟子·告子上",
-  "corpus": "ru",
-  "slug": "mengzi",
-  "ch": 11,
-  "from": "xuesi",
   "cited": 1
  },
  {

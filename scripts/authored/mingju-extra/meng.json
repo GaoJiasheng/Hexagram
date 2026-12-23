@@ -1,0 +1,322 @@
+[
+ {
+  "q": "人之初，性本善，性相近，习相远",
+  "label": "《三字经·人之初》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 1,
+  "seg": 0
+ },
+ {
+  "q": "昔孟母，择邻处",
+  "label": "《三字经·人之初》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 1,
+  "seg": 1
+ },
+ {
+  "q": "养不教，父之过，教不严，师之惰",
+  "label": "《三字经·人之初》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 1,
+  "seg": 2
+ },
+ {
+  "q": "玉不琢，不成器，人不学，不知义",
+  "label": "《三字经·人之初》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 1,
+  "seg": 3
+ },
+ {
+  "q": "勤有功，戏无益",
+  "label": "《三字经·劝学》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 6,
+  "seg": 2
+ },
+ {
+  "q": "幼而学，壮而行",
+  "label": "《三字经·劝学》",
+  "corpus": "meng",
+  "slug": "sanzijing",
+  "ch": 6,
+  "seg": 1
+ },
+ {
+  "q": "天地玄黄，宇宙洪荒",
+  "label": "《千字文·天地与治世》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 1,
+  "seg": 0
+ },
+ {
+  "q": "寒来暑往，秋收冬藏",
+  "label": "《千字文·天地与治世》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 1,
+  "seg": 0
+ },
+ {
+  "q": "知过必改，得能莫忘",
+  "label": "《千字文·修身与人伦》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 2,
+  "seg": 1
+ },
+ {
+  "q": "尺璧非宝，寸阴是竞",
+  "label": "《千字文·修身与人伦》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 2,
+  "seg": 3
+ },
+ {
+  "q": "川流不息，渊澄取映",
+  "label": "《千字文·修身与人伦》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 2,
+  "seg": 4
+ },
+ {
+  "q": "坚持雅操，好爵自縻",
+  "label": "《千字文·修身与人伦》",
+  "corpus": "meng",
+  "slug": "qianziwen",
+  "ch": 2,
+  "seg": 8
+ },
+ {
+  "q": "弟子规，圣人训，首孝弟，次谨信",
+  "label": "《弟子规·总叙》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 1,
+  "seg": 0
+ },
+ {
+  "q": "凡出言，信为先",
+  "label": "《弟子规·信》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 5,
+  "seg": 0
+ },
+ {
+  "q": "人有短，切莫揭，人有私，切莫说",
+  "label": "《弟子规·泛爱众》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 6,
+  "seg": 6
+ },
+ {
+  "q": "见人善，即思齐",
+  "label": "《弟子规·信》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 5,
+  "seg": 7
+ },
+ {
+  "q": "过能改，归于无，倘掩饰，增一辜",
+  "label": "《弟子规·信》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 5,
+  "seg": 14
+ },
+ {
+  "q": "心有疑，随札记，就人问，求确义",
+  "label": "《弟子规·余力学文》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 8,
+  "seg": 5
+ },
+ {
+  "q": "置冠服，有定位，勿乱顿，致污秽",
+  "label": "《弟子规·谨》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 4,
+  "seg": 3
+ },
+ {
+  "q": "宽为限，紧用功，工夫到，滞塞通",
+  "label": "《弟子规·余力学文》",
+  "corpus": "meng",
+  "slug": "dizigui",
+  "ch": 8,
+  "seg": 4
+ },
+ {
+  "q": "路遥知马力，日久见人心",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 15
+ },
+ {
+  "q": "一年之计在于春，一日之计在于晨",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 43
+ },
+ {
+  "q": "近水楼台先得月，向阳花木早逢春",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 35
+ },
+ {
+  "q": "有意栽花花不发，无心插柳柳成荫",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 10
+ },
+ {
+  "q": "画虎画皮难画骨，知人知面不知心",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 11
+ },
+ {
+  "q": "长江后浪推前浪，世上新人赶旧人",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 34
+ },
+ {
+  "q": "酒逢知己饮，诗向会人吟",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 3
+ },
+ {
+  "q": "相识满天下，知心能几人？",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 3
+ },
+ {
+  "q": "钱财如粪土，仁义值千金",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 12
+ },
+ {
+  "q": "读书须用意，一字值千金",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 8
+ },
+ {
+  "q": "莫道君行早，更有早行人",
+  "label": "《增广贤文·上集》",
+  "corpus": "meng",
+  "slug": "zengguang",
+  "ch": 1,
+  "seg": 38
+ },
+ {
+  "q": "混沌初开，乾坤始奠",
+  "label": "《幼学琼林·天文》",
+  "corpus": "meng",
+  "slug": "youxueqionglin",
+  "ch": 1,
+  "seg": 0
+ },
+ {
+  "q": "气之轻清上浮者为天，气之重浊下凝者为地",
+  "label": "《幼学琼林·天文》",
+  "corpus": "meng",
+  "slug": "youxueqionglin",
+  "ch": 1,
+  "seg": 1
+ },
+ {
+  "q": "日月五星，谓之七政；天地与人，谓之三才",
+  "label": "《幼学琼林·天文》",
+  "corpus": "meng",
+  "slug": "youxueqionglin",
+  "ch": 1,
+  "seg": 2
+ },
+ {
+  "q": "沧海桑田，谓世事之多变",
+  "label": "《幼学琼林·地舆》",
+  "corpus": "meng",
+  "slug": "youxueqionglin",
+  "ch": 2,
+  "seg": 12
+ },
+ {
+  "q": "云对雨，雪对风，晚照对晴空",
+  "label": "《声律启蒙·一东》",
+  "corpus": "meng",
+  "slug": "shenglvqimeng",
+  "ch": 1,
+  "seg": 0
+ },
+ {
+  "q": "来鸿对去燕，宿鸟对鸣虫",
+  "label": "《声律启蒙·一东》",
+  "corpus": "meng",
+  "slug": "shenglvqimeng",
+  "ch": 1,
+  "seg": 0
+ },
+ {
+  "q": "两鬓风霜，途次早行之客；一蓑烟雨，溪边晚钓之翁",
+  "label": "《声律启蒙·一东》",
+  "corpus": "meng",
+  "slug": "shenglvqimeng",
+  "ch": 1,
+  "seg": 0
+ },
+ {
+  "q": "天对地，雨对风。大陆对长空",
+  "label": "《笠翁对韵·一东》",
+  "corpus": "meng",
+  "slug": "liwengduiyun",
+  "ch": 1,
+  "seg": 0
+ },
+ {
+  "q": "山花对海树，赤日对苍穹",
+  "label": "《笠翁对韵·一东》",
+  "corpus": "meng",
+  "slug": "liwengduiyun",
+  "ch": 1,
+  "seg": 0
+ }
+]
