@@ -1,5 +1,5 @@
 {
- "_readme": "书桌 App「概念层」各组「来路」页题图(6 张)。规格照书桌端 banner:横幅 3:2 1536x1024,淡彩水墨(STYLE 同 scripts/desk/gen-art.mjs),主体在右侧或中部、左下留静。每张 4 张候选;候选存 scripts/.cache/desk-art/base/<键>-<i>.png;样张 scripts/.cache/desk-art/base/contact.jpg。pick 未填,由站主挑。",
+ "_readme": "书桌 App「概念层」各组「来路」页题图(15 张;后九组 2026-12-23 owner 选定,各候选母题存在同名 .motif.txt)。规格照书桌端 banner:横幅 3:2 1536x1024,淡彩水墨(STYLE 同 scripts/desk/gen-art.mjs),主体在右侧或中部、左下留静。每张 4 张候选;候选存 scripts/.cache/desk-art/base/<键>-<i>.png;样张 scripts/.cache/desk-art/base/contact.jpg。pick 是下标(从 0 起)。",
  "_style": "Chinese ink-wash painting with light translucent color washes (淡彩水墨): soft ink lines and wet brush gradients, tinted with pale mineral blue-green, warm ochre and a touch of cinnabar; warm off-white rice-paper ground; airy, luminous, lots of breathing space.",
  "_layout": "Layout: landscape 3:2; the main subject sits in the right or central part, and the lower-left area stays calm with soft washes only.",
  "_closing": "No text, letters, numerals, seals, signatures or frames anywhere in the picture; no human faces, and any people are small, seen from behind or far away.",
@@ -26,5 +26,41 @@
  "base/diangu": {
   "pick": 3,
   "prompt": "Tiers upon tiers of tall wooden bookshelves packed with bound volumes and bamboo-slip scrolls, a tall wooden ladder leaning against them; from the shelves hang several small wooden tag plaques on cords like bookmarks. A library seen from a slight distance, warm light."
+ },
+ "base/rujia": {
+  "pick": 2,
+  "prompt": "A graduated bronze chime-bell rack in an open ritual music hall overlooking a misty river."
+ },
+ "base/laozhuang": {
+  "pick": 2,
+  "prompt": "An empty wooden skiff drifting freely beside reeds on a misty lake."
+ },
+ "base/fajia": {
+  "pick": 0,
+  "prompt": "A bronze balance, standard weights, and a grain-measuring vessel on a wooden table in a Warring States government courtyard."
+ },
+ "base/mojia": {
+  "pick": 0,
+  "prompt": "A Mohist workshop with a wooden city-defense model and simple carpenter's measuring tools."
+ },
+ "base/bingjia": {
+  "pick": 1,
+  "prompt": "A grain-supply convoy resting beneath a timber watchtower at a quiet mountain pass."
+ },
+ "base/zongheng": {
+  "pick": 1,
+  "prompt": "An empty valley hermitage with two facing reed mats and bamboo manuscripts on its open veranda."
+ },
+ "base/shici": {
+  "pick": 1,
+  "prompt": "A pair of ospreys on a reed-fringed river islet among floating water plants."
+ },
+ "base/wenti": {
+  "pick": 3,
+  "prompt": "A secluded clear stone pond with tiny fish beneath a curving rock bank and bamboo grove."
+ },
+ "base/chushi": {
+  "pick": 1,
+  "prompt": "A secluded late-Ming garden pavilion beside a winding stream, with bamboo, an old pine and misty hills."
  }
 }

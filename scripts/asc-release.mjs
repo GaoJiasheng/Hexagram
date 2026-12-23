@@ -4,6 +4,9 @@
 // 偏好与踩过的坑没地方留。这个脚本就是那个「地方」。
 //
 //   node scripts/asc-release.mjs <版本号> <说明文件> [--dry-run]
+//   --prepare-only 建版本、写文案、挂 build,停在提交之前(中间换截图用 asc-shots.mjs);再不带它跑一次就提交
+//   --store=<json>  同时更新商店描述 / 宣传文本 / 关键词({description,promotionalText,keywords})
+//   观象 · 书桌:前面加 BUNDLE_ID=pub.gavin.hexa.desk
 //   说明文件格式:whatsNew 正文 → 单独一行 ---REVIEW--- → 送审备注(英文)
 //
 // ⚠️ --dry-run 只读不写,用它试跑。**别拿真跑去试脚本** ——
@@ -18,7 +21,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const BUNDLE_ID = 'pub.gavin.hexa'
+const BUNDLE_ID = process.env.BUNDLE_ID || 'pub.gavin.hexa'
 
 // ⚠️ owner 2026-08-21 定:审批通过后**自动发布**,不再手动点。
 // 前三版都是 MANUAL,每次过审都卡在「还要自己去点一下发布」上。
@@ -50,6 +53,10 @@ const die = (...m) => { console.error('❌', ...m); process.exit(1) }
 
 const args = process.argv.slice(2)
 const DRY = args.includes('--dry-run')
+const PREP = args.includes('--prepare-only')
+const storeFile = (args.find((a) => a.startsWith('--store=')) || '').slice(8)
+const store = storeFile ? JSON.parse(fs.readFileSync(storeFile, 'utf8')) : {}
+if ([...(store.keywords || '')].length > 100 || [...(store.promotionalText || '')].length > 170 || [...(store.description || '')].length > 4000) die('商店文案超长')
 const [version, notesFile] = args.filter((a) => !a.startsWith('--'))
 if (!version || !notesFile) die('用法: node scripts/asc-release.mjs <版本号> <说明文件> [--dry-run]')
 if (!/^\d+\.\d+\.\d+$/.test(version)) die('版本号形如 1.35.0')
@@ -73,7 +80,10 @@ const builds = await api(`/v1/builds?filter[app]=${APP}&limit=1&sort=-version&fi
 const build = builds.json?.data?.[0]
 if (!build) die('没有 build')
 if (build.attributes.processingState !== 'VALID') die(`build ${build.attributes.version} 还是 ${build.attributes.processingState},等它 VALID`)
-console.log(`▶ 用 build ${build.attributes.version}`)
+const pre = await api(`/v1/builds/${build.id}/preReleaseVersion`)
+const train = pre.json?.data?.attributes?.version
+if (train !== version) die(`最新 build ${build.attributes.version} 属于 ${train},不是 ${version}——新包还没处理完,或版本号写错`)
+console.log(`▶ 用 build ${build.attributes.version}(${train})`)
 
 if (DRY) {
   console.log('▶ --dry-run:检查全过,到此为止(不建版本、不提交)')
@@ -107,7 +117,8 @@ const locs = await api(`/v1/appStoreVersions/${VER}/appStoreVersionLocalizations
 const zh = (locs.json.data || []).find((l) => l.attributes.locale === 'zh-Hans')
 if (!zh) die('没有 zh-Hans 本地化')
 r = await api(`/v1/appStoreVersionLocalizations/${zh.id}`, { method: 'PATCH', body: JSON.stringify({
-  data: { type: 'appStoreVersionLocalizations', id: zh.id, attributes: { whatsNew } } }) })
+  data: { type: 'appStoreVersionLocalizations', id: zh.id, attributes: { whatsNew, ...store } } }) })
+if (!r.ok) die('写文案失败', r.status, JSON.stringify(r.json))
 console.log(r.ok ? '✅ 更新说明已写入' : `❌ ${r.status} ${JSON.stringify(r.json)}`)
 
 r = await api(`/v1/appStoreVersions/${VER}/relationships/build`, { method: 'PATCH', body: JSON.stringify({
@@ -140,6 +151,10 @@ r = detailId
       data: { type: 'appStoreReviewDetails', attributes: attrs,
         relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: VER } } } } }) })
 console.log(r.ok ? '✅ 送审备注已写入' : `❌ ${r.status} ${JSON.stringify(r.json)}`)
+
+if (!r.ok) die('送审备注没写进去,不提交')
+
+if (PREP) { console.log('▶ --prepare-only:版本已备好,没有提交'); process.exit(0) }
 
 let ex = await api(`/v1/reviewSubmissions?filter[app]=${APP}&filter[state]=READY_FOR_REVIEW,WAITING_FOR_REVIEW,IN_REVIEW,UNRESOLVED_ISSUES`)
 let sub = (ex.json.data || [])[0]

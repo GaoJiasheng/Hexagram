@@ -89,7 +89,7 @@ describe('来路页题图', () => {
     expect(artKeyFor('ru', { allusions: { a1: {} }, concepts: { c: {} } })).toBeNull()
     for (const v of Object.values(GROUP_ART)) expect(ART_KEYS).toContain(v)
   })
-  it('六张都选了图', () => {
+  it('每张都选了图', () => {
     expect(Object.keys(pickedSources()).sort()).toEqual([...ART_KEYS].sort())
   })
   function mk(group = 'mingli', key = 'mingli') {
