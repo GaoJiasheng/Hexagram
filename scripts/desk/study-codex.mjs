@@ -20,6 +20,7 @@
 //         各键的格式与样例)→ Codex 写 data/out/<NN>.raw.json → 脚本核(坐标、原文子串、字数,与闸同一套)→ data/out/<NN>.json,剔除记进 data/sanitized/。
 // book  :机算(按人 / 按题 / 按概念汇读、背诵、自测、筛读、重出句候选)不交 Codex;要通观全书的两样——重出句的取舍与说明、
 //         长章拆单元后整章的论点(thesis)——才起一次 Codex。book/in.json → book/out.json。没有这两样就不起。
+import { sayNotes } from '../lib/say-note.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { checkStudy, quizShortfall, clauses, TOP_KEYS, LIMITS, XREF_KINDS, OUTLINE_KINDS, LAYER_STYLES, SPEAKER_KINDS, GIST_HEAD_BANNED } from './check-desk-study.mjs'
@@ -1015,7 +1016,8 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
   const spoke = new Map()
   for (const [ch, segs] of Object.entries(merged.marks)) for (const [seg, m] of Object.entries(segs)) for (const [i, sy] of (m.says || []).entries()) {
     const arr = spoke.get(sy.who) || []
-    if (!arr.some((x) => x.ch === Number(ch) && x.seg === Number(seg))) arr.push({ ch: Number(ch), seg: Number(seg), k: sy.k, note: /问/.test(sy.k) ? '问' : i > 0 ? '答' : (m.says.length > 1 ? '问' : '言') })
+    const notes = sayNotes(m.says, chs.get(Number(ch))?.[Number(seg)] || '')
+    if (!arr.some((x) => x.ch === Number(ch) && x.seg === Number(seg))) arr.push({ ch: Number(ch), seg: Number(seg), k: sy.k, note: notes[i] })
     spoke.set(sy.who, arr)
   }
   let droppedName = 0, bySays = 0

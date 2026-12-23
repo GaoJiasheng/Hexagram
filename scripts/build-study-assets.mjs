@@ -23,6 +23,7 @@ import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { resolveAt, deskChapters, chapterPath, bookTitle } from './build-base-assets.mjs'
 import { loadBook, textsOf } from './lib/xiangzhu.mjs'
+import { unreleasedIds } from './desk/books.mjs'
 import { dufaPath, RELATED_AT } from '../src/features/study/studySites.js'
 import { whoItem, makeRng, chengyuGivesAway } from '../src/features/study/drill.js'
 
@@ -43,7 +44,9 @@ const LIST_KEYS = ['xrefs', 'recite', 'quiz', 'paths', 'indexes', 'parallel', 'f
 /** 真源里有读法包的书(书桌 id,按字母序)。 */
 export function studyIds(dir = AUTHORED) {
   if (!fs.existsSync(dir)) return []
-  return fs.readdirSync(dir).filter((f) => f.endsWith('.json') && !SKIP.has(f)).map((f) => f.replace(/\.json$/, '')).sort()
+  // 还没放出来的书(蒙学组、译注未齐的)读法包可以先入库,产物里跳过;放出后自动跟上
+  const wait = process.env.DESK_INCLUDE_HIDDEN ? new Set() : unreleasedIds()
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json') && !SKIP.has(f)).map((f) => f.replace(/\.json$/, '')).filter((id) => !wait.has(id)).sort()
 }
 /** 人写的真源 + derived/<id>/ 的派生片段,合并成一份(只读;同键两边都写的,人写的为准——书桌的闸会报,这里不重报)。 */
 export function loadStudy(id, dir = AUTHORED) {

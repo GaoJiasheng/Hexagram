@@ -82,6 +82,12 @@ const SIX_SLUGS = new Set(FIRST_BATCH)
 const RENAME = {}
 export const COLLISIONS = []
 
+/** 站内有数据、但还没放出来的书 id(portalHidden 的组、译注未齐的 pending):读法包可以先入库,网站与书桌的产物都跳过 */
+export function unreleasedIds() {
+  const hidden = new Set(SITES.filter((s) => s.portalHidden).map((s) => s.key))
+  return new Set(allBooks().filter((b) => hidden.has(b.corpus) || textsOf(b.corpus).find((t) => t.slug === b.slug)?.status === 'pending').map((b) => b.slug))
+}
+
 function deriveBooks() {
   const out = []
   const taken = new Set(FIRST_SIX.map((b) => b.id))
