@@ -51,6 +51,7 @@ const rows = [
   ['facts7', '诗经国风白话的站外史实核查(160 篇,加做)', 'Claude', ls(path.join(J, 'facts-7/out')).filter((f) => f.endsWith('.json')).length, 32, '片', 15, false],
   ['facts8', '诗经雅颂白话的站外史实核查(145 篇,加做)', 'Claude', ls(path.join(J, 'facts-8/out')).filter((f) => f.endsWith('.json')).length, 29, '片', 15, false],
   ['tangtail', '唐诗核查附注里的几十处手改', 'Claude', state.tangtail?.done || 0, 1, '项', 40, false],
+  ['citail', '宋词、元曲核查附注里的手改', 'Claude', state.citail?.done || 0, 1, '项', 40, false],
   ['yiwu2', '白话作者报的站内译注疑误核改', 'Claude', state.yiwu2?.done || 0, 1, '项', 100, false],
   ['svgart', '书桌 App 直接画白话原图(6959 张此前只显示图注,加做)', 'Claude', state.svgart?.done || 0, 1, '项', 400, false],
   ['reg', '新 14 部题图、上架(时间轴、人物志已做)', 'Codex 出图 / Claude', state.reg?.done || 0, 1, '项', 150, false],
