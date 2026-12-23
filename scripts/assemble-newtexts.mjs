@@ -162,6 +162,7 @@ for (const corpus of Object.keys(zhAcc)) {
       }
       for (const [no, byIdx] of Object.entries(byCh)) out[no] = { ...(out[no] || {}), ...byIdx }
     }
+    fs.mkdirSync(path.dirname(zp), { recursive: true })   // 新组第一次装配时目录还没有
     fs.writeFileSync(zp, JSON.stringify(out, null, 2) + '\n')
   }
 }
