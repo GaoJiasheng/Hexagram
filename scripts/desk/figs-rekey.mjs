@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 白话图里改了字,书桌的结构化记录(desk-figs,按 svg 哈希存)就对不上了。这里拿旧提交里的 svg 与现在的比,
 // 把改动的字搬进记录、换上新键;desk-tu 里 ref 旧键的一并换。每张都过 checkFig,不过的列出来不写。
-//   node scripts/desk/figs-rekey.mjs <旧提交> [--write]
+//   node scripts/desk/figs-rekey.mjs <旧提交> [--write] [--only=书,书](别的线手里有没提交的图时,只换自己这几本)
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -14,7 +14,8 @@ const git = (rel) => { try { return execFileSync('git', ['show', `${base}:${rel}
 const figsOf = (d) => Object.entries(d.chapters || d).flatMap(([ch, c]) => (c?.blocks || []).filter((b) => b.svg).map((b, i) => [`${ch}#${i}`, b.svg]))
 let ok = 0, bad = 0
 const srcs = fs.readdirSync(path.join(ROOT, 'src/data')).flatMap((g) => { const d = path.join(ROOT, 'src/data', g, 'baihua'); return fs.existsSync(d) ? fs.readdirSync(d).map((f) => ({ g, slug: f.replace('.json', ''), rel: `src/data/${g}/baihua/${f}` })) : [] })
-for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json'))) {
+const only = process.argv.find((x) => x.startsWith('--only='))?.slice(7).split(',')
+for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json') && (!only || only.includes(x.slice(0, -5))))) {
   const id = f.slice(0, -5), file = path.join(DIR, f), raw = fs.readFileSync(file, 'utf8')
   const rec = JSON.parse(raw), swap = new Map()
   for (const s of srcs.filter((x) => x.slug === id || x.g === id || (id === 'zhuangzi' && x.slug.startsWith('zhuangzi-')))) {
