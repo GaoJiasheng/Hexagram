@@ -1112,9 +1112,9 @@ function buildLlmsTxt() {
   const lines = [
     '# 观象 · 古籍研读站',
     '',
-    `> 免费的中文古籍研读站。${SITES.filter((s) => !s.portalHidden).length} 个研读组、八十余部典籍(易经、道德经、论语、孙子兵法、黄帝内经、古文观止、唐诗宋词……),原文逐段配白话译文、字词注释、每章延伸与白话长文;另有名句集、人物志、时间轴、义理专题与百家争鸣。`,
+    `> 免费的中文古籍研读站。${SITES.filter((s) => !s.portalHidden).length} 个研读组、${countBooks()} 部典籍(易经、道德经、论语、孙子兵法、黄帝内经、古文观止、唐诗宋词……),原文逐段配白话译文、字词注释、每章延伸,多数章节另有白话长文;另有名句集、人物志、时间轴、义理专题与百家争鸣。`,
     '',
-    '引用说明:原文底本多取自维基文库等公版通行本(繁转简);译文、注释、延伸、白话为本站编写。引用请附该章链接(形如 https://hexa.gavin.pub/dao/daodejing/28)。站点地图:https://hexa.gavin.pub/sitemap.xml',
+    '引用说明:原文底本多取自维基文库等公版通行本(繁转简);译文、注释、延伸、白话为本站编写,由模型起草、站主审校。引用请附该章链接(形如 https://hexa.gavin.pub/dao/daodejing/28)。站点地图:https://hexa.gavin.pub/sitemap.xml',
     '',
     '## 易经研习',
     '',
@@ -1225,15 +1225,21 @@ buildLlmsTxt()
 buildBooksAssets()
 buildXiangzhuAssets()
 
+// 收了几部书:按书目(texts.json)数,整理中的(pending)与没放出来的组不算;周易经传合为一部。
+// 2026-12-23 前数的是 classics 目录里的文件,十翼五种各算一部,首页写成 90 部,与时间轴、商店描述的 86 对不上。
+function countBooks() {
+  return 1 + fs.readdirSync(SRC_DATA)
+    .filter((c) => !HIDDEN_SITES.has(c))
+    .map((c) => path.join(SRC_DATA, c, 'texts.json'))
+    .filter(exists)
+    .reduce((n, f) => n + readJson(f).filter((t) => t.status !== 'pending').length, 0)
+}
+
 // 首页要亮的那几个数(2026-08-08)。**构建期算,前端不手写** ——
 // 手写的数字必然过时:门户卡片描述当年就是因为手写才长期显示错的书目数(v1.40.0 修过一次)。
 // 只出计数,不出清单,几百字节。
 {
-  const nBooks = fs.readdirSync(SRC_DATA)
-    .filter((c) => !HIDDEN_SITES.has(c))
-    .map((c) => path.join(SRC_DATA, c, 'classics'))
-    .filter(exists)
-    .reduce((n, d) => n + fs.readdirSync(d).filter((f) => f.endsWith('.json')).length, 0)
+  const nBooks = countBooks()
   const nBaihua = Object.values(manifest.baihua)
     .flatMap((books) => Object.values(books))
     .reduce((n, b) => n + b.count, 0)

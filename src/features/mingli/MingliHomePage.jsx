@@ -122,7 +122,7 @@ export default function MingliHomePage() {
       <div className="page-header">
         <h1 className="page-title">命理研读</h1>
         <p className="page-subtitle">
-          子平八字的典籍与门径——不是排盘工具，是一条把《渊海子平》《子平真诠》《滴天髓》《穷通宝鉴》
+          子平八字的典籍与门径——不是算命工具，是一条把《渊海子平》《子平真诠》《滴天髓》《穷通宝鉴》
           这些书真正读进去的路；主线之外，也收卜筮与紫微斗数的几部书。
         </p>
       </div>

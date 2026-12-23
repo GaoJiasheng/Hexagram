@@ -2,15 +2,19 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import ScriptureShelf, { EXPAND_MAX_BOOKS } from './ScriptureShelf.jsx'
-import zongTexts from '../../data/zong/texts.json'
-import xinTexts from '../../data/xin/texts.json'
-import ruTexts from '../../data/ru/texts.json'
-import foTexts from '../../data/fo/texts.json'
-import bingTexts from '../../data/bing/texts.json'
-import faTexts from '../../data/fa/texts.json'
-import zhongyiTexts from '../../data/zhongyi/texts.json'
-import moulueTexts from '../../data/moulue/texts.json'
+import zongAll from '../../data/zong/texts.json'
+import xinAll from '../../data/xin/texts.json'
+import ruAll from '../../data/ru/texts.json'
+import foAll from '../../data/fo/texts.json'
+import bingAll from '../../data/bing/texts.json'
+import faAll from '../../data/fa/texts.json'
+import zhongyiAll from '../../data/zhongyi/texts.json'
+import moulueAll from '../../data/moulue/texts.json'
 import { homePlan } from './ShelfHome.jsx'
+
+// 整理中的书不上架
+const ready = (l) => l.filter((t) => t.status !== 'pending')
+const [zongTexts, xinTexts, ruTexts, foTexts, bingTexts, faTexts, zhongyiTexts, moulueTexts] = [zongAll, xinAll, ruAll, foAll, bingAll, faAll, zhongyiAll, moulueAll].map(ready)
 
 const shelf = (corpus, texts, extra = {}) => renderToStaticMarkup(
   <MemoryRouter>
@@ -19,6 +23,9 @@ const shelf = (corpus, texts, extra = {}) => renderToStaticMarkup(
 )
 
 describe('书架首页:书少的组直接展开目录', () => {
+  it('整理中的书不上架', () => {
+    expect(shelf('zong', [...zongAll, { slug: 'x', title: '未译之书', status: 'pending' }])).not.toContain('未译之书')
+  })
   it('两本书的组(纵横)不出书架卡,每本书各一段展开版', () => {
     expect(zongTexts.length).toBeLessThanOrEqual(EXPAND_MAX_BOOKS)
     const html = shelf('zong', zongTexts)

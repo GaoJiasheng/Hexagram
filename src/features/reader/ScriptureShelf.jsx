@@ -18,7 +18,9 @@ export const EXPAND_MAX_BOOKS = 2
 // 仿 DaoHomePage 的 dao-shelf/dao-book 样式(主色由 [data-site] 主题驱动);续读入口同 v10 §6。
 // 「今日一章」卡 2026-10-01 按 owner 意见去掉(随机点一章意义不大)。
 // expand:显式 true/false 可覆盖自动判断(默认按 EXPAND_MAX_BOOKS)。
-export default function ScriptureShelf({ texts, title, subtitle, basePath, brand, disclaimer, corpus, expand }) {
+export default function ScriptureShelf({ texts: allTexts, title, subtitle, basePath, brand, disclaimer, corpus, expand }) {
+  // 整理中(原文刚入库、译注没做)的书不上架:摆一张点不进去的卡没有用处(2026-12-23)
+  const texts = allTexts.filter((t) => t.status !== 'pending')
   usePageTitle(null, brand)
   const progress = getReadingProgress()
   const expanded = expand ?? (!!corpus && texts.length > 0 && texts.length <= EXPAND_MAX_BOOKS && texts.every((t) => t.status !== 'pending'))

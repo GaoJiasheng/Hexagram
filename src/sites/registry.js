@@ -9,7 +9,7 @@ export const SITES = [
     group: 'yidao',        // 易+道 同组,门户互切
     brand: '观象',
     portalTitle: '易经研习',
-    portalDesc: '六十四卦 · 推演工作台 · 经传 · 学堂 · 筮例（全站唯一含推演的组）',
+    portalDesc: '六十四卦 · 推演工作台 · 经传 · 学堂 · 筮例',
     home: '/yijing',       // owner:网站入口 / 改为诸学门户,易经首页挪到 /yijing
     prefix: '',            // 默认站(无前缀),兜底(/yijing 及所有根级易经子路由归此)
     accent: 'cinnabar',
@@ -37,7 +37,7 @@ export const SITES = [
     group: 'yidao',
     brand: '观道',
     portalTitle: '道藏研读',
-    portalDesc: '道德经 · 南华 · 丹道诸经',
+    portalDesc: '道德经 · 庄子 · 列子 · 丹道诸经',
     home: '/dao',
     prefix: '/dao',
     accent: 'azure',
@@ -53,7 +53,7 @@ export const SITES = [
     group: 'fo',           // 佛:独立单站组,与易道·儒互不可见
     brand: '观空',
     portalTitle: '释典研读',
-    portalDesc: '心经 · 金刚经 · 坛经 · 四十二章经',
+    portalDesc: '心经 · 金刚经 · 坛经 · 维摩诘经',
     home: '/fo',
     prefix: '/fo',
     accent: 'buddha',
@@ -68,7 +68,7 @@ export const SITES = [
     group: 'ru',           // 儒:独立单站组
     brand: '观仁',
     portalTitle: '儒典研读',
-    portalDesc: '论语 · 孟子 · 大学 · 中庸 · 孝经',
+    portalDesc: '诗经 · 四书 · 孝经 · 荀子 · 近思录',
     home: '/ru',
     prefix: '/ru',
     accent: 'confucian',
@@ -83,7 +83,7 @@ export const SITES = [
     group: 'xin',          // 心学(阳明):从儒拆出的独立单站组
     brand: '观心',
     portalTitle: '阳明心学',
-    portalDesc: '传习录 · 致良知 · 知行合一',
+    portalDesc: '传习录 · 大学问',
     home: '/xin',
     prefix: '/xin',
     accent: 'xinxue',
@@ -98,7 +98,7 @@ export const SITES = [
     group: 'fa',           // 诸子各家各为独立组(同儒/佛/心),门户列为平级卡片,与他组两两零链接
     brand: '观法',
     portalTitle: '法家研读',
-    portalDesc: '韩非子 · 商君书',
+    portalDesc: '韩非子 · 商君书 · 慎子 · 尹文子',
     home: '/fa',
     prefix: '/fa',
     accent: 'legalist',
@@ -128,7 +128,7 @@ export const SITES = [
     group: 'bing',
     brand: '观兵',
     portalTitle: '兵家研读',
-    portalDesc: '孙子 · 吴子 · 司马法 · 尉缭子 · 三略',
+    portalDesc: '武经七书：孙子 · 吴子 · 六韬 · 李卫公问对等',
     home: '/bing',
     prefix: '/bing',
     accent: 'military',
@@ -158,7 +158,7 @@ export const SITES = [
     group: 'zhongyi',      // 中医:独立单站组(v19)
     brand: '观和',
     portalTitle: '中医典籍',
-    portalDesc: '黄帝内经 · 伤寒论 · 神农本草经',
+    portalDesc: '黄帝内经 · 伤寒论 · 金匮要略 · 神农本草经 · 难经',
     home: '/zhongyi',
     prefix: '/zhongyi',
     accent: 'zhongyi',
@@ -173,7 +173,7 @@ export const SITES = [
     group: 'moulue',       // 谋略杂纂:独立单站组(v20),收《天下无谋》托名伪书,显著框注
     brand: '观谋',
     portalTitle: '谋略杂纂',
-    portalDesc: '罗织经 · 小人经 · 权谋术 · 韬晦术 · 止学（托名·真伪存疑）',
+    portalDesc: '长短经 · 菜根谭 · 围炉夜话等；另有托名伪书五部',
     home: '/moulue',
     prefix: '/moulue',
     accent: 'moulue',
@@ -273,7 +273,7 @@ export const SITES = [
     group: 'mingli',       // 命理学:独立单站组(二十五期骨架),收子平八字典籍(渊海子平/子平真诠/滴天髓阐微/穷通宝鉴…)
     brand: '观数',
     portalTitle: '命理研读',
-    portalDesc: '渊海子平 · 子平真诠 · 滴天髓阐微 · 穷通宝鉴（命理典籍研读 · 研习不断命）',
+    portalDesc: '渊海子平 · 子平真诠 · 滴天髓阐微 · 紫微斗数全书等（研习不断命）',
     home: '/mingli',
     prefix: '/mingli',
     accent: 'mingli',

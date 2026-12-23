@@ -30,7 +30,7 @@ describe('全站时间轴数据(src/data/timeline.json)', () => {
   })
   it('书目里每一部都上了轴(加书要补一条)', () => {
     const keys = new Set(data.items.map((t) => `${t.corpus}/${t.slug}`))
-    const missing = ALL_BOOKS.filter((b) => !keys.has(`${b.corpus}/${b.slug}`)).map((b) => `${b.corpus}/${b.slug}`)
+    const missing = ALL_BOOKS.filter((b) => b.status !== 'pending' && !keys.has(`${b.corpus}/${b.slug}`)).map((b) => `${b.corpus}/${b.slug}`)
     expect(missing).toEqual([])
   })
   it('人物:生卒合法、组与所系之书都存在', () => {

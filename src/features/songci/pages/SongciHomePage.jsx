@@ -10,7 +10,7 @@ export default function SongciHomePage() {
       slug="songci300"
       texts={texts}
       title="宋词研读"
-      subtitle="宋词三百首——原文、白话译注与每首延伸。按作者时代顺次编排,一首一篇。"
+      subtitle="宋词三百首——原文、白话译注与每首延伸。按作者时代顺次编排，一首一篇。"
       basePath="/songci"
       brand="观宋"
     />

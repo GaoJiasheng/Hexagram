@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.35.48",
   "type": "module",
-  "description": "观象 — 个人学习站(首个模块:易经研习)",
+  "description": "观象 — 一个人做的古籍研读站(hexa.gavin.pub)",
   "scripts": {
     "content:build": "node scripts/build-base-assets.mjs && node scripts/build-study-assets.mjs && node scripts/build-zhaji-map.mjs && node scripts/build-content-assets.mjs && node scripts/gen-feed.mjs && node scripts/build-private-assets.mjs",
     "check-links": "npm run content:build && node scripts/check-links.mjs",

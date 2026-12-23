@@ -80,9 +80,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['hexagram.svg'],
       manifest: {
-        name: '观象 · 个人学习站',
+        name: '观象 · 古籍研读站',
         short_name: '观象',
-        description: '易经研习与道藏研读——六十四卦、推演、经传、筮例',
+        description: '古籍原文、白话译注、每章延伸与深读：易经、道藏、儒释、诸子、中医、谋略、命理、诗词曲、古文同站。',
         lang: 'zh-CN',
         theme_color: '#c3272b',
         background_color: '#faf6ec',

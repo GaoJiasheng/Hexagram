@@ -49,7 +49,7 @@ export default function PortalLanding({ shelf, groupCount }) {
             这里换成跋里「缘起」的第一段(全文链接 10-03 去掉);大模型的事只在跋里说。 */}
         <h1 className="landing-hero__claim">古书原文，一句一句读明白</h1>
         <p className="landing-hero__sub">
-          原文在上，译注在旁，每一章都有一篇讲透的白话。经、子、集三部，{groupCount ? `${groupCount} 组书架` : '诸组书架'}同站。
+          原文在上，译注在旁，多数章节另有一篇讲透的白话。经、子、集三部，{groupCount ? `${groupCount} 组书架` : '诸组书架'}同站。
         </p>
         {/* 「全文 → 跋」链接 2026-10-03 按 owner 意见去掉(首屏不用再显眼地指向跋;顶栏与页脚两处入口足够) */}
         <blockquote className="landing-hero__origin">

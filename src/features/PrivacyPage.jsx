@@ -14,12 +14,12 @@ export default function PrivacyPage() {
     <div className="basics-page about-page">
       <div className="page-header">
         <h1 className="page-title">隐私政策</h1>
-        <p className="page-subtitle text-soft">观象 · 个人学习站 · 更新于 2026-11-22</p>
+        <p className="page-subtitle text-soft">观象 · 古籍研读站 · 更新于 2026-12-23</p>
       </div>
 
       <section className="about-section">
         <h2 className="about-section__title">一句话</h2>
-        <p><strong>不登录就能读完全站。</strong>不登录时,「观象」不收集姓名、联系方式或设备指纹,你的收藏、批注、推演记录只留在这台设备上。</p>
+        <p><strong>不登录就能读完全站。</strong>不登录时,「观象」不收集姓名、联系方式或设备指纹,你的收藏、划线、批注、推演记录只留在这台设备上。</p>
         <p><strong>登录是可选的</strong>,只为两件事:在设备之间同步研习足迹,以及参与评论。登录后我们会保存你的<strong>邮箱地址</strong>与你选择同步的<strong>研习数据</strong>。账号随时可以自行注销,注销即彻底删除。</p>
       </section>
 
@@ -32,9 +32,9 @@ export default function PrivacyPage() {
           <li>用邮箱注册时,密码经不可逆哈希后保存,<strong>我们不持有你的明文密码</strong>;用 Google 登录时,我们从 Google 只取<strong>邮箱与一个用户标识</strong>(申请范围仅 <code>openid</code>、<code>email</code>),不读取你的通讯录、云端硬盘或任何其他 Google 数据;</li>
           <li>昵称(默认取邮箱 @ 前半段,<strong>可自行修改</strong>)与头像编号;</li>
           <li>登录会话凭证;</li>
-          <li>找回密码或评论时人机验证不可用的情形下,发到你邮箱的一次性 6 位验证码(只存哈希,10 分钟后作废)。</li>
+          <li>注册、验证邮箱、找回密码,或评论时人机验证不可用的情形下,发到你邮箱的一次性 6 位验证码(只存哈希,10 分钟后作废)。</li>
         </ul>
-        <p><strong>二、云端同步的研习数据(仅当你登录时)</strong>:收藏、批注、阅读与研习进度、推演历史、偏好设置,以及阅读时长记录(见第五条)。用途只有一个 —— 让你换设备后接着读。<strong>不做分析、不做画像、不出售、不共享。</strong></p>
+        <p><strong>二、云端同步的研习数据(仅当你登录时)</strong>:收藏、划线(带划中的那几句原话)与批注、阅读与研习进度、推演历史、偏好设置,以及阅读时长记录(见第五条)。用途只有一个 —— 让你换设备后接着读。<strong>不做分析、不做画像、不出售、不共享。</strong></p>
         <p><strong>三、评论与治理记录(仅当你发表或操作时)</strong>:评论正文、发表时间与所在章节;你提交的举报;你的屏蔽名单。<strong>评论与昵称是公开的</strong>,任何访客都能看到 —— 请不要在评论里写个人敏感信息。</p>
         <p><strong>四、匿名阅读统计</strong>(网页版,与账号<strong>不</strong>关联):</p>
         <ul className="about-list">
@@ -58,9 +58,9 @@ export default function PrivacyPage() {
         <p>以下内容始终有一份保存在本机(localStorage);<strong>只有在你登录后</strong>,其中的研习数据才会同步一份到服务器:</p>
         <ul className="about-list">
           <li>偏好设置(主题、字号、行宽、译文开关等);</li>
-          <li>收藏的段落、批注笔记;</li>
+          <li>收藏的段落、划线与批注;</li>
           <li>阅读进度、研习进度,背诵与自测里「会了 / 再来」的记录;</li>
-          <li>推演(起卦)的本地历史记录;</li>
+          <li>推演(起卦)的本地历史记录——八字排盘台与紫微安星页的输入<strong>不在其内</strong>,只在页面打开时留在内存里,不保存、不上传;</li>
           <li>「今日一辩 / 今日一卦」等当日一次性提示的标记。</li>
         </ul>
         <p>这些数据你可随时在<strong>设置 → 数据管理</strong>中「导出备份」或「导入」。卸载应用、清除应用数据即会将本机副本永久删除;<strong>云端副本随账号注销一并删除</strong>(见下「你的权利」)。</p>
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
         <p>「观象 · 书桌」是本站的另一个 App,与本站<strong>共用同一个账号</strong>,本政策同样适用。它与上文的区别只有这几处:</p>
         <ul className="about-list">
           <li><strong>不登录也能用</strong>:阅读进度、学习时长、划线与批注只存在这台设备上,不上传。</li>
-          <li><strong>登录后同步的内容</strong>:阅读进度、学习时长(按天、按章)、划线与批注、学过 / 学完的标记。它们与你在本站网页端的记录是同一份。</li>
+          <li><strong>登录后同步的内容</strong>:阅读进度、学习时长(按天、按章)、划线与批注、温习进度、学过 / 学完的标记。它们与你在本站网页端的记录是同一份。</li>
           <li><strong>登录方式</strong>:邮箱、通过 Apple 登录、Google 登录。用 Apple 登录并选择隐藏邮箱时,我们只拿到 Apple 提供的中转地址。</li>
           <li><strong>换账号</strong>:同一台设备换另一个账号登录时,App 会先问你要不要把本机的记录并入新账号,不会自行合并。</li>
           <li><strong>注销账号</strong>:在 App 的账号页里可直接注销,云端数据随之删除;用 Apple 登录的账号,注销时一并向 Apple 撤销授权。</li>
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
       <section className="about-section">
         <h2 className="about-section__title">网络与第三方</h2>
         <p>iOS 包内的经文、译注、白话和配图随应用打包,<strong>可完全离线使用</strong>;它不启用上述网页埋点。网页 PWA 在资源缓存后也可离线阅读。全站搜索在本机完成,不向外发送查询词。</p>
-        <p>网站由 Cloudflare Pages 托管,数据写入 Cloudflare D1,并使用 Cloudflare Web Analytics 查看不含 Cookie 的基础访问趋势。发表评论时使用 <strong>Cloudflare Turnstile</strong> 做人机验证,它会读取该次交互的浏览器信号以判断是否为机器人。若你选择用 Google 登录,浏览器会跳转到 Google 完成授权,该过程适用 Google 自己的隐私政策。<strong>本站不集成广告、社交或跨站画像 SDK,不向广告商共享数据。</strong></p>
+        <p>网站由 Cloudflare Pages 托管,数据写入 Cloudflare D1,并使用 Cloudflare Web Analytics 查看不含 Cookie 的基础访问趋势。验证码邮件经 Cloudflare 的邮件服务发出(备用 Resend),它们会因此处理你的邮箱地址。发表评论时使用 <strong>Cloudflare Turnstile</strong> 做人机验证,它会读取该次交互的浏览器信号以判断是否为机器人。若你选择用 Google 登录,浏览器会跳转到 Google 完成授权,该过程适用 Google 自己的隐私政策。<strong>本站不集成广告、社交或跨站画像 SDK,不向广告商共享数据。</strong></p>
         <p>若你主动点击应用内指向外部网站的链接,将由你的浏览器打开该网站,其数据处理适用该网站自己的隐私政策。</p>
       </section>
 
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
 
       <section className="about-section">
         <h2 className="about-section__title">内容性质说明</h2>
-        <p>应用收录易经、道藏、儒佛心学、诸子、中医、谋略等典籍的原文与研习性译注。相关解读<strong>仅供学习研究参考</strong>,并非宗教宣化、医疗诊断建议或吉凶预测;中医内容<strong>研习不诊疗</strong>,身体不适请就医。</p>
+        <p>应用收录易经、道藏、儒佛心学、诸子、中医、谋略、命理、诗词曲、古文等典籍的原文与研习性译注。相关解读<strong>仅供学习研究参考</strong>,并非宗教宣化、医疗诊断建议或吉凶预测;易经推演、八字排盘与紫微安星只照书中规则排出结构,供研习之用;中医内容<strong>研习不诊疗</strong>,身体不适请就医。</p>
       </section>
 
       <section className="about-section">

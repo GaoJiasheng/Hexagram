@@ -45,7 +45,7 @@ export default function AppsPage() {
         <ul className="about-list">
           <li>全站典籍的原文、译文、注疏、每章延伸与白话都随 App 打包,<strong>没网也能读</strong>。</li>
           <li>全站搜索、名句集、时间轴、人物志、义理专题、百家争鸣,网页上有的这里都有。</li>
-          <li>登录后,阅读进度、收藏与笔记和网页端是同一份。</li>
+          <li>登录后,阅读进度、收藏、划线与批注和网页端是同一份。</li>
         </ul>
       </section>
 
@@ -60,11 +60,13 @@ export default function AppsPage() {
             ? <a className="btn btn--primary apps-card__get" href={DESK_STORE} target="_blank" rel="noreferrer">App Store 下载</a>
             : !inApp && <span className="apps-card__state">正在准备上架</span>}
         </header>
-        <p>书桌上不用摆很多书。从七十九部古籍里挑几部正在学的,打开就接着上次读。适合一本书从头读到尾。</p>
+        <p>书桌上不用摆很多书。从八十四部古籍里挑几部正在学的,打开就接着上次读。适合一本书从头读到尾。</p>
         <ul className="about-list">
           <li><strong>一页一页翻</strong>:点带虚线的词看详注,轻点一段看译文;iPad 横过来是双栏。</li>
-          <li><strong>往深里读</strong>:每章一篇白话长文,文中的图解按手机和平板重新排过。</li>
-          <li><strong>划线与批注</strong>:原文、译文、白话都能划,记录按书归拢,点一条回到原处。</li>
+          <li><strong>往深里读</strong>:多数章节配一篇白话长文,文中的图解按手机和平板重新排过。</li>
+          <li><strong>划线与批注</strong>:原文、译文、白话都能划,汇成一本札记,点一条回到原处。</li>
+          <li><strong>沉浸阅读与温故</strong>(1.0.1 起):一屏一段,注译同屏;划过的句子按间隔排好,隔几天拿出来温一遍。</li>
+          <li><strong>一本书一种读法</strong>:每本书按自己的样子排第二目录、说话人、论证步骤与自测。</li>
           <li><strong>有账可查</strong>:记学习时长,不记打开次数;自己定每周目标,一年一张热力图。</li>
           <li><strong>导入自己的书</strong>:讲义、笔记、文章做成「书包」放上书桌,只存在自己的设备上。做法见下。</li>
           <li>与本站共用账号,进度、时长、划线云端同步;不登录也能用。</li>
