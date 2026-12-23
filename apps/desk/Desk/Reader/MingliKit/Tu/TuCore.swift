@@ -42,7 +42,7 @@ struct TuView: View {
             }
             TuBody(tu: tu, ctx: ctx.with(width: inner)).frame(maxWidth: .infinity)
             if tu.cite {
-                Text("\u{300C}\(tu.k)\u{300D}").font(ctx.song(13)).lineSpacing(3 * ctx.u).foregroundStyle(ctx.accent)
+                Text("\u{300C}\(tu.k)\u{300D}").font(ctx.song(13)).lineSpacing(3 * ctx.u).foregroundStyle(Ink.soft)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if !tu.say.isEmpty {

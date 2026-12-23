@@ -54,7 +54,9 @@ struct TuRel: View {
                     TuArrow(a: p, b: q, kind: kind, bend: bend, blocked: l["no"]?.bool ?? false, u: u)
                     if let t = l["t"]?.string {
                         let m = TuArrow.mid(p, q, bend: bend)
-                        Text(t).font(ctx.song(12.5, bold: true)).foregroundStyle(kind.color)
+                        // 横线上的字比两头的空还宽:字缩一点,缩不下去就算了(最小八成)
+                        let room = flat ? hypot(q.x - p.x, q.y - p.y) / CGFloat(max(1, t.count)) : 99
+                        Text(t).font(ctx.song(min(12.5, max(10, room / u)), bold: true)).foregroundStyle(kind.color)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 3 * u).padding(.vertical, 0.5 * u)
                             .background(Ink.card.opacity(0.9), in: RoundedRectangle(cornerRadius: 3))
@@ -310,7 +312,7 @@ struct TuZhi: View {
                 }.position(p)
                 if let t = d["notes"]?[z]?.string {
                     // 小字越长,左右两侧越要往外让(按字数折半宽),上下两头不变
-                    let q = P(z, r + 21 * u), side = (q.x - P(z, 0).x) / max(r + 21 * u, 1)
+                    let q = P(z, r + (t.count > 1 ? 23 : 21) * u), side = (q.x - P(z, 0).x) / max(r + 21 * u, 1)
                     Text(t).font(ctx.sys(10.5)).foregroundStyle(Ink.soft).fixedSize()
                         .position(x: q.x + side * CGFloat(max(0, t.count - 1)) * 5.4 * u, y: q.y)
                 }
@@ -385,7 +387,8 @@ struct TuGong: View {
             if let path = d["path"]?.strings, path.count > 1 {
                 ForEach(0..<(path.count - 1), id: \.self) { i in
                     let a = mid(path[i]), b = mid(path[i + 1])
-                    let (p, q) = trim(a, b, 15 * u, 15 * u)
+                    let gap = a.y == b.y ? cw * 0.38 : ch * 0.36   // 只画跨过格线的那一小截,不压格里的字
+                    let (p, q) = trim(a, b, gap, gap)
                     TuArrow(a: p, b: q, kind: .to, u: u * 0.85)
                 }
             }
@@ -452,7 +455,7 @@ struct TuYao: View {
                             }.position(S(k))
                         }
                     }
-                    .frame(width: w, height: rowH * 6)
+                    .frame(width: w, height: rowH * 6, alignment: .topLeading)
                     Text((LiuyaoRules.fullName(b) ?? "") + (bb.flatMap(LiuyaoRules.fullName).map { " → " + $0 } ?? "")).font(ctx.sys(12)).foregroundStyle(Ink.faint)
                 }
             }

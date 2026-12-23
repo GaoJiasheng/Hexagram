@@ -5,6 +5,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { TABLE } from '../lib/hexagram-table.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const AUTHORED = path.join(ROOT, 'scripts/authored/desk-tu')
@@ -16,6 +17,7 @@ export const TU_KINDS = ['fig', 'rel', 'verse', 'ping', 'jar', 'hill', 'zhi', 'b
 export const TU_ICONS = ['tree', 'bareTree', 'vine', 'sun', 'lamp', 'hill', 'field', 'axe', 'jade', 'river', 'rain', 'furnace', 'dike', 'ice', 'boat', 'sprout', 'seed', 'stump', 'fish', 'house', 'gate', 'moon', 'spring', 'bridge', 'sword', 'bell']
 /** 线(同 App 的 TuRelKind)。 */
 export const TU_RELS = ['生', '克', '泄', '合', '冲', '护', '助', '根', '透', '刑', '害', '制', '化', '到']
+const GUA_NAMES = new Set(Object.values(TABLE).flatMap((r) => Object.values(r).map((x) => x[1])))
 const GAN = '甲乙丙丁戊己庚辛壬癸', ZHI = '子丑寅卯辰巳午未申酉戌亥'
 const STAGES = ['长生', '沐浴', '冠带', '临官', '帝旺', '衰', '病', '死', '墓', '绝', '胎', '养']
 const FIG_KINDS = ['cols', 'rows', 'flow', 'tree', 'timeline', 'table', 'gua', 'ring', 'notes']
@@ -107,7 +109,15 @@ export function checkTu(tu, book) {
     if (chars > (t.kind === 'fig' ? 330 : 260)) err(`图里字太多(${chars}),一图只讲一件事`)
     const zs = (a) => Array.isArray(a) && a.length > 0 && a.every((z) => ZHI.includes(z) && z.length === 1)
     switch (t.kind) {
-      case 'fig': if (!FIG_KINDS.includes(t.fig?.kind)) err('fig.kind 不对'); break
+      case 'fig': {
+        const f = t.fig
+        if (!FIG_KINDS.includes(f?.kind)) { err('fig.kind 不对'); break }
+        // 字段名写错时画出来是一串圆点或没有表头,这里先拦
+        if (f.kind === 'cols' && !(f.cols?.length >= 2 && f.cols.every((c) => c.lines?.length || c.items?.length || c.body?.length))) err('cols 要 cols[{head,lines}]')
+        if (f.kind === 'table' && !(f.heads?.length >= 2 && f.rows?.length)) err('table 要 heads 与 rows')
+        if (['rows', 'flow'].includes(f.kind) && !((f.items || f.steps)?.length >= 2)) err(`${f.kind} 要 items`)
+        break
+      }
       case 'rel': {
         const ids = new Set((t.nodes || []).map((x) => x.id || x.t))
         if (ids.size < 2 || ids.size !== t.nodes.length) err('nodes 至少两个、id 不能重')
@@ -122,7 +132,7 @@ export function checkTu(tu, book) {
       case 'zhi': for (const l of t.links || []) if (!zs(l.a) || l.a.length < 2 || l.a.length > 3) err('links[].a 要 2–3 个地支'); if (!t.links?.length && !t.lit?.length) err('空图'); break
       case 'bar': if (!(t.parts?.length >= 2 && t.parts.length <= 6)) err('parts 2–6 段'); break
       case 'gong': for (const z of [...Object.keys(t.cells || {}), ...(t.lit || []), ...(t.path || []), ...(t.main ? [t.main] : [])]) if (!ZHI.includes(z)) err(`「${z}」不是地支`); break
-      case 'yao': if (!t.ben) err('要 ben'); for (const m of t.marks || []) if (!(m.p >= 1 && m.p <= 6)) err('marks[].p 1–6'); break
+      case 'yao': for (const g of [t.ben, ...(t.bian ? [t.bian] : [])]) if (!GUA_NAMES.has(g)) err(`卦名「${g}」要用单称(姤、同人……)`); for (const m of t.marks || []) if (!(m.p >= 1 && m.p <= 6)) err('marks[].p 1–6'); break
       case 'pan': {
         if (!(t.p?.length === 4 && t.p.every((p) => GAN.includes(p[0]) && ZHI.includes(p[1])))) err('p 要四柱')
         else if (!t.p.every((p) => inText(p) || (inText(p[0]) && inText(p[1])))) err('四柱不在这一段里(用 from 往前带)')
