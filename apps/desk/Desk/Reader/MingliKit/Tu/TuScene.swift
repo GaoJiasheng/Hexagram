@@ -132,3 +132,52 @@ struct TuXiangView: View {
         }
     }
 }
+
+/// 一边是俗说的画,一边是书里不同意的话。d.l { head, items [{ icon, t, o?, wx? }] } · d.r { head, lines [{ o?, say }] };窄了上下排。
+struct TuVs: View {
+    let d: JSONValue
+    let ctx: TuCtx
+    var body: some View {
+        if ctx.width >= 430 * ctx.u {
+            HStack(alignment: .top, spacing: 14 * ctx.u) {
+                left(ctx.width * 0.46); Rectangle().fill(Ink.line).frame(width: 0.8); right
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        } else {
+            VStack(alignment: .leading, spacing: 12 * ctx.u) { left(ctx.width); Rectangle().fill(Ink.line).frame(height: 0.8); right }
+        }
+    }
+    private func head(_ t: String, _ c: Color) -> some View { Text(t).font(ctx.sys(12.5, .semibold)).foregroundStyle(c).fixedSize(horizontal: false, vertical: true) }
+    private func left(_ w: CGFloat) -> some View {
+        let items = d["l"]?["items"]?.array ?? [], per = max(3, min(5, Int(w / (62 * ctx.u)))), cw = (w - CGFloat(per - 1) * 4) / CGFloat(per)
+        return VStack(alignment: .leading, spacing: 9 * ctx.u) {
+            head(d["l"]?["head"]?.string ?? "", Ink.soft)
+            ForEach(0..<((items.count + per - 1) / per), id: \.self) { r in
+                HStack(alignment: .top, spacing: 4) {
+                    ForEach(r * per..<min(items.count, (r + 1) * per), id: \.self) { i in
+                        let it = items[i], t = it["t"]?.string ?? "", c = TuColor.wx(it["wx"]?.string) ?? TuColor.of(t)
+                        VStack(spacing: 1 * ctx.u) {
+                            TuIcon(name: TuIconName(rawValue: it["icon"]?.string ?? "") ?? .seed, size: 32 * ctx.u, color: c)
+                            Text(t).font(ctx.song(13, bold: true)).foregroundStyle(c)
+                            if let s = it["say"]?.string { Text(s).font(ctx.sys(11)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.8) }
+                        }
+                        .frame(width: cw)
+                    }
+                }
+            }
+        }
+        .frame(width: w, alignment: .leading)
+    }
+    private var right: some View {
+        VStack(alignment: .leading, spacing: 9 * ctx.u) {
+            head(d["r"]?["head"]?.string ?? "", Ink.cinnabar)
+            ForEach(Array((d["r"]?["lines"]?.array ?? []).enumerated()), id: \.offset) { _, l in
+                VStack(alignment: .leading, spacing: 2 * ctx.u) {
+                    if let o = l["o"]?.string { Text("\u{300C}" + o + "\u{300D}").font(ctx.song(13, bold: true)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true) }
+                    if let s = l["say"]?.string { Text(s).font(ctx.sys(12)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}

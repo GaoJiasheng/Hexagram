@@ -279,7 +279,7 @@ final class ReaderModel {
     @ObservationIgnored private var flipBack: (key: FlipKey, layout: ChapterLayout)?
     private func flipKey(_ ch: Int) -> FlipKey {
         var st = layoutStyle(ch)
-        st.accent = .clear; st.text = .clear; st.soft = .clear; st.faint = .clear      // 同一本书的颜色不变(每次取都是新的 UIColor 对象,比不出相等)
+        st.accent = .clear; st.accent2 = nil; st.text = .clear; st.soft = .clear; st.faint = .clear      // 同一本书的颜色不变(每次取都是新的 UIColor 对象,比不出相等)
         return FlipKey(ch: ch, style: st, size: pageSize, columns: columns)
     }
     /// 切回去时能直接换上的那一版(没有就 nil)。
@@ -381,7 +381,7 @@ final class ReaderModel {
     /// 这本书的注里有没有分得出的概念词(挂了带概念的组包):设置里才出「只显概念词」。
     var hasConceptLines: Bool { StudyStore.pack(book.id)?.base.flatMap { BaseStore.shared.pack($0) }.map { !$0.concepts.isEmpty } ?? false }
     /// 这本书有没有原文旁的图:设置里才出那个开关。
-    var hasTu: Bool { StudyStore.pack(book.id).map { !$0.tu.isEmpty || !$0.pillars.isEmpty || !$0.meihua.isEmpty } ?? false }
+    var hasTu: Bool { StudyStore.pack(book.id).map { !$0.tu.isEmpty || !$0.meihua.isEmpty } ?? false }
     /// 设置里拨了「原文旁的图」:重排,落回原来那一段。
     func setShowTu(_ on: Bool) {
         guard on != showTu else { return }

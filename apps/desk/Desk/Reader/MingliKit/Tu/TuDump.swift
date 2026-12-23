@@ -17,8 +17,10 @@ struct TuDump: View {
                 for (seg, ts) in TuLines.chapter(study, ch).sorted(by: { $0.key < $1.key }) {
                     for t in ts {
                         let ctx = TuCtx(width: w, u: TuCtx.scale(fontSize: fs, width: w), accent: book.theme.accentColor, accent2: book.theme.accent2Color, study: study, pack: pack)
-                        let r = ImageRenderer(content: TuView(tu: t, ctx: ctx).padding(6).background(Ink.paper).environment(\.colorScheme, env["DESK_TUDARK"] == "1" ? .dark : .light))
-                        r.scale = 1.5
+                        var size = CGSize.zero
+                        ImageRenderer(content: TuView(tu: t, ctx: ctx)).render { s, _ in size = s }
+                        let r = ImageRenderer(content: TuView(tu: t, ctx: ctx).frame(width: ceil(size.width), height: ceil(size.height), alignment: .top).padding(6).background(Ink.paper).environment(\.colorScheme, env["DESK_TUDARK"] == "1" ? .dark : .light))
+                        r.scale = 2
                         guard let d = r.uiImage?.pngData() else { continue }
                         let name = String(format: "%03d-%03d-%@-%@", ch.no, seg, t.kind.rawValue, t.id)
                         try? d.write(to: URL(fileURLWithPath: dir).appendingPathComponent(name + ".png"))

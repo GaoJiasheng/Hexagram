@@ -5,7 +5,7 @@
 // 落点 {ch, seg?, k?}:ch 是内容包 chapters[].no(1 起),seg 是 segs 下标(0 起),k 须是该段原文 segs[].o 的精确子串。
 import { checkWalk } from './mingli-extras.mjs'
 import { checkFigs } from './mingli-figs.mjs'
-import { checkTu } from './mingli-tu.mjs'
+import { checkBasis, checkTu } from './mingli-tu.mjs'
 import { checkXing } from './mingli-xing.mjs'
 import { checkGuali } from './mingli-gua.mjs'
 import { checkMeihua } from './mingli-meihua.mjs'
@@ -999,8 +999,8 @@ export function checkStudy(pack, book, opts = {}) {
     if (pack.base == null) err('figs', '有 figs 却没有 base(这本书用哪个组包)')
     for (const e of checkFigs(pack.figs, book, { meihua: pack.meihua, bolun: pack.bolun, qili: pack.qili })) err('figs', e)
   }
-  // —— 原文旁的图(scripts/authored/desk-tu;spec §6.14):落点与照引的原文字句回查、画法合法、字数、断语粗筛 ——
-  if (pack.tu != null) for (const e of checkTu(pack.tu, book)) err('tu', e)
+  // —— 原文旁的图(scripts/authored/desk-tu;spec §6.14):落点与照引的原文字句回查、画法合法、字数、断语粗筛;每张在真源里写明依据(basis)且真在这一章里 ——
+  if (pack.tu != null) for (const e of [...checkTu(pack.tu, book), ...checkBasis(pack.book, book)]) err('tu', e)
   // —— 卜筮两本(机算,观数第 5 批;spec §6.12):增删卦例与原文表逐项相同、卦名与表一致、日子解析对;梅花占例的数在原文、算出的卦与原文所记一致 ——
   if (pack.guali != null) {
     if (pack.book !== 'zengshan') err('guali', 'guali 只给《增删卜易》用')

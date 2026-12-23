@@ -32,7 +32,9 @@ final class TuAttachment: NSTextAttachment {
     @MainActor static func image(_ tu: Tu, _ ctx: TuCtx, key: String, dark: Bool) -> UIImage? {
         let k = (key + (dark ? "|d" : "|l")) as NSString
         if let i = images.object(forKey: k) { return i }
-        let r = ImageRenderer(content: TuView(tu: tu, ctx: ctx).environment(\.colorScheme, dark ? .dark : .light))
+        // 画布取整点(与 measure 同一个数):高有零头时底边会渲出半行像素,排版里还会被略略拉长
+        let size = measure(tu, ctx, key: key)
+        let r = ImageRenderer(content: TuView(tu: tu, ctx: ctx).frame(width: size.width, height: size.height, alignment: .top).environment(\.colorScheme, dark ? .dark : .light))
         r.scale = UITraitCollection.current.displayScale > 0 ? UITraitCollection.current.displayScale : 2
         guard let i = r.uiImage else { return nil }
         images.setObject(i, forKey: k, cost: Int(i.size.width * i.size.height * i.scale * i.scale * 4))
@@ -51,7 +53,7 @@ enum TuLines {
 
     /// 一章各段的图(没有图的书是空表,排法一个字节不变)。
     @MainActor static func chapter(_ study: StudyPack?, _ ch: Chapter) -> [Int: [Tu]] {
-        guard let study, !(study.tu.isEmpty && study.pillars.isEmpty && study.meihua.isEmpty) else { return [:] }
+        guard let study, !(study.tu.isEmpty && study.meihua.isEmpty) else { return [:] }
         return TuAuto.chapter(study, ch: ch.no, text: { ch.segs[safe: $0]?.o }, segCount: ch.segs.count)
     }
 

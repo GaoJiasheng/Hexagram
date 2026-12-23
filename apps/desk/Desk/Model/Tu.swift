@@ -12,6 +12,8 @@ struct Tu: Decodable, Hashable, Identifiable {
         case jar, hill, zhi, bar, gong, yao, pan
         /// 图画:一景(日主是什么、旁边要什么)· 几样物象并排
         case scene, xiang
+        /// 一边俗说的画、一边书里的反驳
+        case vs
         /// 梅花占例的本 · 互 · 变与体用(由读法包 meihua 机算)
         case tiyong
         /// 底座件的静态小图(读法包 figs 里挂在段上的那枚,点开是可以动手的原件)
@@ -49,11 +51,19 @@ struct Tu: Decodable, Hashable, Identifiable {
 
     /// 旁白念的话:题 + 图里的字 + 说明。
     var spoken: String {
-        let skip: Set<String> = ["ch", "seg", "k", "kind", "title", "say", "icon", "x", "y", "w", "id", "a", "b", "r", "lit", "tilt", "level", "dir", "p", "fi", "ref", "cols", "rows"]
+        let skip: Set<String> = ["ch", "seg", "k", "kind", "title", "say", "icon", "x", "y", "w", "id", "a", "b", "r", "lit", "tilt", "level", "dir", "p", "fi", "ref"]
         var words: [String] = []
         if case .object(let o) = d {
-            for key in ["o", "lines", "items", "nodes", "links", "jars", "l", "r", "parts", "notes", "marks", "arrows", "fig"] {
-                if let v = o[key], !skip.contains(key) || key == "lines" { words += Self.texts(v, skip: skip) }
+            for key in ["o", "lines", "items", "nodes", "links", "jars", "pts", "l", "r", "parts", "cells", "notes", "marks", "arrows", "fig"] {
+                guard let v = o[key] else { continue }
+                // 按支 / 按位标字的(「午:日丽中天」):念「午 日丽中天」,照十二支的次序
+                if key == "cells" || key == "notes", case .object(let m) = v {
+                    let order = "子丑寅卯辰巳午未申酉戌亥"
+                    let at = { (k: String) in order.firstIndex(of: Character(String(k.prefix(1)))).map { order.distance(from: order.startIndex, to: $0) } ?? 99 }
+                    words += m.keys.sorted { (at($0), $0) < (at($1), $1) }.compactMap { k in
+                        m[k]?.string.flatMap { $0.isEmpty ? nil : k + " " + $0.replacingOccurrences(of: "\n", with: "") }
+                    }
+                } else { words += Self.texts(v, skip: skip) }
             }
         }
         var seen = Set<String>()
@@ -65,7 +75,7 @@ struct Tu: Decodable, Hashable, Identifiable {
         case .string(let s): return s.isEmpty ? [] : [s]
         case .array(let a): return a.flatMap { texts($0, skip: skip) }
         case .object(let o):
-            return ["head", "t", "o", "sub", "act", "say", "body", "text", "items", "lines"].flatMap { k in o[k].map { texts($0, skip: skip) } ?? [] }
+            return ["head", "heads", "t", "n", "c", "o", "sub", "act", "say", "body", "text", "items", "lines", "cols", "rows", "steps"].flatMap { k in o[k].map { texts($0, skip: skip) } ?? [] }
         default: return []
         }
     }

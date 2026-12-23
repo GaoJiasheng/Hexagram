@@ -12,7 +12,7 @@ const AUTHORED = path.join(ROOT, 'scripts/authored/desk-tu')
 const FIGS = path.join(ROOT, 'scripts/authored/desk-figs')
 const rd = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null)
 
-export const TU_KINDS = ['fig', 'rel', 'verse', 'ping', 'jar', 'hill', 'zhi', 'bar', 'gong', 'yao', 'pan', 'scene', 'xiang']
+export const TU_KINDS = ['fig', 'rel', 'verse', 'ping', 'jar', 'hill', 'zhi', 'bar', 'gong', 'yao', 'pan', 'scene', 'xiang', 'vs']
 /** 小画(同 App 的 TuIconName)。 */
 export const TU_ICONS = ['tree', 'bareTree', 'vine', 'sun', 'lamp', 'hill', 'field', 'axe', 'jade', 'river', 'rain', 'furnace', 'dike', 'ice', 'boat', 'sprout', 'seed', 'stump', 'fish', 'house', 'gate', 'moon', 'spring', 'bridge', 'sword', 'bell']
 /** 线(同 App 的 TuRelKind)。 */
@@ -29,7 +29,7 @@ export function buildTu(id, base) {
   const src = rd(path.join(AUTHORED, `${id}.json`))
   const figs = rd(path.join(FIGS, `${id}.json`)) || {}
   const hand = (src?.tu || []).map((t) => {
-    if (!t.ref) return t
+    if (!t.ref) return { ...t }
     const { ref, ...rest } = t
     const f = figs[ref]
     if (!f) throw new Error(`desk-tu/${id}.json ${t.ch}-${t.seg}:ref「${ref}」不在 desk-figs/${id}.json`)
@@ -37,6 +37,8 @@ export function buildTu(id, base) {
     return { ...rest, kind: 'fig', title: rest.title || title || '', fig: body }
   })
   const auto = id === 'qiongtong' && base?.tiaohou ? scenes(base.tiaohou.cells, hand) : []
+  // basis(复核时写下的依据原文)、fixed(改过什么)、sure 只留在真源里,不进包
+  for (const t of hand) { delete t.basis; delete t.fixed }
   const all = [...hand, ...auto].sort((a, b) => a.ch - b.ch || a.seg - b.seg)
   return all.length ? all : null
 }
@@ -65,6 +67,18 @@ function scenes(cells, hand) {
   return out
 }
 const WX = Object.fromEntries([...GAN].map((g, i) => [g, '木木火火土土金金水水'[i]]))
+
+/** 复核过的依据:真源每张图写 basis(同一章原文 / 原注 / 任注里的字句,逐条须是子串)。返回错误数组。 */
+export function checkBasis(id, book) {
+  const src = rd(path.join(AUTHORED, `${id}.json`)); const errs = []
+  for (const t of src?.tu || []) {
+    const where = `${id} ${t.ch}-${t.seg}「${t.title}」`
+    if (!t.basis?.length) { errs.push(`${where}:没写 basis(这张图凭哪几句原文)`); continue }
+    const text = (book.chapters.find((c) => c.no === t.ch)?.segs || []).map((s) => s.o || '').join('\n')
+    for (const b of t.basis) if (!text.includes(b)) errs.push(`${where}:依据「${b}」不在这一章里`)
+  }
+  return errs
+}
 
 const strip = (s) => String(s ?? '')
 /** 查一本书的 tu。book:内容包(chapters[].segs[].o)。返回错误数组。 */
@@ -128,7 +142,7 @@ export function checkTu(tu, book) {
       case 'verse': if (!(t.lines?.length >= 2 && t.lines.length <= 9)) err('lines 2–9 条'); else for (const l of t.lines) if (!l.o || !l.say) err('每条要 o 与 say'); break
       case 'ping': if (!t.l?.t || !t.r?.t || typeof t.tilt !== 'number') err('要 l、r、tilt'); break
       case 'jar': if (!(t.jars?.length >= 1 && t.jars.length <= 6)) err('jars 1–6 个'); break
-      case 'hill': for (const x of [...(t.lit || []), ...Object.keys(t.notes || {})]) if (!STAGES.includes(x)) err(`「${x}」不是十二位之一`); if (t.gan && !GAN.includes(t.gan)) err('gan 不对'); break
+      case 'hill': if (t.pts) { if (!(t.pts.length >= 2 && t.pts.length <= 8 && t.pts.every((x) => x.t && typeof x.h === 'number' && x.h >= 0 && x.h <= 1))) err('pts 要 [{t,n,h}] 2–8 处,h 在 0–1'); break } for (const x of [...(t.lit || []), ...Object.keys(t.notes || {})]) if (!STAGES.includes(x)) err(`「${x}」不是十二位之一`); if (t.gan && !GAN.includes(t.gan)) err('gan 不对'); break
       case 'zhi': for (const l of t.links || []) if (!zs(l.a) || l.a.length < 2 || l.a.length > 3) err('links[].a 要 2–3 个地支'); if (!t.links?.length && !t.lit?.length) err('空图'); break
       case 'bar': if (!(t.parts?.length >= 2 && t.parts.length <= 6)) err('parts 2–6 段'); break
       case 'gong': for (const z of [...Object.keys(t.cells || {}), ...(t.lit || []), ...(t.path || []), ...(t.main ? [t.main] : [])]) if (!ZHI.includes(z)) err(`「${z}」不是地支`); break
@@ -143,6 +157,7 @@ export function checkTu(tu, book) {
         break
       }
       case 'scene': if (!GAN.includes(t.main) || !Array.isArray(t.with) || t.with.length > 4 || t.with.some((g) => !GAN.includes(g))) err('main / with 要天干(至多四样)'); if (t.zhi && !ZHI.includes(t.zhi)) err('zhi 不对'); break
+      case 'vs': if (!(t.l?.items?.length >= 2 && t.r?.lines?.length >= 1)) err('要 l{head,items} 与 r{head,lines}'); break
       case 'xiang': if (!(t.items?.length >= 2 && t.items.length <= 10)) err('items 2–10 样'); break
     }
   })

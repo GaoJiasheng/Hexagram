@@ -82,6 +82,7 @@ struct TuBody: View {
         case .pan: TuPan(d: d, ctx: ctx)
         case .scene: TuScene(d: d, ctx: ctx)
         case .xiang: TuXiangView(d: d, ctx: ctx)
+        case .vs: TuVs(d: d, ctx: ctx)
         case .tiyong: if let i = d["ex"]?.int, let e = ctx.study?.meihua[safe: i] { TuTiyong(e: e, ctx: ctx) }
         case .kit:
             if let i = d["fi"]?.int, let f = ctx.study?.figs[safe: i] {

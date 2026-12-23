@@ -12,7 +12,7 @@ enum TuIconName: String, CaseIterable {
 /// 十天干各自的物象(穷通宝鉴、滴天髓任注所举旧说)。
 enum TuXiang {
     static let ofGan: [String: (icon: TuIconName, name: String)] = [
-        "甲": (.tree, "大树"), "乙": (.vine, "花草"), "丙": (.sun, "太阳"), "丁": (.lamp, "灯烛"), "戊": (.hill, "高山"),
+        "甲": (.tree, "大木"), "乙": (.vine, "花草"), "丙": (.sun, "太阳"), "丁": (.lamp, "灯烛"), "戊": (.hill, "厚土"),
         "己": (.field, "田土"), "庚": (.axe, "斧斤"), "辛": (.jade, "珠玉"), "壬": (.river, "江湖"), "癸": (.rain, "雨露"),
     ]
 }
@@ -117,10 +117,12 @@ struct TuIcon: View {
             line([pt(50, 40), pt(50, 88)], 3); line([pt(36, 40), pt(28, 88)], 3); line([pt(64, 40), pt(72, 88)], 3); line([pt(14, 63), pt(86, 63)], 3)
             leaf(36, 38, -8, -14); leaf(36, 38, 8, -14); leaf(64, 38, -8, -14); leaf(64, 38, 8, -14)
         case .axe:
-            line([pt(30, 92), pt(62, 18)], 6.5)
-            var p = Path(); p.move(to: pt(50, 24)); p.addLine(to: pt(70, 32)); p.addQuadCurve(to: pt(76, 66), control: pt(90, 52))
-            p.addQuadCurve(to: pt(40, 48), control: pt(56, 58)); p.closeSubpath()
-            g.fill(p, with: mid); g.stroke(p, with: ink, style: st(4))
+            // 立着的一把斧:木柄,斧头横套在柄上,刃口外张成弧
+            line([pt(34, 94), pt(34, 10)], 7)
+            var p = Path(); p.move(to: pt(24, 20)); p.addLine(to: pt(44, 20)); p.addQuadCurve(to: pt(82, 8), control: pt(66, 20))
+            p.addQuadCurve(to: pt(82, 64), control: pt(98, 36)); p.addQuadCurve(to: pt(44, 46), control: pt(66, 48)); p.addLine(to: pt(24, 46)); p.closeSubpath()
+            g.fill(p, with: .color(Ink.card)); g.fill(p, with: mid); g.stroke(p, with: ink, style: st(4))
+            curve(pt(74, 14), pt(86, 36), pt(74, 57), 2.4)
         case .sword:
             poly([pt(46, 62), pt(46, 20), pt(50, 8), pt(54, 20), pt(54, 62)], wash, w: 3.4)
             line([pt(34, 64), pt(66, 64)], 5.5); line([pt(50, 66), pt(50, 88)], 6)
@@ -166,7 +168,14 @@ struct TuIcon: View {
         case .house:
             line([pt(12, 48), pt(50, 18), pt(88, 48)], 5); poly([pt(24, 48), pt(76, 48), pt(76, 88), pt(24, 88)], wash); poly([pt(42, 62), pt(58, 62), pt(58, 88), pt(42, 88)], wash, w: 3.4)
         case .gate:
-            line([pt(8, 24), pt(92, 24)], 6); line([pt(16, 38), pt(84, 38)], 4); line([pt(24, 24), pt(24, 90)], 6); line([pt(76, 24), pt(76, 90)], 6)
+            // 城门:下面城墙开一个券洞,上面一座带翘檐的门楼
+            poly([pt(8, 90), pt(13, 52), pt(87, 52), pt(92, 90)], wash)
+            var d = Path(); d.move(to: pt(38, 90)); d.addLine(to: pt(38, 74)); d.addQuadCurve(to: pt(62, 74), control: pt(50, 56)); d.addLine(to: pt(62, 90)); d.closeSubpath()
+            g.fill(d, with: .color(Ink.card)); g.stroke(d, with: ink, style: st(3.6))
+            poly([pt(27, 34), pt(73, 34), pt(73, 52), pt(27, 52)], wash, w: 3.4); line([pt(42, 35), pt(42, 51)], 2.6); line([pt(58, 35), pt(58, 51)], 2.6)
+            var r = Path(); r.move(to: pt(10, 26)); r.addQuadCurve(to: pt(32, 12), control: pt(26, 28)); r.addLine(to: pt(68, 12)); r.addQuadCurve(to: pt(90, 26), control: pt(74, 28))
+            r.addQuadCurve(to: pt(76, 35), control: pt(86, 34)); r.addLine(to: pt(24, 35)); r.addQuadCurve(to: pt(10, 26), control: pt(14, 34)); r.closeSubpath()
+            g.fill(r, with: mid); g.stroke(r, with: ink, style: st(3.8))
         }
     }
 }

@@ -37,23 +37,32 @@ struct TuRel: View {
             let c = CGFloat((n["t"]?.string ?? "").count)
             return c > 2 ? (c * 14 * u + 20 * u) / 2 : disc / 2
         }
+        // 每个字占的地方:圆,连同下面那行小字(线从这两块外面起笔,线上的字也不压它们)
+        let boxes: (JSONValue) -> [CGRect] = { n in
+            let p = at(n), hw = half(n)
+            var out = [CGRect(x: p.x - hw, y: p.y - disc / 2, width: hw * 2, height: disc)]
+            let under = n["icon"] != nil ? (n["t"]?.string ?? "") : (n["sub"]?.string ?? "")
+            if !under.isEmpty {
+                let sw = min(cw, CGFloat(under.count) * 11.5 * u)
+                out.append(CGRect(x: p.x - sw / 2, y: p.y + disc / 2 + 1, width: sw, height: 17 * u))
+            }
+            return out
+        }
+        let segs = links.map { l -> (CGPoint, CGPoint)? in
+            guard let a = pos[l["a"]?.string ?? ""], let b = pos[l["b"]?.string ?? ""] else { return nil }
+            let pa = at(a), pb = at(b)
+            if abs(pa.y - pb.y) < rowH * 0.3 { return trim(pa, pb, half(a) + 4 * u, half(b) + 4 * u) }
+            return trim(pa, pb, Self.leave(pa, toward: pb, half: half(a), disc: disc, boxes: boxes(a), pad: 4 * u),
+                        Self.leave(pb, toward: pa, half: half(b), disc: disc, boxes: boxes(b), pad: 4 * u))
+        }
+        let labels = Self.place(links, segs: segs, avoid: nodes.flatMap(boxes), size: CGSize(width: w, height: h), rowH: rowH, u: u)
         ZStack(alignment: .topLeading) {
-            ForEach(Array(links.enumerated()), id: \.offset) { _, l in
-                if let a = pos[l["a"]?.string ?? ""], let b = pos[l["b"]?.string ?? ""] {
+            ForEach(Array(links.enumerated()), id: \.offset) { i, l in
+                if let (p, q) = segs[i] {
                     let kind = TuRelKind(rawValue: l["r"]?.string ?? "") ?? .to
-                    let pa = at(a), pb = at(b)
-                    // 横线按半宽退,竖线按圆半径退;下面有小字的,往下走的线从小字下面起
-                    let flat = abs(pa.y - pb.y) < rowH * 0.3
-                    let down = pb.y > pa.y + rowH * 0.3, up = pa.y > pb.y + rowH * 0.3
-                    // 斜线按竖向要让开的高度折算成沿线的长度,免得从小字上穿过去
-                    let sin = max(0.45, abs(pb.y - pa.y) / max(1, hypot(pb.x - pa.x, pb.y - pa.y)))
-                    let ra = flat ? half(a) + 4 * u : (down && a["sub"]?.string != nil ? (disc / 2 + 19 * u) / sin : disc / 2 + 4 * u)
-                    let rb = flat ? half(b) + 4 * u : (up && b["sub"]?.string != nil ? (disc / 2 + 19 * u) / sin : disc / 2 + 4 * u)
-                    let (p, q) = trim(pa, pb, ra, rb)
-                    let bend = CGFloat(l["bend"]?.number ?? 0) * u
-                    TuArrow(a: p, b: q, kind: kind, bend: bend, blocked: l["no"]?.bool ?? false, u: u)
+                    let flat = abs(p.y - q.y) < 1
+                    TuArrow(a: p, b: q, kind: kind, bend: CGFloat(l["bend"]?.number ?? 0) * u, blocked: l["no"]?.bool ?? false, u: u)
                     if let t = l["t"]?.string {
-                        let m = TuArrow.mid(p, q, bend: bend)
                         // 横线上的字比两头的空还宽:字缩一点,缩不下去就算了(最小八成)
                         let room = flat ? hypot(q.x - p.x, q.y - p.y) / CGFloat(max(1, t.count)) : 99
                         Text(t).font(ctx.song(min(12.5, max(10, room / u)), bold: true)).foregroundStyle(kind.color)
@@ -61,7 +70,7 @@ struct TuRel: View {
                             .padding(.horizontal, 3 * u).padding(.vertical, 0.5 * u)
                             .background(Ink.card.opacity(0.9), in: RoundedRectangle(cornerRadius: 3))
                             .fixedSize()
-                            .position(x: m.x, y: flat && bend == 0 ? m.y - 11 * u : m.y + ((l["no"]?.bool ?? false) ? 14 * u : 0))
+                            .position(labels[i])
                     }
                 }
             }
@@ -86,6 +95,53 @@ struct TuRel: View {
             }
         }
         .frame(width: w, height: h)
+    }
+
+    /// 从一个字出发往另一个字画线:走出圆、也走出底下那行小字,才起笔。返回要让开的长度。
+    static func leave(_ p: CGPoint, toward q: CGPoint, half: CGFloat, disc: CGFloat, boxes: [CGRect], pad: CGFloat) -> CGFloat {
+        let len = hypot(q.x - p.x, q.y - p.y)
+        guard len > 1 else { return 0 }
+        let v = CGVector(dx: (q.x - p.x) / len, dy: (q.y - p.y) / len)
+        var out = disc / 2 + pad, s = out
+        while s < len * 0.45 {
+            let at = CGPoint(x: p.x + v.dx * s, y: p.y + v.dy * s)
+            if boxes.enumerated().contains(where: { i, r in (i > 0 || half > disc / 2 + 1) && r.insetBy(dx: -pad / 2, dy: -pad / 2).contains(at) }) { out = s + pad / 2 }
+            s += 1
+        }
+        return out
+    }
+
+    /// 线上的字放哪儿:横线写在线的上方;斜线、竖线写在线的旁边——两侧各试几处,挑不压字、不压别的线、不出边的那一处。
+    static func place(_ links: [JSONValue], segs: [(CGPoint, CGPoint)?], avoid: [CGRect], size: CGSize, rowH: CGFloat, u: CGFloat) -> [CGPoint] {
+        var taken = avoid, out: [CGPoint] = []
+        for (i, l) in links.enumerated() {
+            guard let (p, q) = segs[i], let t = l["t"]?.string else { out.append(.zero); continue }
+            let bend = CGFloat(l["bend"]?.number ?? 0) * u, no = l["no"]?.bool ?? false
+            let m = TuArrow.mid(p, q, bend: bend)
+            let half = CGSize(width: (CGFloat(t.count) * 12.5 + 5) * u / 2, height: 9 * u)
+            func box(_ c: CGPoint) -> CGRect { CGRect(x: c.x - half.width, y: c.y - half.height, width: half.width * 2, height: half.height * 2) }
+            var c = CGPoint(x: m.x, y: bend == 0 ? m.y - 11 * u : m.y + (no ? 14 * u : 0))
+            if bend == 0, abs(p.y - q.y) >= 1 {
+                let len = max(1, hypot(q.x - p.x, q.y - p.y)), n = CGVector(dx: -(q.y - p.y) / len, dy: (q.x - p.x) / len)
+                let off = abs(n.dx) * half.width + abs(n.dy) * half.height + (no ? 6 : 2) * u
+                var best = CGFloat.greatestFiniteMagnitude
+                for f in [0.5, 0.4, 0.6, 0.3, 0.7] as [CGFloat] {
+                    for side in [1, -1] as [CGFloat] {
+                        let k = CGPoint(x: p.x + (q.x - p.x) * f + n.dx * off * side, y: p.y + (q.y - p.y) * f + n.dy * off * side), r = box(k)
+                        var cost = abs(f - 0.5) * 40
+                        for a in taken { let x = a.intersection(r); if !x.isNull { cost += 20 + x.width * x.height } }
+                        cost += max(0, -r.minX) * 60 + max(0, r.maxX - size.width) * 60 + max(0, -r.minY) * 60 + max(0, r.maxY - size.height) * 60
+                        for (j, s) in segs.enumerated() where j != i {
+                            guard let (a, b) = s else { continue }
+                            for step in 0...20 where r.contains(CGPoint(x: a.x + (b.x - a.x) * CGFloat(step) / 20, y: a.y + (b.y - a.y) * CGFloat(step) / 20)) { cost += 25 }
+                        }
+                        if cost < best { best = cost; c = k }
+                    }
+                }
+            }
+            taken.append(box(c)); out.append(c)
+        }
+        return out
     }
 }
 
@@ -233,18 +289,43 @@ struct TuJar: View {
 // MARK: hill 十二长生的坡
 
 /// d.lit [位名…] · d.notes { 位名: 原文词 } · d.gan 天干(给了就在每位下标出这一干在哪一支,阴干逆行按《三命通会》等通行表;不给只画十二位)。
+/// 另一种:d.pts [{ t 横轴上的字(四季、日子……), n 那一处的原文词, h 高低 0…1 }] —— 横轴不是十二位时用它。
 struct TuHill: View {
     let d: JSONValue
     let ctx: TuCtx
     private static let height: [CGFloat] = [0.34, 0.5, 0.68, 0.88, 1, 0.8, 0.6, 0.4, 0.22, 0.06, 0.1, 0.2]
     var body: some View {
+        if let pts = d["pts"]?.array, pts.count >= 2 { slope(pts) } else { stages }
+    }
+    private func slope(_ pts: [JSONValue]) -> some View {
+        let u = ctx.u, w = min(ctx.width, 440 * u), n = CGFloat(pts.count), col = TuColor.wx(d["wx"]?.string) ?? ctx.accent
+        let top = 30 * u, rise = 66 * u, base = top + rise + 14 * u
+        let P = pts.enumerated().map { i, q in CGPoint(x: w * (CGFloat(i) + 0.5) / n, y: top + rise * (1 - CGFloat(q["h"]?.number ?? 0.5))) }
+        return ZStack(alignment: .topLeading) {
+            Canvas { g, _ in
+                var p = Path(); p.move(to: P[0])
+                for i in 1..<P.count { let m = (P[i - 1].x + P[i].x) / 2; p.addCurve(to: P[i], control1: CGPoint(x: m, y: P[i - 1].y), control2: CGPoint(x: m, y: P[i].y)) }
+                var f = p; f.addLine(to: CGPoint(x: P[P.count - 1].x, y: base)); f.addLine(to: CGPoint(x: P[0].x, y: base)); f.closeSubpath()
+                g.fill(f, with: .linearGradient(Gradient(colors: [col.opacity(0.22), col.opacity(0.03)]), startPoint: CGPoint(x: 0, y: top), endPoint: CGPoint(x: 0, y: base)))
+                g.stroke(p, with: .color(col.opacity(0.8)), style: StrokeStyle(lineWidth: 2 * u, lineCap: .round))
+            }
+            .frame(width: w, height: base)
+            ForEach(P.indices, id: \.self) { i in
+                Circle().fill(col).frame(width: 11 * u, height: 11 * u).position(P[i])
+                Text(pts[i]["n"]?.string ?? "").font(ctx.song(15, bold: true)).foregroundStyle(col).fixedSize().position(x: P[i].x, y: P[i].y - 17 * u)
+                Text(pts[i]["t"]?.string ?? "").font(ctx.sys(12, .medium)).foregroundStyle(Ink.text).fixedSize().position(x: P[i].x, y: base + 11 * u)
+            }
+        }
+        .frame(width: w, height: base + 22 * u)
+    }
+    private var stages: some View {
         let u = ctx.u, w = min(ctx.width, 520 * u), lit = Set(d["lit"]?.strings ?? [])
         let gan = d["gan"]?.string, order = gan.flatMap { GanzhiRules.changshengOrder($0) }
         let top = 34 * u, rise = 62 * u, base = top + rise + 14 * u
         let names = GanzhiRules.changshengNames
         let P: (Int) -> CGPoint = { i in CGPoint(x: w * (CGFloat(i) + 0.5) / 12, y: top + rise * (1 - Self.height[i])) }
         let col = gan.map(TuColor.of) ?? ctx.accent
-        ZStack(alignment: .topLeading) {
+        return ZStack(alignment: .topLeading) {
             Canvas { g, _ in
                 var p = Path(); p.move(to: P(0))
                 for i in 1..<12 { let a = P(i - 1), b = P(i), m = (a.x + b.x) / 2; p.addCurve(to: b, control1: CGPoint(x: m, y: a.y), control2: CGPoint(x: m, y: b.y)) }
