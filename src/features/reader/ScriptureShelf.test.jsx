@@ -41,9 +41,9 @@ describe('书架首页:书少的组直接展开目录', () => {
     expect(html).not.toContain('shelf-resume')
   })
   it('短经(大学问)不列目录,只给「读全文」', () => {
-    const html = shelf('xin', xinTexts)
+    const html = shelf('xin', xinTexts, { expand: true })   // 心学组加了象山语录成三本,默认走「从哪里读起」,这里强制展开
     expect(html).toContain('读全文')
-    expect(html.match(/book-home__toc/g)).toHaveLength(1)   // 只有传习录有目录段
+    expect(html.match(/book-home__toc/g)).toHaveLength(2)   // 传习录、象山语录有目录段
   })
   it('没排路径时仍是书架卡;expand 可强制', () => {
     expect(foTexts.length).toBeGreaterThan(EXPAND_MAX_BOOKS)

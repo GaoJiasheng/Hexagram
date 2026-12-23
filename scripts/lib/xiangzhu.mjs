@@ -223,7 +223,7 @@ export const FIRST_BATCH = [
   'yijing/hexagrams', ...YIJING_TEXTS.map((s) => `yijing/${s}`),
   'dao/zhuangzi-neipian', 'dao/zhuangzi-waipian', 'dao/zhuangzi-zapian',
 ]
-export const GROUP_ORDER = ['dao', 'ru', 'fo', 'bing', 'fa', 'mo', 'zong', 'xin', 'guwen', 'tangshi', 'songci', 'yuanqu', 'zhongyi', 'moulue', 'mingli']
+export const GROUP_ORDER = ['dao', 'ru', 'fo', 'bing', 'fa', 'mo', 'zong', 'xin', 'guwen', 'tangshi', 'songci', 'yuanqu', 'zhongyi', 'moulue', 'mingli', 'meng']
 export function allBooks() {
   const has = (corpus, slug) => (corpus === 'yijing' && slug === 'hexagrams')
     ? fs.existsSync(path.join(DATA, 'yijing/hexagrams.json'))

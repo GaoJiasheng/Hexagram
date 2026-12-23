@@ -250,8 +250,7 @@ export const SITES = [
   },
   // 蒙学(2026-12-23 立):九部童蒙读物(三字经…龙文鞭影)。红线:守教育史与文献视角,不作国学鸡汤、不劝人照做;
   // 三纲、女德、棍棒一类旧观念如实注出其时代,不美化。
-  // portalHidden:原文已入、译注延白话未做,先不露出(门户 / 时间轴 / 新收 / RSS / sitemap / 站外搜索 / 跨书自动链 / 书桌书目都认这个字段);
-  // 译注齐了删掉那一行即放出来,并照 CLAUDE.md「蒙学」条补题图、og 卡、名句、人物志。
+  // 2026-12-24 译注延 / 白话 / 导读 / 读法 / 详注齐备,放出来(此前走 portalHidden)。要再藏,加回 `portalHidden: true` 一行即可。
   {
     key: 'meng',
     group: 'meng',
@@ -263,7 +262,6 @@ export const SITES = [
     accent: 'meng',
     switchLabel: '蒙',
     hasSearch: true,
-    portalHidden: true,
     nav: [{ to: '/meng', label: '经典' }],
     mobileNav: [{ to: '/meng', label: '经典', icon: '☷', exact: false }],
     mobileSwitch: false,
