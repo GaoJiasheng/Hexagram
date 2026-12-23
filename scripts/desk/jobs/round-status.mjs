@@ -42,7 +42,7 @@ const rows = [
   ['daodu', '新 14 部导读', 'Claude', Math.floor(wfDone('wf_d1281f7f-ea6') / 2), 14, '部', 20, false],
   ['study', '新 14 部读法', 'Claude', NEW.filter((s) => fs.existsSync(path.join(ROOT, `scripts/authored/desk-study/${s}.json`))).length, 14, '部', 25, false],
   ['reg', '新 14 部题图、时间轴、人物志、上架', 'Codex 出图 / Claude', state.reg?.done || 0, 1, '项', 150, false],
-  ['yiwu', '站内译文疑误核改', 'Claude', state.yiwu?.done || 0, 256, '条', 0.6, false],
+  ['yiwu', '命理译文疑误与己巳误字核改', 'Claude', ls(path.join(J, 'yiwu/out')).filter((f) => f.endsWith('.json')).length, ls(path.join(J, 'yiwu/in')).length || 16, '片', 10, false],
   ['gist', '段旨补薄(6 部)', 'Claude', state.gist?.done || 0, 1400, '条', 0.2, false],
   ['ship', '总验收、发一版', 'Claude', state.ship?.done || 0, 1, '项', 200, false],
 ]
