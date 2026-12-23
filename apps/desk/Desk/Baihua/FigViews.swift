@@ -11,10 +11,11 @@ struct FigContext {
     var wide: Bool { width >= 540 }
 }
 
-/// 一个图解块:有结构化数据就排成卡片,图注在卡片下;没有数据只留图注(不画空框)。
+/// 一个图解块:有结构化数据就排成卡片,图注在卡片下;没有的照原图画(SvgArtBlock);两样都没有只留图注(不画空框)。
 struct FigBlockView: View {
     let cap: String
     let fig: Fig?
+    var draw: SvgDraw? = nil
     let ctx: FigContext
 
     var body: some View {
@@ -26,6 +27,8 @@ struct FigBlockView: View {
                         .padding(.horizontal, 6)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+            } else if let draw {
+                SvgArtBlock(cap: cap, draw: draw, ctx: ctx)
             } else if !cap.isEmpty {
                 // 还没转好的图:只留一句图注,安静地放着
                 HStack(alignment: .firstTextBaseline, spacing: 8) {

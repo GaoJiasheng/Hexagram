@@ -11,6 +11,7 @@ import { checkStudy, makeBookGetter } from './check-desk-study.mjs'
 import { artKeyFor } from './base-art.mjs'
 import { checkTables } from './base-tables.mjs'
 import { checkTiaohou } from './mingli-extras.mjs'
+import { checkDraw } from './svg-art.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const OUT = path.join(ROOT, 'public/desk/v1')
@@ -103,6 +104,29 @@ function checkBaseLink(b, dir) {
   return []
 }
 
+// 白话的图:每张要么有 fig(图解数据)要么有 draw(绘图指令);指令读得通;张数与清单对得上
+export function checkFigBlocks(id, info, pack) {
+  const bad = []
+  let figs = 0, done = 0, drawn = 0
+  // 一章一篇,或一章底下分几篇(subs)
+  const essays = Object.entries(pack.chapters).flatMap(([n, c]) => [[n, c], ...(c.subs || []).map((x) => [x.key, x])]).filter(([, c]) => c.blocks)
+  for (const [ch, c] of essays) for (const [i, b] of c.blocks.entries()) {
+    if (b.t !== 'fig') continue
+    figs++
+    if (b.fig) done++
+    if (b.draw) {
+      drawn++
+      if (b.fig) bad.push(`${id} 第 ${ch} 篇第 ${i} 块:fig 与 draw 只该有一个`)
+      if (!(b.draw.w > 0 && b.draw.h > 0)) bad.push(`${id} 第 ${ch} 篇第 ${i} 块:画布宽高不对`)
+      let why
+      try { why = checkDraw(b.draw) } catch (e) { why = e.message }
+      if (why) bad.push(`${id} 第 ${ch} 篇第 ${i} 块:${why}`)
+    } else if (!b.fig) bad.push(`${id} 第 ${ch} 篇第 ${i} 块:只有图注,没有图`)
+  }
+  if (figs !== info.figs || done !== info.figsDone || drawn !== (info.figsDrawn ?? 0)) bad.push(`${id}:白话图 ${figs} 张(图解 ${done}、原图 ${drawn}),清单写 ${info.figs}/${info.figsDone}/${info.figsDrawn ?? 0}`)
+  return bad
+}
+
 // 返回问题清单(空 = 过)
 export function checkManifest(dir = OUT, { strictList = true } = {}) {
   const bad = []
@@ -116,6 +140,8 @@ export function checkManifest(dir = OUT, { strictList = true } = {}) {
     ids.add(b.id)
     if (!/^[a-z0-9-]+$/.test(b.id)) bad.push(`id「${b.id}」不合形态`)
     for (const f of [b.file, b.baihua?.file].filter(Boolean)) if (!fs.existsSync(path.join(dir, f))) bad.push(`${b.id}:缺文件 ${f}`)
+    const bh = b.baihua && path.join(dir, b.baihua.file)
+    if (bh && fs.existsSync(bh)) bad.push(...checkFigBlocks(b.id, b.baihua, JSON.parse(fs.readFileSync(bh, 'utf8'))))
     if (b.study) bad.push(...checkStudyEntry(b, dir, books))
     if (b.base) bad.push(...checkBaseEntry(b, dir))
     bad.push(...checkBaseLink(b, dir))
