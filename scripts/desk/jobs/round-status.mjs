@@ -19,7 +19,9 @@ const outs = ls(path.join(J, 'site-check/out')).filter((f) => f.endsWith('.json'
 const collected = outs.filter((f) => R(path.join(J, 'site-check/out', f))?.by === 'claude').length
 const byCodex = outs.length - collected
 const byClaude = collected + ls(path.join(J, 'site-check-claude')).filter((n) => n.includes('~') && !outs.includes(n + '.json') && fs.existsSync(path.join(J, 'site-check-claude', n, 'result.json'))).length
-const quota = Number(execSync('bash scripts/desk/codex-quota.sh', { cwd: ROOT, encoding: 'utf8' }).trim()) || 0
+// 近 30 分钟没有 Codex 会话时脚本输出「?」:用守卫停机时记下的数,别显示成 0
+const guardAt = (() => { try { return Number(/used=([\d.]+)/.exec(fs.readFileSync(path.join(ROOT, 'scripts/.cache/codex-guard-stopped'), 'utf8'))[1]) } catch { return 0 } })()
+const quota = Number(execSync('bash scripts/desk/codex-quota.sh', { cwd: ROOT, encoding: 'utf8' }).trim()) || guardAt
 const codexTotal = byClaude || state.takeover ? byCodex : Math.min(order.length, Math.round(byCodex / Math.max(quota, 1) * 95))
 const NEW = ['liji', 'baiyujing', 'xiangshan', 'guanzi', 'baopuzi', 'sanzijing', 'baijiaxing', 'qianziwen', 'dizigui', 'zengguang', 'shenglvqimeng', 'liwengduiyun', 'youxueqionglin', 'longwenbianying']
 const find = (sub, s) => ls(path.join(ROOT, 'src/data')).some((g) => fs.existsSync(path.join(ROOT, 'src/data', g, sub, s + '.json')))
