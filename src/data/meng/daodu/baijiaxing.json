@@ -1,0 +1,386 @@
+{
+  "title": "《百家姓》的前世今生",
+  "subtitle": "一本没有一句话的书，怎么在塾里念了九百来年",
+  "centralIdea": "《百家姓》撰人不详，南宋王明清从头两句的次序推测，它出自宋初吴越钱氏治下的小民之手。它没有文义，靠押韵让人记住，在乡间冬学里教农家子弟认得日用的字。明清两朝都有人另编新本，换掉领头的赵姓，却都没有取代它；倒是清初王相逐姓加注，把一本识字书变成了查郡望、认祖宗的书。这篇讲它的来历、用法、版本里的错字，以及一个常见的误会：姓氏的先后并不是大小贵贱的排名。",
+  "hero": {
+    "badge": "书级导读 · 前世今生",
+    "headline": "赵钱孙李，周吴郑王",
+    "tagline": "一本市井间印卖的小册子，怎样成了人人背得出的书"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "有一本书，五百多个字，除了收尾四个字，从头到尾没有说一句话。它不讲道理，不讲故事，连一个完整的句子都没有，只是把姓氏四个一排地码下去。没人知道是谁编的，宋代读书人提起它，用的是「市井间所印」「村书」这样的口气。可它在塾里一用就是九百来年，中间换了几个朝代，还有人两次另编新本，想把它换掉，都没有换成。这篇讲的就是《百家姓》这本小册子的来历：谁会把赵、钱、孙、李排在最前面，没有意思的字怎么背得下来，它又怎样从一本认字的书，慢慢变成了一本认祖宗的书。"
+    },
+    {
+      "type": "h2",
+      "text": "市井间印的一本小册子"
+    },
+    {
+      "type": "p",
+      "text": "《百家姓》没有作者。这话不是说作者失传了，而是它从一开始露面，就没有带着作者的名字。今天能举出的较早记载，主要是南宋人留下的两条，一条出自王明清，一条出自陆游。两个人年纪相仿，说到这本书时都把它当作寻常东西，可见那时它已经流行了一阵子。"
+    },
+    {
+      "type": "p",
+      "text": "王明清是个留心旧闻的人，笔记写了好几种，其中一种叫《玉照新志》。他在里面提到市井间印卖的《百家姓》，说自己仔细考过，看上去像是「两浙钱氏有国时」的小民编的。「两浙钱氏」指的是五代十国里的吴越国，都城在杭州。他没有说见过什么旧本，也没有说听谁讲过，凭据全在书的头两句里。"
+    },
+    {
+      "type": "quote",
+      "original": "赵钱孙李，周吴郑王",
+      "translation": "赵、钱、孙、李、周、吴、郑、王——八个姓，没有别的意思。",
+      "cite": {
+        "corpus": "meng",
+        "slug": "baijiaxing",
+        "ch": 1,
+        "label": "百家姓 · 单姓"
+      }
+    },
+    {
+      "type": "p",
+      "text": "他的推理是这样的：赵是宋朝皇帝的姓，排第一理所当然；可第二个为什么是钱？钱在天下的姓里并不算特别大，除非编书的人就生活在钱家治下。吴越国大体上尊奉中原朝廷，所以本国的王姓只能屈居第二。接下来的孙，是末代吴越王钱俶正妃的姓；李，是隔壁江南李氏，也就是南唐的国主。第二句周、吴、郑、王，王明清说都是从武肃王钱镠以下历代后妃的姓。"
+    },
+    {
+      "type": "figure",
+      "ftype": "对照",
+      "caption": "王明清只解释了开头这八个姓。周、吴、郑、王四姓，他只说是钱镠以下的后妃，没有逐一点名。",
+      "svg": "<svg viewBox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">王明清怎样读头两句</text><rect x=\"20\" y=\"52\" width=\"64\" height=\"54\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"52\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"24\">赵</text><rect x=\"96\" y=\"52\" width=\"64\" height=\"54\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"128\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"24\">钱</text><rect x=\"172\" y=\"52\" width=\"64\" height=\"54\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"204\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"24\">孙</text><rect x=\"248\" y=\"52\" width=\"64\" height=\"54\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"280\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"24\">李</text><rect x=\"324\" y=\"52\" width=\"64\" height=\"54\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"356\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"24\">周</text><rect x=\"400\" y=\"52\" width=\"64\" height=\"54\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"432\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"24\">吴</text><rect x=\"476\" y=\"52\" width=\"64\" height=\"54\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"508\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"24\">郑</text><rect x=\"552\" y=\"52\" width=\"64\" height=\"54\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"584\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"24\">王</text><line x1=\"52\" y1=\"106\" x2=\"52\" y2=\"126\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><line x1=\"128\" y1=\"106\" x2=\"128\" y2=\"126\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><line x1=\"204\" y1=\"106\" x2=\"204\" y2=\"126\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><line x1=\"280\" y1=\"106\" x2=\"280\" y2=\"126\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><text x=\"52\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">宋朝</text><text x=\"52\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">国姓</text><text x=\"128\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">吴越</text><text x=\"128\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">王姓</text><text x=\"204\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">钱俶</text><text x=\"204\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">正妃</text><text x=\"280\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">江南</text><text x=\"280\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">李氏</text><line x1=\"324\" y1=\"120\" x2=\"616\" y2=\"120\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><text x=\"470\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">武肃王钱镠以下的后妃</text><text x=\"470\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">未逐一点名</text><text x=\"320\" y=\"212\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13\">「冯陈褚卫」往后，就没有这样的解释了</text></svg>"
+    },
+    {
+      "type": "p",
+      "text": "这番话说得很巧，后来的人大多接受了。清初给《百家姓》作注的王相走的也是这条路子，把作者说得更具体了些，说是宋初钱塘的一位老儒。不过要分清楚：王明清自己用的字眼是「似是」。他说这话的时候，吴越国已经没了两百来年，他跟我们一样，是在对着书猜。"
+    },
+    {
+      "type": "h2",
+      "text": "钱家还在的那些年"
+    },
+    {
+      "type": "p",
+      "text": "假如他猜得不错，这本书的年代倒可以框得很窄。赵姓要成为国姓，得等到九六〇年宋朝建立；钱家要还在杭州称王，得在九七八年钱俶把国土献给宋朝以前。夹在中间的，不过十八年。当然这个框子也不能看得太死：一个在吴越长大的人，国亡以后照旧把钱姓放在前头，也是人之常情。所以一般只说它成书于北宋初年，不再往细处说。"
+    },
+    {
+      "type": "p",
+      "text": "那十八年的处境，和这八个姓的次序很相称。吴越是个小国，地方富，兵不强，从钱镠起大体奉中原为正统，中原换了主人，多半跟着改用新朝的年号，虽然钱镠自己也立过年号。宋朝立国后，南边的割据政权一个个被收掉，李家的南唐在九七五年灭亡，三年后钱俶主动纳土，杭州没有经过大战就换了朝廷。把皇帝的姓放在第一，把自家大王的姓放在第二，邻国国主的姓放在第四，像是那几年一个杭州人看出去的天下。"
+    },
+    {
+      "type": "p",
+      "text": "排姓氏的先后，在更早的时候是件会惊动朝廷的事。唐太宗命人修《氏族志》，初稿把山东旧族崔氏排在皇家前面，太宗很不高兴，下令重排。唐宪宗时林宝作《元和姓纂》，专门考订各姓的来历，也是给官府和世家查用的。敦煌出土的写本里还有姓望谱一类的残卷，记的是哪个郡出哪几个大姓。这些书背后都有一个问题：谁家门第高？"
+    },
+    {
+      "type": "p",
+      "text": "《百家姓》不问这个。除了头两句能看出一点讲究，后面五百来个姓谁挨着谁，看不出尊卑，只看得出顺口。这也和时代合得上：经过唐末五代的战乱，旧的门阀已经散了，姓崔姓卢不再是做官的本钱。一个市井中人可以不管郡望高低，把天下的姓打散了，编成一首给孩子念的韵文。"
+    },
+    {
+      "type": "h2",
+      "text": "没有意思的字，怎么背得下来"
+    },
+    {
+      "type": "p",
+      "text": "把姓氏编进识字课本，并不是它的发明。西汉史游的《急就篇》就有一大段专列姓名，不过那是连名带姓，编成一个个假想的人。《百家姓》只留下姓，把名字全去掉了，剩下的字彼此不相干。按本站的底本数，除去末尾「百家姓终」四个字，一共五百六十四字，合单姓四百四十四个、复姓六十个，共五百零四姓。书名里的「百」，不过是说多。"
+    },
+    {
+      "type": "p",
+      "text": "流传较广的一种说法是，它原来只收四百一十一姓，后来才增补到五百零四。增补的人是谁、在什么时候，都说不清楚，只能算一说。不过从书的样子看，后半段确实不如前半段整齐：单姓排完了排复姓，复姓排到一半，又零零散散地插进晋、楚、岳、帅、商、牟这些单姓，倒真像是有人想起一个补一个。"
+    },
+    {
+      "type": "p",
+      "text": "一串没有意思的字，最难的是记住。编书的人靠的是韵。全书四字一句，两句押一个韵。把单姓部分的五十一个韵脚挑出来排在一起，这套安排就露出来了：头十七个几乎一韵到底，王、杨、张、姜、章、郎、方、唐，全是「ang」；接着四个换成郭、骆、霍、莫，在古代是入声，今天的普通话里听着已经不大押了；再往后，宗、洪、龚、翁，又是一长串「ong」。"
+    },
+    {
+      "type": "figure",
+      "ftype": "结构",
+      "caption": "单姓部分的五十一个韵脚，依次从左到右、从上到下。归韵按平水韵，个别字（庞、双、逄、弘）属邻近的韵，算是通押。",
+      "svg": "<svg viewBox=\"0 0 640 262\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">单姓部分的五十一个韵脚</text><text x=\"320\" y=\"54\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">第一行：阳韵，一口气押了十七个</text><rect x=\"31\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"46\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">王</text><rect x=\"65\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"80\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">杨</text><rect x=\"99\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"114\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">张</text><rect x=\"133\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"148\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">姜</text><rect x=\"167\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"182\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">章</text><rect x=\"201\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"216\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">郎</text><rect x=\"235\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"250\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">方</text><rect x=\"269\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"284\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">唐</text><rect x=\"303\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"318\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">汤</text><rect x=\"337\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"352\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">常</text><rect x=\"371\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"386\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">康</text><rect x=\"405\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"420\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黄</text><rect x=\"439\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"454\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">汪</text><rect x=\"473\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"488\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">臧</text><rect x=\"507\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"522\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">庞</text><rect x=\"541\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"556\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">梁</text><rect x=\"575\" y=\"70\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"590\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">强</text><rect x=\"31\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"46\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">郭</text><rect x=\"65\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"80\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">骆</text><rect x=\"99\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"114\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">霍</text><rect x=\"133\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"148\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">莫</text><rect x=\"167\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"182\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">宗</text><rect x=\"201\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"216\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">洪</text><rect x=\"235\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"250\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">龚</text><rect x=\"269\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"284\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">翁</text><rect x=\"303\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"318\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">封</text><rect x=\"337\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"352\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">松</text><rect x=\"371\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"386\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">弓</text><rect x=\"405\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"420\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">蓬</text><rect x=\"439\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"454\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">宫</text><rect x=\"473\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"488\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">戎</text><rect x=\"507\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"522\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">龙</text><rect x=\"541\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"556\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">薄</text><rect x=\"575\" y=\"120\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"590\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">鄂</text><rect x=\"31\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"46\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">蒙</text><rect x=\"65\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"80\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">双</text><rect x=\"99\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"114\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">逄</text><rect x=\"133\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"148\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">雍</text><rect x=\"167\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"182\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">通</text><rect x=\"201\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"216\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">农</text><rect x=\"235\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"250\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">充</text><rect x=\"269\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"284\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">容</text><rect x=\"303\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"318\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">终</text><rect x=\"337\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"352\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">弘</text><rect x=\"371\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"386\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">东</text><rect x=\"405\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"420\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">隆</text><rect x=\"439\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"454\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">融</text><rect x=\"473\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"488\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">空</text><rect x=\"507\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"522\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">丰</text><rect x=\"541\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"556\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">红</text><rect x=\"575\" y=\"170\" width=\"30\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--ink-soft)\" stroke-width=\"1.2\"/><text x=\"590\" y=\"195\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">公</text><text x=\"320\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">朱色六字是入声药韵，其余第二、三行大体是东、冬两韵</text></svg>"
+    },
+    {
+      "type": "p",
+      "text": "所以孩子背它，靠的是嘴，不是脑子。陌生的字被韵脚串着，前一句带出后一句。前半部分整齐，后半部分的复姓就勉强多了，有好些地方并不押韵，塾里背到这里大概也最费劲。"
+    },
+    {
+      "type": "p",
+      "text": "它还有一样别的课本没有的好处：字几乎不重样。照本站的简体底本粗算，全书五百六十八字里有四百九十七个不同的字。《三字经》和《千字文》都没有、只在这里认得到的，有二百四十六个。那两本书要讲道理、说典故，用的字就偏于文雅；《百家姓》多出来的这些字里，除了生僻的姓，也有柴、井、桑、葛、花、苗、梅、柏，都是过日子常碰见的。"
+    },
+    {
+      "type": "h2",
+      "text": "陆游窗外的冬学"
+    },
+    {
+      "type": "p",
+      "text": "这样一本书是给谁用的？陆游说得最清楚。他晚年住在山阴乡下，写过一组《秋日郊居》，其中一首写到村里孩子闹哄哄地上学，迂阔的教书先生靠着书案，自视倒不低。诗后有自注：农家到十月才打发子弟入学，叫作「冬学」；所读的是《杂字》《百家姓》一类，叫作「村书」。"
+    },
+    {
+      "type": "p",
+      "text": "这条小注把它的位置交代得很准。十月，是地里的活干完了；冬学，是只上一个冬天，开了春又要下地。这些孩子多半不去考功名，学几百个字，够看账、写契、认得人就行了。对他们来说，姓氏正是最先用得上的字：邻居姓什么，东家姓什么，立字据的两边姓什么。《百家姓》不讲道理，在读书人看来是短处，在这里却是长处。"
+    },
+    {
+      "type": "p",
+      "text": "到了明代，这层意思有人正面说了出来。吕坤写过一篇《社学要略》，讲乡里小学该怎么教，主张八岁以下的孩子先读三本书：《三字经》用来长见闻，《百家姓》用来便日用，《千字文》也有些义理可讲。三本书的分工，几句话就说完了。后来把它们连称「三百千」，再加上《千家诗》，就是旧时乡塾里最常见的一套启蒙读物。"
+    },
+    {
+      "type": "p",
+      "text": "教法也很朴素：先生念一句，学生跟一句，念熟了就背，背熟了再认、再写，讲解是以后的事。《百家姓》连以后的讲解都省了，因为没有什么可讲。也因为这样，它常常挨读书人的轻视，清代修《四库全书》没有收它。天天有人念，却没有多少人觉得值得一记，蒙书大多是这样，它的来历说不清，也和这有关。"
+    },
+    {
+      "type": "figure",
+      "ftype": "时间线",
+      "caption": "从吴越到清末。头一格是推测，从南宋起才有确切的文字记载。",
+      "svg": "<svg viewBox=\"0 0 660 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"330\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">一本村书走过的路</text><line x1=\"30\" y1=\"96\" x2=\"630\" y2=\"96\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><circle cx=\"70\" cy=\"96\" r=\"5\" style=\"fill:var(--ink-soft)\"/><text x=\"70\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">北宋初</text><text x=\"70\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">成书</text><text x=\"70\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">据头两句推测</text><text x=\"70\" y=\"164\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">在吴越旧地</text><circle cx=\"174\" cy=\"96\" r=\"5\" style=\"fill:var(--cinnabar)\"/><text x=\"174\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">南宋</text><text x=\"174\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">市井印卖</text><text x=\"174\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">王明清考其来历</text><text x=\"174\" y=\"164\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">陆游称作村书</text><circle cx=\"278\" cy=\"96\" r=\"5\" style=\"fill:var(--ink-soft)\"/><text x=\"278\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">元</text><text x=\"278\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">配蒙古字</text><text x=\"278\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">收在日用类书</text><text x=\"278\" y=\"164\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">《事林广记》里</text><circle cx=\"382\" cy=\"96\" r=\"5\" style=\"fill:var(--ink-soft)\"/><text x=\"382\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">明</text><text x=\"382\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">另编《千家姓》</text><text x=\"382\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">改由朱姓打头</text><text x=\"382\" y=\"164\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">旧本照旧流行</text><circle cx=\"486\" cy=\"96\" r=\"5\" style=\"fill:var(--cinnabar)\"/><text x=\"486\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">清初</text><text x=\"486\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">王相作《考略》</text><text x=\"486\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">逐姓注来历</text><text x=\"486\" y=\"164\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">村书成了姓氏书</text><circle cx=\"590\" cy=\"96\" r=\"5\" style=\"fill:var(--ink-soft)\"/><text x=\"590\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">清末以后</text><text x=\"590\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">退出课堂</text><text x=\"590\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">新式学堂兴起</text><text x=\"590\" y=\"164\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">仍留在口头</text><text x=\"330\" y=\"212\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13\">九百来年里，开头四个字没有变过</text></svg>"
+    },
+    {
+      "type": "h2",
+      "text": "江山换了几回，开头没有换"
+    },
+    {
+      "type": "p",
+      "text": "既然赵姓领头是因为宋朝姓赵，那么宋朝亡了，这本书该怎么办？"
+    },
+    {
+      "type": "p",
+      "text": "元朝人没有动它，反而给它派了新用场。元代刊行的日用类书《事林广记》里，收着一份「蒙古字体」的百家姓：每个汉姓旁边，配上当时新造的八思巴字。学新文字的人拿一份人人背得出的旧东西作对照，看到第一个符号就知道是「赵」。蒙古人坐了天下，学官方文字的课本，开头仍是前朝皇帝的姓。"
+    },
+    {
+      "type": "p",
+      "text": "明朝人就觉得不妥了。洪武年间，翰林院的吴沈等人另编《皇明千家姓》，收的姓比旧本多出好几倍，开头换成了「朱」，头一句说的是朱家承奉天运。到了清朝，又有一种题为康熙皇帝御制的《百家姓》，不提本朝的姓，改由孔子、孟子的姓领头。是不是真出自御笔，还可以再考，但它的用意很明白，是请圣贤来领头。"
+    },
+    {
+      "type": "p",
+      "text": "这两种新本有个共同点：都想让句子有意思。《千家姓》要颂扬本朝，「御制」本要表彰孔孟，编的人费了心思，把姓氏拼成说得通的话。结果却没有传开，乡塾里照旧念「赵钱孙李」。原因大概并不深奥：先生自己小时候背的就是旧本，书铺里的旧板子还能用，换一种新的，对认字没有半点好处。对念书的孩子来说，这个「赵」早就跟皇帝没有关系了，它只是第一个字。"
+    },
+    {
+      "type": "pull",
+      "text": "龙椅上的姓换了几回，课本上的第一个姓没有换。"
+    },
+    {
+      "type": "p",
+      "text": "「赵钱孙李」四个字后来也常被拿来泛指随便哪一家，跟「张三李四」差不多。当年煞费苦心的座次，剩下来的恰恰是不分座次的意思。"
+    },
+    {
+      "type": "h2",
+      "text": "从认字的书，到认祖宗的书"
+    },
+    {
+      "type": "p",
+      "text": "真正改变这本书的，不是换掉它的人，而是给它加注的人。清初的王相注过好几种蒙书，本站《三字经》延伸里提到的《三字经训诂》也是他的。他给《百家姓》作了一部《百家姓考略》，在每个姓底下注明所属的五音、郡望，再说几句这个姓是怎么来的。正文还是那五百来个姓，书的性质却悄悄变了：以前是认得这个字，现在是知道这个姓的出处。"
+    },
+    {
+      "type": "p",
+      "text": "「郡望」是中古留下来的观念，指某姓在某郡最有名望。门阀散了以后，它没有实际用处，反倒人人都可以用了。姓赵的说自己是天水赵，姓李的说自己是陇西李，写在祠堂匾上、灯笼上、族谱的头一页。坊间把郡名刻在每个姓旁边，就成了《郡名百家姓》一类的本子，翻开就能查到自家的「老家」。"
+    },
+    {
+      "type": "table",
+      "caption": "几个常见姓在书中的位次，与坊本常注的郡望。各本所注时有出入，这里只取最通行的说法。",
+      "head": [
+        "姓",
+        "书中第几",
+        "常注的郡望",
+        "大致在今天的"
+      ],
+      "rows": [
+        [
+          "赵",
+          "1",
+          "天水",
+          "甘肃东南部"
+        ],
+        [
+          "钱",
+          "2",
+          "彭城",
+          "江苏徐州一带"
+        ],
+        [
+          "李",
+          "4",
+          "陇西",
+          "甘肃东南部"
+        ],
+        [
+          "周",
+          "5",
+          "汝南",
+          "河南东南部"
+        ],
+        [
+          "郑",
+          "7",
+          "荥阳",
+          "河南郑州以西"
+        ],
+        [
+          "王",
+          "8",
+          "太原",
+          "山西中部"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "这种用法到民国初年还很普遍，鲁迅便拿它开过玩笑。《阿Q正传》开头要给阿Q立传，照例得写明是哪里人，叙述者说，倘若他姓赵，那就可以照《郡名百家姓》的注解，说他是陇西天水人；可惜这个姓靠不住。阿Q说自己姓赵，挨了赵太爷一个嘴巴。一本人人念过的蒙书，在小说里成了一件讽刺的道具：谁配姓百家姓上的第一个姓，原来是有人管着的。"
+    },
+    {
+      "type": "p",
+      "text": "读这些注，心里要有个分寸。郡望说的是这个姓历史上哪一支最出名，并不是说今天姓李的都从陇西来。历代赐姓、改姓、避讳换姓、随主人姓，都很常见，同一个姓往往有好几个源头。注里动辄追到黄帝、颛顼，那是古人编谱的习惯，可以当姓氏学的材料看，不能当自家的家史用。"
+    },
+    {
+      "type": "h2",
+      "text": "错一个字，就错一家人"
+    },
+    {
+      "type": "p",
+      "text": "没有意思，还带来另一桩麻烦：抄错了看不出来。别的书错一个字，上下文读不通，总有人起疑。《百家姓》的每个字前后都不搭界，把「冀」印成「翼」，把「钭」印成「针」，念起来一样顺口，于是错字就一代一代地传下去，只有恰好姓那个姓的人才会跳起来。"
+    },
+    {
+      "type": "p",
+      "text": "本站的底本取自维基文库，入库时就碰上好几处这样的字，都是对过别的本子才改定的。简体字又添了一层：有些姓在繁体里是两个字，简化以后变成了同一个，读书时得知道它们本来是两家。"
+    },
+    {
+      "type": "table",
+      "caption": "本站底本里需要留神的几个字。前四行是录文的误字或异文，后四行是简化带来的混同。",
+      "head": [
+        "在哪一句",
+        "字",
+        "怎么回事"
+      ],
+      "rows": [
+        [
+          "崔吉钮龚",
+          "钮",
+          "源页正文作「鉏」，另注异文「钮」，今取通行的「钮」"
+        ],
+        [
+          "边扈燕冀",
+          "冀",
+          "源页正文作「翼」，字形相近，今取「冀」"
+        ],
+        [
+          "师巩厍聂",
+          "厍",
+          "读 shè，源页正文误作「库」，只差一点"
+        ],
+        [
+          "甘钭厉戎",
+          "钭",
+          "读 tǒu，源页误作「针」，两字的繁体很像"
+        ],
+        [
+          "荀羊於惠",
+          "於",
+          "与前面「乐于时傅」的「于」是两个姓，本站原文保留「於」"
+        ],
+        [
+          "甄麴家封",
+          "麴",
+          "与「曲」是两个姓，本站原文保留「麴」"
+        ],
+        [
+          "池乔阴郁",
+          "郁",
+          "繁体作「鬱」，与「郁单杭洪」的「郁」本是两字"
+        ],
+        [
+          "况后有琴",
+          "后",
+          "繁体作「後」，有的本子作「郈」，与「查后荆红」的「后」不同"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "断句也有分歧。复姓部分单姓、复姓混排，又没有任何提示，「归海」「仉督」是一个姓还是两个姓，各家说法就不一样。本站的译文把它们断作单姓，全书合计正好是通行所说的五百零四姓，但这只是一种断法。"
+    },
+    {
+      "type": "h2",
+      "text": "复姓里藏着的来路"
+    },
+    {
+      "type": "p",
+      "text": "论内容，这本书没有主张可讲。不过把姓氏聚在一处，本身就留下了一些痕迹，复姓那一段尤其明显。"
+    },
+    {
+      "type": "quote",
+      "original": "颛孙端木，巫马公西",
+      "translation": "颛孙、端木、巫马、公西——四个复姓。",
+      "cite": {
+        "corpus": "meng",
+        "slug": "baijiaxing",
+        "ch": 2,
+        "label": "百家姓 · 复姓"
+      }
+    },
+    {
+      "type": "p",
+      "text": "读过《论语》的人看到这里会觉得眼熟：颛孙师就是子张，端木赐就是子贡，巫马施、公西赤也都是孔子的学生。往前翻有澹台灭明的澹台、公冶长的公冶，往后翻有漆雕开的漆雕，还有壤驷、公良、宰父，都能在《史记·仲尼弟子列传》或《孔子家语》的弟子名单里找到人。这些姓后来大多很少见了，编书的人未必真在街坊里碰到过，更像是从书上抄来的。"
+    },
+    {
+      "type": "figure",
+      "ftype": "分类",
+      "caption": "复姓的几种来路，各举数例，不是全部。官名、住处得姓之说，依历来姓氏书的通行解释。",
+      "svg": "<svg viewBox=\"0 0 640 300\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">复姓是从哪里来的</text><rect x=\"20\" y=\"46\" width=\"290\" height=\"106\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"165\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14.5\">孔门弟子的姓</text><text x=\"165\" y=\"100\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">澹台 公冶 颛孙 端木 巫马</text><text x=\"165\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">公西 漆雕 壤驷 公良 宰父</text><text x=\"165\" y=\"142\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">见于《史记》《家语》的弟子名单</text><rect x=\"330\" y=\"46\" width=\"290\" height=\"106\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"475\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14.5\">北方民族的姓</text><text x=\"475\" y=\"100\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">万俟 尉迟 宇文 长孙</text><text x=\"475\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">慕容 拓跋 赫连 呼延</text><text x=\"475\" y=\"142\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">多在十六国、北朝时进入中原</text><rect x=\"20\" y=\"166\" width=\"290\" height=\"106\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"165\" y=\"192\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14.5\">官名</text><text x=\"165\" y=\"220\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">司马 司徒 司空 司寇</text><text x=\"165\" y=\"242\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">乐正</text><text x=\"165\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">祖上做过什么官，便以官为姓</text><rect x=\"330\" y=\"166\" width=\"290\" height=\"106\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"475\" y=\"192\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14.5\">住处</text><text x=\"475\" y=\"220\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">东郭 南门 东门 西门</text><text x=\"475\" y=\"242\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">南宫</text><text x=\"475\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">住在哪一方，便以方位为姓</text><text x=\"320\" y=\"292\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">同一段里，圣人的学生与草原的部族排在一起</text></svg>"
+    },
+    {
+      "type": "p",
+      "text": "另一批复姓来自北方。慕容、拓跋、宇文、尉迟、万俟，原先是鲜卑等族的部落名或姓氏，赫连、呼延则出自匈奴，大多是十六国到北朝之间随着人一起进入中原的。北魏孝文帝推行汉化，皇族拓跋氏改姓元，「拓跋」在复姓段里，「元」在单姓段里，隔着大半本书，其实曾是一家。编书的人没有给它们另开一栏，也没有加注说明，就这样跟孔门弟子的姓排在了一起。到宋初，这些姓的主人大多早已是寻常百姓了。"
+    },
+    {
+      "type": "quote",
+      "original": "第五言福，百家姓终",
+      "translation": "第五、言、福。《百家姓》到这里就完了。",
+      "cite": {
+        "corpus": "meng",
+        "slug": "baijiaxing",
+        "ch": 2,
+        "label": "百家姓 · 复姓"
+      }
+    },
+    {
+      "type": "p",
+      "text": "最后一句里的「第五」也是复姓。《后汉书》说，汉初把齐国田氏的后人迁往关中，人数多，就按次第编号为姓，后来的「第五」便由此而来，东汉的名臣第五伦就是这一家。一本书以「赵」开头，以一个数字作尾巴，最后老老实实地说一声「完了」，连句祝福的话都没有。"
+    },
+    {
+      "type": "h2",
+      "text": "刘姓排在第二百五十二"
+    },
+    {
+      "type": "p",
+      "text": "关于这本书，最常见的误会是把次序当成排名。很多人以为排在前面的就是大姓、贵姓，其实只要数一数就知道不是。今天人口最多的几个姓，通常说是王、李、张、刘、陈，它们在书里的位置相差极远：李排第四，王排第八，陈排第十，张排二十四，而刘要翻到「祖武符刘」一句，已经是第二百五十二位。刘姓做过两汉四百年的皇族，在宋代也绝不是小姓，排得这样靠后，多半只是编到那里才轮到它。"
+    },
+    {
+      "type": "figure",
+      "ftype": "对照",
+      "caption": "五个大姓在书中的位次。横条越长，排得越靠后；次序跟人口多少没有关系。",
+      "svg": "<svg viewBox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">今天的五个大姓，在书里排第几</text><text x=\"40\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">李</text><rect x=\"64\" y=\"58\" width=\"7.6\" height=\"18\" rx=\"3\" style=\"fill:var(--ink-soft)\"/><text x=\"81.6\" y=\"72\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"13\">第 4</text><text x=\"40\" y=\"106\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">王</text><rect x=\"64\" y=\"92\" width=\"15.2\" height=\"18\" rx=\"3\" style=\"fill:var(--ink-soft)\"/><text x=\"89.2\" y=\"106\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"13\">第 8</text><text x=\"40\" y=\"140\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">陈</text><rect x=\"64\" y=\"126\" width=\"19.0\" height=\"18\" rx=\"3\" style=\"fill:var(--ink-soft)\"/><text x=\"93.0\" y=\"140\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"13\">第 10</text><text x=\"40\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">张</text><rect x=\"64\" y=\"160\" width=\"45.6\" height=\"18\" rx=\"3\" style=\"fill:var(--ink-soft)\"/><text x=\"119.6\" y=\"174\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"13\">第 24</text><text x=\"40\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">刘</text><rect x=\"64\" y=\"194\" width=\"478.8\" height=\"18\" rx=\"3\" style=\"fill:var(--cinnabar)\"/><text x=\"552.8\" y=\"208\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"13\">第 252</text><text x=\"320\" y=\"238\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">全书共五百零四姓</text></svg>"
+    },
+    {
+      "type": "p",
+      "text": "书里也没有收全。历代见于记载的姓数以千计，五百零四只是其中常见的一部分，加上一些书上才有的古姓。南方不少地方很常见的覃姓、冼姓，这里就找不到。近几十年有人按人口资料重新排过次序，媒体常叫它「新百家姓」，那是统计，跟这本韵文是两回事。"
+    },
+    {
+      "type": "p",
+      "text": "清末办起新式学堂，有了分年级的国文课本，《百家姓》就慢慢退出了课堂。用今天的眼光看，叫孩子整本死背一串不加解释的字，算不上好办法，它本来就是在书少、先生少、上学的日子也少的年月里凑合出来的。但它留下的东西很实在：九百来年里，无数只上过一两个冬天学的人，认得的头几个字是「赵钱孙李」。"
+    },
+    {
+      "type": "h2",
+      "text": "从哪儿读起"
+    },
+    {
+      "type": "p",
+      "text": "这本书短，念一遍用不了多少工夫。不妨先出声念单姓的开头几段，听一听那一串「ang」韵是怎么把人往下带的；念到「贾路娄危，江童颜郭」韵脚忽然一变，就知道换韵了。然后找找自己的姓，看它跟谁做了邻居。"
+    },
+    {
+      "type": "p",
+      "text": "复姓那一段宜慢些，难处在读音：万俟读 mò qí，尉迟读 yù chí，澹台读 tán tái，单于读 chán yú，令狐读 líng hú，亓官读 qí guān。读完若还有兴致，可以接着看同组的《三字经》和《千字文》。三本放在一起，才看得出当年的分工：一本讲人伦和历史，一本从天地讲到修身和治世，这一本什么也不讲，只教人认得四邻。"
+    },
+    {
+      "type": "refs",
+      "items": [
+        "本篇是《百家姓》的**书级导读**，讲来历、体例、用途与流传；两段正文各有译文与注释，见各章。",
+        "所引《百家姓》原文均出自本站底本（维基文库《百家姓》页，个别误字据他本校正），「单姓」「复姓」两段是本站所分。姓数、位次、韵脚、用字的统计，都按本站底本数出；用字统计以简体计，《三字经》用的是民国续增的本子。",
+        "王明清之说见《玉照新志》，陆游自注见《秋日郊居》诗，吕坤之说见《社学要略》，阿Q一节见鲁迅《阿Q正传》；**这些书不在本站书目**，只作转述。",
+        "成书于北宋初、出自吴越旧地，是据头两句作出的推测，**没有实证**；「宋初钱塘老儒」是清人注本的说法；原收四百一十一姓、后增至五百零四，也只是一说。",
+        "《皇明千家姓》、题为康熙御制的《百家姓》、《事林广记》所收蒙古字体百家姓，属蒙学史与文献史通说；「御制」是否真出御笔待考。",
+        "各姓郡望与得姓缘由依旧时姓氏书的通行说法，各家常有出入，不能当作某一家族的谱系依据。",
+        "本站取教育史与文献视角，门第、郡望等旧观念只作历史材料介绍。"
+      ]
+    }
+  ]
+}

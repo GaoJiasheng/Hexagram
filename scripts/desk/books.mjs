@@ -86,9 +86,9 @@ function deriveBooks() {
   const out = []
   const taken = new Set(FIRST_SIX.map((b) => b.id))
   // 站内还没放出来的组(registry portalHidden,如译注未做的蒙学)不进书桌书目;放出后自动跟上
-  const hidden = new Set(SITES.filter((s) => s.portalHidden).map((s) => s.key))
+  const hidden = new Set(process.env.DESK_INCLUDE_HIDDEN ? [] : SITES.filter((s) => s.portalHidden).map((s) => s.key))   // DESK_INCLUDE_HIDDEN=1:只为本地备读法料,发布不带
   const derived = allBooks().filter((b) => !SIX_SLUGS.has(b.id) && !hidden.has(b.corpus)
-    && textsOf(b.corpus).find((t) => t.slug === b.slug)?.status !== 'pending')   // 译注还没做的书(整理中)不进书桌
+    && (process.env.DESK_INCLUDE_HIDDEN || textsOf(b.corpus).find((t) => t.slug === b.slug)?.status !== 'pending'))   // 译注还没做的书(整理中)不进书桌
   const slugCount = {}
   for (const b of derived) slugCount[b.slug] = (slugCount[b.slug] || 0) + 1
   for (const { corpus, slug } of derived) {

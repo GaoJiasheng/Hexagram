@@ -1,0 +1,488 @@
+{
+  "title": "《礼记（选）》的前世今生",
+  "subtitle": "一堆跟在经书后面的笔记，怎么坐到了前面",
+  "centralIdea": "《礼记》没有作者。它是孔门后学几代人为礼写下的笔记，起初附在《仪礼》后面，西汉时由戴圣一门收拢传授，靠郑玄的注与《周礼》《仪礼》并称三礼，到唐代编五经时反而代替了正文。此后它最出名的几篇又被陆续抽走，自立门户。这篇讲它的来路与去路：各篇的年代怎么推，大戴小戴的旧案为什么说不圆，考场怎样抬高它，近代又怎样骂它。本站所收是选本，四十九篇取二十四篇，收了哪些、缺了哪些，文中有全目。",
+  "hero": {
+    "badge": "书级导读 · 前世今生",
+    "headline": "称情而立文",
+    "tagline": "照着人情的分量，给它定一个外面的样子。《三年问》里的这五个字，可以当作读这部书的钥匙"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "《礼记》的「记」，本来是个很谦虚的字。汉代人说的礼经，指的是另一部书，就是今天叫《仪礼》的那十七篇；「记」是跟在经后面的东西，老师讲课时的补充，学生记下的问答，前辈留下的掌故。没有谁打算把它们写成一部经。可是几百年以后，这一堆附在后面的材料坐到了前面，唐朝人编五经，礼这一门用的就是它。这篇讲它一路怎么走过来：谁写的，谁编的，靠谁的注站住了脚，又为什么被后人一篇一篇地拆走。至于每一篇说了什么，站内有译文和注疏，点进去看。"
+    },
+    {
+      "type": "h2",
+      "text": "一部没有作者的书"
+    },
+    {
+      "type": "p",
+      "text": "翻开《礼记》，找不到一个可以称为作者的人。四十九篇，篇幅长短不齐，写法也各不相同。《曲礼》是一条一条的规矩，这里说怎么给长辈扫地，那里说怎么陪客人吃饭；《檀弓》是一则一则的小故事，多半发生在丧事上；《月令》像一份按月排好的日程；《乐记》是长篇议论；《哀公问》《儒行》又是一问一答。这样的书，不会是一个人坐下来从头写到尾的。"
+    },
+    {
+      "type": "p",
+      "text": "汉朝人对它的来历有一个笼统的交代。《汉书·艺文志》在礼类下面著录了「记」一百三十一篇，注明是孔子七十弟子的后学所记。所谓后学，是学生的学生，再传下去的好几代人。他们学礼、行礼，也为礼争论，把听来的、想到的、吵过的写在竹简上，一篇一篇地单独流传。写的人没留名字，抄的人也不觉得需要问。"
+    },
+    {
+      "type": "p",
+      "text": "所以书里虽然到处是「孔子曰」「子曰」「曾子曰」，读的时候却不能一概当成当场的记录。有些话大概真有来历，有些是后人借老师的口把道理说圆。《檀弓》自己就写过一段很有意思的事：曾子转述夫子的话，说丢了官最好快点穷，死了最好快点烂，有子听了直摇头，说这不像君子该说的话。后来子游出来解释，那两句各有所指，一句是冲着给自己造石椁、造了三年还没造成的桓司马说的，一句是冲着带了宝货去朝见的南宫敬叔说的。离开了那个场合，话就变了样。连亲耳听过的学生都会传走样，何况隔了几代人。"
+    },
+    {
+      "type": "h2",
+      "text": "字缝里漏出来的年代"
+    },
+    {
+      "type": "p",
+      "text": "没有作者，也就没有写成的日子。古人想知道这些篇章究竟多老，只能到文字里去找破绽。这件事从东汉的郑玄就开始做了，唐代的孔颖达接着做，今天的学者还在做，办法其实差不多：看它提到了什么人，用了什么官名，跟哪部书长得像。"
+    },
+    {
+      "type": "table",
+      "caption": "这些线索只能说明某一篇、某一段大约不早于什么时候，或者当时已经在流传，不能拿来给整部书定一个年份。",
+      "head": [
+        "篇",
+        "漏出来的线索",
+        "前人怎么看"
+      ],
+      "rows": [
+        [
+          "**檀弓上**",
+          "文中引了仲梁子的话",
+          "孔颖达认为仲梁子是六国时人，由此推断这一篇是战国人所记；后儒另有异说"
+        ],
+        [
+          "**月令**",
+          "夏天的政令里出现「大尉」；全篇文字与《吕氏春秋》十二纪的首章大体相同",
+          "郑玄指出这是秦的官名，认为本是《吕氏春秋》的文字，被礼家抄合成篇；也有人主张两书另有共同的来源"
+        ],
+        [
+          "**祭义**",
+          "孔子答宰我，话里称百姓为「黔首」",
+          "这个词通行于战国末到秦，孔颖达已觉得不合孔子的时代，解释为后来记录者所改"
+        ],
+        [
+          "**坊记**",
+          "直接写了「论语曰」三个字",
+          "讨论《论语》书名何时出现，常举这一条，解释不一"
+        ],
+        [
+          "**三年问**",
+          "除篇末孔子语以外，与《荀子·礼论》中的一节大体同文",
+          "多以为采自荀子一系，也有人认为同出一源"
+        ],
+        [
+          "**孔子闲居**",
+          "前半篇与上海博物馆藏战国竹书《民之父母》大体相合",
+          "可知这部分文字战国时已经流传，只是个别次序与今本不同"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "把这些线索摆在一起，能得到一个大致稳妥的说法：四十九篇写成的时间拉得很长，多数落在战国，有的晚到秦汉之际甚至汉初，里头又夹着更早的旧说。清末以来疑古的风气盛，有人把它们整个往汉代推；后来战国竹简陆续出土，又有一部分被拉了回来。每一篇的账要单独算。"
+    },
+    {
+      "type": "p",
+      "text": "竹简里最要紧的一批，一九九三年出在湖北荆门郭店的一座楚墓。其中有一篇《缁衣》，内容与《礼记》里的《缁衣》大体相同，章的次序和文字却有不少出入；上海博物馆收藏的战国竹书里，也有一篇《缁衣》。同一篇东西，战国时已经不止一个抄本在流传，而且是单独成篇的，跟今天《礼记》里排在它前后的那些篇并不在一处。「一篇一篇各自流传，后来才被收拢」这个推想，由此有了实物可看。"
+    },
+    {
+      "type": "h2",
+      "text": "叔侄二人，和一桩说不圆的旧案"
+    },
+    {
+      "type": "p",
+      "text": "把散篇收拢起来的功劳，旧说归在两个姓戴的人名下。西汉宣帝的时候，讲礼最有名的老师叫后仓，他门下出了几个学生，其中戴德和戴圣都是梁人，后人多说他们是叔侄；戴德称大戴，戴圣称小戴，《汉书》里已经这样分了。两人各有一部「记」传下来：戴德的叫《大戴礼记》，原有八十五篇，今天只剩三十九篇；戴圣的四十九篇，就是现在通常说的《礼记》，所以它又叫《小戴礼记》。"
+    },
+    {
+      "type": "p",
+      "text": "戴圣这个人，史书上留了几笔。他做过博士，参加过宣帝时在石渠阁召开的那场讨论经义的会议，后来做到九江太守。讲礼的名家，做官却不怎么守规矩。《汉书·何武传》说，他在九江任上多有不法，前任刺史因为他是大儒，总是宽容他；何武来做刺史，要查他，他起先还看不起这个后辈，后来害怕了，自己辞了官。回到朝中当博士，他又在人前说何武的坏话，何武知道了也不声张。再后来戴圣儿子的门客结伙为盗，案子牵连到儿子（《汉书》这一句很简，也有别的读法），人关在何武管辖的庐江，戴圣以为儿子必死无疑，何武却秉公断案，终于没有判死。从此戴圣又惭愧又佩服，何武每次进京，他都登门道谢。"
+    },
+    {
+      "type": "p",
+      "text": "这段故事跟书的内容没有关系，却不妨记着。名字挂在这部讲礼的书上的人，自己在礼上栽过跟头，最后服的是一个对他守住了分寸的人。"
+    },
+    {
+      "type": "p",
+      "text": "至于两部书的关系，有一个流传很广的说法：戴德先把古记删成八十五篇，戴圣嫌多，又从里面删出四十九篇。这话晋代已经有人讲，到《隋书·经籍志》说得更细，说小戴只删成四十六篇，《月令》《明堂位》《乐记》三篇是东汉马融后加的。清代学者戴震、钱大昕等人仔细一对，发现说不通。要是小戴删大戴，留下的和删掉的就不该重样，可是两部书里都有《哀公问》和《投壶》。再说戴家的弟子桥仁，史书上已说他著有《礼记章句》四十九篇，那时离马融还早得很。"
+    },
+    {
+      "type": "p",
+      "text": "近代又有人进一步怀疑，四十九篇的样子究竟是不是戴圣亲手定的。戴圣是今文一派的博士，书里却收了一些带古文色彩的材料，未必合他的门户。较稳妥的看法是：戴圣一门确实传授过一批「记」，篇目在西汉后期到东汉之间逐渐固定下来，名字就挂在了他头上。所以本站书目上写的是「旧题西汉戴圣辑」，「旧题」两个字，就是给这桩案子留的余地。"
+    },
+    {
+      "type": "h2",
+      "text": "经在前，记在后"
+    },
+    {
+      "type": "p",
+      "text": "要明白《礼记》后来的翻身有多大，得先看清它原来站在哪里。汉初有个鲁地的高堂生，传下来《士礼》十七篇，这就是后来的《仪礼》。汉朝立在官学里的礼，用的是它；东汉末年朝廷把经书刻上石碑，刻的也是它。这部书写得像一份操作的底稿：主人站在哪一级台阶，客人从哪一边上来，先迈哪只脚，酒敬几遍，一步不落，但几乎从不解释为什么。"
+    },
+    {
+      "type": "p",
+      "text": "解释为什么，正是「记」的活。《仪礼》有一篇《士冠礼》，《礼记》就有一篇《冠义》；有《士昏礼》，就有《昏义》。名字里的「义」，说的就是这套动作的用意。"
+    },
+    {
+      "type": "figure",
+      "ftype": "对照",
+      "caption": "左边是仪节的记录，右边是对这些仪节的解说。这组对应最整齐，《礼记》其余各篇未必都有一篇经可以挂靠。",
+      "svg": "<svg viewBox=\"0 0 640 324\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">经记动作，记说用意</text>\n<text x=\"150\" y=\"52\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13.5\">《仪礼》（经）</text>\n<text x=\"450\" y=\"52\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13.5\">《礼记》（记）</text>\n<rect x=\"60\" y=\"64\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"150\" y=\"83\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">士冠礼</text>\n<line x1=\"240\" y1=\"78\" x2=\"360\" y2=\"78\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"300\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">解说</text>\n<rect x=\"360\" y=\"64\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1\"/>\n<text x=\"450\" y=\"83\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">冠义</text>\n<text x=\"552\" y=\"83\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">本站收</text>\n<rect x=\"60\" y=\"100\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"150\" y=\"119\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">士昏礼</text>\n<line x1=\"240\" y1=\"114\" x2=\"360\" y2=\"114\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"300\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">解说</text>\n<rect x=\"360\" y=\"100\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1\"/>\n<text x=\"450\" y=\"119\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">昏义</text>\n<text x=\"552\" y=\"119\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">本站收</text>\n<rect x=\"60\" y=\"136\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"150\" y=\"155\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">乡饮酒礼</text>\n<line x1=\"240\" y1=\"150\" x2=\"360\" y2=\"150\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"300\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">解说</text>\n<rect x=\"360\" y=\"136\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1\"/>\n<text x=\"450\" y=\"155\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">乡饮酒义</text>\n<text x=\"552\" y=\"155\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">本站收</text>\n<rect x=\"60\" y=\"172\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"150\" y=\"191\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">乡射礼 · 大射</text>\n<line x1=\"240\" y1=\"186\" x2=\"360\" y2=\"186\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"300\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">解说</text>\n<rect x=\"360\" y=\"172\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1\"/>\n<text x=\"450\" y=\"191\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">射义</text>\n<text x=\"552\" y=\"191\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">本站收</text>\n<rect x=\"60\" y=\"208\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"150\" y=\"227\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">燕礼</text>\n<line x1=\"240\" y1=\"222\" x2=\"360\" y2=\"222\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"300\" y=\"218\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">解说</text>\n<rect x=\"360\" y=\"208\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"450\" y=\"227\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">燕义</text>\n<text x=\"552\" y=\"227\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">本站未收</text>\n<rect x=\"60\" y=\"244\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"150\" y=\"263\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">聘礼</text>\n<line x1=\"240\" y1=\"258\" x2=\"360\" y2=\"258\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"300\" y=\"254\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">解说</text>\n<rect x=\"360\" y=\"244\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"450\" y=\"263\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">聘义</text>\n<text x=\"552\" y=\"263\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">本站未收</text>\n<rect x=\"60\" y=\"280\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"150\" y=\"299\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">丧服</text>\n<line x1=\"240\" y1=\"294\" x2=\"360\" y2=\"294\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"300\" y=\"290\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">解说</text>\n<rect x=\"360\" y=\"280\" width=\"180\" height=\"28\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1\"/>\n<text x=\"450\" y=\"299\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">三年问</text>\n<text x=\"552\" y=\"299\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">本站收</text>\n</svg>"
+    },
+    {
+      "type": "p",
+      "text": "照这个次序，《仪礼》是正文，《礼记》是讲义。可是讲义有一个正文比不了的长处：它好读，也不怕过时。朝代一换，堂屋的样子变了，衣服变了，酒器也变了，《仪礼》里那些几步几揖就渐渐没人能照着做。而「为什么要有这些步骤」这样的问题，换了衣服、换了房子还是可以接着问。书里自己也说过，礼头一条要看的是时候。"
+    },
+    {
+      "type": "quote",
+      "original": "礼，时为大，顺次之，体次之，宜次之，称次之。",
+      "translation": "制礼，以合于时代为最重要，其次是顺于伦常，其次是分别体类，其次是合于事宜，其次是与身份相称。",
+      "cite": {
+        "corpus": "ru",
+        "slug": "liji",
+        "ch": 8,
+        "label": "礼记 · 礼器"
+      }
+    },
+    {
+      "type": "p",
+      "text": "一部讲规矩的书，把「合不合时候」排在第一位。后来它能活过那些具体的规矩，跟这点见识大有关系。"
+    },
+    {
+      "type": "h2",
+      "text": "郑玄的注，孔颖达的疏"
+    },
+    {
+      "type": "p",
+      "text": "真正把《礼记》扶起来的人是郑玄。他是东汉末年北海高密人，在马融门下读过书，后来赶上党锢之祸，被禁止做官前后有十来年，就关起门来注经。《后汉书》说他原本学的是小戴这一家的礼，又拿古文的本子来校，择善而从；《周礼》《仪礼》《礼记》三部他都注了，从此有了「三礼」这个合在一起的叫法。对《礼记》来说，这是一次抬举：它头一回与另外两部平起平坐。"
+    },
+    {
+      "type": "p",
+      "text": "郑玄注书话不多，有时一句注比正文还短，但分寸拿得很稳。《乐记》末尾有一段讲什么性情的人适合唱什么歌，竹简次序乱了，前后接不上。郑玄看出来了，可他不去动正文，只在注里说明这几句应当挪到哪里。后来的读本多照他的意见移正，本站的底本把两种次序都抄了进来，我们也取他定的次序。一千八百年前的一条校语，今天还在管用。"
+    },
+    {
+      "type": "p",
+      "text": "郑玄之后，曹魏的王肃也注三礼，处处跟他立异，一度很有势力，但那部注后来散失了，站住的还是郑注。南北朝时南北各有一批讲礼的专家，南方的皇侃、北方的熊安生最有名，都给《礼记》写过长篇的义疏。到了唐太宗时，孔颖达奉命主持编《五经正义》，礼这一门没有选《仪礼》，也没有选《周礼》，选的是《礼记》。"
+    },
+    {
+      "type": "p",
+      "text": "孔颖达的《礼记正义》以皇侃的旧疏打底，不够的地方拿熊安生的来补。他在序里对两位前辈都有不客气的话，批评皇侃既然尊奉郑玄，却又时时违背郑玄的意思，打的比方是狐狸死了，头却不朝着自己出生的山丘。这个典故不在别处，就在《檀弓》里：「狐死正丘首，仁也。」拿《礼记》里的话批评讲《礼记》的人，读书人的刻薄也算有来有去。"
+    },
+    {
+      "type": "figure",
+      "ftype": "时间线",
+      "caption": "两处朱色是关键：郑玄的注让它与《周礼》《仪礼》并肩，孔颖达的疏让它代表了礼这一经。",
+      "svg": "<svg viewBox=\"0 0 640 172\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">从附录到经书，再被拆开</text>\n<line x1=\"30\" y1=\"92\" x2=\"610\" y2=\"92\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<circle cx=\"50\" cy=\"92\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"50\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">战国至汉初</text>\n<text x=\"50\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">单篇流传</text>\n<text x=\"50\" y=\"138\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">孔门后学</text>\n<text x=\"50\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">各记所闻</text>\n<circle cx=\"140\" cy=\"92\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"140\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">西汉</text>\n<text x=\"140\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">二戴传记</text>\n<text x=\"140\" y=\"138\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">大戴八十五篇</text>\n<text x=\"140\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">小戴四十九篇</text>\n<circle cx=\"230\" cy=\"92\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"230\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">东汉</text>\n<text x=\"230\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13\">郑玄注</text>\n<text x=\"230\" y=\"138\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">与周礼仪礼</text>\n<text x=\"230\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">合称三礼</text>\n<circle cx=\"320\" cy=\"92\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"320\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">唐</text>\n<text x=\"320\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13\">孔颖达正义</text>\n<text x=\"320\" y=\"138\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">列入五经</text>\n<text x=\"320\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">科举考它</text>\n<circle cx=\"410\" cy=\"92\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"410\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">宋</text>\n<text x=\"410\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">学庸抽出</text>\n<text x=\"410\" y=\"138\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">朱熹编入</text>\n<text x=\"410\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">四书</text>\n<circle cx=\"500\" cy=\"92\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"500\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">元明</text>\n<text x=\"500\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">陈澔集说</text>\n<text x=\"500\" y=\"138\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">浅近好懂</text>\n<text x=\"500\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">成考试用书</text>\n<circle cx=\"590\" cy=\"92\" r=\"5\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"590\" y=\"72\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">清至近代</text>\n<text x=\"590\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">重新细读</text>\n<text x=\"590\" y=\"138\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">考订旧注</text>\n<text x=\"590\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"10.5\">大同说再起</text>\n</svg>"
+    },
+    {
+      "type": "h2",
+      "text": "考场上的捷径"
+    },
+    {
+      "type": "p",
+      "text": "进了五经，就进了考场。唐代的明经科把经书按分量分成大、中、小，《礼记》和《左传》同列大经。两部都算大经，《礼记》的字数却比《左传》少了一大截，考生当然会算账。开元年间就有主管学校的官员上奏抱怨，说读书人只图出身，都抢着读《礼记》，《周礼》《仪礼》《公羊》《穀梁》几乎没人碰了。一部书的普及，有时候靠的是它的道理，有时候靠的是它比较短。"
+    },
+    {
+      "type": "p",
+      "text": "唐朝皇帝对它也格外上心，甚至动手改过。玄宗嫌《月令》里的节候与当时的历法对不上，命人删改了一遍，叫作「御删定」的《月令》。后来唐文宗开成年间在长安刻石经，《礼记》的第一篇就换成了这个御定的本子，原来的次序也跟着动了。到宋代，才又回到郑玄注的旧本。今天去西安碑林看开成石经，还能看见这段插曲。"
+    },
+    {
+      "type": "p",
+      "text": "宋代王安石变法，改革科举，经书里留了《礼记》，却把《仪礼》停了。朱熹对这件事很不满意，他认为《仪礼》才是经，《礼记》是解说它的，只读解说不读正文，等于丢了根。晚年他带着学生编《仪礼经传通解》，把《礼记》的篇章拆开，挂回到《仪礼》相关的条目底下去，想恢复那个「经在前，记在后」的次序。书没有编完他就去世了，由学生接着做。"
+    },
+    {
+      "type": "p",
+      "text": "元代科举考《礼记》，用的还是郑注孔疏。改变局面的是元人陈澔的《礼记集说》，这部书解得浅近，适合初学，明代永乐年间官修《礼记大全》以它为主，此后科举就跟着它走，明清读书人手里的《礼记》多半是这一种。清代的学者嫌它太浅，又回头去读郑注孔疏，留下了孙希旦的《礼记集解》、朱彬的《礼记训纂》这样扎实的本子，到今天仍是研究者案头常用的书。另外，南宋的卫湜编过一部很大的《礼记集说》，与陈澔的书同名，汇集了汉代以来一百多家的说法，许多原书早已不存的解释，靠它才留下来。"
+    },
+    {
+      "type": "h2",
+      "text": "被一篇一篇地请走"
+    },
+    {
+      "type": "p",
+      "text": "《礼记》还有一样特别的遭遇：它最出名的几篇，后来都不大被当作《礼记》来读了。"
+    },
+    {
+      "type": "p",
+      "text": "最早走的是《大学》和《中庸》，一篇是原书的第四十二，一篇是第三十一。唐代韩愈、李翱已经开始看重它们，宋代二程大加表彰，朱熹把它们单独拿出来，和《论语》《孟子》编成四书。从元代起，四书成了科举的头一道门槛，许多人把《大学》背得烂熟，却未必想得起它原来住在哪里。元明以后有些《礼记》的读本，到了这两篇的位置索性只留一个篇名，叫人去看朱熹的章句。"
+    },
+    {
+      "type": "figure",
+      "ftype": "分岔",
+      "caption": "各篇离开的时间不同，理由也不同。《大学》《中庸》走得最彻底，另成了经书。",
+      "svg": "<svg viewBox=\"0 0 640 222\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">从一部书里走出去的几篇</text>\n<rect x=\"230\" y=\"40\" width=\"180\" height=\"34\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.3\"/>\n<text x=\"320\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">《礼记》四十九篇</text>\n<line x1=\"320\" y1=\"74\" x2=\"68\" y2=\"106\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<rect x=\"10\" y=\"106\" width=\"116\" height=\"100\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"68\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">大学 · 中庸</text>\n<text x=\"68\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"11.5\">宋代编入四书</text>\n<text x=\"68\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">元以后成为</text>\n<text x=\"68\" y=\"191\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">科举首要</text>\n<line x1=\"320\" y1=\"74\" x2=\"194\" y2=\"106\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<rect x=\"136\" y=\"106\" width=\"116\" height=\"100\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"194\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">儒行</text>\n<text x=\"194\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"11.5\">宋初赐新进士</text>\n<text x=\"194\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">近代章太炎</text>\n<text x=\"194\" y=\"191\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">也很推重</text>\n<line x1=\"320\" y1=\"74\" x2=\"320\" y2=\"106\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<rect x=\"262\" y=\"106\" width=\"116\" height=\"100\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"320\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">学记</text>\n<text x=\"320\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"11.5\">朱熹收入学礼</text>\n<text x=\"320\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">今人多当作</text>\n<text x=\"320\" y=\"191\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">教育专论来读</text>\n<line x1=\"320\" y1=\"74\" x2=\"446\" y2=\"106\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<rect x=\"388\" y=\"106\" width=\"116\" height=\"100\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"446\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">乐记</text>\n<text x=\"446\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"11.5\">与史记乐书同文</text>\n<text x=\"446\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">今人用来讲</text>\n<text x=\"446\" y=\"191\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">古代的音乐观</text>\n<line x1=\"320\" y1=\"74\" x2=\"572\" y2=\"106\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<rect x=\"514\" y=\"106\" width=\"116\" height=\"100\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"572\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">礼运</text>\n<text x=\"572\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"11.5\">康有为作注</text>\n<text x=\"572\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">「大同」「小康」</text>\n<text x=\"572\" y=\"191\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">进入近代思想</text>\n</svg>"
+    },
+    {
+      "type": "p",
+      "text": "《礼运》走得晚，动静却大。这一篇开头，孔子参加完鲁国的蜡祭，出来登上门阙长叹了一声，跟言偃讲起了两种世道。"
+    },
+    {
+      "type": "quote",
+      "original": "大道之行也，天下为公，选贤与能，讲信修睦。故人不独亲其亲，不独子其子，使老有所终，壮有所用，幼有所长，矜、寡、孤、独、废疾者皆有所养",
+      "translation": "大道施行的时候，天下是公共的，选拔贤德的人，举用有才能的人，讲求诚信，修治和睦。所以人们不只是亲爱自己的双亲，不只是慈爱自己的子女，使老年人得以终其天年，壮年人有用力之处，幼童得以成长，鳏夫、寡妇、孤儿、无子的老人和残废患病的人都有所供养。",
+      "cite": {
+        "corpus": "ru",
+        "slug": "liji",
+        "ch": 7,
+        "label": "礼记 · 礼运"
+      }
+    },
+    {
+      "type": "p",
+      "text": "这一段在古代并不总是受欢迎。宋代以来就有学者疑心它，说把禹、汤、文、武的时代只算作「小康」，压低了三代圣王，口气像老子，不像孔子。到了晚清，情形倒转过来。康有为专门给《礼运》作注，又写《大同书》，把这几行字当成了通向未来的图纸；孙中山常常题写「天下为公」。一段追想远古的话，就这样被用来想象将来。不过放回原篇里看，讲完大同只有短短几句，下面的绝大部分篇幅都在说大道既隐以后，靠什么把人心和秩序拢住，答案还是礼。"
+    },
+    {
+      "type": "h2",
+      "text": "挨骂的时候"
+    },
+    {
+      "type": "p",
+      "text": "它也有很不好过的日子。二十世纪初的新文化运动里，鲁迅的《狂人日记》把满本写着仁义道德的历史读出了「吃人」两个字，吴虞接着写文章谈吃人与礼教。礼教成了旧世界的总名，作为礼的经典，《礼记》自然首当其冲。"
+    },
+    {
+      "type": "p",
+      "text": "这些批评不是凭空来的。书里的确写着「礼不下庶人，刑不上大夫」，这两句怎么解，历来有争论，有人说是庶人没有条件备礼，所以不苛求，但它以等级分人这一层是抹不掉的。《内则》里，男孩女孩七岁就不同席、不一起吃饭，男孩十岁出门跟老师读书，女孩十岁起不再出门，学的是柔顺听话、纺麻织布。同一篇还说，儿子很喜欢自己的妻子，父母不喜欢，就得让她离开。《昏义》把「妇顺」当作一个家能不能长久的关键。写下这些话的人觉得天经地义，因为他们活在宗法的、父权的社会里，家族的延续压过了其中每一个人。后世又把一些本来只在贵族家里讲究的条目越推越广、越说越死，受苦最多的是女子和晚辈。"
+    },
+    {
+      "type": "p",
+      "text": "今天读到这些地方，照实知道它是哪个时代的产物就好，用不着替它遮掩，更没有照着做的道理。反过来，也不必因此把整部书一笔勾掉。就在同一部书里，还有泰山脚下那个哭坟的妇人。"
+    },
+    {
+      "type": "quote",
+      "original": "夫子曰：「何为不去也？」曰：「无苛政。」夫子曰：「小子识之！苛政猛于虎也。」",
+      "translation": "夫子说：「为什么不离开这里呢？」妇人说：「这里没有苛刻的政令。」夫子说：「弟子们记住！苛刻的政令比老虎还要凶猛。」",
+      "cite": {
+        "corpus": "ru",
+        "slug": "liji",
+        "ch": 4,
+        "label": "礼记 · 檀弓下"
+      }
+    },
+    {
+      "type": "p",
+      "text": "她的公公、丈夫、儿子先后死于虎口，她还是不肯搬走。记下这件事的人没有加一句评论，也没说这跟礼有什么关系。把它收进来的人，想必觉得有关系。"
+    },
+    {
+      "type": "h2",
+      "text": "走到中国以外"
+    },
+    {
+      "type": "p",
+      "text": "《礼记》很早就随着五经传到了朝鲜半岛和日本，两地早期的官学取法唐制，《礼记》都在所读的经书之列。朝鲜王朝初年的学者权近写过《礼记浅见录》，是半岛上研究这部书的重要著作。古代东亚许多冠婚丧祭的讲究，追上去都能碰到三礼，只是各地按自己的风俗改了样子；后来在民间真正通行的，往往还是经过《朱子家礼》简化的那一套。"
+    },
+    {
+      "type": "p",
+      "text": "西文的译本出现在十九世纪。英国传教士、汉学家理雅各把全书译成英文，一八八五年收在《东方圣书》丛书里出版；稍后法国耶稣会士顾赛芬又出了附有法文和拉丁文译文的本子。对欧洲读者来说，这部书的吸引力和对中国读者不太一样，他们从中看见的是一个古老社会怎样安排生死、饮食和座次。近代以后，中国学者也常拿它来考察古代社会，《礼记》于是又多了一重身份。"
+    },
+    {
+      "type": "h2",
+      "text": "四十九篇里的二十四篇"
+    },
+    {
+      "type": "p",
+      "text": "说完来历，得交代眼前这个本子。本站收的是选本，全书四十九篇里取了二十四篇，篇题上标着「第几」，是它在原书里的次序，所以会看到从「礼运第九」「礼器第十」一下跳到「内则第十二」，中间缺的是《郊特牲》。《大学》《中庸》没有收在这里，因为本站已经各自成书，用的正是《礼记》里的古本。余下二十三篇，这一次没有收。"
+    },
+    {
+      "type": "figure",
+      "ftype": "结构",
+      "caption": "按原书次序，从左到右、从上到下。空出来的那些格子也是《礼记》的一部分。",
+      "svg": "<svg viewBox=\"0 0 640 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">四十九篇全目</text>\n<rect x=\"12\" y=\"40\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"53\" y=\"59.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">曲礼上</text>\n<rect x=\"100\" y=\"40\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"141\" y=\"59.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">曲礼下</text>\n<rect x=\"188\" y=\"40\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"229\" y=\"59.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">檀弓上</text>\n<rect x=\"276\" y=\"40\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"317\" y=\"59.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">檀弓下</text>\n<rect x=\"364\" y=\"40\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"405\" y=\"59.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">王制</text>\n<rect x=\"452\" y=\"40\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"493\" y=\"59.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">月令</text>\n<rect x=\"540\" y=\"40\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"581\" y=\"59.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">曾子问</text>\n<rect x=\"12\" y=\"76\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"53\" y=\"95.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">文王世子</text>\n<rect x=\"100\" y=\"76\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"141\" y=\"95.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">礼运</text>\n<rect x=\"188\" y=\"76\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"229\" y=\"95.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">礼器</text>\n<rect x=\"276\" y=\"76\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"317\" y=\"95.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">郊特牲</text>\n<rect x=\"364\" y=\"76\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"405\" y=\"95.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">内则</text>\n<rect x=\"452\" y=\"76\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"493\" y=\"95.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">玉藻</text>\n<rect x=\"540\" y=\"76\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"581\" y=\"95.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">明堂位</text>\n<rect x=\"12\" y=\"112\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"53\" y=\"131.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">丧服小记</text>\n<rect x=\"100\" y=\"112\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"141\" y=\"131.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">大传</text>\n<rect x=\"188\" y=\"112\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"229\" y=\"131.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">少仪</text>\n<rect x=\"276\" y=\"112\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"317\" y=\"131.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">学记</text>\n<rect x=\"364\" y=\"112\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"405\" y=\"131.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">乐记</text>\n<rect x=\"452\" y=\"112\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"493\" y=\"131.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">杂记上</text>\n<rect x=\"540\" y=\"112\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"581\" y=\"131.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">杂记下</text>\n<rect x=\"12\" y=\"148\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"53\" y=\"167.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">丧大记</text>\n<rect x=\"100\" y=\"148\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"141\" y=\"167.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">祭法</text>\n<rect x=\"188\" y=\"148\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"229\" y=\"167.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">祭义</text>\n<rect x=\"276\" y=\"148\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"317\" y=\"167.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">祭统</text>\n<rect x=\"364\" y=\"148\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"405\" y=\"167.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">经解</text>\n<rect x=\"452\" y=\"148\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"493\" y=\"167.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">哀公问</text>\n<rect x=\"540\" y=\"148\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"581\" y=\"167.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">仲尼燕居</text>\n<rect x=\"12\" y=\"184\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"53\" y=\"203.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">孔子闲居</text>\n<rect x=\"100\" y=\"184\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"141\" y=\"203.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">坊记</text>\n<rect x=\"188\" y=\"184\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-dasharray:4 3\" stroke-width=\"1\"/>\n<text x=\"229\" y=\"203.5\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">中庸</text>\n<rect x=\"276\" y=\"184\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"317\" y=\"203.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">表记</text>\n<rect x=\"364\" y=\"184\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"405\" y=\"203.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">缁衣</text>\n<rect x=\"452\" y=\"184\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"493\" y=\"203.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">奔丧</text>\n<rect x=\"540\" y=\"184\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"581\" y=\"203.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">问丧</text>\n<rect x=\"12\" y=\"220\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"53\" y=\"239.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">服问</text>\n<rect x=\"100\" y=\"220\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"141\" y=\"239.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">间传</text>\n<rect x=\"188\" y=\"220\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"229\" y=\"239.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">三年问</text>\n<rect x=\"276\" y=\"220\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"317\" y=\"239.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">深衣</text>\n<rect x=\"364\" y=\"220\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"405\" y=\"239.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">投壶</text>\n<rect x=\"452\" y=\"220\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"493\" y=\"239.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">儒行</text>\n<rect x=\"540\" y=\"220\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-dasharray:4 3\" stroke-width=\"1\"/>\n<text x=\"581\" y=\"239.5\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">大学</text>\n<rect x=\"12\" y=\"256\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"53\" y=\"275.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">冠义</text>\n<rect x=\"100\" y=\"256\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"141\" y=\"275.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">昏义</text>\n<rect x=\"188\" y=\"256\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"229\" y=\"275.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">乡饮酒义</text>\n<rect x=\"276\" y=\"256\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"317\" y=\"275.5\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">射义</text>\n<rect x=\"364\" y=\"256\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"405\" y=\"275.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">燕义</text>\n<rect x=\"452\" y=\"256\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"493\" y=\"275.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">聘义</text>\n<rect x=\"540\" y=\"256\" width=\"82\" height=\"30\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"581\" y=\"275.5\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">丧服四制</text>\n<rect x=\"96\" y=\"302\" width=\"24\" height=\"14\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"128\" y=\"314\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"11.5\">本站收入，二十四篇</text>\n<rect x=\"256\" y=\"302\" width=\"24\" height=\"14\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line);stroke-dasharray:4 3\" stroke-width=\"1\"/>\n<text x=\"288\" y=\"314\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"11.5\">另成一书，两篇</text>\n<rect x=\"396\" y=\"302\" width=\"24\" height=\"14\" rx=\"5\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"428\" y=\"314\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"11.5\">未收，二十三篇</text>\n</svg>"
+    },
+    {
+      "type": "p",
+      "text": "光看篇数还不够，要看缺的是哪一类。西汉末年刘向整理图书时给这些篇分过类，他的《别录》已经亡佚，分类的名目靠郑玄的《目录》转述，保存在孔颖达的疏里。照那个分法排一排，选本的偏向就很清楚了。"
+    },
+    {
+      "type": "table",
+      "caption": "分类据郑玄《目录》所引刘向《别录》。通论类收得最多；丧服一类十一篇，只收了《三年问》。",
+      "head": [
+        "旧分类",
+        "本站收入",
+        "没有收"
+      ],
+      "rows": [
+        [
+          "**通论**（十六篇）",
+          "檀弓上下、礼运、学记、经解、哀公问、仲尼燕居、孔子闲居、坊记、表记、儒行",
+          "玉藻、大传、中庸（另成书）、缁衣、大学（另成书）"
+        ],
+        [
+          "**丧服**（十一篇）",
+          "三年问",
+          "曾子问、丧服小记、杂记上下、丧大记、奔丧、问丧、服问、间传、丧服四制"
+        ],
+        [
+          "**吉事、吉礼**（七篇）",
+          "冠义、昏义、乡饮酒义、射义",
+          "投壶、燕义、聘义"
+        ],
+        [
+          "**制度**（六篇）",
+          "曲礼上下、王制、礼器",
+          "少仪、深衣"
+        ],
+        [
+          "**祭祀**（四篇）",
+          "祭义",
+          "郊特牲、祭法、祭统"
+        ],
+        [
+          "**明堂阴阳**（二篇）",
+          "月令",
+          "明堂位"
+        ],
+        [
+          "**子法**（一篇）",
+          "内则",
+          "—"
+        ],
+        [
+          "**世子法**（一篇）",
+          "—",
+          "文王世子"
+        ],
+        [
+          "**乐记**（一篇）",
+          "乐记",
+          "—"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "原书里丧服、丧仪的分量极重，归在丧服类的就有十一篇，讲谁为谁穿什么、穿多久，奔丧的路上怎么哭，棺椁怎么用。这些内容细密而专门，离开了图和表很难读，选本里只留了一篇讲道理的《三年问》，再加上故事多、好读的《檀弓》。因此只看这二十四篇，会觉得《礼记》爱讲道理、爱讲故事；翻开全本，才知道它有很大一份心思花在怎样送别死者上。想做研究的人，请务必去看全书。"
+    },
+    {
+      "type": "p",
+      "text": "还有一篇要单独说：《缁衣》。它因为楚简出土而格外有名，本站却没有收，原因很平常，底本来源的那一页录的是带竹简异文的文字，跟其余各篇的通行本体例不合。其余各篇的底本取自维基文库的通行录文，明显的讹字和并录的异文，依《礼记注疏》订正过；分段依孔颖达《正义》的分节。"
+    },
+    {
+      "type": "h2",
+      "text": "它到底在说什么"
+    },
+    {
+      "type": "p",
+      "text": "几百字说不完四十九篇，只说一根贯穿的线。书里讲得最多的是仪节，想得最深的却是情。人会悲伤，会高兴，会想要，会害怕，这些不用学。可是悲伤起来没有底，日子就过不下去；转脸就忘，又对不起死去的人。《三年问》给出的办法，是照着情的分量，给它定一个外面的样子。"
+    },
+    {
+      "type": "quote",
+      "original": "三年之丧，何也？曰：称情而立文，因以饰群，别亲疏贵贱之节，而弗可损益也。",
+      "translation": "守丧三年，是为什么呢？答道：这是衡量哀情的轻重而制定的礼文，借此来表明亲属群体的关系，区别亲疏贵贱的界限，因而不可增减。",
+      "cite": {
+        "corpus": "ru",
+        "slug": "liji",
+        "ch": 19,
+        "label": "礼记 · 三年问"
+      }
+    },
+    {
+      "type": "p",
+      "text": "「称情而立文」五个字，可以当作读这部书的钥匙。《坊记》把礼比作堤坝，说的是拦；《礼运》把人情比作田地，说圣王用礼去耕它，说的是养。《祭义》写祭祀之前斋戒的人，一样一样地想念死去的亲人。"
+    },
+    {
+      "type": "quote",
+      "original": "齐之日，思其居处，思其笑语，思其志意，思其所乐，思其所嗜。",
+      "translation": "斋戒的日子里，想念亲人生前的起居处所，想念他的谈笑言语，想念他的志向意愿，想念他所喜乐的事，想念他所嗜好的东西。",
+      "cite": {
+        "corpus": "ru",
+        "slug": "liji",
+        "ch": 12,
+        "label": "礼记 · 祭义"
+      }
+    },
+    {
+      "type": "p",
+      "text": "同样在这句「称情而立文」后面，紧跟着的是「别亲疏贵贱之节」。安顿人情和划分等级，在写书的人那里是同一件事。今天的读者可以把两层分开来看，但要知道原文里它们是长在一起的。"
+    },
+    {
+      "type": "h2",
+      "text": "还活在嘴边的话"
+    },
+    {
+      "type": "p",
+      "text": "《礼记》里的仪节大半没人行了，话却留了下来。有几个词用得太熟，已经看不出它们原来的场面。"
+    },
+    {
+      "type": "table",
+      "caption": "有的词意思没变，有的已经换了用处。最值得回头看的是「姑息」和「教学相长」。",
+      "head": [
+        "今天的说法",
+        "出处",
+        "原来的场面"
+      ],
+      "rows": [
+        [
+          "**教学相长**",
+          "学记",
+          "原本说的是同一个人：学了才知道不足，教了才知道哪里不通，两头都推着自己往前。后来多指老师和学生互相促进"
+        ],
+        [
+          "**姑息**",
+          "檀弓上",
+          "曾子病危，发现身下是大夫才用的席子，一定要换。儿子劝他等天亮，他说君子爱人用德，小人爱人用姑息。换完席子，还没躺稳就去世了"
+        ],
+        [
+          "**嗟来之食**",
+          "檀弓下",
+          "饥荒时有人施饭，吆喝了一声「嗟，来食」，饿者不吃，人家道了歉仍不吃，终于饿死。曾子的评语常被略去：吆喝时可以走，道了歉就可以吃了"
+        ],
+        [
+          "**离群索居**",
+          "檀弓上",
+          "子夏死了儿子，哭瞎了眼，被曾子当面数落三条过错，他扔下手杖下拜，说自己离开朋友独住太久了"
+        ],
+        [
+          "**美轮美奂**",
+          "檀弓下",
+          "晋国的赵文子新屋落成，张老称赞房子又高大又繁多，又说将来唱歌在这里，哭丧也在这里。文子听懂了，下拜称谢"
+        ],
+        [
+          "**礼尚往来**",
+          "曲礼上",
+          "上文先说，最上等是看重德，其次才讲究有施有报，这句话是接着「其次」往下讲的"
+        ],
+        [
+          "**孤陋寡闻**",
+          "学记",
+          "说的是独自读书、没有朋友一起切磋的后果"
+        ]
+      ]
+    },
+    {
+      "type": "quote",
+      "original": "是故学然后知不足，教然后知困。知不足然后能自反也，知困然后能自强也。故曰「教学相长」也。",
+      "translation": "所以学习之后才知道自己的不足，教人之后才知道自己有困惑不通之处。知道不足，然后能反过来要求自己；知道困惑，然后能自己努力奋进。所以说「教与学相互促进」。",
+      "cite": {
+        "corpus": "ru",
+        "slug": "liji",
+        "ch": 10,
+        "label": "礼记 · 学记"
+      }
+    },
+    {
+      "type": "h2",
+      "text": "从哪里读起"
+    },
+    {
+      "type": "p",
+      "text": "这部书不必从头读。照原书次序，第一篇就是《曲礼》，条目琐碎，很容易读到一半就放下了。不妨先看《学记》，篇幅短，道理明白，讲怎么教、怎么学，几乎没有隔阂；接着看《礼运》开头的几段，大同与小康都在那里。"
+    },
+    {
+      "type": "p",
+      "text": "然后翻《檀弓》上下。它是全书最像故事书的两篇，一则往往只有几十个字，孔子哭子路、曾子换席子、杜蒉罚国君喝酒，都在里面，随便翻到哪一则都能看。想知道古人怎样谈音乐，看《乐记》；想看一份排到十二个月的天时与政令，看《月令》。《曲礼》和《内则》留到最后，当作一份古代日常生活的记录来查，看他们几点起床，怎样扫地，饭桌上忌讳什么，比当作规矩来背有意思得多。"
+    },
+    {
+      "type": "p",
+      "text": "读的时候记着一件事：这些文字起初都是别人的笔记。有人问了一个问题，有人答了，旁边有人觉得该记下来。两千多年后，书还保留着那种有人在问、有人在答的样子。"
+    },
+    {
+      "type": "refs",
+      "items": [
+        "本篇是《礼记（选）》的**书级导读**，讲成书、编定、注家、流传与选目，不逐篇展开义理；各篇原文、译文与注疏见站内。",
+        "引文块所引《礼记》原文都出自本站所收的二十四篇，逐字可核。本站是选本：《大学》《中庸》另成一书，其余二十三篇未收，全目见文中图表。",
+        "站外材料只作转述：篇数与来历据《汉书·艺文志》《汉书·儒林传》，戴圣事见《汉书·何武传》，郑玄注三礼见《后汉书·儒林传》，桥仁著书见《后汉书·桥玄传》，小戴删大戴之说见《隋书·经籍志》及《经典释文》所引晋人之说。",
+        "各篇旧分类据孔颖达《礼记正义》所引郑玄《目录》；各篇成书线索多见站内各章延伸，凡有异说的都并列，不作裁断。",
+        "仍有争议的：四十九篇是否戴圣亲手编定，各篇写成的先后，《月令》与《吕氏春秋》、《三年问》与《荀子》谁抄了谁，「礼不下庶人，刑不上大夫」怎样解释。",
+        "本站讲古代礼制与思想史，不作现代礼仪教程。书中关于尊卑、男女的条文照录照译，反映的是当时的宗法社会。"
+      ]
+    }
+  ]
+}

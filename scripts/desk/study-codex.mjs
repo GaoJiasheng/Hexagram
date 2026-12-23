@@ -34,12 +34,14 @@ export const workDir = (id) => path.join(WORK_ROOT, id)
 
 // ───────────────────────── 范围与分类 ─────────────────────────
 // 照委托时给的三份书单;与 plan.json(跟踪表)分类不同的几本另记在 CLASS_NOTE,prep 时打印。
-const B = ['chuanxilu', 'daxuewen', 'tanjing', 'jingangjing', 'weimojie', 'suwen', 'lingshu', 'nanjing', 'wuzi', 'liutao', 'weigongwendui', 'wenzi']
-const C = ['hanfeizi', 'shangjunshu', 'shenzi', 'yinwenzi', 'simafa', 'weiliaozi', 'sanlue', 'mozi', 'changduanjing', 'zuowanglun', 'tianyinzi']
+const B = ['chuanxilu', 'daxuewen', 'tanjing', 'jingangjing', 'weimojie', 'suwen', 'lingshu', 'nanjing', 'wuzi', 'liutao', 'weigongwendui', 'wenzi', 'xiangshan']
+const C = ['hanfeizi', 'shangjunshu', 'shenzi', 'yinwenzi', 'simafa', 'weiliaozi', 'sanlue', 'mozi', 'changduanjing', 'zuowanglun', 'tianyinzi', 'liji', 'guanzi', 'baopuzi']
 const E = ['xinjing', 'sishierzhang', 'yijiaojing', 'badaren', 'amituojing', 'xinxinming', 'zhengdaoge', 'huangting',
-  'qingjingjing', 'ganyingpian', 'yinfujing', 'dingguanjing', 'caigentan', 'weiluyehua', 'xiaochuangyouji']
+  'qingjingjing', 'ganyingpian', 'yinfujing', 'dingguanjing', 'caigentan', 'weiluyehua', 'xiaochuangyouji',
+  // 第三轮(2026-12-24):蒙学九部
+  'sanzijing', 'baijiaxing', 'qianziwen', 'dizigui', 'zengguang', 'shenglvqimeng', 'liwengduiyun', 'youxueqionglin', 'longwenbianying']
 // 第二轮(2026-12-05 定,规格 §8):与 plan.json 的分类一致
-const D = ['zhanguoce', 'liezi']
+const D = ['zhanguoce', 'liezi', 'baiyujing']
 const A = ['cantongqi']
 const F = ['tangshi300', 'songci300', 'songci-buyi', 'yuanqu', 'wuzhenpian']
 const G = ['shanghanlun', 'jinkui', 'bencaojing']
@@ -76,7 +78,8 @@ export const DATA_FEATURES = ['says', 'gist', 'topics', 'recite', 'skeleton', 'p
 export const DEFAULT_ON = { B: ['says', 'gist', 'topics', 'recite'], C: ['skeleton', 'gist', 'recite', 'concepts'], E: ['gist', 'recite', 'parallel', 'concepts'],
   D: ['stories', 'gist', 'recite'], A: ['gist', 'recite', 'concepts'], F: ['gist', 'recite'], G: ['gist', 'recite'], I: ['skeleton', 'recite'], H: [] }
 // 某本书无论 shape 怎么定都不开的特性(本草经:一段一药,段旨只能复述主治;名句无从谈起)
-export const FORCE_OFF = { bencaojing: ['gist', 'recite', 'concepts'] }
+// 百家姓一段一串姓氏,没有可概括的话;两部对韵逐段是对子,段旨只能抄一遍物名
+export const FORCE_OFF = { bencaojing: ['gist', 'recite', 'concepts'], baijiaxing: ['gist', 'recite', 'concepts', 'says'], shenglvqimeng: ['gist', 'says'], liwengduiyun: ['gist', 'says'] }
 // 通观全书时找重出句候选的类(诗词曲、条文与表、命理的「重出」多是套语、方药行与歌诀,另有机算的目录,不找)
 export const ECHO_CLASSES = ['B', 'C', 'E', 'D', 'A', 'I']
 // 第二轮的书汇读默认收紧(第一轮人审时逐本加的 shape.assemble,这里一开始就带上)
@@ -130,6 +133,7 @@ export function redFor(bookId) {
   else if (byKey[g]) red = redOf({ key: byKey[g], group: g })
   if (g === 'zhongyi') red += '研习不诊疗:原典的方药与主治照原文,我方文字不述功效、用法、用量,不教自疗;不写「可治」「主治」「服用」「剂量」「疗效」「治疗」「功效」这类字眼(机器粗筛会剔)。'
   if (g === 'mingli') red += '研习不断命:原典断语照录,我方文字只讲书里怎么说、为什么这么说,不为之背书,不教人套用;不写「主富贵」「必凶」「此命」「注定」这类字眼(机器粗筛会剔)。各家说法不一处并陈不裁断。'
+  if (g === 'meng') red = '蒙学取教育史与文献视角:讲这本书教什么、怎么编、典出哪里,不作国学鸡汤,不劝人照做,不引申成今天的育儿建议。三纲、女德、体罚、宿命一类旧观念照原文讲、点明是旧时的观念,不美化也不辩护;撰人有异说的如实并陈,不裁断。'
   if (g === 'guwen') red += '凡统编版课本收录的篇目,正文依课本;底本异文不在这里讨论。史传文不作现代政治影射,论说文不替古人站队。'
   if (NEIDAN.has(bookId)) red = redOf({ key: 'dao', group: 'dao' }) + RED_OF_BATCH.laozhuang + '隐语只说各书怎么用这个词、指向哪一组象,不写「行功」「下手处」「修炼之法」「火候口诀」这类字眼(机器粗筛会剔)。'
   if (g === 'dao' && !NEIDAN.has(bookId)) red += '道经、善书只讲书里说了什么、怎么说,不劝人修持,不下福报、果报、成仙断语。'

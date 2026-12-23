@@ -40,7 +40,7 @@ const rows = [
   ['newbh', '新 14 部白话', 'Claude', ['baihua-new-opus', 'baihua-meng-opus'].reduce((k, d) => k + ls(path.join(J, d)).filter((n) => fs.existsSync(path.join(J, d, n, 'result.json'))).length, 0), 317, '篇', 16.5, false],
   ['notes', '新 14 部详注', 'Claude', ls(path.join(ROOT, 'scripts/.desk-notes')).filter((d) => NEW14.has(d)).reduce((a, d) => a + ls(path.join(ROOT, 'scripts/.desk-notes', d, 'out')).filter((f) => /^u\d+\.json$/.test(f)).length, 0), 298, '单元', 14.6, false],
   ['daodu', '新 14 部导读', 'Claude', Math.floor(wfDone('wf_d1281f7f-ea6') / 2), 14, '部', 20, false],
-  ['study', '新 14 部读法', 'Claude', NEW.filter((s) => fs.existsSync(path.join(ROOT, `scripts/authored/desk-study/${s}.json`))).length, 14, '部', 25, false],
+  ['study', '新 14 部读法', 'Claude', NEW.filter((s) => fs.existsSync(path.join(ROOT, `scripts/authored/desk-study/${s}.json`)) || fs.existsSync(path.join(ROOT, `scripts/.desk-study/_staged/${s}.json`))).length, 14, '部', 25, false],
   ['reg', '新 14 部题图、时间轴、人物志、上架', 'Codex 出图 / Claude', state.reg?.done || 0, 1, '项', 150, false],
   ['yiwu', '命理译文疑误与己巳误字核改', 'Claude', ls(path.join(J, 'yiwu/out')).filter((f) => f.endsWith('.json')).length, ls(path.join(J, 'yiwu/in')).length || 16, '片', 10, false],
   ['gist', '段旨补薄(6 部)', 'Claude', state.gist?.done || 0, 1400, '条', 0.2, false],
