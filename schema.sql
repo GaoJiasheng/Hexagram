@@ -144,7 +144,8 @@ CREATE TABLE desk_shelf (
   uploaded_at INTEGER NOT NULL,            -- 首次上传(ms)
   updated_at INTEGER NOT NULL,             -- 最近一次上传或修改(ms)
   hidden INTEGER NOT NULL DEFAULT 0 CHECK (hidden IN (0, 1)),
-  sort INTEGER NOT NULL DEFAULT 0
+  sort INTEGER NOT NULL DEFAULT 0,
+  cover_style TEXT CHECK (cover_style IS NULL OR cover_style = 'print')  -- 封面排法:print = 整图满版、书名在上;空 = 默认
 );
 
 CREATE INDEX idx_desk_shelf_category

@@ -82,6 +82,7 @@ if (todo.length) {
       category: str(k.category), tags: JSON.stringify((k.tags || []).filter((x) => typeof x === 'string')), unit: str(k.unit),
       chapters: k.chapters.length, chars: b.chars, bytes: b.bytes, sha256: b.sha256,
       has_cover: b.media.cover ? 1 : 0, has_banner: b.media.banner ? 1 : 0,
+      cover_style: b.media.cover && k.coverStyle === 'print' ? 'print' : null,
       theme: k.theme === undefined ? null : JSON.stringify(k.theme), disclaimer: k.disclaimer === undefined ? null : JSON.stringify(k.disclaimer),
       source: k.source === undefined ? null : JSON.stringify(k.source), object_key: b.key, uploaded_at: now, updated_at: now, hidden: 0, sort: 0,
     }

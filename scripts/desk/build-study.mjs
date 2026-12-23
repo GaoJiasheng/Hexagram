@@ -55,7 +55,7 @@ function yijingExtras(src, err) {
     if (c.eg) {
       for (const s of c.eg.src || []) if (!textOf(s).includes(c.eg.q)) err(`卡 ${key}:引文「${c.eg.q}」不是 ${s} 原文的子串`)
       if (!(c.eg.src || []).length) err(`卡 ${key}:引文没标出处`)
-      out.eg = { q: c.eg.q, from: c.eg.from }
+      out.eg = { q: c.eg.q, from: c.eg.from, ...(c.eg.at ? { at: c.eg.at } : {}) }
     }
     cards[key] = out
   }

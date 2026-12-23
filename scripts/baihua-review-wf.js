@@ -20,7 +20,7 @@ const SCHEMA = {
   },
 }
 
-const GROUP = { yijing: '易经研习', dao: '道藏研读', ru: '儒典研读', fo: '释典研读', xin: '阳明心学', fa: '法家', mo: '墨家', bing: '兵家', zong: '纵横家', zhongyi: '中医典籍', moulue: '谋略杂纂', tangshi: '唐诗', songci: '宋词', yuanqu: '元曲', guwen: '古文研读' }
+const GROUP = { yijing: '易经研习', dao: '道藏研读', ru: '儒典研读', fo: '释典研读', xin: '阳明心学', fa: '法家', mo: '墨家', bing: '兵家', zong: '纵横家', zhongyi: '中医典籍', moulue: '谋略杂纂', mingli: '观数·命理典籍研读', tangshi: '唐诗', songci: '宋词', yuanqu: '元曲', guwen: '古文研读' }
 // args = { dir: 'scripts/.baihua-review/<批名> 的绝对路径', ids: ['组|书|章', …] }(prep 打印的 ids.json;不手抄路径)
 const unitOf = (dir, id) => {
   const [corpus, slug, key] = id.split('|')
@@ -61,7 +61,8 @@ const PROMPT = (u) => `你是观象站「${u.group}」组的校读者。任务:�
 只用 Read / Write 两个工具;不要读仓库里别的文件;不要把任务交给别的代理;最后务必按 schema 交回结果(输出文件只是正文,汇报仍要交)。`
 
 phase('Review')
-const units = Array.isArray(args?.ids) ? args.ids.map((id) => unitOf(args.dir, id)) : (Array.isArray(args?.units) ? args.units : [])
+// 大批时不抄几百个编号:ranges = [['组','书',章数], …] 按 1…N 展开(章号须连续)
+const units = Array.isArray(args?.ranges) ? args.ranges.flatMap(([c, s, n]) => Array.from({ length: n }, (_, i) => unitOf(args.dir, `${c}|${s}|${i + 1}`))) : Array.isArray(args?.ids) ? args.ids.map((id) => unitOf(args.dir, id)) : (Array.isArray(args?.units) ? args.units : [])
 log('复核 ' + units.length + ' 章')
 const results = await pipeline(
   units,

@@ -82,9 +82,10 @@ describe('迁移 0008', () => {
     expect(before).not.toContain('desk_shelf')
     const old = createTestD1(before)
     old.exec(readRepoFile('migrations/0008-desk-shelf.sql'))
+    old.exec(readRepoFile('migrations/0010-shelf-cover-style.sql'))
     const cols = (d) => d.sqlite.prepare("SELECT name, type, \"notnull\", dflt_value, pk FROM pragma_table_info('desk_shelf')").all()
     expect(cols(old)).toEqual(cols(db))
-    expect(cols(db).map((c) => c.name)).toEqual(expect.arrayContaining(['id', 'revision', 'kind', 'title', 'subtitle', 'authors', 'summary', 'category', 'tags', 'unit', 'chapters', 'chars', 'bytes', 'sha256', 'has_cover', 'has_banner', 'theme', 'disclaimer', 'source', 'uploaded_at', 'updated_at', 'hidden', 'sort']))
+    expect(cols(db).map((c) => c.name)).toEqual(expect.arrayContaining(['id', 'revision', 'kind', 'title', 'subtitle', 'authors', 'summary', 'category', 'tags', 'unit', 'chapters', 'chars', 'bytes', 'sha256', 'has_cover', 'has_banner', 'theme', 'disclaimer', 'source', 'uploaded_at', 'updated_at', 'hidden', 'sort', 'cover_style']))
   })
 })
 
@@ -141,6 +142,13 @@ describe('权限:非管理员与未登录什么都看不到', () => {
 })
 
 describe('上传', () => {
+  it('封面排法:book.json 写了 coverStyle 的带出 print,重传去掉就回到空', async () => {
+    const printed = await repack(BOOK, (b) => { b.coverStyle = 'print' })
+    expect((await (await upload(printed)).json()).item.coverStyle).toBe('print')
+    const plain = await repack(BOOK, (b) => { delete b.coverStyle; b.revision += 1 })
+    expect((await (await upload(plain)).json()).item.coverStyle).toBeNull()
+  })
+
   it('直传:落库、拆出封面题图、回目录行', async () => {
     const res = await upload(BOOK)
     expect(res.status).toBe(201)

@@ -23,7 +23,7 @@ struct ShelfItem: Codable, Identifiable, Hashable {
     var banner: String?
     var package: String?
     var updatedAt: String?
-    /// 封面排法(print = 观书的套色木刻,书名在上)。书目接口现在还不给,先认本机装着的那份;接口哪天给了就直接用
+    /// 封面排法(print = 观书的套色木刻,书名在上)。书目接口自 2026-12-23 起给;旧书目没有就认本机装着的那份
     var coverStyle: String?
 
     var categoryLabel: String { (category ?? "").isEmpty ? "其他" : category! }
