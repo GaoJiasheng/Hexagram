@@ -95,6 +95,15 @@ struct FigCard: View {
         }
     }
 
+    private var content: some View { FigPlain(fig: fig, ctx: ctx) }
+}
+
+/// 图解的正文(不带卡壳、图题、总结行):白话里的卡与原文旁的图(MingliKit/Tu)共用。
+struct FigPlain: View {
+    let fig: Fig
+    let ctx: FigContext
+    var body: some View { content }
+
     @ViewBuilder private var content: some View {
         switch fig.kind {
         case .quote: EmptyView()

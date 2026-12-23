@@ -26,6 +26,7 @@ final class ReaderModel {
     /// 格律(规格 §8.8 W1):韵文段下排平仄与韵脚。全书通用一个开关,记在本机(同「显示插画」),默认关。
     private(set) var showProsody = UserDefaults.standard.bool(forKey: ReaderModel.prosodyKey)
     /// 只显概念词(设置里的开关,本机;观数第 3 批点线分层)。
+    private(set) var showTu = UserDefaults.standard.object(forKey: TuLines.key) as? Bool ?? true
     private(set) var conceptOnly = UserDefaults.standard.bool(forKey: NoteLines.conceptOnlyKey)
     static let prosodyKey = "desk.prosody"
     var fontSize: CGFloat = 22
@@ -171,6 +172,8 @@ final class ReaderModel {
         s.showTranslation = showTranslation
         s.prosody = showProsody
         s.conceptOnly = conceptOnly
+        s.tu = showTu
+        s.accent2 = UIColor(book.theme.accent2Color)
         s.fontSize = fontSize
         s.face = face
         s.bookID = book.id
@@ -377,6 +380,15 @@ final class ReaderModel {
 
     /// 这本书的注里有没有分得出的概念词(挂了带概念的组包):设置里才出「只显概念词」。
     var hasConceptLines: Bool { StudyStore.pack(book.id)?.base.flatMap { BaseStore.shared.pack($0) }.map { !$0.concepts.isEmpty } ?? false }
+    /// 这本书有没有原文旁的图:设置里才出那个开关。
+    var hasTu: Bool { StudyStore.pack(book.id).map { !$0.tu.isEmpty } ?? false }
+    /// 设置里拨了「原文旁的图」:重排,落回原来那一段。
+    func setShowTu(_ on: Bool) {
+        guard on != showTu else { return }
+        showTu = on
+        guard hasTu, isLaidOut else { return }
+        rebuild()
+    }
     /// 设置里拨了「只显概念词」:重排,落回原来那一段(注的线在排版里)。
     func setConceptOnly(_ on: Bool) {
         guard on != conceptOnly else { return }

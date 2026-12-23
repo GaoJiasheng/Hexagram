@@ -1,0 +1,140 @@
+// 原文旁的图(读法包 `tu`,规格 docs/desk-reading-spec.md §6.14):真源 scripts/authored/desk-tu/<书>.json,build-study 经这里并进读法包。
+// 真源形:{ "book": "…", "tu": [ { ch, seg, k, title, say?, kind, … } ] }。图的内容全在数据里,画法在 App 的 Reader/MingliKit/Tu/。
+// kind: "fig" 可以写 ref(desk-figs/<书>.json 里那张白话图解的键)不必重抄;穷通宝鉴的「一景」由组包的调候表机出(手工写了同一段的让开)。
+// 闸(checkTu,由 check-desk-study 调):k 与图里一切标 o 的字句必须是那一段(或 from…seg 这几段)原文的子串;画法与参数合法;字数有上限;我方文字过断语粗筛。
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const AUTHORED = path.join(ROOT, 'scripts/authored/desk-tu')
+const FIGS = path.join(ROOT, 'scripts/authored/desk-figs')
+const rd = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null)
+
+export const TU_KINDS = ['fig', 'rel', 'verse', 'ping', 'jar', 'hill', 'zhi', 'bar', 'gong', 'yao', 'pan', 'scene', 'xiang']
+/** 小画(同 App 的 TuIconName)。 */
+export const TU_ICONS = ['tree', 'bareTree', 'vine', 'sun', 'lamp', 'hill', 'field', 'axe', 'jade', 'river', 'rain', 'furnace', 'dike', 'ice', 'boat', 'sprout', 'seed', 'stump', 'fish', 'house', 'gate', 'moon', 'spring', 'bridge', 'sword', 'bell']
+/** 线(同 App 的 TuRelKind)。 */
+export const TU_RELS = ['生', '克', '泄', '合', '冲', '护', '助', '根', '透', '刑', '害', '制', '化', '到']
+const GAN = '甲乙丙丁戊己庚辛壬癸', ZHI = '子丑寅卯辰巳午未申酉戌亥'
+const STAGES = ['长生', '沐浴', '冠带', '临官', '帝旺', '衰', '病', '死', '墓', '绝', '胎', '养']
+const FIG_KINDS = ['cols', 'rows', 'flow', 'tree', 'timeline', 'table', 'gua', 'ring', 'notes']
+/** 我方文字里不许有的断语(比读法包的粗筛再严一点:图上字少,一句断语格外扎眼)。 */
+export const TU_RED = ['主富贵', '必凶', '必贵', '大吉', '大凶', '此命', '你的命', '你命', '必发', '必败', '主贫', '主夭', '命好', '命不好', '注定', '百发百中', '一定应验', '会发财', '会离婚', '克夫', '克妻', '短命', '长寿']
+
+/** 真源 → 读法包里的 tu(ref 换成图解本体)。书没有图返回 null。base:组包(穷通的调候表)。 */
+export function buildTu(id, base) {
+  const src = rd(path.join(AUTHORED, `${id}.json`))
+  const figs = rd(path.join(FIGS, `${id}.json`)) || {}
+  const hand = (src?.tu || []).map((t) => {
+    if (!t.ref) return t
+    const { ref, ...rest } = t
+    const f = figs[ref]
+    if (!f) throw new Error(`desk-tu/${id}.json ${t.ch}-${t.seg}:ref「${ref}」不在 desk-figs/${id}.json`)
+    const { title, foot: _foot, ...body } = f.fig || f
+    return { ...rest, kind: 'fig', title: rest.title || title || '', fig: body }
+  })
+  const auto = id === 'qiongtong' && base?.tiaohou ? scenes(base.tiaohou.cells, hand) : []
+  const all = [...hand, ...auto].sort((a, b) => a.ch - b.ch || a.seg - b.seg)
+  return all.length ? all : null
+}
+
+/** 穷通宝鉴:调候表一格一景(日主那样东西 + 书里说它这个月要的几样)。几个月合说一段的,一段只出头一个月、题上写全。 */
+function scenes(cells, hand) {
+  const taken = new Set(hand.map((t) => `${t.ch}-${t.seg}`))
+  const by = new Map()
+  for (const c of cells) {
+    if (c.unsure) continue
+    const key = `${c.at.ch}-${c.at.seg}`
+    if (taken.has(key)) continue
+    if (!by.has(key)) by.set(key, [])
+    by.get(key).push(c)
+  }
+  const out = []
+  for (const list of by.values()) {
+    const c = list[0]
+    out.push({
+      ch: c.at.ch, seg: c.at.seg, k: c.at.k, kind: 'scene', auto: 1,
+      title: `${list.map((x) => x.month).join('、').replace(/月、/g, '、')}的${c.gan}${WX[c.gan]}，要什么`,
+      say: list.length > 1 && new Set(list.map((x) => x.gist)).size > 1 ? list.map((x) => `${x.month}：${x.gist}`).join('；') + '。' : c.gist + '。',
+      main: c.gan, with: [...new Set(list.flatMap((x) => x.yong))].slice(0, 4), zhi: c.zhi,
+    })
+  }
+  return out
+}
+const WX = Object.fromEntries([...GAN].map((g, i) => [g, '木木火火土土金金水水'[i]]))
+
+const strip = (s) => String(s ?? '')
+/** 查一本书的 tu。book:内容包(chapters[].segs[].o)。返回错误数组。 */
+export function checkTu(tu, book) {
+  const errs = []
+  if (!Array.isArray(tu)) return ['tu 应是数组']
+  const seen = new Map()
+  tu.forEach((t, i) => {
+    const where = `#${i} ${t?.ch}-${t?.seg}「${t?.title || ''}」`
+    const err = (m) => errs.push(`${where}:${m}`)
+    const ch = book.chapters.find((c) => c.no === t.ch), seg = ch?.segs?.[t.seg]
+    if (!seg?.o) return err('没有这一段')
+    if (!TU_KINDS.includes(t.kind)) return err(`画法「${t.kind}」不认识`)
+    const from = Number.isInteger(t.from) ? t.from : t.seg
+    if (from > t.seg || t.seg - from > 12) err(`from ${t.from} 不对`)
+    const text = ch.segs.slice(from, t.seg + 1).map((s) => s.o || '').join('\n')
+    const inText = (s) => text.includes(s)
+    if (!t.k || !inText(t.k)) err(`k「${t.k}」不在这一段原文里`)
+    if (!t.title || [...t.title].length > 24) err('title 缺或超过 24 字')
+    if ([...strip(t.say)].length > 90) err(`say 超过 90 字(${[...t.say].length})`)
+    const n = (seen.get(`${t.ch}-${t.seg}`) || 0) + 1
+    seen.set(`${t.ch}-${t.seg}`, n)
+    if (n > 2) err('一段最多两张图')
+    // 原文字句:凡 o 都要在原文里;rel / pan / zhi / yao 线上的 t 也要(关系字本身与 own:1 的除外)
+    let chars = 0
+    const walk = (v, key, parent) => {
+      if (typeof v === 'string') {
+        if (key === 'o' && !inText(v)) err(`原文字句「${v}」不在这一段里`)
+        if (key === 't' && parent && (parent.a != null && parent.b != null || parent.r) && !parent.own && !TU_RELS.includes(v) && !inText(v)) err(`线上的原文词「${v}」不在这一段里`)
+        if (key === 'icon' && !TU_ICONS.includes(v)) err(`小画「${v}」没有`)
+        if (key === 'r' && !TU_RELS.includes(v)) err(`关系「${v}」不认识`)
+        if (!['kind', 'icon', 'k', 'id', 'a', 'b', 'c', 'x', 'y', 'wx', 'r', 'dir', 'ref', 'form'].includes(key)) {
+          chars += [...v].length
+          if (key !== 'o') for (const w of TU_RED) if (v.includes(w) && !inText(v)) err(`我方文字有断语用字「${w}」:${v}`)
+        }
+        if (/[,;:?!()]/.test(v) && /[一-鿿]/.test(v) && key !== 'o' && key !== 'k') err(`半角标点:${v}`)
+      } else if (Array.isArray(v)) v.forEach((x) => walk(x, key, null))
+      else if (v && typeof v === 'object') for (const [k2, x] of Object.entries(v)) walk(x, k2, v)
+    }
+    const { ch: _c, seg: _s, from: _f, ...rest } = t
+    walk(rest, '', null)
+    if (chars > (t.kind === 'fig' ? 330 : 260)) err(`图里字太多(${chars}),一图只讲一件事`)
+    const zs = (a) => Array.isArray(a) && a.length > 0 && a.every((z) => ZHI.includes(z) && z.length === 1)
+    switch (t.kind) {
+      case 'fig': if (!FIG_KINDS.includes(t.fig?.kind)) err('fig.kind 不对'); break
+      case 'rel': {
+        const ids = new Set((t.nodes || []).map((x) => x.id || x.t))
+        if (ids.size < 2 || ids.size !== t.nodes.length) err('nodes 至少两个、id 不能重')
+        for (const x of t.nodes || []) if (typeof x.x !== 'number' || typeof x.y !== 'number' || x.x > 5 || x.y > 5) err(`节点「${x.t}」坐标不对`)
+        for (const l of t.links || []) if (!ids.has(l.a) || !ids.has(l.b)) err(`线 ${l.a}→${l.b} 有一头不在`)
+        break
+      }
+      case 'verse': if (!(t.lines?.length >= 2 && t.lines.length <= 9)) err('lines 2–9 条'); else for (const l of t.lines) if (!l.o || !l.say) err('每条要 o 与 say'); break
+      case 'ping': if (!t.l?.t || !t.r?.t || typeof t.tilt !== 'number') err('要 l、r、tilt'); break
+      case 'jar': if (!(t.jars?.length >= 1 && t.jars.length <= 6)) err('jars 1–6 个'); break
+      case 'hill': for (const x of [...(t.lit || []), ...Object.keys(t.notes || {})]) if (!STAGES.includes(x)) err(`「${x}」不是十二位之一`); if (t.gan && !GAN.includes(t.gan)) err('gan 不对'); break
+      case 'zhi': for (const l of t.links || []) if (!zs(l.a) || l.a.length < 2 || l.a.length > 3) err('links[].a 要 2–3 个地支'); if (!t.links?.length && !t.lit?.length) err('空图'); break
+      case 'bar': if (!(t.parts?.length >= 2 && t.parts.length <= 6)) err('parts 2–6 段'); break
+      case 'gong': for (const z of [...Object.keys(t.cells || {}), ...(t.lit || []), ...(t.path || []), ...(t.main ? [t.main] : [])]) if (!ZHI.includes(z)) err(`「${z}」不是地支`); break
+      case 'yao': if (!t.ben) err('要 ben'); for (const m of t.marks || []) if (!(m.p >= 1 && m.p <= 6)) err('marks[].p 1–6'); break
+      case 'pan': {
+        if (!(t.p?.length === 4 && t.p.every((p) => GAN.includes(p[0]) && ZHI.includes(p[1])))) err('p 要四柱')
+        else if (!t.p.every((p) => inText(p) || (inText(p[0]) && inText(p[1])))) err('四柱不在这一段里(用 from 往前带)')
+        const cell = (c) => /^[gz][0-3]$/.test(c || '')
+        for (const l of t.links || []) if (!cell(l.a) || !cell(l.b)) err(`线 ${l.a}→${l.b} 的格不对`)
+        for (const x of [...(t.lit || []), ...(t.notes || []).map((n2) => n2.c)]) if (!cell(x)) err(`格「${x}」不对`)
+        for (const x of t.notes || []) if (!inText(x.t)) err(`注「${x.t}」不在这一段里`)
+        break
+      }
+      case 'scene': if (!GAN.includes(t.main) || !Array.isArray(t.with) || t.with.length > 4 || t.with.some((g) => !GAN.includes(g))) err('main / with 要天干(至多四样)'); if (t.zhi && !ZHI.includes(t.zhi)) err('zhi 不对'); break
+      case 'xiang': if (!(t.items?.length >= 2 && t.items.length <= 10)) err('items 2–10 样'); break
+    }
+  })
+  return errs
+}

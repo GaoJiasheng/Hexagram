@@ -46,6 +46,8 @@ extension NSAttributedString.Key {
     static let deskRhyme = NSAttributedString.Key("desk.rhyme")
     /// 格律这一段(凡例行与各段下的格律行):值是给读屏念的话。旁白把它单独当一个元素,不并进下一段。
     static let deskProsody = NSAttributedString.Key("desk.prosody")
+    /// 原文旁的图(MingliKit/Tu):值是旁白念的话。
+    static let deskTu = NSAttributedString.Key("desk.tu")
     /// 命例的四柱签(观数,规格 desk-mingli-interactive-design §3 第 1 条):值是读法包 pillars 的全书下标。
     /// 字的五行色由 .foregroundColor 管;每个干支下的小块、整枚的细框与末尾的「›」由 DeskLayoutManager 画(不进排版)。
     static let deskPillar = NSAttributedString.Key("desk.pillar")
@@ -512,6 +514,10 @@ struct ReaderStyle: Equatable {
     var prosody = false
     /// 只显概念词(观数第 3 批 §4 第 3 条,设置里的开关):有组包的书,普通详注的淡点线收起、只留概念词的朱色细线(点字照样出注)。
     var conceptOnly = false
+    /// 原文旁的图(设置里的开关;只有带图的书有):图排在它讲的那一段下面。
+    var tu = false
+    /// 书的第二主色(图里用)。
+    var accent2: UIColor? = nil
 }
 
 /// 注释词下的线(观数第 3 批 §4 第 3 条「点线分层」):这本书挂了带概念的组包时,注的词头是组包概念名 / 别称的画朱色细实线
@@ -1483,6 +1489,7 @@ final class ChapterLayout {
         let conceptBase: BasePack? = study?.base.flatMap { BaseStore.shared.pack($0) }.flatMap { $0.concepts.isEmpty ? nil : $0 }
         let segFigMap = study?.segFigs(ch: ch.no) ?? [:]
         // 卜筮两本(观数第 5 批):增删的装卦表与例句卦名、梅花的「演算」签。读法包没有这两个键的书是空表,一个字节不变
+        let tuMap = style.tu ? TuLines.chapter(study, ch) : [:]
         let gualiSegMap = study?.gualiSegs(ch: ch.no) ?? [:]
         let gualiHeadMap = study?.gualiHeads(ch: ch.no) ?? [:]
         let meihuaSegMap = study?.meihuaSegs(ch: ch.no) ?? [:]
@@ -2300,6 +2307,10 @@ final class ChapterLayout {
                 tb.addAttribute(.deskLayer, value: "t", range: NSRange(location: 0, length: (t as NSString).length))
                 if let rule { tb.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: tb.length)) }
                 block.append(tb)
+            }
+            // 原文旁的图:原文(与译文)之后、下一段之前
+            if !isTitle, let ts = tuMap[i] {
+                for t in ts { block.append(TuLines.block(t, seg: i, study: study, style: style, spacing: gap)) }
             }
             out.append(block)
         }

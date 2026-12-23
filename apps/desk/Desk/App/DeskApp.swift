@@ -69,6 +69,7 @@ private struct Root: View {
                 let st = Stats.shared.finishStats(b)
                 FinishScreen(book: b, stats: st.sec > 0 ? st : .sample)
             }
+            else if demo == "tudump", let b = Library.shared.book(env("DESK_BOOK", "ditiansui")), let p = Library.shared.pack(b) { TuDump(book: b, pack: p) }
             else if demo == "figs", let b = Library.shared.book(env("DESK_BOOK", "daodejing")), let p = Library.shared.pack(b) {
                 // 图解样张:十种 kind 各一张,配这本书的主题色与第 DESK_CH 章的题头图
                 let ch = p.chapters[min(max((Int(env("DESK_CH", "8")) ?? 8) - 1, 0), p.chapters.count - 1)]
