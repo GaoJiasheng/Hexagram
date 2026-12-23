@@ -41,15 +41,18 @@ const rows = [
   ['gist', '段旨补薄(6 部)', 'Claude', state.gist?.done || 0, 1400, '条', 0.2, false],
   ['ship', '总验收、发一版', 'Claude', state.ship?.done || 0, 1, '项', 200, false],
 ]
+// 占周套餐 %:Claude 1 点 ≈ 190 万 token(12-16 实测);Codex 按本窗口「已用 % ÷ 已核单元」现算
+const cxPt = byCodex && !state.takeover ? quota / byCodex : 0.12
+const pct = (who, n, p) => { const v = who === 'Codex' ? n * cxPt : (n * p) / 190; return v > 0 && v < 1 ? '<1%' : Math.round(v) + '%' }
 const g = { doing: [], done: [], todo: [] }
 let rest = 0
 for (const [k, name, who, d, t, u, p, real] of rows) {
   const st = state[k]?.status || (d >= t ? 'done' : ['bh', 'codex', 'mingli'].includes(k) || d > 0 ? 'doing' : 'todo')
   const left = Math.max(0, t - d) * p
   if (!who.startsWith('Codex') && st !== 'done') rest += left
-  g[st].push(`| ${name} | ${who} | ${u === '项' ? (st === 'doing' ? '进行中' : st === 'done' ? '完成' : '未开始') : `${d} / ${t} ${u}`} | ${w(t * p)}${real ? '' : '(估)'} | ${w(st === 'done' ? 0 : left)} |${state[k]?.note ? ' ' + state[k].note : ''}`)
+  g[st].push(`| ${name} | ${who} | ${u === '项' ? (st === 'doing' ? '进行中' : st === 'done' ? '完成' : '未开始') : `${d} / ${t} ${u}`} | ${w(t * p)}${real ? '' : '(估)'} | ${w(st === 'done' ? 0 : left)} | ${pct(who, t, p)} | ${pct(who, st === 'done' ? 0 : Math.max(0, t - d), p)} |${state[k]?.note ? ' ' + state[k].note : ''}`)
 }
-const H = '| 任务 | 谁 | 进度 | 总量 | 还要 |\n|---|---|---|---|---|'
+const H = '| 任务 | 用谁 | 进度 | 总量 | 还要 | 总量占周套餐 | 还要占周套餐 |\n|---|---|---|---|---|---|---|'
 console.log(new Date().toLocaleString('zh-CN', { hour12: false }), '· Codex 额度', quota + '%')
 for (const [k, t] of [['doing', '正在做'], ['done', '已完成(本轮按表)'], ['todo', '还没做']]) console.log(`\n## ${t}\n${g[k].length ? H + '\n' + g[k].join('\n') : '(无)'}`)
-console.log(`\nClaude 合计还要约 ${w(rest)} token ≈ ${Math.round(rest / 190)} 个周额度点`)
+console.log(`\nClaude 合计还要约 ${w(rest)} token ≈ ${Math.round(rest / 190)}% 的 Claude 周套餐`)
