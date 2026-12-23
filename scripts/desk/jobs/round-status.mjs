@@ -26,6 +26,7 @@ const find = (sub, s) => ls(path.join(ROOT, 'src/data')).some((g) => fs.existsSy
 const count = (sub) => NEW.filter((s) => find(sub, s)).length
 const w = (n) => n >= 10000 ? (n / 10000).toFixed(2) + ' 亿' : Math.round(n) + ' 万'
 // [key, 名, 谁, 已做, 总数, 单位, 单价(万 token), 实测?]
+const NEW14 = new Set(['ru--liji', 'fo--baiyujing', 'xin--xiangshan', 'fa--guanzi', 'dao--baopuzi', ...['sanzijing', 'baijiaxing', 'qianziwen', 'dizigui', 'zengguang', 'shenglvqimeng', 'liwengduiyun', 'youxueqionglin', 'longwenbianying'].map((b) => 'meng--' + b)])
 const rows = [
   ['bh', '三命通会、难经白话', 'Claude', bh, bhNames.length, '篇', 16.5, true],
   ['codex', '全站译注核查 · Codex 段(到 95% 停)', 'Codex', byCodex, codexTotal, '单元', 2.9, true],
@@ -35,7 +36,7 @@ const rows = [
   // 已分片的按片数;命理十三本等接手段核完再分,先按提案密度估 +170 片
   ['audit', '审核查提案并改进站', 'Claude', ls(path.join(J, 'site-check/audit/out')).filter((f) => f.endsWith('.json')).length, ls(path.join(J, 'site-check/audit/in')).filter((f) => f.endsWith('.json')).length + (state.auditMingli ? 0 : 170), '片', 7, false],
   ['newbh', '新 14 部白话', 'Claude', ls(path.join(J, 'baihua-new-opus')).filter((n) => fs.existsSync(path.join(J, 'baihua-new-opus', n, 'result.json'))).length, 317, '篇', 16.5, false],
-  ['notes', '新 14 部详注', 'Claude', count('xiangzhu'), 14, '部', 300, false],
+  ['notes', '新 14 部详注', 'Claude', ls(path.join(ROOT, 'scripts/.desk-notes')).filter((d) => NEW14.has(d)).reduce((a, d) => a + ls(path.join(ROOT, 'scripts/.desk-notes', d, 'out')).filter((f) => /^u\d+\.json$/.test(f)).length, 0), 288, '单元', 14.6, false],
   ['daodu', '新 14 部导读', 'Claude', count('daodu'), 14, '部', 20, false],
   ['study', '新 14 部读法', 'Claude', NEW.filter((s) => fs.existsSync(path.join(ROOT, `scripts/authored/desk-study/${s}.json`))).length, 14, '部', 25, false],
   ['reg', '新 14 部题图、时间轴、人物志、上架', 'Codex 出图 / Claude', state.reg?.done || 0, 1, '项', 150, false],
