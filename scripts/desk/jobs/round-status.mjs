@@ -59,6 +59,7 @@ const rows = [
   ['sjtail', '诗经核查附注里的手改', 'Claude', state.sjtail?.done || 0, 1, '项', 40, false],
   ['zztail', '韩非子等四部核查附注里的手改', 'Claude', state.zztail?.done || 0, 1, '项', 40, false],
   ['sbtail', '商君书与兵书核查附注里的手改', 'Claude', state.sbtail?.done || 0, 1, '项', 40, false],
+  ['rutail', '孝经、颜氏家训、近思录核查附注里的手改', 'Claude', state.rutail?.done || 0, 1, '项', 40, false],
   ['names', '清掉没坐实的学者归名(延伸 237 段、注与白话 135 处,加做)', 'Claude', state.names?.done ? 1 : 0, 1, '', 54, false],
   ['yiwu2', '白话作者报的站内译注疑误核改', 'Claude', state.yiwu2?.done || 0, 1, '项', 100, false],
   ['svgart', '书桌 App 直接画白话原图(6959 张此前只显示图注,加做)', 'Claude', state.svgart?.done || 0, 1, '项', 400, false],
