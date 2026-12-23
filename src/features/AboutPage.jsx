@@ -37,7 +37,7 @@ export default function AboutPage() {
         <p>原文一般取<strong>流传最广的通行本</strong>,多数自维基文库抓取,少数另有公开底本(见下),繁体转简体,标点从通行排印本;每部书的撰人、版本源流见各书<strong>题解的「撰人小传」</strong>。择本要点:</p>
         <ul className="about-list">
           <li><strong>道德经</strong>取王弼注本(注文于管线清洗时剔除,故分段多于通行排印本);<strong>庄子</strong>郭象本;<strong>列子</strong>张湛注本、<strong>文子</strong>今本(定州汉简证有古本而今本多异)、<strong>黄庭</strong>内景经、<strong>阴符经</strong>——四者成书存疑,本站作文献存疑研读。</li>
-          <li><strong>心经</strong>取玄奘略本(大正藏 No.251);<strong>金刚经</strong>罗什译、江味农校定本;<strong>坛经</strong>宗宝本;<strong>阿弥陀经</strong>罗什译(往生咒附录非原译,不录)。</li>
+          <li><strong>心经</strong>取玄奘略本(大正藏 No.251);<strong>金刚经</strong>罗什译(维基文库题江味农校定本,实与江本有近四十处出入,文字大体同通行流通本);<strong>坛经</strong>宗宝本;<strong>阿弥陀经</strong>罗什译(往生咒附录非原译,不录)。</li>
           <li><strong>大学 / 中庸</strong>取《礼记》古本(非朱熹章句本);<strong>孝经</strong>今文十八章;<strong>荀子</strong>《成相》《赋》存其弹词、隐语体例。</li>
           <li><strong>系辞</strong>从孔颖达九章分法(非十二章);<strong>周易参同契</strong>从维基文库三十五章分法;<strong>谋略</strong>五部为《天下无谋》托名伪书,显著框注。</li>
           <li><strong>古文观止</strong>取维基文库通行本,二吴的夹注与篇末总评于管线剔除、只存原文,长篇按句末分段,篇题旁的出处/作者取自目录页;<strong>课本古文补编</strong>为本站按现行统编版初高中语文课本选目、非传世选本,从各书通行本摘出。两书凡现行课本收录的篇目,字句、标点与分段依课本。<strong>凡现行统编版语文课本收录的篇目</strong>(两本书共 44 篇,如出师表、岳阳楼记、诫子书),正文的字句、标点、分段与节选范围一律依课本——据国家中小学智慧教育平台公开的电子课本逐字对校改定,阅读页题下注明所依册次,与原底本的异文记在各篇延伸里;课本未收的篇目(如滕王阁序)仍照原底本。</li>
