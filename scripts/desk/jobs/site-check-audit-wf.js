@@ -15,7 +15,7 @@ const P = (n) => `你审古籍站译文、锚注、延伸的改动提案。读 $
 
 全部条目都要裁决,写到 ${args.dir}/out/${n}.json(先写到 ${args.dir}/out/${n}.tmp 自查是合法 JSON、条数齐、custom 的 from 在 current 里恰好一次,再改名):
 [{"id":"…","d":"accept|reject|custom","from":"custom 才写","to":"custom 才写","why":"reject / custom 一句话说明"}]
-只读这一个输入、只写这一个输出,不读仓库、不联网。`
+只读这一个输入、只写这一个输出,不读仓库、不联网。同时有别的代理在用同一个临时目录:要写脚本或临时文件,文件名一律带上 ${n},别用 a.py、a.txt 这类通用名。`
 phase('审')
 const r = await parallel(names.map((n) => () => agent(P(n), { label: n, phase: '审', schema: S, model: 'opus' }).then((x) => x && { n, ...x })))
 return { done: r.filter(Boolean).length, of: names.length, notes: r.filter((x) => x && x.note).map((x) => `${x.n} ${x.note}`) }
