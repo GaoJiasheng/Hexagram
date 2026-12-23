@@ -6,9 +6,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 const ROOT = path.resolve(import.meta.dirname, '../../..')
-const DIR = path.join(ROOT, 'scripts/.desk-jobs/facts')
+const DIR = path.join(ROOT, 'scripts/.desk-jobs', process.env.FACTS_JOB || 'facts') // 另起一批:FACTS_JOB=facts-xx
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
-const GROUP = { liji: 'ru', baiyujing: 'fo', xiangshan: 'xin', guanzi: 'fa', baopuzi: 'dao' }
+const GROUP = { liji: 'ru', baiyujing: 'fo', xiangshan: 'xin', guanzi: 'fa', baopuzi: 'dao', sanming: 'mingli', nanjing: 'zhongyi' }
 const fileOf = (slug) => path.join(ROOT, 'src/data', GROUP[slug] || 'meng', 'baihua', slug + '.json')
 const [cmd, arg] = process.argv.slice(2)
 
@@ -19,6 +19,7 @@ if (cmd === 'prep') {
   for (const [id, note] of Object.entries(notes)) (byBook[id.split('-')[0]] ||= []).push({ id, note })
   const shards = []
   for (const list of Object.values(byBook)) for (let i = 0; i < list.length; i += 5) shards.push(list.slice(i, i + 5))
+  for (const d of ['in', 'out']) fs.mkdirSync(path.join(DIR, d), { recursive: true })
   shards.forEach((s, i) => {
     const out = s.map(({ id, note }) => {
       const [slug, ch] = id.split('-')

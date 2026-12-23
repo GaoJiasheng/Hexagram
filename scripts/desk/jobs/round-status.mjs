@@ -43,6 +43,8 @@ const rows = [
   ['daodu', '新 14 部导读', 'Claude', Math.floor(wfDone('wf_d1281f7f-ea6') / 2), 14, '部', 40, true],
   ['study', '新 14 部读法', 'Claude', NEW.filter((s) => fs.existsSync(path.join(ROOT, `scripts/authored/desk-study/${s}.json`)) || fs.existsSync(path.join(ROOT, `scripts/.desk-study/_staged/${s}.json`))).length, 14, '部', 145, false],
   ['facts', '新书白话的站外史实核查(262 篇)', 'Claude', ls(path.join(J, 'facts/out')).filter((f) => f.endsWith('.json')).length, 58, '片', 20, false],
+  ['facts2', '三命、难经白话的站外史实核查(411 篇)', 'Claude', ls(path.join(J, 'facts-2/out')).filter((f) => f.endsWith('.json')).length, 83, '片', 20, false],
+  ['yiwu2', '白话作者报的站内译注疑误核改', 'Claude', state.yiwu2?.done || 0, 1, '项', 100, false],
   ['reg', '新 14 部题图、上架(时间轴、人物志已做)', 'Codex 出图 / Claude', state.reg?.done || 0, 1, '项', 150, false],
   ['yiwu', '命理译文疑误与己巳误字核改', 'Claude', ls(path.join(J, 'yiwu/out')).filter((f) => f.endsWith('.json')).length, ls(path.join(J, 'yiwu/in')).length || 16, '片', 10, false],
   ['gist', '段旨补薄(6 部 1964 段)', 'Claude', ['yanshi', 'jinsilu', 'mengzi', 'weiluyehua', 'xiaochuangyouji', 'yuanqu'].reduce((n, k) => n + ls(path.join(ROOT, 'scripts/.desk-gist', k, 'out')).filter((f) => f.endsWith('.json')).length, 0), 19, '份', 12, false],
