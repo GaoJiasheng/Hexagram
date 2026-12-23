@@ -29,7 +29,7 @@ const rows = [
   ['bh', '三命通会、难经白话', 'Claude', bh, bhNames.length, '篇', 16.5, true],
   ['codex', '全站译注核查 · Codex 段(到 95% 停)', 'Codex', byCodex, codexTotal, '单元', 2.9, true],
   ['mingli', '书桌命理:原文旁的图与结构图', 'Claude', state.mingli?.done || 0, 1, '项', 800, false],
-  ['tr', '新 14 部译文、注释、延伸(含象山断句)', 'Claude', state.tr?.done ?? Math.floor(wfDone(state.tr?.wf) / 2), 173, '份', 10.1, false],
+  ['tr', '新 14 部译文、注释、延伸(含象山断句)', 'Claude', state.tr?.done ?? Math.floor((state.tr?.wfs || []).reduce((a, id) => a + wfDone(id), 0) / 2), 173, '份', 10.1, false],
   ['claude', '全站译注核查 · Claude 接手段', 'Claude', byClaude, order.length - codexTotal, '单元', 8, false],
   ['audit', '审核查提案并改进站', 'Claude', state.audit?.done || 0, 1, '项', 1000, false],
   ['newbh', '新 14 部白话', 'Claude', state.newbh?.done || 0, 317, '篇', 16.5, false],
