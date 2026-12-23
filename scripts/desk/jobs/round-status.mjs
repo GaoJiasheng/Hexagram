@@ -1,0 +1,55 @@
+// 12-23 大工程进度表(owner 要求每 10 分钟报一次):node scripts/desk/jobs/round-status.mjs
+// 能数的一律从产物里数;单价:白话 / Codex 核查为 12-23 实测,其余按旧账折算(标「估」)。手工状态写在 STATE(.desk-jobs/round-state.json)。
+import fs from 'node:fs'
+import path from 'node:path'
+import os from 'node:os'
+import { execSync } from 'node:child_process'
+import { ROOT } from './jobs-lib.mjs'
+const J = path.join(ROOT, 'scripts/.desk-jobs')
+const R = (p, d = null) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')) } catch { return d } }
+const ls = (d) => { try { return fs.readdirSync(d) } catch { return [] } }
+const state = R(path.join(J, 'round-state.json'), {})   // {key:{done?:n,status?:'doing|done|todo',note?}}
+const WF = path.join(os.homedir(), '.claude/projects/-Users-gavin-work-hexagram/28a9a0d6-cb56-4c13-b080-0e9cc409ebd2/subagents/workflows')
+const wfDone = (id) => id ? ls(path.join(WF, id)).includes('journal.jsonl') ? fs.readFileSync(path.join(WF, id, 'journal.jsonl'), 'utf8').split('\n').filter((l) => l.startsWith('{"type":"result"')).length : 0 : 0
+
+const bhNames = [...fs.readFileSync(path.join(ROOT, 'scripts/.baihua-opus-wf.js'), 'utf8').match(/const NAMES = (\[.*?\])/)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1])
+const bh = bhNames.filter((n) => fs.existsSync(path.join(J, 'baihua-opus', n, 'result.json'))).length
+const order = R(path.join(J, 'site-check/order.json'), [])
+const outs = ls(path.join(J, 'site-check/out')).filter((f) => f.endsWith('.json'))
+const byClaude = outs.filter((f) => R(path.join(J, 'site-check/out', f))?.by === 'claude').length
+const byCodex = outs.length - byClaude
+const quota = Number(execSync('bash scripts/desk/codex-quota.sh', { cwd: ROOT, encoding: 'utf8' }).trim()) || 0
+const codexTotal = byClaude || state.takeover ? byCodex : Math.min(order.length, Math.round(byCodex / Math.max(quota, 1) * 95))
+const NEW = ['liji', 'baiyujing', 'xiangshan', 'guanzi', 'baopuzi', 'sanzijing', 'baijiaxing', 'qianziwen', 'dizigui', 'zengguang', 'shenglvqimeng', 'liwengduiyun', 'youxueqionglin', 'longwenbianying']
+const find = (sub, s) => ls(path.join(ROOT, 'src/data')).some((g) => fs.existsSync(path.join(ROOT, 'src/data', g, sub, s + '.json')))
+const count = (sub) => NEW.filter((s) => find(sub, s)).length
+const w = (n) => n >= 10000 ? (n / 10000).toFixed(2) + ' 亿' : Math.round(n) + ' 万'
+// [key, 名, 谁, 已做, 总数, 单位, 单价(万 token), 实测?]
+const rows = [
+  ['bh', '三命通会、难经白话', 'Claude', bh, bhNames.length, '篇', 16.5, true],
+  ['codex', '全站译注核查 · Codex 段(到 95% 停)', 'Codex', byCodex, codexTotal, '单元', 2.9, true],
+  ['mingli', '书桌命理:原文旁的图与结构图', 'Claude', state.mingli?.done || 0, 1, '项', 800, false],
+  ['tr', '新 14 部译文、注释、延伸(含象山断句)', 'Claude', state.tr?.done ?? Math.floor(wfDone(state.tr?.wf) / 2), 173, '份', 10.1, false],
+  ['claude', '全站译注核查 · Claude 接手段', 'Claude', byClaude, order.length - codexTotal, '单元', 8, false],
+  ['audit', '审核查提案并改进站', 'Claude', state.audit?.done || 0, 1, '项', 1000, false],
+  ['newbh', '新 14 部白话', 'Claude', state.newbh?.done || 0, 317, '篇', 16.5, false],
+  ['notes', '新 14 部详注', 'Claude', count('xiangzhu'), 14, '部', 300, false],
+  ['daodu', '新 14 部导读', 'Claude', count('daodu'), 14, '部', 20, false],
+  ['study', '新 14 部读法', 'Claude', NEW.filter((s) => fs.existsSync(path.join(ROOT, `scripts/authored/desk-study/${s}.json`))).length, 14, '部', 25, false],
+  ['reg', '新 14 部题图、时间轴、人物志、上架', 'Codex 出图 / Claude', state.reg?.done || 0, 1, '项', 150, false],
+  ['yiwu', '站内译文疑误核改', 'Claude', state.yiwu?.done || 0, 256, '条', 0.6, false],
+  ['gist', '段旨补薄(6 部)', 'Claude', state.gist?.done || 0, 1400, '条', 0.2, false],
+  ['ship', '总验收、发一版', 'Claude', state.ship?.done || 0, 1, '项', 200, false],
+]
+const g = { doing: [], done: [], todo: [] }
+let rest = 0
+for (const [k, name, who, d, t, u, p, real] of rows) {
+  const st = state[k]?.status || (d >= t ? 'done' : ['bh', 'codex', 'mingli'].includes(k) || d > 0 ? 'doing' : 'todo')
+  const left = Math.max(0, t - d) * p
+  if (!who.startsWith('Codex') && st !== 'done') rest += left
+  g[st].push(`| ${name} | ${who} | ${u === '项' ? (st === 'doing' ? '进行中' : st === 'done' ? '完成' : '未开始') : `${d} / ${t} ${u}`} | ${w(t * p)}${real ? '' : '(估)'} | ${w(st === 'done' ? 0 : left)} |${state[k]?.note ? ' ' + state[k].note : ''}`)
+}
+const H = '| 任务 | 谁 | 进度 | 总量 | 还要 |\n|---|---|---|---|---|'
+console.log(new Date().toLocaleString('zh-CN', { hour12: false }), '· Codex 额度', quota + '%')
+for (const [k, t] of [['doing', '正在做'], ['done', '已完成(本轮按表)'], ['todo', '还没做']]) console.log(`\n## ${t}\n${g[k].length ? H + '\n' + g[k].join('\n') : '(无)'}`)
+console.log(`\nClaude 合计还要约 ${w(rest)} token ≈ ${Math.round(rest / 190)} 个周额度点`)
