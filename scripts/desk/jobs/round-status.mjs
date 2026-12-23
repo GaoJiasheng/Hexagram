@@ -54,6 +54,7 @@ const rows = [
   ['facts10', '荀子、列子白话的站外史实核查(40 篇,加做)', 'Claude', ls(path.join(J, 'facts-10/out')).filter((f) => f.endsWith('.json')).length, 9, '片', 15, false],
   ['facts11', '商君书、慎子、尹文子与五部兵书白话的站外史实核查(71 篇,加做)', 'Claude', ls(path.join(J, 'facts-11/out')).filter((f) => f.endsWith('.json')).length, 17, '片', 17, false],
   ['facts12', '孝经、颜氏家训、近思录白话的站外史实核查(52 篇,加做)', 'Claude', ls(path.join(J, 'facts-12/out')).filter((f) => f.endsWith('.json')).length, 11, '片', 17, false],
+  ['facts13', '六韬白话的站外史实核查(60 篇,加做)', 'Claude', ls(path.join(J, 'facts-13/out')).filter((f) => f.endsWith('.json')).length, 12, '片', 17, false],
   ['tangtail', '唐诗核查附注里的几十处手改', 'Claude', state.tangtail?.done || 0, 1, '项', 40, false],
   ['citail', '宋词、元曲核查附注里的手改', 'Claude', state.citail?.done || 0, 1, '项', 40, false],
   ['sjtail', '诗经核查附注里的手改', 'Claude', state.sjtail?.done || 0, 1, '项', 40, false],
