@@ -463,6 +463,15 @@
    "note": "托名黄帝；唐李筌注本行世，成书当在此前。"
   },
   {
+   "corpus": "meng",
+   "slug": "qianziwen",
+   "from": 502,
+   "to": 521,
+   "label": "南朝梁武帝时",
+   "c": "approx",
+   "note": "周兴嗣奉梁武帝命编次，事见《梁书·文学传》。"
+  },
+  {
    "corpus": "fo",
    "slug": "xinxinming",
    "from": 580,
@@ -569,6 +578,78 @@
    "label": "唐（作品）",
    "c": "sure",
    "note": "所收为唐人诗；选本由清乾隆年间蘅塘退士（孙洙）编定。"
+  },
+  {
+   "corpus": "meng",
+   "slug": "baijiaxing",
+   "from": 960,
+   "to": 1000,
+   "label": "北宋初",
+   "c": "approx",
+   "note": "撰人不详；南宋王明清推测出自两浙钱氏治下的读书人之手。"
+  },
+  {
+   "corpus": "meng",
+   "slug": "sanzijing",
+   "from": 1223,
+   "to": 1296,
+   "label": "旧题南宋（王应麟）",
+   "c": "disputed",
+   "note": "此处标王应麟生卒；撰人有异说，今本又经明清至民国续增。"
+  },
+  {
+   "corpus": "meng",
+   "slug": "longwenbianying",
+   "from": 1573,
+   "to": 1620,
+   "label": "明万历间（清人增订）",
+   "c": "approx",
+   "note": "萧良有撰《蒙养故事》，杨臣诤增订改题今名。"
+  },
+  {
+   "corpus": "meng",
+   "slug": "zengguang",
+   "from": 1573,
+   "to": 1620,
+   "label": "明万历间已见其名",
+   "c": "disputed",
+   "note": "撰人不详；《牡丹亭》已提到「昔氏贤文」，今本经后人增补。"
+  },
+  {
+   "corpus": "meng",
+   "slug": "youxueqionglin",
+   "from": 1600,
+   "to": 1644,
+   "label": "明末（清乾隆间增补）",
+   "c": "approx",
+   "note": "程登吉撰《幼学须知》，邹圣脉增补，改题今名。"
+  },
+  {
+   "corpus": "meng",
+   "slug": "liwengduiyun",
+   "from": 1644,
+   "to": 1680,
+   "label": "旧题清初（李渔）",
+   "c": "disputed",
+   "note": "书名冠以李渔之号，是否出其手有异说。"
+  },
+  {
+   "corpus": "meng",
+   "slug": "dizigui",
+   "from": 1662,
+   "to": 1722,
+   "label": "清康熙间",
+   "c": "approx",
+   "note": "李毓秀作《训蒙文》，后经贾存仁修订，改题今名。"
+  },
+  {
+   "corpus": "meng",
+   "slug": "shenglvqimeng",
+   "from": 1664,
+   "to": 1705,
+   "label": "清康熙间",
+   "c": "approx",
+   "note": "车万育撰；此处自其中进士标到卒年。"
   },
   {
    "corpus": "guwen",

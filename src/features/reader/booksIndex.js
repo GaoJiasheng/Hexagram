@@ -10,7 +10,7 @@ import daoTexts from '../../data/dao/texts.json'
 // 数据源:corpus 站走 corpusTexts(texts.json);道藏走 dao/texts.json;
 // 易经为非书目站(64 卦+工具),以单条「易经」总目登记,链向经传阅读 /classics。
 
-const CORPUS_KEYS = ['fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli']
+const CORPUS_KEYS = ['fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng']
 
 // 高频且无歧义的别名(供自动书名链与查名);texts.json 的 alias 字段含「 · 」分隔符、
 // 多为副题不宜整体匹配,故这里只手挑干净别名。键 = `${corpus}:${slug}`。
@@ -92,9 +92,11 @@ function cleanName(name) {
 // 全站跨书参引表(B2):每部书的「规范名 + 干净别名」→ href,供 linkifyBooks 在延伸里自动成链。
 // 排除当前书(避免自链)。长名优先由 linkifyBooks 的 earliest-then-longest 处理。
 // 书名全站唯一,故跨组也安全:某组延伸提到的他派书名(如法家延伸里的「孟子」)即链到对面那部书。
+// 门户暂不露出的组(registry portalHidden)不成链,只在它自己组内互链——别组延伸里提到「千字文」不该把人带进没放出来的站。
 export function globalBookRefs({ excludeCorpus, excludeSlug } = {}) {
   const refs = []
   for (const b of ALL_BOOKS) {
+    if (SITE_MAP[b.siteKey]?.portalHidden && b.corpus !== excludeCorpus) continue
     if (b.corpus === excludeCorpus && b.slug === excludeSlug) continue
     for (const n of [b.title, ...b.aliases]) {
       const clean = cleanName(n)

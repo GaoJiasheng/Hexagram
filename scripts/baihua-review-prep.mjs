@@ -16,7 +16,7 @@ export const workDir = (batch) => path.join(ROOT, 'scripts/.baihua-review', batc
 
 export const GROUP_NAME = {
   yijing: '易经研习', dao: '道藏研读', ru: '儒典研读', fo: '释典研读', xin: '阳明心学', fa: '法家', mo: '墨家', bing: '兵家',
-  zong: '纵横家', zhongyi: '中医典籍', moulue: '谋略杂纂', tangshi: '唐诗', songci: '宋词', yuanqu: '元曲', guwen: '古文研读',
+  zong: '纵横家', zhongyi: '中医典籍', moulue: '谋略杂纂', tangshi: '唐诗', songci: '宋词', yuanqu: '元曲', guwen: '古文研读', meng: '蒙学研读',
 }
 
 // 易经六十四卦的原文在 hexagrams.json(不在 classics/),按卦辞 → 彖 → 大象 → 六爻(各带小象)→ 用九用六 → 文言 → 序卦 → 杂卦 排成段

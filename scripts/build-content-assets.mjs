@@ -16,7 +16,7 @@ const TEXT_SHARDS = 1024  // 预览原文桶(正文 / 易经等 kind 的 preview
 const TEXT_SOLO_MIN = 24000   // 超过这个字数的章(长短经整卷 14 万字、传习录一卷 7 万)单独成文件,不拖累同桶的短章
 const PREVIEW_KINDS = new Set(['正文', '易经'])   // 只有这两类记录带 preview(原文);别的 kind 不去取桶
 
-const CORPORA = ['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli']
+const CORPORA = ['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng']
 const YIJING_CLASSICS = [
   ['xici-shang', '系辞上传'],
   ['xici-xia', '系辞下传'],
@@ -61,6 +61,10 @@ const compact = (s) => String(s || '').replace(/\s+/g, ' ').trim()
 const originalOf = (paras) => (Array.isArray(paras) ? paras : []).map((p) => (typeof p === 'string' ? p : p?.original || ''))
 const uniqText = (...parts) => [...new Set(parts.map(compact).filter(Boolean))].join('\n')
 const siteOf = (corpus) => SITES.find((s) => s.key === corpus)
+// 门户暂不露出的组(registry portalHidden):og 索引 / 首页计数 / sitemap / llms.txt 都不收
+const HIDDEN_SITES = new Set(SITES.filter((x) => x.portalHidden).map((x) => x.key))
+const HIDDEN_PREFIXES = SITES.filter((x) => x.portalHidden && x.prefix).map((x) => x.prefix)
+const isHiddenHref = (href) => HIDDEN_PREFIXES.some((pre) => href === pre || href.startsWith(pre + '/'))
 const siteLabel = (corpus) => siteOf(corpus)?.portalTitle || corpus
 const homeOf = (corpus) => siteOf(corpus)?.home || `/${corpus}`
 const searchText = (s) => compact(s).toLowerCase().replace(/\s+/g, '')
@@ -850,6 +854,7 @@ function buildOgIndex(records) {
   for (const r of records) {
     if (!r.href || !r.title) continue
     if (r.href.includes('#')) continue          // 段锚共用整页的卡,不单列
+    if (isHiddenHref(r.href)) continue          // 没放出来的组不给爬虫正文,也免得兜底链接把它挂到首页
     const href = normPath(r.href)
     // 副标常常就是站名(章页尤其),那样的卡等于没信息 —— 退回用正文开头当预览。
     const sub = (r.subtitle || '').trim()
@@ -1008,7 +1013,6 @@ function buildOgIndex(records) {
 // 收进 sitemap 等于亲手把它交给搜索引擎。og 索引本就不含它,这里再挡一道,
 // 因为「哪些页该公开」这件事值得写两遍。
 const SITE_ORIGIN = 'https://hexa.gavin.pub'
-const HIDDEN_PREFIXES = SITES.filter((x) => x.portalHidden && x.prefix).map((x) => x.prefix)
 // 2026-10-15 推广第一档:① 按站拆成 sitemaps/<站>.xml,/sitemap.xml 改为索引(单文件五千多条,哪组收录慢一眼看不出);
 // ② 每条带 <lastmod>(取该页数据文件在 git 里最后一次提交的日期 —— 搜索引擎据此决定先回访哪些页);
 // ③ 书页带 <image:image> 指向分享卡(图片搜索也能进来)。git 不可用就不写 lastmod,其余照旧。
@@ -1044,7 +1048,7 @@ function buildSitemap(records) {
     if (!r.href || !r.title) continue
     if (r.href.includes('#')) continue
     if (r.href.startsWith('/books')) continue    // 隐藏书房,不进 sitemap
-    if (HIDDEN_PREFIXES.some((pre) => r.href === pre || r.href.startsWith(pre + '/'))) continue   // 门户暂不露出的组(registry portalHidden),review 通过、去掉标记后自动纳入
+    if (isHiddenHref(r.href)) continue   // 门户暂不露出的组(registry portalHidden),review 通过、去掉标记后自动纳入
     if (byUrl.has(r.href)) continue
     const f = dataFileOf(r)
     const card = r.seo?.type === 'book' && r.seo.corpus && r.seo.slug ? `/og/books/${r.seo.corpus}/${r.seo.slug}.jpg` : null
@@ -1226,6 +1230,7 @@ buildXiangzhuAssets()
 // 只出计数,不出清单,几百字节。
 {
   const nBooks = fs.readdirSync(SRC_DATA)
+    .filter((c) => !HIDDEN_SITES.has(c))
     .map((c) => path.join(SRC_DATA, c, 'classics'))
     .filter(exists)
     .reduce((n, d) => n + fs.readdirSync(d).filter((f) => f.endsWith('.json')).length, 0)
@@ -1243,11 +1248,11 @@ buildXiangzhuAssets()
     debates: exists(debFile) ? (readJson(debFile).topics || []).length : 0,
     mingju: Array.isArray(mj) ? mj.length : (mj?.items?.length || 0),
     concepts: Array.isArray(cp) ? cp.length : (cp?.clusters?.length || 0),
-    groups: new Set(SITES.map((s) => s.group)).size,
+    groups: new Set(SITES.filter((s) => !s.portalHidden).map((s) => s.group)).size,
     shelves: SITES.filter((s) => !s.portalHidden).length,   // 门户书架数(首页 hero / meta description 用)
     // 首页「索引」段用(人物志 / 时间轴计数),与其余数字一样从数据读、不手写
     people: exists(path.join(SRC_DATA, 'renwu.json')) ? (readJson(path.join(SRC_DATA, 'renwu.json')).people || []).length : 0,
-    timeline: exists(path.join(SRC_DATA, 'timeline.json')) ? (readJson(path.join(SRC_DATA, 'timeline.json')).items || []).length : 0,
+    timeline: exists(path.join(SRC_DATA, 'timeline.json')) ? (readJson(path.join(SRC_DATA, 'timeline.json')).items || []).filter((x) => !HIDDEN_SITES.has(x.corpus)).length : 0,
   })
 }
 

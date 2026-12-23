@@ -36,6 +36,8 @@
   --guwen: #7d3b63;
   /* 命理学组(观数,二十五期骨架)。星夜靛蓝,与既有诸色区分度高、不与任何现有 accent 撞色。 */
   --mingli: #3f4577;
+  /* 蒙学(观蒙):新竹绿,比儒的苍绿更黄更亮,取初生之意 */
+  --meng: #587a1f;
   --ochre: #b08d57;
   --line: #e4ddce;
   /* 正文衬线。自托管的 Noto Serif SC(@fontsource 分片)一个 CJK 扩展 B–I 区的字都不含,
@@ -118,6 +120,7 @@
   --zhongyi: #c89274;
   --moulue: #9b96a8;
   --mingli: #979ed4;
+  --meng: #96c168;
   --ochre: #c2a36e;
   --line: #37322a;
 }
@@ -148,6 +151,7 @@
     --zhongyi: #c89274;
     --moulue: #9b96a8;
     --mingli: #979ed4;
+    --meng: #96c168;
     --ochre: #c2a36e;
     --line: #37322a;
   }
@@ -3750,6 +3754,7 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 [data-site="yuanqu"] { --cinnabar: var(--yuanqu); --cinnabar-bg: color-mix(in srgb, var(--yuanqu) 9%, transparent); }
 [data-site="guwen"] { --cinnabar: var(--guwen); --cinnabar-bg: color-mix(in srgb, var(--guwen) 9%, transparent); }
 [data-site="mingli"] { --cinnabar: var(--mingli); --cinnabar-bg: color-mix(in srgb, var(--mingli) 9%, transparent); }
+[data-site="meng"] { --cinnabar: var(--meng); --cinnabar-bg: color-mix(in srgb, var(--meng) 9%, transparent); }
 /* 总门户:中立全组枢纽,主色取墨调,不偏向任一分站 */
 [data-site="portal"] { --cinnabar: var(--ink-soft); --cinnabar-bg: color-mix(in srgb, var(--ink-soft) 8%, transparent); }
 /* 左上角「观象」印章不跟门户的墨调走,用首页缘起块那枚印的真朱砂(owner 2026-10-01:「用主页观象的红色,不要灰色」) */
