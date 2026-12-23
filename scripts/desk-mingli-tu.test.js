@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { checkTu, placeTu, TU_KINDS, TU_ICONS } from './desk/mingli-tu.mjs'
+import { buildTu, checkTu, placeTu, TU_KINDS, TU_ICONS } from './desk/mingli-tu.mjs'
 
 const book = { chapters: [{ no: 1, segs: [{ o: '甲木参天，脱胎要火。' }, { o: '子午冲，火炽乘龙。' }] }] }
 const base = { ch: 1, seg: 0, k: '甲木参天', title: '一棵大树', kind: 'xiang', items: [{ icon: 'tree', t: '甲', o: '甲木参天' }, { icon: 'sun', t: '丙', o: '脱胎要火' }] }
@@ -32,6 +32,24 @@ describe('原文旁的图:闸', () => {
     expect(errs({ kind: 'hill', items: undefined, pts: [{ t: '春', n: '旺', h: 1 }, { t: '夏', n: '休', h: 0.5 }] })).toBe('')
     expect(errs({ kind: 'hill', items: undefined, pts: [{ t: '春', n: '旺', h: 3 }, { t: '夏', n: '休', h: 0.5 }] })).not.toBe('')
     expect(errs({ kind: 'vs', items: undefined, l: { head: '俗说', items: [{ icon: 'tree', t: '甲' }] } })).not.toBe('')
+  })
+  it('我方文字的弯引号拦下,照引原文里的不拦', () => {
+    expect(errs({ say: '这叫“脱胎”' })).toContain('弯引号')
+    expect(errs({ say: '这叫「脱胎」' })).not.toContain('弯引号')
+  })
+  it('十二宫中间的字:字符串或数组,行数字数有限', () => {
+    const gong = (center) => errs({ kind: 'gong', cells: { 寅: '命' }, center })
+    expect(gong('一左一右')).toBe('')
+    expect(gong(['男从寅起', '女从申起'])).toBe('')
+    expect(gong({ t: '一' })).toContain('center')
+    expect(gong(['一', '二', '三', '四', '五'])).toContain('center')
+    expect(gong('这一行字实在是太长了一些')).toContain('center')
+  })
+  it('中间写成数组的,进包换成带换行的一串', () => {
+    const cs = ['wuxingdayi', 'lixuzhong', 'ziwei'].flatMap((id) => buildTu(id)).filter((t) => t.center)
+    expect(cs.length).toBeGreaterThan(0)
+    for (const t of cs) expect(typeof t.center).toBe('string')
+    expect(cs.some((t) => t.center.includes('\n'))).toBe(true)
   })
   it('一段至多两张', () => expect(checkTu([base, base, base], book).join()).toContain('最多两张'))
 })

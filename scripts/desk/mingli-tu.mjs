@@ -74,6 +74,8 @@ export function buildTu(id, base, book) {
     const at = o ? placeTu(o, [t.k, ...quotes(t, o), ...(t.basis || [])]) : null
     if (at) t.at = at
     delete t.basis; delete t.fixed
+    // 中间几行字:真源里可以写数组,进包一律换成带换行的一串(装着旧版 App 的也画得出)
+    if (Array.isArray(t.center)) t.center = t.center.join('\n')
   }
   const all = [...hand, ...auto].sort((a, b) => a.ch - b.ch || a.seg - b.seg)
   return all.length ? all : null
@@ -149,6 +151,8 @@ export function checkTu(tu, book) {
         if (key === 'r' && !TU_RELS.includes(v)) err(`关系「${v}」不认识`)
         if (!['kind', 'icon', 'k', 'id', 'a', 'b', 'c', 'x', 'y', 'wx', 'r', 'dir', 'ref', 'form'].includes(key)) {
           chars += [...v].length
+          // 我方的话一律直角引号;弯引号只出现在照引原文里
+          if (key !== 'o' && /[“”‘’]/.test(v) && !inText(v)) err(`我方文字用了弯引号,换成「」:${v}`)
           if (key !== 'o') for (const w of TU_RED) if (v.includes(w) && !inText(v)) err(`我方文字有断语用字「${w}」:${v}`)
         }
         if (/[,;:?!()]/.test(v) && /[一-鿿]/.test(v) && key !== 'o' && key !== 'k') err(`半角标点:${v}`)
@@ -182,7 +186,12 @@ export function checkTu(tu, book) {
       case 'hill': if (t.pts) { if (!(t.pts.length >= 2 && t.pts.length <= 8 && t.pts.every((x) => x.t && typeof x.h === 'number' && x.h >= 0 && x.h <= 1))) err('pts 要 [{t,n,h}] 2–8 处,h 在 0–1'); break } for (const x of [...(t.lit || []), ...Object.keys(t.notes || {})]) if (!STAGES.includes(x)) err(`「${x}」不是十二位之一`); if (t.gan && !GAN.includes(t.gan)) err('gan 不对'); break
       case 'zhi': for (const l of t.links || []) if (!zs(l.a) || l.a.length < 2 || l.a.length > 3) err('links[].a 要 2–3 个地支'); if (!t.links?.length && !t.lit?.length) err('空图'); break
       case 'bar': if (!(t.parts?.length >= 2 && t.parts.length <= 6)) err('parts 2–6 段'); break
-      case 'gong': for (const z of [...Object.keys(t.cells || {}), ...(t.lit || []), ...(t.path || []), ...(t.main ? [t.main] : [])]) if (!ZHI.includes(z)) err(`「${z}」不是地支`); break
+      case 'gong':
+        if (t.center != null) {
+          const ls = Array.isArray(t.center) ? t.center : String(t.center).split('\n')
+          if (!ls.length || ls.length > 4 || ls.some((l) => typeof l !== 'string' || !l.trim() || [...l].length > 9)) err('center 要字符串(换行分行)或字符串数组,至多四行、每行至多九个字')
+        }
+        for (const z of [...Object.keys(t.cells || {}), ...(t.lit || []), ...(t.path || []), ...(t.main ? [t.main] : [])]) if (!ZHI.includes(z)) err(`「${z}」不是地支`); break
       case 'yao': for (const g of [t.ben, ...(t.bian ? [t.bian] : [])]) if (!GUA_NAMES.has(g)) err(`卦名「${g}」要用单称(姤、同人……)`); for (const m of t.marks || []) if (!(m.p >= 1 && m.p <= 6)) err('marks[].p 1–6'); break
       case 'pan': {
         if (!(t.p?.length === 4 && t.p.every((p) => GAN.includes(p[0]) && ZHI.includes(p[1])))) err('p 要四柱')
