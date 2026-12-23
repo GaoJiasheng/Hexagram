@@ -57,7 +57,10 @@ final class ReaderModel {
     @ObservationIgnored private var prefetch: (ch: Int, layout: ChapterLayout?, task: Task<Void, Never>)?
     /// 下一章预排好了(仿真翻页借此把下一页先备好,见 FoldPageViewController.prepareSoon)。
     @ObservationIgnored var onPrefetched: (() -> Void)?
-    @ObservationIgnored private var anchorSeg = 0
+    @ObservationIgnored private var anchorSeg = 0 { didSet { anchorOff = 0 } }
+    /// 翻到的那一页页首是这一段原文的第几个字(utf16)。开关「译」和图、换字号、转屏重排后回到这个字所在的页;
+    /// 一段占十几页的书(三命通会、五行大义)只按段回位会被甩回段首。跳转(改 anchorSeg)自动归零,照旧落在段首。
+    @ObservationIgnored private var anchorOff = 0
     /// 「回到原处」:从查本书跳走前的位置(章、页、页首段、当时那一章的排版对象)。翻几页后自己消失。
     private(set) var returnPoint: PageRef?
     @ObservationIgnored private var returnSeg = 0
@@ -592,7 +595,7 @@ final class ReaderModel {
     }
 
     private func finishRebuild(_ then: (() -> Void)? = nil) {
-        current = PageRef(ch: current.ch, page: layout(current.ch).page(forSeg: anchorSeg))
+        current = PageRef(ch: current.ch, page: layout(current.ch).page(forSeg: anchorSeg, off: anchorOff))
         layoutVersion += 1
         remember()   // 一打开就算读到这里
         then?()
@@ -724,7 +727,11 @@ final class ReaderModel {
     /// 翻到了某一页:记住位置(章 + 段),立即落盘。
     func landed(on r: PageRef) {
         current = r
-        if !isEndPage(r) { anchorSeg = layout(r.ch).firstSeg[r.page] }
+        if !isEndPage(r) {
+            let l = layout(r.ch)
+            anchorSeg = l.firstSeg[r.page]
+            if let p = l.firstPos(page: r.page), p.seg == anchorSeg { anchorOff = p.off }
+        }
         if returnPoint != nil { turnsSinceJump += 1; if turnsSinceJump > 4 { returnPoint = nil } }
         if trail != nil { trailTurns += 1; if trailTurns > 3 { trail = nil } }
         remember()

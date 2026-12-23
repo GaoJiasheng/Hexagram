@@ -273,7 +273,7 @@ struct ReadingSettingsPanel: View {
                     Toggle(isOn: $showTu) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("原文旁的图").font(Fonts.sys(15)).foregroundStyle(Ink.text)
-                            Text("讲到哪一段，图就排在那一段下面；点图看大图").font(Fonts.sys(11.5)).foregroundStyle(Ink.faint)
+                            Text("讲到哪里，图就跟在哪里；点图看大图").font(Fonts.sys(11.5)).foregroundStyle(Ink.faint)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }

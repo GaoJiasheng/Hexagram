@@ -37,7 +37,7 @@ describe('原文旁的图:闸', () => {
 })
 
 describe('长段里图放在哪儿', () => {
-  const pad = '其余的话说了很多。'.repeat(20)
+  const pad = '其余的话说了很多。'.repeat(50)
   it('紧跟着它讲的那几句,落在句末', () => {
     const t = `起头一句。甲木参天，脱胎要火。${pad}`
     expect(t.slice(0, placeTu(t, ['甲木参天']))).toBe('起头一句。甲木参天，脱胎要火。')

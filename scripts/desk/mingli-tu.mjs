@@ -25,14 +25,16 @@ const FIG_KINDS = ['cols', 'rows', 'flow', 'tree', 'timeline', 'table', 'gua', '
 export const TU_RED = ['主富贵', '必凶', '必贵', '大吉', '大凶', '此命', '你的命', '你命', '必发', '必败', '主贫', '主夭', '命好', '命不好', '注定', '百发百中', '一定应验', '会发财', '会离婚', '克夫', '克妻', '短命', '长寿']
 
 /** 图放在长段的哪儿:它讲的那几句说完的地方(utf16 位置,正好在句末标点之后);段不长、或说完就到段末的返回 null(排段末)。
- *  words:这张图凭的字句(k 打头)。从 k 起往后接,隔得太远的不接——图紧跟着头一处。 */
+ *  words:这张图凭的字句(k 打头)。k 往后 400 字以内以最后一处为准(一条因果链要等说完);
+ *  再远的,一处接一处隔不过 160 字才接着等(五行一样一样数过去),断开了就不等。 */
 export function placeTu(text, words) {
   if (text.length < 160 || !words[0]) return null
   const first = text.indexOf(words[0])
   if (first < 0) return null
   let end = first + words[0].length
   const rest = words.slice(1).map((w) => [text.indexOf(w), w.length]).filter(([i]) => i >= 0).map(([i, n]) => [i, i + n]).sort((a, b) => a[0] - b[0])
-  for (const [a, b] of rest) if (b > end && a - end <= 160) end = b
+  const from = end
+  for (const [a, b] of rest) if (b > end && (b - from <= 400 || a - end <= 160)) end = b
   const CLOSE = '”」』’）》'
   if (!/[。！？]/.test(text[end - 1]) && !(CLOSE.includes(text[end - 1]) && /[。！？]/.test(text[end - 2] || ''))) {
     const m = /[。！？]/.exec(text.slice(end))
@@ -50,8 +52,8 @@ export function placeTu(text, words) {
   return text.length - end < 80 ? null : end
 }
 
-/** 图里照引的原文(键 o)。 */
-const quotes = (v) => (Array.isArray(v) ? v.flatMap(quotes) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => (k === 'o' && typeof x === 'string' ? [x] : quotes(x))) : [])
+/** 图里照引的原文:任何四字以上、在这一段里一字不差找得到的(我方的话不会撞上)。 */
+const quotes = (v, text) => (typeof v === 'string' ? (v.length >= 4 && text.includes(v) ? [v] : []) : v && typeof v === 'object' ? Object.values(v).flatMap((x) => quotes(x, text)) : [])
 
 /** 真源 → 读法包里的 tu(ref 换成图解本体)。书没有图返回 null。base:组包(穷通的调候表);book:内容包(给了就算图在长段里的位置 at)。 */
 export function buildTu(id, base, book) {
@@ -69,7 +71,7 @@ export function buildTu(id, base, book) {
   // basis(复核时写下的依据原文)、fixed(改过什么)、sure 只留在真源里,不进包
   for (const t of [...hand, ...auto]) {
     const o = book?.chapters.find((c) => c.no === t.ch)?.segs?.[t.seg]?.o
-    const at = o ? placeTu(o, [t.k, ...quotes(t), ...(t.basis || [])]) : null
+    const at = o ? placeTu(o, [t.k, ...quotes(t, o), ...(t.basis || [])]) : null
     if (at) t.at = at
     delete t.basis; delete t.fixed
   }

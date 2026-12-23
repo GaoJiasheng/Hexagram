@@ -50,6 +50,26 @@ final class TransTapTests: XCTestCase {
         XCTAssertNil(m.layout(1).translationRange(seg: 0), "正文里没有展开")
     }
 
+    /// 长段读到后面几页时开关「译」、换字号:留在读到的那几句,不甩回段首;跳转仍落在段首。
+    func testRelayoutKeepsPlaceInsideLongSeg() throws {
+        let m = try model(ch: 1)
+        XCTAssertGreaterThan(m.pageCount(1), 2, "夹具:第 0 段要占三页")
+        m.landed(on: PageRef(ch: 1, page: 2))
+        let at = try XCTUnwrap(m.layout(1).firstPos(page: 2))
+        XCTAssertEqual(at.seg, 0); XCTAssertGreaterThan(at.off, 0)
+        m.toggleTranslation()
+        XCTAssertEqual(m.current.page, m.layout(1).page(forSeg: 0, off: at.off))
+        XCTAssertEqual(m.current.page, 2, "译文排在整段之后,段内各页不动")
+        m.toggleTranslation()
+        XCTAssertEqual(m.current.page, 2)
+        m.relayout(size: CGSize(width: 390, height: 600), fontSize: 30)
+        let now = try XCTUnwrap(m.layout(1).firstPos(page: m.current.page))
+        XCTAssertLessThanOrEqual(now.off, at.off, "那个字就在这一页上")
+        XCTAssertGreaterThan(m.current.page, 2, "字大了,页数往后")
+        m.go(to: Spot(ch: 1, seg: 0, layer: "o", start: 0, end: 2))
+        XCTAssertEqual(m.current.page, 0, "跳到这一段:落在段首")
+    }
+
     /// 段在页中、译文排得下:就地展开,停在同一页,译文就在这一页上。
     func testShortSegExpandsInPlace() throws {
         let m = try model(ch: 2)

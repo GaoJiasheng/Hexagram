@@ -1332,6 +1332,12 @@ final class ChapterLayout {
         return p
     }
 
+    /// 某一段原文的第 off 个字(utf16)落在第几页;off 为 0 就是段首那页。
+    func page(forSeg seg: Int, off: Int) -> Int {
+        guard off > 0, let lr = layerRanges["o\(seg)"], lr.length > 0 else { return page(forSeg: seg) }
+        return page(forCharacter: lr.location + min(local("o\(seg)", off, end: false), lr.length - 1))
+    }
+
     /// 屏上某个字属于第几段(点一段展开译文用);章题、插画返回 nil。
     func seg(atCharacter i: Int) -> Int? {
         guard i >= 0, i < storage.length, let s = storage.attribute(.deskSeg, at: i, effectiveRange: nil) as? Int, s >= 0 else { return nil }
