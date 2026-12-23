@@ -6,7 +6,10 @@ enum TuAuto {
     /// 一章的全部图:段下标 → 图(按出现次序)。
     static func chapter(_ pack: StudyPack, ch: Int, text: @escaping (Int) -> String?, segCount: Int) -> [Int: [Tu]] {
         var out: [Int: [Tu]] = [:]
-        for t in pack.tu where t.ch == ch && t.seg < segCount { out[t.seg, default: []].append(t) }
+        for var t in pack.tu where t.ch == ch && t.seg < segCount {
+            t.cite = !t.k.isEmpty && (text(t.seg)?.count ?? 0) > 300
+            out[t.seg, default: []].append(t)
+        }
         for (i, f) in pack.figs.enumerated() {
             guard f.ch == ch, let s = f.seg, s < segCount, out[s] == nil, Self.staticKits.contains(f.kit) else { continue }
             out[s] = [Tu(id: "f\(i)", ch: ch, seg: s, k: f.k, title: "这一段说的" + (FigKit(rawValue: f.kit)?.title ?? "图"), kind: .kit, d: .object(["fi": .number(Double(i))]))]

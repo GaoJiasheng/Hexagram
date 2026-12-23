@@ -10,7 +10,7 @@ final class TuAttachment: NSTextAttachment {
 
     @MainActor init(tu: Tu, ctx: TuCtx, book: String) {
         self.tu = tu; self.ctx = ctx
-        key = "\(book)|\(tu.id)|\(Int(ctx.width))|\(Int(ctx.u * 100))"
+        key = "\(book)|\(tu.id)|\(tu.hashValue)|\(Int(ctx.width))|\(Int(ctx.u * 100))"
         super.init(data: nil, ofType: nil)
         let size = Self.measure(tu, ctx, key: key)
         bounds = CGRect(origin: .zero, size: size)

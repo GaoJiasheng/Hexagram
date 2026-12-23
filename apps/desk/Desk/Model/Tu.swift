@@ -1,6 +1,6 @@
 import Foundation
 
-/// 原文旁的图(规格 docs/desk-reading-spec.md §6.13;真源 scripts/authored/desk-tu/<书>.json,由 scripts/desk/mingli-tu.mjs 并进读法包 `tu`)。
+/// 原文旁的图(规格 docs/desk-reading-spec.md §6.14;真源 scripts/authored/desk-tu/<书>.json,由 scripts/desk/mingli-tu.mjs 并进读法包 `tu`)。
 /// 一图只讲一件事:题(今天的话)+ 画 + 一句说明;图里标的原文字句是那一段原文的子串(出包时逐条核)。
 /// 图的内容全在数据里,画法在 Reader/MingliKit/Tu/:加图只加数据。不认识的 kind 整条略过(老 App 遇到新画法不受影响)。
 struct Tu: Decodable, Hashable, Identifiable {
@@ -27,6 +27,8 @@ struct Tu: Decodable, Hashable, Identifiable {
     var say: String
     var kind: Kind
     var d: JSONValue
+    /// 图所在的那一段很长(图排在段末,离那句话远):把 k 那几个字印在图下,读者知道说的是哪一句。
+    var cite = false
 
     init?(_ v: JSONValue, index: Int) {
         guard let ch = v["ch"]?.int, let seg = v["seg"]?.int, let kind = Kind(rawValue: v["kind"]?.string ?? "") else { return nil }

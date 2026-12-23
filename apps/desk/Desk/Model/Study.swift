@@ -480,7 +480,7 @@ struct StudyPack: Decodable {
     /// 本章图 / 段尾图(机算,观数第 3 批;规格 §6.10):seg 为 nil 的排在章首「本章图」条上,有 seg 的在那一段段尾一枚「图」。
     /// kit 是底座件名(MingliKit 的十件之一),s 是件的初始状态,lit 是高亮的几项;why 一句说是什么,k 是依据(章题或原文子串)。
     var figs: [Fig] = []
-    /// 原文旁的图(规格 §6.13;真源 scripts/authored/desk-tu)。不认识的画法略过。
+    /// 原文旁的图(规格 §6.14;真源 scripts/authored/desk-tu)。不认识的画法略过。
     var tu: [Tu] = []
     struct Fig: Decodable, Hashable {
         var ch: Int
