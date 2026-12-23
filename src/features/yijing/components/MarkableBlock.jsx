@@ -20,6 +20,7 @@ export default function MarkableBlock({
   onCopyLink,
   onSetDraft,
   onQuote,
+  hl = null,   // 划线坐标 {'data-hl-ch', 'data-hl-seg'}:本块就是一段(原文 + 译文)时标在容器上
   children,
 }) {
   const marked = !!marks[markKey]
@@ -37,7 +38,7 @@ export default function MarkableBlock({
 
   return (
     <>
-      <div className="detail-quotable" id={anchorOnParent ? undefined : anchorId}>
+      <div className="detail-quotable" id={anchorOnParent ? undefined : anchorId} {...hl}>
         {children}
         <div className="para-actions">
           <button

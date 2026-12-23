@@ -1464,6 +1464,8 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 .detail-toggle-row {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 18px;
   margin-bottom: 24px;
 }
 
@@ -1471,6 +1473,7 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 
 /* 卦辞/彖/象/爻/文言逐句收藏/批注/分享(与普通经典逐段操作看齐) */
 .detail-quotable { position: relative; display: flex; align-items: flex-start; gap: 8px; }
+.detail-quotable[id] { scroll-margin-top: 84px; }   /* #line3 一类深链:让开吸顶导航 */
 .detail-quotable > *:first-child { flex: 1 1 auto; min-width: 0; }
 .detail-quotable:hover .para-actions, .detail-quotable:focus-within .para-actions { opacity: 1; }
 @media (hover: none) { .detail-quotable .para-actions { opacity: 1; } }

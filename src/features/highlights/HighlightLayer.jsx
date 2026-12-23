@@ -9,7 +9,7 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { addHighlights, updateHighlight, deleteHighlight } from '../yijing/storage.js'
 import { HL_COLORS, clampColor, hasNote, locate, makeRecords } from './hlCore.js'
-import { LAYER_SEL, layerMap, rangeOf, rangeHit, selectionPieces, pieceRange, paraEl, canPaint } from './hlDom.js'
+import { layerEl, layerMap, rangeOf, rangeHit, selectionPieces, pieceRange, canPaint } from './hlDom.js'
 import { loadZhajiMap, deskCoord } from './zhajiMap.js'
 import ColorDot from './ColorDot.jsx'
 import './highlights.css'
@@ -50,8 +50,8 @@ export function NoteEditor({ initial = '', quote = '', onSave, onCancel }) {
 }
 
 /**
- * 阅读页挂一个。root:阅读页根元素的 ref(段容器带 data-hl-ch / data-hl-seg);corpus / slug:站内书;
- * chapters:这本书的章(取每段原文 / 译文核对页面上的字);all:useHighlights() 的结果(阅读页已订阅,传下来免得订两份)。
+ * 阅读页(与易经卦页)挂一个。root:阅读页根元素的 ref(段的两种标法见 hlDom.js);corpus / slug:站内书;
+ * chapters:这本书的章(取每段原文 / 译文核对页面上的字;卦页传本卦一章,paragraphs = hexSegs(卦));all:useHighlights() 的结果(阅读页已订阅,传下来免得订两份)。
  */
 export default function HighlightLayer({ rootRef, corpus, slug, chapters, all }) {
   const mine = useMemo(() => Object.values(all || {}).filter((h) => h.corpus === corpus && h.slug === slug && (h.layer === 'o' || h.layer === 't')),
@@ -86,8 +86,7 @@ export default function HighlightLayer({ rootRef, corpus, slug, chapters, all })
         const k = `${h.ch}:${h.seg}:${h.layer}`
         let map = maps.get(k)
         if (map === undefined) {
-          const para = paraEl(root, h.ch, h.seg)
-          const el = para?.querySelector(LAYER_SEL[h.layer])
+          const el = layerEl(root, h.ch, h.seg, h.layer)
           map = el ? layerMap(el, getText(h.ch, h.seg, h.layer)) : null
           maps.set(k, map)
         }

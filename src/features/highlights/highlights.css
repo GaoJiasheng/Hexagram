@@ -1,33 +1,56 @@
 /* 划线与批注(与「观象 · 书桌」同色:四色黄绿蓝红,浅色底 / 深色底各一套;实色给小圆点与批注下划线)。
-   ::highlight 里不靠 var()(各浏览器对高亮伪元素取自定义属性的时机不一),浅深两套各写一遍;深色 = 观水档与「跟随系统」的暗色。 */
+   ::highlight 里不靠 var()(各浏览器对高亮伪元素取自定义属性的时机不一),浅深两套各写一遍;深色 = 观水档与「跟随系统」的暗色。
+   有批注的(gx-hln-*)靠下划线区分,**必须拆成 text-decoration-line / -color 单项写**:Safari 18 一代在 ::highlight 里认单项、
+   不认带颜色的简写(WebKit bug 287114);粗细与 offset 在 Safari 里至今不生效(bug 282027),线细一点、贴字一点,仍看得清
+   (iOS 26.4 模拟器 Safari 实看)。Firefox 140–145 整个不画高亮里的下划线(bug 1845446),见下面 @supports 那段。 */
 :root { --hl-fill-0: #F6E2A0; --hl-mark-0: #C99A1E; --hl-fill-1: #D3E8C8; --hl-mark-1: #5C9650; --hl-fill-2: #D0E1F3; --hl-mark-2: #4C7DB4; --hl-fill-3: #F3D2D0; --hl-mark-3: #C25B5E; }
 [data-theme='dark'] { --hl-fill-0: #5A4C25; --hl-mark-0: #E2C060; --hl-fill-1: #2F4630; --hl-mark-1: #8FC583; --hl-fill-2: #2B3E55; --hl-mark-2: #86B0DE; --hl-fill-3: #553032; --hl-mark-3: #E79296; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --hl-fill-0: #5A4C25; --hl-mark-0: #E2C060; --hl-fill-1: #2F4630; --hl-mark-1: #8FC583; --hl-fill-2: #2B3E55; --hl-mark-2: #86B0DE; --hl-fill-3: #553032; --hl-mark-3: #E79296; } }
 ::highlight(gx-hl-0) { background-color: #F6E2A0; }
-::highlight(gx-hln-0) { background-color: #F6E2A0; text-decoration: underline 2px #C99A1E; text-underline-offset: 4px; }
+::highlight(gx-hln-0) { background-color: #F6E2A0; text-decoration-line: underline; text-decoration-color: #C99A1E; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 ::highlight(gx-hl-1) { background-color: #D3E8C8; }
-::highlight(gx-hln-1) { background-color: #D3E8C8; text-decoration: underline 2px #5C9650; text-underline-offset: 4px; }
+::highlight(gx-hln-1) { background-color: #D3E8C8; text-decoration-line: underline; text-decoration-color: #5C9650; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 ::highlight(gx-hl-2) { background-color: #D0E1F3; }
-::highlight(gx-hln-2) { background-color: #D0E1F3; text-decoration: underline 2px #4C7DB4; text-underline-offset: 4px; }
+::highlight(gx-hln-2) { background-color: #D0E1F3; text-decoration-line: underline; text-decoration-color: #4C7DB4; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 ::highlight(gx-hl-3) { background-color: #F3D2D0; }
-::highlight(gx-hln-3) { background-color: #F3D2D0; text-decoration: underline 2px #C25B5E; text-underline-offset: 4px; }
+::highlight(gx-hln-3) { background-color: #F3D2D0; text-decoration-line: underline; text-decoration-color: #C25B5E; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 [data-theme='dark'] ::highlight(gx-hl-0) { background-color: #5A4C25; }
-[data-theme='dark'] ::highlight(gx-hln-0) { background-color: #5A4C25; text-decoration: underline 2px #E2C060; text-underline-offset: 4px; }
+[data-theme='dark'] ::highlight(gx-hln-0) { background-color: #5A4C25; text-decoration-line: underline; text-decoration-color: #E2C060; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 [data-theme='dark'] ::highlight(gx-hl-1) { background-color: #2F4630; }
-[data-theme='dark'] ::highlight(gx-hln-1) { background-color: #2F4630; text-decoration: underline 2px #8FC583; text-underline-offset: 4px; }
+[data-theme='dark'] ::highlight(gx-hln-1) { background-color: #2F4630; text-decoration-line: underline; text-decoration-color: #8FC583; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 [data-theme='dark'] ::highlight(gx-hl-2) { background-color: #2B3E55; }
-[data-theme='dark'] ::highlight(gx-hln-2) { background-color: #2B3E55; text-decoration: underline 2px #86B0DE; text-underline-offset: 4px; }
+[data-theme='dark'] ::highlight(gx-hln-2) { background-color: #2B3E55; text-decoration-line: underline; text-decoration-color: #86B0DE; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 [data-theme='dark'] ::highlight(gx-hl-3) { background-color: #553032; }
-[data-theme='dark'] ::highlight(gx-hln-3) { background-color: #553032; text-decoration: underline 2px #E79296; text-underline-offset: 4px; }
+[data-theme='dark'] ::highlight(gx-hln-3) { background-color: #553032; text-decoration-line: underline; text-decoration-color: #E79296; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) ::highlight(gx-hl-0) { background-color: #5A4C25; }
-  :root:not([data-theme]) ::highlight(gx-hln-0) { background-color: #5A4C25; text-decoration: underline 2px #E2C060; text-underline-offset: 4px; }
+  :root:not([data-theme]) ::highlight(gx-hln-0) { background-color: #5A4C25; text-decoration-line: underline; text-decoration-color: #E2C060; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   :root:not([data-theme]) ::highlight(gx-hl-1) { background-color: #2F4630; }
-  :root:not([data-theme]) ::highlight(gx-hln-1) { background-color: #2F4630; text-decoration: underline 2px #8FC583; text-underline-offset: 4px; }
+  :root:not([data-theme]) ::highlight(gx-hln-1) { background-color: #2F4630; text-decoration-line: underline; text-decoration-color: #8FC583; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   :root:not([data-theme]) ::highlight(gx-hl-2) { background-color: #2B3E55; }
-  :root:not([data-theme]) ::highlight(gx-hln-2) { background-color: #2B3E55; text-decoration: underline 2px #86B0DE; text-underline-offset: 4px; }
+  :root:not([data-theme]) ::highlight(gx-hln-2) { background-color: #2B3E55; text-decoration-line: underline; text-decoration-color: #86B0DE; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   :root:not([data-theme]) ::highlight(gx-hl-3) { background-color: #553032; }
-  :root:not([data-theme]) ::highlight(gx-hln-3) { background-color: #553032; text-decoration: underline 2px #E79296; text-underline-offset: 4px; }
+  :root:not([data-theme]) ::highlight(gx-hln-3) { background-color: #553032; text-decoration-line: underline; text-decoration-color: #E79296; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+}
+
+/* Firefox(140–145 有高亮、没有高亮里的下划线,又没法用脚本探出来):有批注的底色另深一档;新版 Firefox 底色深一档与下划线都有 */
+@supports (-moz-appearance: none) {
+  ::highlight(gx-hln-0) { background-color: #EBC95C; }
+  ::highlight(gx-hln-1) { background-color: #A9D295; }
+  ::highlight(gx-hln-2) { background-color: #A3C6EA; }
+  ::highlight(gx-hln-3) { background-color: #E6A9A6; }
+  [data-theme='dark'] ::highlight(gx-hln-0) { background-color: #7D6A32; }
+  [data-theme='dark'] ::highlight(gx-hln-1) { background-color: #42663F; }
+  [data-theme='dark'] ::highlight(gx-hln-2) { background-color: #3B5A7E; }
+  [data-theme='dark'] ::highlight(gx-hln-3) { background-color: #7A4246; }
+}
+@supports (-moz-appearance: none) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) ::highlight(gx-hln-0) { background-color: #7D6A32; }
+    :root:not([data-theme]) ::highlight(gx-hln-1) { background-color: #42663F; }
+    :root:not([data-theme]) ::highlight(gx-hln-2) { background-color: #3B5A7E; }
+    :root:not([data-theme]) ::highlight(gx-hln-3) { background-color: #7A4246; }
+  }
 }
 
 /* 色点 */
@@ -79,6 +102,7 @@ button.hl-dot:focus-visible { outline: 2px solid var(--ink-soft); outline-offset
 .hl-editor { width: 100%; max-width: 440px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); }
 .hl-editor__quote { margin: 0 0 10px; font-family: var(--font-serif); color: var(--ink-soft); font-size: 0.9rem; line-height: 1.6; }
 .hl-editor__input { width: 100%; box-sizing: border-box; resize: vertical; min-height: 96px; padding: 8px 10px; font: inherit; font-size: 0.95rem; line-height: 1.6; color: var(--ink); background: var(--paper-raised); border: 1px solid var(--line); border-radius: 6px; }
+@media (pointer: coarse) { .hl-editor__input { font-size: 16px; } }   /* 小于 16px 时 iOS 一聚焦就把整页放大、存完也不缩回 */
 .hl-editor__input:focus { outline: none; border-color: var(--ink-soft); }
 .hl-editor__actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 

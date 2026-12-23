@@ -48,6 +48,14 @@ function findRange(needles, hash) {
   if (at) {
     const r = locate(at, needles)
     if (r) return r
+    // 锚只圈住那一段的原文(卦页六爻:译文排在小象之后、不在锚里)→ 同一段(data-hl-ch / data-hl-seg)的别处再找
+    const sg = at.matches('[data-hl-seg]') ? at : at.querySelector('[data-hl-seg]')
+    if (sg) {
+      for (const el of document.querySelectorAll(`[data-hl-ch="${sg.dataset.hlCh}"][data-hl-seg="${sg.dataset.hlSeg}"]`)) {
+        const x = locate(el, needles)
+        if (x) return x
+      }
+    }
   }
   const main = document.querySelector('.app-main') || document.body
   // 先找原文段(读经页 / 卦页),再退到整个正文区(白话页、导读页)
@@ -69,12 +77,16 @@ export function useSearchFlash(location) {
     const later = (fn, ms) => timers.push(setTimeout(fn, ms))
     const clear = () => { boxes.splice(0).forEach((b) => b.remove()) }
     let range = null
+    let was = ''   // 刚找到时选中的字
+    const find = () => { const r = findRange(needles, hash); if (r) { range = r; was = r.toString() } return r }
+    // 命中处的文字节点被重渲染换掉了(详注 / 读法层晚到,把段里的字重新切开):起点没了,或起点还在、终点的节点没了而缩成一截空的——
+    // 两种都按同样的条件重找一次,别让色块停在旧位置或干脆不出(乾九三「终日乾乾，夕惕若」踩过后一种)
+    const refind = () => { if (!range.startContainer.isConnected || range.toString() !== was) find() }
     // 色块跟着文字走:页面仍在排版(上方段落估高变实高)时位置会挪,故存活期内每 150ms 按最新位置挪一次;
     // 行数不变就复用同一批元素只改坐标(闪烁动画不被打断),行数变了才重建
     const place = () => {
       if (!range) return
-      // 命中处的文字节点被重渲染换掉了(读法层晚到、说话人着色把段里的字重新切开):按同样的条件重找一次,别让色块停在旧位置
-      if (!range.startContainer.isConnected) range = findRange(needles, hash) || range
+      refind()
       // 选区整个包住注释气泡一类的 span 时,getClientRects 会把 span 的框和文字的框都交回来 → 去重、去被包含的
       const raw = [...range.getClientRects()].filter((r) => r.width && r.height)
       const rects = raw.filter((r, i) => !raw.some((o, j) => j !== i
@@ -99,15 +111,14 @@ export function useSearchFlash(location) {
     }
     const deadline = Date.now() + 5000
     const tick = () => {
-      range = findRange(needles, hash)
-      if (!range) { if (Date.now() < deadline) later(tick, 150); return }
+      if (!find()) { if (Date.now() < deadline) later(tick, 150); return }
       const host = range.startContainer.parentElement
       host?.scrollIntoView({ block: 'center' })
       // 确保命中处真在屏幕上(owner:要自己滑到这个点):滚动后 content-visibility 的段落才真正排版,
       // 上方段落从估高变实高会把目标挤走——分几次复核,离开屏幕中段就按实际位置再拉回正中,然后重画色块。
       // 只在落地后头 1.5 秒内校正,不跟读者自己的滚动抢。
       const settle = () => {
-        if (!range.startContainer.isConnected) range = findRange(needles, hash) || range
+        refind()
         const r = range.getBoundingClientRect()
         const top = 72, bottom = window.innerHeight - 72   // 顶栏 / 手机底栏各让开
         if (r.height && (r.top < top || r.bottom > bottom)) window.scrollBy(0, r.top + r.height / 2 - window.innerHeight / 2)

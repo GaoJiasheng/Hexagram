@@ -3,13 +3,15 @@ import { analyzePosition, describePosition } from '../engine/positions.js'
 import AnnotatedText from './AnnotatedText.jsx'
 import MarkableBlock from './MarkableBlock.jsx'
 
-export default function LineRow({ line, pos, binary, onHover, isHighlighted, guazhu, xiaoxiangAnchors, lineDetail = null, xiaoxiangDetail = null, spotFor = null, onQuote, markKeyFor, markProps }) {
+export default function LineRow({ line, pos, binary, onHover, isHighlighted, guazhu, xiaoxiangAnchors, lineDetail = null, xiaoxiangDetail = null, spotFor = null, hlFor = () => null, onQuote, markKeyFor, markProps }) {
   const { settings } = useSettings()
   const analysis = analyzePosition(pos, binary)
   const { chips, desc } = describePosition(analysis)
   const isGuazhu = guazhu?.line === pos
   const lineItemId = `line${pos}`
   const xiaoxiangItemId = `${lineItemId}-xiaoxiang`
+  // 划线(highlights/hlDom.js 的标法 ②):爻辞、小象与各自译文四处分标段与层
+  const hlL = hlFor(`l${pos}`), hlX = hlFor(`x${pos}`)
 
   return (
     <div
@@ -35,7 +37,7 @@ export default function LineRow({ line, pos, binary, onHover, isHighlighted, gua
         sourceLabel={line.title}
         onQuote={onQuote}
       >
-        <p className="line-row__text"><AnnotatedText text={line.original} detail={lineDetail} spot={spotFor?.(`l${pos}`)} /></p>
+        <p className="line-row__text" {...hlL} data-hl-layer="o"><AnnotatedText text={line.original} detail={lineDetail} spot={spotFor?.(`l${pos}`)} /></p>
       </MarkableBlock>
       {line.xiaoxiang?.original && (
         <MarkableBlock
@@ -47,7 +49,7 @@ export default function LineRow({ line, pos, binary, onHover, isHighlighted, gua
           sourceLabel={`${line.title} · 小象`}
           onQuote={onQuote}
         >
-          <p className="line-row__xiaoxiang">
+          <p className="line-row__xiaoxiang" {...hlX} data-hl-layer="o">
             {xiaoxiangAnchors?.length || xiaoxiangDetail?.length
               ? <AnnotatedText text={line.xiaoxiang.original} anchors={xiaoxiangAnchors} dict={false} detail={xiaoxiangDetail} spot={spotFor?.(`x${pos}`)} />
               : line.xiaoxiang.original}
@@ -56,9 +58,9 @@ export default function LineRow({ line, pos, binary, onHover, isHighlighted, gua
       )}
       {settings.showTranslation && (
         <>
-          {line.translation && <p className="line-row__translation">〔译〕{line.translation}</p>}
+          {line.translation && <p className="line-row__translation">〔译〕<span {...hlL} data-hl-layer="t">{line.translation}</span></p>}
           {line.xiaoxiang?.translation && (
-            <p className="line-row__translation line-row__translation--xiang">〔象〕{line.xiaoxiang.translation}</p>
+            <p className="line-row__translation line-row__translation--xiang">〔象〕<span {...hlX} data-hl-layer="t">{line.xiaoxiang.translation}</span></p>
           )}
         </>
       )}

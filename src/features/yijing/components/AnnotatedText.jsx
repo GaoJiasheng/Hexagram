@@ -120,6 +120,21 @@ function ZhuTerm({ entry, quiet = false, spot = null, text = '', at = 0, sayCls 
     }
   }, [open])
 
+  // 鼠标从注释词的头一个字起往后拖选(划线)时:落点被归到前一段文字的末尾,而 Chrome 见按下处能聚焦、选区起点却在它外面,就整个不给选。
+  // 按下到松开之间先摘掉 tabindex(鼠标本就靠悬停开气泡,用不着聚焦;触屏与键盘不变),松开即还原。
+  const onPointerDown = (e) => {
+    if (e.pointerType !== 'mouse') return
+    const el = e.currentTarget
+    el.removeAttribute('tabindex')
+    const back = () => {
+      el.setAttribute('tabindex', '0')
+      window.removeEventListener('pointerup', back, true)
+      window.removeEventListener('pointercancel', back, true)
+    }
+    window.addEventListener('pointerup', back, true)
+    window.addEventListener('pointercancel', back, true)
+  }
+
   function onKey(e) {
     if (e.key === 'Escape') setOpen(false)
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(o => !o) }
@@ -133,7 +148,9 @@ function ZhuTerm({ entry, quiet = false, spot = null, text = '', at = 0, sayCls 
         role="button"
         aria-expanded={open}
         aria-label={`注释：${entry.term}`}
-        onMouseEnter={() => { cancelLeave(); gestureOpenedRef.current = !open; setOpen(true) }}
+        onPointerDown={onPointerDown}
+        // 按着键拖过来的是在选字(划线):不弹气泡,免得跟划线的小浮条叠在一起
+        onMouseEnter={(e) => { if (e.buttons) return; cancelLeave(); gestureOpenedRef.current = !open; setOpen(true) }}
         onMouseLeave={scheduleLeave}
         onFocus={() => { gestureOpenedRef.current = !open; setOpen(true) }}
         onBlur={(e) => {

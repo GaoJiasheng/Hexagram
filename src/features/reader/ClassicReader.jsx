@@ -331,6 +331,7 @@ export default function ClassicReader({
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
       const t = e.target
       if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return
+      if (e.shiftKey || e.metaKey || e.ctrlKey || e.altKey) return   // ⇧ + 方向键是在选字(划线),不翻章
       if (document.querySelector('.search-overlay, .settings-overlay, .module-portal, .tour')) return
       const idx = chapters.findIndex((c) => c.no === chapter)
       const dest = e.key === 'ArrowLeft' ? chapters[idx - 1] : chapters[idx + 1]

@@ -1,7 +1,8 @@
 // 单测用的极小 DOM(仓库没装 jsdom,也不为此加依赖):只实现 hlDom.js 用到的那几样——
 // 元素 / 文本节点、closest / contains / querySelector(All)(简单选择器:标签、.类、[属性]、[属性="值"],逗号并列)、
 // dataset、createTreeWalker(SHOW_TEXT)、createRange(setStart / setEnd / collapse / comparePoint / intersectsNode / toString)。
-// 边界点比较按「文档序编号」:进元素记一个号、每个字一个号、出元素记一个号。不进产物(只有 *.test.js 引它)。
+// 边界点比较按「文档序编号」:进元素记一个号、每个字一个号、出元素记一个号。不进产物(只有 *.test.js(x) 引它)。
+// fromHtml:把 renderToStaticMarkup 的产物(标签配平、属性一律双引号)读成这套 DOM,单测据此核「页面上的字」。
 
 class N {
   constructor(doc) { this.ownerDocument = doc; this.parentNode = null; this.childNodes = [] }
@@ -98,5 +99,35 @@ export function makeDoc() {
     return r
   }
   doc.el = (tag, attrs, ...kids) => new E(doc, tag, attrs).append(...kids)
+  return doc
+}
+
+const VOID = new Set(['br', 'img', 'input', 'hr', 'meta', 'link', 'source', 'col', 'wbr'])
+const unesc = (s) => s.replace(/&(?:#x([0-9a-fA-F]+)|#(\d+)|(\w+));/g, (m, h, d, n) => {
+  if (h) return String.fromCodePoint(parseInt(h, 16))
+  if (d) return String.fromCodePoint(+d)
+  return { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[n] ?? m
+})
+/** React 静态标记 → doc.body 下的节点;返回 doc。 */
+export function fromHtml(html) {
+  const doc = makeDoc()
+  let cur = doc.body
+  const re = /<!--[\s\S]*?-->|<\/([\w-]+)>|<([\w-]+)((?:\s+[^\s=>/]+(?:="[^"]*")?)*)\s*(\/?)>|([^<]+)/g
+  let last = 0
+  for (let m = re.exec(html); m; m = re.exec(html)) {
+    if (m.index !== last) throw new Error(`fromHtml:读不懂「${html.slice(last, last + 60)}」`)
+    last = re.lastIndex
+    if (m[1]) {
+      if (cur.tag !== m[1].toLowerCase()) throw new Error(`fromHtml:</${m[1]}> 与 <${cur.tag}> 不配`)
+      cur = cur.parentNode
+    } else if (m[2]) {
+      const attrs = {}
+      for (const a of m[3].matchAll(/([^\s=>/]+)(?:="([^"]*)")?/g)) attrs[a[1]] = unesc(a[2] ?? '')
+      const el = new E(doc, m[2].toLowerCase(), attrs)
+      cur.append(el)
+      if (!m[4] && !VOID.has(el.tag)) cur = el
+    } else if (m[5]) cur.append(unesc(m[5]))
+  }
+  if (last !== html.length || cur !== doc.body) throw new Error('fromHtml:没读完')
   return doc
 }

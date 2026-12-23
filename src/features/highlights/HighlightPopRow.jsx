@@ -5,15 +5,16 @@ import { useHighlights } from './useHighlights.js'
 import { boundaries, cuToChar, hasNote, locate } from './hlCore.js'
 import ColorDot from './ColorDot.jsx'
 
-/** spot: {corpus, slug, ch, seg}(BaseSpot);text:该段原文;start / end:注释词在原文里的 UTF-16 起止。 */
+/** spot: {corpus, slug, ch, seg, hlSeg?}(BaseSpot;卦页的 seg 是部位键,划线用的段下标另放 hlSeg);text:该段原文;start / end:注释词在原文里的 UTF-16 起止。 */
 export default function HighlightPopRow({ spot, text, start, end, onPick }) {
   const all = useHighlights()
   const hit = useMemo(() => {
     if (!spot || !text) return null
+    const seg = spot.hlSeg ?? spot.seg
     const b = boundaries(text)
     const a = cuToChar(b, start), z = cuToChar(b, end)
     for (const h of Object.values(all)) {
-      if (h.layer !== 'o' || h.corpus !== spot.corpus || h.slug !== spot.slug || h.ch !== spot.ch || h.seg !== spot.seg) continue
+      if (h.layer !== 'o' || h.corpus !== spot.corpus || h.slug !== spot.slug || h.ch !== spot.ch || h.seg !== seg) continue
       const p = locate(text, h)
       if (p && p.start < z && a < p.end) return h
     }

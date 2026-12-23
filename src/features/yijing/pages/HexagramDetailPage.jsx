@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom'
 import { hexagramSeoTitle } from '../../reader/seoTitle.js'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import HexagramFigure from '../components/HexagramFigure.jsx'
 import TrigramBadge from '../components/TrigramBadge.jsx'
 import ClassicText from '../components/ClassicText.jsx'
@@ -31,6 +31,9 @@ import BaihuaBlock from '../../reader/BaihuaBlock.jsx'
 import QuoteCard from '../../reader/QuoteCard.jsx'
 import { useSettings } from '../SettingsContext.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+import { hexSegs } from '../hexSegs.js'
+import HighlightLayer from '../../highlights/HighlightLayer.jsx'
+import { useHighlights } from '../../highlights/useHighlights.js'
 import CommentSection from '../../comments/CommentSection.jsx'
 
 const MARK_CORPUS = 'yijing'
@@ -114,7 +117,7 @@ export default function HexagramDetailPage() {
   const copiedTimerRef = useRef(null)
   const [tuanOpen, setTuanOpen] = useState(true)
   const [xiangOpen, setXiangOpen] = useState(true)
-  const [wenyangOpen, setWenyangOpen] = useState(false)
+  const [wenyangOpen, setWenyangOpen] = useState(() => hash.startsWith('#wenyan'))
 
   useEffect(() => {
     if (hex) {
@@ -158,6 +161,7 @@ export default function HexagramDetailPage() {
     function onKey(e) {
       const tag = e.target.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return
+      if (e.shiftKey || e.metaKey || e.ctrlKey || e.altKey) return   // ⇧ + 方向键是在选字(划线),不翻卦
       if (e.key === 'ArrowLeft') goPrev()
       if (e.key === 'ArrowRight') goNext()
     }
@@ -173,6 +177,8 @@ export default function HexagramDetailPage() {
       const dx = e.changedTouches[0].clientX - touchStart.x
       const dy = e.changedTouches[0].clientY - touchStart.y
       touchStart = null
+      const sel = document.getSelection()
+      if (sel && !sel.isCollapsed) return   // 正在选字(划线):横拖的是选区,不翻卦
       if (Math.abs(dx) > 60 && Math.abs(dy) < 30) (dx > 0 ? goPrev : goNext)()
     }
 
@@ -192,7 +198,16 @@ export default function HexagramDetailPage() {
   const xzPart = (key) => (hex && xzAll[hex.id]?.[key]) || null
   // 组包(占辞与爻位概念卡):注释气泡里的「概念 ›」;坐标 = 卦序 + 部位键(与详注同)
   useBasePrefetch('yijing', 'hexagrams')
-  const sp = (seg) => (hex ? { corpus: 'yijing', slug: 'hexagrams', ch: hex.id, seg } : null)
+  // 划线与批注(与书桌同一份,highlights 键):段下标 = 书桌这一卦的段次(hexSegs),标在各部位上,页末挂 HighlightLayer
+  const pageRef = useRef(null)
+  const allHighlights = useHighlights()
+  const segs = useMemo(() => hexSegs(hex), [hex])
+  const hlChapters = useMemo(() => (hex ? [{ no: hex.id, paragraphs: segs }] : []), [hex, segs])
+  const segNo = (part) => segs.findIndex((s) => s.part === part)
+  const hlFor = (part) => { const i = segNo(part); return i < 0 ? null : { 'data-hl-ch': hex.id, 'data-hl-seg': i } }
+  const hlCount = Object.values(allHighlights).filter((h) => h.corpus === MARK_CORPUS && h.slug === MARK_SLUG).length
+
+  const sp = (seg) => (hex ? { corpus: 'yijing', slug: 'hexagrams', ch: hex.id, seg, hlSeg: segNo(seg) } : null)
 
   if (!hex) {
     return (
@@ -283,7 +298,7 @@ export default function HexagramDetailPage() {
   }
 
   return (
-    <div className="detail-page">
+    <div className="detail-page" ref={pageRef}>
       {/* 右侧锚点目录 */}
       <nav className="detail-toc" aria-label="页面目录">
         <a href="#judgment">卦辞</a>
@@ -364,6 +379,9 @@ export default function HexagramDetailPage() {
               <span className="switch__knob" aria-hidden="true" />
             </button>
           </label>
+          <Link to="/zhaji" className="read-toolbar__zhaji" title="全部划线与批注(选中原文或译文即可划线)">
+            札记{hlCount > 0 ? ` · ${hlCount}` : ''}
+          </Link>
         </div>
 
         {/* ② 卦辞 */}
@@ -373,6 +391,7 @@ export default function HexagramDetailPage() {
             {...markProps}
             markKey={markKeyFor('judgment')}
             itemId="judgment"
+            hl={hlFor('judgment')}
             anchorOnParent
             original={hex.judgment.original}
             translation={hex.judgment.translation}
@@ -394,6 +413,7 @@ export default function HexagramDetailPage() {
               {...markProps}
               markKey={markKeyFor('tuan')}
               itemId="tuan"
+              hl={hlFor('tuan')}
               anchorOnParent
               original={hex.tuan.original}
               translation={hex.tuan.translation}
@@ -416,6 +436,7 @@ export default function HexagramDetailPage() {
               {...markProps}
               markKey={markKeyFor('daxiang')}
               itemId="daxiang"
+              hl={hlFor('daxiang')}
               anchorId="xiang"
               anchorOnParent
               original={hex.daxiang.original}
@@ -445,6 +466,7 @@ export default function HexagramDetailPage() {
                 lineDetail={xzPart(`l${i + 1}`)}
                 xiaoxiangDetail={xzPart(`x${i + 1}`)}
                 spotFor={sp}
+                hlFor={hlFor}
                 onQuote={openQuote}
                 markKeyFor={markKeyFor}
                 markProps={markProps}
@@ -465,7 +487,7 @@ export default function HexagramDetailPage() {
                   sourceLabel={hex.extra.use.title}
                   onQuote={openQuote}
                 >
-                  <p className="line-row__text"><AnnotatedText text={hex.extra.use.original} detail={xzPart('use')} spot={sp('use')} /></p>
+                  <p className="line-row__text" {...hlFor('use')} data-hl-layer="o"><AnnotatedText text={hex.extra.use.original} detail={xzPart('use')} spot={sp('use')} /></p>
                 </MarkableBlock>
                 {hex.extra.use.xiaoxiang?.original && (
                   <MarkableBlock
@@ -477,7 +499,7 @@ export default function HexagramDetailPage() {
                     sourceLabel={`${hex.extra.use.title} · 小象`}
                     onQuote={openQuote}
                   >
-                    <p className="line-row__xiaoxiang">
+                    <p className="line-row__xiaoxiang" {...hlFor('xuse')} data-hl-layer="o">
                       {getHexAnchors(hex.id, 'xiaoxiang', 'use') || xzPart('xuse')
                         ? <AnnotatedText text={hex.extra.use.xiaoxiang.original} anchors={getHexAnchors(hex.id, 'xiaoxiang', 'use')} dict={false} detail={xzPart('xuse')} spot={sp('xuse')} />
                         : hex.extra.use.xiaoxiang.original}
@@ -486,9 +508,9 @@ export default function HexagramDetailPage() {
                 )}
                 {settings.showTranslation && (
                   <>
-                    {hex.extra.use.translation && <p className="line-row__translation">〔译〕{hex.extra.use.translation}</p>}
+                    {hex.extra.use.translation && <p className="line-row__translation">〔译〕<span {...hlFor('use')} data-hl-layer="t">{hex.extra.use.translation}</span></p>}
                     {hex.extra.use.xiaoxiang?.translation && (
-                      <p className="line-row__translation line-row__translation--xiang">〔象〕{hex.extra.use.xiaoxiang.translation}</p>
+                      <p className="line-row__translation line-row__translation--xiang">〔象〕<span {...hlFor('xuse')} data-hl-layer="t">{hex.extra.use.xiaoxiang.translation}</span></p>
                     )}
                   </>
                 )}
@@ -512,6 +534,7 @@ export default function HexagramDetailPage() {
                     {...markProps}
                     markKey={markKeyFor(`wenyan${i}`)}
                     itemId={`wenyan${i}`}
+                    hl={hlFor(`w${i}`)}
                     original={para.original}
                     translation={para.translation}
                     sourceLabel="文言传"
@@ -594,6 +617,7 @@ export default function HexagramDetailPage() {
           />
         )}
       </div>
+      <HighlightLayer rootRef={pageRef} corpus={MARK_CORPUS} slug={MARK_SLUG} chapters={hlChapters} all={allHighlights} />
     </div>
   )
 }
