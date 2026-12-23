@@ -1,11 +1,14 @@
-新增「温故」：划线与批注汇在一处，按间隔排好温习
+新增「温故」与「沉浸阅读」：划过的句子按间隔排好温习；一屏一段，字大、注译同屏
+· 沉浸阅读：阅读页点「静」，一屏只放一段，译文、注释、概念、典故、互见都在同一屏；长段自动按句切开，译文可收起
 · 温故 · 札记：各书的划线与批注汇成一本，可按书、颜色筛选和搜索，点一条回到原处；可导出为 Markdown 或纯文本
 · 温故 · 温习：把划线做成卡片，按 1、3、7、14、30 天……的间隔排下一次；另有「本周学过的章」，先想一想，再翻开论点与步骤
 · 底部导航（iPad 为左栏）：书桌、温故、统计一点即到
-· 七十九部书都有了「读法」：这本书的形、第二目录、汇读、说话人、论证骨架、背诵与自测，各按每本书自己的样子排
-· 点带注的词可进概念卡，看前置知识与书证；引用他书的地方可点过去看出处；多数门类有「入门十课」
-· 读起来更顺：轻点一段看译文，放不下时在段旁出译文卡；仿真翻页改为整页纸一起折过去；超长章展开全部译文快了四倍多
-· 登录后温习进度也随账号同步；同步只传变动的部分，更省流量
-· 修了一批排版、深色模式、大字号与 iPad 横屏下的问题
+· 新添命理典籍五部：神峰通考、增删卜易、梅花易数、紫微斗数全书、命理探原；八十四部书都有了「读法」
+· 紫微斗数全书添「十二宫安星」：照书中歌诀一步一步演示，每步附原文，只排结构、不作断语
+· 每段一句「这一段讲」；点带注的词可进概念卡，引用他书处可点过去看出处；多数门类有「入门十课」
+· 读起来更顺：轻点一段看译文；仿真翻页改为整页纸一起折过去；超长章展开译文快了四倍多
+· 登录后温习进度与划线随账号同步，与观象网站互通；修了一批排版、深色模式、大字号与 iPad 横屏的问题
 ---REVIEW---
-Feature update to 观象 · 书桌 (Guanxiang Desk), still a native study app distinct from our other app 观象 (pub.gavin.hexa). New in 1.0.1: (1) "温故" (Review), a new top-level section reachable from a tab bar on iPhone and a sidebar on iPad (书桌 · 温故 · 统计): it collects the user's own highlights and notes from all books into one searchable list (tap to jump back to the passage; export as Markdown or plain text), and turns highlights into flash cards scheduled at growing intervals (1, 3, 7, 14, 30 … days). It also lists chapters studied this week for a short recall exercise. No notifications are sent. (2) Per-book reading guides for all 79 bundled texts: structure maps, secondary indexes, grouped passages, speaker highlighting, argument outlines, memorisation and self-quizzes built from the book's own text; glossary cards and cross-references to quoted sources. (3) Reading improvements: tapping a paragraph shows its translation in place or in a small card beside it; the page-curl animation now turns the whole page; expanding all translations in very long chapters is about four times faster. (4) With the optional account, review progress now syncs together with reading progress, and sync only transfers changed records. Content notes unchanged: the Zhouyi and the nine "命理" texts are presented only as original text with translation and annotation for literary and historical study; the app has no divination, fortune-telling or chart-casting features. The classical medical texts are for philological and historical reading only; the app gives no medical advice. Sign-in remains optional; all reading and review features work without an account, with data stored on the device. No new permissions, no ads, no tracking, no third-party analytics SDKs. Demo account unchanged.
+Feature update to 观象 · 书桌 (Guanxiang Desk), a native study app distinct from our other app 观象 (pub.gavin.hexa). New in 1.0.1: (1) "温故" (Review), reachable from a tab bar on iPhone and a sidebar on iPad: it collects the user's own highlights and notes into one searchable list and turns highlights into flash cards scheduled at growing intervals. No notifications are sent. (2) "Immersive reading" (the 静 button on the reading page): one passage per screen in larger type, with translation, notes, glossary terms and cross-references on the same screen. (3) Per-book reading guides for all 84 bundled texts, with structure maps, speaker highlighting, argument outlines, memorisation and self-quizzes built from the book's own text. (4) Five more texts in the "命理" (Chinese destiny-studies literature) group. For one of them, the Ziwei Doushu Quanshu, the reading guide includes an interactive demonstration that replays, step by step, how the book's own verses place the stars in twelve palaces for a date the user types in. (5) Faster rendering and layout fixes. (6) With the optional account, review progress and highlights sync.
+
+Clarification: our notes for 1.0.0 said the app has no chart-casting features. With the demonstration in (4) that is no longer accurate. The demonstration shows structure and the source verse for each step only; it gives no interpretation, prediction or personal reading, the date is neither stored nor transmitted, and there is nothing to buy. The app contains no fortune-telling. The classical medical texts are for philological and historical reading only; the app gives no medical advice. Sign-in remains optional; all features work without an account, with data stored on the device. No new permissions, no ads, no tracking, no third-party analytics SDKs. Demo account unchanged.
