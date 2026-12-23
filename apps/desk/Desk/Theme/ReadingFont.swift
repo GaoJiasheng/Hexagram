@@ -211,6 +211,7 @@ struct ReadingSettingsButton<Label: View>: View {
     var paging = true
     /// 这本书分得出概念词(挂了带概念的组包):多一组「注释」与「只显概念词」开关。
     var conceptLines = false
+    var hasTu = false
     var onChange: () -> Void = {}
     @ViewBuilder let label: () -> Label
     @State private var open = false
@@ -218,7 +219,7 @@ struct ReadingSettingsButton<Label: View>: View {
         Button { open = true } label: { label() }
             .accessibilityLabel("阅读设置")
             .popover(isPresented: $open, arrowEdge: .top) {
-                ReadingSettingsPanel(paging: paging, conceptLines: conceptLines, onChange: onChange)
+                ReadingSettingsPanel(paging: paging, conceptLines: conceptLines, hasTu: hasTu, onChange: onChange)
                     .presentationCompactAdaptation(.popover)
             }
     }
@@ -227,8 +228,10 @@ struct ReadingSettingsButton<Label: View>: View {
 struct ReadingSettingsPanel: View {
     var paging = true
     var conceptLines = false
+    var hasTu = false
     var onChange: () -> Void = {}
     @AppStorage(NoteLines.conceptOnlyKey) private var conceptOnly = false
+    @AppStorage(TuLines.key) private var showTu = true
     @AppStorage(TextSize.key) private var size = TextSize.standard.rawValue
     @AppStorage(ReadingFont.key) private var font = ReadingFont.song.rawValue
     @AppStorage(PageTurn.key) private var turn = PageTurn.standard.rawValue
@@ -263,6 +266,21 @@ struct ReadingSettingsPanel: View {
                     if reduceMotion && turn == PageTurn.curl.rawValue {
                         Text("已开「减弱动态效果」，按滑动翻页。").font(Fonts.sys(12)).foregroundStyle(Ink.faint)
                     }
+                }
+            }
+            if hasTu {
+                group("图") {
+                    Toggle(isOn: $showTu) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("原文旁的图").font(Fonts.sys(15)).foregroundStyle(Ink.text)
+                            Text("讲到哪里，图就跟在哪里；点图看大图").font(Fonts.sys(11.5)).foregroundStyle(Ink.faint)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .tint(Ink.cinnabar)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
+                    .accessibilityHint("关掉后，正文里只剩文字")
                 }
             }
             if conceptLines {

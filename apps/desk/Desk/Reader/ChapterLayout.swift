@@ -46,6 +46,8 @@ extension NSAttributedString.Key {
     static let deskRhyme = NSAttributedString.Key("desk.rhyme")
     /// 格律这一段(凡例行与各段下的格律行):值是给读屏念的话。旁白把它单独当一个元素,不并进下一段。
     static let deskProsody = NSAttributedString.Key("desk.prosody")
+    /// 原文旁的图(MingliKit/Tu):值是旁白念的话。
+    static let deskTu = NSAttributedString.Key("desk.tu")
     /// 命例的四柱签(观数,规格 desk-mingli-interactive-design §3 第 1 条):值是读法包 pillars 的全书下标。
     /// 字的五行色由 .foregroundColor 管;每个干支下的小块、整枚的细框与末尾的「›」由 DeskLayoutManager 画(不进排版)。
     static let deskPillar = NSAttributedString.Key("desk.pillar")
@@ -512,6 +514,10 @@ struct ReaderStyle: Equatable {
     var prosody = false
     /// 只显概念词(观数第 3 批 §4 第 3 条,设置里的开关):有组包的书,普通详注的淡点线收起、只留概念词的朱色细线(点字照样出注)。
     var conceptOnly = false
+    /// 原文旁的图(设置里的开关;只有带图的书有):图排在它讲的那一段下面。
+    var tu = false
+    /// 书的第二主色(图里用)。
+    var accent2: UIColor? = nil
 }
 
 /// 注释词下的线(观数第 3 批 §4 第 3 条「点线分层」):这本书挂了带概念的组包时,注的词头是组包概念名 / 别称的画朱色细实线
@@ -1326,6 +1332,12 @@ final class ChapterLayout {
         return p
     }
 
+    /// 某一段原文的第 off 个字(utf16)落在第几页;off 为 0 就是段首那页。
+    func page(forSeg seg: Int, off: Int) -> Int {
+        guard off > 0, let lr = layerRanges["o\(seg)"], lr.length > 0 else { return page(forSeg: seg) }
+        return page(forCharacter: lr.location + min(local("o\(seg)", off, end: false), lr.length - 1))
+    }
+
     /// 屏上某个字属于第几段(点一段展开译文用);章题、插画返回 nil。
     func seg(atCharacter i: Int) -> Int? {
         guard i >= 0, i < storage.length, let s = storage.attribute(.deskSeg, at: i, effectiveRange: nil) as? Int, s >= 0 else { return nil }
@@ -1483,6 +1495,7 @@ final class ChapterLayout {
         let conceptBase: BasePack? = study?.base.flatMap { BaseStore.shared.pack($0) }.flatMap { $0.concepts.isEmpty ? nil : $0 }
         let segFigMap = study?.segFigs(ch: ch.no) ?? [:]
         // 卜筮两本(观数第 5 批):增删的装卦表与例句卦名、梅花的「演算」签。读法包没有这两个键的书是空表,一个字节不变
+        let tuMap = style.tu ? TuLines.chapter(study, ch) : [:]
         let gualiSegMap = study?.gualiSegs(ch: ch.no) ?? [:]
         let gualiHeadMap = study?.gualiHeads(ch: ch.no) ?? [:]
         let meihuaSegMap = study?.meihuaSegs(ch: ch.no) ?? [:]
@@ -2169,6 +2182,7 @@ final class ChapterLayout {
             // 按步分开显示:从这一段中间起的步,在起点处断开另起一段(换段 + 步名行 + 摊开行插进来,不带正文层,
             // 注释、互指、说话人这些已打好的属性随插入自然分在两截上;划线、偏移由 InsertMap 扣回)。
             // 前几截段后留白同段间,译文仍只跟在最后一截后面
+            var stepIns: [(off: Int, len: Int)] = []        // 按步断开时插了多长(后面给图算位置)
             if exSplit {
                 // 一段多节:节的断点与按步断开的断点一起处理。各截先按所属的节打好段落样式与细线,再从后往前插换段 + 步名行 + 节头
                 let L = (s.o as NSString).length
@@ -2228,7 +2242,31 @@ final class ChapterLayout {
                         let chunk = NSMutableAttributedString(string: "\n", attributes: [.font: font, .foregroundColor: style.text, .paragraphStyle: mid, .deskSeg: i])
                         chunk.append(stepHead(b, i, indent))
                         para.insert(chunk, at: at)
+                        stepIns.append((b.off, chunk.length))
                     }
+                }
+            }
+            // 原文旁的图:长段里插在它讲的那几句说完的地方(tu.at,出包时算好);插进来的不带正文层,划线、偏移由 InsertMap 扣回。
+            // 一段多节的(exSplit)各截段落样式不同,仍排段末
+            var tailTu = isTitle ? [] : tuMap[i] ?? []
+            if !exSplit, !tailTu.isEmpty {
+                let L = (s.o as NSString).length
+                let mids = tailTu.filter { ($0.at ?? L) < L && ($0.at ?? 0) > 0 }
+                tailTu.removeAll { t in mids.contains { $0.id == t.id } }
+                for off in Set(mids.compactMap(\.at)).sorted(by: >) {
+                    var at = lead + shift(off, true) + pillarShift(off) + stepIns.filter { $0.off < off }.reduce(0) { $0 + $1.len }
+                    guard at > lead, at <= para.length else { tailTu += mids.filter { $0.at == off }; continue }
+                    // 正好有一处插进来的断行:图自己另起一段,那个断行就不要了(留着会空出一行)
+                    if breaks.contains(off), at < para.length, (para.string as NSString).character(at: at) == 0x2028 { para.deleteCharacters(in: NSRange(location: at, length: 1)) }
+                    at = min(at, para.length)
+                    let head = (para.string as NSString).paragraphRange(for: NSRange(location: at - 1, length: 0)).location
+                    let mid = ((para.attribute(.paragraphStyle, at: at - 1, effectiveRange: nil) as? NSParagraphStyle ?? os).mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
+                    mid.paragraphSpacing = gap
+                    para.addAttribute(.paragraphStyle, value: mid, range: NSRange(location: head, length: at - head))
+                    let font = para.attribute(.font, at: at - 1, effectiveRange: nil) ?? style.face.ui(style.fontSize)
+                    let chunk = NSMutableAttributedString(string: "\n", attributes: [.font: font, .foregroundColor: style.text, .paragraphStyle: mid, .deskSeg: i])
+                    for t in mids where t.at == off { chunk.append(TuLines.block(t, seg: i, study: study, style: style, spacing: gap)) }
+                    para.insert(chunk, at: at)
                 }
             }
             // 段尾图(观数第 3 批 §4 第 2 条):这一段本身是一张表 / 一首口诀的,段尾一枚「图」签(小图标 + 「图」),点了出对应的件、亮这一段说的几项。
@@ -2301,6 +2339,8 @@ final class ChapterLayout {
                 if let rule { tb.addAttribute(.deskRule, value: rule, range: NSRange(location: 0, length: tb.length)) }
                 block.append(tb)
             }
+            // 原文旁的图:原文(与译文)之后、下一段之前(长段里已经插过的不再排)
+            for t in tailTu { block.append(TuLines.block(t, seg: i, study: study, style: style, spacing: gap)) }
             out.append(block)
         }
         return out

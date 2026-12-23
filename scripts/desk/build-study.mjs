@@ -13,6 +13,7 @@
 //   合并后展开整章的层:layers[键].chapters 带 card 的,给这些章的第 0 段补 card(expandLayerCards)。
 // 周易另有四步:卡里引文按 eg.src 回查站内原文、文言分节校验、各卦提要(src/data/yijing/hexagrams.json)——第一期起就有;
 //   外加 marks 由内容包派生(yijingMarks:每段属经属传、段名与卡、爻辞与文言两种节、十翼各篇的卡),App 排版只读它,不再按段名猜。
+import { buildTu } from './mingli-tu.mjs'
 import fs from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
@@ -270,6 +271,8 @@ function attachBase(out0) {
   // 本章图 / 段尾图(观数第 3 批,mingli-figs.mjs)
   const figs = rd(`${out.book}.figs.json`)?.items || []
   // 进阶书各自的形(观数第 4 批,mingli-xing.mjs)
+  // 原文旁的图(scripts/authored/desk-tu,mingli-tu.mjs)
+  const tu = buildTu(out.book, rd(`${g}.base.json`), loadBookPack(out.book))
   const xing = rd(`${out.book}.xing.json`)?.xing || null
   // 卜筮两本的专属数据(观数第 5 批):增删卦例 guali、梅花占例起数 meihua
   const guali = rd(`${out.book}.guali.json`)?.items || []
@@ -289,7 +292,7 @@ function attachBase(out0) {
     out.marks = marks
   }
   // 没有前置条、没有四柱的书也要挂上组包(只有典故的组:古文、诗词曲、儒、法、纵横——不挂的话 App 里这本书的典故永远出不来)
-  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(figs.length ? { figs } : {}), ...(xing ? { xing } : {}), ...(guali.length ? { guali } : {}), ...(meihua.length ? { meihua } : {}), ...(bolun ? { bolun } : {}), ...(qili ? { qili } : {}) }
+  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(figs.length ? { figs } : {}), ...(tu ? { tu } : {}), ...(xing ? { xing } : {}), ...(guali.length ? { guali } : {}), ...(meihua.length ? { meihua } : {}), ...(bolun ? { bolun } : {}), ...(qili ? { qili } : {}) }
 }
 // 属于组包、没有人写真源的书:只含机算键的读法包;全空返回 null
 // 观数组没有人写真源的书(第 4 批并进来的新五本):背诵照观数组那把尺子(mingli-recite.mjs)机取「歌诀」组,够 8 条才出,连同「接下句」自测。

@@ -25,12 +25,14 @@ struct ZenGloss {
     var gists: [String] = []
     var trans: String?
     var transWhole = false
+    /// 原文旁的图(规格 §6.14):落在这一屏的字里的几张。
+    var tus: [Tu] = []
     var notes: [NoteItem] = []
     var links: [Link] = []
     var flaws: [Flaw] = []
     var disclaimers: [String] = []
 
-    var isEmpty: Bool { gists.isEmpty && trans == nil && notes.isEmpty && links.isEmpty && flaws.isEmpty && disclaimers.isEmpty }
+    var isEmpty: Bool { gists.isEmpty && trans == nil && tus.isEmpty && notes.isEmpty && links.isEmpty && flaws.isEmpty && disclaimers.isEmpty }
 }
 
 struct ZenPanel: View {
@@ -56,6 +58,7 @@ struct ZenPanel: View {
                     if !gloss.disclaimers.isEmpty { DisclaimerBanner(lines: gloss.disclaimers, compact: true) }
                     if !gloss.gists.isEmpty { gistBlock }
                     if let t = gloss.trans { transBlock(t) }
+                    if !gloss.tus.isEmpty { ZenTus(tus: gloss.tus, book: book, ch: ch, accent: accent, base: body1) { onTouch(); onAction(.study(.tu(ch, $0))) } }
                     if !gloss.notes.isEmpty { notesBlock }
                     if !gloss.flaws.isEmpty { flawsBlock }
                     if !gloss.links.isEmpty { linksBlock }
@@ -302,5 +305,35 @@ struct FlowChips: Layout {
             s.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(z))
             x += z.width + spacing; row = max(row, z.height)
         }
+    }
+}
+
+// MARK: - 图
+
+/// 解说栏里的图:与阅读页里那一张同一份画,按栏宽排;点开是大图。
+private struct ZenTus: View {
+    let tus: [Tu]
+    let book: String
+    let ch: Int
+    let accent: Color
+    let base: CGFloat
+    var open: (String) -> Void
+    @State private var width: CGFloat = 0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if width > 0 {
+                let w = min(width, 520)
+                let ctx = TuCtx(width: w, u: TuCtx.scale(fontSize: base + 4, width: w), accent: accent, accent2: accent, study: StudyStore.pack(book))
+                ForEach(tus) { t in
+                    Button { open(t.id) } label: { TuView(tu: t, ctx: ctx).contentShape(Rectangle()) }
+                        .buttonStyle(.plain)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(t.spoken).accessibilityHint("点开看大图").accessibilityAddTraits([.isButton, .isImage])
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(GeometryReader { g in Color.clear.onAppear { width = g.size.width }.onChange(of: g.size.width) { _, w in width = w } })
     }
 }

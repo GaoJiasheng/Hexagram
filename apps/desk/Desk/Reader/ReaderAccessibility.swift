@@ -103,6 +103,13 @@ extension TextPageController {
                 els.append(e)
                 return
             }
+            // 原文旁的图:一张图一个元素,念图题、图里的字与说明,动作「看大图」
+            if let say = st.attribute(.deskTu, at: r.location, effectiveRange: nil) as? String {
+                let seg = st.attribute(.deskSeg, at: r.location, effectiveRange: nil) as? Int ?? -1
+                let card = st.attribute(.deskCard, at: r.location, effectiveRange: nil) as? String
+                make(say, r, r, seg, false, card.map { [$0] } ?? [])
+                return
+            }
             // 格律(规格 §8.8 W1):凡例与各段下的格律行单独一个元素,念 .deskProsody 给的话(占位的空白与小签念不出意思);
             // 段下的那一行带「逐字格律」动作。不并进前后的段
             if let say = st.attribute(.deskProsody, at: r.location, effectiveRange: nil) as? String {

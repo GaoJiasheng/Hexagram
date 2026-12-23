@@ -730,6 +730,25 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 - **引擎与对拍**:App `Model/QiliRules.swift`(纯函数,口径同 `mingli-qili.mjs`);夹具 `scripts/desk/study/derive-qili-fixtures.mjs` → `DeskTests/Fixtures/qili-fixtures.json`:书中 31 例与所在段原文、站内 `monthGan` / `hourGan` 全表、lunar-javascript 八字 711 个取样的胎元 / 胎息 / 命宫(书中胎元、推息、心算命宫三条与之全同),神峰几段的机算 says。`QiliRulesTests`:31 例逐一复现、手掌法与心算法命宫 144 种 / 小限 1728 种全同、每一步都挂原文且人话无断语字。
 - **App**:书首页的形——神峰「辟谬 → 立说」(`BolunBoard`:三种声音图例、左右两列、点一条出旧说 / 张楠驳 / 当场所立三句原文,病药说点开即病药件)、探原「全书门目 · 起例」(`QiliForm`:1937 订正本卷上 / 卷下十四门一门一行,一格一篇、点格看篇名,卷首诸序与两跋另列一行「附」;原「八卷存缺」随换底本撤去;起例十一种点一种在下面展开)。件:`BingyaoBoard`(定义两卡、四病四药两排、三对病 → 药)、`QiliDemo`(书中几例可切换,一步一句人话 + 原文 + 图:干支一格一格数过去、手掌十二位上逆数顺数;末步「照书里的规则算得 · 与书里写的相同」;减弱动态效果时整步淡入)。调试 `DESK_QILI_STEP=<步>`、`DESK_FORM_PICK=<演示键 / 条目键>`。
 
+### 6.14 观数:原文旁的图 `tu`(2026-12-24)
+
+讲到哪一段,图就排在那一段原文下面,不点也看得懂。十四本命理都有;审计、取舍、逐张依据的总表在 `docs/desk-mingli-depth-2026-12.md`。
+
+- **真源** `scripts/authored/desk-tu/<书>.json`:`{ book, tu: [ … ], dropped?: [{ ch, seg, title, why }] }`。一张图:
+  `{ ch, seg, from?, k, title, say?, kind, …画法参数, basis: [原文…], fixed? }`。`k` 是落在这一段的哪几个字;`from` 可往前带至多 12 段(图讲的是连着几段);`basis` 是依据的同章原文;`fixed` 是复核改了什么(新画的写「新画」,同文移用的写明来自哪本)。后三样(`basis / fixed / dropped`)只留在真源,不进包。
+- **画法 `kind`**:
+  - 结构:`fig`(白话图解同款 `cols / rows / flow / tree / timeline / table / gua / ring / notes`;也可只写 `ref` 指 `desk-figs/<书>.json` 的键)· `rel`(`nodes[{id,t,x,y,sub?,wx?,lit?,icon?}]` + `links[{a,b,r,t?,no?}]`,`r` 只认 生克泄合冲护助根透刑害制化到,`no` 打叉表示「不」)· `verse`(`lines[{o,say,wx?,icon?}]`,一句原文对一句今天的话)· `vs`(`l{head,items}` 对 `r{head,lines}`:一边俗说,一边书里的反驳)· `ping`(天平,`l / r{t,items}` + `tilt`,正 = 右沉)。
+  - 示意:`jar`(水位)· `hill`(十二长生的坡;给 `pts[{t,n,h}]` 时画任意起伏)· `zhi`(支环连线,`links[{a:[支…],r,wx?,no?,dim?}] / lit / notes / center`,`no` 打叉、`dim` 退淡)· `bar`(一条分几截)· `gong`(十二格,`cells{支:字} / lit / path / center`,每格 ≤ 5 字;`center` 写字符串或数组,≤ 4 行、每行 ≤ 9 字,出包并成一串)· `yao`(六爻,`ben / bian? / marks`)· `pan`(四柱亮字,`p[4] / links / notes`,格名 `g0–g3`、`z0–z3`)。
+  - 图画:`scene`(一景,`main` 日主 + `with` 至多四样)· `xiang`(物象 2–10 样,`items[{icon,t,o?,say?,wx?}]`,小画 26 种,名单在 `TU_ICONS` 与 `TuIcons.swift`)。
+  - 机算的两样不写真源:穷通每月一景(`buildTu` 从组包 `tiaohou` 出,同段有手工图的让开)、梅花占例的本 · 互 · 变(App 的 `TuAuto`)。
+- **规矩**:一图一件事;题 ≤ 24 字、说明 ≤ 90 字;一段至多两张;我方文字说今天的话、全角标点、不出断语(`TU_RED`);书里没有的话不写;各家说法不一的在说明里点明是谁的说法;医药、君臣夫妻之类的比方写明是书里打的比方。
+- **颜色与小画**:`xiang` 的小画与底下的字同一个颜色,标签说的是哪一行,`icon` 与 `wx` 就跟哪一行;与五行无关的比方不给 `wx`(用墨色)。小画不能与原文描写相反(枯木不画活树,溃堤不画挡住水的堤)。一家明说反对的比拟,不在那本书里当它的意思画。我方文字引号一律「」,弯引号只许出现在照引的原文里(闸拦)。
+- **闸**(`scripts/desk/mingli-tu.mjs`,由 `check-desk-study` 调):`checkTu` 查 `k`、一切标 `o` 的字句、线上的字是那一段原文的子串,画法与参数合法,字数,半角标点,断语用字;`checkBasis` 查每张有 `basis` 且逐条在那一章里。**闸查不出「图意对不对」**:加图必须出样张、看着图对原文(因果方向单独再看一遍)。单测 `scripts/desk-mingli-tu.test.js`。
+- **出包**:`node scripts/desk/build-study.mjs [书]`(并进读法包 `tu`)→ `node scripts/build-desk-packs.mjs`。加完图跑 `node scripts/desk/mingli-tu-doc.mjs` 重出总表。
+- **App**:`Model/Tu.swift`(解码,不认识的 `kind` 整条略过,老版本遇到新画法不受影响)、`Reader/MingliKit/Tu/`(画法)。图是 `ChapterLayout` 里的一个附件(`TuAttachment`,看到时才出图),自定义属性 `.deskTu`;不占原文偏移,划线、段号、续读位置不受影响。点图开 `StudyEntry.tu(ch, id)` → `TuPage` 看大图。沉浸阅读在解说栏出同一张图。旁白一张图一个元素,念题、图里的字与说明。阅读设置「原文旁的图」开关,默认开。
+- **图放在哪儿**:短段排在段末(译文之后)。长段(≥ 160 字)里放在**它讲的那几句说完的地方**:出包时 `placeTu` 从 `k` 起,把图里照引的字和 `basis` 在 400 字以内的都并进来(再远的,一处接一处隔不过 160 字才接着并),落到句末、不在引号里断开,写成 `at`(原文 utf16 位置);离段末不到 80 字的仍排段末。App 在那里另起一段插图,前后两截仍是同一段(`InsertMap` 扣回坐标,同「按步分开」那一套)。没处可插、图离 `k` 超过 160 字的,图下才带出 `k` 那几个字。三命、五行大义一段上千字,没有这一条时图最远落在四千字以后。
+- **看样张**:`DESK_DEMO=tudump DESK_BOOK=<书>` 把一本书的图全部导成 png(`Reader/MingliKit/Tu/TuDump.swift`,可调宽度、字号、深浅色)。
+
 ## 7 · 回流网站(2026-12-01)
 
 组包的概念卡、典故、命理入门十课接进网站;小史不回流(网站已有家级导读)。卡里的字一个不动,只换坐标、排版。

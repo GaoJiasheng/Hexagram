@@ -75,6 +75,7 @@ struct ReaderScreen: View {
     @State private var cardDrag: CGFloat = 0
     @AppStorage(DeskGesture.tapChrome.key) private var tapChromeOn = true
     @AppStorage(NoteLines.conceptOnlyKey) private var conceptOnly = false
+    @AppStorage(TuLines.key) private var showTu = true
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     private var sync: SyncEngine { .shared }
 
@@ -162,6 +163,7 @@ struct ReaderScreen: View {
                         .onChange(of: size) { _, s in model.relayout(size: s, fontSize: font, columns: cols, face: face) }
                         .onChange(of: font) { _, f in model.relayout(size: size, fontSize: f, columns: cols, face: face) }   // 换字号:重排,落回同一段
                         .onChange(of: face) { _, f in model.relayout(size: size, fontSize: font, columns: cols, face: f) }   // 换字体:同上
+                        .onChange(of: showTu) { _, v in model.setShowTu(v) }
                         .onChange(of: conceptOnly) { _, v in model.setConceptOnly(v) }   // 只显概念词:注的线在排版里,重排
                 }
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.pageSpace)) } action: { curlFrames.text = $0 }
@@ -926,7 +928,7 @@ struct ReaderScreen: View {
     }
 
     private var settingsButton: some View {
-        ReadingSettingsButton(conceptLines: model.hasConceptLines, onChange: { model.touch() }) {
+        ReadingSettingsButton(conceptLines: model.hasConceptLines, hasTu: model.hasTu, onChange: { model.touch() }) {
             Image(systemName: "textformat.size").font(Fonts.sys(15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                 .foregroundStyle(Ink.text)
                 .background(.ultraThinMaterial, in: Circle())

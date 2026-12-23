@@ -26,6 +26,7 @@ final class ReaderModel {
     /// 格律(规格 §8.8 W1):韵文段下排平仄与韵脚。全书通用一个开关,记在本机(同「显示插画」),默认关。
     private(set) var showProsody = UserDefaults.standard.bool(forKey: ReaderModel.prosodyKey)
     /// 只显概念词(设置里的开关,本机;观数第 3 批点线分层)。
+    private(set) var showTu = UserDefaults.standard.object(forKey: TuLines.key) as? Bool ?? true
     private(set) var conceptOnly = UserDefaults.standard.bool(forKey: NoteLines.conceptOnlyKey)
     static let prosodyKey = "desk.prosody"
     var fontSize: CGFloat = 22
@@ -56,7 +57,10 @@ final class ReaderModel {
     @ObservationIgnored private var prefetch: (ch: Int, layout: ChapterLayout?, task: Task<Void, Never>)?
     /// 下一章预排好了(仿真翻页借此把下一页先备好,见 FoldPageViewController.prepareSoon)。
     @ObservationIgnored var onPrefetched: (() -> Void)?
-    @ObservationIgnored private var anchorSeg = 0
+    @ObservationIgnored private var anchorSeg = 0 { didSet { anchorOff = 0 } }
+    /// 翻到的那一页页首是这一段原文的第几个字(utf16)。开关「译」和图、换字号、转屏重排后回到这个字所在的页;
+    /// 一段占十几页的书(三命通会、五行大义)只按段回位会被甩回段首。跳转(改 anchorSeg)自动归零,照旧落在段首。
+    @ObservationIgnored private var anchorOff = 0
     /// 「回到原处」:从查本书跳走前的位置(章、页、页首段、当时那一章的排版对象)。翻几页后自己消失。
     private(set) var returnPoint: PageRef?
     @ObservationIgnored private var returnSeg = 0
@@ -171,6 +175,8 @@ final class ReaderModel {
         s.showTranslation = showTranslation
         s.prosody = showProsody
         s.conceptOnly = conceptOnly
+        s.tu = showTu
+        s.accent2 = UIColor(book.theme.accent2Color)
         s.fontSize = fontSize
         s.face = face
         s.bookID = book.id
@@ -276,7 +282,7 @@ final class ReaderModel {
     @ObservationIgnored private var flipBack: (key: FlipKey, layout: ChapterLayout)?
     private func flipKey(_ ch: Int) -> FlipKey {
         var st = layoutStyle(ch)
-        st.accent = .clear; st.text = .clear; st.soft = .clear; st.faint = .clear      // 同一本书的颜色不变(每次取都是新的 UIColor 对象,比不出相等)
+        st.accent = .clear; st.accent2 = nil; st.text = .clear; st.soft = .clear; st.faint = .clear      // 同一本书的颜色不变(每次取都是新的 UIColor 对象,比不出相等)
         return FlipKey(ch: ch, style: st, size: pageSize, columns: columns)
     }
     /// 切回去时能直接换上的那一版(没有就 nil)。
@@ -377,6 +383,15 @@ final class ReaderModel {
 
     /// 这本书的注里有没有分得出的概念词(挂了带概念的组包):设置里才出「只显概念词」。
     var hasConceptLines: Bool { StudyStore.pack(book.id)?.base.flatMap { BaseStore.shared.pack($0) }.map { !$0.concepts.isEmpty } ?? false }
+    /// 这本书有没有原文旁的图:设置里才出那个开关。
+    var hasTu: Bool { StudyStore.pack(book.id).map { !$0.tu.isEmpty || !$0.meihua.isEmpty } ?? false }
+    /// 设置里拨了「原文旁的图」:重排,落回原来那一段。
+    func setShowTu(_ on: Bool) {
+        guard on != showTu else { return }
+        showTu = on
+        guard hasTu, isLaidOut else { return }
+        rebuild()
+    }
     /// 设置里拨了「只显概念词」:重排,落回原来那一段(注的线在排版里)。
     func setConceptOnly(_ on: Bool) {
         guard on != conceptOnly else { return }
@@ -580,7 +595,7 @@ final class ReaderModel {
     }
 
     private func finishRebuild(_ then: (() -> Void)? = nil) {
-        current = PageRef(ch: current.ch, page: layout(current.ch).page(forSeg: anchorSeg))
+        current = PageRef(ch: current.ch, page: layout(current.ch).page(forSeg: anchorSeg, off: anchorOff))
         layoutVersion += 1
         remember()   // 一打开就算读到这里
         then?()
@@ -712,7 +727,11 @@ final class ReaderModel {
     /// 翻到了某一页:记住位置(章 + 段),立即落盘。
     func landed(on r: PageRef) {
         current = r
-        if !isEndPage(r) { anchorSeg = layout(r.ch).firstSeg[r.page] }
+        if !isEndPage(r) {
+            let l = layout(r.ch)
+            anchorSeg = l.firstSeg[r.page]
+            if let p = l.firstPos(page: r.page), p.seg == anchorSeg { anchorOff = p.off }
+        }
         if returnPoint != nil { turnsSinceJump += 1; if turnsSinceJump > 4 { returnPoint = nil } }
         if trail != nil { trailTurns += 1; if trailTurns > 3 { trail = nil } }
         remember()
