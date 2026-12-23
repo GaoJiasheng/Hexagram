@@ -272,7 +272,7 @@ function attachBase(out0) {
   const figs = rd(`${out.book}.figs.json`)?.items || []
   // 进阶书各自的形(观数第 4 批,mingli-xing.mjs)
   // 原文旁的图(scripts/authored/desk-tu,mingli-tu.mjs)
-  const tu = buildTu(out.book, rd(`${g}.base.json`))
+  const tu = buildTu(out.book, rd(`${g}.base.json`), loadBookPack(out.book))
   const xing = rd(`${out.book}.xing.json`)?.xing || null
   // 卜筮两本的专属数据(观数第 5 批):增删卦例 guali、梅花占例起数 meihua
   const guali = rd(`${out.book}.guali.json`)?.items || []

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { checkTu, TU_KINDS, TU_ICONS } from './desk/mingli-tu.mjs'
+import { checkTu, placeTu, TU_KINDS, TU_ICONS } from './desk/mingli-tu.mjs'
 
 const book = { chapters: [{ no: 1, segs: [{ o: '甲木参天，脱胎要火。' }, { o: '子午冲，火炽乘龙。' }] }] }
 const base = { ch: 1, seg: 0, k: '甲木参天', title: '一棵大树', kind: 'xiang', items: [{ icon: 'tree', t: '甲', o: '甲木参天' }, { icon: 'sun', t: '丙', o: '脱胎要火' }] }
@@ -34,6 +34,31 @@ describe('原文旁的图:闸', () => {
     expect(errs({ kind: 'vs', items: undefined, l: { head: '俗说', items: [{ icon: 'tree', t: '甲' }] } })).not.toBe('')
   })
   it('一段至多两张', () => expect(checkTu([base, base, base], book).join()).toContain('最多两张'))
+})
+
+describe('长段里图放在哪儿', () => {
+  const pad = '其余的话说了很多。'.repeat(20)
+  it('紧跟着它讲的那几句,落在句末', () => {
+    const t = `起头一句。甲木参天，脱胎要火。${pad}`
+    expect(t.slice(0, placeTu(t, ['甲木参天']))).toBe('起头一句。甲木参天，脱胎要火。')
+  })
+  it('接着讲的字句一并等说完,隔得远的不等', () => {
+    const t = `甲木参天。春不容金。${pad}秋不容土。${pad}`
+    expect(t.slice(0, placeTu(t, ['甲木参天', '春不容金', '秋不容土']))).toBe('甲木参天。春不容金。')
+  })
+  it('不在引号里断开', () => {
+    const t = `书云：“甲木参天。脱胎要火。”又说。${pad}`
+    expect(t.slice(0, placeTu(t, ['甲木参天']))).toBe('书云：“甲木参天。脱胎要火。”')
+  })
+  it('短段、说完就到段末的、找不到的:排段末', () => {
+    expect(placeTu('甲木参天。', ['甲木参天'])).toBe(null)
+    expect(placeTu(`${pad}甲木参天。`, ['甲木参天'])).toBe(null)
+    expect(placeTu(pad, ['甲木参天'])).toBe(null)
+  })
+  it('at 不在句末的闸拦下', () => {
+    expect(errs({ at: 2 })).toContain('不在句末')
+    expect(errs({ at: 99 })).toContain('不在句末')
+  })
 })
 
 describe('真源:每张写明凭哪几句原文', () => {

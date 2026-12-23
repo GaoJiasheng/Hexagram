@@ -29,6 +29,8 @@ struct Tu: Decodable, Hashable, Identifiable {
     var say: String
     var kind: Kind
     var d: JSONValue
+    /// 长段里图放在哪儿:它讲的那几句说完的地方(原文的 utf16 位置,出包时算好、正在句末);没有就排在段末。
+    var at: Int?
     /// 图所在的那一段很长(图排在段末,离那句话远):把 k 那几个字印在图下,读者知道说的是哪一句。
     var cite = false
 
@@ -36,6 +38,7 @@ struct Tu: Decodable, Hashable, Identifiable {
         guard let ch = v["ch"]?.int, let seg = v["seg"]?.int, let kind = Kind(rawValue: v["kind"]?.string ?? "") else { return nil }
         self.ch = ch; self.seg = seg; self.kind = kind; d = v
         k = v["k"]?.string ?? ""; title = v["title"]?.string ?? ""; say = v["say"]?.string ?? ""
+        at = v["at"]?.int
         id = "\(ch)-\(seg)-\(index)"
     }
     init(id: String, ch: Int, seg: Int, k: String = "", title: String, say: String = "", kind: Kind, d: JSONValue) {

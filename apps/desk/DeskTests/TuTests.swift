@@ -77,6 +77,8 @@ final class TuTests: XCTestCase {
         let long = String(repeating: "子午冲", count: 120)
         let m = TuAuto.chapter(p, ch: 1, text: { [long, "短"][$0] }, segCount: 2)
         XCTAssertEqual(m[0]?.first?.cite, true); XCTAssertEqual(m[1]?.first?.cite, false)
+        let q = try pack(#"{"book":"t","tu":[{"ch":1,"seg":0,"k":"子午冲","at":3,"kind":"zhi","title":"冲","links":[{"a":["子","午"],"r":"冲"}]}]}"#)
+        XCTAssertEqual(TuAuto.chapter(q, ch: 1, text: { _ in long }, segCount: 1)[0]?.first?.cite, false, "图就跟在那句后面,不必再印一遍")
         XCTAssertNil(TuAuto.chapter(p, ch: 2, text: { _ in nil }, segCount: 2)[0])
         XCTAssertNil(TuAuto.chapter(p, ch: 1, text: { _ in long }, segCount: 1)[1], "落点出了这一章的段数,不画")
     }
@@ -133,6 +135,39 @@ final class TuTests: XCTestCase {
             XCTAssertLessThanOrEqual(t.bounds.height, size.height, "比一页还高")
         }
         XCTAssertEqual(at, [2, 7])
+    }
+
+    /// 长段里图插在讲到的那一句后面:前后两截都是原文,划线坐标来回换算一字不差。
+    func testMidSegmentFigureKeepsHighlightOffsets() throws {
+        let ch = ColumnLayoutTests.chapter(seed: 5, segs: 12)
+        let seg = try XCTUnwrap(ch.segs.indices.max { ch.segs[$0].o.count < ch.segs[$1].o.count })
+        let o = ch.segs[seg].o as NSString
+        let cut = o.length / 2
+        let json = #"{"book":"tumid","tu":[{"ch":\#(ch.no),"seg":\#(seg),"at":\#(cut),"k":"","kind":"zhi","title":"子午相冲","links":[{"a":["子","午"],"r":"冲"}]}]}"#
+        let f = FileManager.default.temporaryDirectory.appendingPathComponent("tumid.study.json")
+        try Data(json.utf8).write(to: f)
+        let old = ProcessInfo.processInfo.environment["DESK_STUDY"]
+        setenv("DESK_STUDY", f.path, 1)
+        defer { if let old { setenv("DESK_STUDY", old, 1) } else { unsetenv("DESK_STUDY") } }
+        var st = ReaderStyle(); st.bookID = "tumid"; st.fontSize = 22; st.tu = true
+        let l = ChapterLayout(chapter: ch, unit: "章", pageSize: CGSize(width: 360, height: 700), style: st)
+        let whole = try XCTUnwrap(l.range(seg: seg, layer: "o", start: 0, end: ch.segs[seg].o.count))
+        var fig: Int?
+        l.storage.enumerateAttribute(.attachment, in: whole) { v, r, _ in if v is TuAttachment { fig = r.location } }
+        let at = try XCTUnwrap(fig, "图没有插在段中")
+        let n = ch.segs[seg].o.count
+        // 逐字来回:第 i 个字在图之前还是之后都换算得回去
+        for i in 0..<n {
+            let r = try XCTUnwrap(l.range(seg: seg, layer: "o", start: i, end: i + 1))
+            let p = l.pieces(in: r)
+            if let x = p.first { XCTAssertEqual(x.start, i); XCTAssertEqual(x.end, i + 1) }
+        }
+        let head = try XCTUnwrap(l.range(seg: seg, layer: "o", start: 0, end: cut)), tail = try XCTUnwrap(l.range(seg: seg, layer: "o", start: cut, end: n))
+        XCTAssertLessThan(NSMaxRange(head), at); XCTAssertGreaterThan(tail.location, at)
+        // 跨着图划的一条,仍是一条、字一字不差
+        let across = l.pieces(in: whole)
+        XCTAssertEqual(across.count, 1); XCTAssertEqual(across.first?.text, ch.segs[seg].o)
+        if ch.segs.indices.contains(seg + 1) { XCTAssertNotNil(l.originalRange(seg: seg + 1)) }
     }
 
     // MARK: 沉浸阅读

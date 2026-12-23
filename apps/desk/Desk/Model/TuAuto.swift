@@ -8,7 +8,11 @@ enum TuAuto {
     static func chapter(_ pack: StudyPack, ch: Int, text: @escaping (Int) -> String?, segCount: Int) -> [Int: [Tu]] {
         var out: [Int: [Tu]] = [:]
         for var t in pack.tu where t.ch == ch && t.seg < segCount {
-            t.cite = !t.k.isEmpty && (text(t.seg)?.count ?? 0) > 300
+            // 图紧跟着它讲的那几句时不必再印一遍;离得远(没处可插、排在长段段末)才带出那一句
+            if let o = text(t.seg) as NSString?, !t.k.isEmpty, o.length > 300 {
+                let r = o.range(of: t.k)
+                t.cite = r.location != NSNotFound && min(t.at ?? o.length, o.length) - NSMaxRange(r) > 160
+            }
             out[t.seg, default: []].append(t)
         }
         for (i, f) in pack.figs.enumerated() {

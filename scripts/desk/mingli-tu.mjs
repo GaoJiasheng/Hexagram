@@ -24,8 +24,37 @@ const FIG_KINDS = ['cols', 'rows', 'flow', 'tree', 'timeline', 'table', 'gua', '
 /** 我方文字里不许有的断语(比读法包的粗筛再严一点:图上字少,一句断语格外扎眼)。 */
 export const TU_RED = ['主富贵', '必凶', '必贵', '大吉', '大凶', '此命', '你的命', '你命', '必发', '必败', '主贫', '主夭', '命好', '命不好', '注定', '百发百中', '一定应验', '会发财', '会离婚', '克夫', '克妻', '短命', '长寿']
 
-/** 真源 → 读法包里的 tu(ref 换成图解本体)。书没有图返回 null。base:组包(穷通的调候表)。 */
-export function buildTu(id, base) {
+/** 图放在长段的哪儿:它讲的那几句说完的地方(utf16 位置,正好在句末标点之后);段不长、或说完就到段末的返回 null(排段末)。
+ *  words:这张图凭的字句(k 打头)。从 k 起往后接,隔得太远的不接——图紧跟着头一处。 */
+export function placeTu(text, words) {
+  if (text.length < 160 || !words[0]) return null
+  const first = text.indexOf(words[0])
+  if (first < 0) return null
+  let end = first + words[0].length
+  const rest = words.slice(1).map((w) => [text.indexOf(w), w.length]).filter(([i]) => i >= 0).map(([i, n]) => [i, i + n]).sort((a, b) => a[0] - b[0])
+  for (const [a, b] of rest) if (b > end && a - end <= 160) end = b
+  const CLOSE = '”」』’）》'
+  if (!/[。！？]/.test(text[end - 1]) && !(CLOSE.includes(text[end - 1]) && /[。！？]/.test(text[end - 2] || ''))) {
+    const m = /[。！？]/.exec(text.slice(end))
+    if (!m) return null
+    end += m.index + 1
+  }
+  while (CLOSE.includes(text[end] || '\0')) end++
+  // 落在引号里:等引号收了再放
+  const open = (q, z) => text.slice(0, end).split(q).length - text.slice(0, end).split(z).length
+  for (const [q, z] of [['“', '”'], ['「', '」'], ['《', '》'], ['（', '）']]) if (open(q, z) > 0) {
+    const i = text.indexOf(z, end)
+    if (i >= 0 && i - end <= 120) end = i + 1
+    while (/[。！？]/.test(text[end] || '')) end++
+  }
+  return text.length - end < 80 ? null : end
+}
+
+/** 图里照引的原文(键 o)。 */
+const quotes = (v) => (Array.isArray(v) ? v.flatMap(quotes) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => (k === 'o' && typeof x === 'string' ? [x] : quotes(x))) : [])
+
+/** 真源 → 读法包里的 tu(ref 换成图解本体)。书没有图返回 null。base:组包(穷通的调候表);book:内容包(给了就算图在长段里的位置 at)。 */
+export function buildTu(id, base, book) {
   const src = rd(path.join(AUTHORED, `${id}.json`))
   const figs = rd(path.join(FIGS, `${id}.json`)) || {}
   const hand = (src?.tu || []).map((t) => {
@@ -38,7 +67,12 @@ export function buildTu(id, base) {
   })
   const auto = id === 'qiongtong' && base?.tiaohou ? scenes(base.tiaohou.cells, hand) : []
   // basis(复核时写下的依据原文)、fixed(改过什么)、sure 只留在真源里,不进包
-  for (const t of hand) { delete t.basis; delete t.fixed }
+  for (const t of [...hand, ...auto]) {
+    const o = book?.chapters.find((c) => c.no === t.ch)?.segs?.[t.seg]?.o
+    const at = o ? placeTu(o, [t.k, ...quotes(t), ...(t.basis || [])]) : null
+    if (at) t.at = at
+    delete t.basis; delete t.fixed
+  }
   const all = [...hand, ...auto].sort((a, b) => a.ch - b.ch || a.seg - b.seg)
   return all.length ? all : null
 }
@@ -96,6 +130,7 @@ export function checkTu(tu, book) {
     if (from > t.seg || t.seg - from > 12) err(`from ${t.from} 不对`)
     const text = ch.segs.slice(from, t.seg + 1).map((s) => s.o || '').join('\n')
     const inText = (s) => text.includes(s)
+    if (t.at != null && !(Number.isInteger(t.at) && t.at > 0 && t.at < seg.o.length && /[。！？”」』’）》]/.test(seg.o[t.at - 1]))) err(`at ${t.at} 不在句末`)
     if (!t.k || !inText(t.k)) err(`k「${t.k}」不在这一段原文里`)
     if (!t.title || [...t.title].length > 24) err('title 缺或超过 24 字')
     if ([...strip(t.say)].length > 90) err(`say 超过 90 字(${[...t.say].length})`)
@@ -118,7 +153,7 @@ export function checkTu(tu, book) {
       } else if (Array.isArray(v)) v.forEach((x) => walk(x, key, null))
       else if (v && typeof v === 'object') for (const [k2, x] of Object.entries(v)) walk(x, k2, v)
     }
-    const { ch: _c, seg: _s, from: _f, ...rest } = t
+    const { ch: _c, seg: _s, from: _f, at: _a, ...rest } = t
     walk(rest, '', null)
     if (chars > (t.kind === 'fig' ? 330 : 260)) err(`图里字太多(${chars}),一图只讲一件事`)
     const zs = (a) => Array.isArray(a) && a.length > 0 && a.every((z) => ZHI.includes(z) && z.length === 1)
