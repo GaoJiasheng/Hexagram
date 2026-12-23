@@ -18,10 +18,14 @@ import { ROOT, jobDir, rj, wj, len, runUnits, cliOpts } from './jobs-lib.mjs'
 
 const JOB = 'baihua-codex'
 const DIR = jobDir(JOB)
-const BOOKS = ['ziwei', 'tanyuan']   // 次序即跑的次序
+const BOOKS = ['ziwei', 'tanyuan', 'nanjing', 'sanming']   // 次序即跑的次序
+const CORPUS = { nanjing: 'zhongyi' }
+const corpusOf = (b) => CORPUS[b] || 'mingli'
+const TITLE = { ziwei: '紫微斗数全书', tanyuan: '命理探原', nanjing: '难经', sanming: '三命通会' }
 
+const pubOf = (book) => { const f = path.join(ROOT, `src/data/${corpusOf(book)}/baihua/${book}.json`); return fs.existsSync(f) ? rj(f) : {} }
 function parseWf(book) {
-  const s = fs.readFileSync(path.join(ROOT, `scripts/.baihua-mingli-${book}-wf.js`), 'utf8')
+  const s = fs.readFileSync(path.join(ROOT, `scripts/.baihua-${corpusOf(book)}-${book}-wf.js`), 'utf8')
   const grab = (k) => JSON.parse(new RegExp(`const ${k} = (.*)\\n`).exec(s)[1])
   const schemaLit = /const SCHEMA = (\{[\s\S]*?\n\})\n/.exec(s)[1].replace(/\/\/[^\n]*/g, '')
   const schema = new Function(`return ${schemaLit}`)()
@@ -32,9 +36,10 @@ function prep() {
   fs.rmSync(path.join(DIR, 'in'), { recursive: true, force: true })
   let n = 0
   for (const book of BOOKS) {
+    if (!fs.existsSync(path.join(ROOT, `scripts/.baihua-${corpusOf(book)}-${book}-wf.js`))) continue
     const wf = parseWf(book)
-    const have = new Set(Object.keys(rj(path.join(ROOT, `src/data/mingli/baihua/${book}.json`))))
-    const cls = rj(path.join(ROOT, `src/data/mingli/classics/${book}.json`))
+    const have = new Set(Object.keys(pubOf(book)))
+    const cls = rj(path.join(ROOT, `src/data/${corpusOf(book)}/classics/${book}.json`))
     // 全书原文 + 站内译文(瘦身版),供 Codex 自己检索互见材料
     wj(path.join(DIR, 'book', `${book}.json`), { title: cls.title, chapters: cls.chapters.map((c) => ({ no: c.no, title: c.title, paragraphs: c.paragraphs.map((p) => ({ original: p.original, translation: p.translation || '' })) })) })
     for (const u of wf.units) {
@@ -48,7 +53,10 @@ function prep() {
   console.log(`→ ${n} 个单元`)
 }
 
-const band = (c) => c < 150 ? { words: '约 6000–8500 字', min: 4500, figs: '5–7 张', minFig: 4 }
+// 三命卷六有几十条一两句话的格局(最短 16 字),照 6000 字写只会注水:另设两档短的
+const band = (c, book) => book === 'sanming' && c < 60 ? { words: '约 2200–3200 字(原文只有一两句:讲清这个格怎么成立、为什么取这个名、与邻近哪几格同类或相对即可,宁短勿注水)', min: 1700, figs: '2–3 张', minFig: 2 }
+  : book === 'sanming' && c < 150 ? { words: '约 3500–5000 字(原文很短,宁短勿注水)', min: 2700, figs: '3–4 张', minFig: 3 }
+  : c < 150 ? { words: '约 6000–8500 字', min: 4500, figs: '5–7 张', minFig: 4 }
   : c < 1500 ? { words: '约 8000–11000 字', min: 6000, figs: '6–8 张', minFig: 5 }
   : { words: '约 9000–12000 字(长章:分几段,每段挑关键句深读,次要句并讲带过,不必逐句翻全篇)', min: 6500, figs: '6–8 张', minFig: 5 }
 
@@ -60,18 +68,22 @@ const STYLE = `> 玩过角色扮演游戏的人都见过角色卡。最上面一
 > 「横」是「横财」「横祸」的那个横，意思是不按常理、突然而来。前一句讲性情，这一句讲轨迹。书里的推理是一条直线：性子刚，敢冲，所以能「横成」；做事进退不定，守不住，所以又「横破」；起落都快，人就落不了地，于是「飘荡不定」。`
 
 const DOMAIN = {
+  nanjing: '难经这一层要讲透:这一难问的是什么、答案怎样推出来(脉、藏府、经络、荣卫、五输、补泻哪一层),与《素问》《灵枢》相关说法的同异(他书只可概述,不要编造他书原句),在八十一难的分组里居什么位置、与前后哪几难相接。守「研习不诊疗」:只讲古人的说理与医学史,不述疗效、不教诊脉用针、不作养生建议。',
+  sanming: '三命这一层要讲透:本篇的术语 / 格局 / 神煞在八字体系里属哪一层(干支五行、纳音、十神、格局、神煞、古法禄命),万民英引了哪些前人歌诀与说法、怎样取舍,书里自举的例造怎样印证(只照书里说的讲,不替例主下断语),与本书别篇相同或相对的格。底本有异体与误字,释义以站内译文为准。',
   ziwei: '斗数这一层要讲透:星曜在体系里的归类(北斗 / 南斗、主星 / 助星 / 煞星)、与谁成对、被谁制化、庙旺与会照怎样改写本章的断语;赋论里的格局名若本书没有,只能说「后世常称」。',
   tanyuan: '子平这一层要讲透:本篇讲的术语在八字体系里的位置(干支五行、十神、格局、用神、神煞、纳音等哪一层),袁树珊引了谁、按语怎样取舍前人,与本书别篇及《渊海子平》《三命通会》《子平真诠》《滴天髓》的异同(他书只可概述,不要编造他书原句)。',
 }
 
 const BASICS = {
+  nanjing: '寸口脉与寸关尺、三焦命门之争、《难经》旧题秦越人与问答体例、五行配五藏的基础表、与《内经》的关系——',
+  sanming: '万民英其人与本书的汇辑体例、四库本的来历、干支五行与纳音入门、十神总表、古法以年为主与子平以日为主之别——',
   ziwei: '三方四正(本宫 + 两三合宫 + 对宫)、十二宫是什么、庙旺利陷是什么、斗数与子平八字的区别、南斗 / 北斗与主星 / 助星 / 煞星的分类、旧题陈抟实为明清间成书——',
   tanyuan: '袁树珊其人与本书的汇辑体例、1937 订正本、干支五行与生克的入门、十神的总表、子平与斗数之别——',
 }
 function siblings(inp) {
   const rows = []
   const add = (no, d) => d?.subtitle && no !== inp.no && rows.push(`- 第 ${no} 篇:${d.subtitle}`)
-  const pub = rj(path.join(ROOT, `src/data/mingli/baihua/${inp.book}.json`))
+  const pub = pubOf(inp.book)
   for (const [no, d] of Object.entries(pub)) add(Number(no), d)
   const od = path.join(DIR, 'out')
   if (fs.existsSync(od)) for (const f of fs.readdirSync(od).filter((x) => x.startsWith(inp.book + '-'))) { const o = rj(path.join(od, f)); if (!pub[String(o.no)]) add(o.no, o.data) }
@@ -80,8 +92,8 @@ function siblings(inp) {
 
 const instruction = (u) => {
   const inp = rj(path.join(DIR, 'in', u.name + '.json'))
-  const b = band(inp.chars)
-  const bookTitle = inp.book === 'ziwei' ? '紫微斗数全书' : '命理探原'
+  const b = band(inp.chars, inp.book)
+  const bookTitle = TITLE[inp.book]
   let p = inp.draft
   p = p.replace(/配图\(每章 2–4 张,/, `配图(**本篇为加厚版:${b.figs}**,`)
   p = p.replace(/篇幅:[^\n]*/, `篇幅:**加厚版,${b.words}**。`)
@@ -135,13 +147,13 @@ function validate(u, r) {
   const tmp = path.join(DIR, 'tmp', u.name + '.json')
   wj(tmp, r)
   let out = ''
-  try { out = execFileSync('node', ['scripts/check-baihua-draft.mjs', 'mingli', inp.book, String(inp.no), tmp], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) } catch (e) { out = String(e.stdout || '') + String(e.stderr || '') }
+  try { out = execFileSync('node', ['scripts/check-baihua-draft.mjs', corpusOf(inp.book), inp.book, String(inp.no), tmp], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) } catch (e) { out = String(e.stdout || '') + String(e.stderr || '') }
   if (!/✓ 硬项全过/.test(out)) return { ok: false, why: '自查未过:' + out.trim().split('\n').slice(-3).join(' / ').slice(0, 300) }
   const words = Number(/正文约 (\d+) 字/.exec(out)?.[1] || 0), figs = Number(/(\d+) 图/.exec(out)?.[1] || 0), wid = Number(/(\d+) 件/.exec(out)?.[1] || 0)
   const all = JSON.stringify(r)
   if (CURLY.test(all)) return { ok: false, why: '有弯引号' }
   const jg = JARGON.exec(textOf(r)); if (jg) return { ok: false, why: `漏出写作过程用语「${jg[0]}」` }
-  const b = band(inp.chars)
+  const b = band(inp.chars, inp.book)
   if (words < b.min) return { ok: false, why: `正文 ${words} 字,不足 ${b.min}` }
   if (figs + wid < b.minFig) return { ok: false, why: `图 ${figs}+件 ${wid},不足 ${b.minFig}` }
   if (r.featured || r.hero) { delete r.featured; delete r.hero }
@@ -175,7 +187,7 @@ function collect(argv) {
   const d = path.join(DIR, 'out')
   const pick = fs.readdirSync(d).filter((f) => f.endsWith('.json')).map((f) => rj(path.join(d, f)))
     .filter((o) => !o.assembled && (!book || o.book === book) && (from == null || o.no >= from) && (to == null || o.no <= to))
-  const res = pick.map((o) => ({ corpus: 'mingli', book: o.book, no: o.no, featured: false, data: o.data }))
+  const res = pick.map((o) => ({ corpus: corpusOf(o.book), book: o.book, no: o.no, featured: false, data: o.data }))
   const f = path.join(DIR, `result-${book || 'all'}-${pick.map((o) => o.no).join('_').slice(0, 60)}.json`)
   wj(f, res)
   console.log(`→ ${res.length} 章 → ${path.relative(ROOT, f)}\n装:node scripts/assemble-baihua.mjs ${path.relative(ROOT, f)} && node scripts/desk/jobs/baihua-codex.mjs mark ${path.relative(ROOT, f)}`)
