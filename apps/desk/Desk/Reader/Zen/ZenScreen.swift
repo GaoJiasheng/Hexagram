@@ -716,6 +716,16 @@ struct ZenPageView: View {
             _ = p
         }
         if !tj.isEmpty { g.trans = tj; g.transWhole = unit.transWhole }
+        // 原文旁的图:一段切成几屏时,跟着它说的那几个字走;字不在哪一屏里(机算的图)就放在这一段的最后一屏
+        if model.showTu {
+            let all = TuLines.chapter(study, c)
+            for s in Set(unit.segs).sorted() {
+                for t in all[s] ?? [] where unit.parts <= 1 || ZenDeck.holds(t.k, unit: unit, seg: s, in: c) {
+                    var t = t; t.cite = false
+                    g.tus.append(t)
+                }
+            }
+        }
         // 注 · 概念 · 典故
         let base = BaseStore.shared.pack(for: book.id)
         for n in text.notes {

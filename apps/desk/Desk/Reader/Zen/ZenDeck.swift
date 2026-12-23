@@ -141,6 +141,14 @@ enum ZenDeck {
         return (s.label ?? "") + "|" + (layer ?? "")
     }
 
+    /// 一段切成几屏时,某几个字归哪一屏:看它们头一个字落在哪一截里;原文里没有这几个字的归最后一屏。
+    static func holds(_ k: String, unit: ZenUnit, seg: Int, in c: Chapter) -> Bool {
+        guard let o = c.segs[safe: seg]?.o as NSString? else { return false }
+        let r = k.isEmpty ? NSRange(location: NSNotFound, length: 0) : o.range(of: k)
+        guard r.location != NSNotFound else { return unit.part == unit.parts - 1 }
+        return unit.pieces.contains { $0.seg == seg && NSLocationInRange(r.location, $0.range) }
+    }
+
     /// 这一段收句了没有:去掉收引号后以 。！？ 结尾。
     static func endsSentence(_ o: String) -> Bool {
         var s = Substring(o.trimmingCharacters(in: .whitespacesAndNewlines))
