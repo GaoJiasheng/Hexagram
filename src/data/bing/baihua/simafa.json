@@ -1,8 +1,8 @@
 {
  "1": {
   "title": "白话司马法 · 仁本",
-  "subtitle": "一部兵书，为什么开篇先讲「仁」？——读懂中国古人对「打仗」这件事最早的良心拷问",
-  "centralIdea": "在最讲究胜负的兵书里，《司马法》开篇偏要把「仁」立为根本：用兵不是目的而是不得已的手段，一切动武都要受「爱民」「止战」「守礼」的约束——这是古人在思想史上给暴力套上的第一道笼头。",
+  "subtitle": "一部兵书，为什么开篇先讲「仁」？——读懂中国古人对「打仗」这件事很早的一次良心拷问",
+  "centralIdea": "在最讲究胜负的兵书里，《司马法》开篇偏要把「仁」立为根本：用兵不是目的而是不得已的手段，一切动武都要受「爱民」「止战」「守礼」的约束——这是古人在思想史上给暴力套上的一道笼头。",
   "blocks": [
    {
     "type": "lead",
@@ -431,7 +431,7 @@
     "items": [
      "原文出处：《司马法·仁本》第一篇（全书开篇总纲），底本据本站古籍管线录入。",
      "关键句：「以仁为本，以义治之」「以战去战，虽战可也」「国虽大，好战必亡；天下虽安，忘战必危」「狱弭而兵寝，圣德之治也」「敌若伤之，医药归之」。",
-     "《司马法》旧题春秋齐司马穰苴撰，今多认为系战国齐稷下学者整理先代军礼、军法而成，以「军礼」精神为底色，与《孙子兵法》专主谋略者气质有别。",
+     "《司马法》旧题春秋齐司马穰苴撰，《史记》则说是战国时齐威王命大夫追论古代司马兵法、附入穰苴之说而成，以「军礼」精神为底色，与《孙子兵法》专主谋略者气质有别。",
      "白话与义理仅就本章原文疏解，引文逐字取自本站原文段；异说（如成书年代、作者归属）如实并存，不替读者论定。",
      "延伸参看本站《孙子兵法》「不战而屈人之兵」、《道德经》「兵者不祥之器」，可与本篇「以战去战」「兵寝」之旨互证。"
     ]
@@ -629,7 +629,7 @@
    {
     "type": "figure",
     "ftype": "结构图",
-    "svg": "<svg viewBox=\"0 0 560 320\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"280\" y=\"34\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"20\">三代赏罚之别 · 一层层往下走</text><rect x=\"150\" y=\"56\" width=\"260\" height=\"44\" rx=\"6\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"280\" y=\"77\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">有虞氏 · 不赏不罚</text><text x=\"280\" y=\"94\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">至德——光靠德就能带动人</text><line x1=\"280\" y1=\"100\" x2=\"280\" y2=\"118\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><rect x=\"150\" y=\"118\" width=\"260\" height=\"40\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"280\" y=\"137\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">夏 · 赏而不罚（至教）</text><text x=\"280\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">奖善，导向善</text><line x1=\"280\" y1=\"158\" x2=\"280\" y2=\"174\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><rect x=\"150\" y=\"174\" width=\"260\" height=\"40\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"280\" y=\"193\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">殷 · 罚而不赏（至威）</text><text x=\"280\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">惩不善，导向畏</text><line x1=\"280\" y1=\"214\" x2=\"280\" y2=\"230\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><rect x=\"150\" y=\"230\" width=\"260\" height=\"40\" rx=\"6\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"1\"/><text x=\"280\" y=\"249\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">周 · 赏罚兼用（德衰）</text><text x=\"280\" y=\"264\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">两手都上，自觉渐不足恃</text><text x=\"280\" y=\"300\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">越要靠赏罚才管得住，越反衬纯德不够用</text></svg>",
+    "svg": "<svg viewBox=\"0 0 560 320\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"280\" y=\"34\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"20\">四代赏罚之别 · 一层层往下走</text><rect x=\"150\" y=\"56\" width=\"260\" height=\"44\" rx=\"6\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"280\" y=\"77\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">有虞氏 · 不赏不罚</text><text x=\"280\" y=\"94\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">至德——光靠德就能带动人</text><line x1=\"280\" y1=\"100\" x2=\"280\" y2=\"118\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><rect x=\"150\" y=\"118\" width=\"260\" height=\"40\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"280\" y=\"137\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">夏 · 赏而不罚（至教）</text><text x=\"280\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">奖善，导向善</text><line x1=\"280\" y1=\"158\" x2=\"280\" y2=\"174\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><rect x=\"150\" y=\"174\" width=\"260\" height=\"40\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"280\" y=\"193\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">殷 · 罚而不赏（至威）</text><text x=\"280\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">惩不善，导向畏</text><line x1=\"280\" y1=\"214\" x2=\"280\" y2=\"230\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><rect x=\"150\" y=\"230\" width=\"260\" height=\"40\" rx=\"6\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"1\"/><text x=\"280\" y=\"249\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">周 · 赏罚兼用（德衰）</text><text x=\"280\" y=\"264\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">两手都上，自觉渐不足恃</text><text x=\"280\" y=\"300\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">越要靠赏罚才管得住，越反衬纯德不够用</text></svg>",
     "caption": "《天子之义》拿有虞氏与夏商周作梯级对照：从「不赏不罚」到「赏罚兼用」，赏罚手段越重，恰恰反衬人心自觉的递减。"
    },
    {
@@ -1050,7 +1050,7 @@
     "type": "list",
     "ordered": true,
     "items": [
-     "凡事「开局」最值得用心。《定爵》把所有功夫都堆在「开打之前」——定名分、立标准、收人心、备资源。它提醒我们：一开始就把「谁负责什么、做好做坏怎么算」讲清楚，往往比中途补救省力。模糊的开局，常是日后混乱的源头。",
+     "凡事「开局」最值得用心。《定爵》把所有功夫都堆在「开打之前」——定名分、立标准、收游士、备资源。它提醒我们：一开始就把「谁负责什么、做好做坏怎么算」讲清楚，往往比中途补救省力。模糊的开局，常是日后混乱的源头。",
      "「省罚」未必弱于「严刑」。它主张规矩精简、处罚减省，靠的是「抓小、成耻、相利」——把小问题早早盯住、让人有自发的羞耻感、让大家觉得齐心于己有益。这是一种「不靠高压也能让事情转起来」的思路：在古人看来，稳的秩序是大多数人自愿维持的，而不是被吓出来的。",
      "承认「会出岔子」并预先想好怎么补。《定爵》最务实的地方，是结尾那段「正不行则事专，若怠则动之，若疑则变之」——它从不假设一切顺利，而是预演「卡住了从哪儿松、信任崩了还剩什么招」。这种「想在前头」的心态，本身就是古人治理智慧的一面。"
     ]
