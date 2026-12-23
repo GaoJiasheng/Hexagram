@@ -122,7 +122,13 @@ export const BOOKS = [
     // 慕贤「五百年一贤，犹比髆心」:维基底本「也」讹作「心」,古腾堡本《颜氏家训》与王利器集解均作「犹比髆也」(2026-12-07)
     inlineFixes: [{ ch: 7, from: '犹比髆心', to: '犹比髆也', reason: '「也」讹「心」,据古腾堡本 / 集解' }] },
   // 近思录:卷首泄漏的卷名单词段(道体/为学…)dropParaRe 剔;卷首提要(此卷论…)为注本所加、底本含,保留。
-  { slug: 'jinsilu', title: '近思录', pages: JINSI_PAGES, chapterTitles: JINSI_TITLES, dropParaRe: '^(道体|为学|致知|存养|克己|家道|出处|治体|制度|处事|教学|警戒|辨异端|观圣贤)$', exactChapters: 14 },
+  { slug: 'jinsilu', title: '近思录', pages: JINSI_PAGES, chapterTitles: JINSI_TITLES, dropParaRe: '^(道体|为学|致知|存养|克己|家道|出处|治体|制度|处事|教学|警戒|辨异端|观圣贤)$', exactChapters: 14,
+    // 警戒第 30 条「邢恕云……邢曰」:维基底本「邢」讹作「刑」。四库本《近思录》、茅星来《近思录集注》卷十二均作「邢恕云」「邢曰」,
+    // 《二程外书》卷十二同条作「邢七云」「邢曰」;本书他条亦称「邢和叔」「邢七」(2026-12-24)
+    // 致知第 33 条「焞初到」(程颐门人尹焞):维基底本讹作「淳」,四库本、茅星来集注均作「焞」(同日)
+    inlineFixes: [{ ch: 3, from: '淳初到', to: '焞初到', reason: '「焞」讹「淳」,据四库本 / 茅星来集注' },
+      { ch: 12, from: '刑恕云', to: '邢恕云', reason: '「邢」讹「刑」,据四库本 / 茅星来集注' },
+      { ch: 12, from: '刑曰', to: '邢曰', reason: '「邢」讹「刑」,据四库本 / 二程外书' }] },
   // 儒扩(Wave 7):诗经,五经之一,groupPages 按国风/什归组(30 组,305 首)。
   { slug: 'shijing', title: '诗经', groupPages: SHIJING_GROUPS, exactChapters: 30,
     // 《陈风·墓门》:维基编者从段玉裁说、据阜阳汉简把「訊」径改作「誶」,传世《毛诗》作「讯」,改回(2026-12-24)
