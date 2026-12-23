@@ -32,7 +32,7 @@ const NEW14 = new Set(['ru--liji', 'fo--baiyujing', 'xin--xiangshan', 'fa--guanz
 const rows = [
   ['bh', '三命通会、难经白话', 'Claude', bh, bhNames.length, '篇', 16.5, true],
   ['codex', '全站译注核查 · Codex 段(到 95% 停)', 'Codex', byCodex, codexTotal, '单元', 2.9, true],
-  ['mingli', '书桌命理:画图 1012 张', 'Claude', state.mingli?.done || 0, 1, '项', 800, false],
+  ['mingli', '书桌命理:画图 1012 张,按复核意见改', 'Claude', state.mingli?.done || 0, 1, '项', 1000, false],
   ['tureview', '书桌命理:图意独立复核', 'Claude', state.tureview?.done || 0, 25, '份', 8, false],
   ['tr', '新 14 部译文、注释、延伸(含象山断句)', 'Claude', state.tr?.done ?? Math.floor((state.tr?.wfs || []).reduce((a, id) => a + wfDone(id), 0) / 2), 173, '份', 23.3, true],
   ['claude', '全站译注核查 · Claude 接手段', 'Claude', byClaude, order.length - codexTotal, '单元', 8, false],
