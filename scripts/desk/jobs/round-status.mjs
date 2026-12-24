@@ -71,6 +71,8 @@ const rows = [
   ['lttail', '六韬核查附注里的手改', 'Claude', state.lttail?.done || 0, 1, '项', 20, false],
   ['tail14', '道书、佛经短篇核查附注里的手改', 'Claude', state.tail14?.done || 0, 1, '项', 40, false],
   ['tail15', '谋略、中医核查附注里的手改,长短经卷号统一', 'Claude', state.tail15?.done || 0, 1, '项', 50, false],
+  ['tail16a', '滴天髓、穷通、真诠核查附注里的手改', 'Claude', state.tail16a?.done || 0, 1, '项', 40, false],
+  ['tail16b', '三命、神峰、渊海核查附注里的手改', 'Claude', state.tail16b?.done || 0, 1, '项', 50, false],
   ['tail17a', '梅花、增删、紫微核查附注里的手改', 'Claude', state.tail17a?.done || 0, 1, '项', 40, false],
   ['tail17b', '探原、李虚中等五部核查附注里的手改', 'Claude', state.tail17b?.done || 0, 1, '项', 40, false],
   ['names', '清掉没坐实的学者归名(延伸 237 段、注与白话 135 处,加做)', 'Claude', state.names?.done ? 1 : 0, 1, '', 54, false],
