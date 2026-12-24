@@ -1151,42 +1151,17 @@
    },
    {
     "type": "p",
-    "text": "这五条，原文只报了名目，一条也没有展开。下面这张表，中间一栏是站内译文，右边一栏是顺着字面说的大白话，帮着认门用，别当成原文的细则。"
+    "text": "这五条，原文只报了名目，一条也没有展开。下面逐条列出来，先是站内译文，再是顺着字面说的大白话，帮着认门用，别当成原文的细则。"
    },
    {
-    "type": "table",
-    "caption": "夺敌五论：从朝廷一路走到阵前",
-    "head": [
-     "名目",
-     "站内译文",
-     "放到事情里看"
-    ],
-    "rows": [
-     [
-      "庙胜之论",
-      "朝廷定策制胜的谋划",
-      "仗该不该打、凭什么赢，先在朝堂上想透"
-     ],
-     [
-      "受命之论",
-      "受命任将的谋划",
-      "把军队交给谁，交代得清不清楚"
-     ],
-     [
-      "逾垠之论",
-      "越过边境进军的谋划",
-      "什么时候跨出国境，怎么跨出去"
-     ],
-     [
-      "深沟高垒之论",
-      "深挖壕沟、高筑壁垒的谋划",
-      "到了地方先站稳，让人无从下手"
-     ],
-     [
-      "举陈加刑之论",
-      "列阵施加刑杀的谋划",
-      "真到摆开阵势那一刻，怎么动手"
-     ]
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "**庙胜之论**：朝廷定策制胜的谋划。仗该不该打、凭什么赢，先在朝堂上想透。",
+     "**受命之论**：受命任将的谋划。把军队交给谁，交代得清不清楚。",
+     "**逾垠之论**：越过边境进军的谋划。什么时候跨出国境，怎么跨出去。",
+     "**深沟高垒之论**：深挖壕沟、高筑壁垒的谋划。到了地方先站稳，让人无从下手。",
+     "**举陈加刑之论**：列阵施加刑杀的谋划。真到摆开阵势那一刻，怎么动手。"
     ]
    },
    {
@@ -1447,7 +1422,7 @@
    {
     "type": "figure",
     "ftype": "对比",
-    "svg": "<svg viewBox=\"0 0 620 270\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"310\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\" font-weight=\"bold\">尉缭划掉的「靠天」，换上的「靠人」</text><text x=\"155\" y=\"60\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14.5\" font-weight=\"bold\">不靠这些虚的</text><text x=\"460\" y=\"60\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14.5\" font-weight=\"bold\">靠这些实的</text><g font-size=\"15\"><text x=\"155\" y=\"98\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" text-decoration=\"line-through\">择时日</text><text x=\"310\" y=\"98\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">→</text><text x=\"460\" y=\"98\" text-anchor=\"middle\" style=\"fill:var(--ink)\">举贤任能</text><text x=\"155\" y=\"134\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" text-decoration=\"line-through\">靠卜筮</text><text x=\"310\" y=\"134\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">→</text><text x=\"460\" y=\"134\" text-anchor=\"middle\" style=\"fill:var(--ink)\">明法审令</text><text x=\"155\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" text-decoration=\"line-through\">靠祷祠</text><text x=\"310\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">→</text><text x=\"460\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink)\">贵功养劳</text></g><line x1=\"60\" y1=\"196\" x2=\"560\" y2=\"196\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"310\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"16\" font-weight=\"bold\">天时不如地利，地利不如人和</text><text x=\"310\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">圣人所贵，人事而已 · 尉缭子 · 战威</text></svg>",
+    "svg": "<svg viewBox=\"0 0 620 270\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"310\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\" font-weight=\"bold\">尉缭划掉的「靠天」，换上的「靠人」</text><text x=\"155\" y=\"60\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14.5\" font-weight=\"bold\">不靠这些虚的</text><text x=\"460\" y=\"60\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14.5\" font-weight=\"bold\">靠这些实的</text><g font-size=\"15\"><text x=\"155\" y=\"98\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">择时日</text><line x1=\"128\" y1=\"93\" x2=\"182\" y2=\"93\" style=\"stroke:var(--ink-faint)\" stroke-width=\"1.2\"/><text x=\"310\" y=\"98\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">→</text><text x=\"460\" y=\"98\" text-anchor=\"middle\" style=\"fill:var(--ink)\">举贤任能</text><text x=\"155\" y=\"134\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">靠卜筮</text><line x1=\"128\" y1=\"129\" x2=\"182\" y2=\"129\" style=\"stroke:var(--ink-faint)\" stroke-width=\"1.2\"/><text x=\"310\" y=\"134\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">→</text><text x=\"460\" y=\"134\" text-anchor=\"middle\" style=\"fill:var(--ink)\">明法审令</text><text x=\"155\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\">靠祷祠</text><line x1=\"128\" y1=\"165\" x2=\"182\" y2=\"165\" style=\"stroke:var(--ink-faint)\" stroke-width=\"1.2\"/><text x=\"310\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\">→</text><text x=\"460\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink)\">贵功养劳</text></g><line x1=\"60\" y1=\"196\" x2=\"560\" y2=\"196\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"310\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"16\" font-weight=\"bold\">天时不如地利，地利不如人和</text><text x=\"310\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">圣人所贵，人事而已 · 尉缭子 · 战威</text></svg>",
     "caption": "三组「不…而…」的排比，把时日、卜筮、祷祠一一划去，代之以举贤、明法、养劳。落点收束成一句：天时不如地利，地利不如人和，而圣人看重的是「人事」。"
    },
    {
@@ -4311,44 +4286,12 @@
     "text": "第二张罚单开给手下有一百人以上的军官，罪名一字不差，还是败逃、投降、弃地弃众，名目降了一级，叫「军贼」。处罚也少了几样：本人处死，家族残灭，男女没官，至于除籍、掘坟、暴骨，这里没有写。"
    },
    {
-    "type": "table",
-    "caption": "国贼与军贼：罪名相同，罚分两等",
-    "head": [
-     "比一比",
-     "国贼",
-     "军贼"
-    ],
-    "rows": [
-     [
-      "带兵多少",
-      "千人以上",
-      "百人以上"
-     ],
-     [
-      "罪名",
-      "战而北、守而降、离地逃众",
-      "战而北、守而降、离地逃众"
-     ],
-     [
-      "本人与家",
-      "身戮家残",
-      "身死家残"
-     ],
-     [
-      "除去户籍",
-      "有（去其籍）",
-      "未写"
-     ],
-     [
-      "掘坟暴骨",
-      "有（发其坟墓，暴其骨于市）",
-      "未写"
-     ],
-     [
-      "家中男女",
-      "公于官",
-      "公于官"
-     ]
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "**两张都有的**：罪名同是「战而北，守而降，离地逃众」；本人处死，家族残灭，家中男女没入官府。",
+     "**只有国贼有的**：除去户籍（「去其籍」），掘开坟墓（「发其坟墓」），把尸骨暴露在市上（「暴其骨于市」）。",
+     "**带兵的数目不同**：国贼是千人以上的将，军贼是百人以上的官。"
     ]
    },
    {
@@ -4593,34 +4536,13 @@
     "text": "从管十个人的什长起，一直到左右将，上上下下互相担保。这里的「上下」两个字，和前两段的味道不一样。士卒的四个圈是横着画的，同伍的看着同伍的，大家平起平坐；官吏这一条是竖着拉的，上级和下级拴在一根绳上。上级要为下级犯的事担责，这好理解；反过来也成立，一个什长知道顶头的官犯了禁却不吭声，照这条军令他也同罪。"
    },
    {
-    "type": "table",
-    "caption": "士卒的保和官吏的保，有同有不同",
-    "head": [
-     "",
-     "士卒",
-     "官吏"
-    ],
-    "rows": [
-     [
-      "谁和谁互保",
-      "同伍、同什、同属、同闾的人",
-      "从什长以上到左右将，上级和下级"
-     ],
-     [
-      "方向",
-      "横着，同一圈里互相看着",
-      "竖着，上下互相看着"
-     ],
-     [
-      "知情说了",
-      "免于罪",
-      "免于罪"
-     ],
-     [
-      "知情不说",
-      "全伍（全什、全属、全闾）有诛",
-      "皆与同罪"
-     ]
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "**谁和谁互保**：士卒是同伍、同什、同属、同闾的人；官吏是从什长到左右将，上级和下级。",
+     "**方向**：士卒是横的，同一圈里互相看着；官吏是竖的，上下互相看着。",
+     "**知情说了**：两边一样，都免于罪。",
+     "**知情不说**：士卒是全伍（全什、全属、全闾）有诛；官吏是「皆与同罪」。"
     ]
    },
    {
@@ -5170,7 +5092,7 @@
    {
     "type": "figure",
     "ftype": "结构图",
-    "svg": "<svg viewBox=\"0 0 640 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" role=\"img\"><title>三军的旗与羽</title><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\" letter-spacing=\"1\">三军三色：看旗、看头上的羽毛</text><line x1=\"80\" y1=\"58\" x2=\"80\" y2=\"178\" style=\"stroke:var(--ink-soft)\" stroke-width=\"2\"/><path d=\"M80 62 L172 62 L158 88 L172 114 L80 114 Z\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2.4\"/><text x=\"118\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"18\">苍旗</text><text x=\"120\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">左军</text><text x=\"120\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">卒戴苍羽</text><line x1=\"280\" y1=\"58\" x2=\"280\" y2=\"178\" style=\"stroke:var(--ink-soft)\" stroke-width=\"2\"/><path d=\"M280 62 L372 62 L358 88 L372 114 L280 114 Z\" style=\"fill:none;stroke:var(--gold)\" stroke-width=\"2.4\"/><text x=\"318\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--gold)\" font-size=\"18\">黄旗</text><text x=\"320\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">中军</text><text x=\"320\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">卒戴黄羽</text><line x1=\"480\" y1=\"58\" x2=\"480\" y2=\"178\" style=\"stroke:var(--ink-soft)\" stroke-width=\"2\"/><path d=\"M480 62 L572 62 L558 88 L572 114 L480 114 Z\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2.4\"/><text x=\"518\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"18\">白旗</text><text x=\"520\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">右军</text><text x=\"520\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">卒戴白羽</text><text x=\"320\" y=\"264\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">按左、中、右排开；原文的次序是左、右、中</text></svg>",
+    "svg": "<svg viewBox=\"0 0 640 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" role=\"img\"><title>三军的旗与羽</title><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\" letter-spacing=\"1\">三军三色：看旗、看头上的羽毛</text><line x1=\"80\" y1=\"58\" x2=\"80\" y2=\"178\" style=\"stroke:var(--ink-soft)\" stroke-width=\"2\"/><path d=\"M80 62 L172 62 L158 88 L172 114 L80 114 Z\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2.4\"/><text x=\"118\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"18\">苍旗</text><text x=\"120\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">左军</text><text x=\"120\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">卒戴苍羽</text><line x1=\"280\" y1=\"58\" x2=\"280\" y2=\"178\" style=\"stroke:var(--ink-soft)\" stroke-width=\"2\"/><path d=\"M280 62 L372 62 L358 88 L372 114 L280 114 Z\" style=\"fill:none;stroke:var(--ochre)\" stroke-width=\"2.4\"/><text x=\"318\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ochre)\" font-size=\"18\">黄旗</text><text x=\"320\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">中军</text><text x=\"320\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">卒戴黄羽</text><line x1=\"480\" y1=\"58\" x2=\"480\" y2=\"178\" style=\"stroke:var(--ink-soft)\" stroke-width=\"2\"/><path d=\"M480 62 L572 62 L558 88 L572 114 L480 114 Z\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2.4\"/><text x=\"518\" y=\"95\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"18\">白旗</text><text x=\"520\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">右军</text><text x=\"520\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">卒戴白羽</text><text x=\"320\" y=\"264\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">按左、中、右排开；原文的次序是左、右、中</text></svg>",
     "caption": "左军青，中军黄，右军白，旗色和羽色一致，远远就能分开。「苍」在这里是青色。据《经卒令》第一段画。"
    },
    {
@@ -5222,7 +5144,7 @@
    {
     "type": "figure",
     "ftype": "列举",
-    "svg": "<svg viewBox=\"0 0 640 470\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" role=\"img\"><title>五色乘五处，二十五行各不相同</title><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\" letter-spacing=\"1\">五种颜色，五个位置</text><text x=\"74\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">佩在哪里</text><text x=\"172\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">第一行</text><text x=\"264\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">第二行</text><text x=\"356\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">第三行</text><text x=\"448\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">第四行</text><text x=\"540\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">第五行</text><text x=\"74\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\">首</text><text x=\"74\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">第一个五行</text><rect x=\"136\" y=\"82\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2\"/><text x=\"172\" y=\"105\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"17\">苍</text><text x=\"172\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">首</text><rect x=\"228\" y=\"82\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"2\"/><text x=\"264\" y=\"105\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">赤</text><text x=\"264\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">首</text><rect x=\"320\" y=\"82\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--gold)\" stroke-width=\"2\"/><text x=\"356\" y=\"105\" text-anchor=\"middle\" style=\"fill:var(--gold)\" font-size=\"17\">黄</text><text x=\"356\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">首</text><rect x=\"412\" y=\"82\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2\"/><text x=\"448\" y=\"105\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"17\">白</text><text x=\"448\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">首</text><rect x=\"504\" y=\"82\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"3.2\"/><text x=\"540\" y=\"105\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黑</text><text x=\"540\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">首</text><text x=\"74\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\">项</text><text x=\"74\" y=\"196\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">第二个五行</text><rect x=\"136\" y=\"148\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2\"/><text x=\"172\" y=\"171\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"17\">苍</text><text x=\"172\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">项</text><rect x=\"228\" y=\"148\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"2\"/><text x=\"264\" y=\"171\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">赤</text><text x=\"264\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">项</text><rect x=\"320\" y=\"148\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--gold)\" stroke-width=\"2\"/><text x=\"356\" y=\"171\" text-anchor=\"middle\" style=\"fill:var(--gold)\" font-size=\"17\">黄</text><text x=\"356\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">项</text><rect x=\"412\" y=\"148\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2\"/><text x=\"448\" y=\"171\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"17\">白</text><text x=\"448\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">项</text><rect x=\"504\" y=\"148\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"3.2\"/><text x=\"540\" y=\"171\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黑</text><text x=\"540\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">项</text><text x=\"74\" y=\"240\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\">胸</text><text x=\"74\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">第三个五行</text><rect x=\"136\" y=\"214\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2\"/><text x=\"172\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"17\">苍</text><text x=\"172\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">胸</text><rect x=\"228\" y=\"214\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"2\"/><text x=\"264\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">赤</text><text x=\"264\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">胸</text><rect x=\"320\" y=\"214\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--gold)\" stroke-width=\"2\"/><text x=\"356\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--gold)\" font-size=\"17\">黄</text><text x=\"356\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">胸</text><rect x=\"412\" y=\"214\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2\"/><text x=\"448\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"17\">白</text><text x=\"448\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">胸</text><rect x=\"504\" y=\"214\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"3.2\"/><text x=\"540\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黑</text><text x=\"540\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">胸</text><text x=\"74\" y=\"306\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\">腹</text><text x=\"74\" y=\"328\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">第四个五行</text><rect x=\"136\" y=\"280\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2\"/><text x=\"172\" y=\"303\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"17\">苍</text><text x=\"172\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腹</text><rect x=\"228\" y=\"280\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"2\"/><text x=\"264\" y=\"303\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">赤</text><text x=\"264\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腹</text><rect x=\"320\" y=\"280\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--gold)\" stroke-width=\"2\"/><text x=\"356\" y=\"303\" text-anchor=\"middle\" style=\"fill:var(--gold)\" font-size=\"17\">黄</text><text x=\"356\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腹</text><rect x=\"412\" y=\"280\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2\"/><text x=\"448\" y=\"303\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"17\">白</text><text x=\"448\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腹</text><rect x=\"504\" y=\"280\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"3.2\"/><text x=\"540\" y=\"303\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黑</text><text x=\"540\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腹</text><text x=\"74\" y=\"372\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\">腰</text><text x=\"74\" y=\"394\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">第五个五行</text><rect x=\"136\" y=\"346\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2\"/><text x=\"172\" y=\"369\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"17\">苍</text><text x=\"172\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腰</text><rect x=\"228\" y=\"346\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"2\"/><text x=\"264\" y=\"369\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">赤</text><text x=\"264\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腰</text><rect x=\"320\" y=\"346\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--gold)\" stroke-width=\"2\"/><text x=\"356\" y=\"369\" text-anchor=\"middle\" style=\"fill:var(--gold)\" font-size=\"17\">黄</text><text x=\"356\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腰</text><rect x=\"412\" y=\"346\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2\"/><text x=\"448\" y=\"369\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"17\">白</text><text x=\"448\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腰</text><rect x=\"504\" y=\"346\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"3.2\"/><text x=\"540\" y=\"369\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黑</text><text x=\"540\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腰</text><text x=\"320\" y=\"434\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">颜色告诉你是五行里的第几行，位置告诉你是第几个五行</text><text x=\"320\" y=\"456\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">两样合起来，二十五行没有一行重样</text></svg>",
+    "svg": "<svg viewBox=\"0 0 640 470\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" role=\"img\"><title>五色乘五处，二十五行各不相同</title><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\" letter-spacing=\"1\">五种颜色，五个位置</text><text x=\"74\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">佩在哪里</text><text x=\"172\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">第一行</text><text x=\"264\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">第二行</text><text x=\"356\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">第三行</text><text x=\"448\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">第四行</text><text x=\"540\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">第五行</text><text x=\"74\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\">首</text><text x=\"74\" y=\"130\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">第一个五行</text><rect x=\"136\" y=\"82\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2\"/><text x=\"172\" y=\"105\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"17\">苍</text><text x=\"172\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">首</text><rect x=\"228\" y=\"82\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"2\"/><text x=\"264\" y=\"105\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">赤</text><text x=\"264\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">首</text><rect x=\"320\" y=\"82\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ochre)\" stroke-width=\"2\"/><text x=\"356\" y=\"105\" text-anchor=\"middle\" style=\"fill:var(--ochre)\" font-size=\"17\">黄</text><text x=\"356\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">首</text><rect x=\"412\" y=\"82\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2\"/><text x=\"448\" y=\"105\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"17\">白</text><text x=\"448\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">首</text><rect x=\"504\" y=\"82\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"3.2\"/><text x=\"540\" y=\"105\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黑</text><text x=\"540\" y=\"124\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">首</text><text x=\"74\" y=\"174\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\">项</text><text x=\"74\" y=\"196\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">第二个五行</text><rect x=\"136\" y=\"148\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2\"/><text x=\"172\" y=\"171\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"17\">苍</text><text x=\"172\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">项</text><rect x=\"228\" y=\"148\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"2\"/><text x=\"264\" y=\"171\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">赤</text><text x=\"264\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">项</text><rect x=\"320\" y=\"148\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ochre)\" stroke-width=\"2\"/><text x=\"356\" y=\"171\" text-anchor=\"middle\" style=\"fill:var(--ochre)\" font-size=\"17\">黄</text><text x=\"356\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">项</text><rect x=\"412\" y=\"148\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2\"/><text x=\"448\" y=\"171\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"17\">白</text><text x=\"448\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">项</text><rect x=\"504\" y=\"148\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"3.2\"/><text x=\"540\" y=\"171\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黑</text><text x=\"540\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">项</text><text x=\"74\" y=\"240\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\">胸</text><text x=\"74\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">第三个五行</text><rect x=\"136\" y=\"214\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2\"/><text x=\"172\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"17\">苍</text><text x=\"172\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">胸</text><rect x=\"228\" y=\"214\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"2\"/><text x=\"264\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">赤</text><text x=\"264\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">胸</text><rect x=\"320\" y=\"214\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ochre)\" stroke-width=\"2\"/><text x=\"356\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--ochre)\" font-size=\"17\">黄</text><text x=\"356\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">胸</text><rect x=\"412\" y=\"214\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2\"/><text x=\"448\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"17\">白</text><text x=\"448\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">胸</text><rect x=\"504\" y=\"214\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"3.2\"/><text x=\"540\" y=\"237\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黑</text><text x=\"540\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">胸</text><text x=\"74\" y=\"306\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\">腹</text><text x=\"74\" y=\"328\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">第四个五行</text><rect x=\"136\" y=\"280\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2\"/><text x=\"172\" y=\"303\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"17\">苍</text><text x=\"172\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腹</text><rect x=\"228\" y=\"280\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"2\"/><text x=\"264\" y=\"303\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">赤</text><text x=\"264\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腹</text><rect x=\"320\" y=\"280\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ochre)\" stroke-width=\"2\"/><text x=\"356\" y=\"303\" text-anchor=\"middle\" style=\"fill:var(--ochre)\" font-size=\"17\">黄</text><text x=\"356\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腹</text><rect x=\"412\" y=\"280\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2\"/><text x=\"448\" y=\"303\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"17\">白</text><text x=\"448\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腹</text><rect x=\"504\" y=\"280\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"3.2\"/><text x=\"540\" y=\"303\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黑</text><text x=\"540\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腹</text><text x=\"74\" y=\"372\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\">腰</text><text x=\"74\" y=\"394\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">第五个五行</text><rect x=\"136\" y=\"346\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--azure)\" stroke-width=\"2\"/><text x=\"172\" y=\"369\" text-anchor=\"middle\" style=\"fill:var(--azure)\" font-size=\"17\">苍</text><text x=\"172\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腰</text><rect x=\"228\" y=\"346\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"2\"/><text x=\"264\" y=\"369\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">赤</text><text x=\"264\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腰</text><rect x=\"320\" y=\"346\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ochre)\" stroke-width=\"2\"/><text x=\"356\" y=\"369\" text-anchor=\"middle\" style=\"fill:var(--ochre)\" font-size=\"17\">黄</text><text x=\"356\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腰</text><rect x=\"412\" y=\"346\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink-faint)\" stroke-width=\"2\"/><text x=\"448\" y=\"369\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"17\">白</text><text x=\"448\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腰</text><rect x=\"504\" y=\"346\" width=\"72\" height=\"50\" rx=\"4\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"3.2\"/><text x=\"540\" y=\"369\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">黑</text><text x=\"540\" y=\"388\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">腰</text><text x=\"320\" y=\"434\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">颜色告诉你是五行里的第几行，位置告诉你是第几个五行</text><text x=\"320\" y=\"456\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">两样合起来，二十五行没有一行重样</text></svg>",
     "caption": "横着看是颜色，竖着看是位置，两样一对，就知道他该在哪一行。据《经卒令》第二段整理。"
    },
    {
@@ -5274,7 +5196,7 @@
    {
     "type": "figure",
     "ftype": "对比",
-    "svg": "<svg viewBox=\"0 0 640 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" role=\"img\"><title>越过五行，赏与诛</title><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\" letter-spacing=\"1\">一条线两头：往前五行，往后五行</text><line x1=\"60\" y1=\"150\" x2=\"580\" y2=\"150\" style=\"stroke:var(--ink-soft)\" stroke-width=\"1.6\"/><line x1=\"120\" y1=\"138\" x2=\"120\" y2=\"162\" style=\"stroke:var(--ink-soft)\" stroke-width=\"1.6\"/><line x1=\"320\" y1=\"138\" x2=\"320\" y2=\"162\" style=\"stroke:var(--ink-soft)\" stroke-width=\"1.6\"/><line x1=\"520\" y1=\"138\" x2=\"520\" y2=\"162\" style=\"stroke:var(--ink-soft)\" stroke-width=\"1.6\"/><circle cx=\"320\" cy=\"150\" r=\"9\" style=\"fill:var(--ink);stroke:var(--ink)\" stroke-width=\"1.4\"/><text x=\"320\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">自己原来的那一行</text><text x=\"320\" y=\"212\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">前后略有出入，没有写赏罚</text><line x1=\"340\" y1=\"118\" x2=\"516\" y2=\"118\" style=\"stroke:var(--gold)\" stroke-width=\"2\"/><polygon points=\"516,118 508.0,122.0 508.0,114.0\" style=\"fill:var(--gold)\"/><line x1=\"300\" y1=\"118\" x2=\"124\" y2=\"118\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/><polygon points=\"124,118 132.0,114.0 132.0,122.0\" style=\"fill:var(--cinnabar)\"/><text x=\"428\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">前行进为犯难</text><text x=\"212\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">后行退为辱众</text><text x=\"520\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--gold)\" font-size=\"15\">逾五行而前</text><text x=\"520\" y=\"214\" text-anchor=\"middle\" style=\"fill:var(--gold)\" font-size=\"18\">有赏</text><text x=\"120\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">逾五行而后</text><text x=\"120\" y=\"214\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">有诛</text><rect x=\"90\" y=\"246\" width=\"460\" height=\"54\" rx=\"5\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.3\"/><text x=\"320\" y=\"279\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"15\">前提是「鼓行交斗」：鼓声响了，仗打起来了</text></svg>",
+    "svg": "<svg viewBox=\"0 0 640 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" role=\"img\"><title>越过五行，赏与诛</title><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\" letter-spacing=\"1\">一条线两头：往前五行，往后五行</text><line x1=\"60\" y1=\"150\" x2=\"580\" y2=\"150\" style=\"stroke:var(--ink-soft)\" stroke-width=\"1.6\"/><line x1=\"120\" y1=\"138\" x2=\"120\" y2=\"162\" style=\"stroke:var(--ink-soft)\" stroke-width=\"1.6\"/><line x1=\"320\" y1=\"138\" x2=\"320\" y2=\"162\" style=\"stroke:var(--ink-soft)\" stroke-width=\"1.6\"/><line x1=\"520\" y1=\"138\" x2=\"520\" y2=\"162\" style=\"stroke:var(--ink-soft)\" stroke-width=\"1.6\"/><circle cx=\"320\" cy=\"150\" r=\"9\" style=\"fill:var(--ink);stroke:var(--ink)\" stroke-width=\"1.4\"/><text x=\"320\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">自己原来的那一行</text><text x=\"320\" y=\"212\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">前后略有出入，没有写赏罚</text><line x1=\"340\" y1=\"118\" x2=\"516\" y2=\"118\" style=\"stroke:var(--ochre)\" stroke-width=\"2\"/><polygon points=\"516,118 508.0,122.0 508.0,114.0\" style=\"fill:var(--ochre)\"/><line x1=\"300\" y1=\"118\" x2=\"124\" y2=\"118\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/><polygon points=\"124,118 132.0,114.0 132.0,122.0\" style=\"fill:var(--cinnabar)\"/><text x=\"428\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">前行进为犯难</text><text x=\"212\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">后行退为辱众</text><text x=\"520\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ochre)\" font-size=\"15\">逾五行而前</text><text x=\"520\" y=\"214\" text-anchor=\"middle\" style=\"fill:var(--ochre)\" font-size=\"18\">有赏</text><text x=\"120\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">逾五行而后</text><text x=\"120\" y=\"214\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">有诛</text><rect x=\"90\" y=\"246\" width=\"460\" height=\"54\" rx=\"5\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.3\"/><text x=\"320\" y=\"279\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"15\">前提是「鼓行交斗」：鼓声响了，仗打起来了</text></svg>",
     "caption": "前进五行和后退五行，一头是赏，一头是诛。中间的小出入，原文没有写怎么处置。据《经卒令》第三段画。"
    },
    {
@@ -6450,74 +6372,21 @@
     "text": "一开口就是对国君说的大话：有一套必胜的办法，能吞下广大的土地，把制度统一起来，威震天下。可接着往下看，没有神机妙算，是一条一条的规矩。清单原样摆在这里："
    },
    {
-    "type": "table",
-    "caption": "十二件事，照原文次序",
-    "head": [
-     "名目",
-     "原文的解释",
-     "大白话"
-    ],
-    "rows": [
-     [
-      "连刑",
-      "谓同罪保伍也",
-      "同伍互保，一人犯罪一起受罚。《伍制令》细讲过"
-     ],
-     [
-      "地禁",
-      "谓禁止行道，以网外奸也",
-      "封住道路不许乱走，像张网，等外来的奸细撞上来"
-     ],
-     [
-      "全军",
-      "谓甲首相附，三五相同，以结其联也",
-      "带队的甲首彼此靠拢，三五人一组互相配合，结成一片"
-     ],
-     [
-      "开塞",
-      "谓分地以限，各死其职而坚守也",
-      "划开地界，各守各的一块，死也不离开"
-     ],
-     [
-      "分限",
-      "谓左右相禁，前后相待，垣车为固，以逆以止也",
-      "左右互相约束，前后互相等着，车辆围起来当墙用"
-     ],
-     [
-      "号别",
-      "谓前列务进，以别其后者，不得争先登不次也",
-      "前排只管往前，后排不许抢到前头乱了次序"
-     ],
-     [
-      "五章",
-      "谓彰明行列，始卒不乱也",
-      "用徽章把行列标清楚，从头到尾不乱。《经卒令》细讲过"
-     ],
-     [
-      "全曲",
-      "谓曲折相从，皆有分部也",
-      "队伍拐弯转向也一段跟着一段，各归各部"
-     ],
-     [
-      "金鼓",
-      "谓兴有功，致有德也",
-      "用号令激励有功的人，招来有德的人"
-     ],
-     [
-      "陈车",
-      "谓接连前矛，马冒其目也",
-      "战车一辆接一辆，前头是矛，马的眼睛蒙起来"
-     ],
-     [
-      "死士",
-      "谓众军之中有材智者，乘于战车，前后纵横，出奇制敌也",
-      "挑出有才能智谋的人，乘车往来，出其不意"
-     ],
-     [
-      "力卒",
-      "谓经其全曲，不麾不动也",
-      "掌管整支队伍的曲部，令旗不挥就不动"
-     ]
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "**连刑**：「谓同罪保伍也」。同伍互保，一人犯罪一起受罚。《伍制令》细讲过。",
+     "**地禁**：「谓禁止行道，以网外奸也」。封住道路不许乱走，像张网，等外来的奸细撞上来。",
+     "**全军**：「谓甲首相附，三五相同，以结其联也」。带队的甲首彼此靠拢，三五人一组互相配合，结成一片。",
+     "**开塞**：「谓分地以限，各死其职而坚守也」。划开地界，各守各的一块，死也不离开。",
+     "**分限**：「谓左右相禁，前后相待，垣车为固，以逆以止也」。左右互相约束，前后互相等着，车辆围起来当墙用。",
+     "**号别**：「谓前列务进，以别其后者，不得争先登不次也」。前排只管往前，后排不许抢到前头乱了次序。",
+     "**五章**：「谓彰明行列，始卒不乱也」。用徽章把行列标清楚，从头到尾不乱。《经卒令》细讲过。",
+     "**全曲**：「谓曲折相从，皆有分部也」。队伍拐弯转向也一段跟着一段，各归各部。",
+     "**金鼓**：「谓兴有功，致有德也」。用号令激励有功的人，招来有德的人。",
+     "**陈车**：「谓接连前矛，马冒其目也」。战车一辆接一辆，前头是矛，马的眼睛蒙起来。",
+     "**死士**：「谓众军之中有材智者，乘于战车，前后纵横，出奇制敌也」。挑出有才能智谋的人，乘车往来，出其不意。",
+     "**力卒**：「谓经其全曲，不麾不动也」。掌管整支队伍的曲部，令旗不挥就不动。"
     ]
    },
    {
@@ -6940,7 +6809,7 @@
    {
     "type": "figure",
     "ftype": "结构图",
-    "svg": "<svg viewBox=\"0 0 640 340\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" role=\"img\"><title>文武的两个比方</title><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\" letter-spacing=\"1\">文与武：两个比方</text><rect x=\"36\" y=\"54\" width=\"276\" height=\"196\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.4\"/><rect x=\"328\" y=\"54\" width=\"276\" height=\"196\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.4\"/><text x=\"174\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"16\">种树</text><text x=\"466\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"16\">做衣裳</text><line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"176\" style=\"stroke:var(--cinnabar)\" stroke-width=\"5\"/><line x1=\"60\" y1=\"178\" x2=\"140\" y2=\"178\" style=\"stroke:var(--ink-soft)\" stroke-width=\"1.4\"/><circle cx=\"100\" cy=\"206\" r=\"8\" style=\"fill:var(--gold);stroke:var(--gold)\" stroke-width=\"1.6\"/><text x=\"130\" y=\"140\" style=\"fill:var(--cinnabar)\" font-size=\"16\">武为植：主干</text><text x=\"130\" y=\"212\" style=\"fill:var(--gold)\" font-size=\"16\">文为种：种子</text><line x1=\"360\" y1=\"196\" x2=\"572\" y2=\"196\" style=\"stroke:var(--line)\" stroke-width=\"0.8\" stroke-dasharray=\"4 4\"/><text x=\"466\" y=\"140\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"16\">武为表：面子</text><text x=\"466\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--gold)\" font-size=\"16\">文为里：里子</text><text x=\"466\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">别人先看见的</text><text x=\"320\" y=\"284\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">武：犯强敌，力攻守</text><text x=\"320\" y=\"312\" text-anchor=\"middle\" style=\"fill:var(--gold)\" font-size=\"15\">文：视利害，辨安危</text></svg>",
+    "svg": "<svg viewBox=\"0 0 640 340\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" role=\"img\"><title>文武的两个比方</title><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\" letter-spacing=\"1\">文与武：两个比方</text><rect x=\"36\" y=\"54\" width=\"276\" height=\"196\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.4\"/><rect x=\"328\" y=\"54\" width=\"276\" height=\"196\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.4\"/><text x=\"174\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"16\">种树</text><text x=\"466\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"16\">做衣裳</text><line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"176\" style=\"stroke:var(--cinnabar)\" stroke-width=\"5\"/><line x1=\"60\" y1=\"178\" x2=\"140\" y2=\"178\" style=\"stroke:var(--ink-soft)\" stroke-width=\"1.4\"/><circle cx=\"100\" cy=\"206\" r=\"8\" style=\"fill:var(--ochre);stroke:var(--ochre)\" stroke-width=\"1.6\"/><text x=\"130\" y=\"140\" style=\"fill:var(--cinnabar)\" font-size=\"16\">武为植：主干</text><text x=\"130\" y=\"212\" style=\"fill:var(--ochre)\" font-size=\"16\">文为种：种子</text><line x1=\"360\" y1=\"196\" x2=\"572\" y2=\"196\" style=\"stroke:var(--line)\" stroke-width=\"0.8\" stroke-dasharray=\"4 4\"/><text x=\"466\" y=\"140\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"16\">武为表：面子</text><text x=\"466\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ochre)\" font-size=\"16\">文为里：里子</text><text x=\"466\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">别人先看见的</text><text x=\"320\" y=\"284\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">武：犯强敌，力攻守</text><text x=\"320\" y=\"312\" text-anchor=\"middle\" style=\"fill:var(--ochre)\" font-size=\"15\">文：视利害，辨安危</text></svg>",
     "caption": "武露在外面，文藏在里头：树干从种子里长出来，面子靠里子撑着。据《尉缭子·兵令上》第二段画。"
    },
    {
@@ -7293,37 +7162,16 @@
    },
    {
     "type": "p",
-    "text": "把这两段拆成一张表，看得更清楚："
+    "text": "把这两段拆成一条一条，看得更清楚："
    },
    {
-    "type": "table",
-    "caption": "戍边路上的几种情形",
-    "head": [
-     "出了什么事",
-     "本人怎么论",
-     "父母妻子怎么论"
-    ],
-    "rows": [
-     [
-      "出发那天，落在将吏后头，以及走出县界",
-      "按后戍的法令治罪",
-      "原文没有提"
-     ],
-     [
-      "戍守一年，竟然逃走，不等接替的人来",
-      "比照逃离军队论处",
-      "知道的同罪，不知道的赦免"
-     ],
-     [
-      "落在将吏后头，晚到大将驻所一天",
-      "罪名没有另写",
-      "全都同罪"
-     ],
-     [
-      "逃回家，满一天",
-      "罪名没有另写",
-      "不捉拿、不报告的，同罪"
-     ]
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "**出发那天落在将吏后头，以及走出县界**：本人按后戍的法令治罪；父母妻子怎么论，原文没有提。",
+     "**戍守一年，竟然逃走，不等接替的人来**：本人比照逃离军队论处；父母妻子知道的同罪，不知道的赦免。",
+     "**落在将吏后头，晚到大将驻所一天**：本人的罪名没有另写；父母妻子全都同罪。",
+     "**逃回家，满一天**：本人的罪名没有另写；父母妻子不捉拿、不报告的，同罪。"
     ]
    },
    {
@@ -7480,29 +7328,11 @@
     "text": "历来读到这里的人，看法就分了岔。"
    },
    {
-    "type": "table",
-    "caption": "同一个「杀」字，两种读法",
-    "head": [
-     "",
-     "读作「杀掉」",
-     "读作「使之效死」"
-    ],
-    "rows": [
-     [
-      "意思",
-      "军法严到敢对自己人用刑，违令者死",
-      "有本事让一半的士卒甘愿拼死作战"
-     ],
-     [
-      "说得通的地方",
-      "字面就是这样；前面第四段接连用「斩」，口气连得上；《兵令上》也说士卒怕将领要胜过怕敌人",
-      "下一段讲「不用命」「斗」「奋」，比的正是肯不肯拼命；真把自己人杀掉一半，也就没有兵可用了"
-     ],
-     [
-      "说不通的地方",
-      "杀了一半反而威加海内，道理上难讲圆；《武议》说杀一人而三军震，用不着杀这么多",
-      "「杀士卒」要转个弯才能变成「让士卒去死战」，字面上不顺"
-     ]
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "**读作「杀掉」**：意思是军法严到敢对自己人用刑，违令者死。说得通的地方：字面就是这样；前面第四段接连用「斩」，口气连得上；《兵令上》也说士卒怕将领要胜过怕敌人。说不通的地方：杀了一半反而威加海内，道理上难讲圆；《武议》说杀一人而三军震，用不着杀这么多。",
+     "**读作「使之效死」**：意思是有本事让一半的士卒甘愿拼死作战。说得通的地方：下一段讲「不用命」「斗」「奋」，比的正是肯不肯拼命；真把自己人杀掉一半，也就没有兵可用了。说不通的地方：「杀士卒」要转个弯才能变成「让士卒去死战」，字面上不顺。"
     ]
    },
    {
