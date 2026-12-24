@@ -5,6 +5,7 @@
 //   node scripts/desk/zen-align.mjs prep [--chars 26000]   备料:全部书桌书里要配的段 → scripts/.desk-align/in/<NN>.json + <NN>.md,todo.json
 //   node scripts/desk/zen-align.mjs check <NN>             代理自查(只核不落盘)
 //   node scripts/desk/zen-align.mjs apply [--dry]          合入 scripts/authored/desk-align/<书id>.json(build-desk-packs 读它给段挂 ta)
+//   node scripts/desk/zen-align.mjs remap [--dry]          译文小改后把旧切点挪到新译文上(旧译文从 git 历史按 h 找回;切点两侧变动大的不挪,留给 prep)
 //   node scripts/desk/zen-align.mjs stats
 //
 // 真源格式 { "<章>": { "<段>": { "h": 译文 sha1 前 8 位, "c": [切点…] } } }(书桌章号、段下标 0 起;切点是译文 UTF-16 下标,
@@ -12,6 +13,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { execFileSync } from 'node:child_process'
 import { ROOT, getBook } from './concepts-lib.mjs'
 import { DESK_BOOKS } from './books.mjs'
 import { sentences, needsAlign, validTa } from './zen-split.mjs'
@@ -144,6 +146,77 @@ export function apply({ dry = false } = {}) {
   console.log(`${dry ? '(dry) ' : ''}收 ${add} 段 · null ${nul} · 未收 ${skip} · ${Object.keys(byBook).length} 本`)
 }
 
+/** git 历史里出现过的译文:hash → 文。只收 want 里要的。 */
+function oldTexts(want) {
+  const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 30 })
+  const got = new Map()
+  const walk = (x) => {
+    if (typeof x === 'string') { if (x.length > 20) { const h = hashT(x); if (want.has(h) && !got.has(h)) got.set(h, x) } }
+    else if (x && typeof x === 'object') for (const v of Object.values(x)) walk(v)
+  }
+  const files = git('ls-files', 'src/data').split('\n').filter((f) => /\/classics\/[^/]+\.json$|yijing\/hexagrams\.json$/.test(f))
+  for (const f of files) {
+    if (got.size === want.size) break
+    for (const c of git('log', '--format=%h', '--since=2026-11-20', '--', f).split('\n').filter(Boolean)) {
+      try { walk(JSON.parse(git('show', `${c}:${f}`))) } catch { /* 该版没有这个文件 */ }
+    }
+  }
+  return got
+}
+
+/** 旧文下标 → 新文下标(最长公共子序列逐字对位);没对上的字是 -1。 */
+export function charMap(a, b) {
+  const n = a.length, m = b.length, map = new Int32Array(n).fill(-1)
+  let s = 0; while (s < n && s < m && a[s] === b[s]) { map[s] = s; s++ }
+  let e = 0; while (e < n - s && e < m - s && a[n - 1 - e] === b[m - 1 - e]) { map[n - 1 - e] = m - 1 - e; e++ }
+  const N = n - s - e, M = m - s - e, W = M + 1
+  const L = new Uint16Array((N + 1) * W)
+  for (let i = N - 1; i >= 0; i--) for (let j = M - 1; j >= 0; j--)
+    L[i * W + j] = a[s + i] === b[s + j] ? L[(i + 1) * W + j + 1] + 1 : Math.max(L[(i + 1) * W + j], L[i * W + j + 1])
+  for (let i = 0, j = 0; i < N && j < M;) {
+    if (a[s + i] === b[s + j]) { map[s + i] = s + j; i++; j++ } else if (L[(i + 1) * W + j] >= L[i * W + j + 1]) i++; else j++
+  }
+  return map
+}
+
+const PUNCT = /[，。；：！？、」』”’）》…—]/
+/** 旧切点挪到新译文:切点落在标点后、各截长短与旧截相近、多半的字没变才算;否则 null。 */
+export function remapCuts(oldT, newT, cuts) {
+  const map = charMap(oldT, newT), out = []
+  for (const c of cuts) {
+    // 切点前一字对上就跟它走;对不上看后一字
+    const p = map[c - 1] >= 0 ? map[c - 1] + 1 : map[c] >= 0 ? map[c] : -1
+    if (p < 0 || !PUNCT.test(newT[p - 1] || '')) return null
+    out.push(p)
+  }
+  const O = [0, ...cuts, oldT.length], Nn = [0, ...out, newT.length]
+  for (let i = 1; i < O.length; i++) {
+    const a = O[i] - O[i - 1], b = Nn[i] - Nn[i - 1]
+    let same = 0
+    for (let j = O[i - 1]; j < O[i]; j++) if (map[j] >= Nn[i - 1] && map[j] < Nn[i]) same++
+    if (b <= 0 || same < Math.min(a, b) * 0.5 || Math.abs(a - b) > Math.max(12, a * 0.6)) return null
+  }
+  return out
+}
+
+export function remap({ dry = false } = {}) {
+  const items = targets(), byBook = {}, want = new Set()
+  for (const it of items) { const o = (byBook[it.book] ??= have(it.book))[it.ch]?.[it.seg]; if (o) want.add(o.h) }
+  const old = oldTexts(want), n = { ok: 0, noOld: 0, noText: 0, sents: 0, far: 0 }, touched = new Set()
+  for (const it of items) {
+    const e = byBook[it.book][it.ch]?.[it.seg]
+    if (!e) { n.noOld++; continue }
+    const t0 = old.get(e.h)
+    if (!t0) { n.noText++; continue }
+    if (e.c.length !== it.s.length - 1) { n.sents++; continue }
+    const c = remapCuts(t0, it.t, e.c)
+    if (!c || !validTa(it.s.join(''), it.t, c)) { n.far++; continue }
+    byBook[it.book][it.ch][it.seg] = { h: hashT(it.t), c }; n.ok++; touched.add(it.book)
+  }
+  if (!dry) for (const id of touched) fs.writeFileSync(path.join(AUTH, `${id}.json`), JSON.stringify(byBook[id]).replace(/\},"/g, '},\n"') + '\n')
+  console.log(`${dry ? '(dry) ' : ''}要配 ${items.length} 段:挪好 ${n.ok} · 从没配过 ${n.noOld} · 找不到旧译文 ${n.noText} · 原文句数变了 ${n.sents} · 改动太大 ${n.far} · ${touched.size} 本`)
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [cmd, ...rest] = process.argv.slice(2)
   if (cmd === 'prep') { const i = rest.indexOf('--chars'); prep({ chars: i >= 0 ? Number(rest[i + 1]) : 26000 }) }
@@ -155,6 +228,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`${Object.keys(r.ok).length}/${r.total} 可收,null ${r.nul.length}`)
     process.exit(r.bad.length || r.missing.length ? 1 : 0)
   } else if (cmd === 'apply') apply({ dry: rest.includes('--dry') })
+  else if (cmd === 'remap') remap({ dry: rest.includes('--dry') })
   else if (cmd === 'stats') { const d = path.join(WORK, 'out'); console.log(`输出 ${fs.existsSync(d) ? fs.readdirSync(d).length : 0} 单元`) }
   else { console.log('用法见文件头'); process.exit(2) }
 }
