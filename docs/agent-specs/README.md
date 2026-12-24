@@ -8,7 +8,7 @@ scratchpad 被系统清过一次,规格与未合并的分片一起没了,只能�
 | 文件 | 用于 |
 |---|---|
 | `shijing-baihua.md` | 《诗经》诗级白话(键「组-序」) |
-| `changduanjing-baihua.md` | 《长短经》篇级白话(键「卷-篇序」) |
+| `changduanjing-baihua.md` | 《长短经》篇级白话(键「章-篇序」,章号 = 原书卷号 + 1) |
 | `batch-production-playbook.md` | **批量生产实战手册**——并发编排/合并校验/内容质量/红线守法,每条都注明是怎么踩出来的 |
 
 **这套流程的通用铁律**(每份 SPEC 里都写着,此处汇总备查):
