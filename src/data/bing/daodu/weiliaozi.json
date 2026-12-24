@@ -4,8 +4,8 @@
   "centralIdea": "《尉缭子》的作者是谁，历来两说：一说是魏惠王时人，一说是《史记》里那位见了秦王政就想逃走的大梁人尉缭。年代对不上，加上文中夹杂大量法家语，宋代以来它就被怀疑是后人杂凑的伪书，清人径把它列进《古今伪书考》。转机在一九七二年——山东临沂银雀山汉墓出土的竹简里有它的残篇，与今本大体相合，一举证明它至迟在西汉初已经流传。这篇讲这场翻案，也讲它身上那对刺眼的矛盾：一部最重刑赏连坐的兵书，同时写下了先秦少见的反对刑讯逼供的文字。",
   "hero": {
     "badge": "书级导读 · 前世今生",
-    "headline": "天官、时日不若人事也",
-    "tagline": "开篇第一句就把占卜赶出了军营"
+    "headline": "天官时日，不若人事也",
+    "tagline": "开篇第一篇就把占卜赶出了军营"
   },
   "blocks": [
     {
@@ -18,12 +18,12 @@
     },
     {
       "type": "p",
-      "text": "先说人。麻烦从这部书的第一句就开始了：昔日梁惠王问尉缭说，我听说黄帝有刑德之法，可以百战百胜，真有这回事吗？梁惠王就是魏惠王，战国中期的国君，在位到公元前四世纪末。按这句话，尉缭是魏惠王时代的人。"
+      "text": "先说人。麻烦从这部书的第一句就开始了：梁惠王问尉缭子说，黄帝的刑德之法，可以百胜，有这回事吗？梁惠王就是魏惠王，战国中期的国君，在位到公元前四世纪末。按这句话，尉缭是魏惠王时代的人。"
     },
     {
       "type": "quote",
-      "original": "吾闻黄帝有刑德，可以百战百胜",
-      "translation": "我听说黄帝有一套刑德之法，可以百战百胜。",
+      "original": "黄帝刑德，可以百胜，有之乎？",
+      "translation": "黄帝的刑德之法，可以百胜，有这回事吗？",
       "cite": { "corpus": "bing", "slug": "weiliaozi", "ch": 1, "label": "尉缭子 · 天官" }
     },
     {
@@ -42,7 +42,7 @@
       "type": "figure",
       "ftype": "分岔",
       "caption": "两位尉缭相隔八十年以上，只能取其一，或者都不取。这是这部书最早的一处结，直到今天也没有解开。",
-      "svg": "<svg viewBox='0 0 620 264' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='310' y='26' text-anchor='middle' style='fill:var(--ink)' font-size='17'>尉缭是谁</text><rect x='238' y='46' width='144' height='34' rx='6' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.2'/><text x='310' y='68' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14'>两说并存</text><path d='M310 80 L150 118' fill='none' style='stroke:var(--line)' stroke-width='1.1'/><path d='M310 80 L470 118' fill='none' style='stroke:var(--line)' stroke-width='1.1'/><rect x='30' y='118' width='240' height='112' rx='7' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='150' y='142' text-anchor='middle' style='fill:var(--ink)' font-size='14'>魏惠王时人</text><text x='150' y='166' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>本书首篇作「昔梁惠王问」</text><text x='150' y='188' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>所论多战国中期形势</text><text x='150' y='210' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>战国中期 · 前四世纪</text><rect x='350' y='118' width='240' height='112' rx='7' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='470' y='142' text-anchor='middle' style='fill:var(--ink)' font-size='14'>秦王政的国尉</text><text x='470' y='166' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>《史记》记大梁人尉缭说秦王</text><text x='470' y='188' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>欲遁而被强留，官至国尉</text><text x='470' y='210' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>战国末 · 前三世纪</text><text x='310' y='252' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>相隔八十年以上，不可能是一人；「尉」或本是官称，其人只名「缭」</text></svg>"
+      "svg": "<svg viewBox='0 0 620 264' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='310' y='26' text-anchor='middle' style='fill:var(--ink)' font-size='17'>尉缭是谁</text><rect x='238' y='46' width='144' height='34' rx='6' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.2'/><text x='310' y='68' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14'>两说并存</text><path d='M310 80 L150 118' fill='none' style='stroke:var(--line)' stroke-width='1.1'/><path d='M310 80 L470 118' fill='none' style='stroke:var(--line)' stroke-width='1.1'/><rect x='30' y='118' width='240' height='112' rx='7' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='150' y='142' text-anchor='middle' style='fill:var(--ink)' font-size='14'>魏惠王时人</text><text x='150' y='166' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>本书首篇作「梁惠王问」</text><text x='150' y='188' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>所论多战国中期形势</text><text x='150' y='210' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>战国中期 · 前四世纪</text><rect x='350' y='118' width='240' height='112' rx='7' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='470' y='142' text-anchor='middle' style='fill:var(--ink)' font-size='14'>秦王政的国尉</text><text x='470' y='166' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>《史记》记大梁人尉缭说秦王</text><text x='470' y='188' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>欲遁而被强留，官至国尉</text><text x='470' y='210' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>战国末 · 前三世纪</text><text x='310' y='252' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>相隔八十年以上，不可能是一人；「尉」或本是官称，其人只名「缭」</text></svg>"
     },
     {
       "type": "h2",
@@ -58,13 +58,13 @@
     },
     {
       "type": "p",
-      "text": "本站底本所据的维基文库录本里，有四篇（伍制令、分塞令、束伍令、经卒令）有目而无文，所以站内收的是有正文的二十篇。这四篇恰恰是最纯粹的编制条令——什伍相保、分区戒严、束伍问罪、经卒分旗，读者若在别处见到这几篇的文字，不必疑心站内漏收，那是底本的缺口。**缺口恐怕还不止这四篇**：底本所录的《重刑令》《将令》各只存一小段，与他本相较疑为节文，站内照底本呈现，不代拟补。"
+      "text": "二十四篇的文字，各本多寡并不一样。维基文库另录有一种节录之本，伍制令、分塞令、束伍令、经卒令四篇有目而无文，只有二十篇有正文，《重刑令》《将令》也各只剩一小段，全书不到五千字。**本站原先用的正是这种节本，现在改用《四库全书》所收的足本**：二十四篇俱全，九千二百余字。补回来的四篇恰恰是最纯粹的编制条令——什伍相保、分区戒严、束伍问罪、经卒分旗，少了它们，后半部的军令就缺了骨架。足本也有抄写的讹字，凡据他书改正的都有依据，两可的一律照原样保留。"
     },
     {
       "type": "figure",
       "ftype": "存佚",
-      "caption": "从《汉志》的一书两录，到今传二十四篇，再到本站底本的二十篇——每一层都掉了一点东西，这是古书流传的常态。",
-      "svg": "<svg viewBox='0 0 640 252' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='320' y='24' text-anchor='middle' style='fill:var(--ink)' font-size='17'>著录与存佚</text><rect x='90' y='46' width='200' height='58' rx='6' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='190' y='70' text-anchor='middle' style='fill:var(--ink)' font-size='13'>《汉志》杂家</text><text x='190' y='90' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>《尉缭》二十九篇</text><rect x='350' y='46' width='200' height='58' rx='6' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='450' y='70' text-anchor='middle' style='fill:var(--ink)' font-size='13'>《汉志》兵形势家</text><text x='450' y='90' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>《尉缭》三十一篇</text><path d='M190 104 L320 126' fill='none' style='stroke:var(--line)' stroke-width='1.1'/><path d='M450 104 L320 126' fill='none' style='stroke:var(--line)' stroke-width='1.1'/><rect x='180' y='126' width='280' height='46' rx='6' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='320' y='148' text-anchor='middle' style='fill:var(--ink)' font-size='13'>今传本：二十四篇 · 五卷</text><text x='320' y='166' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>前半兵学治国，后半军中条令</text><path d='M320 172 L320 192' fill='none' style='stroke:var(--line)' stroke-width='1.1'/><rect x='180' y='192' width='280' height='48' rx='6' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.2'/><text x='320' y='214' text-anchor='middle' style='fill:var(--cinnabar)' font-size='13'>本站底本：有正文者二十篇</text><text x='320' y='232' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>伍制令 · 分塞令 · 束伍令 · 经卒令 有目无文</text></svg>"
+      "caption": "从《汉志》的一书两录，到今传二十四篇，再到有目无文的节本——每一层都掉了一点东西，这是古书流传的常态。本站所用的是二十四篇俱全的一种。",
+      "svg": "<svg viewBox='0 0 640 252' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='320' y='24' text-anchor='middle' style='fill:var(--ink)' font-size='17'>著录与存佚</text><rect x='90' y='46' width='200' height='58' rx='6' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='190' y='70' text-anchor='middle' style='fill:var(--ink)' font-size='13'>《汉志》杂家</text><text x='190' y='90' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>《尉缭》二十九篇</text><rect x='350' y='46' width='200' height='58' rx='6' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='450' y='70' text-anchor='middle' style='fill:var(--ink)' font-size='13'>《汉志》兵形势家</text><text x='450' y='90' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>《尉缭》三十一篇</text><path d='M190 104 L320 126' fill='none' style='stroke:var(--line)' stroke-width='1.1'/><path d='M450 104 L320 126' fill='none' style='stroke:var(--line)' stroke-width='1.1'/><rect x='180' y='126' width='280' height='46' rx='6' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='320' y='148' text-anchor='middle' style='fill:var(--ink)' font-size='13'>今传本：二十四篇 · 五卷</text><text x='320' y='166' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>前半兵学治国，后半军中条令</text><path d='M320 172 L320 192' fill='none' style='stroke:var(--line)' stroke-width='1.1'/><rect x='180' y='192' width='280' height='48' rx='6' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.2'/><text x='320' y='214' text-anchor='middle' style='fill:var(--cinnabar)' font-size='13'>本站底本：《四库全书》足本，二十四篇俱全</text><text x='320' y='232' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>另有节录本，伍制 · 分塞 · 束伍 · 经卒四令有目无文</text></svg>"
     },
     {
       "type": "h2",
@@ -124,9 +124,9 @@
     },
     {
       "type": "quote",
-      "original": "军无二令；二令者诛，留令者诛，失令者诛",
+      "original": "军无二令，二令者诛，留令者诛，失令者诛",
       "translation": "军中不能有两套命令；发出第二套命令的处死，扣压命令的处死，遗失命令的处死。",
-      "cite": { "corpus": "bing", "slug": "weiliaozi", "ch": 15, "label": "尉缭子 · 将令" }
+      "cite": { "corpus": "bing", "slug": "weiliaozi", "ch": 19, "label": "尉缭子 · 将令" }
     },
     {
       "type": "p",
@@ -134,7 +134,7 @@
     },
     {
       "type": "quote",
-      "original": "使天下非农所得食，非战无所得爵",
+      "original": "使天下非农无所得食，非战无所得爵",
       "translation": "使天下人不务农就得不到吃的，不作战就得不到爵位。",
       "cite": { "corpus": "bing", "slug": "weiliaozi", "ch": 3, "label": "尉缭子 · 制谈" }
     },
@@ -172,13 +172,13 @@
     },
     {
       "type": "p",
-      "text": "同一篇里还有两处很锋利的观察。一是它引当时的谚语说「千金不死，百金不刑」——有一千金的人可以不死，有一百金的人可以免刑，直指司法被钱买通；二是它算了一笔账：大的牢狱关着数千人，一个人牵连出十个、百个、千个，牵连的都是亲戚、姻亲、旧识，结果农夫离田、商人离铺、士大夫离官府。它引兵法说十万人的军队出动，一天要花千金；如今十万良民被牵连在牢里，上面却看不见，这才是真正危险的事。"
+      "text": "同一篇里还有两处很锋利的观察。一是它引当时的谚语说「千金不死，百金不刑」——有一千金的人可以不死，有一百金的人可以免刑，直指司法被钱买通；二是它算了一笔账：大的牢狱关着不下千人，十个人牵连百人，百人牵连千人，千人牵连万人，牵连的都是亲戚、姻亲、旧识，结果农夫离田、商人离铺、士大夫离官府。它引兵法说十万人的军队出动，一天要花千金；如今十万良民被牵连在牢里，上面却看不见，这才是真正危险的事。"
     },
     {
       "type": "figure",
       "ftype": "对照",
       "caption": "同一部书里的两副面孔。它们不是彼此矛盾，而是同一套想法的两端：秩序要极严，但那把刀不许乱砍。",
-      "svg": "<svg viewBox='0 0 620 252' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='310' y='24' text-anchor='middle' style='fill:var(--ink)' font-size='17'>一部书的两副面孔</text><rect x='22' y='44' width='278' height='176' rx='8' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='161' y='72' text-anchor='middle' style='fill:var(--ink)' font-size='16'>最像法家的一面</text><line x1='48' y1='84' x2='274' y2='84' style='stroke:var(--line)' stroke-width='1.1'/><text x='161' y='110' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>制必先定 · 什伍相保</text><text x='161' y='134' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>刑重则内畏，内畏则外轻</text><text x='161' y='158' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>军无二令，违令者皆诛</text><text x='161' y='182' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>非农无所得食，非战无所得爵</text><text x='161' y='206' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>把一国之人按耕与战重编</text><rect x='320' y='44' width='278' height='176' rx='8' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.2'/><text x='459' y='72' text-anchor='middle' style='fill:var(--cinnabar)' font-size='16'>常被忽略的另一面</text><line x1='346' y1='84' x2='572' y2='84' style='stroke:var(--cinnabar)' stroke-width='1.3'/><text x='459' y='110' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>不攻无过之城，不杀无罪之人</text><text x='459' y='134' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>兵所以诛暴乱、禁不义</text><text x='459' y='158' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>反对刑讯：笞背 · 灼胁 · 束指</text><text x='459' y='182' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>讥「千金不死，百金不刑」</text><text x='459' y='206' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>忧十万良民系于囹圄</text><text x='310' y='240' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>读它的时候两边都要看见，只取一半都会读偏</text></svg>"
+      "svg": "<svg viewBox='0 0 620 252' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='310' y='24' text-anchor='middle' style='fill:var(--ink)' font-size='17'>一部书的两副面孔</text><rect x='22' y='44' width='278' height='176' rx='8' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='161' y='72' text-anchor='middle' style='fill:var(--ink)' font-size='16'>最像法家的一面</text><line x1='48' y1='84' x2='274' y2='84' style='stroke:var(--line)' stroke-width='1.1'/><text x='161' y='110' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>制必先定 · 什伍相保</text><text x='161' y='134' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>刑重则内畏，内畏则外坚</text><text x='161' y='158' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>军无二令，违令者皆诛</text><text x='161' y='182' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>非农无所得食，非战无所得爵</text><text x='161' y='206' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>把一国之人按耕与战重编</text><rect x='320' y='44' width='278' height='176' rx='8' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.2'/><text x='459' y='72' text-anchor='middle' style='fill:var(--cinnabar)' font-size='16'>常被忽略的另一面</text><line x1='346' y1='84' x2='572' y2='84' style='stroke:var(--cinnabar)' stroke-width='1.3'/><text x='459' y='110' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>不攻无过之城，不杀无罪之人</text><text x='459' y='134' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>兵所以诛暴乱、禁不义</text><text x='459' y='158' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>反对刑讯：笞背 · 灼胁 · 束指</text><text x='459' y='182' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>讥「千金不死，百金不刑」</text><text x='459' y='206' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12'>忧十万良民系于囹圄</text><text x='310' y='240' text-anchor='middle' style='fill:var(--ink-soft)' font-size='12.5'>读它的时候两边都要看见，只取一半都会读偏</text></svg>"
     },
     {
       "type": "pull",
@@ -252,51 +252,51 @@
     },
     {
       "type": "p",
-      "text": "前面讲的都是来路，这里用几百字交代它的主张。要细看，二十篇各有白话，点进去读。"
+      "text": "前面讲的都是来路，这里用几百字交代它的主张。要细看，二十四篇各有白话，点进去读。"
     },
     {
       "type": "p",
-      "text": "开篇《天官》立的是全书的基调。梁惠王问黄帝的刑德之法能否百战百胜，尉缭回答说，黄帝所谓的刑德，是以刑讨伐、以德守成，不是世人说的那种天官、时日、阴阳、向背。接着他举了一个极硬的例子：有一座城，从东西攻不下，从南北也攻不下，难道这四面都不曾赶上好时辰、占到好方位吗？攻不下的原因只是城高池深、守备完整。"
+      "text": "开篇《天官》立的是全书的基调。梁惠王问黄帝的刑德之法能否百胜，尉缭回答说，黄帝所谓的刑德，是以刑讨伐、以德守成，不是天官时日、阴阳向背那一套。接着他举了一个极硬的例子：有一座城，从东西攻不下，从南北也攻不下，难道这四面都不曾赶上好时辰吗？攻不下的原因只是城高池深、兵器齐备、积储充足。后面又说武王背水列阵照样灭商，楚将公子心不顾彗星照样破齐，两件事都犯了占法的忌讳。"
     },
     {
       "type": "quote",
-      "original": "天官、时日不若人事也",
-      "translation": "天象与时日的讲究，比不上人事。",
+      "original": "天官时日，不若人事也",
+      "translation": "天官时日之说，比不上人事。",
       "cite": { "corpus": "bing", "slug": "weiliaozi", "ch": 1, "label": "尉缭子 · 天官" }
     },
     {
       "type": "p",
-      "text": "《战威》里把这个意思推到底，说举贤用能不必挑日子，明法审令不必占卜，重视政事、体恤劳苦不必祷祠，圣人所看重的，只是人事而已。这一路排除占候的立场，在先秦兵家里有一条清楚的线索——《孙子》要求禁绝谣言妖祥，《三略》引古语说军中不许巫祝为将士卜问吉凶，与这里一脉相承。"
+      "text": "《战威》里把这个意思推到底，说举贤用能不必挑日子，明法审令不必占卜，尊重功劳、奖养勤劳不必祷祠，圣人所看重的，只是人事而已。《武议》里又把这几句几乎原样说了一遍。这一路排除占候的立场，在先秦兵家里有一条清楚的线索——《孙子》要求禁绝谣言妖祥，《三略》引古语说军中不许巫祝为将士卜问吉凶，与这里一脉相承。"
     },
     {
       "type": "quote",
-      "original": "天时不如地利，地利不如人事",
-      "translation": "天时比不上地利，地利比不上人事。",
+      "original": "天时不如地利，地利不如人和",
+      "translation": "天时比不上地利，地利比不上人和。",
       "cite": { "corpus": "bing", "slug": "weiliaozi", "ch": 4, "label": "尉缭子 · 战威" }
     },
     {
       "type": "p",
-      "text": "《战威》另有一层，讲的是「气」：将领依靠的是士卒，士卒依靠的是气；气充实就战，气被夺就逃。而要得人之力，先得人之心；所以国家要先有礼、信、亲、爱的道义，先讲廉耻而后用刑罚。这些话与它后半那些酷烈的条令放在一起读，正好构成前面说的那种张力。"
+      "text": "《战威》另有一层，讲的是「气」：将领依靠的是士卒，士卒依靠的是气；气充实就战，气被夺就逃。而要得人之力，先得人之心；所以国家要先有礼信亲爱的道义，先讲廉耻而后用刑罚。这些话与它后半那些酷烈的条令放在一起读，正好构成前面说的那种张力。"
     },
     {
       "type": "p",
-      "text": "《武议》里保存了三条吴起的故事——与秦军对阵时住处不平整土地、只用树枝遮霜露；临战时左右献剑，他说执掌旗鼓才是将领的事，一把剑的用处不是将领的事；还有一次未交战，有个士卒逞勇冲上去斩获两个首级回来，吴起当即下令斩了他，军吏求情说这是勇士，他只答了一句。这是《吴子》之外一批重要的吴起材料，也最能说明《尉缭子》的立场：勇是勇，可它不是我的命令。"
+      "text": "《武议》里保存了三条吴起的故事——与秦军对阵时宿营不平田垄、只用小树枝遮蔽霜露；临战时左右献剑，他说执掌旗鼓才是将领的事，一把剑的用处不是将领的事；还有一次未交战，有个士卒逞勇冲上去斩获两个首级回来，吴起要当场斩他，军吏求情说这是有本领的人，不可斩，吴起答了一句，还是斩了。这是《吴子》之外一批重要的吴起材料，也最能说明《尉缭子》的立场：勇是勇，可它不是我的命令。"
     },
     {
       "type": "quote",
-      "original": "材士则是矣，非吾令也",
-      "translation": "他是个勇士不错，可这不是我的命令。",
+      "original": "材士则是也，非吾令也",
+      "translation": "他确是有本领的人，可这不是我的命令。",
       "cite": { "corpus": "bing", "slug": "weiliaozi", "ch": 8, "label": "尉缭子 · 武议" }
     },
     {
       "type": "p",
-      "text": "《兵令上》给战争下的定义则相当冷静：兵是凶器，是违逆常德的事；争斗是末流的手段。王者用它来讨伐暴乱、安定仁义。同一篇里还提出以武为骨干、以文为衬里，武用来对敌，文用来守成，两者缺一不可。这个「文武表里」的说法，是本书除《天官》之外最值得记住的一条。"
+      "text": "《兵令上》给战争下的定义则相当冷静：兵是凶器，争斗是违逆道德的事；王者用它来讨伐暴乱，以仁义为根本。同一篇里还提出以武为主干、以文为种子，武是表、文是里：武用来进犯强敌、力行攻守，文用来看清利害、辨别安危，两者缺一不可。这个「文武表里」的说法，是本书除《天官》之外最值得记住的一条。"
     },
     {
       "type": "quote",
-      "original": "兵者，凶器逆德",
-      "translation": "兵是凶险的器具，是违逆常德的事。",
-      "cite": { "corpus": "bing", "slug": "weiliaozi", "ch": 19, "label": "尉缭子 · 兵令上" }
+      "original": "兵者，凶器也；争者，逆德也",
+      "translation": "兵，是凶器；争斗，是违逆道德的事。",
+      "cite": { "corpus": "bing", "slug": "weiliaozi", "ch": 23, "label": "尉缭子 · 兵令上" }
     },
     {
       "type": "h2",
@@ -318,7 +318,7 @@
       "type": "refs",
       "items": [
         "本篇是《尉缭子》的**书级导读**，讲其人、其时、成书与流传，不逐篇展开——逐篇白话与译注见各篇。",
-        "所引《尉缭子》原文均出自本站底本（维基文库通行本，有正文者二十篇），逐字可核，所标篇次即站内篇次。",
+        "所引《尉缭子》原文均出自本站底本（维基文库所录《四库全书》本，二十四篇；个别讹字据《古今图书集成》《群书治要》等所引改正），逐字可核，所标篇次即站内篇次。",
         "秦王政时大梁人尉缭说秦王、相秦王之貌而欲遁、官至国尉诸事，出自《史记·秦始皇本纪》；《汉书·艺文志》杂家与兵形势家两处著录《尉缭》。**这些书不在本站书目**，故只作转述与标注，不作站内引文。",
         "银雀山汉墓（1972 年发掘，山东临沂）出土竹简中有《尉缭子》残篇，据整理者比定可与今本若干篇对应，墓葬属西汉前期——此为考古与文献学界通说；简本与今本的具体异同仍在研究中，文中不作细节论断。",
         "作者两说（魏惠王时人 / 秦国尉尉缭）、「尉」是否官称、二十九篇与三十一篇的关系，历来无定论，文中已按「分歧并陈」处理，本站不作裁断。",
