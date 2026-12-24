@@ -1102,7 +1102,7 @@ async function main() {
     }
     // inlineFixes([{ch, from, to, reason}]):段内字符级勘误(2026-12-07,古文观止《卜居》源页「以“媮生乎」多一个录入残留的「“」)。
     // 与 fixes 同一性质,只是不必整段照抄:from 须在该章**恰好命中一处**(多于一处或未命中即报错不动手),不改段数段界。
-    // 有 chapterWitness 的书(增删卜易)整体换章在后头,勘误须等换完章再跑(章号、文字都以换章后为准),见下。
+    // 有 chapterWitness 的书(增删卜易)整体换章在后头,勘误须等换完章、归正字形后再跑(章号、文字都以站内所见为准),见下。
     const runInlineFixes = () => {
       for (const fx of book.inlineFixes || []) {
         const c = chapters.find((x) => x.no === fx.ch)
@@ -1190,7 +1190,6 @@ async function main() {
       const dropped = chapters.filter((c) => !used.has(c))
       chapters.splice(0, chapters.length, ...out.map((c, i) => ({ ...c, no: i + 1 })))
       console.log(`  见证本换章(${book.chapterWitness}):${out.length} 章,其中 ${used.size} 章沿用维基录文;维基 ${dropped.length} 章由见证本取代`)
-      runInlineFixes()
     }
 
     // mergeGanzhiRuns(滴天髓阐微专用):命例竖排碎段合并,见函数定义处说明
@@ -1295,6 +1294,8 @@ async function main() {
       }
       if (n) console.log(`  按书归正字形: ${n} 段 / 章题`)
     }
+    // 有 chapterWitness 的书在这里跑 inlineFixes:换章、归正字形(小号标点「﹐」→「，」)之后,条目按站内看到的文字写
+    if (book.chapterWitness) runInlineFixes()
     // titleFixes([{from,to,reason}]):个别章题整题归正(宋词第 179 首是链接式标题 [[青玉案 (辛棄疾)]],
     // 带出半角括号,与全书「词牌（作者）」体例不一)。from 须与章题整题相等,未命中报 warning。只动章题,不动正文。
     // phraseFixes([[讹, 正]…]):按书归正之后的短语级校改(象山语录:四部叢刊本「己 / 已 / 巳」不分),每条至少命中一处,否则报错。
