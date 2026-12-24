@@ -102,8 +102,8 @@
    {
     "type": "figure",
     "ftype": "列举",
-    "svg": "<svg viewBox=\"0 0 640 340\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"40\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"22\" font-weight=\"bold\">千般疢难，不越三条</text><text x=\"320\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">古人的病因归纳框架(此为文献训读，非诊断依据)</text><g><rect x=\"40\" y=\"96\" width=\"560\" height=\"58\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><circle cx=\"78\" cy=\"125\" r=\"18\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"78\" y=\"131\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">一</text><text x=\"116\" y=\"120\" style=\"fill:var(--ink)\" font-size=\"17\">经络受邪，入脏腑</text><text x=\"116\" y=\"143\" style=\"fill:var(--ink-soft)\" font-size=\"14\">由内而生的病因 · 内所因</text></g><g><rect x=\"40\" y=\"166\" width=\"560\" height=\"58\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><circle cx=\"78\" cy=\"195\" r=\"18\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"78\" y=\"201\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">二</text><text x=\"116\" y=\"190\" style=\"fill:var(--ink)\" font-size=\"17\">四肢九窍，血脉壅塞</text><text x=\"116\" y=\"213\" style=\"fill:var(--ink-soft)\" font-size=\"14\">在外皮肤所中 · 偏表</text></g><g><rect x=\"40\" y=\"236\" width=\"560\" height=\"58\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><circle cx=\"78\" cy=\"265\" r=\"18\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"78\" y=\"271\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">三</text><text x=\"116\" y=\"260\" style=\"fill:var(--ink)\" font-size=\"17\">房室、金刃、虫兽所伤</text><text x=\"116\" y=\"283\" style=\"fill:var(--ink-soft)\" font-size=\"14\">生活行为与意外损伤</text></g><text x=\"320\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">框架的价值不在分得多准，而在「先建抽屉再理乱麻」的思路</text></svg>",
-    "caption": "把无穷无尽的病因收进三个大类。这套三因雏形后经宋代陈无择发展为「三因学说」，是中医病因归类的思想源头。原文见本章「千般疢难，不越三条」。"
+    "svg": "<svg viewBox=\"0 0 640 340\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"40\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"22\" font-weight=\"bold\">千般疢难，不越三条</text><text x=\"320\" y=\"66\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">古人的病因归纳框架(此为文献训读，非诊断依据)</text><g><rect x=\"40\" y=\"96\" width=\"560\" height=\"58\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><circle cx=\"78\" cy=\"125\" r=\"18\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"78\" y=\"131\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">一</text><text x=\"116\" y=\"120\" style=\"fill:var(--ink)\" font-size=\"17\">经络受邪，入脏腑</text><text x=\"116\" y=\"143\" style=\"fill:var(--ink-soft)\" font-size=\"14\">邪由外入内 · 内所因</text></g><g><rect x=\"40\" y=\"166\" width=\"560\" height=\"58\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><circle cx=\"78\" cy=\"195\" r=\"18\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"78\" y=\"201\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">二</text><text x=\"116\" y=\"190\" style=\"fill:var(--ink)\" font-size=\"17\">四肢九窍，血脉壅塞</text><text x=\"116\" y=\"213\" style=\"fill:var(--ink-soft)\" font-size=\"14\">在外皮肤所中 · 偏表</text></g><g><rect x=\"40\" y=\"236\" width=\"560\" height=\"58\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><circle cx=\"78\" cy=\"265\" r=\"18\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"78\" y=\"271\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">三</text><text x=\"116\" y=\"260\" style=\"fill:var(--ink)\" font-size=\"17\">房室、金刃、虫兽所伤</text><text x=\"116\" y=\"283\" style=\"fill:var(--ink-soft)\" font-size=\"14\">生活行为与意外损伤</text></g><text x=\"320\" y=\"322\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">框架的价值不在分得多准，而在「先建抽屉再理乱麻」的思路</text></svg>",
+    "caption": "把无穷无尽的病因收进三个大类。这套三因雏形后经宋代陈无择发展为「三因学说」，是中医病因归类史上影响很大的一说。原文见本章「千般疢难，不越三条」。"
    },
    {
     "type": "h2",
@@ -165,7 +165,7 @@
     "type": "figure",
     "ftype": "结构图",
     "svg": "<svg viewBox=\"0 0 620 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"310\" y=\"38\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"bold\">从外在细节读整体状态</text><text x=\"310\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">本章示范的多路观察(古代诊法思想，非自我判断指南)</text><g><rect x=\"48\" y=\"92\" width=\"120\" height=\"70\" rx=\"8\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"108\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">望色</text><text x=\"108\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">面部气色</text></g><g><rect x=\"188\" y=\"92\" width=\"120\" height=\"70\" rx=\"8\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"248\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">闻声</text><text x=\"248\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">语声呼吸</text></g><g><rect x=\"328\" y=\"92\" width=\"120\" height=\"70\" rx=\"8\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"388\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">问因</text><text x=\"388\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">起病来由</text></g><g><rect x=\"468\" y=\"92\" width=\"120\" height=\"70\" rx=\"8\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"528\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">切脉</text><text x=\"528\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">寸口脉动</text></g><line x1=\"108\" y1=\"162\" x2=\"310\" y2=\"212\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><line x1=\"248\" y1=\"162\" x2=\"310\" y2=\"212\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><line x1=\"388\" y1=\"162\" x2=\"310\" y2=\"212\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><line x1=\"528\" y1=\"162\" x2=\"310\" y2=\"212\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><rect x=\"215\" y=\"214\" width=\"190\" height=\"52\" rx=\"8\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"310\" y=\"238\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">拼成一张完整的图</text><text x=\"310\" y=\"258\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">四诊合参 · 看人看整体</text></svg>",
-    "caption": "本章连列多段观察法，示范的是同一个思路：多路信息汇到一起才有判断。这是后世「望闻问切·四诊合参」的思想雏形。归纳自本章面色、语声、呼吸、脉象诸段。"
+    "caption": "本章连列多段观察法，示范的是同一个思路：多路信息汇到一起才有判断。「望闻问切」四者并举已见《难经·六十一难》，这里是落到具体条文上的观察。归纳自本章面色、语声、呼吸、脉象诸段。"
    },
    {
     "type": "h2",
@@ -432,7 +432,7 @@
    },
    {
     "type": "p",
-    "text": "回到开头那个夏天穿梭于空调房和大太阳之间、被天气拿捏的场景。痉、湿、暍这三种病，说到底，都是人这具血肉之躯和天地之间的水气、寒热在打交道时留下的痕迹。张仲景把它们编在一起，不是为了让你记住三个孤立的病名，而是想递给你同一副眼光：看穿病名的表象，抓住它偏表偏里、偏寒偏热的机理，再顺势而为、不硬来。学会了这副眼光，后面几十篇的杂病，你才知道该从哪个角度切进去看。"
+    "text": "回到开头那个夏天穿梭于空调房和大太阳之间、被天气拿捏的场景。痉、湿、暍这三种病，说到底，都是人这具血肉之躯和天地之间的水气、寒热在打交道时留下的痕迹。张仲景把它们编在一起，不是为了让你记住三个孤立的病名，而是想递给你同一副眼光：看穿病名的表象，抓住它偏表偏里、偏寒偏热的机理，再顺势而为、不硬来。学会了这副眼光，后面二十多篇的杂病，你才知道该从哪个角度切进去看。"
    },
    {
     "type": "p",
@@ -535,7 +535,7 @@
    },
    {
     "type": "p",
-    "text": "这里的方名我们只作文献陈述，不展开任何用法。要体会的是背后的思路：同样一个「百合病」，前面被人误汗、误下、误吐过没有，当下会呈现出不同的面貌，应对的大方向也随之不同。这就是中医里「同病异治」的雏形——病名相同，不等于处理方式相同，还得看这个人此刻的整体状态、之前经历过什么。它反对的是「一个病名对一个固定答案」的机械思维，强调的是「具体的人、具体的当下」。"
+    "text": "这里的方名我们只作文献陈述，不展开任何用法。要体会的是背后的思路：同样一个「百合病」，前面被人误汗、误下、误吐过没有，当下会呈现出不同的面貌，应对的大方向也随之不同。这就是中医里所说的「同病异治」——病名相同，不等于处理方式相同，还得看这个人此刻的整体状态、之前经历过什么。它反对的是「一个病名对一个固定答案」的机械思维，强调的是「具体的人、具体的当下」。"
    },
    {
     "type": "p",
@@ -544,7 +544,7 @@
    {
     "type": "figure",
     "ftype": "结构图",
-    "svg": "<svg viewBox=\"0 0 620 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"310\" y=\"36\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\" font-weight=\"bold\">同一个百合病，随「来路」而异</text><text x=\"310\" y=\"60\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">同病异治的思想雏形(文献训读，非用药指引)</text><rect x=\"235\" y=\"80\" width=\"150\" height=\"48\" rx=\"8\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"310\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">百合病</text><line x1=\"310\" y1=\"128\" x2=\"110\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><line x1=\"310\" y1=\"128\" x2=\"243\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><line x1=\"310\" y1=\"128\" x2=\"377\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><line x1=\"310\" y1=\"128\" x2=\"510\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><g font-size=\"14\"><rect x=\"40\" y=\"172\" width=\"140\" height=\"44\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"110\" y=\"199\" text-anchor=\"middle\" style=\"fill:var(--ink)\">发汗之后</text><rect x=\"188\" y=\"172\" width=\"110\" height=\"44\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"243\" y=\"199\" text-anchor=\"middle\" style=\"fill:var(--ink)\">下之后</text><rect x=\"322\" y=\"172\" width=\"110\" height=\"44\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"377\" y=\"199\" text-anchor=\"middle\" style=\"fill:var(--ink)\">吐之后</text><rect x=\"440\" y=\"172\" width=\"140\" height=\"44\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"510\" y=\"199\" text-anchor=\"middle\" style=\"fill:var(--ink)\">未经吐下汗</text></g><text x=\"310\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"15\">病名虽同，应对大方向随当下状态而变</text><text x=\"310\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">反对「一个病名一个固定答案」的机械思维</text></svg>",
+    "svg": "<svg viewBox=\"0 0 620 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"310\" y=\"36\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\" font-weight=\"bold\">同一个百合病，随「来路」而异</text><text x=\"310\" y=\"60\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">同病异治的一个实例(文献训读，非用药指引)</text><rect x=\"235\" y=\"80\" width=\"150\" height=\"48\" rx=\"8\" fill=\"none\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"310\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"18\">百合病</text><line x1=\"310\" y1=\"128\" x2=\"110\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><line x1=\"310\" y1=\"128\" x2=\"243\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><line x1=\"310\" y1=\"128\" x2=\"377\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><line x1=\"310\" y1=\"128\" x2=\"510\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"0.75\"/><g font-size=\"14\"><rect x=\"40\" y=\"172\" width=\"140\" height=\"44\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"110\" y=\"199\" text-anchor=\"middle\" style=\"fill:var(--ink)\">发汗之后</text><rect x=\"188\" y=\"172\" width=\"110\" height=\"44\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"243\" y=\"199\" text-anchor=\"middle\" style=\"fill:var(--ink)\">下之后</text><rect x=\"322\" y=\"172\" width=\"110\" height=\"44\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"377\" y=\"199\" text-anchor=\"middle\" style=\"fill:var(--ink)\">吐之后</text><rect x=\"440\" y=\"172\" width=\"140\" height=\"44\" rx=\"6\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"510\" y=\"199\" text-anchor=\"middle\" style=\"fill:var(--ink)\">未经吐下汗</text></g><text x=\"310\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"15\">病名虽同，应对大方向随当下状态而变</text><text x=\"310\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">反对「一个病名一个固定答案」的机械思维</text></svg>",
     "caption": "本章反复演示：同是百合病，先前被误汗、误下、误吐与否，面貌与大方向就不同。这是「同病异治」思想的早期示范。归纳自本章百合病诸条。"
    },
    {
@@ -692,7 +692,7 @@
    },
    {
     "type": "p",
-    "text": "「弦」是一种脉象，古人形容它「如按琴弦」——手指按上去，感觉像绷紧的弓弦或琴弦，直、紧、有张力。张仲景说，疟病的脉「自弦」，也就是天生带弦、以弦为底色。这一句极其关键：它相当于先立了一个「共同的坐标原点」。不管疟病怎么千变万化，它的脉总是弦的，这是它的「胎记」。抓住了这个不变的底色，再去看变化，就有了参照。"
+    "text": "「弦」是一种脉象，古人形容它「状如弓弦，按之不移」——手指按上去，感觉像绷紧的弓弦或琴弦，直、紧、有张力。张仲景说，疟病的脉「自弦」，也就是天生带弦、以弦为底色。这一句极其关键：它相当于先立了一个「共同的坐标原点」。不管疟病怎么千变万化，它的脉总是弦的，这是它的「胎记」。抓住了这个不变的底色，再去看变化，就有了参照。"
    },
    {
     "type": "p",
@@ -777,12 +777,12 @@
    {
     "type": "figure",
     "ftype": "对比",
-    "svg": "<svg viewBox=\"0 0 640 250\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"36\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\" font-weight=\"bold\">疟病分型:一条「寒—热」光谱</text><text x=\"320\" y=\"60\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">围绕「寒热往来偏向哪一边」而命名(文献训读)</text><line x1=\"70\" y1=\"150\" x2=\"570\" y2=\"150\" style=\"stroke:var(--line)\" stroke-width=\"1.5\"/><text x=\"70\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">偏寒</text><text x=\"570\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">偏热</text><g><circle cx=\"150\" cy=\"150\" r=\"7\" style=\"fill:var(--ink)\"/><text x=\"150\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">牝疟</text><text x=\"150\" y=\"200\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">多寒·或但寒不热</text></g><g><circle cx=\"360\" cy=\"150\" r=\"7\" style=\"fill:var(--ink)\"/><text x=\"360\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">温疟</text><text x=\"360\" y=\"200\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">身无寒但热·骨节疼</text></g><g><circle cx=\"500\" cy=\"150\" r=\"7\" style=\"fill:var(--cinnabar)\"/><text x=\"500\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">瘅疟</text><text x=\"500\" y=\"200\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">但热不寒·阳独发</text></g><text x=\"320\" y=\"232\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">命名即抓住病的「性格」:天平往哪边倒</text></svg>",
+    "svg": "<svg viewBox=\"0 0 640 250\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"36\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"20\" font-weight=\"bold\">疟病分型:一条「寒—热」光谱</text><text x=\"320\" y=\"60\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">围绕「寒热往来偏向哪一边」而命名(文献训读)</text><line x1=\"70\" y1=\"150\" x2=\"570\" y2=\"150\" style=\"stroke:var(--line)\" stroke-width=\"1.5\"/><text x=\"70\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">偏寒</text><text x=\"570\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">偏热</text><g><circle cx=\"150\" cy=\"150\" r=\"7\" style=\"fill:var(--ink)\"/><text x=\"150\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">牝疟</text><text x=\"150\" y=\"200\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">疟发多寒</text></g><g><circle cx=\"360\" cy=\"150\" r=\"7\" style=\"fill:var(--ink)\"/><text x=\"360\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">温疟</text><text x=\"360\" y=\"200\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">身无寒但热·骨节疼</text></g><g><circle cx=\"500\" cy=\"150\" r=\"7\" style=\"fill:var(--cinnabar)\"/><text x=\"500\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">瘅疟</text><text x=\"500\" y=\"200\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">但热不寒·阳独发</text></g><text x=\"320\" y=\"232\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">命名即抓住病的「性格」:天平往哪边倒</text></svg>",
     "caption": "张仲景据寒热偏向，把疟病排成一条从偏寒（牝疟）到偏热（瘅疟、温疟）的光谱；瘅疟、温疟皆但热不寒，温疟另兼骨节疼烦。归纳自本章瘅疟、温疟、牝疟诸条。"
    },
    {
     "type": "p",
-    "text": "这几型之后，章中相应列了若干方名（如鳖甲煎丸、白虎加桂枝汤、蜀漆散等）。这里必须再次郑重说明：这些方名和条文，本文只作医学史材料陈述，绝不讲「什么疟用什么方」，更不涉及任何药量与煎服。读者要带走的，不是「哪型配哪方」的对应表，而是体会张仲景在这些条目背后一以贯之的功夫——先辨清这场寒热拉锯偏向哪边、脉象透露了什么，再定大方向。方，只是这套辨证思路推到最后的一个落点；思路，才是这一章的主角。"
+    "text": "这几条之下，章中随文列了若干方名（如鳖甲煎丸、白虎加桂枝汤、蜀漆散等）。这里必须再次郑重说明：这些方名和条文，本文只作医学史材料陈述，绝不讲「什么疟用什么方」，更不涉及任何药量与煎服。读者要带走的，不是「哪型配哪方」的对应表，而是体会张仲景在这些条目背后一以贯之的功夫——先辨清这场寒热拉锯偏向哪边、脉象透露了什么，再定大方向。方，只是这套辨证思路推到最后的一个落点；思路，才是这一章的主角。"
    },
    {
     "type": "h2",
@@ -839,7 +839,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "⚠ 本文为古籍研习、非医疗建议。以下只作医史与字词的训读，讲的是《金匮要略》这一篇「怎么想问题」，不是教谁照方抓药、对号自疗。文中出现的方名与条文，一律当作两千年前的文献标本来看待。"
+    "text": "⚠ 本文为古籍研习、非医疗建议。以下只作医史与字词的训读，讲的是《金匮要略》这一篇「怎么想问题」，不是教谁照方抓药、对号自疗。文中出现的方名与条文，一律当作一千八百年前的文献标本来看待。"
    },
    {
     "type": "p",
@@ -855,7 +855,7 @@
    },
    {
     "type": "p",
-    "text": "《金匮要略》是「杂病」的教科书，一篇一类病，从痉湿暍、百合狐惑、疟病一路排下来，到第五篇是「中风历节」。「历节」的「历」是「遍历、一个接一个」的意思，「节」就是关节——「历节」就是一个关节接一个关节地痛遍全身，读音跟平常一样念 lì jié。它跟今天说的类风湿、痛风一类关节病在描述上有重叠，但请注意：古病名和现代病名不是一一对应的翻译，中间隔着两千年的观察视角，切不可直接画等号。"
+    "text": "《金匮要略》是「杂病」的教科书，一篇一类病，从痉湿暍、百合狐惑、疟病一路排下来，到第五篇是「中风历节」。「历节」的「历」是「遍历、一个接一个」的意思，「节」就是关节——「历节」就是一个关节接一个关节地痛遍全身，读音跟平常一样念 lì jié。它跟今天说的类风湿、痛风一类关节病在描述上有重叠，但请注意：古病名和现代病名不是一一对应的翻译，中间隔着一千八百年的观察视角，切不可直接画等号。"
    },
    {
     "type": "p",
@@ -921,11 +921,11 @@
    },
    {
     "type": "p",
-    "text": "这一篇里穿插了好几张方——侯氏黑散、风引汤、防己地黄汤、头风摩散……有意思的是，其中不少并非仲景本人的方，而是后人从《古今录验》《千金方》《近效方》等书里辑录、附进来的。这些附方行文里都老老实实标了出处，比如「《古今录验》续命汤」「《千金》三黄汤」「崔氏八味丸」。"
+    "text": "这一篇里穿插了好几张方——侯氏黑散、风引汤、防己地黄汤、头风摩散……有意思的是，篇末另有一批方并非仲景书里原有，而是后人从《古今录验》《千金方》《近效方》等书里辑录、附进来的。这些附方行文里都老老实实标了出处，比如「《古今录验》续命汤」「《千金》三黄汤」「崔氏八味丸」。"
    },
    {
     "type": "p",
-    "text": "这件事本身就是一段医学史：它说明今天我们读到的《金匮要略》，是宋代校正医书局整理时把散在各处的材料汇编起来的，带着明显的「层累」痕迹——一层是仲景原文，一层是后世增补。这也提醒我们，读古方要有版本意识，别把所有条文都当成同一个人、同一时代的话。"
+    "text": "这件事本身就是一段医学史：它说明今天我们读到的《金匮要略》，是宋代校正医书局据馆阁里发现的一部旧节本整理、又采各家方书附益而成的，带着明显的「层累」痕迹——一层是仲景原文，一层是后世增补。这也提醒我们，读古方要有版本意识，别把所有条文都当成同一个人、同一时代的话。"
    },
    {
     "type": "p",
@@ -1056,11 +1056,11 @@
    },
    {
     "type": "p",
-    "text": "回到开头那两个画面——早上突然半边脸歪掉的人，和常年关节肿痛的人。在今天的分科体系里，他们被分到不同的科室、贴上不同的标签。但两千年前的张仲景，却在同一篇文章里，用同一套「里虚外邪、层层深入」的逻辑，把他们串在了一起。"
+    "text": "回到开头那两个画面——早上突然半边脸歪掉的人，和常年关节肿痛的人。在今天的分科体系里，他们被分到不同的科室、贴上不同的标签。但一千八百年前的张仲景，却在同一篇文章里，用同一套「里虚外邪、层层深入」的逻辑，把他们串在了一起。"
    },
    {
     "type": "p",
-    "text": "这提醒我们：《金匮要略》的伟大，不在于它记了多少个方，而在于它教了一种「看穿表象、直抵机理」的思维方式。病名会过时，方剂会更迭，但「先看虚实、再辨深浅、回溯由来」这套想问题的骨架，历经两千年依然立得住。读古医书，读的正是这份历久弥新的思考方式——它是文化遗产，不是自疗指南。全篇方证繁多，本文只走到历节前半的义理骨干，后半诸方（乌头汤而下的续命汤、三黄汤、八味丸等）一律作医史文献存目，其配伍煎服皆非本文所议，读者切勿据文自处。"
+    "text": "这提醒我们：《金匮要略》的伟大，不在于它记了多少个方，而在于它教了一种「看穿表象、直抵机理」的思维方式。病名会过时，方剂会更迭，但「先看虚实、再辨深浅、回溯由来」这套想问题的骨架，历经一千八百年依然立得住。读古医书，读的正是这份历久弥新的思考方式——它是文化遗产，不是自疗指南。全篇方证繁多，本文只走到历节前半的义理骨干，后半诸方（乌头汤而下的续命汤、三黄汤、八味丸等）一律作医史文献存目，其配伍煎服皆非本文所议，读者切勿据文自处。"
    },
    {
     "type": "refs",
@@ -1081,7 +1081,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "⚠ 本文为古籍研习、非医疗建议。以下只作医史与字词的训读，讲的是《金匮要略》这一篇「怎么想问题」，不是教谁照方抓药、对号自疗。文中出现的方名与条文，一律当作两千年前的文献标本来看待。"
+    "text": "⚠ 本文为古籍研习、非医疗建议。以下只作医史与字词的训读，讲的是《金匮要略》这一篇「怎么想问题」，不是教谁照方抓药、对号自疗。文中出现的方名与条文，一律当作一千八百年前的文献标本来看待。"
    },
    {
     "type": "p",
@@ -1089,7 +1089,7 @@
    },
    {
     "type": "p",
-    "text": "《金匮要略》第六篇「血痹虚劳」，讲的正是这一类病。它特别值得今天的人读，因为它盯着的不是「什么邪打进来了」，而是「身体的本钱是怎么一点点被掏空的」。在一个人人喊「累」、个个说「透支」的时代，这篇两千年前的文字，像一面照见「亏空」的镜子。"
+    "text": "《金匮要略》第六篇「血痹虚劳」，讲的正是这一类病。它特别值得今天的人读，因为它盯着的不是「什么邪打进来了」，而是「身体的本钱是怎么一点点被掏空的」。在一个人人喊「累」、个个说「透支」的时代，这篇一千八百年前的文字，像一面照见「亏空」的镜子。"
    },
    {
     "type": "h2",
@@ -1110,7 +1110,7 @@
    },
    {
     "type": "p",
-    "text": "这个观察放到今天，简直一针见血。多少「亚健康」的白领、久坐不动的都市人，正是现代版的「骨弱肌肤盛」——营养过剩而体能空虚，稍一劳累、稍一受凉，就一堆莫名其妙的不舒服。仲景两千年前就看穿了：真正的虚弱，常常藏在「看起来很好」的外表底下。这是全篇的第一个「脑回路」，也是它最反直觉、最戳人的地方。"
+    "text": "这个观察放到今天，简直一针见血。多少「亚健康」的白领、久坐不动的都市人，正是现代版的「骨弱肌肤盛」——营养过剩而体能空虚，稍一劳累、稍一受凉，就一堆莫名其妙的不舒服。仲景一千八百年前就看穿了：真正的虚弱，常常藏在「看起来很好」的外表底下。这是全篇的第一个「脑回路」，也是它最反直觉、最戳人的地方。"
    },
    {
     "type": "figure",
@@ -1235,7 +1235,7 @@
    },
    {
     "type": "p",
-    "text": "这条短得只剩一句，却精准命中了古今都常见的一种苦：累到极点，却偏偏睡不着。「虚烦不得眠」——不是不困，是心里头空落落地烦，越累越睡不安稳。仲景把它归入虚劳，点出了古人的一个看法：这种失眠不被看作「太亢奋」，而被归于「太虚」——在他们的理路里，身体的「本钱」耗到一定程度，连「安睡」这件最基本的事都办不成了。这份对「虚性失眠」的辨识，两千年后读来依然亲切。"
+    "text": "这条短得只剩一句，却精准命中了古今都常见的一种苦：累到极点，却偏偏睡不着。「虚烦不得眠」——不是不困，是心里头空落落地烦，越累越睡不安稳。仲景把它归入虚劳，点出了古人的一个看法：这种失眠不被看作「太亢奋」，而被归于「太虚」——在他们的理路里，身体的「本钱」耗到一定程度，连「安睡」这件最基本的事都办不成了。这份对「虚性失眠」的辨识，一千八百年后读来依然亲切。"
    },
    {
     "type": "h2",
@@ -1300,7 +1300,7 @@
    },
    {
     "type": "p",
-    "text": "回到开头那个查不出病、却常年疲惫的现代人。他的困惑——「明明没大毛病，怎么就是不行了」——两千年前的《金匮要略》，早已给出了一种回答：那是「虚劳」，是本钱被一点点透支掉的结果，是「里头空了」。"
+    "text": "回到开头那个查不出病、却常年疲惫的现代人。他的困惑——「明明没大毛病，怎么就是不行了」——一千八百年前的《金匮要略》，早已给出了一种回答：那是「虚劳」，是本钱被一点点透支掉的结果，是「里头空了」。"
    },
    {
     "type": "p",
@@ -1325,7 +1325,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "⚠ 本文为古籍研习、非医疗建议。以下只作医史与字词的训读，讲的是《金匮要略》这一篇「怎么想问题」，不是教谁照方抓药、对号自疗。文中出现的方名与条文，一律当作两千年前的文献标本来看待。"
+    "text": "⚠ 本文为古籍研习、非医疗建议。以下只作医史与字词的训读，讲的是《金匮要略》这一篇「怎么想问题」，不是教谁照方抓药、对号自疗。文中出现的方名与条文，一律当作一千八百年前的文献标本来看待。"
    },
    {
     "type": "p",
@@ -1447,7 +1447,7 @@
    },
    {
     "type": "p",
-    "text": "「但坐不得眠」——只能坐着，躺不下去，一躺就喘得更凶、睡不着。这四个字，把重症咳喘病人那种「夜里被迫端坐、彻夜难眠」的痛苦，写得干干净净。今天有个专门的医学词叫「端坐呼吸」，形容的正是这个。你看，两千年前的白描，和现代医学的术语，隔空对上了。这说明什么？说明仲景记录的不是想象，而是他一个一个病人看下来、真真切切观察到的东西。这份扎实的临床观察，是《金匮》最硬的底子。"
+    "text": "「但坐不得眠」——只能坐着，躺不下去，一躺就喘得更凶、睡不着。这五个字，把重症咳喘病人那种「夜里被迫端坐、彻夜难眠」的痛苦，写得干干净净。今天有个专门的医学词叫「端坐呼吸」，形容的正是这个。你看，一千八百年前的白描，和现代医学的术语，隔空对上了。这说明什么？说明仲景记录的不是想象，而是他一个一个病人看下来、真真切切观察到的东西。这份扎实的临床观察，是《金匮》最硬的底子。"
    },
    {
     "type": "quote",
@@ -1516,7 +1516,7 @@
    },
    {
     "type": "p",
-    "text": "这一篇的价值，从来不在于教你「咳嗽用什么方」，而在于示范一种「面对纷繁表象、如何一刀切中本质」的思维方式。病名会变，方剂会更迭，但「先辨虚实、再追机理、更抢时机」这套辨证的骨架，两千年后依然锋利如初。读这一篇，读的正是这把快刀背后的沉着与清醒——它是文化遗产，是思考的范本，而不是自疗的手册。全篇方证繁多，本文只走到肺胀诸条与后世辑方之前的义理骨干，其余诸方一律作医史文献存目，配伍煎服皆非本文所议。"
+    "text": "这一篇的价值，从来不在于教你「咳嗽用什么方」，而在于示范一种「面对纷繁表象、如何一刀切中本质」的思维方式。病名会变，方剂会更迭，但「先辨虚实、再追机理、更抢时机」这套辨证的骨架，一千八百年后依然锋利如初。读这一篇，读的正是这把快刀背后的沉着与清醒——它是文化遗产，是思考的范本，而不是自疗的手册。全篇方证繁多，本文只走到肺胀诸条与后世辑方之前的义理骨干，其余诸方一律作医史文献存目，配伍煎服皆非本文所议。"
    },
    {
     "type": "refs",
@@ -1537,7 +1537,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "⚠ 本文为古籍研习、非医疗建议。以下只作医史与字词的训读，讲的是《金匮要略》这一篇「怎么想问题」，不是教谁照方抓药、对号自疗。文中出现的方名与条文，一律当作两千年前的文献标本来看待。"
+    "text": "⚠ 本文为古籍研习、非医疗建议。以下只作医史与字词的训读，讲的是《金匮要略》这一篇「怎么想问题」，不是教谁照方抓药、对号自疗。文中出现的方名与条文，一律当作一千八百年前的文献标本来看待。"
    },
    {
     "type": "p",
@@ -1545,7 +1545,7 @@
    },
    {
     "type": "p",
-    "text": "这种「说不清、查不出，却真真切切发作」的怪症，现代人大多归到「惊恐发作」「焦虑」一类。而两千年前的《金匮要略》，早已给它取了一个极形象的名字——「奔豚」，并且专列一篇来讲。更了不起的是，仲景一句话就点出了它的病根：惊恐。这一篇短小，却是中医「身心相关」思想的一块活化石。"
+    "text": "这种「说不清、查不出，却真真切切发作」的怪症，现代人大多归到「惊恐发作」「焦虑」一类。而一千八百年前的《金匮要略》，沿用了一个极形象的旧名——「奔豚」，并且专列一篇来讲。更了不起的是，仲景一句话就点出了它的病根：惊恐。这一篇短小，却是中医「身心相关」思想的一块活化石。"
    },
    {
     "type": "h2",
@@ -1649,7 +1649,7 @@
     "type": "list",
     "ordered": true,
     "items": [
-     "身心是一体的。仲景明确把「惊恐」这种情绪，指认为奔豚的病因。这在两千年前，是极了不起的洞见——它拒绝把「身」和「心」割裂开，承认剧烈的情绪冲击，真的会转化成实实在在的身体发作。今天所谓「心身医学」，在这里能找到一个古老的知音。",
+     "身心是一体的。仲景明确把「惊恐」这种情绪，指认为奔豚的病因。这在一千八百年前，是极了不起的洞见——它拒绝把「身」和「心」割裂开，承认剧烈的情绪冲击，真的会转化成实实在在的身体发作。今天所谓「心身医学」，在这里能找到一个古老的知音。",
      "同病要异治。同样叫奔豚，来路可以是注家所说的郁热、可以是寒袭误治、可以是脐下先悸的前兆——仲景绝不「一方通治」，而是随来路的不同分别应对。这是中医「辨证论治」精神在一篇之内的浓缩演示。",
      "贵在治未病。「脐下悸者，欲作奔豚」——在病还没爆发、只露苗头时就出手，是全篇最高明的一手，也和本书第七篇「始萌可救」的思路呼应。"
     ]
@@ -1673,7 +1673,7 @@
    },
    {
     "type": "p",
-    "text": "回到开头那个被噩梦惊醒、感到一股气直冲喉咙、心慌欲死的人。他的困惑——「我这是怎么了，查又查不出」——两千年前的《金匮要略》，早已用「奔豚」二字，为这类困惑留下了一个既形象又有解释力的古老说法（这是文献上的对照，不是替谁下诊断）：那是一头受了惊、在腹中乱窜的「小猪」，它的根子，在一个「惊」字上。"
+    "text": "回到开头那个被噩梦惊醒、感到一股气直冲喉咙、心慌欲死的人。他的困惑——「我这是怎么了，查又查不出」——一千八百年前的《金匮要略》，早已用「奔豚」二字，为这类困惑留下了一个既形象又有解释力的古老说法（这是文献上的对照，不是替谁下诊断）：那是一头受了惊、在腹中乱窜的「小猪」，它的根子，在一个「惊」字上。"
    },
    {
     "type": "p",
@@ -1698,7 +1698,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "有没有过这样一刻：爬两层楼，忽然胸口像压了块石头，闷、堵、喘不上气，歇一会儿又好了。古人也有这种体验，而且早在一千八百年前，就有人把它当成一类正经的病来研究——这就是《金匮要略》第九篇「胸痹心痛短气」。这一篇短短十几条，却藏着仲景看病的一套「脑回路」。今天我们不学抓药，只把这套思路翻成大白话。⚠ 本文为古籍研习、非医疗建议，只谈医史与文义，不作任何诊断、用药或自疗指导。"
+    "text": "有没有过这样一刻：爬两层楼，忽然胸口像压了块石头，闷、堵、喘不上气，歇一会儿又好了。古人也有这种体验，而且早在一千八百年前，就有人把它当成一类正经的病来研究——这就是《金匮要略》第九篇「胸痹心痛短气」。这一篇不过十条上下，却藏着仲景看病的一套「脑回路」。今天我们不学抓药，只把这套思路翻成大白话。⚠ 本文为古籍研习、非医疗建议，只谈医史与文义，不作任何诊断、用药或自疗指导。"
    },
    {
     "type": "p",
@@ -1786,7 +1786,7 @@
    },
    {
     "type": "p",
-    "text": "「缓急」两字，历来有分歧。一种读法是「时而缓、时而急」，指发作没准头、一阵一阵；另一种读法把「缓急」当偏义复词，重在「急」，指发作起来又急又重。原文只给了两个字，后世注家各执一说。我们照实说明这处分歧，不替读者拍板——但无论哪种读法，它描述的都是一种「发作不定」的状态，提醒医家：同一个病，还有「时间维度」上的变化要看。"
+    "text": "「缓急」两字，历来有分歧。一种读法是「时而缓、时而急」，指发作没准头、一阵一阵；另一种读法把「缓急」当偏义复词，重在「急」，指发作起来又急又重。原文只给了两个字，后世注家各执一说。我们照实说明这处分歧，不替读者拍板——若照前一种读法，它描述的就是一种「发作不定」的状态，提醒医家：同一个病，还有「时间维度」上的变化要看。"
    },
    {
     "type": "quote",
@@ -2072,7 +2072,7 @@
    },
    {
     "type": "p",
-    "text": "整篇的排布极有规律。它一脏一脏地过——肺、肝、心、脾、肾——每个脏下面又分几种情况：中风（感了风邪）、中寒（感了寒邪）、伤（脏本身受损）、死脏（脏气将绝的危脉）。你可以把它想象成一张表格：纵轴是五脏，横轴是「风/寒/伤/危」几种状态，格子里填的是「会出现什么样子」。这套表格的意义在于：它让一堆看似无关的症状，有了归属的「地址」。比如——"
+    "text": "整篇的排布极有规律。它一脏一脏地过——肺、肝、心、脾、肾——每个脏下面再分情况，多的有中风（感了风邪）、中寒（感了寒邪）、伤（脏本身受损）、死脏（脏气将绝的危脉），少的只列其中一两种。你可以把它想象成一张表格：纵轴是五脏，横轴是「风/寒/伤/危」几种状态，格子里填的是「会出现什么样子」。这套表格的意义在于：它让一堆看似无关的症状，有了归属的「地址」。比如——"
    },
    {
     "type": "quote",
@@ -2256,7 +2256,7 @@
   "blocks": [
    {
     "type": "lead",
-    "text": "人体七成是水。可这水一旦「运化」失常、该走的没走、停在了不该停的地方，就成了麻烦——古人管这类麻烦叫「饮」。喝多了水肚子里咣当作响、痰咳不完、身子发沉，这些日常小体验，《金匮要略》第十二篇把它们提炼成了一门大学问。这一篇是全书最著名的篇章之一，今天我们不学抓药，只来看仲景怎么给「多出来的水」分类、怎么想它的出路。⚠ 本文为古籍研习、非医疗建议，只谈医史与文义，不作任何诊断、用药或自疗指导。"
+    "text": "人体大半是水。可这水一旦「运化」失常、该走的没走、停在了不该停的地方，就成了麻烦——古人管这类麻烦叫「饮」。喝多了水肚子里咣当作响、痰咳不完、身子发沉，这些日常小体验，《金匮要略》第十二篇把它们提炼成了一门大学问。这一篇是全书最著名的篇章之一，今天我们不学抓药，只来看仲景怎么给「多出来的水」分类、怎么想它的出路。⚠ 本文为古籍研习、非医疗建议，只谈医史与文义，不作任何诊断、用药或自疗指导。"
    },
    {
     "type": "p",
@@ -2557,7 +2557,7 @@
    },
    {
     "type": "p",
-    "text": "「小便如粟状」，像小米粒一样一点一点、涩涩地往外挤；「小腹弦急」，下腹绷得像拉紧的弓弦；「痛引脐中」，那股痛还往肚脐里牵。三句话，把「排尿时又堵又痛」的难受劲儿画得清清楚楚。写病写到这份上，靠的全是细致的观察。紧接着，来了一句「禁令」："
+    "text": "「小便如粟状」，一说像小米粒一样一点一点、涩涩地往外挤，一说是尿里带着小米粒般的砂石；「小腹弦急」，下腹绷得像拉紧的弓弦；「痛引脐中」，那股痛还往肚脐里牵。三句话，把「排尿时又堵又痛」的难受劲儿画得清清楚楚。写病写到这份上，靠的全是细致的观察。紧接着，来了一句「禁令」："
    },
    {
     "type": "quote",
@@ -2667,7 +2667,7 @@
    },
    {
     "type": "p",
-    "text": "古人怎么判断这是水肿？章里给了几处极具画面的观察法。最有名的一处，是看眼睛：水病人「目下有卧蚕」——眼袋下头鼓起一小条，像一条趴着的蚕。再一处，是用手按："
+    "text": "古人怎么判断这是水肿？章里给了几处极具画面的观察法。最有名的一处，是看眼睛：水病人「目下有卧蚕」——下眼皮浮肿起来，像一条趴着的蚕。再一处，是用手按："
    },
    {
     "type": "quote",
@@ -3078,7 +3078,7 @@
    },
    {
     "type": "p",
-    "text": "讲出血，古人反复叮嘱的不是「怎么补」，而是「别做什么」。这一章接连几条禁令，分量极重："
+    "text": "讲出血，古人反复叮嘱的不是「怎么补」，而是「别做什么」。这一章立了两条禁令，分量极重："
    },
    {
     "type": "quote",
@@ -3294,7 +3294,7 @@
    },
    {
     "type": "p",
-    "text": "早上吃的东西晚上原样吐出来，晚上吃的第二天早上吐出来，隔了一宿的饭还没消化——这叫「胃反」。这个名字起得极形象：胃本该像个往下走的传送带，把食物送下去消化，「胃反」就是传送带倒着转了，东西不往下走反往上返。你可以想象一台自动扶梯坏了、逆着开，人往上走却被一路送回原点——胃反就是消化这台扶梯反了向。仲景给一个反复呕吐、食物滞留的慢性状态起了个精准的名，这本身就是医学的进步：命名，是理解的第一步。"
+    "text": "早上吃的东西晚上原样吐出来，晚上吃的第二天早上吐出来，隔了一宿的饭还没消化——这叫「胃反」。这个名字起得极形象：胃本该像个往下走的传送带，把食物送下去消化，「胃反」就是传送带倒着转了，东西不往下走反往上返。你可以想象一台自动扶梯坏了、逆着开，人往上走却被一路送回原点——胃反就是消化这台扶梯反了向。古人给一个反复呕吐、食物滞留的慢性状态安了个精准的名，这本身就是医学的进步：命名，是理解的第一步。"
    },
    {
     "type": "h2",
@@ -3325,7 +3325,7 @@
    {
     "type": "figure",
     "ftype": "列举",
-    "svg": "<svg viewBox=\"0 0 480 240\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"240\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"18\">本篇的几条「别乱来」</text><g style=\"fill:var(--ink-soft)\" font-size=\"14\"><text x=\"70\" y=\"78\">•</text><text x=\"90\" y=\"78\">有痈脓的呕 —— 不可止呕（等脓尽）</text><text x=\"70\" y=\"116\">•</text><text x=\"90\" y=\"116\">正想吐的人 —— 不可用下法</text><text x=\"70\" y=\"154\">•</text><text x=\"90\" y=\"154\">下利清谷 —— 不可攻表（否则胀满）</text><text x=\"70\" y=\"192\">•</text><text x=\"90\" y=\"192\">下利腹胀身痛 —— 先温里，再攻表</text></g><line x1=\"60\" y1=\"210\" x2=\"420\" y2=\"210\" style=\"stroke:var(--line)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"240\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">「先后次序」与「禁令」，占了本篇一大半笔墨</text></svg>",
+    "svg": "<svg viewBox=\"0 0 480 240\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"240\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"18\">本篇的几条「别乱来」</text><g style=\"fill:var(--ink-soft)\" font-size=\"14\"><text x=\"70\" y=\"78\">•</text><text x=\"90\" y=\"78\">有痈脓的呕 —— 不可止呕（等脓尽）</text><text x=\"70\" y=\"116\">•</text><text x=\"90\" y=\"116\">正想吐的人 —— 不可用下法</text><text x=\"70\" y=\"154\">•</text><text x=\"90\" y=\"154\">下利清谷 —— 不可攻表（否则胀满）</text><text x=\"70\" y=\"192\">•</text><text x=\"90\" y=\"192\">下利腹胀身痛 —— 先温里，再攻表</text></g><line x1=\"60\" y1=\"210\" x2=\"420\" y2=\"210\" style=\"stroke:var(--line)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"240\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">「先后次序」与「禁令」，本篇前后好几处提到</text></svg>",
     "caption": "本篇有数条条文在讲「不可如何」与「先温里、乃攻表」的次序。据本篇「病人欲吐者，不可下之」「下利清谷，不可攻其表」等条整理。"
    },
    {
@@ -3383,7 +3383,7 @@
    },
    {
     "type": "p",
-    "text": "读这一篇，你会撞见一长串「……主之」：呕而发热、呕而肠鸣、干呕吐涎沫、下利便脓血、气利……几乎每一小段后面都跟着一个方名。粗看像一本「对症下药手册」——什么症配什么方。但请务必看清楚：它偏偏不是一张能照着抓的清单，恰恰相反，它是在演示「同一个症状能岔出多少条不同的路」。"
+    "text": "读这一篇，你会撞见一长串「……主之」：呕而发热、呕而肠鸣、干呕吐涎沫、下利便脓血、气利……一大半小段后面都跟着一个方名。粗看像一本「对症下药手册」——什么症配什么方。但请务必看清楚：它偏偏不是一张能照着抓的清单，恰恰相反，它是在演示「同一个症状能岔出多少条不同的路」。"
    },
    {
     "type": "quote",
@@ -4245,7 +4245,7 @@
    },
    {
     "type": "p",
-    "text": "「乳中」指哺乳这段时间。为什么单独提它？因为哺乳本身也是一种持续的「往外给」——身体的精微物质通过乳汁不断输出，等于产后那笔已经亏空的账，还在继续支出。所以「中气虚弱」是可以预期的。这一条的价值不在方，而在它把仲景那条主线又拉长了一截：从「一次性的生产失血」延伸到「持续性的哺乳消耗」，始终扣着「这个人群整体处在给予、亏耗的状态」这个大判断。"
+    "text": "「乳中」一般解作哺乳这段时间，一说「乳」是生产，「乳中」犹言产后。为什么单独提它？因为哺乳本身也是一种持续的「往外给」——身体的精微物质通过乳汁不断输出，等于产后那笔已经亏空的账，还在继续支出。所以「中气虚弱」是可以预期的。这一条的价值不在方，而在它把仲景那条主线又拉长了一截：从「一次性的生产失血」延伸到「持续性的哺乳消耗」，始终扣着「这个人群整体处在给予、亏耗的状态」这个大判断。"
    },
    {
     "type": "h2",
@@ -4353,7 +4353,7 @@
    },
    {
     "type": "p",
-    "text": "「血室」，粗略地理解，是古人对女性与月经相关的那个内在空间的称呼；「经水适断」就是月经恰好来完、刚停。仲景的脑回路是：平时受了风邪就在体表打转，可偏偏赶上月经这个「门」开着的当口，邪热就顺着这个通道往里走，跟血搅在一起、郁结住了。于是它的表现——寒热往来、定时发作——就像疟疾一样有节奏。"
+    "text": "「血室」，粗略地理解，是古人对女性与月经相关的那个内在空间的称呼；「经水适断」就是月经恰好在这时断了，一说是刚来完，一说是才来就中断。仲景的脑回路是：平时受了风邪就在体表打转，可偏偏赶上月经这个「门」开着的当口，邪热就顺着这个通道往里走，跟血搅在一起、郁结住了。于是它的表现——寒热往来、定时发作——就像疟疾一样有节奏。"
    },
    {
     "type": "p",
@@ -4406,7 +4406,7 @@
    },
    {
     "type": "p",
-    "text": "关键在「象如神灵所作」这五个字。仲景不是没看到那副「像被附身」的样子——他看到了，而且如实记了下来。但他做的第一件事，是给这个吓人的现象起了一个「病名」：脏躁。一旦它有了病名，它就从「神灵的领地」被划进了「身体的领地」。这一步「命名」，本身就是理性对蒙昧的一次收编：你可以怕鬼，但你不会「怕」一个咳嗽；同理，当「无端悲哭」变成「脏躁」，恐惧就让位给了理解。至于条文所列的方名（甘麦大枣汤，方名所见都是日常之物），也与「驱鬼」的暴烈路数截然不同。"
+    "text": "关键在「象如神灵所作」这六个字。仲景不是没看到那副「像被附身」的样子——他看到了，而且如实记了下来。但他做的第一件事，是给这个吓人的现象起了一个「病名」：脏躁。一旦它有了病名，它就从「神灵的领地」被划进了「身体的领地」。这一步「命名」，本身就是理性对蒙昧的一次收编：你可以怕鬼，但你不会「怕」一个咳嗽；同理，当「无端悲哭」变成「脏躁」，恐惧就让位给了理解。至于条文所列的方名（甘麦大枣汤，方名所见都是日常之物），也与「驱鬼」的暴烈路数截然不同。"
    },
    {
     "type": "figure",
@@ -4640,7 +4640,7 @@
    {
     "type": "figure",
     "ftype": "列举",
-    "svg": "<svg viewBox=\"0 0 640 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"34\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">「救卒死」的分型思路（研习示意）</text><text x=\"320\" y=\"58\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">只列古人如何按外在表现区分，不作任何急救指引</text><line x1=\"80\" y1=\"76\" x2=\"560\" y2=\"76\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"100\" y=\"108\" style=\"fill:var(--cinnabar)\" font-size=\"15\">壮热</text><text x=\"260\" y=\"108\" style=\"fill:var(--ink-soft)\" font-size=\"14\">卒死而身体发热</text><text x=\"100\" y=\"146\" style=\"fill:var(--cinnabar)\" font-size=\"15\">目闭</text><text x=\"260\" y=\"146\" style=\"fill:var(--ink-soft)\" font-size=\"14\">卒死而眼目闭合</text><text x=\"100\" y=\"184\" style=\"fill:var(--cinnabar)\" font-size=\"15\">反折</text><text x=\"260\" y=\"184\" style=\"fill:var(--ink-soft)\" font-size=\"14\">张口、身体往后挺</text><text x=\"100\" y=\"222\" style=\"fill:var(--cinnabar)\" font-size=\"15\">失便</text><text x=\"260\" y=\"222\" style=\"fill:var(--ink-soft)\" font-size=\"14\">四肢不收、二便失禁</text><text x=\"100\" y=\"260\" style=\"fill:var(--cinnabar)\" font-size=\"15\">尸蹶</text><text x=\"260\" y=\"260\" style=\"fill:var(--ink-soft)\" font-size=\"14\">脉动而无气（有心跳无呼吸）</text><line x1=\"80\" y1=\"278\" x2=\"560\" y2=\"278\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"320\" y=\"296\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">同是「卒死」，古人仍试图分辨状态 —— 归纳自本篇诸「又方」</text></svg>",
+    "svg": "<svg viewBox=\"0 0 640 300\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"34\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">「救卒死」的分型思路（研习示意）</text><text x=\"320\" y=\"58\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">只列古人如何按外在表现区分，不作任何急救指引</text><line x1=\"80\" y1=\"76\" x2=\"560\" y2=\"76\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"100\" y=\"108\" style=\"fill:var(--cinnabar)\" font-size=\"15\">壮热</text><text x=\"260\" y=\"108\" style=\"fill:var(--ink-soft)\" font-size=\"14\">卒死而身体发热</text><text x=\"100\" y=\"146\" style=\"fill:var(--cinnabar)\" font-size=\"15\">目闭</text><text x=\"260\" y=\"146\" style=\"fill:var(--ink-soft)\" font-size=\"14\">卒死而眼目闭合</text><text x=\"100\" y=\"184\" style=\"fill:var(--cinnabar)\" font-size=\"15\">反折</text><text x=\"260\" y=\"184\" style=\"fill:var(--ink-soft)\" font-size=\"14\">张口、身体往后挺</text><text x=\"100\" y=\"222\" style=\"fill:var(--cinnabar)\" font-size=\"15\">失便</text><text x=\"260\" y=\"222\" style=\"fill:var(--ink-soft)\" font-size=\"14\">四肢不收、二便失禁</text><text x=\"100\" y=\"260\" style=\"fill:var(--cinnabar)\" font-size=\"15\">尸蹶</text><text x=\"260\" y=\"260\" style=\"fill:var(--ink-soft)\" font-size=\"14\">脉动而无气（有心跳无呼吸）</text><line x1=\"80\" y1=\"278\" x2=\"560\" y2=\"278\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"320\" y=\"296\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">同是「卒死」，古人仍试图分辨状态 —— 归纳自本篇「救卒死」诸条</text></svg>",
     "caption": "把本篇一串「救卒死而……者」的条目按「分型」重排：可见古人并不把猝死当铁板一块，而是试图区分状态。此为医学史示意，绝非急救方案。"
    },
    {
@@ -4685,7 +4685,7 @@
    {
     "type": "figure",
     "ftype": "结构图",
-    "svg": "<svg viewBox=\"0 0 640 280\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">「救自缢死」的施救链条（医史示意，切勿模仿）</text><rect x=\"30\" y=\"70\" width=\"120\" height=\"56\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.5\"/><text x=\"90\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">判断时间窗</text><text x=\"90\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">旦至暮·尚可</text><rect x=\"180\" y=\"70\" width=\"120\" height=\"56\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.5\"/><text x=\"240\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">徐徐抱解</text><text x=\"240\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">不得截绳·防摔</text><rect x=\"330\" y=\"70\" width=\"120\" height=\"56\" rx=\"6\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"390\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">按胸·活动肢体</text><text x=\"390\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">数动之·屈伸之</text><rect x=\"480\" y=\"70\" width=\"120\" height=\"56\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.5\"/><text x=\"540\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">气从口出</text><text x=\"540\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">呼吸眼开</text><line x1=\"150\" y1=\"98\" x2=\"180\" y2=\"98\" style=\"stroke:var(--line)\" stroke-width=\"1.5\"/><line x1=\"300\" y1=\"98\" x2=\"330\" y2=\"98\" style=\"stroke:var(--line)\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"98\" x2=\"480\" y2=\"98\" style=\"stroke:var(--line)\" stroke-width=\"1.5\"/><text x=\"320\" y=\"175\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">醒后仍「引按莫置」——不掉以轻心</text><rect x=\"120\" y=\"200\" width=\"400\" height=\"50\" rx=\"8\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"320\" y=\"231\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">⚠ 历史文献 · 今遇急症请拨打急救电话、按现代规范施救</text></svg>",
+    "svg": "<svg viewBox=\"0 0 640 280\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"320\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">「救自缢死」的施救链条（医史示意，切勿模仿）</text><rect x=\"30\" y=\"70\" width=\"120\" height=\"56\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.5\"/><text x=\"90\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">判断时间窗</text><text x=\"90\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">旦至暮·必可治</text><rect x=\"180\" y=\"70\" width=\"120\" height=\"56\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.5\"/><text x=\"240\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">徐徐抱解</text><text x=\"240\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">不得截绳·防摔</text><rect x=\"330\" y=\"70\" width=\"120\" height=\"56\" rx=\"6\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"390\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">按胸·活动肢体</text><text x=\"390\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">数动之·屈伸之</text><rect x=\"480\" y=\"70\" width=\"120\" height=\"56\" rx=\"6\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.5\"/><text x=\"540\" y=\"96\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">气从口出</text><text x=\"540\" y=\"116\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">呼吸眼开</text><line x1=\"150\" y1=\"98\" x2=\"180\" y2=\"98\" style=\"stroke:var(--line)\" stroke-width=\"1.5\"/><line x1=\"300\" y1=\"98\" x2=\"330\" y2=\"98\" style=\"stroke:var(--line)\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"98\" x2=\"480\" y2=\"98\" style=\"stroke:var(--line)\" stroke-width=\"1.5\"/><text x=\"320\" y=\"175\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">醒后仍「引按莫置」——不掉以轻心</text><rect x=\"120\" y=\"200\" width=\"400\" height=\"50\" rx=\"8\" style=\"fill:none;stroke:var(--cinnabar)\" stroke-width=\"1.5\"/><text x=\"320\" y=\"231\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14\">⚠ 历史文献 · 今遇急症请拨打急救电话、按现代规范施救</text></svg>",
     "caption": "把「救自缢死」一段拆成链条：判断可救与否→防二次伤害→节律性按压与活动→见效标志→醒后持续观察。其结构竟与现代急救观念隐隐相合。但此为医学史研究对象，绝不可照做。"
    },
    {
@@ -5064,7 +5064,7 @@
    },
    {
     "type": "p",
-    "text": "章名里「禁忌并治」四个字，正好点出它的两拍节奏：一拍是「**禁**」——哪些东西、哪些搭配、哪个时节不宜；一拍是「**治**」——万一吃坏中毒，随手列一个应急的「治之方」。全章一百多条，就在这「防」与「救」之间来回摆动。"
+    "text": "章名里「禁忌并治」四个字，正好点出它的两拍节奏：一拍是「**禁**」——哪些东西、哪些搭配、哪个时节不宜；一拍是「**治**」——万一吃坏中毒，随手列一个应急的「治之方」。全章近百条，就在这「防」与「救」之间来回摆动。"
    },
    {
     "type": "figure",
@@ -5357,7 +5357,7 @@
    },
    {
     "type": "p",
-    "text": "读完一百多条零散的叮嘱，别被细节淹没，退一步看，这一章其实在反复讲**同一件事的三个层面**。"
+    "text": "读完近百条零散的叮嘱，别被细节淹没，退一步看，这一章其实在反复讲**同一件事的三个层面**。"
    },
    {
     "type": "p",
@@ -5377,7 +5377,7 @@
    },
    {
     "type": "p",
-    "text": "这三层其实是**层层递进**的：因为深信「病从口入」，才会对饮食如此上心；因为上心，才在无数次「多吃出事」里磨出了「凡物有度」的分寸；而当经验暂时给不出解释，联想与禁忌便顶上来填空——于是同一章里，真知与臆想并肩而坐。你把这条脉络理顺，再回头看那一百多条零碎的叮嘱，就不再是一盘散沙，而是一个时代**一边过日子、一边攒经验、一边编意义**的完整侧影。**读古籍最好的姿态，大抵如此：不是把它当标准答案照抄，而是把它当一扇窗，看见前人如何在有限里尽力求知。**"
+    "text": "这三层其实是**层层递进**的：因为深信「病从口入」，才会对饮食如此上心；因为上心，才在无数次「多吃出事」里磨出了「凡物有度」的分寸；而当经验暂时给不出解释，联想与禁忌便顶上来填空——于是同一章里，真知与臆想并肩而坐。你把这条脉络理顺，再回头看那近百条零碎的叮嘱，就不再是一盘散沙，而是一个时代**一边过日子、一边攒经验、一边编意义**的完整侧影。**读古籍最好的姿态，大抵如此：不是把它当标准答案照抄，而是把它当一扇窗，看见前人如何在有限里尽力求知。**"
    },
    {
     "type": "h2",
