@@ -95,7 +95,7 @@
       },
       {
         "type": "p",
-        "text": "两个典故都出自《庄子》。**涸辙之鱼**是《外物》篇里那条被困在车辙积水中的鲋鱼，眼看水就要干了，它只求「一升水」——不多，就一升，能活命就行。**弱丧**出《齐物论》，字面是「从小流落在外」，说的是一个人小时候就离了家，在外面待久了，早忘了自己还有个家可以回。"
+        "text": "两个典故都出自《庄子》。**涸辙之鱼**是《外物》篇里那条被困在车辙积水中的鲋鱼，眼看水就要干了，它只求「斗升之水」——不多，一斗半升，能活命就行。**弱丧**出《齐物论》，字面是「从小流落在外」，说的是一个人小时候就离了家，在外面待久了，早忘了自己还有个家可以回。"
       },
       {
         "type": "p",
@@ -1138,7 +1138,7 @@
     "blocks": [
       {
         "type": "lead",
-        "text": "〈收心〉是《坐忘论》七条里最长的一条，篇幅几乎占了全书三分之一。但读下来你会发现一件很反常的事：**它讲「怎么收」只用了很短的几句，绝大部分篇幅在讲「怎么收会收坏」。** 四条错路一条一条点名，最后才给出一条窄得只有一句话的正路。这篇把这一章拆开讲：那四条错路各是什么模样、为什么其中最狠的一条是骂给读书人听的、牛马与鹰鹯那个反直觉的比喻好在哪儿，以及末尾那场辩论——有人当面说他「避事取静」是错的，他怎么答的。"
+        "text": "〈收心〉是《坐忘论》七条里最长的一条，篇幅占了全书近三成。但读下来你会发现一件很反常的事：**它讲「怎么收」只用了很短的几句，绝大部分篇幅在讲「怎么收会收坏」。** 四条错路一条一条点名，最后才给出一条窄得只有一句话的正路。这篇把这一章拆开讲：那四条错路各是什么模样、为什么其中最狠的一条是骂给读书人听的、牛马与鹰鹯那个反直觉的比喻好在哪儿，以及末尾那场辩论——有人当面说他「避事取静」是错的，他怎么答的。"
       },
       {
         "type": "h2",
@@ -1162,7 +1162,7 @@
       },
       {
         "type": "p",
-        "text": "「收心」是七条里的**第三条**，也是篇幅最长的一条，几乎占了全书三分之一。前面两条（第一条〈信敬〉立态度、第二条〈断缘〉清人事）铺的是外围，从这一条起才真正转向内里；它讲不完的部分，第四条〈简事〉与第五条〈真观〉会接着讲。"
+        "text": "「收心」是七条里的**第三条**，也是篇幅最长的一条，占了全书近三成。前面两条（第一条〈信敬〉立态度、第二条〈断缘〉清人事）铺的是外围，从这一条起才真正转向内里；它讲不完的部分，第四条〈简事〉与第五条〈真观〉会接着讲。"
       },
       {
         "type": "p",
@@ -1243,7 +1243,7 @@
       {
         "type": "figure",
         "ftype": "结构图",
-        "caption": "收心章里的一条命名链：洗垢、归位、守住、知常——同一个过程的四个阶段，各有一个名字。后三个名字（归根、静、常、明）全部来自《道德经》十六章，他把老子的一串词接成了一道次第。",
+        "caption": "收心章里的一条命名链：洗垢、归位、守住、知常——同一个过程的四个阶段，各有一个名字。后三个名字（归根、静定、知常）都是从《道德经》十六章化出来的，他把老子的一串词接成了一道次第。",
         "svg": "<svg viewBox='0 0 660 250' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='330' y='26' text-anchor='middle' style='fill:var(--ink)' font-size='17'>四个名字，一件事</text><rect x='26' y='56' width='138' height='92' rx='7' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='95' y='84' text-anchor='middle' style='fill:var(--cinnabar)' font-size='16'>修道</text><line x1='48' y1='96' x2='142' y2='96' style='stroke:var(--line)' stroke-width='0.8'/><text x='95' y='118' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>净除心垢</text><text x='95' y='138' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>把蒙上的那层洗掉</text><text x='177' y='106' text-anchor='middle' style='fill:var(--cinnabar)' font-size='17'>→</text><rect x='190' y='56' width='138' height='92' rx='7' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='259' y='84' text-anchor='middle' style='fill:var(--cinnabar)' font-size='16'>归根</text><line x1='212' y1='96' x2='306' y2='96' style='stroke:var(--line)' stroke-width='0.8'/><text x='259' y='118' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>不再流荡</text><text x='259' y='138' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>回到原来的位置</text><text x='341' y='106' text-anchor='middle' style='fill:var(--cinnabar)' font-size='17'>→</text><rect x='354' y='56' width='138' height='92' rx='7' style='fill:var(--paper-raised);stroke:var(--line)' stroke-width='1'/><text x='423' y='84' text-anchor='middle' style='fill:var(--cinnabar)' font-size='16'>静定</text><line x1='376' y1='96' x2='470' y2='96' style='stroke:var(--line)' stroke-width='0.8'/><text x='423' y='118' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>守根不离</text><text x='423' y='138' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>待得住，不再挪窝</text><text x='505' y='106' text-anchor='middle' style='fill:var(--cinnabar)' font-size='17'>→</text><rect x='518' y='56' width='138' height='92' rx='7' style='fill:var(--paper-raised);stroke:var(--cinnabar)' stroke-width='1.2'/><text x='587' y='84' text-anchor='middle' style='fill:var(--cinnabar)' font-size='16'>知常</text><line x1='540' y1='96' x2='634' y2='96' style='stroke:var(--cinnabar)' stroke-width='0.9'/><text x='587' y='118' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>静定日久而后至</text><text x='587' y='138' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>知常曰明</text><line x1='26' y1='176' x2='656' y2='176' style='stroke:var(--line)' stroke-width='1.1'/><text x='340' y='202' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>底本仍是《道德经》十六章：夫物芸芸，各归其根 · 归根曰静 · 静曰复命 · 复命曰常 · 知常曰明</text><text x='340' y='226' text-anchor='middle' style='fill:var(--ink-soft)' font-size='11.5'>老子那里是一串平铺的判断，到这里被接成了有先后的四段</text></svg>"
       },
       {
@@ -1953,7 +1953,7 @@
         "tone": "mute",
         "label": "一处背景",
         "items": [
-          "据站外史籍所记，司马承祯本人历经武后、睿宗、玄宗三朝征召，几次入京，最后仍回天台山。「不以位易道」这句话出自这样一个人之手，分量与出自一个从未见过繁华的人是不同的。此类生平材料**不在本站书目**，文中只作转述，其详见站内《坐忘论》书级导读。至于「过度神仙」这类说法，是这部书所属修养系统的内部语言，本站如实录其说而不作断语。"
+          "据站外史籍所记，司马承祯本人历经武后、睿宗、玄宗三朝征召，几次入京，都没有留下做官，晚年住在王屋山。「不以位易道」这句话出自这样一个人之手，分量与出自一个从未见过繁华的人是不同的。此类生平材料**不在本站书目**，文中只作转述，其详见站内《坐忘论》书级导读。至于「过度神仙」这类说法，是这部书所属修养系统的内部语言，本站如实录其说而不作断语。"
         ]
       },
       {
@@ -2023,7 +2023,7 @@
         "items": [
           "本篇为《坐忘论》第五章「简事」的白话深读。原文引文均逐字取自本站底本（《全唐文》卷九二四本），白话与站内译文一致，可逐句覆核。",
           "「巢林一枝」「饮河满腹」本《庄子·逍遥游》「鹪鹩巢于深林，不过一枝；偃鼠饮河，不过满腹」；「达生之情者」出《庄子·达生》；「行名失己，非士也」出《庄子·大宗师》；「随侯之珠」见《庄子·让王》；「抱元守一，过度神仙」引《西升经》——以上均据站内注疏。原文「生之所无以为者，分之外物也」一句为夹注，释上文语，非正文。",
-          "司马承祯三朝征召而终归天台一事，出自站外史籍，**不在本站书目**，文中只作转述以见其语境，其详见站内《坐忘论》书级导读。",
+          "司马承祯三朝征召而终老王屋山一事，出自站外史籍，**不在本站书目**，文中只作转述以见其语境，其详见站内《坐忘论》书级导读。",
           "本章关于财物与去取的主张，属唐代道教修养系统内部的说法，有其出家与隐修的语境；本站**照其原意陈述，不引申为对任何人财务安排、生活方式的建议**。「过度神仙」一类说法为该系统的信仰表述，如实录其说而不下断语。",
           "本站作思想史与文献研读，**不作宗教宣化，不演坐忘、收心一类工法，不下长生、成仙、吉凶一类断语，也不把书中概念比附为任何现代心理技术或许诺其效用**。"
         ]
@@ -2445,7 +2445,7 @@
       },
       {
         "type": "p",
-        "text": "**「一爱一病」是在数数：你在意多少件事，就有多少个可能出问题的地方。** 然后他用身体作比：一只手指出了毛病，整个人就不舒服——一处坏，全身不安。"
+        "text": "**「一爱一病」是在数数：你在意多少件事，就有多少个可能出问题的地方。** 然后他用身体作比：一条胳膊或一条腿出了毛病，整个人就不舒服——一处坏，全身不安。"
       },
       {
         "type": "p",
@@ -2514,7 +2514,7 @@
       },
       {
         "type": "p",
-        "text": "同时，这一章也是全书**时代印记最重**的一章：业、恶道、地狱、后身、人道之说，全在这里，而所引的仍是《道德经》和《庄子》。**一部道书用佛家的词讲道家的事**，这不是混乱，是唐代思想界的真实样貌——三家在朝堂上争先后，在各自的著述里却大量借用对方的概念。这一章就是这个现象的一份现场记录。"
+        "text": "同时，这一章也是全书**时代印记最重**的一章：业、恶道、地狱、后身、人道之说，全在这里，而所引的除了《道德经》《庄子》，还有《西升经》一类道经。**一部道书用佛家的词讲道家的事**，这不是混乱，是唐代思想界的真实样貌——三家在朝堂上争先后，在各自的著述里却大量借用对方的概念。这一章就是这个现象的一份现场记录。"
       },
       {
         "type": "p",
@@ -3022,7 +3022,7 @@
       },
       {
         "type": "p",
-        "text": "**「黜聪隳体，嗒焉坐忘」——这八个字，正是第一条〈信敬〉里引的庄子那句原文（「隳肢体，黜聪明……是谓坐忘」）。** 一头一尾，同一句话出现了两次：**第一次出现时，它是一张目的地的照片；这一次出现，是走到这儿了。** 中间隔着五条工夫。"
+        "text": "**「黜聪隳体，嗒焉坐忘」——这八个字，化用的正是第一条〈信敬〉里引的庄子那句（「隳肢体，黜聪明……是谓坐忘」）。** 一头一尾，同一个意思出现了两次：**第一次出现时，它是一张目的地的照片；这一次出现，是走到这儿了。** 中间隔着五条工夫。"
       },
       {
         "type": "p",
@@ -3161,7 +3161,7 @@
       },
       {
         "type": "h2",
-        "text": "三、终点的第一句，回到了起点"
+        "text": "三、说到修道的人，又回到了起点"
       },
       {
         "type": "p",
@@ -3182,7 +3182,7 @@
       },
       {
         "type": "pull",
-        "text": "七级台阶走到最后一级，第一句话是「上士纯信，克己勤行」——头一句又回到了第一级的那个「信」，连「勤行」两个字都原样带着。"
+        "text": "七级台阶走到最后一级，一说到修道的人，头一句就是「上士纯信，克己勤行」——又回到了第一级的那个「信」，连「勤行」两个字都原样带着。"
       },
       {
         "type": "p",
@@ -3215,12 +3215,12 @@
         "tone": "warn",
         "label": "一处如实",
         "items": [
-          "这一段是六朝以来道教「**形神俱妙**」之说的表述：主张形与神本可合而为一，合一之后形也就随神一样不受变灭。「蹈水火而无害」「对日月而无影」这些，是这一路说法里描述神人的固定语汇，**属该系统的信仰表述与许诺**。本站如实录其说，**不坐实、不下断语，也不嘲弄**。它在思想史上的位置是清楚的——这是道教区别于佛教的一个关键主张：**佛教一路多讲舍身，这一路讲的是形与神一起妙。**"
+          "这一段是六朝以来道教「**形神俱妙**」之说的表述：主张形与神本可合而为一，合一之后形也就随神一样不受变灭。「蹈水火而无害」「对日月而无影」这些，是这一路说法里描述神人的固定语汇，**属该系统的信仰表述与许诺**。本站如实录其说，**不坐实、不下断语，也不嘲弄**。它在思想史上的位置是清楚的——这是道教区别于佛教的一个关键主张：**佛教一路多以形身为虚幻、不求它长存，这一路讲的是形与神一起妙。**"
         ]
       },
       {
         "type": "p",
-        "text": "他随后引了两部道经作证：《灵宝经》「身神共一，则为真身」，《西升经》「形神合同，故能长久」。**两句都在说同一件事：身与神不能分家。** 这跟小序开篇那句「养生者慎勿失道，为道者慎勿失生」，其实是同一个立场在首尾两处的两次表述——**这部书从头到尾都不主张丢下身体去求道。**"
+        "text": "他随后引了两部道经作证：《灵宝经》「身神共一，则为真身」，《西升经》「形神合同，故能长久」。**两句都在说同一件事：身与神不能分家。** 这跟小序里那句「养生者慎勿失道，为道者慎勿失生」，其实是同一个立场在首尾两处的两次表述——**这部书从头到尾都不主张丢下身体去求道。**"
       },
       {
         "type": "h2",
@@ -3396,7 +3396,7 @@
       },
       {
         "type": "p",
-        "text": "这句话之所以耐人寻味，是因为**它出现在一本大量借用佛家词汇的书的最后一页**。翻一翻这部书用过的词：定与慧对举（佛教止观的骨架）、业、恶道、地狱、后身（第五条〈真观〉整段）、二乘、方便善巧、六根（就在上一句）——**取用之广，几乎构成了这部书的一半骨架。**"
+        "text": "这句话之所以耐人寻味，是因为**它出现在一本大量借用佛家词汇的书的最后一页**。翻一翻这部书用过的词：定与慧对举（佛教止观的骨架）、业、恶道、地狱、后身（第五条〈真观〉整段）、二乘、方便善巧、六根（就在前面不远）——**取用之广，几乎构成了这部书的一半骨架。**"
       },
       {
         "type": "callout",
@@ -3417,12 +3417,12 @@
       {
         "type": "figure",
         "ftype": "列举",
-        "caption": "七条走完的样子。前四条是减，第五条转向内，第六条是止处，第七条是这一系统所说的终点——而终点的第一句，又回到了第一级的那个「信」。",
-        "svg": "<svg viewBox='0 0 660 300' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='330' y='26' text-anchor='middle' style='fill:var(--ink)' font-size='17'>七条 · 走完之后回头看</text><line x1='36' y1='44' x2='624' y2='44' style='stroke:var(--line)' stroke-width='1.1'/><text x='96' y='74' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>一 信敬</text><text x='400' y='74' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>先认这条路走得通 —— 不信，后面六条都迈不动</text><text x='96' y='108' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>二 断缘</text><text x='400' y='108' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>断的不是关系，是关系后面那个「为了」</text><text x='96' y='142' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>三 收心</text><text x='400' y='142' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>息乱而不灭照，守静而不著空 —— 两边都不能倒</text><text x='96' y='176' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>四 简事</text><text x='400' y='176' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>两把尺子：够用（分）与能久（常）</text><text x='96' y='210' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>五 真观</text><text x='400' y='210' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>减不掉的那些，挪半步换个位置看</text><text x='96' y='244' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>六 泰定</text><text x='400' y='244' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>非生慧之难，慧而不用为难</text><text x='96' y='278' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>七 得道</text><text x='400' y='278' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>神与道合 —— 而第一句仍是「上士纯信」</text><line x1='36' y1='292' x2='624' y2='292' style='stroke:var(--line)' stroke-width='1.1'/></svg>"
+        "caption": "七条走完的样子。前四条是减，第五条转向内，第六条是止处，第七条是这一系统所说的终点——而终点说到修道的人，又回到了第一级的那个「信」。",
+        "svg": "<svg viewBox='0 0 660 300' xmlns='http://www.w3.org/2000/svg' style='width:100%;height:auto;font-family:var(--font-serif)'><text x='330' y='26' text-anchor='middle' style='fill:var(--ink)' font-size='17'>七条 · 走完之后回头看</text><line x1='36' y1='44' x2='624' y2='44' style='stroke:var(--line)' stroke-width='1.1'/><text x='96' y='74' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>一 信敬</text><text x='400' y='74' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>先认这条路走得通 —— 不信，后面六条都迈不动</text><text x='96' y='108' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>二 断缘</text><text x='400' y='108' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>断的不是关系，是关系后面那个「为了」</text><text x='96' y='142' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>三 收心</text><text x='400' y='142' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>息乱而不灭照，守静而不著空 —— 两边都不能倒</text><text x='96' y='176' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>四 简事</text><text x='400' y='176' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>两把尺子：够用（分）与能久（常）</text><text x='96' y='210' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>五 真观</text><text x='400' y='210' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>减不掉的那些，挪半步换个位置看</text><text x='96' y='244' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>六 泰定</text><text x='400' y='244' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>非生慧之难，慧而不用为难</text><text x='96' y='278' text-anchor='middle' style='fill:var(--cinnabar)' font-size='14.5'>七 得道</text><text x='400' y='278' text-anchor='middle' style='fill:var(--ink)' font-size='12.5'>神与道合 —— 说到人，仍是「上士纯信」</text><line x1='36' y1='292' x2='624' y2='292' style='stroke:var(--line)' stroke-width='1.1'/></svg>"
       },
       {
         "type": "p",
-        "text": "**回头看，这七条的整体形状很清楚：前四条一路做减法，第五条转向内，第六条是止处，第七条是它自己所说的终点。** 而这道楼梯的两头是接住的——最后一级的第一句，就是第一级。"
+        "text": "**回头看，这七条的整体形状很清楚：前四条一路做减法，第五条转向内，第六条是止处，第七条是它自己所说的终点。** 而这道楼梯的两头是接住的——最后一级说到修道的人，头一个字眼就是第一级的「信」。"
       },
       {
         "type": "p",
