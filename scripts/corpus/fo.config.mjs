@@ -68,6 +68,7 @@ export const BOOKS = [
   //   ① 卷首「闻如是,一时佛在……」缘起一段:高丽藏本无,宋元明本有(大正藏作校注附出),维基未录;
   //   ② 第 59 则「修理家务不觉非常」之后的偈(五言 15 句)未录;③ 第 60 则末的偈(五言 7 句)未录。
   { slug: 'baiyujing', title: '百喻经', pages: BAIYU_PAGES, exactChapters: 98, stripIndentSpaces: true, paraBreaks: 'scripts/sources/fo/baiyujing-breaks.json',
+    titleFixes: [{ from: '一鸽喻', to: '二鸽喻', reason: '正文「昔有雄雌二鸽」;CBETA 大正藏 T0209 目录与篇题俱作「二鴿喻」(2026-12-24)' }],
     inlineFixes: [
       { ch: 8, from: '著已法中', to: '著己法中', reason: '「己」录作「已」(同书第 32 则「偷取佛法著己法中」)' },
       { ch: 81, from: '[打-丁+王]加', to: '枉加', reason: '大正藏组字式:扌旁王,即「枉」的俗写' },

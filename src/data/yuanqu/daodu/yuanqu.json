@@ -34,7 +34,7 @@
     },
     {
       "type": "p",
-      "text": "**查无原文者一律不收，绝不凭记忆补写曲文。**这是站内的老规矩：宁可少收，不可自造。所以本编现收七十二首，而且还在陆续增补——它不是一部完整的元曲选本，请不要把它当作完整的来读。"
+      "text": "**查无原文者一律不收，绝不凭记忆补写曲文。**这是站内的老规矩：宁可少收，不可自造。所以本编现收七十三首，而且还在陆续增补——它不是一部完整的元曲选本，请不要把它当作完整的来读。"
     },
     {
       "type": "h2",
@@ -84,7 +84,7 @@
         [
           "所收",
           "杂剧一百种，绝大多数为元人之作（又称《元人百种曲》）",
-          "元人散曲，现收七十二首，仍在增补"
+          "元人散曲，现收七十三首，仍在增补"
         ],
         [
           "性质",
@@ -151,7 +151,7 @@
       "type": "figure",
       "ftype": "对比",
       "caption": "三个方块的面积与传世篇数成正比。元散曲的存世量不到唐诗的十分之一——这不是元人写得少，是留下来的少。",
-      "svg": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">三代文学，传下来的分量差得很远</text>\n<text x=\"320\" y=\"44\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">方块面积与传世篇数成正比</text>\n<line x1=\"30\" y1=\"210\" x2=\"610\" y2=\"210\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<rect x=\"50\" y=\"60\" width=\"150\" height=\"150\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"125\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">全唐诗</text>\n<text x=\"125\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">四万八千九百余首</text>\n<rect x=\"250\" y=\"114\" width=\"96\" height=\"96\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"298\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">全宋词</text>\n<text x=\"298\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">近两万首</text>\n<rect x=\"420\" y=\"165\" width=\"45\" height=\"45\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"443\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13\">全元散曲</text>\n<text x=\"443\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">约四千三百篇</text>\n<text x=\"560\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">本站现收</text>\n<text x=\"560\" y=\"198\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">七十二首</text></svg>"
+      "svg": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">三代文学，传下来的分量差得很远</text>\n<text x=\"320\" y=\"44\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">方块面积与传世篇数成正比</text>\n<line x1=\"30\" y1=\"210\" x2=\"610\" y2=\"210\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<rect x=\"50\" y=\"60\" width=\"150\" height=\"150\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"125\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">全唐诗</text>\n<text x=\"125\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">四万八千九百余首</text>\n<rect x=\"250\" y=\"114\" width=\"96\" height=\"96\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"298\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">全宋词</text>\n<text x=\"298\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">近两万首</text>\n<rect x=\"420\" y=\"165\" width=\"45\" height=\"45\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"443\" y=\"230\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"13\">全元散曲</text>\n<text x=\"443\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11\">约四千三百篇</text>\n<text x=\"560\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11\">本站现收</text>\n<text x=\"560\" y=\"198\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">七十三首</text></svg>"
     },
     {
       "type": "p",
@@ -209,7 +209,7 @@
     },
     {
       "type": "table",
-      "caption": "本编最初收入的十二首（「章」列为现行章序；此后陆续增补至七十二首）。实际曲支多于十二：《一枝花·不伏老》是一整套套数，《喜春来·春宴》连四首重头小令，《凭阑人》为二首，《山坡羊》二首分列两章。",
+      "caption": "本编最初收入的十二首（「章」列为现行章序；此后陆续增补至七十三首）。实际曲支多于十二：《一枝花·不伏老》是一整套套数，《喜春来·春宴》连四首重头小令，《凭阑人》为二首，《山坡羊》二首分列两章。",
       "head": [
         "章",
         "曲牌 · 题",
@@ -430,11 +430,11 @@
     },
     {
       "type": "p",
-      "text": "七十二首不算多，可以从头读到尾。若要挑，先读《天净沙·秋思》与两首《山坡羊》——这三首是元散曲里最容易进去的，短、狠、干净。再读《四块玉·别情》《折桂令·春情》，看散曲怎么用口语说相思。最后读《一枝花·不伏老》，那是全编最见元曲本色的一篇。"
+      "text": "七十三首不算多，可以从头读到尾。若要挑，先读《天净沙·秋思》与两首《山坡羊》——这三首是元散曲里最容易进去的，短、狠、干净。再读《四块玉·别情》《折桂令·春情》，看散曲怎么用口语说相思。最后读《一枝花·不伏老》，那是全编最见元曲本色的一篇。"
     },
     {
       "type": "p",
-      "text": "同时要知道本编还缺什么。元散曲两大家之中，张可久本编只收两章，乔吉一首未收；睢景臣《高祖还乡》这样的名篇，也因为底本查无原文而暂付阙如。**这多半是编这个本子时手头材料的限制，不是替作家排高下**——与前两部书「编者选了什么」的性质完全不同，请不要把本编的篇目当成元散曲的名单。"
+      "text": "同时要知道本编还缺什么。元散曲两大家之中，张可久本编只收三章，乔吉一首未收；睢景臣《高祖还乡》这样的名篇，也因为底本查无原文而暂付阙如。**这多半是编这个本子时手头材料的限制，不是替作家排高下**——与前两部书「编者选了什么」的性质完全不同，请不要把本编的篇目当成元散曲的名单。"
     },
     {
       "type": "p",

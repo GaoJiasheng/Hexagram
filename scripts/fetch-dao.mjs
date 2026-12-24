@@ -130,6 +130,7 @@ const BOOKS = [
     perPageChapter: true,
     exactChapters: 36,
     inlineFixes: [
+      { ch: 4, from: '雷鸣电激神泯泯，黄庭内人', to: '黄庭内人', reason: '录入时误带上章末句:源页全篇繁体,独此句简体;诸本只见于第 3 章末' },
       { ch: 27, from: '玉金籥常完坚', to: '玉匙金籥常完坚', reason: '脱一字,修真十書本作「玉匙金龠」,梁丘子註「或為匙」' },
       { ch: 28, from: '舞锦蟠', to: '舞锦幡', reason: '梁丘子註本、修真十書本、蔣慎修《黃庭內外玉景經解》俱作「錦幡」' },
     ],
