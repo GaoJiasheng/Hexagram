@@ -10,9 +10,12 @@ import { TABLE } from '../lib/hexagram-table.mjs'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const AUTHORED = path.join(ROOT, 'scripts/authored/desk-tu')
 const FIGS = path.join(ROOT, 'scripts/authored/desk-figs')
+/** 手绘插图(kind "art"):画面描述与落点在 desk-art/tu.json;图没导出到 public/desk/v1/art/<书>/ 的不进包(免得书里留一块空)。 */
+export const artSpec = () => rd(path.join(ROOT, 'scripts/authored/desk-art/tu.json')) || {}
+const artFile = (id, key) => path.join(ROOT, `public/desk/v1/art/${id}/tu-${key}.jpg`)
 const rd = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null)
 
-export const TU_KINDS = ['fig', 'rel', 'verse', 'ping', 'jar', 'hill', 'zhi', 'bar', 'gong', 'yao', 'pan', 'scene', 'xiang', 'vs']
+export const TU_KINDS = ['fig', 'rel', 'verse', 'ping', 'jar', 'hill', 'zhi', 'bar', 'gong', 'yao', 'pan', 'scene', 'xiang', 'vs', 'art']
 /** 小画(同 App 的 TuIconName)。 */
 export const TU_ICONS = ['tree', 'bareTree', 'vine', 'sun', 'lamp', 'hill', 'field', 'axe', 'jade', 'river', 'rain', 'furnace', 'dike', 'ice', 'boat', 'sprout', 'seed', 'stump', 'fish', 'house', 'gate', 'moon', 'spring', 'bridge', 'sword', 'bell']
 /** 线(同 App 的 TuRelKind)。 */
@@ -23,6 +26,12 @@ const STAGES = ['长生', '沐浴', '冠带', '临官', '帝旺', '衰', '病', 
 const FIG_KINDS = ['cols', 'rows', 'flow', 'tree', 'timeline', 'table', 'gua', 'ring', 'notes']
 /** 我方文字里不许有的断语(比读法包的粗筛再严一点:图上字少,一句断语格外扎眼)。 */
 export const TU_RED = ['主富贵', '必凶', '必贵', '大吉', '大凶', '此命', '你的命', '你命', '必发', '必败', '主贫', '主夭', '命好', '命不好', '注定', '百发百中', '一定应验', '会发财', '会离婚', '克夫', '克妻', '短命', '长寿']
+
+/** 真源写回:一行一张图(与手写的排法一致,改一张只动一行)。 */
+export function saveTu(id, d) {
+  const list = (k) => ` ${JSON.stringify(k)}: [\n${d[k].map((x) => '  ' + JSON.stringify(x)).join(',\n')}\n ]`
+  return `{\n "book": ${JSON.stringify(id)},\n${Object.keys(d).filter((k) => k !== 'book').map(list).join(',\n')}\n}\n`
+}
 
 /** 图放在长段的哪儿:它讲的那几句说完的地方(utf16 位置,正好在句末标点之后);段不长、或说完就到段末的返回 null(排段末)。
  *  words:这张图凭的字句(k 打头)。k 往后 400 字以内以最后一处为准(一条因果链要等说完);
@@ -59,7 +68,7 @@ const quotes = (v, text) => (typeof v === 'string' ? (v.length >= 4 && text.incl
 export function buildTu(id, base, book) {
   const src = rd(path.join(AUTHORED, `${id}.json`))
   const figs = rd(path.join(FIGS, `${id}.json`)) || {}
-  const hand = (src?.tu || []).map((t) => {
+  const hand = (src?.tu || []).filter((t) => t.kind !== 'art' || fs.existsSync(artFile(id, t.art))).map((t) => {
     if (!t.ref) return { ...t }
     const { ref, ...rest } = t
     const f = figs[ref]
@@ -138,9 +147,9 @@ export function checkTu(tu, book) {
     if (!t.k || !inText(t.k)) err(`k「${t.k}」不在这一段原文里`)
     if (!t.title || [...t.title].length > 24) err('title 缺或超过 24 字')
     if ([...strip(t.say)].length > 90) err(`say 超过 90 字(${[...t.say].length})`)
-    const n = (seen.get(`${t.ch}-${t.seg}`) || 0) + 1
-    seen.set(`${t.ch}-${t.seg}`, n)
-    if (n > 2) err('一段最多两张图')
+    const slot = `${t.ch}-${t.seg}${t.kind === 'art' ? '-art' : ''}`, n = (seen.get(slot) || 0) + 1   // 手绘插图另算一张
+    seen.set(slot, n)
+    if (n > (t.kind === 'art' ? 1 : 2)) err('一段最多两张图')
     // 原文字句:凡 o 都要在原文里;rel / pan / zhi / yao 线上的 t 也要(关系字本身与 own:1 的除外)
     let chars = 0
     const walk = (v, key, parent) => {
@@ -149,7 +158,7 @@ export function checkTu(tu, book) {
         if (key === 't' && parent && (parent.a != null && parent.b != null || parent.r) && !parent.own && !TU_RELS.includes(v) && !inText(v)) err(`线上的原文词「${v}」不在这一段里`)
         if (key === 'icon' && !TU_ICONS.includes(v)) err(`小画「${v}」没有`)
         if (key === 'r' && !TU_RELS.includes(v)) err(`关系「${v}」不认识`)
-        if (!['kind', 'icon', 'k', 'id', 'a', 'b', 'c', 'x', 'y', 'wx', 'r', 'dir', 'ref', 'form'].includes(key)) {
+        if (!['kind', 'icon', 'k', 'id', 'a', 'b', 'c', 'x', 'y', 'wx', 'r', 'dir', 'ref', 'form', 'art'].includes(key)) {
           chars += [...v].length
           // 我方的话一律直角引号;弯引号只出现在照引原文里
           if (key !== 'o' && /[“”‘’]/.test(v) && !inText(v)) err(`我方文字用了弯引号,换成「」:${v}`)
@@ -203,6 +212,7 @@ export function checkTu(tu, book) {
         break
       }
       case 'scene': if (!GAN.includes(t.main) || !Array.isArray(t.with) || t.with.length > 4 || t.with.some((g) => !GAN.includes(g))) err('main / with 要天干(至多四样)'); if (t.zhi && !ZHI.includes(t.zhi)) err('zhi 不对'); break
+      case 'art': { const s = artSpec()[t.art]; if (!s) err(`插图键「${t.art}」不在 desk-art/tu.json`); else if (s.book !== (book.id || s.book) || s.ch !== t.ch || s.seg !== t.seg) err('插图的落点与 desk-art/tu.json 不一致'); break }
       case 'vs': if (!(t.l?.items?.length >= 2 && t.r?.lines?.length >= 1)) err('要 l{head,items} 与 r{head,lines}'); break
       case 'xiang': if (!(t.items?.length >= 2 && t.items.length <= 10)) err('items 2–10 样'); break
     }

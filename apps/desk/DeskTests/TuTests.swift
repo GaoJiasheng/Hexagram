@@ -54,6 +54,42 @@ final class TuTests: XCTestCase {
         }
     }
 
+    /// 十二支圆盘:一张图上几处线上的字互不相叠(两个三角套着的、线从三角里穿过的都有)。
+    func testZhiLabelsDoNotCollide() throws {
+        var n = 0
+        for s in try sources() {
+            for v in s.tu where v["kind"]?.string == "zhi" {
+                let links = v["links"]?.array ?? []
+                let used = Set(links.flatMap { $0["a"]?.strings ?? [] }).union(v["lit"]?.strings ?? [])
+                let ps = TuZhi.spots(links, used: used, notes: v["notes"], r: 101, u: 1, center: 125)
+                let boxes = links.indices.compactMap { i -> CGRect? in
+                    guard let p = ps[i], let t = links[i]["t"]?.string else { return nil }
+                    let w = CGFloat(t.count) * 12.2 + 6
+                    return CGRect(x: p.x - w / 2, y: p.y - 8, width: w, height: 16)
+                }
+                for i in boxes.indices { for j in boxes.indices where j > i { n += 1; XCTAssertFalse(boxes[i].insetBy(dx: 1, dy: 1).intersects(boxes[j]), "\(s.book) \(v["ch"]?.int ?? 0)-\(v["seg"]?.int ?? 0) \(v["title"]?.string ?? "")") } }
+            }
+        }
+        XCTAssertGreaterThan(n, 10)
+    }
+
+    // MARK: 手绘插图
+
+    /// 插图没下到本机时画占位,尺寸与有图时一样(3 比 2),排好的页不因图到了而挪动;清单里的键认得。
+    func testArtKeepsItsPlace() throws {
+        let t = try XCTUnwrap(Tu(.object(["ch": .number(7), "seg": .number(6), "k": .string("甲木参天"), "title": .string("一棵大树"), "say": .string("说明"), "kind": .string("art"), "art": .string("ditiansui-7-6")]), index: 0))
+        XCTAssertEqual(t.kind, .art)
+        XCTAssertTrue(t.spoken.contains("一棵大树"))
+        XCTAssertFalse(t.spoken.contains("ditiansui"), "旁白不念键名")
+        var size = CGSize.zero
+        ImageRenderer(content: TuArt(d: t.d, ctx: TuCtx(width: 300, accent: .indigo, accent2: .orange))).render { s, _ in size = s }
+        XCTAssertEqual(size, CGSize(width: 300, height: 200))
+        let art = try JSONDecoder().decode(ArtInfo.self, from: Data(#"{"cover":true,"banner":false,"heads":[1],"v":"x","tu":["a-1"]}"#.utf8))
+        XCTAssertEqual(art.tu, ["a-1"])
+        XCTAssertNil(try JSONDecoder().decode(ArtInfo.self, from: Data(#"{"cover":true,"banner":false,"heads":[1],"v":"x"}"#.utf8)).tu, "老清单没有这一项")
+        XCTAssertEqual(ArtKind.tu("a-1").fileName, "tu-a-1.jpg")
+    }
+
     // MARK: 解码的宽松
 
     /// 不认识的画法整条略过,别的照出;老包没有 tu 键是空表。

@@ -375,14 +375,8 @@ struct TuZhi: View {
                 Group { if zs.count == 3 {
                     Path { p in p.addLines(zs.map { P($0, r - 15 * u) }); p.closeSubpath() }.fill(col.opacity(0.13))
                     Path { p in p.addLines(zs.map { P($0, r - 15 * u) }); p.closeSubpath() }.stroke(col, style: StrokeStyle(lineWidth: 1.8 * u, lineJoin: .round))
-                    if let t = l["t"]?.string { let ps = zs.map { P($0, r) }, m = CGPoint(x: ps.map(\.x).reduce(0, +) / 3, y: ps.map(\.y).reduce(0, +) / 3)
-                        // 三支挨着的(方)三角很扁,重心压在牌子上:标签往圆心挪
-                        let f: CGFloat = hypot(m.x - c, m.y - c) > r * 0.5 ? 0.56 : 1
-                        label(t, col).position(x: c + (m.x - c) * f, y: c + (m.y - c) * f) }
                 } else if zs.count == 2 {
                     TuArrow(a: P(zs[0], r - 16 * u), b: P(zs[1], r - 16 * u), kind: k, blocked: no, u: u)
-                    // 打叉的线,字让开正中那个叉
-                    if let t = l["t"]?.string { let a = P(zs[0], r), b = P(zs[1], r); let f: CGFloat = k == .chong || no ? 0.32 : 0.5; label(t, col).position(x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f) }
                 } }.opacity(l["dim"]?.bool == true ? 0.35 : 1)
             }
             ForEach(GanzhiRules.zhi, id: \.self) { z in
@@ -400,8 +394,75 @@ struct TuZhi: View {
                 }
             }
             if let t = TuText.lines(d["center"]) { Text(t).font(ctx.song(14, bold: true)).foregroundStyle(Ink.text).multilineTextAlignment(.center).frame(width: r) }
+            // 线上的字最后画,压在线与牌子上面
+            let spots = Self.spots(links, used: used, notes: d["notes"], r: r, u: u, center: c)
+            ForEach(Array(links.enumerated()), id: \.offset) { i, l in
+                if let t = l["t"]?.string, let p = spots[i] {
+                    let k = TuRelKind(rawValue: l["r"]?.string ?? "") ?? .to, three = l["a"]?.strings.count == 3
+                    label(t, three ? (TuColor.wx(l["wx"]?.string) ?? k.color) : k.color).position(p).opacity(l["dim"]?.bool == true ? 0.35 : 1)
+                }
+            }
         }
         .frame(width: side, height: side)
+    }
+
+    /// 线上的字各放哪儿:先放老位置(线的中段、三角的重心),碰上别的字、牌子、别的线就挪到最空的一处。
+    static func spots(_ links: [JSONValue], used: Set<String>, notes: JSONValue? = nil, r: CGFloat, u: CGFloat, center c: CGFloat) -> [CGPoint?] {
+        let P: (String, CGFloat) -> CGPoint = { z, rr in
+            let a = (.pi / 2) + CGFloat(GanzhiRules.zhiIndex(z) ?? 0) * .pi / 6
+            return CGPoint(x: c + rr * cos(a), y: c + rr * sin(a))
+        }
+        let mix: (CGPoint, CGPoint, CGFloat) -> CGPoint = { a, b, t in CGPoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t) }
+        let segs: [[(CGPoint, CGPoint)]] = links.map { l in
+            let ps = (l["a"]?.strings ?? []).map { P($0, r - 15 * u) }
+            return ps.count == 3 ? [(ps[0], ps[1]), (ps[1], ps[2]), (ps[2], ps[0])] : ps.count == 2 ? [(ps[0], ps[1])] : []
+        }
+        let discs = GanzhiRules.zhi.map { z -> CGRect in let p = P(z, r), h = (used.contains(z) ? 14 : 9) * u; return CGRect(x: p.x - h, y: p.y - h, width: h * 2, height: h * 2) }
+        // 支旁的小字也要让开(位置与 body 里画小字的算法一致)
+        let small = GanzhiRules.zhi.compactMap { z -> CGRect? in
+            guard let t = notes?[z]?.string else { return nil }
+            let q = P(z, r + (t.count > 1 ? 23 : 21) * u), side = (q.x - c) / max(r + 21 * u, 1), w = CGFloat(t.count) * 10.8 * u
+            return CGRect(x: q.x + side * CGFloat(max(0, t.count - 1)) * 5.4 * u - w / 2, y: q.y - 7 * u, width: w, height: 14 * u)
+        }
+        var placed: [CGRect] = [], out = [CGPoint?](repeating: nil, count: links.count)
+        // 三角的地方大、好挪,让两支之间的字先放
+        let order = links.indices.sorted { (links[$0]["a"]?.strings.count ?? 0, $0) < (links[$1]["a"]?.strings.count ?? 0, $1) }
+        for i in order {
+            let l = links[i], ps = (l["a"]?.strings ?? []).map { P($0, r) }
+            guard let t = l["t"]?.string, ps.count == 2 || ps.count == 3 else { continue }
+            var cand: [CGPoint] = []
+            let mid = CGPoint(x: c, y: c)
+            if ps.count == 3 {
+                let m = CGPoint(x: ps.map(\.x).reduce(0, +) / 3, y: ps.map(\.y).reduce(0, +) / 3)
+                // 三支挨着的(方)三角很扁,重心压在牌子上:标签往圆心挪
+                let flat = hypot(m.x - c, m.y - c) > r * 0.5
+                cand = flat ? [0.44, 0.52, 0.36, 0.6, 0.7].map { mix(m, mid, $0) } : [m]
+                if !flat { for f in [0.2, 0.32, 0.44, 0.55] as [CGFloat] { cand += ps.map { mix(m, $0, f) } + [(0, 1), (1, 2), (2, 0)].map { mix(m, mix(ps[$0.0], ps[$0.1], 0.5), f) } } }
+            } else {
+                let k = TuRelKind(rawValue: l["r"]?.string ?? "") ?? .to, no = l["no"]?.bool ?? false
+                // 打叉的线,字让开正中那个叉
+                let ts: [CGFloat] = k == .chong || no ? [0.32, 0.68, 0.26, 0.74] : [0.5, 0.4, 0.6, 0.32, 0.68, 0.26, 0.74]
+                cand = ts.map { mix(ps[0], ps[1], $0) }
+                let len = max(hypot(ps[1].x - ps[0].x, ps[1].y - ps[0].y), 1), n = CGPoint(x: -(ps[1].y - ps[0].y) / len, y: (ps[1].x - ps[0].x) / len)
+                for off in [14, 22, 30] as [CGFloat] { for f in ts { for sgn in [1, -1] as [CGFloat] { let p = mix(ps[0], ps[1], f); cand.append(CGPoint(x: p.x + n.x * off * u * sgn, y: p.y + n.y * off * u * sgn)) } } }
+            }
+            let w = CGFloat(t.count) * 12.2 * u + 6, h = 16 * u
+            let box: (CGPoint) -> CGRect = { CGRect(x: $0.x - w / 2, y: $0.y - h / 2, width: w, height: h) }
+            var best: (cost: CGFloat, p: CGPoint)?
+            for (j, p) in cand.enumerated() {
+                let b = box(p)
+                var cost = CGFloat(j) * 0.03
+                for q in placed + discs + small { let x = b.intersection(q); if !x.isNull { cost += 1 + 8 * x.width * x.height / (w * h) } }
+                for (s, ss) in segs.enumerated() where s != i || ps.count == 3 { for g in ss where Self.hits(g, b.insetBy(dx: 1, dy: 1)) { cost += s == i ? 0.3 : 0.6 } }
+                if best == nil || cost < best!.cost { best = (cost, p) }
+            }
+            if let best { out[i] = best.p; placed.append(box(best.p)) }
+        }
+        return out
+    }
+    /// 一条线段碰不碰得到这一块。
+    private static func hits(_ g: (CGPoint, CGPoint), _ b: CGRect) -> Bool {
+        (0...24).contains { i in let t = CGFloat(i) / 24; return b.contains(CGPoint(x: g.0.x + (g.1.x - g.0.x) * t, y: g.0.y + (g.1.y - g.0.y) * t)) }
     }
     private func label(_ t: String, _ c: Color) -> some View {
         Text(t).font(ctx.song(12, bold: true)).foregroundStyle(c).padding(.horizontal, 3).background(Ink.card.opacity(0.88), in: RoundedRectangle(cornerRadius: 3)).fixedSize()
@@ -456,7 +517,9 @@ struct TuGong: View {
                     RoundedRectangle(cornerRadius: 4).fill(isMain ? ctx.accent.opacity(0.24) : on ? ctx.accent.opacity(0.1) : Ink.card)
                         .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(on ? ctx.accent.opacity(0.7) : Ink.line, lineWidth: on ? 1.3 : 0.8))
                     Text(d["cells"]?[z]?.string ?? "").font(ctx.song(13, bold: on)).foregroundStyle(on ? Ink.text : Ink.soft).multilineTextAlignment(.center).minimumScaleFactor(0.6)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity).padding(.horizontal, 2)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity).padding(.leading, 2)
+                        // 两行的,末行四个字以上会碰到右下角的地支:右边让出那个字的位置
+                        .padding(.trailing, { let ls = (d["cells"]?[z]?.string ?? "").split(separator: "\n"); return ls.count > 1 && ls.last!.count >= 4 }() ? 13 * u : 2)
                     Text(z).font(ctx.song(10)).foregroundStyle(Ink.faint).padding(3)
                 }
                 .frame(width: cw - 3, height: ch - 3).position(p)

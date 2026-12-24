@@ -741,7 +741,9 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
   - 示意:`jar`(水位)· `hill`(十二长生的坡;给 `pts[{t,n,h}]` 时画任意起伏)· `zhi`(支环连线,`links[{a:[支…],r,wx?,no?,dim?}] / lit / notes / center`,`no` 打叉、`dim` 退淡)· `bar`(一条分几截)· `gong`(十二格,`cells{支:字} / lit / path / center`,每格 ≤ 5 字;`center` 写字符串或数组,≤ 4 行、每行 ≤ 9 字,出包并成一串)· `yao`(六爻,`ben / bian? / marks`)· `pan`(四柱亮字,`p[4] / links / notes`,格名 `g0–g3`、`z0–z3`)。
   - 图画:`scene`(一景,`main` 日主 + `with` 至多四样)· `xiang`(物象 2–10 样,`items[{icon,t,o?,say?,wx?}]`,小画 26 种,名单在 `TU_ICONS` 与 `TuIcons.swift`)。
   - 机算的两样不写真源:穷通每月一景(`buildTu` 从组包 `tiaohou` 出,同段有手工图的让开)、梅花占例的本 · 互 · 变(App 的 `TuAuto`)。
-- **规矩**:一图一件事;题 ≤ 24 字、说明 ≤ 90 字;一段至多两张;我方文字说今天的话、全角标点、不出断语(`TU_RED`);书里没有的话不写;各家说法不一的在说明里点明是谁的说法;医药、君臣夫妻之类的比方写明是书里打的比方。
+- **手绘插图 `art`**(2026-12-24):`{kind:"art", art:"<键>"}`,画面描述、落点、说明、依据都在 `scripts/authored/desk-art/tu.json`(英文描述由我们定,Codex 只照着出图)。`node scripts/desk/tu-art.mjs gen --line 99`(到额度线停)→ 看图 → `export`(1200 宽 JPEG → `public/desk/v1/art/<书>/tu-<键>.jpg`,清单 `art.tu` 带键)→ `merge`(并进 desk-tu 真源)。没导出图的条目不进包;App 按需下载,没到时留 3:2 占位,到了原地重画;老版 App 略过这种画法。
+- **书换了底本、章号变了**:题头图 `art/<书>/head-<章>.jpg` 是按章号挂的,要跟着挪(命理探原、尉缭子 2026-12-24 补挪过)。
+- **规矩**:一图一件事;题 ≤ 24 字、说明 ≤ 90 字;一段至多两张(手绘插图另算一张);我方文字说今天的话、全角标点、不出断语(`TU_RED`);书里没有的话不写;各家说法不一的在说明里点明是谁的说法;医药、君臣夫妻之类的比方写明是书里打的比方。
 - **颜色与小画**:`xiang` 的小画与底下的字同一个颜色,标签说的是哪一行,`icon` 与 `wx` 就跟哪一行;与五行无关的比方不给 `wx`(用墨色)。小画不能与原文描写相反(枯木不画活树,溃堤不画挡住水的堤)。一家明说反对的比拟,不在那本书里当它的意思画。我方文字引号一律「」,弯引号只许出现在照引的原文里(闸拦)。
 - **闸**(`scripts/desk/mingli-tu.mjs`,由 `check-desk-study` 调):`checkTu` 查 `k`、一切标 `o` 的字句、线上的字是那一段原文的子串,画法与参数合法,字数,半角标点,断语用字;`checkBasis` 查每张有 `basis` 且逐条在那一章里。**闸查不出「图意对不对」**:加图必须出样张、看着图对原文(因果方向单独再看一遍)。单测 `scripts/desk-mingli-tu.test.js`。
 - **出包**:`node scripts/desk/build-study.mjs [书]`(并进读法包 `tu`)→ `node scripts/build-desk-packs.mjs`。加完图跑 `node scripts/desk/mingli-tu-doc.mjs` 重出总表。

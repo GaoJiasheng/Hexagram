@@ -446,11 +446,12 @@ function disclaimerOf(spec, meta) {
 function scanArt(id) {
   const dir = path.join(OUT, 'art', id)
   if (!fs.existsSync(dir)) return null
-  const files = fs.readdirSync(dir).filter((f) => /^(cover|banner|head-\d+)\.jpg$/.test(f)).sort()
+  const files = fs.readdirSync(dir).filter((f) => /^(cover|banner|head-\d+|tu-[a-z0-9-]+)\.jpg$/.test(f)).sort()
   if (!files.length) return null
   const heads = files.map((f) => f.match(/^head-(\d+)\.jpg$/)).filter(Boolean).map((m) => +m[1]).sort((a, b) => a - b)
+  const tu = files.map((f) => f.match(/^tu-(.+)\.jpg$/)?.[1]).filter(Boolean)   // 原文旁的手绘插图(tu 的 kind "art")
   const sig = files.map((f) => `${f}:${fs.statSync(path.join(dir, f)).size}`).join('\n')
-  return { cover: files.includes('cover.jpg'), banner: files.includes('banner.jpg'), heads, v: crypto.createHash('sha1').update(sig).digest('hex').slice(0, 8) }
+  return { cover: files.includes('cover.jpg'), banner: files.includes('banner.jpg'), heads, ...(tu.length ? { tu } : {}), v: crypto.createHash('sha1').update(sig).digest('hex').slice(0, 8) }
 }
 
 // ── 易经 ──────────────────────────────────────────────────────────────

@@ -8,7 +8,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const DOC = path.join(ROOT, 'docs/desk-mingli-depth-2026-12.md')
 const V1 = path.join(ROOT, 'public/desk/v1')
 const BOOKS = ['ditiansui', 'zhenquan', 'qiongtong', 'yuanhai', 'sanming', 'wuxingdayi', 'lixuzhong', 'luoluzi', 'yuzhao', 'shenfeng', 'tanyuan', 'zengshan', 'meihua', 'ziwei']
-const KIND = { rel: '关系', verse: '逐句', ping: '天平', jar: '水位', hill: '坡', zhi: '支环', bar: '长条', gong: '十二格', yao: '六爻', pan: '四柱', scene: '一景', xiang: '物象', vs: '对驳', cols: '分栏', rows: '分行', flow: '步骤', tree: '树', timeline: '时间', table: '表', gua: '卦', ring: '环', notes: '注' }
+const KIND = { rel: '关系', verse: '逐句', ping: '天平', jar: '水位', hill: '坡', zhi: '支环', bar: '长条', gong: '十二格', yao: '六爻', pan: '四柱', scene: '一景', xiang: '物象', vs: '对驳', art: '插图', cols: '分栏', rows: '分行', flow: '步骤', tree: '树', timeline: '时间', table: '表', gua: '卦', ring: '环', notes: '注' }
 const esc = (s) => String(s ?? '').replace(/\|/g, '｜').replace(/\s+/g, ' ')
 const cut = (s, n) => ([...s].length > n ? [...s].slice(0, n).join('') + '……' : s)
 

@@ -237,6 +237,7 @@ struct ReaderScreen: View {
         .onChange(of: deep == nil) { _, none in if none { model.resume() } else { model.pause() } }    // 白话深读自己计时(记在同一章)
         .onChange(of: recite == nil) { _, none in if none { model.resume() } else { model.pause() } }  // 背诵自己计时
         .onChange(of: sheet?.id) { _, _ in model.touch() }
+        .onReceive(NotificationCenter.default.publisher(for: ArtStore.tuArrived)) { _ in model.redrawArt() }     // 原文旁的插图下到了
         .onChange(of: sheet == nil) { _, closed in if closed { model.redrawChips() } }     // 读过一张概念卡回来:章首前置条上那一签变淡
         .onChange(of: model.current) { _, _ in if peek != nil { withAnimation(.easeOut(duration: 0.2)) { peek = nil } } }   // 翻走了就收起预览条
         .onChange(of: model.layoutVersion) { _, _ in closeTransCard() }      // 翻页、重排(转屏、换字号、全部展开):译文卡的位置作废
@@ -817,6 +818,8 @@ struct ReaderScreen: View {
         .animation(.easeInOut(duration: 0.3), value: showArt)
         .onChange(of: model.current.ch, initial: true) { _, ch in
             ArtStore.shared.prefetch(model.book, chapters: [ch + 1, ch + 2])   // 翻到这一章时先把后两章的题头图拉下来
+            let near = (StudyStore.pack(model.book.id)?.tu ?? []).filter { $0.kind == .art && (ch...ch + 2).contains($0.ch) }
+            ArtStore.shared.prefetchTu(model.book, keys: near.compactMap { $0.d["art"]?.string })
         }
     }
 

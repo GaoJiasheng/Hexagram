@@ -699,9 +699,12 @@ final class ChapterLayout {
     }
 
     /// 前置条的小签重画一遍(读过一张概念卡回来:变淡;不动排版)。
-    func redrawChips() {
+    func redrawChips() { redraw(ifHas: .deskChip) }
+    /// 原文旁的插图下到了:重画(占位换成画,尺寸不变)。
+    func redrawArt() { redraw(ifHas: .deskTu) }
+    private func redraw(ifHas key: NSAttributedString.Key) {
         var any = false
-        storage.enumerateAttribute(.deskChip, in: NSRange(location: 0, length: storage.length)) { v, _, stop in if v != nil { any = true; stop.pointee = true } }
+        storage.enumerateAttribute(key, in: NSRange(location: 0, length: storage.length)) { v, _, stop in if v != nil { any = true; stop.pointee = true } }
         guard any else { return }
         manager.invalidateDisplay(forCharacterRange: NSRange(location: 0, length: storage.length))
         for v in liveViews.allObjects {

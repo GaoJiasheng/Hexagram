@@ -765,5 +765,117 @@
       "The seven stars of the Big Dipper as small dots joined by thin lines, above a low faint horizon line, drawn with a few lines; lower half; the rest of the canvas empty.",
       "A round bronze star-disc (an old astronomical plate) with a few constellations engraved as dots and lines; sparse; lower-right third; the rest of the canvas empty."
     ]
+  },
+  "ru/liji": {
+    "alt": "席上的豆与爵",
+    "motif": "豆与爵(礼器)",
+    "pick": 0,
+    "prompts": [
+      "A plain ancient Chinese bronze jue wine vessel on three legs and a stemmed dou dish set side by side on a woven mat, drawn with a few lines; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "fo/baiyujing": {
+    "alt": "底下还空着的三层楼",
+    "motif": "三重楼喻",
+    "pick": 0,
+    "prompts": [
+      "A small three-storey wooden pavilion whose lowest storey is only bare scaffolding poles, a ladder leaning on it, drawn sparsely; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "xin/xiangshan": {
+    "alt": "山间的讲舍",
+    "motif": "象山精舍",
+    "pick": 0,
+    "prompts": [
+      "A small thatched study hut on a wooded hillside with one path climbing up to its open door, a tall pine beside it; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "fa/guanzi": {
+    "alt": "圆顶谷仓",
+    "motif": "谷仓(仓廪实)",
+    "pick": 0,
+    "prompts": [
+      "A round ancient Chinese granary with a conical thatched roof, a few full grain sacks and stalks of millet beside it; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "dao/baopuzi": {
+    "alt": "松下的丹灶",
+    "motif": "松下丹灶",
+    "pick": 0,
+    "prompts": [
+      "A small three-legged clay stove with a lidded pot on it, a thread of steam, set under a leaning pine branch; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "meng/sanzijing": {
+    "alt": "织机与梭",
+    "motif": "织机(断机杼)",
+    "pick": 0,
+    "prompts": [
+      "A simple old wooden loom with a half-woven piece of cloth on it, the threads cut and hanging loose, a shuttle on the ground; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "meng/baijiaxing": {
+    "alt": "村口的大树",
+    "motif": "村口老槐",
+    "pick": 0,
+    "prompts": [
+      "One large old spreading locust tree at a village entrance with many forking branches, a low stone bench under it; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "meng/qianziwen": {
+    "alt": "一枝李子",
+    "motif": "李枝(果珍李柰)",
+    "pick": 0,
+    "prompts": [
+      "A single leafy branch bearing several round plums, one fruit fallen below; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "meng/dizigui": {
+    "alt": "叠好的衣与冠",
+    "motif": "衣冠(置冠服)",
+    "pick": 0,
+    "prompts": [
+      "A neatly folded plain robe on a low wooden stand with a simple cloth cap resting on top, a pair of cloth shoes set straight below; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "meng/zengguang": {
+    "alt": "水边楼台与月",
+    "motif": "近水楼台",
+    "pick": 0,
+    "prompts": [
+      "A small pavilion standing on stilts at the edge of still water, a full moon above and its reflection in the water; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "meng/shenglvqimeng": {
+    "alt": "云与雨",
+    "motif": "云对雨",
+    "pick": 0,
+    "prompts": [
+      "A low rain cloud over a small hill letting down a few slanting lines of rain, on the other side clear air and one flying swallow; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "meng/liwengduiyun": {
+    "alt": "山花与海树",
+    "motif": "山花对海树",
+    "pick": 0,
+    "prompts": [
+      "A flowering branch on a cliff edge above a calm sea, and one small windswept tree on a distant islet; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "meng/youxueqionglin": {
+    "alt": "提梁书箱",
+    "motif": "书箱",
+    "pick": 0,
+    "prompts": [
+      "An old Chinese wooden book box with a carrying handle, its lid open, a few thread-bound books inside with blank covers; lower-left third; the rest of the canvas empty."
+    ]
+  },
+  "meng/longwenbianying": {
+    "alt": "闻鞭影而动的马",
+    "motif": "良马见鞭影",
+    "pick": 0,
+    "prompts": [
+      "A lean horse in a field starting forward with ears pricked, a slender riding whip lying across a low rail nearby; lower-left third; the rest of the canvas empty."
+    ]
   }
 }

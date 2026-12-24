@@ -12,6 +12,8 @@ struct Tu: Decodable, Hashable, Identifiable {
         case jar, hill, zhi, bar, gong, yao, pan
         /// 图画:一景(日主是什么、旁边要什么)· 几样物象并排
         case scene, xiang
+        /// 手绘插图(图片随插画下发,art 是键)
+        case art
         /// 一边俗说的画、一边书里的反驳
         case vs
         /// 梅花占例的本 · 互 · 变与体用(由读法包 meihua 机算)

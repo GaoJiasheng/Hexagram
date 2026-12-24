@@ -83,6 +83,7 @@ struct TuBody: View {
         case .scene: TuScene(d: d, ctx: ctx)
         case .xiang: TuXiangView(d: d, ctx: ctx)
         case .vs: TuVs(d: d, ctx: ctx)
+        case .art: TuArt(d: d, ctx: ctx)
         case .tiyong: if let i = d["ex"]?.int, let e = ctx.study?.meihua[safe: i] { TuTiyong(e: e, ctx: ctx) }
         case .kit:
             if let i = d["fi"]?.int, let f = ctx.study?.figs[safe: i] {
@@ -263,11 +264,7 @@ struct TuFig: View {
     private var table: some View {
         let u = ctx.u, rows = fig.rows, heads = fig.heads
         let n = max(heads.count, rows.map(\.count).max() ?? 0)
-        let want = (0..<n).map { j -> CGFloat in
-            let most = (rows.map { $0[safe: j] ?? "" } + [heads[safe: j] ?? ""]).map { s in s.split(whereSeparator: { $0 == "\n" || $0 == " " }).map(\.count).max() ?? 0 }.max() ?? 0
-            return CGFloat(min(max(most, 2), 12)) + (most <= 2 ? 2 : 1.4)   // 两个字的表头不许折成一竖列
-        }
-        let sum = max(1, want.reduce(0, +)), ws = want.map { ctx.width * $0 / sum }
+        let ws = Self.widths(rows, heads: heads, n: n, width: ctx.width, u: u)
         func line(_ r: [String], head: Bool) -> some View {
             HStack(alignment: .top, spacing: 0) {
                 ForEach(0..<n, id: \.self) { j in
@@ -288,6 +285,25 @@ struct TuFig: View {
         }
         .clipShape(RoundedRectangle(cornerRadius: 9))
         .overlay(RoundedRectangle(cornerRadius: 9).stroke(ctx.accent.opacity(0.2), lineWidth: 0.8))
+    }
+    /// 列宽:先按各列最长一段的字数分,再保底——头一列四个字以内、别的列三个字以内不折行(折了就成一竖列),差的从宽列里匀。
+    static func widths(_ rows: [[String]], heads: [String], n: Int, width: CGFloat, u: CGFloat) -> [CGFloat] {
+        let most = (0..<n).map { j in
+            (rows.map { $0[safe: j] ?? "" } + [heads[safe: j] ?? ""]).map { s in s.split(whereSeparator: { $0 == "\n" || $0 == " " }).map(\.count).max() ?? 0 }.max() ?? 0
+        }
+        let want = most.map { CGFloat(min(max($0, 2), 12)) + ($0 <= 2 ? 2 : 1.4) }
+        let floor = most.enumerated().map { j, m in m <= (j == 0 ? 4 : 3) ? CGFloat(m) * (j == 0 ? 14.4 : 13.4) * u + 15 * u : 0 }
+        let plain = want.map { width * $0 / max(1, want.reduce(0, +)) }
+        var fixed = [Int: CGFloat]()
+        while true {
+            let left = width - fixed.values.reduce(0, +), rest = (0..<n).filter { fixed[$0] == nil }, sum = rest.map { want[$0] }.reduce(0, +)
+            // 别的列也要留得下三个字,不然就照比例分
+            guard !rest.isEmpty, left > CGFloat(rest.count) * 54 * u else { return plain }
+            let ws = (0..<n).map { fixed[$0] ?? left * want[$0] / max(1, sum) }
+            let short = rest.filter { ws[$0] < floor[$0] - 0.5 }
+            if short.isEmpty { return ws }
+            for j in short { fixed[j] = floor[j] }
+        }
     }
     private func rows(_ most: Int) -> some View {
         let u = ctx.u, hw = min(CGFloat(most) * 15 * u + 6, ctx.width * 0.44)

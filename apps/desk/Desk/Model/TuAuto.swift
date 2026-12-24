@@ -19,8 +19,8 @@ enum TuAuto {
             guard f.ch == ch, let s = f.seg, s < segCount, out[s] == nil, Self.staticKits.contains(f.kit) else { continue }
             out[s] = [Tu(id: "f\(i)", ch: ch, seg: s, k: f.k, title: "这一段说的" + (FigKit(rawValue: f.kit)?.title ?? "图"), kind: .kit, d: .object(["fi": .number(Double(i))]))]
         }
-        for (i, e) in pack.meihua.enumerated() where e.ch == ch && e.seg < segCount && out[e.seg] == nil {
-            out[e.seg] = [Tu(id: "m\(i)", ch: ch, seg: e.seg, title: "\u{300C}\(e.title)\u{300D}的卦\u{FF1A}本 · 互 · 变", say: "动爻所在的那一半是用\u{FF0C}不动的那一半是体\u{FF1B}其余各卦都拿来与体论生克\u{3002}", kind: .tiyong, d: .object(["ex": .number(Double(i))]))]
+        for (i, e) in pack.meihua.enumerated() where e.ch == ch && e.seg < segCount && out[e.seg, default: []].allSatisfy({ $0.kind == .art }) {
+            out[e.seg, default: []].append(Tu(id: "m\(i)", ch: ch, seg: e.seg, title: "\u{300C}\(e.title)\u{300D}的卦\u{FF1A}本 · 互 · 变", say: "动爻所在的那一半是用\u{FF0C}不动的那一半是体\u{FF1B}其余各卦都拿来与体论生克\u{3002}", kind: .tiyong, d: .object(["ex": .number(Double(i))])))
         }
         return out
     }

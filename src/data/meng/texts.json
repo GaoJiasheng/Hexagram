@@ -32,7 +32,12 @@
         "note": "古人勤学故事与收束"
       }
     ],
-    "status": "done"
+    "status": "done",
+    "art": {
+      "file": "sanzijing.png",
+      "alt": "织机与梭",
+      "motif": "织机(断机杼)"
+    }
   },
   {
     "slug": "baijiaxing",
@@ -46,7 +51,12 @@
     "brief": "四字一句把姓氏编成韵语的识字读本，以「赵钱孙李」开头，只列姓氏、不讲文义，靠押韵便于记诵。",
     "authorNote": "撰人小传：撰人不详。南宋王明清《玉照新志》据「赵钱孙李」的次序，推测出自两浙钱氏治下的小民之手：赵是宋的国姓，钱是吴越的王姓。这是推测，不是实证，但成书于北宋初年大体为人接受。姓氏先后并不等于人口多少或门第高下。本站底本取维基文库《百家姓》页，少数误字据他本校正；原书不分章，自「万俟司马」起以复姓为主，本站据此分为前后两段。",
     "howto": "只列姓氏、句中没有文义，按四字一句顺着韵读；后段多复姓，注意两字连读",
-    "status": "done"
+    "status": "done",
+    "art": {
+      "file": "baijiaxing.png",
+      "alt": "村口的大树",
+      "motif": "村口老槐"
+    }
   },
   {
     "slug": "qianziwen",
@@ -86,7 +96,12 @@
         "note": "农事、隐居、饮食起居"
       }
     ],
-    "status": "done"
+    "status": "done",
+    "art": {
+      "file": "qianziwen.png",
+      "alt": "一枝李子",
+      "motif": "李枝(果珍李柰)"
+    }
   },
   {
     "slug": "dizigui",
@@ -132,7 +147,12 @@
         "note": "读书的规矩"
       }
     ],
-    "status": "done"
+    "status": "done",
+    "art": {
+      "file": "dizigui.png",
+      "alt": "叠好的衣与冠",
+      "motif": "衣冠(置冠服)"
+    }
   },
   {
     "slug": "zengguang",
@@ -159,7 +179,12 @@
         "note": "三百零三段"
       }
     ],
-    "status": "done"
+    "status": "done",
+    "art": {
+      "file": "zengguang.png",
+      "alt": "水边楼台与月",
+      "motif": "近水楼台"
+    }
   },
   {
     "slug": "shenglvqimeng",
@@ -187,7 +212,12 @@
         "note": "下平声十五韵"
       }
     ],
-    "status": "done"
+    "status": "done",
+    "art": {
+      "file": "shenglvqimeng.png",
+      "alt": "云与雨",
+      "motif": "云对雨"
+    }
   },
   {
     "slug": "liwengduiyun",
@@ -216,7 +246,12 @@
         "note": "下平声十五韵"
       }
     ],
-    "status": "done"
+    "status": "done",
+    "art": {
+      "file": "liwengduiyun.png",
+      "alt": "山花与海树",
+      "motif": "山花对海树"
+    }
   },
   {
     "slug": "youxueqionglin",
@@ -255,7 +290,12 @@
         "note": "文事科第、技艺与鸟兽花木"
       }
     ],
-    "status": "done"
+    "status": "done",
+    "art": {
+      "file": "youxueqionglin.png",
+      "alt": "提梁书箱",
+      "motif": "书箱"
+    }
   },
   {
     "slug": "longwenbianying",
@@ -295,6 +335,11 @@
         "note": "八庚至十五咸"
       }
     ],
-    "status": "done"
+    "status": "done",
+    "art": {
+      "file": "longwenbianying.png",
+      "alt": "闻鞭影而动的马",
+      "motif": "良马见鞭影"
+    }
   }
 ]

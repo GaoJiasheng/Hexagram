@@ -37,6 +37,8 @@ final class TuAttachment: NSTextAttachment {
         let r = ImageRenderer(content: TuView(tu: tu, ctx: ctx).frame(width: size.width, height: size.height, alignment: .top).environment(\.colorScheme, dark ? .dark : .light))
         r.scale = UITraitCollection.current.displayScale > 0 ? UITraitCollection.current.displayScale : 2
         guard let i = r.uiImage else { return nil }
+        // 插图还没下到本机:画的是占位,不留着,等图到了重画
+        if tu.kind == .art, !TuArt.ready(tu, study: ctx.study) { return i }
         images.setObject(i, forKey: k, cost: Int(i.size.width * i.size.height * i.scale * i.scale * 4))
         return i
     }

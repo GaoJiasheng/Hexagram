@@ -115,6 +115,8 @@ struct ArtInfo: Codable, Hashable {
     var banner: Bool
     var heads: [Int]
     var v: String
+    /// 原文旁的手绘插图(tu 的 kind「art」)的键:tu-<键>.jpg。老清单没有这一项。
+    var tu: [String]? = nil
 }
 
 /// 一章在观象站内的坐标;进度、时长、划线都按它记,与网站同一套。

@@ -7,6 +7,7 @@ enum ArtKind: Hashable {
     case cover          // 竖版封面(书目列表、「我的书」小卡)
     case banner         // 横版题图(书桌大卡片、学完页)
     case head(Int)      // 某章题头图(阅读页底部)
+    case tu(String)     // 原文旁的手绘插图
 
     /// 不指明显示尺寸时解到多大(长边像素)。原图封面 1024×1536、题图与章题头 1536×1024;
     /// 封面最大也就显示到三百来点高,解到 900 足够(一张从 6.3 MB 降到 2.2 MB),题图与章题头铺满屏宽,照原尺寸。
@@ -14,6 +15,7 @@ enum ArtKind: Hashable {
         switch self {
         case .cover: 900
         case .banner, .head: 1600
+        case .tu: 1200
         }
     }
 
@@ -22,6 +24,7 @@ enum ArtKind: Hashable {
         case .cover: "cover.jpg"
         case .banner: "banner.jpg"
         case .head(let n): "head-\(n).jpg"
+        case .tu(let k): "tu-\(k).jpg"
         }
     }
 }
@@ -67,6 +70,7 @@ final class ArtStore {
         case .cover: return a.cover
         case .banner: return a.banner
         case .head(let n): return a.heads.contains(n)
+        case .tu(let k): return a.tu?.contains(k) == true
         }
     }
 
@@ -95,6 +99,7 @@ final class ArtStore {
         case .cover: path = book.cover ?? book.banner
         case .banner: path = book.banner ?? book.cover
         case .head(let n): path = DeskbookStore.shared.pack(book.id)?.chapter(n)?.meta?.head
+        case .tu: path = nil
         }
         guard let url = DeskbookStore.shared.media(book.id, path) else { return nil }
         let key = "db/\(book.id)/\(book.version)/\(kind.fileName)@\(Int(px))" as NSString
@@ -149,6 +154,19 @@ final class ArtStore {
             guard checkedV[id] == v else { return }                  // 下载途中清单换了批图,丢掉
             try? data.write(to: file, options: .atomic)
             version += 1
+            if case .tu = kind { NotificationCenter.default.post(name: Self.tuArrived, object: nil) }   // 排进正文的那张要重画
+        }
+    }
+    /// 一张原文旁的插图下到了本机。
+    static let tuArrived = Notification.Name("desk.art.tu")
+
+    /// 这几章原文旁的插图提前拉下来。
+    func prefetchTu(_ book: BookInfo, keys: [String]) {
+        guard !book.isDeskbook, let art = book.art else { return }
+        let dir = bookDir(book.id, v: art.v)
+        for k in keys where art.tu?.contains(k) == true {
+            let file = dir.appendingPathComponent(ArtKind.tu(k).fileName)
+            if !FileManager.default.fileExists(atPath: file.path) { fetch(book.id, v: art.v, kind: .tu(k), to: file) }
         }
     }
 }
