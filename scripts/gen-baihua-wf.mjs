@@ -81,7 +81,7 @@ if (IS_HEX) {
   // 已有白话的章跳过(断点续跑/补缺只生成缺章,不重做)
   const existPath = path.join(ROOT, `src/data/${corpus}/baihua/${slug}.json`)
   const done = fs.existsSync(existPath) ? new Set(Object.keys(JSON.parse(fs.readFileSync(existPath, 'utf8')))) : new Set()
-  if (meta.poemTitles) {
+  if (meta.poemTitles && !(meta.pieces && CH_ONLY)) {   // 长短经两样都有:点名要篇键时走下面的 pieces
     // 诗级粒度(唐诗/诗经一路):一章含十几首独立的诗,故白话下沉到「一首一篇」,
     // 键作「组-序」(如 1-1 = 五言古诗第一首)。check-data 的 chapterText 遇此键
     // 会把引文校验池收窄到那一首 —— 拿邻首的句子当引文过不了。

@@ -18,11 +18,11 @@ import { ROOT, jobDir, rj, wj, len, runUnits, cliOpts } from './jobs-lib.mjs'
 
 const JOB = process.env.BAIHUA_JOB || 'baihua-codex'   // 另起一批用别的名,互不清空(12-24 新 14 部用 baihua-new)
 const DIR = jobDir(JOB)
-const NEWB = { liji: ['ru', '礼记'], baiyujing: ['fo', '百喻经'], xiangshan: ['xin', '象山语录'], guanzi: ['fa', '管子'], baopuzi: ['dao', '抱朴子内篇'], sanzijing: ['meng', '三字经'], baijiaxing: ['meng', '百家姓'], qianziwen: ['meng', '千字文'], dizigui: ['meng', '弟子规'], zengguang: ['meng', '增广贤文'], shenglvqimeng: ['meng', '声律启蒙'], liwengduiyun: ['meng', '笠翁对韵'], youxueqionglin: ['meng', '幼学琼林'], longwenbianying: ['meng', '龙文鞭影'] }
+const NEWB = { changduanjing: ['moulue', '长短经'], liji: ['ru', '礼记'], baiyujing: ['fo', '百喻经'], xiangshan: ['xin', '象山语录'], guanzi: ['fa', '管子'], baopuzi: ['dao', '抱朴子内篇'], sanzijing: ['meng', '三字经'], baijiaxing: ['meng', '百家姓'], qianziwen: ['meng', '千字文'], dizigui: ['meng', '弟子规'], zengguang: ['meng', '增广贤文'], shenglvqimeng: ['meng', '声律启蒙'], liwengduiyun: ['meng', '笠翁对韵'], youxueqionglin: ['meng', '幼学琼林'], longwenbianying: ['meng', '龙文鞭影'] }
 const BOOKS = process.env.BAIHUA_BOOKS ? process.env.BAIHUA_BOOKS.split(',') : ['ziwei', 'tanyuan', 'nanjing', 'sanming']   // 次序即跑的次序
 const CORPUS = { nanjing: 'zhongyi', ...Object.fromEntries(Object.entries(NEWB).map(([k, v]) => [k, v[0]])) }
 const corpusOf = (b) => CORPUS[b] || 'mingli'
-const TITLE = { ziwei: '紫微斗数全书', tanyuan: '命理探原', nanjing: '难经', sanming: '三命通会', ...Object.fromEntries(Object.entries(NEWB).map(([k, v]) => [k, v[1]])) }
+const TITLE = { ziwei: '紫微斗数全书', tanyuan: '命理探原', nanjing: '难经', sanming: '三命通会', wuxingdayi: '五行大义', ...Object.fromEntries(Object.entries(NEWB).map(([k, v]) => [k, v[1]])) }
 
 const pubOf = (book) => { const f = path.join(ROOT, `src/data/${corpusOf(book)}/baihua/${book}.json`); return fs.existsSync(f) ? rj(f) : {} }
 function parseWf(book) {
@@ -55,8 +55,10 @@ function prep() {
 }
 
 // 三命卷六有几十条一两句话的格局(最短 16 字),照 6000 字写只会注水:另设两档短的
-const band = (c, book) => book === 'sanming' && c < 60 ? { words: '约 2200–3200 字(原文只有一两句:讲清这个格怎么成立、为什么取这个名、与邻近哪几格同类或相对即可,宁短勿注水)', min: 1700, figs: '2–3 张', minFig: 2 }
+const band = (c, book) => book === 'wuxingdayi' && c < 60 ? { words: '约 1500–2500 字(原文只有一句分段目录:讲清这一章为什么这样分、各段各管什么、先后次序的道理,与后面几章怎样接上;宁短勿注水)', min: 1200, figs: '1–2 张(其中一张画出本章的分段)', minFig: 1 }
+  : book === 'sanming' && c < 60 ? { words: '约 2200–3200 字(原文只有一两句:讲清这个格怎么成立、为什么取这个名、与邻近哪几格同类或相对即可,宁短勿注水)', min: 1700, figs: '2–3 张', minFig: 2 }
   : book === 'sanming' && c < 150 ? { words: '约 3500–5000 字(原文很短,宁短勿注水)', min: 2700, figs: '3–4 张', minFig: 3 }
+  : book === 'changduanjing' ? (c < 1500 ? { words: '约 4500–6500 字(与同书已有各篇相当,宁短勿注水)', min: 3600, figs: '3–5 张', minFig: 3 } : { words: '约 6000–8500 字(分几段,每段挑关键句深读,次要句并讲带过,不必逐句翻全篇)', min: 4800, figs: '4–6 张', minFig: 4 })
   : corpusOf(book) === 'meng' ? { words: '约 3500–5500 字(原文是给孩子念的短句:讲清典故、教法与时代,宁短勿注水)', min: 2600, figs: '3–5 张', minFig: 3 }
   : book === 'baiyujing' ? { words: '约 2800–4200 字(一则短故事:讲清故事、笑点在哪、它说的是哪一种糊涂、今天在哪里还会遇见,宁短勿注水)', min: 2200, figs: '2–4 张', minFig: 2 }
   : c < 150 ? { words: '约 6000–8500 字', min: 4500, figs: '5–7 张', minFig: 4 }
@@ -71,6 +73,8 @@ const STYLE = `> 玩过角色扮演游戏的人都见过角色卡。最上面一
 > 「横」是「横财」「横祸」的那个横，意思是不按常理、突然而来。前一句讲性情，这一句讲轨迹。书里的推理是一条直线：性子刚，敢冲，所以能「横成」；做事进退不定，守不住，所以又「横破」；起落都快，人就落不了地，于是「飘荡不定」。`
 
 const DOMAIN = {
+  changduanjing: '长短经这一层要讲透:这一节史事是谁对谁、为什么此时说这番话 / 做这件事、结果如何;赵蕤为什么把它放进《七雄略》(封建与郡县)或《三国权》(险与德)这条线里,他的用意落在哪一句;他用的是旧史删节本,与《史记》《三国志》《战国策》通行说法有出入的地方如实点明,他书只可概述、不编造原句。守思想史与史论视角:不影射现代政治,不当权术教程;原文长的只挑关键句深读。',
+  wuxingdayi: '五行大义这一层要讲透:萧吉怎样给这一门学问分科,分出来的每一段在后面哪一章展开(到 book.json 里找原话),这个次序说明他怎么看五行;它是隋代的总结之书,不背书、不教推算。',
   nanjing: '难经这一层要讲透:这一难问的是什么、答案怎样推出来(脉、藏府、经络、荣卫、五输、补泻哪一层),与《素问》《灵枢》相关说法的同异(他书只可概述,不要编造他书原句),在八十一难的分组里居什么位置、与前后哪几难相接。守「研习不诊疗」:只讲古人的说理与医学史,不述疗效、不教诊脉用针、不作养生建议。',
   liji: '礼记这一层要讲透:本篇讲的是哪一类礼(仪节、丧祭、制度、通论),那套仪节实际怎样做、背后的道理是什么、谁在问谁在答;成篇年代与归属有几说的如实讲;不作现代礼仪教程。',
   baiyujing: '譬喻这一层要讲透:故事好笑在哪、寓意段把它比作什么、佛家原来要说的那个意思;不劝信、不讲果报,也不写成励志故事。',
@@ -85,6 +89,7 @@ const DOMAIN = {
 
 // 免责 callout 里那一句,按书换(命理各书与难经沿用原句)
 const DISCLAIM = {
+  changduanjing: '本站照录原书,当史论来读,不影射今天、不当权术教程',
   liji: '本站照录原书,讲古代礼制与思想,旧时的尊卑男女之别照实说明时代,不当现代礼仪教程',
   baiyujing: '本站照录原书,当譬喻文学与佛教文献来读,不劝信、不讲果报',
   xiangshan: '本站照录原书,放回宋代理学的争论里读,不当励志语录',
@@ -94,6 +99,8 @@ const DISCLAIM = {
 }
 const MING = (b) => !NEWB[b]
 const BASICS = {
+  changduanjing: '赵蕤其人与《长短经》的编法、书名「长短」的意思、《七雄略》《三国权》两卷各自的总纲(第六、第七卷总说已写过)——',
+  wuxingdayi: '萧吉其人与《五行大义》在隋代成书、在中国久佚而由日本传回的经过、五行生克入门——',
   liji: '《礼记》是什么书、大小戴之分、三礼是哪三部、郑玄注与孔颖达疏、本站只选了若干篇——',
   baiyujing: '《百喻经》旧题僧伽斯那撰、求那毗地译,故事加寓意的两段体例、「痴华鬘」的书名——',
   xiangshan: '陆九渊其人、鹅湖之会、朱陆异同的大略、语录由几位门人分录——',
@@ -109,10 +116,10 @@ function siblings(inp) {
   const rows = []
   const add = (no, d) => d?.subtitle && no !== inp.no && rows.push(`- 第 ${no} 篇:${d.subtitle}`)
   const pub = pubOf(inp.book)
-  for (const [no, d] of Object.entries(pub)) add(Number(no), d)
+  for (const [no, d] of Object.entries(pub)) add(/^\d+$/.test(no) ? Number(no) : no, d)
   const od = path.join(DIR, 'out')
   if (fs.existsSync(od)) for (const f of fs.readdirSync(od).filter((x) => x.startsWith(inp.book + '-'))) { const o = rj(path.join(od, f)); if (!pub[String(o.no)]) add(o.no, o.data) }
-  return rows.sort((a, b) => Number(/第 (\d+)/.exec(a)[1]) - Number(/第 (\d+)/.exec(b)[1])).join('\n')
+  return rows.sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).join('\n')
 }
 
 const instruction = (u) => {
@@ -252,7 +259,7 @@ function opusPrep() {
 function opusCheck() {
   if (!fs.existsSync(OPUS)) return
   let ok = 0
-  for (const name of fs.readdirSync(OPUS).filter((x) => /^\w+-\d{3}$/.test(x)).sort()) {
+  for (const name of fs.readdirSync(OPUS).filter((x) => /^\w+-(\d{3}|\d+-\d+)$/.test(x)).sort()) {
     const outp = path.join(DIR, 'out', name + '.json')
     if (fs.existsSync(outp)) continue
     const rp = path.join(OPUS, name, 'result.json')
