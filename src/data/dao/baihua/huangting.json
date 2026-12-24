@@ -759,8 +759,8 @@
  },
  "5": {
   "title": "白话黄庭内景经 · 中池章第五",
-  "subtitle": "四句二十字，古人把看不见的内脏画成一座住着神官、穿红衣佩虎符的宫城",
-  "centralIdea": "这是全经里最短的几章之一，它用「内神穿红衣、佩虎符、住方圆三寸」这套华丽的拟人画面，把身体内部（历来注家多指脾胃中焦一带）讲成一座有人主事、井然有序的「中央宫殿」——要害不在玄妙，而在上清派「把身体当成值得郑重对待、可以内观存想的圣境」的根本思路。",
+  "subtitle": "四句二十八字，古人把看不见的内脏画成一座住着神官、穿红衣佩虎符的宫城",
+  "centralIdea": "这是全经里最短的几章之一，它用「内神穿红衣、佩虎符、住方圆三寸」这套华丽的拟人画面，把身体内部（「中池」具体指哪里，旧注有的指胆，后人也有指脾胃一带的）讲成一座有人主事、井然有序的「中央宫殿」——要害不在玄妙，而在上清派「把身体当成值得郑重对待、可以内观存想的圣境」的根本思路。",
   "blocks": [
    {
     "type": "lead",
@@ -961,7 +961,7 @@
    {
     "type": "quote",
     "original": "天中之岳精谨修，灵宅既清玉帝游，通利道路无终休。",
-    "translation": "头顶天中之岳要精诚谨慎地存修，灵宅一旦澄清，玉帝便来游处，上下通畅的脉络永无止息。"
+    "translation": "天中之岳要精诚谨慎地存修，灵宅一旦澄清，玉帝便来游处，上下通畅的脉络永无止息。"
    },
    {
     "type": "p",
@@ -1008,7 +1008,7 @@
    {
     "type": "figure",
     "ftype": "结构图",
-    "svg": "<svg viewBox=\"0 0 460 360\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"230\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\" letter-spacing=\"2\">天中章 · 一张「从头到舌」的内境地图</text><line x1=\"230\" y1=\"50\" x2=\"230\" y2=\"320\" style=\"stroke:var(--line)\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><circle cx=\"230\" cy=\"70\" r=\"6\" style=\"fill:var(--cinnabar)\"/><text x=\"250\" y=\"68\" style=\"fill:var(--ink)\" font-size=\"15\">天中之岳（头顶）</text><text x=\"250\" y=\"86\" style=\"fill:var(--ink-soft)\" font-size=\"12\">最高一站：灵宅，要清要谨</text><circle cx=\"230\" cy=\"140\" r=\"6\" style=\"fill:var(--ink-soft)\"/><text x=\"250\" y=\"138\" style=\"fill:var(--ink)\" font-size=\"15\">两眉 = 华盖</text><text x=\"250\" y=\"156\" style=\"fill:var(--ink-soft)\" font-size=\"12\">伞盖一般，覆在明珠之上</text><circle cx=\"230\" cy=\"200\" r=\"6\" style=\"fill:var(--ink-soft)\"/><text x=\"250\" y=\"198\" style=\"fill:var(--ink)\" font-size=\"15\">双目 = 明珠</text><text x=\"250\" y=\"216\" style=\"fill:var(--ink-soft)\" font-size=\"12\">宅中有真神，常衣丹</text><circle cx=\"230\" cy=\"260\" r=\"6\" style=\"fill:var(--ink-soft)\"/><text x=\"250\" y=\"258\" style=\"fill:var(--ink)\" font-size=\"15\">舌下 = 玄膺</text><text x=\"250\" y=\"276\" style=\"fill:var(--cinnabar)\" font-size=\"12\">被称作「生死岸」——出青入玄</text><circle cx=\"230\" cy=\"315\" r=\"4\" style=\"fill:var(--ink-faint)\"/><text x=\"40\" y=\"144\" style=\"fill:var(--ink-faint)\" font-size=\"11\">高</text><text x=\"40\" y=\"264\" style=\"fill:var(--ink-faint)\" font-size=\"11\">低</text></svg>",
+    "svg": "<svg viewBox=\"0 0 460 360\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"230\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\" letter-spacing=\"2\">天中章 · 一张「从头到舌」的内境地图</text><line x1=\"230\" y1=\"50\" x2=\"230\" y2=\"320\" style=\"stroke:var(--line)\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><circle cx=\"230\" cy=\"70\" r=\"6\" style=\"fill:var(--cinnabar)\"/><text x=\"250\" y=\"68\" style=\"fill:var(--ink)\" font-size=\"15\">天中之岳（此取头顶）</text><text x=\"250\" y=\"86\" style=\"fill:var(--ink-soft)\" font-size=\"12\">最高一站：灵宅，要清要谨</text><circle cx=\"230\" cy=\"140\" r=\"6\" style=\"fill:var(--ink-soft)\"/><text x=\"250\" y=\"138\" style=\"fill:var(--ink)\" font-size=\"15\">两眉 = 华盖</text><text x=\"250\" y=\"156\" style=\"fill:var(--ink-soft)\" font-size=\"12\">伞盖一般，覆在明珠之上</text><circle cx=\"230\" cy=\"200\" r=\"6\" style=\"fill:var(--ink-soft)\"/><text x=\"250\" y=\"198\" style=\"fill:var(--ink)\" font-size=\"15\">双目 = 明珠</text><text x=\"250\" y=\"216\" style=\"fill:var(--ink-soft)\" font-size=\"12\">宅中有真神，常衣丹</text><circle cx=\"230\" cy=\"260\" r=\"6\" style=\"fill:var(--ink-soft)\"/><text x=\"250\" y=\"258\" style=\"fill:var(--ink)\" font-size=\"15\">舌下 = 玄膺</text><text x=\"250\" y=\"276\" style=\"fill:var(--cinnabar)\" font-size=\"12\">被称作「生死岸」——出青入玄</text><circle cx=\"230\" cy=\"315\" r=\"4\" style=\"fill:var(--ink-faint)\"/><text x=\"40\" y=\"144\" style=\"fill:var(--ink-faint)\" font-size=\"11\">高</text><text x=\"40\" y=\"264\" style=\"fill:var(--ink-faint)\" font-size=\"11\">低</text></svg>",
     "caption": "结构图：照「天中之岳＝头顶」这种读法，天中章是从头顶往下写到舌根的——天中之岳→华盖（眉）→明珠（目）→玄膺（舌下）。看清这条由高到低的线，整章的铺陈顺序就一目了然。出处：《黄庭内景经·天中章第六》。"
    },
    {
@@ -1295,7 +1295,7 @@
     "items": [
      "底本：《太上黄庭内景玉经·至道章第七》，本站道藏管线录文（旧题魏华存传，魏晋；成书年代历来存疑，如实标出）。",
      "本章原文与白话译文，取自本站《黄庭内景经》第七章数据（src/data/dao/classics/huangting.json）；文中引文均为该章原文精确连续子串。",
-     "撰人与版本说明，参本站《黄庭内景经》题解：上清派要典，七言韵语三十六章，与《外景经》合称《黄庭经》，存思养生之学所宗，王羲之尝书之。",
+     "撰人与版本说明，参本站《黄庭内景经》题解：上清派要典，七言韵语三十六章，与《外景经》合称《黄庭经》，存思养生之学所宗；相传王羲之写过的是《外景经》。",
      "研习立场：取文献研习视角，述存思养生学说之源流与思路，不演工法、不下成仙/吉凶断语，真伪如实存疑。"
     ]
    }
@@ -1303,7 +1303,7 @@
  },
  "8": {
   "title": "白话黄庭内景经 · 心神章第八",
-  "subtitle": "给五脏六腑一一起名落户——古人为什么要把身体说成一座住满神的城",
+  "subtitle": "给五脏和胆一一起名落户——古人为什么要把身体说成一座住满神的城",
   "centralIdea": "这一章把心肺肝肾脾胆都安上了名字与表字，本质是用「给器官起名、天天惦记」这套办法，把注意力收回到身体内部、安住心神。所谓「长生」是这种向内专注的修养体验里的说法，反映古人对生命的向往，并非字面的不死承诺。",
   "blocks": [
    {
@@ -1673,7 +1673,7 @@
     "type": "refs",
     "items": [
      "原文出处：《黄庭内景经·肺部章第九》（本站道藏组，底本为太上黄庭内景玉经分章本）。",
-     "「外应中岳」「素锦衣裳」等衣饰、五官对应的解说，参酌唐代梁丘子（白履忠）《黄庭内景玉经注》一系注文；历代注家于细节略有出入，文中已就分歧之处如实标出。",
+     "「外应中岳」等五官对应的解说，参酌唐代梁丘子（白履忠）《黄庭内景玉经注》一系注文；「素锦衣裳黄云带」一句，该注讲作肺膜的颜色与黄膜，本文按字面作衣饰来读，两说有别，特此注明。",
      "「白元」「六气」「七元之子」属上清派存思体系中的内神与术语，本文取思想史与想象方式的角度解读，不作信仰宣化，亦不涉及具体修炼工法。",
      "「专气致柔，能婴儿乎」语出《老子》第十章，用以说明《黄庭经》以「婴孩」为内神形象的思路渊源。",
      "「真人在己莫问邻」见《黄庭内景经·治生章第二十三》，与本章「向内收摄」之旨相发明。",
@@ -1820,7 +1820,7 @@
    {
     "type": "figure",
     "ftype": "对比",
-    "svg": "<svg viewBox=\"0 0 500 250\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"44\" x2=\"480\" y2=\"44\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"70\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">脏</text><text x=\"175\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">神名</text><text x=\"300\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">所主</text><text x=\"425\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">外应</text><text x=\"70\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"16\">心</text><text x=\"175\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">丹元</text><text x=\"300\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">寒热·性命</text><text x=\"425\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">口舌</text><text x=\"70\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">肺</text><text x=\"175\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">皓华·七元子</text><text x=\"300\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">调气</text><text x=\"425\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">鼻</text><text x=\"70\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">肝</text><text x=\"175\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">龙烟·青童</text><text x=\"300\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">魂魄·聪明</text><text x=\"425\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">目</text><text x=\"70\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">肾</text><text x=\"175\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">玄冥·冥上玄</text><text x=\"300\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">六腑·液源</text><text x=\"425\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">两耳</text><text x=\"70\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">脾</text><text x=\"175\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">明童</text><text x=\"300\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">消谷·散气</text><text x=\"425\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">牙齿</text><line x1=\"20\" y1=\"92\" x2=\"480\" y2=\"92\" style=\"stroke:var(--ink-faint)\" stroke-width=\"0.5\"/></svg>",
+    "svg": "<svg viewBox=\"0 0 500 250\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"44\" x2=\"480\" y2=\"44\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"70\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">脏</text><text x=\"175\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">神名</text><text x=\"300\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">所主</text><text x=\"425\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">外应</text><text x=\"70\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"16\">心</text><text x=\"175\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">丹元</text><text x=\"300\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">寒热·性命</text><text x=\"425\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">口舌</text><text x=\"70\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">肺</text><text x=\"175\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">皓华·七元子</text><text x=\"300\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">调气</text><text x=\"425\" y=\"114\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">鼻</text><text x=\"70\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">肝</text><text x=\"175\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">龙烟·青童</text><text x=\"300\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">魂魄·聪明</text><text x=\"425\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">目</text><text x=\"70\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">肾</text><text x=\"175\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">玄冥·冥上玄</text><text x=\"300\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">六腑·液源</text><text x=\"425\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">两耳</text><text x=\"70\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">脾</text><text x=\"175\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">明童</text><text x=\"300\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">消谷·散气</text><text x=\"425\" y=\"222\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">尺宅</text><line x1=\"20\" y1=\"92\" x2=\"480\" y2=\"92\" style=\"stroke:var(--ink-faint)\" stroke-width=\"0.5\"/></svg>",
     "caption": "心与四邻对读：每脏配一神、一职、一窍（神名、所主、外应皆取自各章原文；脾的外应，原文作「尺宅」，即脸面，「牙齿」是它所摄）。心领「寒热·性命」与「口舌」一窍。据《黄庭内景经》第八至十三章相关字句整理。"
    },
    {
@@ -3183,7 +3183,7 @@
    {
     "type": "quote",
     "original": "内侠日月列宿陈，七曜九元冠生门",
-    "translation": "其内夹带日月，众星宿罗列陈布其间，七曜九元之神居于生门之上。"
+    "translation": "里头日月分列两旁，众星宿陈布其间，七曜九元之神居于生门之上。"
    },
    {
     "type": "p",
@@ -3445,7 +3445,7 @@
  "19": {
   "title": "白话黄庭内景经 · 若得章第十九",
   "subtitle": "身体里住满了神：一份古人的「内在地图」如何读",
-  "centralIdea": "这一章把人的身体想象成一座住满神明的城，引人闭目内观、把散在面部脏腑的「神」一一安顿；它真正在讲的，不是成仙工法，而是上清派「身国同构、人身一小天地」的古老想象——一种把注意力收回身体的存思方式。",
+  "centralIdea": "这一章把人的身体想象成一座住满神明的城，引人闭目内观、把散在面部脏腑的「神」一一安顿；它真正在讲的，不是成仙工法，而是「人身一小天地」的古老想象——一种把注意力收回身体的存思方式。",
   "blocks": [
    {
     "type": "lead",
@@ -3549,7 +3549,7 @@
    {
     "type": "quote",
     "original": "瞻望童子坐盘桓，问谁家子在我身？",
-    "translation": "瞻望那童子盘旋安坐其间，要问这是谁家孩子竟在我身中？"
+    "translation": "瞻望那童子盘桓安坐其间，要问这是谁家孩子竟在我身中？"
    },
    {
     "type": "p",
@@ -3884,7 +3884,7 @@
      "原文出处：《黄庭内景经·呼吸章第二十》，底本为流传最广的通行本（本经成书年代与作者存疑，详见站内撰人小传）。",
      "本文引文逐字取自本站原文段；白话与本站译文一致。",
      "「心肾相交/水火相济」为传统养生与道教存思共有的想象，本文仅作思想史训读，非生理学结论，亦不构成养生或医疗建议。",
-     "「内景」即「向内观想到的身体风景」，为上清派存思术的核心方法；本文不涉、亦不演任何内丹或存思工法。"
+     "「内景」即「向内观想到的身体景象」，为上清派存思术的核心方法；本文不涉、亦不演任何内丹或存思工法。"
     ]
    }
   ]
@@ -4826,7 +4826,7 @@
    {
     "type": "quote",
     "original": "可用隐地回八术，伏牛幽阙罗品列",
-    "translation": "可用隐地回八之术，潜伏的牛宿与幽深的门阙罗布成列"
+    "translation": "可用隐地回八之术，伏牛与幽阙诸象罗布成列"
    },
    {
     "type": "p",
@@ -5658,7 +5658,7 @@
  },
  "30": {
   "title": "白话黄庭内景经 · 百榖章第三十",
-  "subtitle": "一篇两千年前的「反对吃饭」奇文——古人为什么主张少吃五谷、改「喝气」",
+  "subtitle": "一篇一千六百多年前的「反对吃饭」奇文——古人为什么主张少吃五谷、改「喝气」",
   "centralIdea": "这一章不是真叫人绝食，而是上清派存思家把一个朴素直觉推到极致：饮食越厚，身中神气越浊；想守住一身的清明，就得先把往里灌的浊东西收住。它是一份养生思想史文献，记录古人对「清」的执念，不是可照搬的食谱，更不是「不死」的承诺。",
   "blocks": [
    {
@@ -7107,7 +7107,7 @@
    {
     "type": "quote",
     "original": "过数已毕体神精，黄华玉女告子情，真人既至使六丁，即授隐芝大洞经",
-    "translation": "诵读遍数已满、身形与神气俱臻精纯，黄华玉女便来告知你的情状；真人既已降临，差遣六丁神将，随即授予隐芝与《大洞经》"
+    "translation": "诵读遍数已满、身形与神气俱臻精纯，黄华玉女便来告知你的情状；真人既已降临，差遣六丁之神，随即授予隐芝与《大洞经》"
    },
    {
     "type": "p",
