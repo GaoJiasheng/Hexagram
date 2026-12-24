@@ -58,7 +58,7 @@ describe('五行大义 · 五行配属', () => {
     const x = derivePeishu(p, notes)
     expect(notes).toEqual([])
     expect(checkXing(x, p, 'wuxingdayi')).toEqual([])
-    expect(x.cells['yin|火'].v).toBe('徴')                      // 字照原书
+    expect(x.cells['yin|火'].v).toBe('徵')                      // 字照原书
     expect(x.cells['chang|土'].alt).toMatchObject({ v: '智' })   // 郑玄以土为智
     expect(Object.keys(x.cells)).toHaveLength(x.rows.length * 5)
   })

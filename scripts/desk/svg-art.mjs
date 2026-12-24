@@ -108,6 +108,8 @@ function styleOf(e, parent, ctx) {
     if (IGNORE[e.tag]?.includes(k)) continue
     own[k] = d.slice(i + 1).trim()
   }
+  // 书桌的图一律用宋体画,写明宋体等于没写;写别的字体(--font-sans 等)仍然报错
+  if (own['font-family'] === 'var(--font-serif)') delete own['font-family']
   const s = { ...parent }
   let opacity = 1
   for (const [k, v] of Object.entries(own)) {

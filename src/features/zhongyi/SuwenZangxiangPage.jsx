@@ -111,7 +111,7 @@ export default function SuwenZangxiangPage() {
       <p className="zy-shape__fanli">
         <b>凡例</b> 表中每一格都对应《阴阳应象大论》五段中的一句(「在藏为肝」「肝生筋」「怒伤肝」……),check-data 逐格回查原文,
         查不到即报错;五行图上的生克是五行家的通行图式,《素问》此篇只讲「胜」(悲胜怒、恐胜喜……),未用「克」字,
-        故图式与原文并列、不混为一谈。「在音为征」的「征」是「徵」的简化。
+        故图式与原文并列、不混为一谈。「在音为徵」的「徵」读 zhǐ,五音之一。
       </p>
       <p className="zy-shape__next"><Link to={`/zhongyi/${DATA.source.slug}/${CH}`}>读《阴阳应象大论》全篇 →</Link></p>
     </div>
