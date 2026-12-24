@@ -1102,14 +1102,18 @@ async function main() {
     }
     // inlineFixes([{ch, from, to, reason}]):段内字符级勘误(2026-12-07,古文观止《卜居》源页「以“媮生乎」多一个录入残留的「“」)。
     // 与 fixes 同一性质,只是不必整段照抄:from 须在该章**恰好命中一处**(多于一处或未命中即报错不动手),不改段数段界。
-    for (const fx of book.inlineFixes || []) {
-      const c = chapters.find((x) => x.no === fx.ch)
-      const hits = c ? c.paragraphs.filter((p) => p.original.includes(fx.from)) : []
-      const n = hits.reduce((s, p) => s + p.original.split(fx.from).length - 1, 0)
-      if (n !== 1) { errors.push(`${book.title}: inlineFixes 第 ${fx.ch} 章「${fx.from}」命中 ${n} 处(须恰一处)`); continue }
-      hits[0].original = hits[0].original.replace(fx.from, fx.to)
-      console.log(`  段内勘误 第 ${fx.ch} 章「${fx.from}」→「${fx.to}」(${fx.reason})`)
+    // 有 chapterWitness 的书(增删卜易)整体换章在后头,勘误须等换完章再跑(章号、文字都以换章后为准),见下。
+    const runInlineFixes = () => {
+      for (const fx of book.inlineFixes || []) {
+        const c = chapters.find((x) => x.no === fx.ch)
+        const hits = c ? c.paragraphs.filter((p) => p.original.includes(fx.from)) : []
+        const n = hits.reduce((s, p) => s + p.original.split(fx.from).length - 1, 0)
+        if (n !== 1) { errors.push(`${book.title}: inlineFixes 第 ${fx.ch} 章「${fx.from}」命中 ${n} 处(须恰一处)`); continue }
+        hits[0].original = hits[0].original.replace(fx.from, fx.to)
+        console.log(`  段内勘误 第 ${fx.ch} 章「${fx.from}」→「${fx.to}」(${fx.reason})`)
+      }
     }
+    if (!book.chapterWitness) runInlineFixes()
 
     // joinParas([{ch, heads:[…], reason}]):把**相邻**几段并回一段(2026-09-22,玉照定真经)。
     // 四库页把经文「旺相休囚,问于进退」的「囚」字误排进双行小字位,上一条注的末二字「同耳」又另起一行,
@@ -1186,6 +1190,7 @@ async function main() {
       const dropped = chapters.filter((c) => !used.has(c))
       chapters.splice(0, chapters.length, ...out.map((c, i) => ({ ...c, no: i + 1 })))
       console.log(`  见证本换章(${book.chapterWitness}):${out.length} 章,其中 ${used.size} 章沿用维基录文;维基 ${dropped.length} 章由见证本取代`)
+      runInlineFixes()
     }
 
     // mergeGanzhiRuns(滴天髓阐微专用):命例竖排碎段合并,见函数定义处说明
