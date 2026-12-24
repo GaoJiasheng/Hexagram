@@ -23,7 +23,9 @@ const CHANGJING_GROUPS = [
 
 export const BOOKS = [
   { slug: 'luozhijing', title: '罗织经', pages: Array.from({ length: 12 }, (_, i) => `羅織經/${String(i + 1).padStart(2, '0')}`), chapterTitles: LUOZHI_TITLES, exactChapters: 12 },
-  { slug: 'rongkujian', title: '小人经', pages: ['榮枯鑒'], splitHeadings: true, exactChapters: 10 },
+  { slug: 'rongkujian', title: '小人经', pages: ['榮枯鑒'], splitHeadings: true, exactChapters: 10,
+    // 2026-12-24:维基文库另一录本《榮枯鑑》同句作「餘慶弗絕」
+    inlineFixes: [{ ch: 3, from: '佘庆弗绝', to: '余庆弗绝', reason: '「余」讹「佘」,据维基文库另一录本《榮枯鑑》' }] },
   { slug: 'quanmou', widenPunct: '?()', title: '权谋术', pages: ['權謀'], splitHeadings: true, exactChapters: 13, stripIndentSpaces: true },
   // 权谋术 / 韬晦术 stripIndentSpaces:源页段首缩进残留在句间,只删空白。
   // 韬晦术:单页无 == 标题,8 卷题(隐晦卷一…用晦卷八)内联成行,markPattern 切 8 章。
@@ -31,7 +33,16 @@ export const BOOKS = [
   // 止学:单页扁平格言,无卷题,作单页(singlePage)。
   { slug: 'zhixue', title: '止学', pages: ['止学'], exactChapters: 1 },
   // 长短经(反经):真书,唐赵蕤撰,groupPages 归组(序+9 卷=10 章)。
-  { slug: 'changduanjing', widenPunct: '()[]', title: '长短经', groupPages: CHANGJING_GROUPS, exactChapters: 10 },
+  { slug: 'changduanjing', widenPunct: '()[]', title: '长短经', groupPages: CHANGJING_GROUPS, exactChapters: 10,
+    // 2026-12-24:源页逐篇录入的讹字,据维基文库所收四库全书本(卷四、五、六、九)同句改;四库本也作现字的
+    // (黥国仇 / 王寻 / 刘资 / 因则祸不御 / 灭橹 / 鲍永 等)是赵蕤引文异文,原文不动,只在详注里说明。
+    inlineFixes: [
+      { ch: 6, from: '篡隆皇统，而犹尊覆车之遗辙', to: '纂隆皇统，而犹遵覆车之遗辙', reason: '「纂」讹「篡」、「遵」讹「尊」,据四库本卷五(《文选·五等论》同)' },
+      { ch: 6, from: '高颖、贺若弼', to: '高颎、贺若弼', reason: '「颎」讹「颖」,据四库本卷四' },
+      { ch: 6, from: '杨，隋性也', to: '杨，隋姓也', reason: '「姓」讹「性」,据四库本卷四' },
+      { ch: 7, from: '高颖召道衡', to: '高颎召道衡', reason: '「颎」讹「颖」,据四库本卷六' },
+      { ch: 10, from: '然锈以游军', to: '然绣以游军', reason: '「绣」讹「锈」,据四库本卷九' },
+    ] },
   // 菜根谭:单页含「明刻本」(前集/后集)与「清刻本」(修身/应酬/评议/闲适/概论,同内容另编)两种编排+3 篇序,
   // 取更通行的明刻本前集/后集,dropChapterRe 剔清刻本重编与各序。
   {

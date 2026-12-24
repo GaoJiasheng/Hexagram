@@ -110,13 +110,13 @@
       },
       {
         "type": "p",
-        "text": "**上片写江，下片写人，转弯就在这六个字加六个字上。** 词到这里还没有出现任何一个具体的人名，可「多少豪杰」四个字已经把人群推到了台前，下片只要挑出其中一个，就顺理成章。"
+        "text": "**上片写江，下片写人，转弯就在这四个字加六个字上。** 词到这里，具体的人只在「周郎赤壁」里带过一笔，可「多少豪杰」四个字已经把人群推到了台前，下片只要把其中这一个请出来，就顺理成章。"
       },
       {
         "type": "figure",
         "ftype": "结构图",
         "caption": "这首词的章法：上片写江，下片写人，「江山如画，一时多少豪杰」居中承转。分段依本站《宋词补遗》第一首原文。",
-        "svg": "<svg viewBox=\"0 0 680 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<title>章法结构</title>\n<text x=\"340\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">上片写江，下片写人，腰在中间那六个字</text>\n<rect x=\"30\" y=\"48\" width=\"288\" height=\"150\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"174\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">上片 · 江</text>\n<text x=\"174\" y=\"102\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">大江东去，浪淘尽 —— 先把时间冲开</text>\n<text x=\"174\" y=\"128\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">故垒西边，人道是 —— 把地点点上，留一道缝</text>\n<text x=\"174\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">乱石穿空、惊涛拍岸、卷起千堆雪</text>\n<text x=\"174\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">三个机位换完，这片江立住了</text>\n<rect x=\"362\" y=\"48\" width=\"288\" height=\"150\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"506\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">下片 · 人</text>\n<text x=\"506\" y=\"102\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">遥想公瑾当年 —— 领字一提，镜头推近</text>\n<text x=\"506\" y=\"128\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">羽扇纶巾，谈笑处 —— 写他的从容</text>\n<text x=\"506\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">故国神游 —— 从周郎折回自己</text>\n<text x=\"506\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">末了一杯酒，还给江上的月</text>\n<path d=\"M340 198 L340 226\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/>\n<rect x=\"196\" y=\"228\" width=\"288\" height=\"52\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"340\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">江山如画，一时多少豪杰</text>\n<text x=\"340\" y=\"272\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">上一句收江，下一句起人 —— 全词的腰</text>\n<text x=\"340\" y=\"308\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">依本站《宋词补遗》第一首原文分段</text>\n</svg>"
+        "svg": "<svg viewBox=\"0 0 680 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<title>章法结构</title>\n<text x=\"340\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">上片写江，下片写人，腰在中间那十个字</text>\n<rect x=\"30\" y=\"48\" width=\"288\" height=\"150\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"174\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">上片 · 江</text>\n<text x=\"174\" y=\"102\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">大江东去，浪淘尽 —— 先把时间冲开</text>\n<text x=\"174\" y=\"128\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">故垒西边，人道是 —— 把地点点上，留一道缝</text>\n<text x=\"174\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">乱石穿空、惊涛拍岸、卷起千堆雪</text>\n<text x=\"174\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">三个机位换完，这片江立住了</text>\n<rect x=\"362\" y=\"48\" width=\"288\" height=\"150\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"506\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">下片 · 人</text>\n<text x=\"506\" y=\"102\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">遥想公瑾当年 —— 领字一提，镜头推近</text>\n<text x=\"506\" y=\"128\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">羽扇纶巾，谈笑处 —— 写他的从容</text>\n<text x=\"506\" y=\"154\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">故国神游 —— 从周郎折回自己</text>\n<text x=\"506\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">末了一杯酒，还给江上的月</text>\n<path d=\"M340 198 L340 226\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/>\n<rect x=\"196\" y=\"228\" width=\"288\" height=\"52\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"340\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"15\">江山如画，一时多少豪杰</text>\n<text x=\"340\" y=\"272\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">上一句收江，下一句起人 —— 全词的腰</text>\n<text x=\"340\" y=\"308\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">依本站《宋词补遗》第一首原文分段</text>\n</svg>"
       },
       {
         "type": "h2",
@@ -163,7 +163,7 @@
       },
       {
         "type": "p",
-        "text": "「故国」这两个字最容易读岔。**它不是故乡，也不是故都，而是「旧时的地方」，此处指赤壁旧战地。** 「华发」的「华」读 huā，花白的意思。"
+        "text": "「故国」这两个字最容易读岔。**它不是故乡，也不是故都，而是「旧时的地方」，此处指赤壁旧战地。** 「华发」就是花白的头发。"
       },
       {
         "type": "p",
@@ -202,17 +202,17 @@
       },
       {
         "type": "p",
-        "text": "你背的多半是「谈笑间，樯橹灰飞烟灭」「人生如梦」。本站所据的底本不是这么写的——它作「谈笑处」「樯艣」「人间如梦」。而今人通行的那些字，也不是哪一部古书原封不动传下来的。**换句话说，你熟到不能再熟的那一版，也只是诸本之一，不能当成最早的本子。**"
+        "text": "你背的多半是「谈笑间，樯橹灰飞烟灭」「人生如梦」。本站所据的底本不是这么写的——它作「谈笑处」「樯艣」「人间如梦」。这个底本录自维基文库，标的是《御定词谱》本；翻《词谱》四库本原书，结句又作「人间如寄」。而今人通行的那些字，也不是哪一部古书原封不动传下来的。**换句话说，你熟到不能再熟的那一版，也只是诸本之一，不能当成最早的本子。**"
       },
       {
         "type": "p",
-        "text": "更远的一支在洪迈《容斋续笔》里。他转述友人向巨原的话，记下元不伐家藏的黄庭坚手书本，与今传各本出入很大：起句下作「浪声沈」（不是「浪淘尽」），赤壁作「孙吴赤壁」（不是「三国周郎赤壁」），写江之势作「乱石崩云，惊涛掠岸」（不是「乱石穿空，惊涛拍岸」），收拍之前作「多情应是、笑我生华发」，结句作「人生如寄」。**一句一句对下来，几乎处处不同。**有意思的是，洪迈拿来对照黄本的，正是当时的「今人歌」，用的就是「浪淘尽」「乱石穿空」「人生如梦」这些字——今人背的大半，宋时已经这样唱了。倒是清初朱彝尊编《词综》，自注据洪迈所记改从黄本，只留了「谈笑间」「樯橹」，结句作「人间如寄」。"
+        "text": "更远的一支在洪迈《容斋续笔》里。他转述友人向巨原的话，记下元不伐家藏的黄庭坚手书本，与今传各本出入很大：起句下作「浪声沈」（不是「浪淘尽」），赤壁作「孙吴赤壁」（不是「三国周郎赤壁」），写江之势作「乱石崩云，惊涛掠岸」（不是「乱石穿空，惊涛拍岸」），收拍之前作「多情应是、笑我生华发」，结句作「人生如寄」。**单是他点出来的，就有六处不同。**有意思的是，洪迈拿来对照黄本的，正是当时的「今人歌」，用的就是「浪淘尽」「乱石穿空」「人生如梦」这些字——今人背的大半，宋时已经这样唱了。倒是清初朱彝尊编《词综》，自注据洪迈所记改从黄本，只留了「谈笑间」「樯橹」，结句作「人间如寄」。"
       },
       {
         "type": "figure",
         "ftype": "对照",
         "caption": "三系传本逐处对照。孰为原笔历来无定论，站内并陈而不代裁断，也不替读者拼一个「通行本」；洪迈所记未及的句子，一概不臆补。异文九条并见本首注疏。",
-        "svg": "<svg viewBox=\"0 0 740 372\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<title>三系传本对照</title>\n<text x=\"370\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">同一首词的三系字句</text>\n<text x=\"370\" y=\"48\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">没有哪一种传世本子，逐字等于今人所背的那一版</text>\n<line x1=\"30\" y1=\"62\" x2=\"710\" y2=\"62\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"100\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">处</text>\n<text x=\"290\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">本站底本（御定词谱一路）</text>\n<text x=\"470\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">今人通行</text>\n<text x=\"628\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">洪迈记黄庭坚手书本</text>\n<line x1=\"30\" y1=\"96\" x2=\"710\" y2=\"96\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"100\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">起句之下</text>\n<text x=\"290\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">浪淘尽</text>\n<text x=\"470\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">浪淘尽</text>\n<text x=\"628\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">浪声沈</text>\n<text x=\"100\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">赤壁所属</text>\n<text x=\"290\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">三国周郎赤壁</text>\n<text x=\"470\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">三国周郎赤壁</text>\n<text x=\"628\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">孙吴赤壁</text>\n<text x=\"100\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">写江之势</text>\n<text x=\"290\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">乱石穿空，惊涛拍岸</text>\n<text x=\"470\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">乱石穿空，惊涛拍岸</text>\n<text x=\"628\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">乱石崩云，惊涛掠岸</text>\n<text x=\"100\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">周郎风神</text>\n<text x=\"290\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">谈笑处、樯艣</text>\n<text x=\"470\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">谈笑间、樯橹</text>\n<text x=\"628\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">所记未及此句，不臆补</text>\n<text x=\"100\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">收拍之前</text>\n<text x=\"290\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">多情应笑我，早生华发</text>\n<text x=\"470\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">多情应笑我，早生华发</text>\n<text x=\"628\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">多情应是、笑我生华发</text>\n<text x=\"100\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">结句</text>\n<text x=\"290\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">人间如梦</text>\n<text x=\"470\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">人生如梦</text>\n<text x=\"628\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">人生如寄</text>\n<line x1=\"30\" y1=\"278\" x2=\"710\" y2=\"278\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"370\" y=\"304\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">另有一处不在字，在断句：《词综》主张「了」字属下句，读作「小乔初嫁，了雄姿英发」</text>\n<text x=\"370\" y=\"326\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">今人多从「小乔初嫁了」断 —— 两说并存</text>\n<text x=\"370\" y=\"356\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">异文九条并见站内本首注疏；孰为原笔历来无定论，此处并陈不代裁断</text>\n</svg>"
+        "svg": "<svg viewBox=\"0 0 740 372\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<title>三系传本对照</title>\n<text x=\"370\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">同一首词的三系字句</text>\n<text x=\"370\" y=\"48\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">没有哪一种传世本子，逐字等于今人所背的那一版</text>\n<line x1=\"30\" y1=\"62\" x2=\"710\" y2=\"62\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"100\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">处</text>\n<text x=\"290\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">本站底本（维基文库录词谱本）</text>\n<text x=\"470\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">今人通行</text>\n<text x=\"628\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">洪迈记黄庭坚手书本</text>\n<line x1=\"30\" y1=\"96\" x2=\"710\" y2=\"96\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"100\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">起句之下</text>\n<text x=\"290\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">浪淘尽</text>\n<text x=\"470\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">浪淘尽</text>\n<text x=\"628\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">浪声沈</text>\n<text x=\"100\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">赤壁所属</text>\n<text x=\"290\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">三国周郎赤壁</text>\n<text x=\"470\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">三国周郎赤壁</text>\n<text x=\"628\" y=\"150\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">孙吴赤壁</text>\n<text x=\"100\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">写江之势</text>\n<text x=\"290\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">乱石穿空，惊涛拍岸</text>\n<text x=\"470\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">乱石穿空，惊涛拍岸</text>\n<text x=\"628\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">乱石崩云，惊涛掠岸</text>\n<text x=\"100\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">周郎风神</text>\n<text x=\"290\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">谈笑处、樯艣</text>\n<text x=\"470\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">谈笑间、樯橹</text>\n<text x=\"628\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">所记未及此句，不臆补</text>\n<text x=\"100\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">收拍之前</text>\n<text x=\"290\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">多情应笑我，早生华发</text>\n<text x=\"470\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">多情应笑我，早生华发</text>\n<text x=\"628\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">多情应是、笑我生华发</text>\n<text x=\"100\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">结句</text>\n<text x=\"290\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">人间如梦（《词谱》原书作「如寄」）</text>\n<text x=\"470\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">人生如梦</text>\n<text x=\"628\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">人生如寄</text>\n<line x1=\"30\" y1=\"278\" x2=\"710\" y2=\"278\" style=\"stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"370\" y=\"304\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">另有一处不在字，在断句：《词综》主张「了」字属下句，读作「小乔初嫁，了雄姿英发」</text>\n<text x=\"370\" y=\"326\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">今人多从「小乔初嫁了」断 —— 两说并存</text>\n<text x=\"370\" y=\"356\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">异文九条并见站内本首注疏；孰为原笔历来无定论，此处并陈不代裁断</text>\n</svg>"
       },
       {
         "type": "p",
@@ -239,7 +239,7 @@
       },
       {
         "type": "p",
-        "text": "这首词还带出过一则很有名的话头。宋人俞文豹《吹剑续录》记：有人问东坡，我的词比柳七如何？答曰柳郎中的词只合十七八岁的女郎执红牙板，唱「杨柳岸、晓风残月」；学士的词，须关西大汉持铜琵琶、铁绰板，唱「大江东去」。"
+        "text": "这首词还带出过一则很有名的话头。宋人俞文豹《吹剑续录》记：东坡在翰林院时，问一位善唱的幕士：我的词比柳七如何？答曰柳郎中的词只合十七八岁的女郎执红牙板，唱「杨柳岸、晓风残月」；学士的词，须关西大汉持铜琵琶、铁绰板，唱「大江东去」。"
       },
       {
         "type": "p",
@@ -272,7 +272,7 @@
       {
         "type": "refs",
         "items": [
-          "原文与译文：本站《宋词补遗》第一首《念奴娇·赤壁怀古》（苏轼）。底本取《御定词谱》所载一本，见本书题解与撰人说明。",
+          "原文与译文：本站《宋词补遗》第一首《念奴娇·赤壁怀古》（苏轼）。底本录自维基文库该词页「《御定词谱》版本」一节，见本书题解与撰人说明。",
           "字词注疏：本首站内注疏，含异文九条（「浪声沈」「孙吴赤壁」「乱石崩云」「惊涛掠岸」「谈笑处／谈笑间」「樯艣／樯橹」「多情应是、笑我生华发」「人间如梦／人生如梦／人生如寄」及《词综》「了」字属下句之说）。",
           "异文材料：洪迈《容斋续笔》卷八「诗词改字」所记黄庭坚手书本（向巨原转述）；朱彝尊《词综》卷六（自注据黄本更正，四库全书本）。孰为原笔历来无定论，站内并陈不代裁断。",
           "「关西大汉唱大江东去」一则：俞文豹《吹剑续录》。出于笔记，当作相传看。",
@@ -291,7 +291,7 @@
   "2": {
     "title": "白话宋词补遗 · 钗头凤（陆游）",
     "subtitle": "话说到最后，只剩同一个字连说三遍",
-    "centralIdea": "「钗头凤」是调名，与内容无关，末三字叠句是本调定格。上片由旧日一景折入今日之恨，下片以春之不改反衬人之已改，末以「锦书难托」收住；两片各以三叠字作结，句促韵密，声情迫促而不得展。沈园本事出宋人笔记，诸家所记互有出入，只能作相传看——撇开本事，这仍是一首伤别之词。",
+    "centralIdea": "「钗头凤」是调名，与内容无关，末三字叠句是六十字这一体的定格。上片由旧日一景折入今日之恨，下片以春之不改反衬人之已改，末以「锦书难托」收住；两片各以三叠字作结，句促韵密，声情迫促而不得展。沈园本事出宋人笔记，诸家所记互有出入，只能作相传看——撇开本事，这仍是一首伤别之词。",
     "blocks": [
       {
         "type": "lead",
@@ -303,7 +303,7 @@
       },
       {
         "type": "p",
-        "text": "这首词写的就是那个说不出的时刻。它前面用了四十几个字铺陈，铺得很整齐；铺到最后忽然塌下来，**只剩三个同样的字**。"
+        "text": "这首词写的就是那个说不出的时刻。它前面用了五十几个字铺陈，铺得很整齐；铺到最后忽然塌下来，**只剩三个同样的字**。"
       },
       {
         "type": "h2",
@@ -315,14 +315,14 @@
       },
       {
         "type": "p",
-        "text": "这一点在这首词上格外要紧。**因为这个调有一条极特别的定格：上下两片各以三个叠字收尾。** 也就是说，「错！错！错！」「莫！莫！莫！」那个位置本来就在那里等着——**不是词人临时激动才叠起来的。**"
+        "text": "这一点在这首词上格外要紧。**因为他填的六十字这一体，有个极特别的收法：上下两片各以三个叠字收尾。** 也就是说，「错！错！错！」「莫！莫！莫！」那个位置本来就在那里等着——**不是词人临时激动才叠起来的。**"
       },
       {
         "type": "callout",
         "tone": "warn",
         "label": "容易读岔",
         "items": [
-          "常有人说「他写到这里已经激动得只能重复三个字了」。这话说反了一半：位置是调子定死的，谁填这个调都得在这里放三个叠字。",
+          "常有人说「他写到这里已经激动得只能重复三个字了」。这话说反了一半：他填的这一体，末尾本来就留着三个叠字的位置；同调别体也有只叠两字、甚至不叠的。",
           "真正见功夫的是他往这个位置里填了什么字。同一个格子，可以填「归！归！归！」，可以填「休！休！休！」——他填的是「错」和「莫」。"
         ]
       },
@@ -340,7 +340,7 @@
       },
       {
         "type": "p",
-        "text": "**这一段要老实标明来路。** 它见于陈鹄《耆旧续闻》、周密《齐东野语》等宋人笔记；诸家所记互有出入，**且都不是同时代的实录**，只能作相传看。此外，旧题唐琬和作的「世情薄」一阕，**真伪历来有争议**，站内不作判断，也不据它来解这首词。"
+        "text": "**这一段要老实标明来路。** 它见于陈鹄《耆旧续闻》、周密《齐东野语》等宋人笔记；诸家所记互有出入，**陈鹄自称年轻时亲见过壁上的题词，可两人的离合终究是听来的**，只能作相传看。此外，旧题唐琬和作的「世情薄」一阕，**真伪历来有争议**，站内不作判断，也不据它来解这首词。"
       },
       {
         "type": "callout",
@@ -389,7 +389,7 @@
       },
       {
         "type": "p",
-        "text": "然后到那三个字。**「错！错！错！」的力气，来自它前面那些整整齐齐的句子。** 前面每一句都有主语有宾语，摆得清清楚楚；到这里句子彻底塌了，**只剩一个判断词，还得说三遍才够。**"
+        "text": "然后到那三个字。**「错！错！错！」的力气，来自它前面那些整整齐齐的句子。** 前面每一句都是整整齐齐的，摆得清清楚楚；到这里句子彻底塌了，**只剩一个判断词，还得说三遍才够。**"
       },
       {
         "type": "p",
@@ -398,8 +398,8 @@
       {
         "type": "figure",
         "ftype": "结构图",
-        "caption": "上片的句子一路变短，最后短成一个字：从三字句起，接四字句，末以三个单字叠收。这个叠字位置是《钗头凤》的定格，填什么字才是词人的事。",
-        "svg": "<svg viewBox=\"0 0 700 344\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<title>句式与声情</title>\n<text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">句子越来越短，最后短成一个字</text>\n<text x=\"350\" y=\"48\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">上片的推进：三字句起，四字句续，末以三个单字叠收</text>\n<rect x=\"60\" y=\"70\" width=\"580\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"350\" y=\"94\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">红酥手，黄縢酒，满城春色宫墙柳</text>\n<text x=\"656\" y=\"94\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">三·三·七 · 还是从容的</text>\n<rect x=\"130\" y=\"120\" width=\"440\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"350\" y=\"144\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">东风恶，欢情薄</text>\n<text x=\"586\" y=\"144\" text-anchor=\"start\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">三·三 · 气开始促</text>\n<rect x=\"180\" y=\"170\" width=\"340\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"350\" y=\"194\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">一怀愁绪，几年离索</text>\n<rect x=\"240\" y=\"220\" width=\"220\" height=\"42\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"350\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">错　错　错</text>\n<text x=\"350\" y=\"290\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">到最后一个字也说不完整，只剩同一个字连说三遍</text>\n<text x=\"350\" y=\"326\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">末三字叠句是《钗头凤》这个调的定格，非临时叠用；下片同位作「莫　莫　莫」</text>\n</svg>"
+        "caption": "上片的句子一路变短，最后短成一个字：从三字句起，接四字句，末以三个单字叠收。这个叠字位置是六十字这一体的定格，填什么字才是词人的事。",
+        "svg": "<svg viewBox=\"0 0 700 344\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<title>句式与声情</title>\n<text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">句子越来越短，最后短成一个字</text>\n<text x=\"350\" y=\"48\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">上片的推进：三字句起，四字句续，末以三个单字叠收</text>\n<rect x=\"60\" y=\"70\" width=\"580\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"350\" y=\"94\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">红酥手，黄縢酒，满城春色宫墙柳</text>\n<text x=\"656\" y=\"94\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">三·三·七 · 还是从容的</text>\n<rect x=\"130\" y=\"120\" width=\"440\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"350\" y=\"144\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">东风恶，欢情薄</text>\n<text x=\"586\" y=\"144\" text-anchor=\"start\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">三·三 · 气开始促</text>\n<rect x=\"180\" y=\"170\" width=\"340\" height=\"36\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/>\n<text x=\"350\" y=\"194\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">一怀愁绪，几年离索</text>\n<rect x=\"240\" y=\"220\" width=\"220\" height=\"42\" rx=\"4\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/>\n<text x=\"350\" y=\"248\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"17\">错　错　错</text>\n<text x=\"350\" y=\"290\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">到最后一个字也说不完整，只剩同一个字连说三遍</text>\n<text x=\"350\" y=\"326\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">末三字叠句是六十字这一体的定格，非临时叠用；下片同位作「莫　莫　莫」</text>\n</svg>"
       },
       {
         "type": "h2",
@@ -448,7 +448,7 @@
       },
       {
         "type": "p",
-        "text": "于是收在「莫！莫！莫！」。**「莫」是宋人口语，犹言罢了、算了。** 和上片那个「错」比一比：**「错」是回头看，是认定这事出了岔子；「莫」是掉过头去，是连认定也不认定了，不再说了。** 一个还在追究，一个已经放手——**两片就差这一步。**"
+        "text": "于是收在「莫！莫！莫！」。**「莫」是唐宋人的口语，犹言罢了、算了。** 和上片那个「错」比一比：**「错」是回头看，是认定这事出了岔子；「莫」是掉过头去，是连认定也不认定了，不再说了。** 一个还在追究，一个已经放手——**两片就差这一步。**"
       },
       {
         "type": "figure",
@@ -482,11 +482,11 @@
       },
       {
         "type": "p",
-        "text": "这一层对读法多少有点影响：**题在墙上的东西，写的时候心里未必没有旁人。** 它不是压在箱底的私记，是落在一个会被人看见的地方的。**当然，这只是相传如此**，不必据此去推定作者当时的用心——词里既没写在哪儿写的，也没写写给谁看。"
+        "text": "这一层对读法多少有点影响：**题在墙上的东西，写的时候心里未必没有旁人。** 它不是压在箱底的私记，是落在一个会被人看见的地方的。**题过壁这件事，陆游晚年自己在诗题里提过，只是没说题的是哪一首**，不必据此去推定作者当时的用心——词里既没写在哪儿写的，也没写写给谁看。"
       },
       {
         "type": "p",
-        "text": "另有一件常被连着讲的事：陆游晚年有题作《沈园》的诗，写他重到此地所见。**后人多把那些诗与这首词连起来读**——不过要说明，**连读是后人做的事**，诗里并没有指实什么，词里也没有。站内只把这层关系摆出来，不替它坐实。"
+        "text": "另有一件常被连着讲的事：陆游晚年有题作《沈园》的诗，写他重到此地所见。**后人多把那些诗与这首词连起来读**——不过要说明，**连读是后人做的事**，《沈园》两首没有点名，词里也没有；倒是绍熙三年另一首诗的诗题，他自己说四十年前曾在这园子壁上题过小词。站内只把这层关系摆出来，不替它坐实。"
       },
       {
         "type": "p",
@@ -527,11 +527,11 @@
         "items": [
           "原文与译文：本站《宋词补遗》第二首《钗头凤》（陆游）。底本出《渭南文集》所附放翁词。",
           "字词注疏：本首站内注疏（黄縢酒、离索、浥、鲛绡、锦书、莫莫莫等条）。",
-          "沈园本事：见陈鹄《耆旧续闻》、周密《齐东野语》等宋人笔记。诸家所记互有出入，非同时代实录，只能作相传看。",
+          "沈园本事：见陈鹄《耆旧续闻》、周密《齐东野语》等宋人笔记。诸家所记互有出入，离合情节多得自传闻，只能作相传看。",
           "旧题唐琬和作「世情薄」一阕，真伪历来有争议，站内不作判断。",
-          "调名：《钗头凤》一名《撷芳词》，末三字叠句是本调定格，非临时叠用。",
+          "调名：《钗头凤》一名《撷芳词》，末三字叠句是六十字一体的定格，非临时叠用。",
           "《礼记·檀弓》「吾离群而索居」，为「离索」二字所本；「锦书」用前秦苏蕙织锦回文事。",
-          "陆游晚年题作《沈园》的诗常与本首连读；连读为后人所为，诗与词皆未指实其事。",
+          "陆游晚年题作《沈园》的诗常与本首连读；连读为后人所为；陆游绍熙三年诗题自述曾题小词于沈氏小园壁间，未言是哪一首。",
           "本首不见于站内《宋词三百首》（该书收陆游只一首《卜算子·咏梅》），故补入本编，参看本书书级导读。"
         ]
       }

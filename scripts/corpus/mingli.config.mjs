@@ -4,7 +4,7 @@
 //
 // 四部底本情况(2026-09-19 逐部核实,详见 docs/mingli-and-interactive-plan.md §1):
 // - 渊海子平(yuanhai)/滴天髓阐微(ditiansui):维基文库有单页,走常规 fetchPages。
-// - 穷通宝鉴(qiongtong)/子平真诠(zhenquan):维基文库没有,取殆知阁电子本(scripts/sources/mingli/*.txt,
+// - 穷通宝鉴(qiongtong)/子平真诠(zhenquan):立项时维基文库没找到,取殆知阁电子本(scripts/sources/mingli/*.txt,
 //   来源与校验见该目录 SOURCES.md)。殆知阁文本已无 wiki 语法、亦无可靠机器分章标记,故 localFile +
 //   localBreaks(人工逐行核对后写死的分章行号)——见 fetch-corpus.mjs 的 parseLocalBreaks 说明。
 //
@@ -524,6 +524,17 @@ const QIONGTONG_FIXES = [
   { from: '甲寅亥申\t时日月年', to: '申寅亥申\t时日月年', reason: '地支行首字「甲」非地支;时干庚、日干戊,五鼠遁戊日唯申时起庚申,故必为「申」' },
   { from: '辛壬戊两', to: '辛壬戊丙', reason: '「两」非天干;月柱戊戌须丙/辛年(五虎遁),年支寅为阳支,故年干必为「丙」' },
 ]
+// 段内订正(inlineFixes,2026-12-24):见证为维基文库《窮通寶鑑》单页(电子本,同日取看;未见影印本),七处皆文义上底本读不通、见证本读得通的。
+// 「中央阴阳交而生温,温生土」不改:维基本同作「温」(《三命通会》卷一引同段作「湿」),只在详注里标「疑当作湿」。
+const QIONGTONG_INLINE_FIXES = [
+  { ch: 6, from: '亦能成名', to: '亦不能成名', reason: '上文说癸水救不了火局,下接「且主目疾」,脱「不」;据维基文库本' },
+  { ch: 8, from: '偷戟成功', to: '剑戟成功', reason: '「偷」是「剑」的讹字;据维基文库本,《渊海子平·五行生克赋》同句亦作「剑戟成功」' },
+  { ch: 11, from: '丙亦可少', to: '丙亦不可少', reason: '同节上文「次用丙火照暖」,脱「不」;据维基文库本' },
+  { ch: 11, from: '即有巳庚', to: '即有己庚', reason: '「巳」「己」形讹;据维基文库本' },
+  { ch: 11, from: '损日无疑', to: '损目无疑', reason: '「日」「目」形讹;据维基文库本' },
+  { ch: 11, from: '艾壬两透', to: '庚壬两透', reason: '「艾」非天干;据维基文库本' },
+  { ch: 11, from: '未中有乙巳同宫', to: '未中有乙己同宫', reason: '未中藏乙、己、丁,无「巳」;据维基文库本' },
+]
 
 // ============ 2026-09-19 第二批:命理源头五书(维基文库,全部公有领域) ============
 // 本批五书维基文库**都有**,故一律取维基文库,不再用殆知阁(SOURCES.md 铁律:维基有的不用殆知阁)。
@@ -714,7 +725,7 @@ export const BOOKS = [
       { ch: 4, match: '（新增）', reason: '后人增补命例的断语段' },
     ] },
   // 穷通宝鉴:殆知阁本,localBreaks 见上。
-  { slug: 'qiongtong', title: '穷通宝鉴', localFile: 'scripts/sources/mingli/qiongtong.txt', localBreaks: QIONGTONG_BREAKS, chapterTitles: QIONGTONG_TITLES, exactChapters: 11, fixes: QIONGTONG_FIXES, mergeCaseTables: true },
+  { slug: 'qiongtong', title: '穷通宝鉴', localFile: 'scripts/sources/mingli/qiongtong.txt', localBreaks: QIONGTONG_BREAKS, chapterTitles: QIONGTONG_TITLES, exactChapters: 11, fixes: QIONGTONG_FIXES, inlineFixes: QIONGTONG_INLINE_FIXES, mergeCaseTables: true },
   // ---- 2026-09-19 第二批:命理源头五书(皆维基文库公有领域本)----
   // 三命通会(明 万民英,十二卷):四庫全書本,篇为章、卷号作章名前缀,判据见上 SANMING_SECTIONS。
   // skNotes 取 'inline':本书的双行小字是**夹在句中**的自注(「{{SK notes|一云}}髙{{SK notes|一云}}身孤」)
@@ -732,6 +743,11 @@ export const BOOKS = [
     ],
     skqs: true, skNotes: 'inline', splitHeadings: true,
     sections: SANMING_SECTIONS, titlePrefix: SANMING_VOLS,
+    // 两处不成文的字,有站内同文为证才改(2026-12-24;源页即如此,是四库写本之讹还是维基转录之讹未核书影,记 SOURCES.md)
+    inlineFixes: [
+      { ch: 168, from: '四未合亥为宁击猪', to: '四未合亥为羊击猪', reason: '本书卷六《羊击猪蛇》「羊击猪蛇格最强」、卷十一《消息赋》「羊击猪蛇自然荣」;未为羊、亥为猪,「宁击」不辞' },
+      { ch: 259, from: '甲甲得丁己巳夘己巳', to: '甲申得丁巳己夘己巳', reason: '所引《鬼谷遗文》见《李虚中命书》卷下「甲申得丁巳、己卯、己巳之类」;「甲甲」不成干支,「丁己巳」二字误倒' },
+    ],
     dropParaRe: SKQS_FRONT_RE,
   },
   // 五行大义(隋 萧吉,五卷):维基文库「五行大義」+ 其 /1…/5 五个分卷子页,页内以 ==第N…== 分段、
@@ -816,6 +832,23 @@ export const BOOKS = [
     // 全书改用劝学网本(剔今人按语 / 补注),由 scripts/gen-zengshan-qx.mjs 抽成下面这个文件、按章替换;
     // 上面几项维基解析配置仍要留着(三章沿用维基、劝学网只有图片的装卦表从维基取回)。依据与统计见 SOURCES.md「改以劝学网本为底本」。
     chapterWitness: 'scripts/sources/mingli/zengshan-qx.json',
+    // 2026-12-24 讹字:劝学网本录入误字,维基录文(另一系统,见上)同句作正字的才改;两本同误或维基无此句的不改,只在详注里注「疑当作某」。
+    // 跑在换章之后,章号照换章后的 142 章。
+    inlineFixes: [
+      { ch: 4, from: '占鬼崇、妖邪', to: '占鬼祟、妖邪', reason: '「祟」讹「崇」,维基本作「占鬼祟、妖孽」' },
+      { ch: 4, from: '欲管闪事', to: '欲管闲事', reason: '「闲」讹「闪」,维基本作「欲管闲事，恐惹灾非」' },
+      { ch: 31, from: '巳土生酉', to: '己土生酉', reason: '「己」讹「巳」,维基本作「己土生酉」' },
+      { ch: 31, from: '巳土生于酉', to: '己土生于酉', reason: '同段后句「己」讹「巳」,维基本此处作「己土生寅」,「己」字可据,「生寅」与上文不合不从' },
+      { ch: 45, from: '爆发兴家', to: '暴发兴家', reason: '「暴」讹「爆」,维基本作「暴发兴家」' },
+      { ch: 64, from: '戍月辛酉日', to: '戌月辛酉日', reason: '「戌」讹「戍」,维基本作「戌月辛酉日」' },
+      { ch: 81, from: '世为已，应为人', to: '世为己，应为人', reason: '「己」讹「已」,维基本作「世为己应为人」' },
+      { ch: 114, from: '悬粱之鬼', to: '悬梁之鬼', reason: '「梁」讹「粱」,维基本作「悬梁之鬼」' },
+      { ch: 114, from: '窖灶之神', to: '窑灶之神', reason: '「窑」讹「窖」,维基本作「窑之神」' },
+      { ch: 125, from: '火伤窖死', to: '火伤窑死', reason: '「窑」讹「窖」,维基本作「伤窑死，兼为炉灶不安」' },
+      { ch: 139, from: '祸必起于窖灶', to: '祸必起于窑灶', reason: '「窑」讹「窖」,维基本作「祸必起于窑灶」' },
+      { ch: 139, from: '作灶开窖', to: '作灶开窑', reason: '同上,维基本作「近处开窑作灶」' },
+      { ch: 139, from: '定因窖火雷惊', to: '定因窑火雷惊', reason: '同上,维基本作「定因窑火雷惊」' },
+    ],
   },
   {
     slug: 'meihua', title: '梅花易数', pages: ['梅花易數', '梅花易數/卷一', '梅花易數/卷二', '梅花易數/卷三'], splitHeadings: true,
@@ -826,7 +859,23 @@ export const BOOKS = [
     dropParaRe: '^清黄宗羲撰$',
     // 卷三《八卦类象》乾/震卦「为＄足」:源页以占位符 ＄ 代缺字(殆知阁本同),
     // 《说卦》作「其于马也，为善鸣，为馵足，为作足，为的颡」,本书同节别处亦作「馵足」
-    inlineFixes: [{ ch: 122, from: '为＄足', to: '为馵足', reason: '源页占位符;《说卦》原文与本书别处皆作「馵足」' }],
+    // 2026-12-24 其余各条:维基录文的录入误字(源页本来如此,不是繁简转换带来的),据故宫珍本丛刊影印《梅花易数》刻本
+    // (维基共享资源 GGZBCK415,影印本页码 10、11、14、35、39、49)逐字核改;没翻到那一页的疑字不改,只在详注里注「疑当作某」。
+    inlineFixes: [
+      { ch: 122, from: '为＄足', to: '为馵足', reason: '源页占位符;《说卦》原文与本书别处皆作「馵足」' },
+      { ch: 29, from: '逐伤其股', to: '遂伤其股', reason: '「遂」讹「逐」,故宫本第 10 页' },
+      { ch: 32, from: '逐将此六字占之', to: '遂将此六字占之', reason: '「遂」讹「逐」,故宫本第 11 页' },
+      { ch: 32, from: '以乎分', to: '以平分', reason: '「平」讹「乎」,故宫本第 11 页' },
+      { ch: 32, from: '逐为客曰', to: '遂为客曰', reason: '「遂」讹「逐」,故宫本第 11 页(彼本作「遂谓客曰」)' },
+      { ch: 42, from: '钟馨钲铎', to: '钟磬钲铎', reason: '「磬」讹「馨」,故宫本第 14 页' },
+      { ch: 82, from: '水之气属震、巽', to: '木之气属震、巽', reason: '「木」讹「水」,故宫本第 35 页' },
+      { ch: 95, from: '牝难司晨', to: '牝鸡司晨', reason: '「鸡」讹「难」,故宫本第 39 页(彼本作「牝鸡早晚鸣咿喔」)' },
+      { ch: 95, from: '雀群争遂', to: '雀群争逐', reason: '「逐」讹「遂」,故宫本第 39 页' },
+      { ch: 95, from: '中馈主冢财', to: '中馈主家财', reason: '「家」讹「冢」,故宫本第 39 页' },
+      { ch: 95, from: '观察之宋', to: '观察之术', reason: '「术」讹「宋」,故宫本第 39 页' },
+      { ch: 110, from: '长于凯撒之内', to: '长于西泽之内', reason: '「西泽」讹「凯撒」,故宫本第 49 页' },
+      { ch: 111, from: '成远恒迟', to: '咸远恒迟', reason: '「咸」讹「成」,故宫本第 49 页' },
+    ],
   },
   {
     slug: 'ziwei', title: '紫微斗数全书', pages: ['紫微斗數全書/卷一', '紫微斗數全書/卷二', '紫微斗數全書/卷三'], splitHeadings: true,
