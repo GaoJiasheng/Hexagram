@@ -4038,6 +4038,8 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 .baihua-figure__tag { display: inline-block; font-size: .7rem; color: var(--cinnabar); border: 1px solid color-mix(in srgb, var(--cinnabar) 40%, transparent); border-radius: 5px; padding: 1px 7px; margin-bottom: 9px; }
 .baihua-figure__svg { width: 100%; padding: 10px 0; }
 .baihua-figure__svg svg { display: block; width: 100%; height: auto; }
+/* 图注或图内文字点了「朱色 / 红框」的图:用真朱红,不跟分站主色(判断在 reader/figureZhu.js) */
+.baihua-figure__svg--zhu { --cinnabar: var(--cinnabar-pure); --cinnabar-bg: color-mix(in srgb, var(--cinnabar-pure) 9%, transparent); }
 .baihua-figure__cap { margin-top: 10px; font-size: .78rem; line-height: 1.6; color: var(--ink-faint); text-align: center; }
 .baihua-refs { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
 .baihua-refs__title { margin: 0 0 8px; font-family: var(--font-serif); font-size: .9rem; color: var(--ink-soft); }

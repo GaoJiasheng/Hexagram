@@ -7,6 +7,7 @@ import FontFamilyControl from './FontFamilyControl.jsx'
 import { useAutoHideHeader } from './useAutoHideHeader.js'
 import { SITE_MAP } from '../../sites/registry.js'
 import WidgetBlock from '../shared/widgets/WidgetBlock.jsx'
+import { namesRed } from './figureZhu.js'
 
 // 内联富文本:把 **加粗** 渲染成 <strong>(React 安全的 split，不用 dangerouslySetInnerHTML)。
 // 只认成对的 **…**;落单的 ** 原样保留。无 ** 时直接返回原串（零开销）。
@@ -41,7 +42,7 @@ function Block({ block }) {
         <figure className="baihua-figure">
           {block.ftype && <span className="baihua-figure__tag">{block.ftype}</span>}
           {/* 内联 SVG：站内生成、用 CSS 变量着色，随明暗/组色自适应（§3.7） */}
-          <div className="baihua-figure__svg" dangerouslySetInnerHTML={{ __html: block.svg }} />
+          <div className={`baihua-figure__svg ${namesRed(block) ? 'baihua-figure__svg--zhu' : ''}`} dangerouslySetInnerHTML={{ __html: block.svg }} />
           {block.caption && <figcaption className="baihua-figure__cap">{block.caption}</figcaption>}
         </figure>
       )

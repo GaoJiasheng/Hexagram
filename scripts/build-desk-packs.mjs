@@ -36,6 +36,7 @@ import { fileURLToPath } from 'node:url'
 import { checkStudy } from './desk/check-desk-study.mjs'
 import { figKey, checkFig } from './desk/fig-gate.mjs'
 import { svgArt } from './desk/svg-art.mjs'
+import { zhuSvg } from '../src/features/reader/figureZhu.js'
 import { DESK_BOOKS, CATEGORIES, COLLISIONS } from './desk/books.mjs'
 import { validTa } from './desk/zen-split.mjs'
 import { subChapter, isSubKey } from './lib/sub-chapter.mjs'
@@ -199,7 +200,7 @@ function normBlocks(srcBlocks, where, figs, R, fc, wctx = {}) {
         const fig = b.svg ? figs[figKey(b.svg)] : null
         if (b.svg && !fig) {
           try {
-            const r = svgArt(b.svg, srcBlocks.map((o) => o.svg).filter(Boolean))
+            const r = svgArt(zhuSvg(b), srcBlocks.map((o) => o.svg).filter(Boolean))
             blk.draw = r.draw
             fc.drawn++
             for (const w of new Set(r.warns)) svgWarns.push(`${where} 图「${(b.caption || '').slice(0, 16)}」:${w}`)

@@ -162,4 +162,10 @@ final class SvgArtTests: XCTestCase {
         XCTAssertEqual(SvgArtSpeech.value(SvgDraw(w: 9, h: 9, d: "T1 2T1 2fct", x: "甲\n乙\n丙")), "图内文字：甲，乙丙")
         XCTAssertEqual(SvgArtSpeech.value(SvgDraw(w: 9, h: 9, d: "C1 2 3", x: "")), "")
     }
+
+    /// 图注写着「朱色 / 红框」的图用真朱红,不跟书的主色;「眼红的」一类不算。
+    func testCaptionNamingRed() {
+        for s in ["朱红那一截，就是「多了这分意思」", "红框两处就是「两原」", "标红的是与识字有关的步骤"] { XCTAssertTrue(FigContext.namesRed(s), s) }
+        for s in ["两人对照", "眼红的那一样", ""] { XCTAssertFalse(FigContext.namesRed(s), s) }
+    }
 }

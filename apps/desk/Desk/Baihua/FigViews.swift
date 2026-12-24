@@ -9,6 +9,18 @@ struct FigContext {
     var width: CGFloat
     /// 宽版:并排放得下(iPad、手机横放的大屏)。
     var wide: Bool { width >= 540 }
+
+    /// 图注写着「朱色 / 红框」的图用真朱红画,不跟书的主色(规则同网站 src/features/reader/figureZhu.js;照原图画的那种打包时已换好)。
+    func forCaption(_ cap: String) -> FigContext {
+        guard Self.namesRed(cap) else { return self }
+        var c = self
+        c.accent = Ink.cinnabar
+        return c
+    }
+
+    static func namesRed(_ s: String) -> Bool {
+        s.range(of: "朱红|朱色|朱砂色|朱[框线字笔圈点格条块环]|红[框线字圈点格条块环]|红色|[描标涂]红|(?<![眼脸鲜淡嫩桃女])红的", options: .regularExpression) != nil
+    }
 }
 
 /// 一个图解块:有结构化数据就排成卡片,图注在卡片下;没有的照原图画(SvgArtBlock);两样都没有只留图注(不画空框)。
@@ -21,7 +33,7 @@ struct FigBlockView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let fig {
-                FigCard(fig: fig, ctx: ctx)
+                FigCard(fig: fig, ctx: ctx.forCaption(cap))
                 if !cap.isEmpty {
                     Text(cap).font(Fonts.sys(13)).lineSpacing(4).foregroundStyle(Ink.faint)
                         .padding(.horizontal, 6)
