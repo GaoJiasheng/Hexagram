@@ -31,12 +31,13 @@ import yuanquTexts from '../../data/yuanqu/texts.json'
 import guwenTexts from '../../data/guwen/texts.json'
 import mingliTexts from '../../data/mingli/texts.json'
 import mengTexts from '../../data/meng/texts.json'
+import shiTexts from '../../data/shi/texts.json'
 
-const TEXTS = { fo: foTexts, ru: ruTexts, xin: xinTexts, fa: faTexts, mo: moTexts, bing: bingTexts, zong: zongTexts, zhongyi: zhongyiTexts, moulue: moulueTexts, tangshi: tangshiTexts, songci: songciTexts, yuanqu: yuanquTexts, guwen: guwenTexts, mingli: mingliTexts, meng: mengTexts }
+const TEXTS = { fo: foTexts, ru: ruTexts, xin: xinTexts, fa: faTexts, mo: moTexts, bing: bingTexts, zong: zongTexts, zhongyi: zhongyiTexts, moulue: moulueTexts, tangshi: tangshiTexts, songci: songciTexts, yuanqu: yuanquTexts, guwen: guwenTexts, mingli: mingliTexts, meng: mengTexts, shi: shiTexts }
 
-const classicsLoaders = import.meta.glob('../../data/{fo,ru,xin,fa,mo,bing,zong,zhongyi,moulue,tangshi,songci,yuanqu,guwen,mingli,meng}/classics/*.json')
-const anchoredLoaders = import.meta.glob('../../data/{fo,ru,xin,fa,mo,bing,zong,zhongyi,moulue,tangshi,songci,yuanqu,guwen,mingli,meng}/zhushi-anchored/*.json')
-const yanyiLoaders = import.meta.glob('../../data/{fo,ru,xin,fa,mo,bing,zong,zhongyi,moulue,tangshi,songci,yuanqu,guwen,mingli,meng}/yanyi.json')
+const classicsLoaders = import.meta.glob('../../data/{fo,ru,xin,fa,mo,bing,zong,zhongyi,moulue,tangshi,songci,yuanqu,guwen,mingli,meng,shi}/classics/*.json')
+const anchoredLoaders = import.meta.glob('../../data/{fo,ru,xin,fa,mo,bing,zong,zhongyi,moulue,tangshi,songci,yuanqu,guwen,mingli,meng,shi}/zhushi-anchored/*.json')
+const yanyiLoaders = import.meta.glob('../../data/{fo,ru,xin,fa,mo,bing,zong,zhongyi,moulue,tangshi,songci,yuanqu,guwen,mingli,meng,shi}/yanyi.json')
 
 const textCache = {}      // `${corpus}/${slug}` → Promise<classics book>
 const anchorsData = {}    // `${corpus}/${slug}` → 已解析的锚定注疏 book(或 null),供 getAnchors 同步读

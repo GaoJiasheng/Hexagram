@@ -267,6 +267,22 @@ export const SITES = [
     mobileSwitch: false,
   },
   {
+    key: 'shi',
+    group: 'shi',
+    brand: '观史',
+    portalTitle: '史部研读',
+    portalDesc: '',
+    home: '/shi',
+    prefix: '/shi',
+    accent: 'shi',
+    switchLabel: '史',
+    portalHidden: true,   // 译注白话到齐前不在门户露出
+    hasSearch: true,
+    nav: [{ to: '/shi', label: '经典' }],
+    mobileNav: [{ to: '/shi', label: '经典', icon: '☶', exact: false }],
+    mobileSwitch: false,
+  },
+  {
     key: 'mingli',
     group: 'mingli',       // 命理学:独立单站组(二十五期骨架),收子平八字典籍(渊海子平/子平真诠/滴天髓阐微/穷通宝鉴…)
     brand: '观数',

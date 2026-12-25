@@ -8,7 +8,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const GROUPS = ['dao', 'ru', 'fo', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'mingli', 'guwen', 'tangshi', 'songci', 'yuanqu', 'meng']
+const GROUPS = ['dao', 'ru', 'fo', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'mingli', 'guwen', 'tangshi', 'songci', 'yuanqu', 'meng', 'shi']
 const VERDICT_RE = /((?<![未不何])必|肯定|毫无疑问|无疑|定然)/   // 「未必」「不必」是存疑口吻,不算断语
 const QUOTE_MIN = 10
 const QUOTE_MAX = 60

@@ -16,6 +16,7 @@ import songciTexts from '../../data/songci/texts.json'
 import yuanquTexts from '../../data/yuanqu/texts.json'
 import mingliTexts from '../../data/mingli/texts.json'
 import mengTexts from '../../data/meng/texts.json'
+import shiTexts from '../../data/shi/texts.json'
 import SchoolAvatar from '../auth/SchoolAvatar.jsx'
 import ReadHeatmap from '../reading/ReadHeatmap.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
@@ -49,6 +50,7 @@ const BOOK_BY_SLUG = new Map([
   ...yuanquTexts,
   ...mingliTexts,
   ...mengTexts,
+  ...shiTexts,
 ].map((book) => [book.slug, book]))
 const YIJING_CLASSICS = {
   'xici-shang': '系辞上传',

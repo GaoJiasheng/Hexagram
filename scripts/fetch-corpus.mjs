@@ -105,6 +105,17 @@ function stripHeaderBlock(wikitext) {
 
 // 战国策(士礼居叢書本)校注模板 {{*|姚本…}} / {{*|鮑本…}} / {{*|補曰…}}:整段剔除。
 // 括号配平扫描(容嵌套 {{gap}} 等与跨行),只去校注、保经文。仅含 `{{*` 的书受影响,他经无此标记。
+function unwrapTemplate(wikitext, name) {
+  const head = `{{${name}|`
+  let s = wikitext
+  for (let at = s.indexOf(head); at >= 0; at = s.indexOf(head, at)) {
+    let depth = 1, i = at + head.length
+    while (i < s.length && depth) { if (s.startsWith('{{', i)) { depth++; i += 2 } else if (s.startsWith('}}', i)) { depth--; i += 2 } else i++ }
+    s = s.slice(0, at) + s.slice(at + head.length, i - 2) + s.slice(i)
+  }
+  return s
+}
+
 function stripStarTemplates(wikitext) {
   if (!wikitext.includes('{{*')) return wikitext
   let out = ''
@@ -905,6 +916,8 @@ async function main() {
         }
         continue
       }
+      // unwrapQuote(史记):{{Quote|…多段…}} 是整段引文(过秦论、说难),不拆开则首段以「{{」起头被当模板行丢掉、末段留下「}}」
+      if (book.unwrapQuote) wikitext = unwrapTemplate(wikitext, 'Quote')
       const paras = parsePageParas(wikitext, warnings, page)
       const seg = page.includes('/') ? page.slice(page.indexOf('/') + 1) : page
       const title = single ? null : t2s(seg)
@@ -1291,6 +1304,16 @@ async function main() {
         for (const s of r.skipped) warnings.push(`${book.title} 第${c.no}章: 半角符号紧挨 ASCII 未转「${s}」`)
       }
       if (n) console.log(`  半角转全角: ${n} 处`)
+    }
+
+    // outerQuotes(史记):同一部书里有的页外层用『』、内层用「」,统一成外「」内『』——一段里头一个引号是『的,整段对调
+    if (book.outerQuotes) {
+      const SWAP = { '「': '『', '」': '』', '『': '「', '』': '」' }
+      let n = 0
+      for (const c of chapters) for (const p of c.paragraphs) {
+        if (/^[^「」『』]*[『』]/.test(p.original)) { p.original = p.original.replace(/[「」『』]/g, (q) => SWAP[q]); n++ }
+      }
+      if (n) console.log(`  引号对调: ${n} 段`)
     }
 
     // 子页书友好章名覆盖(罗织经 01..12 → 阅人卷一 等),按序赋予

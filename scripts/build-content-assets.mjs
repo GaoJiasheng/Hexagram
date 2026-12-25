@@ -16,7 +16,7 @@ const TEXT_SHARDS = 1024  // 预览原文桶(正文 / 易经等 kind 的 preview
 const TEXT_SOLO_MIN = 24000   // 超过这个字数的章(长短经整卷 14 万字、传习录一卷 7 万)单独成文件,不拖累同桶的短章
 const PREVIEW_KINDS = new Set(['正文', '易经'])   // 只有这两类记录带 preview(原文);别的 kind 不去取桶
 
-const CORPORA = ['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng']
+const CORPORA = ['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng', 'shi']
 const YIJING_CLASSICS = [
   ['xici-shang', '系辞上传'],
   ['xici-xia', '系辞下传'],

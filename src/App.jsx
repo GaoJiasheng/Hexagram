@@ -72,6 +72,7 @@ const SongciHomePage = lazy(() => import('./features/songci/pages/SongciHomePage
 const YuanquHomePage = lazy(() => import('./features/yuanqu/pages/YuanquHomePage.jsx'))
 const GuwenHomePage = lazy(() => import('./features/guwen/pages/GuwenHomePage.jsx'))
 const MengHomePage = lazy(() => import('./features/meng/pages/MengHomePage.jsx'))
+const ShiHomePage = lazy(() => import('./features/shi/pages/ShiHomePage.jsx'))
 // Pages — 观数(命理学,二十五期骨架)
 const MingliHomePage = lazy(() => import('./features/mingli/MingliHomePage.jsx'))
 const MingliLearnIndexPage = lazy(() => import('./features/mingli/learn/MingliLearnIndexPage.jsx'))
@@ -559,6 +560,11 @@ function AppContent() {
           <Route path="/meng/school" element={<SchoolPage corpus="meng" />} />
           <Route path="/meng/:slug/daodu" element={<DaoduPage corpus="meng" />} />
           <Route path="/meng/:slug/:chapter" element={<CorpusReadPage corpus="meng" />} />
+          <Route path="/shi" element={<ShiHomePage />} />
+          <Route path="/shi/:slug" element={<BookPage corpus="shi" />} />
+          <Route path="/shi/school" element={<SchoolPage corpus="shi" />} />
+          <Route path="/shi/:slug/daodu" element={<DaoduPage corpus="shi" />} />
+          <Route path="/shi/:slug/:chapter" element={<CorpusReadPage corpus="shi" />} />
           <Route path="/songci" element={<SongciHomePage />} />
           <Route path="/songci/:slug" element={<BookPage corpus="songci" />} />
           <Route path="/songci/school" element={<SchoolPage corpus="songci" />} />
@@ -594,11 +600,11 @@ function AppContent() {
           <Route path="/mingli/:slug/daodu" element={<DaoduPage corpus="mingli" />} />
           <Route path="/mingli/:slug/:chapter" element={<CorpusReadPage corpus="mingli" />} />
           {/* 读经站「我的」(Tier 2):续读 + 收藏 + 批注;静态段优先于 /:slug,顺序无关 */}
-          {['fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'dao', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng'].map((c) => (
+          {['fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'dao', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng', 'shi'].map((c) => (
             <Route key={c} path={`/${c}/me`} element={<CorpusMePage corpus={c} />} />
           ))}
           {/* 白话「整页研读」(design-v22 A2):/<corpus>/:slug/baihua/:chapter,4 段路由不与逐章 :chapter(3 段)冲突 */}
-          {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng'].map((c) => (
+          {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng', 'shi'].map((c) => (
             <Route key={`${c}-baihua`} path={`/${c}/:slug/baihua/:chapter`} element={<BaihuaPage corpus={c} />} />
           ))}
           {/* 组包回流(docs/desk-reading-spec.md §7):概念卡页、带读十课、各书典故页。静态段压过 /:slug,顺序无关。
@@ -617,12 +623,12 @@ function AppContent() {
           <Route path="/ru/course/rujia" element={<BaseCoursePage group="rujia" />} />
           <Route path="/dao/course/neidan" element={<BaseCoursePage group="dao" />} />
           <Route path="/dao/course/laozhuang" element={<BaseCoursePage group="laozhuang" />} />
-          {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng'].map((c) => (
+          {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng', 'shi'].map((c) => (
             <Route key={`${c}-diangu`} path={`/${c}/:slug/diangu`} element={<DianguPage corpus={c} />} />
           ))}
           {/* 读法页(docs/desk-reading-spec.md §7.1):有没有这本书的读法由 study/index.json 定,页里取不到就说一句;静态段压过 /:slug/:chapter */}
           <Route path="/yijing/zhouyi/dufa" element={<DufaPage />} />
-          {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng'].map((c) => (
+          {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng', 'shi'].map((c) => (
             <Route key={`${c}-dufa`} path={`/${c}/:slug/dufa`} element={<DufaPage />} />
           ))}
           {/* 诸学总门户(v15):左上角 logo 全站可达的公开总入口,列全部分组 */}

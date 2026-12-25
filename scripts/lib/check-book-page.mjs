@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const GROUPS = ['dao', 'ru', 'fo', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'mingli', 'guwen', 'tangshi', 'songci', 'yuanqu', 'meng']
+const GROUPS = ['dao', 'ru', 'fo', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'mingli', 'guwen', 'tangshi', 'songci', 'yuanqu', 'meng', 'shi']
 const PNG_SIG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
 const len = (s) => [...String(s)].length
 

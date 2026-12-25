@@ -18,6 +18,7 @@ export const CATEGORY_OF = {
   zhongyi: '中医', mingli: '命理',
   tangshi: '诗词曲', songci: '诗词曲', yuanqu: '诗词曲', guwen: '古文',
   meng: '蒙学',
+  shi: '史部',
 }
 export const CATEGORIES = [...new Set(Object.values(CATEGORY_OF))]
 
