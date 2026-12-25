@@ -81,7 +81,7 @@
 - [x] 《传习录》白话补全 + 五音「徵」归正(2026-12-24)—— `texts.json` 的 `pieces` 34 → 96 条;繁转简把五音的「徵」并进「征」是规则漏洞,现按语境留「徵」(`char-forms.mjs` 的 `ZHI_PHRASES`),新抓的书自动如此
 - [x] 尉缭子换四库足本 + 全站白话史实查遍 + 底本疑误归正(2026-12-24)—— 尉缭子 20 篇 4747 字 → **24 篇 9219 字**(多伍制令 / 分塞令 / 束伍令 / 经卒令,旧 14–20 章顺移为 18–24),六韬 48 补一问一答;长短经、五行大义先前不做的 45 篇白话也写了;各书底本改字的依据都在 `scripts/corpus/*.config.mjs` 的 inlineFixes 与 `SOURCES.md`。**改了译文要先跑 `node scripts/desk/zen-align.mjs remap`**(书桌逐句切点跟着挪),挪不动的再 `prep` · 细节 docs/todo-archive.md「2026-12-07 至 12-24 的当前待办」〇f
 - [x] 书桌命理:原文旁的图 1012 张(2026-12-24)—— 真源 `scripts/authored/desk-tu/<书>.json`,独立复核 241 条裁改完;规格 docs/desk-reading-spec.md §6.14,记录 docs/desk-mingli-depth-2026-12.md
-- [x] 神峰通考 2–18 章用国图藏本重校(2026-12-24)—— 159 段 427 处,补回录文跳行漏掉的约 30 句;译注、白话、图、读法一并跟上,记录在 `scripts/sources/mingli/SOURCES.md` 末节。**改完底本的重建次序**:`DESK_STUDY=0 node scripts/build-desk-packs.mjs`(先不带读法包,否则与 build-base / build-study 互相等)→ `zen-align.mjs remap`(剩的 `prep`)→ `build-base.mjs <组>`(概念卡、说话人、命造落点)→ `build-study.mjs <书>` → 再 `desk:packs`;《神峰》驳论对照表的落点在 `scripts/desk/mingli-bolun.mjs`,要手改
+- [x] 神峰通考全书用国图藏本重校(2026-12-24 至 25)—— 2–18 章 159 段 427 处、其余各章 537 段近九百处(119 章中段、124 章未校),补回录文跳行漏掉的约 30 句;译注、白话、图、读法一并跟上,记录在 `scripts/sources/mingli/SOURCES.md` 末节。**改完底本的重建次序**:`DESK_STUDY=0 node scripts/build-desk-packs.mjs`(先不带读法包,否则与 build-base / build-study 互相等)→ `zen-align.mjs remap`(剩的 `prep`)→ `build-base.mjs <组>`(概念卡、说话人、命造落点)→ `build-study.mjs <书>` → 再 `desk:packs`;《神峰》驳论对照表的落点在 `scripts/desk/mingli-bolun.mjs`,要手改
 
 ### 改内容 / 加东西必守的规矩(按组)
 
