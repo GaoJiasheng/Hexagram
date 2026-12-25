@@ -1211,6 +1211,16 @@ async function main() {
       }
     }
 
+    // reorderParas([{ch, order, expect, reason}]):命例错简归位(2026-12-25,滴天髓第 53 章)。跑在 mergeGanzhiRuns / dropParas 之后;
+    // order 是新次序里各段的旧下标(不列的即剔去),expect 逐条核旧下标处的段首,任何一条不符就报错不动手。译文 / 注疏等按段下标存的各层须同步。
+    for (const r of book.reorderParas || []) {
+      const c = chapters.find((x) => x.no === r.ch)
+      const bad = Object.entries(r.expect).filter(([i, h]) => !c?.paragraphs[i]?.original.startsWith(h))
+      if (bad.length) { errors.push(`${book.title}: reorderParas 第${r.ch}章 ${bad.map(([i]) => i).join(',')} 段段首不符,未动`); continue }
+      c.paragraphs = r.order.map((i) => c.paragraphs[i])
+      console.log(`  错简归位 第${r.ch}章(${r.reason})`)
+    }
+
     // mergeCaseTables(穷通宝鉴专用):底本把命例排成横表——
     //   「时日月年」/「庚丙庚丙」(四柱天干,时→年)/「寅午寅午」(四柱地支)/「两间不杂，按察<TAB>时日月年」…
     // 一个命例被拆成三段,案语还和下一个表头用制表符粘在同一段。这不只是难看:译注代理被这些

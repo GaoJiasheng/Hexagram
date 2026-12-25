@@ -585,6 +585,76 @@ const DITIANSUI_TYPOS = [
 
 // 《穷通宝鉴》殆知阁本命例横表里的三处讹字(合并命例表时因四柱不成立而露出来)。
 // 每条都用起柱规则反推坐实,不凭字形猜:
+// 段内订正(inlineFixes,2026-12-25):两书余下的一望可知的形讹。只收**内证坐实**的——同书同词另有正写、与该例四柱大运相校、
+// 或成语官名只此一读;两个网上别本与本站同出一个早年打字本,这批讹字它们也都错,无从旁证。拿不准的(瘐论 / 改帛 / 齐业 / 驼合 / 不例题 / 銸……)照旧留讹。
+const DITIANSUI_INLINE_FIXES = [
+  { ch: 12, from: '其余外格我端', to: '其余外格多端', reason: '「我端」不辞,「多」「我」形近' },
+  { ch: 12, from: '环印', to: '坏印', reason: '「逢金不能生火坏印」,环 / 坏形讹' },
+  { ch: 17, from: '已丑庚运', to: '己丑庚运', reason: '「已」非天干' },
+  { ch: 19, from: '必叼长辈之福', to: '必叨长辈之福', reason: '叨,承受;同书「上叨荫庇」' },
+  { ch: 21, from: '抗呼壬水', to: '抗乎壬水', reason: '呼 / 乎形讹' },
+  { ch: 22, from: '增蹬', to: '蹭蹬', reason: '蹭蹬,失意;同书他处作「蹭蹬」' },
+  { ch: 23, from: '恩分雕绵', to: '恩分雕锦', reason: '与「宠锡金莲」对举,绵 / 锦形讹' },
+  { ch: 23, from: '放稍春竹', to: '放梢春竹', reason: '竹放梢,稍 / 梢形讹' },
+  { ch: 39, from: '癸酉看登科', to: '癸酉年登科', reason: '看 / 年形讹,下句「己卯年发甲」同例' },
+  { ch: 39, from: '能根会局', to: '通根会局', reason: '通根为同书常语' },
+  { ch: 39, from: '五行元刘', to: '五行元神', reason: '元神为同书常语' },
+  { ch: 39, from: '作善隆祥', to: '作善降祥', reason: '语本《尚书·伊训》「作善降之百祥」' },
+  { ch: 39, from: '乙已运', to: '乙巳运', reason: '「已」非地支' },
+  { ch: 40, from: '比劫邦身', to: '比劫帮身', reason: '同书「帮身」常见' },
+  { ch: 48, from: '庚戈戌', to: '庚戌', reason: '涉下「戌」字误衍「戈」;该例大运有庚戌' },
+  { ch: 50, from: '生肓不悖', to: '生育不悖', reason: '肓 / 育形讹' },
+  { ch: 51, from: '夫健所妻', to: '夫健怕妻', reason: '下文「怕而不怕」;同章论「夫健怕妻」' },
+  { ch: 52, from: '财刹肆逞', to: '财杀肆逞', reason: '下句「又逢财杀」' },
+  { ch: 53, from: '顺不之性', to: '顺水之性', reason: '日元壬水,不 / 水形讹' },
+  { ch: 53, from: '云其丑土', to: '去其丑土', reason: '云 / 去形讹' },
+  { ch: 53, from: '生合宣木', to: '生合寅木', reason: '亥与寅合而生木,上文「以寅木为用」' },
+  { ch: 53, from: '寅申逢痩', to: '寅申逢冲', reason: '本造月申日寅相冲' },
+  { ch: 53, from: '两适丁', to: '两透丁', reason: '丙午日元,天干两丁' },
+  { ch: 53, from: '正杀印相生。所嫌者本壬寅亥支，正确样印相生，所嫌者', to: '正杀印相生。所嫌者', reason: '录入重出一遍(「正确样印相生」即「正杀印相生」)' },
+  { ch: 53, from: '克尽金不', to: '克尽金水', reason: '上文「初交北方金水」' },
+  { ch: 53, from: '态生季秋', to: '戊生季秋', reason: '日元戊土' },
+  { ch: 53, from: '动尝不旺', to: '未尝不旺', reason: '戊土当令,动 / 未录入讹' },
+  { ch: 53, from: '甲已之合', to: '甲己之合', reason: '「已」非天干' },
+  { ch: 53, from: '毫厘得里', to: '毫厘千里', reason: '语本「差之毫厘，谬以千里」' },
+  { ch: 53, from: '克估水', to: '克癸水', reason: '癸酉年天干癸,大运在己,己克癸' },
+  { ch: 53, from: '温饱而己', to: '温饱而已', reason: '己 / 已形讹' },
+  { ch: 53, from: '名利袷如', to: '名利裕如', reason: '袷 / 裕形讹' },
+  { ch: 54, from: '君不可搞者', to: '君不可抗者', reason: '本章纲领「君不可抗也」' },
+  { ch: 54, from: '甲乙日景主', to: '甲乙日主', reason: '误衍「景」字' },
+  { ch: 54, from: '以金卍之', to: '以金卫之', reason: '录入讹' },
+  { ch: 59, from: '各酏五地', to: '各配五地', reason: '下句「凡一脏配一腑」' },
+  { ch: 59, from: '庚金办坐禄支', to: '庚金又坐禄支', reason: '办 / 又形讹' },
+  { ch: 59, from: '贤枯', to: '肾枯', reason: '上句「肾宜坚」' },
+  { ch: 59, from: '冷漱', to: '冷嗽', reason: '漱 / 嗽形讹' },
+  { ch: 60, from: '水作混论', to: '不作混论', reason: '不 / 水形讹' },
+  { ch: 60, from: '郅了运', to: '至子运', reason: '「冲去午火」者子也' },
+  { ch: 61, from: '示运', to: '未运', reason: '该例甲申运后即癸未运' },
+  { ch: 62, from: '未偿无地支', to: '未尝无地支', reason: '上句「未尝无天干」' },
+  { ch: 62, from: '截脚脚喜干', to: '截脚喜干', reason: '与「盖头喜支」对举,重一字' },
+]
+// 《滴天髓》第 53 章命例错简(2026-12-25,只动次序、剔一行重出,不补字):
+//   「此与前造只换一亥字……甲己之合为不宜……壬申运……至巳运而卒」说的是上一造 谢侍郎 己亥 甲戌 戊寅 丙辰(大运 癸酉 壬申 … 己巳),
+//   底本却夹着 丁未 壬寅 甲子 丙寅 一行(大运无壬申);而「甲木生于寅月寅时……以丙火解冻……丁壬之合」正是丁未这一造。两段互换即各得其所
+//   (古诗文网本也把丁未与「甲木生于寅月寅时」相连)。丁亥 壬寅 甲戌 甲子 重出两行,只末一则「寅亥生合克戌」与之相合,剔前一行。
+//   「只换一亥字」那一造自己的四柱行仍缺,详注里标明,不补。
+const DITIANSUI_REORDER = [
+  { ch: 53, order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 11, 14, 15, 16], expect: { 11: '丁未 壬寅 甲子 丙寅', 12: '此与前造只换一亥字', 13: '丁亥 壬寅 甲戌 甲子', 14: '甲木生于寅月寅时', 15: '丁亥 壬寅 甲戌 甲子', 16: '甲生寅月，得时当令' }, reason: '命例行与断语错接、一行重出' },
+]
+const ZHENQUAN_INLINE_FIXES = [
+  { ch: 8, from: '变化而己', to: '变化而已', reason: '己 / 已形讹' },
+  { ch: 22, from: '即使満盘', to: '即使满盘', reason: '日本字形,归规范字' },
+  { ch: 31, from: '鹆书', to: '俗书', reason: '本章上段即作「俗书」' },
+  { ch: 34, from: '杨待郎', to: '杨侍郎', reason: '官名' },
+  { ch: 34, from: '美者存在赠者弃', to: '美者存而憎者弃', reason: '「存在赠者」不辞;与上句「弃煞就财」相应,当是「存而憎者」' },
+  { ch: 36, from: '无防财破', to: '无妨财破', reason: '防 / 妨形讹' },
+  { ch: 36, from: '牛监薄', to: '牛监簿', reason: '官名' },
+  { ch: 36, from: '癸已', to: '癸巳', reason: '「已」非地支' },
+  { ch: 38, from: '已巳', to: '己巳', reason: '「已」非天干' },
+  { ch: 43, from: '未绐非吉', to: '未始非吉', reason: '绐 / 始形讹' },
+  { ch: 48, from: '甲子遥已', to: '甲子遥巳', reason: '子遥巳格;「已」非地支' },
+  { ch: 48, from: '求俣', to: '求合', reason: '俣 / 合录入讹' },
+]
 const QIONGTONG_FIXES = [
   { from: '丑辰未戍\t时日月年', to: '丑辰未戌\t时日月年', reason: '「戍」非地支,形讹;改后四柱 戊戌 己未 戊辰 癸丑,五虎遁(戊年未月=己未)、五鼠遁(戊日丑时=癸丑)俱合' },
   { from: '甲寅亥申\t时日月年', to: '申寅亥申\t时日月年', reason: '地支行首字「甲」非地支;时干庚、日干戊,五鼠遁戊日唯申时起庚申,故必为「申」' },
@@ -759,7 +829,7 @@ export const BOOKS = [
   // 于是被收成了前一篇的最后一段(译注代理也认出来了:「此为页眉书名与下一部篇题,窜入本章」)。它们不是正文,剔除。
   { slug: 'yuanhai', widenPunct: { '?': '□' } /* 两处「瘰?」「腹?（痞）」的 ? 是缺字记号,统一成站内缺字符 □(2026-12-07) */, title: '渊海子平', pages: ['淵海子平'], splitHeadings: true, leadTitle: '基础', dropParaRe: '^【渊海子平】' },
   // 子平真诠:殆知阁本,localBreaks 见上。
-  { slug: 'zhenquan', title: '子平真诠', widenPunct: '"', localFile: 'scripts/sources/mingli/zhenquan.txt', localBreaks: ZHENQUAN_BREAKS, chapterTitles: ZHENQUAN_TITLES, exactChapters: 48,
+  { slug: 'zhenquan', title: '子平真诠', widenPunct: '"', localFile: 'scripts/sources/mingli/zhenquan.txt', localBreaks: ZHENQUAN_BREAKS, chapterTitles: ZHENQUAN_TITLES, exactChapters: 48, inlineFixes: ZHENQUAN_INLINE_FIXES,
     // ⚠ 2026-09-19 二次核查:此前「通读确认基本是沈氏原文、只夹两处徐注」的结论是**错的**。
     // 殆知阁此本出自民国徐乐吾《子平真诠评注》(1936),剥去了「徐注:」标签却留下了一部分徐氏文字。
     // 以三个互相独立的白文本(算准网「沈孝瞻原文」· anhappy PDF「沈孝瞻原著」· 新浪博客录文)逐段对校,
@@ -782,7 +852,7 @@ export const BOOKS = [
   // PAGE_PRETREAT 按页名解包保留(此页专属处理,不影响其他书)。命例(约千处)在源页里竖排,
   // 四柱/大运每柱各占一段,mergeGanzhiRuns 合并成结构化「命例段」(见 fetch-corpus.mjs 的
   // mergeGanzhiRuns 函数说明;2026-09-19 owner 追加要求)。
-  { slug: 'ditiansui', title: '滴天髓阐微', widenPunct: '.;?', pages: ['滴天髓闡微'], splitHeadings: true, exactChapters: 63, mergeGanzhiRuns: true, fixes: DITIANSUI_FIXES, typoFixes: DITIANSUI_TYPOS, tidyPunct: true,
+  { slug: 'ditiansui', title: '滴天髓阐微', widenPunct: '.;?', pages: ['滴天髓闡微'], splitHeadings: true, exactChapters: 63, mergeGanzhiRuns: true, fixes: DITIANSUI_FIXES, typoFixes: DITIANSUI_TYPOS, inlineFixes: DITIANSUI_INLINE_FIXES, reorderParas: DITIANSUI_REORDER, tidyPunct: true,
     // 4.7–4.8「(新增)」命例(辛酉 辛丑 己酉 丙寅 + 「此造与上造异曲同工之妙…（新增）」):自标新增、逐句仿上一造、对在世者作预言,疑现代电子本编者所加,
     // 两见证本亦有故对校查不出;owner 2026-09-25 定删(非任氏文字且违「研习不断命」)。剔后第 4 章 14→12 段,译文/注疏/走读例下标已同步。
     dropParas: [
