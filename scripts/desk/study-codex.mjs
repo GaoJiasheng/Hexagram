@@ -42,7 +42,7 @@ const E = ['xinjing', 'sishierzhang', 'yijiaojing', 'badaren', 'amituojing', 'xi
   // 第三轮(2026-12-24):蒙学九部
   'sanzijing', 'baijiaxing', 'qianziwen', 'dizigui', 'zengguang', 'shenglvqimeng', 'liwengduiyun', 'youxueqionglin', 'longwenbianying']
 // 第二轮(2026-12-05 定,规格 §8):与 plan.json 的分类一致
-const D = ['zhanguoce', 'liezi', 'baiyujing']
+const D = ['zhanguoce', 'liezi', 'baiyujing', 'shiji']
 const A = ['cantongqi']
 const F = ['tangshi300', 'songci300', 'songci-buyi', 'yuanqu', 'wuzhenpian']
 const G = ['shanghanlun', 'jinkui', 'bencaojing']
@@ -135,6 +135,7 @@ export function redFor(bookId) {
   if (g === 'zhongyi') red += '研习不诊疗:原典的方药与主治照原文,我方文字不述功效、用法、用量,不教自疗;不写「可治」「主治」「服用」「剂量」「疗效」「治疗」「功效」这类字眼(机器粗筛会剔)。'
   if (g === 'mingli') red += '研习不断命:原典断语照录,我方文字只讲书里怎么说、为什么这么说,不为之背书,不教人套用;不写「主富贵」「必凶」「此命」「注定」这类字眼(机器粗筛会剔)。各家说法不一处并陈不裁断。'
   if (g === 'meng') red = '蒙学取教育史与文献视角:讲这本书教什么、怎么编、典出哪里,不作国学鸡汤,不劝人照做,不引申成今天的育儿建议。三纲、女德、体罚、宿命一类旧观念照原文讲、点明是旧时的观念,不美化也不辩护;撰人有异说的如实并陈,不裁断。'
+  if (g === 'shi') red = '史部取史学与文献视角:讲这一篇怎么写、事情的前因后果、与他书的异同;年代、地名、人物关系以原文为准,拿不准的写「一说」。史公的褒贬是他的,如实转述,不替他加码;不作现代政治影射、权术教程、成功学发挥;传说与史实分清,褚少孙所补处点明。'
   if (g === 'guwen') red += '凡统编版课本收录的篇目,正文依课本;底本异文不在这里讨论。史传文不作现代政治影射,论说文不替古人站队。'
   if (NEIDAN.has(bookId)) red = redOf({ key: 'dao', group: 'dao' }) + RED_OF_BATCH.laozhuang + '隐语只说各书怎么用这个词、指向哪一组象,不写「行功」「下手处」「修炼之法」「火候口诀」这类字眼(机器粗筛会剔)。'
   if (g === 'dao' && !NEIDAN.has(bookId)) red += '道经、善书只讲书里说了什么、怎么说,不劝人修持,不下福报、果报、成仙断语。'
