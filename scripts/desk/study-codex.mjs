@@ -994,7 +994,7 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
   // 故事(D):起止标记、故事卡、寓言目录、母题汇读、只读故事
   const stories = merged.stories || []
   if (stories.length) {
-    p.layers = { ...(p.layers || {}), story: { name: '故事', style: 'rule', note: '书里的寓言、史事与说辞里的譬喻。一则有起有止，左侧一道细线标出范围，线头写故事名。', toc: `${stories.length} 则` } }
+    p.layers = { ...(p.layers || {}), story: { name: '故事', style: 'rule', note: (id === 'shiji' ? '一篇里一则一则的史事。' : '书里的寓言、史事与说辞里的譬喻。') + '一则有起有止，左侧一道细线标出范围，线头写故事名。', toc: `${stories.length} 则` } }
     for (const x of stories) {
       const key = `story:${x.key}`
       const m0 = ((marks[x.ch] ??= {})[x.from] ??= {}), m1 = ((marks[x.ch] ??= {})[x.to] ??= {})
@@ -1076,7 +1076,7 @@ export function assemblePack(id, { shape, merged, bookOut = null, book }) {
   if (Object.keys(sets).length) p.sets = sets
   // 第二目录:机算的在前;故事有了就出寓言目录
   const indexes = [...(mx.indexes || [])]
-  if (stories.length) indexes.push({ key: 'fables', title: id === 'zhanguoce' ? '故事与譬喻' : '寓言目录', note: `${stories.length} 则，按篇次排`, items: stories.map((x) => ({ title: x.name, at: { ch: x.ch, seg: x.from }, card: `story:${x.key}`, ...((x.motifs || []).filter((m) => sets[`motif:${m}`]).length ? { tags: x.motifs.filter((m) => sets[`motif:${m}`]).map((m) => `motif:${m}`) } : {}) })) })
+  if (stories.length) indexes.push({ key: 'fables', title: id === 'zhanguoce' ? '故事与譬喻' : id === 'shiji' ? '故事目录' : '寓言目录', note: `${stories.length} 则，按篇次排`, items: stories.map((x) => ({ title: x.name, at: { ch: x.ch, seg: x.from }, card: `story:${x.key}`, ...((x.motifs || []).filter((m) => sets[`motif:${m}`]).length ? { tags: x.motifs.filter((m) => sets[`motif:${m}`]).map((m) => `motif:${m}`) } : {}) })) })
   if (indexes.length) p.indexes = indexes
   // 说话人(开过口的)
   const speakers = {}

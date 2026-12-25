@@ -276,7 +276,6 @@ export const SITES = [
     prefix: '/shi',
     accent: 'shi',
     switchLabel: '史',
-    portalHidden: true,   // 译注白话到齐前不在门户露出
     hasSearch: true,
     nav: [{ to: '/shi', label: '经典' }],
     mobileNav: [{ to: '/shi', label: '经典', icon: '☶', exact: false }],

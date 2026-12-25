@@ -152,6 +152,13 @@ export function titleAnchor(spot) {
  * 一本书的读法包 → 网站分片内容。返回 { out, errors, stats }。
  * opts.howto / dubious / title 由 collectStudy 从 texts.json 补(书目元数据,不在读法包里)。
  */
+/** 成语的落点只写到段、而 from 正是该段原文的精确子串:落到那一句(「去看」闪的是它,不是段首)。对不上照旧落到段。 */
+export function atPhrase(id, y) {
+  if (!y.at || y.at.k || y.at.seg == null || !y.from) return y.at
+  const at = { ...y.at, k: y.from }
+  return resolveAt({ ...at, book: at.book || id }).ok ? at : y.at
+}
+
 export function collectOne(id, pack, opts = {}) {
   const errors = []
   const stats = { refs: 0 }
@@ -240,16 +247,24 @@ export function collectOne(id, pack, opts = {}) {
   })
   if (outlines.length) out.outlines = outlines
 
+  const atKey = (a) => `${a.book || id}|${a.ch}|${a.seg}`
   // —— 第二目录(伪书的证据卡 / 手法卡也装在这里)
   const tagSets = new Set()
   const indexes = (pack.indexes || []).map((ix) => {
     want(ix.card)
+    // 一段里起了两则以上的(史记项羽学万人敌 / 观秦始皇同在第 1 段):都摘段首就一模一样,改用各自卡上那一句引文
+    const seen = new Map()
+    for (const it of ix.items) if (it.at && !it.at.k) seen.set(atKey(it.at), (seen.get(atKey(it.at)) || 0) + 1)
+    const own = (it) => {
+      const eg = it.card && cardsSrc[it.card]?.eg
+      return eg?.at && !it.at.k && seen.get(atKey(it.at)) > 1 && atKey(eg.at) === atKey(it.at) ? { k: eg.at.k || eg.q } : {}
+    }
     const items = ix.items.map((it, i) => {
       want(it.card)
       for (const t of it.tags || []) tagSets.add(t)
       return strip({
         title: it.title, note: it.note, card: it.card,
-        at: it.at ? R(`indexes.${ix.key}[${i}]「${it.title}」`, it.at) : undefined,
+        at: it.at ? R(`indexes.${ix.key}[${i}]「${it.title}」`, it.at, own(it)) : undefined,
         sets: (it.sets || []).filter((s) => { if (!setsSrc[s]) errors.push(`${id} indexes.${ix.key}[${i}]:汇读「${s}」没定义`); return setsSrc[s] }),
         tags: it.tags,
       })
@@ -264,7 +279,6 @@ export function collectOne(id, pack, opts = {}) {
 
   // —— 汇读。只当某个第二目录的筛选标签用、且各处都已列在那个目录里的(颜氏家训正 / 反 / 自述、诗经各国风)不重出,
   //    筛选钮就是它;别处也用到的(条目的 sets、庄子的母题)照出。
-  const atKey = (a) => `${a.book || id}|${a.ch}|${a.seg}`
   const indexedAts = new Map()   // 标签 → 带这个标签的目录条目的落点键
   for (const ix of pack.indexes || []) for (const it of ix.items) for (const t of it.tags || []) if (it.at) (indexedAts.get(t) || indexedAts.set(t, new Set()).get(t)).add(atKey(it.at))
   const usedSets = new Set((pack.indexes || []).flatMap((ix) => ix.items.flatMap((it) => it.sets || [])))
@@ -390,6 +404,8 @@ export function collectOne(id, pack, opts = {}) {
   }
 
   // —— 说明卡:上面用到的,连同它们 see 到的(一路追下去)
+  // 引句与成语的出处页面写的是 q / from,落点只用来出题名与链接:不带原文片段 x
+  const noText = (a) => { if (!a) return a; const { x: _x, ...rest } = a; return rest }
   const queue = [...wantCards]
   const cards = {}
   while (queue.length) {
@@ -404,9 +420,9 @@ export function collectOne(id, pack, opts = {}) {
     if (c.eg) {
       card.eg = strip({ q: c.eg.q, from: c.eg.from })
       // 引句是所标那一段原文的子串:链接带上它,落地时闪的就是这一句
-      if (c.eg.at) card.eg.at = R(`${W} eg`, c.eg.at, c.eg.at.k ? {} : { k: c.eg.q })
+      if (c.eg.at) card.eg.at = noText(R(`${W} eg`, c.eg.at, c.eg.at.k ? {} : { k: c.eg.q }))
     }
-    if (c.chengyu?.length) card.chengyu = c.chengyu.map((y, i) => strip({ text: y.text, from: y.from, later: y.later ? 1 : undefined, note: y.note, at: y.at ? R(`${W} chengyu[${i}]`, y.at) : undefined }))
+    if (c.chengyu?.length) card.chengyu = c.chengyu.map((y, i) => strip({ text: y.text, from: y.from, later: y.later ? 1 : undefined, note: y.note, at: y.at ? noText(R(`${W} chengyu[${i}]`, atPhrase(id, y))) : undefined }))
     if (c.cites?.length) card.cites = c.cites.map((x) => x.quote)
     const see = (c.see || []).filter((s) => cardsSrc[s])
     if (see.length) { card.see = see; queue.push(...see) }
