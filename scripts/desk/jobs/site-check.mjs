@@ -16,7 +16,7 @@ const DIR = jobDir(JOB)
 const MAX_CHARS = 2600
 const SKIP = new Set(['mingli/tanyuan'])
 // 先核读者最多、错了最伤的;命理大书殿后
-const ORDER = ['yijing', 'ru', 'dao', 'fo', 'xin', 'guwen', 'tangshi', 'songci', 'yuanqu', 'fa', 'mo', 'bing', 'zong', 'moulue', 'zhongyi', 'mingli']
+const ORDER = ['yijing', 'ru', 'dao', 'fo', 'xin', 'guwen', 'tangshi', 'songci', 'yuanqu', 'fa', 'mo', 'bing', 'zong', 'moulue', 'zhongyi', 'mingli', 'meng', 'shi']
 const NAME = { yijing: '易经', ru: '儒家', dao: '道家道教', fo: '佛教', xin: '阳明心学', guwen: '古文', tangshi: '唐诗', songci: '宋词', yuanqu: '元曲', fa: '法家', mo: '墨家', bing: '兵家', zong: '纵横家', moulue: '谋略处世', zhongyi: '中医', mingli: '命理', meng: '蒙学', shi: '史部' }
 const TERMS = {
   yijing: '卦爻辞、象数、爻位(当位、应、比、乘承)、十翼用语', ru: '名物、礼制、人名字号、朱注通行义', dao: '道家与丹道用语(丹道隐语按字面直译,不演工法)', fo: '佛教名相、梵汉音译、公案偈颂', xin: '良知、格物等心学术语,弟子名号',
