@@ -101,6 +101,15 @@
   "cited": 2
  },
  {
+  "q": "天道无亲，常与善人",
+  "label": "道德经·七十九章",
+  "corpus": "dao",
+  "slug": "daodejing",
+  "ch": 79,
+  "from": "baoying",
+  "cited": 2
+ },
+ {
   "q": "为学日益，为道日损",
   "label": "道德经·四十八章",
   "corpus": "dao",
@@ -225,6 +234,16 @@
   "ch": 57,
   "from": "junmin",
   "cited": 2
+ },
+ {
+  "q": "太山不让土壤，故能成其大；河海不择细流，故能就其深",
+  "label": "李斯《谏逐客书》",
+  "corpus": "guwen",
+  "slug": "guwenguanzhi",
+  "ch": 71,
+  "from": null,
+  "cited": 2,
+  "hash": "seg-71-2"
  },
  {
   "q": "苛政猛于虎也",
@@ -1348,6 +1367,388 @@
   "from": null,
   "cited": 1,
   "hash": "seg-1-0"
+ },
+ {
+  "q": "举世混浊，清士乃见",
+  "label": "《史记·伯夷列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 13,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-13-7"
+ },
+ {
+  "q": "苟富贵，无相忘",
+  "label": "《史记·陈涉世家》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 2,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-2-0"
+ },
+ {
+  "q": "王侯将相宁有种乎",
+  "label": "《史记·陈涉世家》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 2,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-2-2"
+ },
+ {
+  "q": "燕雀安知鸿鹄之志哉",
+  "label": "《史记·陈涉世家》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 2,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-2-0"
+ },
+ {
+  "q": "士为知己者死，女为说己者容",
+  "label": "《史记·刺客列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 18,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-18-8"
+ },
+ {
+  "q": "风萧萧兮易水寒，壮士一去兮不复还",
+  "label": "《史记·刺客列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 18,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-18-32"
+ },
+ {
+  "q": "仓廪实而知礼节，衣食足而知荣辱",
+  "label": "《史记·管晏列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 14,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-14-3"
+ },
+ {
+  "q": "酒极则乱，乐极则悲",
+  "label": "《史记·滑稽列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 22,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-22-3"
+ },
+ {
+  "q": "谈言微中，亦可以解纷",
+  "label": "《史记·滑稽列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 22,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-22-0"
+ },
+ {
+  "q": "不飞则已，一飞冲天；不鸣则已，一鸣惊人",
+  "label": "《史记·滑稽列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 22,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-22-1"
+ },
+ {
+  "q": "诸将易得耳。至如信者，国士无双",
+  "label": "《史记·淮阴侯列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-4"
+ },
+ {
+  "q": "功者难成而易败，时者难得而易失也",
+  "label": "《史记·淮阴侯列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-19"
+ },
+ {
+  "q": "智者千虑，必有一失；愚者千虑，必有一得",
+  "label": "《史记·淮阴侯列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-11"
+ },
+ {
+  "q": "狡兔死，良狗亨；高鸟尽，良弓藏；敌国破，谋臣亡",
+  "label": "《史记·淮阴侯列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 5,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-5-22"
+ },
+ {
+  "q": "人弃我取，人取我与",
+  "label": "《史记·货殖列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 23,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-23-8"
+ },
+ {
+  "q": "天下熙熙，皆为利来；天下壤壤，皆为利往",
+  "label": "《史记·货殖列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 23,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-23-4"
+ },
+ {
+  "q": "累累若丧家之狗",
+  "label": "《史记·孔子世家》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 7,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-7-24",
+  "part": 1
+ },
+ {
+  "q": "虽不能至，然心乡往之",
+  "label": "《史记·孔子世家》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 7,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-7-84",
+  "part": 2
+ },
+ {
+  "q": "良贾深藏若虚，君子盛德容貌若愚",
+  "label": "《史记·老子韩非列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 9,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-9-1"
+ },
+ {
+  "q": "桃李不言，下自成蹊",
+  "label": "《史记·李将军列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 20,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-20-18"
+ },
+ {
+  "q": "断而敢行，鬼神避之",
+  "label": "《史记·李斯列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 19,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-19-13"
+ },
+ {
+  "q": "知死必勇，非死者难也，处死者难",
+  "label": "《史记·廉颇蔺相如列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 16,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-16-26"
+ },
+ {
+  "q": "运筹策帷帐中，决胜千里外",
+  "label": "《史记·留侯世家》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 3,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-3-17"
+ },
+ {
+  "q": "忠言逆耳利于行，毒药苦口利于病",
+  "label": "《史记·留侯世家》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 3,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-3-7"
+ },
+ {
+  "q": "蝉蜕于浊秽，以浮游尘埃之外",
+  "label": "《史记·屈原贾生列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 17,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-17-2"
+ },
+ {
+  "q": "恃德者昌，恃力者亡",
+  "label": "《史记·商君列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 11,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-11-8"
+ },
+ {
+  "q": "千人之诺诺，不如一士之谔谔",
+  "label": "《史记·商君列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 11,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-11-8"
+ },
+ {
+  "q": "能行之者未必能言，能言之者未必能行",
+  "label": "《史记·孙子吴起列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 10,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-10-13"
+ },
+ {
+  "q": "失之豪厘，差以千里",
+  "label": "《史记·太史公自序》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 24,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-24-15"
+ },
+ {
+  "q": "藏之名山，副在京师",
+  "label": "《史记·太史公自序》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 24,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-24-148"
+ },
+ {
+  "q": "楚虽三户，亡秦必楚",
+  "label": "《史记·项羽本纪》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-5"
+ },
+ {
+  "q": "人方为刀俎，我为鱼肉",
+  "label": "《史记·项羽本纪》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-18"
+ },
+ {
+  "q": "先即制人，后则为人所制",
+  "label": "《史记·项羽本纪》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-2"
+ },
+ {
+  "q": "富贵不归故乡，如衣绣夜行",
+  "label": "《史记·项羽本纪》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-19"
+ },
+ {
+  "q": "大行不顾细谨，大礼不辞小让",
+  "label": "《史记·项羽本纪》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-18"
+ },
+ {
+  "q": "力拔山兮气盖世，时不利兮骓不逝",
+  "label": "《史记·项羽本纪》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 1,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-1-39"
+ },
+ {
+  "q": "其言必信，其行必果，已诺必诚",
+  "label": "《史记·游侠列传》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 21,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-21-0"
+ },
+ {
+  "q": "蜚鸟尽，良弓藏；狡兔死，走狗烹",
+  "label": "《史记·越王勾践世家》",
+  "corpus": "shi",
+  "slug": "shiji",
+  "ch": 6,
+  "from": null,
+  "cited": 1,
+  "hash": "seg-6-12"
  },
  {
   "q": "友人惭，下车引之。元方入门不顾。",
@@ -2787,15 +3188,6 @@
   "slug": "daodejing",
   "ch": 78,
   "from": "rougang",
-  "cited": 1
- },
- {
-  "q": "天道无亲，常与善人",
-  "label": "道德经·七十九章",
-  "corpus": "dao",
-  "slug": "daodejing",
-  "ch": 79,
-  "from": "baoying",
   "cited": 1
  },
  {
@@ -5356,16 +5748,6 @@
   "cited": 1,
   "hash": "seg-7-65",
   "part": 2
- },
- {
-  "q": "太山不让土壤，故能成其大；河海不择细流，故能就其深",
-  "label": "李斯《谏逐客书》",
-  "corpus": "guwen",
-  "slug": "guwenguanzhi",
-  "ch": 71,
-  "from": null,
-  "cited": 1,
-  "hash": "seg-71-2"
  },
  {
   "q": "故善用兵者，奇正在人而已",
