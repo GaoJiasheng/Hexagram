@@ -1,0 +1,734 @@
+{
+  "title": "给人立传这件事是怎么来的",
+  "subtitle": "从史官的一行字，到一人一篇的列传，再到一朝一部的正史",
+  "centralIdea": "史部这一组眼下只有一部《史记》选本，不成流派，所以这一篇讲写法的来历：史官按年记事，有了《春秋》；《左传》补出事情的原委；《国语》《战国策》按国收集言辞；到司马迁，才把一个人的一生单独立成一篇，叫做「传」。班固改通史为断代，唐代设史馆由朝廷来修，「传」成了正史的定式；不做史官的文人又把它借去，替泥瓦匠、种树人立传。末了讲后人怎样读史传：作注、圈点、翻案、考证，以及本站二十四篇选了什么、没选什么、按什么次序读。",
+  "hero": {
+    "badge": "家级导读 · 一家之来路",
+    "headline": "故次其传",
+    "tagline": "读过他们的书，还想知道他们做过什么事，于是有了传"
+  },
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "史部这一组眼下只有一部书，还是一部选本：《史记》一百三十篇，本站收二十四篇。只有一部书，谈不上谁传给谁，所以这一篇讲的是一种写法的来历。今天说起史书，多数人想到的是一个个人：项羽、韩信、荆轲、李广，每人一篇，从籍贯写到死。可是在司马迁之前，史书并不这样写。早先的史官按年记事，后来有人按国收集言辞，再后来才有人把一个人的一生单独立成一篇，叫做「传」。这种写法立住以后，朝廷接手，一朝修一部；不做史官的文人也拿去用，替泥瓦匠和种树人立传；读书人又把这些传拿来作注、圈点、翻案。司马迁在这条线上占的是中间一段。他的生平、《史记》的成书与版本，另见书级导读，这里只讲史书的写法怎样一步步变过来，又怎样被人读下去。"
+    },
+    {
+      "type": "h2",
+      "text": "站在旁边记一笔的人"
+    },
+    {
+      "type": "p",
+      "text": "要看最早的史书是什么样子，不必去找甲骨，《廉颇蔺相如列传》里就有一个现场。秦王与赵王在渑池会饮，秦王喝到兴头上，请赵王鼓瑟。赵王弹了，这时秦国的御史走上前来，写下一行字："
+    },
+    {
+      "type": "quote",
+      "original": "秦御史前书曰「某年月日，秦王与赵王会饮，令赵王鼓瑟」。",
+      "translation": "秦国的御史走上前写道：「某年某月某日，秦王与赵王会饮，命令赵王弹瑟。」",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 16,
+        "label": "史记 · 廉颇蔺相如列传"
+      }
+    },
+    {
+      "type": "p",
+      "text": "蔺相如看懂了这一行字的分量。他逼秦王敲了一下缻，然后回头叫来赵国的御史，也写一行："
+    },
+    {
+      "type": "quote",
+      "original": "相如顾召赵御史书曰「某年月日，秦王为赵王击缻」。",
+      "translation": "相如回头召来赵国的御史，让他写下：「某年某月某日，秦王为赵王击缻。」",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 16,
+        "label": "史记 · 廉颇蔺相如列传"
+      }
+    },
+    {
+      "type": "p",
+      "text": "这两行字就是史官的记录：某年某月某日，谁做了什么。没有前因，没有神情，也没有对话。蔺相如怎样瞪眼、秦王怎样不高兴，记录里一概看不见，那是后来写传的人才写得出来的。记录虽短，争的却是用词：一个「令」字，赵王就成了听命的人；一个「为」字，秦王就成了替人助兴的人。史书后来的两样本事，记事和褒贬，在这两行里都已经有了。"
+    },
+    {
+      "type": "p",
+      "text": "这一类官，周王室有，各国也有。《国语》记召公劝谏周厉王，数说天子听政时各种人各自进献什么，其中一项是「史献书」。司马迁自己也说，司马氏「世典周史」，祖上就是做这个的。古书里还有左史、右史分工的说法：《礼记·玉藻》说左史记行动、右史记言语，《汉书·艺文志》说的恰好相反。究竟怎样分，今天已经说不准，只能知道古人心里「记言」和「记事」是两件事。后面会看到，史书真的沿着这两条路各走了一段。"
+    },
+    {
+      "type": "p",
+      "text": "史官的记录有时要拿命来换。《左传·襄公二十五年》记齐国的崔杼杀了国君，太史照实写下，被杀；他的弟弟接着写，又死了两个；再下一个弟弟还是这样写，崔杼只好放过。同一年同一件事，《古文观止》选了晏子站在崔家门外的那一段，题作《晏子不死君难》，太史兄弟的事没有选进去，这里据《左传》转述。这个故事说明，那一行字在当时是有后果的：写进简册，就要在别国的简册里传开。"
+    },
+    {
+      "type": "p",
+      "text": "可惜各国的记录大都没有留下来。《孟子·离娄下》提到，晋国的叫《乘》，楚国的叫《梼杌》，鲁国的叫《春秋》，性质一样；如今前两种只剩名字。《李斯列传》记秦始皇采纳李斯的建议，民间收藏的诗书百家语一律烧掉；《史记·六国年表》的序又说，诸侯各国的史记烧得最厉害，因为里面有讥刺秦的话；诗书后来能重新出现，是因为民间多有收藏，史记只藏在周王室，一烧就没有了（这篇序不在本站选目里，此处转述）。西晋时汲郡的战国墓里出过一部魏国的编年史，后来叫《竹书纪年》，原简又失传了，今天看到的是辑本。完整传下来的只有鲁国那一部。"
+    },
+    {
+      "type": "figure",
+      "ftype": "时间线",
+      "caption": "《战国策》的材料出自战国，编成一部书却在司马迁之后，这里按编定的年代标注，次序随本篇的讲法。",
+      "svg": "<svg viewBox=\"0 0 640 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">史书写法之变（示意，不按年代比例）</text>\n<line x1=\"24\" y1=\"150\" x2=\"616\" y2=\"150\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<circle cx=\"50\" cy=\"150\" r=\"6\" style=\"fill:var(--cinnabar)\"/>\n<line x1=\"50\" y1=\"128\" x2=\"50\" y2=\"143\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"50\" y=\"82\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">按年记事</text>\n<text x=\"50\" y=\"100\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">春秋 · 鲁史</text>\n<text x=\"50\" y=\"120\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">《春秋》</text>\n<circle cx=\"110\" cy=\"150\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/>\n<line x1=\"110\" y1=\"157\" x2=\"110\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"110\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">《左传》</text>\n<text x=\"110\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">战国</text>\n<text x=\"110\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">补出事情原委</text>\n<circle cx=\"170\" cy=\"150\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/>\n<line x1=\"170\" y1=\"128\" x2=\"170\" y2=\"143\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"170\" y=\"82\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">按国收言辞</text>\n<text x=\"170\" y=\"100\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">战国</text>\n<text x=\"170\" y=\"120\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">《国语》</text>\n<circle cx=\"230\" cy=\"150\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/>\n<line x1=\"230\" y1=\"157\" x2=\"230\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"230\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">《战国策》</text>\n<text x=\"230\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">西汉末编定</text>\n<text x=\"230\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">按国收说辞</text>\n<circle cx=\"290\" cy=\"150\" r=\"6\" style=\"fill:var(--cinnabar)\"/>\n<line x1=\"290\" y1=\"128\" x2=\"290\" y2=\"143\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"290\" y=\"82\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">以人立篇</text>\n<text x=\"290\" y=\"100\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">西汉 · 司马迁</text>\n<text x=\"290\" y=\"120\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">《史记》</text>\n<circle cx=\"350\" cy=\"150\" r=\"6\" style=\"fill:var(--cinnabar)\"/>\n<line x1=\"350\" y1=\"157\" x2=\"350\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"350\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">《汉书》</text>\n<text x=\"350\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">东汉 · 班固</text>\n<text x=\"350\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">一朝一部</text>\n<circle cx=\"410\" cy=\"150\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/>\n<line x1=\"410\" y1=\"128\" x2=\"410\" y2=\"143\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"410\" y=\"82\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">类传增多</text>\n<text x=\"410\" y=\"100\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">南朝宋 · 范晔</text>\n<text x=\"410\" y=\"120\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">《后汉书》</text>\n<circle cx=\"470\" cy=\"150\" r=\"6\" style=\"fill:var(--cinnabar)\"/>\n<line x1=\"470\" y1=\"157\" x2=\"470\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"470\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">史馆修史</text>\n<text x=\"470\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">唐 · 贞观</text>\n<text x=\"470\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">由朝廷来修</text>\n<circle cx=\"530\" cy=\"150\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/>\n<line x1=\"530\" y1=\"128\" x2=\"530\" y2=\"143\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"530\" y=\"82\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">回到编年</text>\n<text x=\"530\" y=\"100\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">北宋 · 司马光</text>\n<text x=\"530\" y=\"120\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">《通鉴》</text>\n<circle cx=\"590\" cy=\"150\" r=\"4.5\" style=\"fill:var(--ink-soft)\"/>\n<line x1=\"590\" y1=\"157\" x2=\"590\" y2=\"172\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<text x=\"590\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\">二十四史</text>\n<text x=\"590\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">清 · 乾隆</text>\n<text x=\"590\" y=\"226\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">合为正史</text>\n<text x=\"320\" y=\"262\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">朱点是写法转向的几步</text>\n</svg>"
+    },
+    {
+      "type": "h2",
+      "text": "一年一年往下记"
+    },
+    {
+      "type": "p",
+      "text": "鲁国的这一部能传下来，是因为它后来成了经。《孔子世家》这样交代："
+    },
+    {
+      "type": "quote",
+      "original": "乃因史记作春秋，上至隐公，下讫哀公十四年，十二公。据鲁，亲周，故殷，运之三代。约其文辞而指博。",
+      "translation": "于是他依据鲁国史官的记载作《春秋》，上起鲁隐公，下止于鲁哀公十四年，共十二位国君。以鲁国为依据，以周室为亲近，以殷为旧事，把道理贯通于三代。它的文辞简约而意旨广博。",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 7,
+        "label": "史记 · 孔子世家"
+      }
+    },
+    {
+      "type": "p",
+      "text": "这里的「史记」是个普通名词，指史官的记载，还不是司马迁那部书的名字。孔子作《春秋》是汉人的通行说法，孟子已经这样讲；后来也有学者怀疑，说《论语》里一个字没有提到这件事，他或许只是拿鲁史来教过学生。两说都有人主张，本站不作裁断。有一点没有争议：《春秋》是按年、按季、按月编的，一条一件事，长的几十字，短的只有一个字。"
+    },
+    {
+      "type": "p",
+      "text": "文字太简，就要有人讲。讲《春秋》的书叫「传」，这个「传」是解释的意思，与人物传记无关。传下来的有三家，路数不同。《公羊传》逐字发问，连开头第一条「元年春王正月」都要拆开来问："
+    },
+    {
+      "type": "quote",
+      "original": "元年者何？君之始年也。春者何？岁之始也。王者孰谓？谓文王也。",
+      "translation": "「元年」是什么？是国君即位的第一年。「春」是什么？是一年的开始。「王」指的是谁？指的是文王。",
+      "cite": {
+        "corpus": "guwen",
+        "slug": "guwenguanzhi",
+        "ch": 46,
+        "label": "古文观止 · 春王正月"
+      }
+    },
+    {
+      "type": "p",
+      "text": "《谷梁传》也是这一路，一个字一个字地问为什么这样写。《左传》不一样，它主要是讲事情。《春秋》隐公元年有一条「郑伯克段于鄢」，六个字，《左传》把前后几十年的家事都补了出来：母亲偏心，弟弟扩张，哥哥忍着不动，最后挖一条隧道母子相见。讲完打仗那一段，它才回头解释经文的用字："
+    },
+    {
+      "type": "quote",
+      "original": "书曰：「郑伯克段于鄢。」段不弟故不言弟。如二君，故曰克。称郑伯，讥失教也。",
+      "translation": "《春秋》记载说：「郑伯克段于鄢。」段不守做弟弟的本分，所以不称他为弟；两方如同两个国君相争，所以用「克」字；称庄公为「郑伯」，是讥讽他没有尽到教导弟弟的责任。",
+      "cite": {
+        "corpus": "guwen",
+        "slug": "guwenguanzhi",
+        "ch": 1,
+        "label": "古文观止 · 郑伯克段于鄢"
+      }
+    },
+    {
+      "type": "p",
+      "text": "这一段还有个结尾：「君子曰：颍考叔，纯孝也。」叙事停下来，由一位「君子」出面评一句。后来史书在篇末加论赞，根子可以追到这里。《左传》的作者，司马迁说是左丘明；唐宋以后不断有人怀疑，成书年代也有几种推断，多数看法放在战国。"
+    },
+    {
+      "type": "p",
+      "text": "《左传》已经很会写人，可是它没有办法给人立传，因为它是跟着年份走的。拿郑国的子产来说，《古文观止》从《左传》里选了五篇写他：他写信劝晋国减轻诸侯的贡赋，在襄公二十四年；拆掉晋国宾馆的围墙，劝子皮不要让没有经验的年轻人去治理封邑，都在襄公三十一年；挡住楚国带兵来迎亲的队伍，在昭公元年；临终交代为政要宽猛相济，在昭公二十年。前后二十七年，中间隔着晋、楚、齐、鲁数不清的事。要知道子产是个怎样的人，读者得自己一年一年翻过去，把他捡出来拼好。"
+    },
+    {
+      "type": "figure",
+      "ftype": "对照图",
+      "caption": "左边是《古文观止》所选《左传》里的子产，五件事散在二十七年之间；右边是《管晏列传》里的管仲，一生收在一篇之内。朱色是要找的那个人，灰点是夹在中间的别国别事（示意）。子产在《史记》里也有传，在《循吏列传》，本站未选。",
+      "svg": "<svg viewBox=\"0 0 640 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"170\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">编年：跟着年份走</text>\n<text x=\"490\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"15\">列传：跟着人走</text>\n<line x1=\"330\" y1=\"40\" x2=\"330\" y2=\"310\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<line x1=\"120\" y1=\"50\" x2=\"120\" y2=\"306\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/>\n<circle cx=\"120\" cy=\"66\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"108\" y=\"64\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"11.5\">襄公二十四年</text>\n<text x=\"108\" y=\"79\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">前五四九</text>\n<text x=\"134\" y=\"70\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"12\">子产：写信劝晋国减币</text>\n<circle cx=\"120\" cy=\"126\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"108\" y=\"124\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"11.5\">襄公三十一年</text>\n<text x=\"108\" y=\"139\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">前五四二</text>\n<text x=\"134\" y=\"130\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"12\">子产：坏馆垣；论尹何</text>\n<circle cx=\"120\" cy=\"186\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"108\" y=\"184\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"11.5\">昭公元年</text>\n<text x=\"108\" y=\"199\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">前五四一</text>\n<text x=\"134\" y=\"190\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"12\">子产：拒楚人带兵迎亲</text>\n<circle cx=\"120\" cy=\"276\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"108\" y=\"274\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"11.5\">昭公二十年</text>\n<text x=\"108\" y=\"289\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"10.5\">前五二二</text>\n<text x=\"134\" y=\"280\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"12\">子产：论宽猛，病卒</text>\n<circle cx=\"120\" cy=\"86\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"96\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"106\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"146\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"156\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"166\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"206\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"216\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"226\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"236\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"246\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<circle cx=\"120\" cy=\"256\" r=\"2.4\" style=\"fill:var(--ink-faint)\"/>\n<text x=\"134\" y=\"100\" text-anchor=\"start\" style=\"fill:var(--ink-faint)\" font-size=\"11\">其间：晋、楚、齐、鲁诸事</text>\n<text x=\"134\" y=\"235\" text-anchor=\"start\" style=\"fill:var(--ink-faint)\" font-size=\"11\">其间：又是十九年各国的事</text>\n<line x1=\"400\" y1=\"62\" x2=\"400\" y2=\"296\" style=\"stroke:var(--cinnabar)\" stroke-width=\"1.6\"/>\n<circle cx=\"400\" cy=\"62.0\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"388\" y=\"66.0\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">哪里人</text>\n<text x=\"414\" y=\"66.0\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"12.5\">颍上人也</text>\n<circle cx=\"400\" cy=\"108.8\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"388\" y=\"112.8\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">少时</text>\n<text x=\"414\" y=\"112.8\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"12.5\">与鲍叔牙交游</text>\n<circle cx=\"400\" cy=\"155.6\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"388\" y=\"159.6\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">被用</text>\n<text x=\"414\" y=\"159.6\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"12.5\">囚而后相齐</text>\n<circle cx=\"400\" cy=\"202.4\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"388\" y=\"206.4\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">为政</text>\n<text x=\"414\" y=\"206.4\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"12.5\">通货积财，富国强兵</text>\n<circle cx=\"400\" cy=\"249.2\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"388\" y=\"253.2\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">身后</text>\n<text x=\"414\" y=\"253.2\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"12.5\">齐国遵其政</text>\n<circle cx=\"400\" cy=\"296.0\" r=\"5\" style=\"fill:var(--cinnabar)\"/>\n<text x=\"388\" y=\"300.0\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">太史公曰</text>\n<text x=\"414\" y=\"300.0\" text-anchor=\"start\" style=\"fill:var(--ink)\" font-size=\"12.5\">次其传，论其轶事</text>\n</svg>"
+    },
+    {
+      "type": "pull",
+      "text": "编年问的是那一年出了什么事，列传问的是这个人怎样过完一生。"
+    },
+    {
+      "type": "h2",
+      "text": "按国收，收的是话"
+    },
+    {
+      "type": "p",
+      "text": "比《左传》旁出一步的是《国语》。它不按年排，按国排：周、鲁、齐、晋、郑、楚、吴、越，八国各成一组；收的主要是言辞，谁劝了谁、怎么劝的、听了没有。《召公谏厉王止谤》一篇，劝谏的话占了大半，剩下的叙事只有头尾两截，尾巴是这样的："
+    },
+    {
+      "type": "quote",
+      "original": "王弗听，于是国人莫敢出言。三年，乃流王于彘。",
+      "translation": "厉王不听，于是国人没有谁敢出声。过了三年，就把厉王放逐到了彘。",
+      "cite": {
+        "corpus": "guwen",
+        "slug": "guwenguanzhi",
+        "ch": 36,
+        "label": "古文观止 · 召公谏厉王止谤"
+      }
+    },
+    {
+      "type": "p",
+      "text": "一场大变故，十八个字交代完毕。写书的人关心的是那番话说得对不对，后来的事只是验证。这就是「记言」那条路走出来的书。司马迁说「左丘失明，厥有国语」，把它和《左传》归在一人名下；两书文字、记事多有出入，后人大多不信出于一手。"
+    },
+    {
+      "type": "p",
+      "text": "到了《战国策》，说话的人换了。《国语》里进言的多半是本国的大夫，讲的是先王的规矩；《战国策》里是来往各国的策士，讲的是眼前的利害。它也按国分，却是西汉末年刘向整理宫中残卷时才编成的，原来的卷子连名字都不统一。编书的经过见纵横组的书级导读，这里只看它在史书写法上的位置：它离「传」已经只差一步。有些篇目写一件事已经有头有尾，本站所选的里面，最长的一篇就是《荆轲刺秦王》。这篇与《刺客列传》的荆轲部分，中间一大段几乎逐句相同，差别在两头。《战国策》从太子丹逃回燕国写起，收在秦灭燕，末尾补一句："
+    },
+    {
+      "type": "quote",
+      "original": "其后荆轲客高渐离以击筑见秦皇帝，而以筑击秦皇帝，为燕报仇，不中而死。",
+      "translation": "此后荆轲的友人高渐离凭着击筑得以接近秦始皇，便用筑去击打秦始皇，要为燕国报仇，没有击中而被杀死。",
+      "cite": {
+        "corpus": "zong",
+        "slug": "zhanguoce",
+        "ch": 18,
+        "label": "战国策（选） · 荆轲刺秦王"
+      }
+    },
+    {
+      "type": "p",
+      "text": "《刺客列传》则从荆轲这个人写起："
+    },
+    {
+      "type": "quote",
+      "original": "荆轲者，卫人也。其先乃齐人，徙于卫，卫人谓之庆卿。而之燕，燕人谓之荆卿。",
+      "translation": "荆轲是卫国人。他的祖先是齐国人，后来迁移到卫国，卫国人称他为庆卿。他到燕国去，燕国人称他为荆卿。",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 18,
+        "label": "史记 · 刺客列传"
+      }
+    },
+    {
+      "type": "table",
+      "caption": "同一个荆轲，两种写法。策是冲着「刺秦」这件事去的，传是冲着荆轲这个人去的。字数按本站底本计，只计汉字。",
+      "head": [
+        "",
+        "《战国策·荆轲刺秦王》",
+        "《刺客列传》荆轲部分"
+      ],
+      "rows": [
+        [
+          "从哪里写起",
+          "太子丹从秦国逃归，要报仇",
+          "荆轲是哪国人、祖上哪里、各国怎样称呼他"
+        ],
+        [
+          "行刺之前的荆轲",
+          "没有写；由田光举荐才出场",
+          "好读书击剑，游说卫元君不成；与盖聂论剑、与鲁句践争博，都默默走开；在燕市饮酒，和歌而泣"
+        ],
+        [
+          "行刺当场",
+          "图穷匕见，绕柱而走，倚柱而骂",
+          "大体相同，字句小异"
+        ],
+        [
+          "高渐离",
+          "一句话",
+          "隐姓埋名做雇工，听筑技痒，被认出，被熏瞎眼，举筑击秦始皇，有始有终"
+        ],
+        [
+          "收在哪里",
+          "高渐离之死",
+          "鲁句践的一声叹息，再加「太史公曰」"
+        ],
+        [
+          "篇幅",
+          "约二千三百字",
+          "约三千一百字"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "多出来的那些，对刺秦这件事没有用处，对认识荆轲却处处有用。他两次受人轻慢，都不争辩，走掉了；后来鲁句践听说咸阳殿上的事，才说自己当年看错了人。把一件事写成一个人，要添的就是这些。"
+    },
+    {
+      "type": "p",
+      "text": "两篇谁抄谁，历来有两种说法。一般以为司马迁用了战国的旧文；也有人倒过来看，疑心今本《战国策》这一篇是后人从《史记》里抄回去的，凭据之一是《刺客列传》篇末交代过消息来源："
+    },
+    {
+      "type": "quote",
+      "original": "始公孙季功、董生与夏无且游，具知其事，为余道之如是。",
+      "translation": "当初公孙季功、董生与夏无且有交往，详细知道这件事，对我讲的就是这样。",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 18,
+        "label": "史记 · 刺客列传"
+      }
+    },
+    {
+      "type": "p",
+      "text": "夏无且就是当场拿药囊投荆轲的那位侍医。这个「余」是司马迁还是他父亲司马谈，也有异说，见书级导读。这桩公案至今没有定论，本站只把两篇都收着，供人对读。"
+    },
+    {
+      "type": "p",
+      "text": "战国秦汉之间，朝「一人一篇」靠近的不止策书。《晏子春秋》把晏子的故事攒成一部书，已经是围着一个人转了。一九七五年湖北云梦睡虎地秦墓出土的竹简里，有一种整理者定名为《编年记》的，逐年记秦国的战事，中间又夹着墓主喜本人的出生、做官和家事。一个县里小吏的一生，就这样夹在国家的年表里。体例仍是编年，要记的却已经是一个人了。"
+    },
+    {
+      "type": "h2",
+      "text": "把人立成一篇"
+    },
+    {
+      "type": "p",
+      "text": "司马迁把这一步走实了。他说自己要做的事，是接着《春秋》往下写；可是壶遂拿他的书去比《春秋》，他又连忙推开："
+    },
+    {
+      "type": "quote",
+      "original": "余所谓述故事，整齐其世传，非所谓作也，而君比之于春秋，谬矣。",
+      "translation": "我所说的记述往事，是整理那些世代流传的材料，并不是所谓的创作，而您把它同《春秋》相比，那就错了。",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 24,
+        "label": "史记 · 太史公自序"
+      }
+    },
+    {
+      "type": "p",
+      "text": "这话是谦辞，还是有所避忌，后世说法不一。单看体例，他确实没有照《春秋》的样子写。《太史公自序》说得明白，全书一百三十篇分成五种：本纪是纲，按帝王记大事；表排年月；书讲礼乐、历法、河渠、财用一类制度；世家写诸侯与辅佐之臣；最后一种，用他的话说是："
+    },
+    {
+      "type": "quote",
+      "original": "扶义俶傥，不令己失时，立功名于天下，作七十列传。",
+      "translation": "扶持正义，卓越洒脱，不使自己错过时机，在天下建立功名，因此作七十列传。",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 24,
+        "label": "史记 · 太史公自序"
+      }
+    },
+    {
+      "type": "figure",
+      "ftype": "构成",
+      "caption": "列传一体占了全书一半以上，本站的选目更偏向列传。《太史公自序》是全书的序，次序上列为列传第七十，这里照原书计入列传。",
+      "svg": "<svg viewBox=\"0 0 640 300\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"320\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">五种体裁：全书与本站所选</text>\n<text x=\"66\" y=\"71\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"14\">本纪</text>\n<rect x=\"80\" y=\"58\" width=\"67.19999999999999\" height=\"18\" style=\"fill:var(--ink-faint);opacity:0.45\"/>\n<rect x=\"80\" y=\"58\" width=\"5.6\" height=\"18\" style=\"fill:var(--cinnabar);opacity:1\"/>\n<text x=\"157.2\" y=\"71\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">12 篇</text>\n<text x=\"626\" y=\"71\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"11.5\">本站 1 篇</text>\n<text x=\"66\" y=\"113\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"14\">表</text>\n<rect x=\"80\" y=\"100\" width=\"56.0\" height=\"18\" style=\"fill:var(--ink-faint);opacity:0.45\"/>\n<text x=\"146.0\" y=\"113\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">10 篇</text>\n<text x=\"626\" y=\"113\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">本站未收</text>\n<text x=\"66\" y=\"155\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"14\">书</text>\n<rect x=\"80\" y=\"142\" width=\"44.8\" height=\"18\" style=\"fill:var(--ink-faint);opacity:0.45\"/>\n<text x=\"134.8\" y=\"155\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">8 篇</text>\n<text x=\"626\" y=\"155\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">本站未收</text>\n<text x=\"66\" y=\"197\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"14\">世家</text>\n<rect x=\"80\" y=\"184\" width=\"168.0\" height=\"18\" style=\"fill:var(--ink-faint);opacity:0.45\"/>\n<rect x=\"80\" y=\"184\" width=\"28.0\" height=\"18\" style=\"fill:var(--cinnabar);opacity:1\"/>\n<text x=\"258.0\" y=\"197\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">30 篇</text>\n<text x=\"626\" y=\"197\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"11.5\">本站 5 篇</text>\n<text x=\"66\" y=\"239\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"14\">列传</text>\n<rect x=\"80\" y=\"226\" width=\"392.0\" height=\"18\" style=\"fill:var(--ink-faint);opacity:0.45\"/>\n<rect x=\"80\" y=\"226\" width=\"100.8\" height=\"18\" style=\"fill:var(--cinnabar);opacity:1\"/>\n<text x=\"482.0\" y=\"239\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">70 篇</text>\n<text x=\"626\" y=\"239\" text-anchor=\"end\" style=\"fill:var(--ink)\" font-size=\"11.5\">本站 18 篇</text>\n<text x=\"320\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">灰条为全书一百三十篇的分布，朱色为本站所选二十四篇</text>\n</svg>"
+    },
+    {
+      "type": "p",
+      "text": "「传」字在这里换了意思。前面说过，它本来指解释经文的书。《伯夷列传》里还留着旧用法的影子：司马迁引伯夷、叔齐的故事，用「其传曰」三个字领起，指的是他手头的一份旧文献；而整篇文章叫做「列传」，用的已经是新意思。唐代刘知几在《史通》里这样解释两者的关联：纪是编年，传是列事，传之于纪，好比三传之于《春秋》，是拿一个个人的事去说明纪里的大纲。照这个说法，人物传记是从注释里长出来的。"
+    },
+    {
+      "type": "p",
+      "text": "立传立的是什么人？从自序看，标准是「立功名于天下」。可是翻开七十列传，头一篇是饿死在首阳山的伯夷、叔齐，既没有立过功，生前也没有显达。司马迁在那一篇的末尾把心里的话说了出来："
+    },
+    {
+      "type": "quote",
+      "original": "闾巷之人，欲砥行立名者，非附青云之士，恶能施于后世哉？",
+      "translation": "住在里巷中的普通人，想要磨砺品行、树立名声，如果不依附德高望重、名位显达的人，怎么能够流传到后世呢？",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 13,
+        "label": "史记 · 伯夷列传"
+      }
+    },
+    {
+      "type": "p",
+      "text": "从前的史官记的主要是国君和卿大夫，里巷里的人很少进简册。列传这一体立起来，门就开了：刺客、游侠、倡优、商人，各自有了一篇。《游侠列传》开头写得很清楚，靠儒术做到卿相的人，功名都在史册里，「固无可言者」，用不着他多说；他要说的是那些没有人替他们写的人。后来班固批评他序游侠、述货殖抬举错了人，正是冲着这一点来的。两边对什么人值得写，看法不同。"
+    },
+    {
+      "type": "p",
+      "text": "怎么写，他也立了规矩。一篇传大多这样开头：「项籍者，下相人也，字羽」「陈胜者，阳城人也，字涉」「李斯者，楚上蔡人也」。先报姓名、籍贯，再写少年时的一两件小事：项羽学书不成，韩信受胯下之辱，李斯看仓里的老鼠，然后才进入大事，一直写到死，末了「太史公曰」评几句。这个样式后来用了两千年，今天看来平常，在当时是新做出来的。它的取舍也有讲究，《管晏列传》的结尾交代过："
+    },
+    {
+      "type": "quote",
+      "original": "既见其著书，欲观其行事，故次其传。至其书，世多有之，是以不论，论其轶事。",
+      "translation": "已经看到了他们所著的书，还想考察他们的行事，所以编次了他们的传记。至于他们的书，世上多有流传，因此不加论述，只论述他们的轶事。",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 14,
+        "label": "史记 · 管晏列传"
+      }
+    },
+    {
+      "type": "p",
+      "text": "世上有书可查的，不重复；传里写的是书里看不到的那一面。所以《孙子吴起列传》不讲十三篇，《老子韩非列传》除了录《说难》，也少谈学说。站内儒、道、法、兵各组的书，有不少作者能在这里找到传，读他们的书之前翻一翻，正好互补。"
+    },
+    {
+      "type": "p",
+      "text": "以人立篇有一个天生的麻烦：一件事往往牵着好几个人，写在谁的篇里？司马迁的办法是详在一处，别处点到，再留一句话指路。萧何一生最要紧的举动之一是荐韩信，《萧相国世家》里却只有这么两句："
+    },
+    {
+      "type": "quote",
+      "original": "何进言韩信，汉王以信为大将军。语在淮阴侯事中。",
+      "translation": "萧何又进言推荐韩信，汉王任命韩信为大将军。这件事记在淮阴侯的事迹中。",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 4,
+        "label": "史记 · 萧相国世家"
+      }
+    },
+    {
+      "type": "p",
+      "text": "亲自去追、登坛拜将，都要到《淮阴侯列传》里去看。后人管这种办法叫「互见」。它省了重复，也带来一个后果：同一个人在自己的传里和在别人的传里，样子可能不一样。只读一篇，得到的是半张脸。这也是编年体没有的毛病，编年体里一件事只记一次。"
+    },
+    {
+      "type": "p",
+      "text": "体例是他定的，破例的也是他。项羽没有称帝，进了本纪；陈涉称王六个月，进了世家；孔子没有封国，也进了世家。为什么这样排，自序里有交代：说陈涉，是「天下之端，自涉发难」；说孔子，是「垂六艺之统纪于后世」。后人有的赞成，有的批评，刘知几就嫌陈涉「世家」名不副实，王安石也说孔子入世家是自乱其例。这些争论反过来说明一件事：在他手里，体例还是活的，给谁哪一种篇目，本身就是一句评语。"
+    },
+    {
+      "type": "h2",
+      "text": "一朝一部"
+    },
+    {
+      "type": "p",
+      "text": "这部书写成以后，就不断有人往下接。其中较早、补写的文字今天还能指认的，是西汉的褚少孙，《滑稽列传》后半就是他的手笔，他自己打了招呼："
+    },
+    {
+      "type": "quote",
+      "original": "窃不逊让，复作故事滑稽之语六章，编之于左。可以览观扬意，以示后世好事者读之，以游心骇耳，以附益上方太史公之三章。",
+      "translation": "我私下不自谦让，又写作了滑稽故事六章，编排在后面。可以供人阅览、开阔意趣，用来留给后世好事的人阅读，以舒畅心胸、惊动耳目，并附加在上面太史公所写的三章之后。",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 22,
+        "label": "史记 · 滑稽列传"
+      }
+    },
+    {
+      "type": "p",
+      "text": "他补到什么程度，说法不一。《汉书·艺文志》说太史公书「十篇有录无书」，目录上有、正文没有；三国时张晏开过一张缺篇的名单，说褚少孙补了其中几篇；后来也有人认为那十篇并没有全丢，今本里还留着原文。《陈涉世家》末尾的一大段《过秦论》，本站底本挂在「褚先生曰」之下，究竟是谁引进来的，也有异说。这几桩都没有定案，本站照底本收录；《滑稽列传》从哪里起是补写，延伸里有注明。"
+    },
+    {
+      "type": "p",
+      "text": "真正改变后来史书面貌的是东汉的班固。他的父亲班彪已经在续《史记》，班固接过来，换了一个做法：不再从黄帝写起，只写西汉一朝，从高祖到王莽，一百篇，叫《汉书》。这就是断代史。体例大体照《史记》，动了三处：「书」改叫「志」，「世家」取消，项羽、陈胜都降到列传，合成一篇。于是帝王为纪、臣民为传，中间不再有别的位置，破例的余地小了很多。"
+    },
+    {
+      "type": "p",
+      "text": "《汉书》不在本站，不过《古文观止》里有几篇西汉文章是从它里面摘的，带出一点班固的笔墨。《杨恽报孙会宗书》前面有一段小引，写杨恽为什么要回这封信："
+    },
+    {
+      "type": "quote",
+      "original": "恽宰相子，少显朝廷，一朝晻昧，语言见废，内怀不服。",
+      "translation": "杨恽是宰相之子，年少时就在朝廷显达，一旦陷入昏暗不明之中，因言语而被废黜，心中不服。",
+      "cite": {
+        "corpus": "guwen",
+        "slug": "guwenguanzhi",
+        "ch": 100,
+        "label": "古文观止 · 杨恽报孙会宗书"
+      }
+    },
+    {
+      "type": "p",
+      "text": "二十个字，出身、得意、失势、心情，一样不少。班固的叙事就是这样紧。巧的是，这位杨恽是司马迁的外孙，据《汉书》说，《史记》在宣帝时传布开来，靠的正是他。"
+    },
+    {
+      "type": "p",
+      "text": "写史从此也成了一件要得到允许的事。班固在家续书，有人告他私改国史，他因此下狱；弟弟班超上书辩白，明帝看了稿子，反而命他做兰台令史，继续写。他去世时书还缺八表和《天文志》，由妹妹班昭与马续补完。再往前看，司马迁受刑的缘由，自序只说「遭李陵之祸」，《报任安书》说是替李陵说话被定为「诬上」；东汉卫宏另有一说，说他在景帝的本纪里直写景帝的短处，也写到武帝的过失，武帝发怒，把它削去，后来他又因李陵的事受刑。东汉末年，王允把《史记》叫做「谤书」。各说来历不同，这里并列，不作裁断。能看出来的是，到东汉，朝廷已经很在意史书由谁来写。"
+    },
+    {
+      "type": "table",
+      "caption": "五部史书，体例一路在变。除《史记》外都不在本站书目，这里据通行著录转述。",
+      "head": [
+        "书",
+        "谁写的",
+        "写哪一段",
+        "体例上的变化"
+      ],
+      "rows": [
+        [
+          "《史记》",
+          "西汉司马迁，承父亲司马谈之业",
+          "黄帝到汉武帝，通史",
+          "本纪、表、书、世家、列传五体"
+        ],
+        [
+          "《汉书》",
+          "东汉班固，班昭、马续补成",
+          "西汉一朝",
+          "「书」改「志」，去掉世家；没有刺客、滑稽两种类传"
+        ],
+        [
+          "《三国志》",
+          "西晋陈寿；南朝宋裴松之作注",
+          "魏、蜀、吴分为三书",
+          "只有纪、传，没有表、志；裴注补进大量别家记载"
+        ],
+        [
+          "《后汉书》",
+          "南朝宋范晔；志取自西晋司马彪",
+          "东汉一朝",
+          "添了党锢、文苑、独行、逸民、列女等类传"
+        ],
+        [
+          "《新五代史》",
+          "北宋欧阳修，私人撰述",
+          "五代",
+          "类传另立名目，有义儿、伶官、宦者等"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "从表里能看出，变得最多的是类传。司马迁把同类的人合成一篇，原是一种权宜；后来每个朝代都用它来安放自己那个时代特有的人。东汉有党锢，才有《党锢列传》；五代的皇帝收养子、宠伶人，才有《义儿传》《伶官传》。看一部正史先看它设了哪些类传，差不多就知道写书的人觉得那个时代什么最要紧。"
+    },
+    {
+      "type": "p",
+      "text": "《三国志》《后汉书》还都是一个人写的。到隋文帝时下过诏令，不许民间私自撰集国史、评论人物。唐太宗贞观年间把史馆设进宫里，由宰相监修，几年之内修成梁、陈、北齐、北周、隋五朝的史书，后来又重修《晋书》，太宗亲自为其中几篇写了论。从此后一朝替前一朝修史成了惯例，修的人是一班官员。好处是材料齐、人手足，前朝的实录、档案都能调用；难处是谁也做不了主。刘知几在史馆里待了多年，写信给上司辞职，抱怨的就是这些：几个人一起执笔，互相观望；监修的人意见不一，下笔的人无所适从。他把自己的主张另写成一部《史通》，是中国较早的一部专讲史书该怎么写的书。书里把以往的史书归成六家，又并作两体，编年与纪传，说这两体各有长短，后来的人跳不出去。"
+    },
+    {
+      "type": "figure",
+      "ftype": "示意图",
+      "caption": "材料还是那些材料，线怎么穿，书就长成什么样。",
+      "svg": "<svg viewBox=\"0 0 640 268\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\">\n<text x=\"110\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">编年</text>\n<text x=\"110\" y=\"46\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">同一年的事排在一起</text>\n<line x1=\"50\" y1=\"78\" x2=\"50\" y2=\"198\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<line x1=\"90\" y1=\"78\" x2=\"90\" y2=\"198\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<line x1=\"130\" y1=\"78\" x2=\"130\" y2=\"198\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<line x1=\"170\" y1=\"78\" x2=\"170\" y2=\"198\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<circle cx=\"50\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"50\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"50\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"50\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"90\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"90\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"90\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"90\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"130\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"130\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"130\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"130\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"170\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"170\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"170\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"170\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"320\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">纪传</text>\n<text x=\"320\" y=\"46\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">同一个人的事排在一起</text>\n<line x1=\"260\" y1=\"78\" x2=\"380\" y2=\"78\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<line x1=\"260\" y1=\"118\" x2=\"380\" y2=\"118\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<line x1=\"260\" y1=\"158\" x2=\"380\" y2=\"158\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<line x1=\"260\" y1=\"198\" x2=\"380\" y2=\"198\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<circle cx=\"260\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"260\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"260\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"260\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"300\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"300\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"300\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"300\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"340\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"340\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"340\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"340\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"380\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"380\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"380\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"380\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"530\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">纪事本末</text>\n<text x=\"530\" y=\"46\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">同一件事的始末排在一起</text>\n<line x1=\"470\" y1=\"78\" x2=\"510\" y2=\"118\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<line x1=\"510\" y1=\"118\" x2=\"550\" y2=\"118\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<line x1=\"550\" y1=\"118\" x2=\"590\" y2=\"158\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<line x1=\"470\" y1=\"158\" x2=\"510\" y2=\"198\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<line x1=\"510\" y1=\"198\" x2=\"550\" y2=\"198\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\"/>\n<circle cx=\"470\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"470\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"470\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"470\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"510\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"510\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"510\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"510\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"550\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"550\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"550\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"550\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"590\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"590\" cy=\"118\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"590\" cy=\"158\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<circle cx=\"590\" cy=\"198\" r=\"4\" style=\"fill:var(--ink-soft)\"/>\n<text x=\"110\" y=\"232\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">《春秋》《左传》《资治通鉴》</text>\n<text x=\"320\" y=\"232\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">《史记》《汉书》至历代正史</text>\n<text x=\"530\" y=\"232\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">《通鉴纪事本末》</text>\n<text x=\"320\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">每个点是一条材料：横向是年份先后，纵向是不同的人</text>\n</svg>"
+    },
+    {
+      "type": "p",
+      "text": "编年一体也没有断。东汉末荀悦把《汉书》改编成编年的《汉纪》，北宋司马光主持编《资治通鉴》，从战国写到五代，一年一年往下排。编年读久了，一件事拖上十几年，前后接不上，南宋袁枢又把《通鉴》拆开，按事件重抄，每件事一篇，叫《通鉴纪事本末》。到这里，按年、按人、按事，三种编法都有了。"
+    },
+    {
+      "type": "p",
+      "text": "官修成了惯例，仍有人自己动手。欧阳修写《五代史》，是家里的私稿，死后才由朝廷取去刊行，后来称《新五代史》，与官修的旧本相区别。《古文观止》选了他两篇传论，《伶官传》前面的那篇序开口便是议论："
+    },
+    {
+      "type": "quote",
+      "original": "呜呼！盛衰之理，虽曰天命，岂非人事哉！原庄宗之所以得天下，与其所以失之者，可以知之矣。",
+      "translation": "唉！兴盛衰败的道理，虽说是天命，难道不是人事决定的吗！推究庄宗之所以得到天下，和他之所以失去天下的缘由，就可以明白这一点了。",
+      "cite": {
+        "corpus": "guwen",
+        "slug": "guwenguanzhi",
+        "ch": 167,
+        "label": "古文观止 · 五代史伶官传序"
+      }
+    },
+    {
+      "type": "p",
+      "text": "「太史公曰」到这一篇换成一声「呜呼」，又放在传的前面，写成一篇可以独立诵读的文章。清代乾隆年间，历代纪传体的史书合为二十四种，称为正史，《史记》排在第一，《新五代史》也在其中。司马迁一家之言的体例，成了官定的格式。"
+    },
+    {
+      "type": "h2",
+      "text": "不做史官，也给人立传"
+    },
+    {
+      "type": "p",
+      "text": "传这种写法好用，很快就不归史官独有了。东晋陶渊明写《五柳先生传》，开头是「先生不知何许人也，亦不详其姓字」。这是把「某者，某地人也」反过来用：该报姓名籍贯的地方，偏说不知道。末尾照样有个「赞曰」，规规矩矩。读的人先得熟悉史传的样子，才看得出他在开玩笑。"
+    },
+    {
+      "type": "p",
+      "text": "到了唐代，韩愈替一个泥瓦匠立传，柳宗元替一个种树的驼背人立传。韩愈在《圬者王承福传》的结尾说明了动笔的缘故："
+    },
+    {
+      "type": "quote",
+      "original": "又其言有可以警余者，故余为之传，而自鉴焉。",
+      "translation": "再说他的话有可以警醒我的地方，所以我为他写了这篇传，用来自我借鉴。",
+      "cite": {
+        "corpus": "guwen",
+        "slug": "guwenguanzhi",
+        "ch": 126,
+        "label": "古文观止 · 圬者王承福传"
+      }
+    },
+    {
+      "type": "p",
+      "text": "柳宗元的《种树郭橐驼传》末尾说得更直接，是「传其事以为官戒也」，写来给做官的人看。他们都没有说这个人值得进史册，说的是他的话有用。人物在这里成了讲道理的由头，郭橐驼是否真有其人，也早有人怀疑。《史记》里的传要对事实负责，这一路文章要对道理负责，名字相同，用处已经不同。明末清初的顾炎武在《日知录》里专门谈过这件事，大意是：列传是史官的体裁，不在其位的人本不该替人立传，所以古人有碑、有志、有状而没有传；韩柳集里的几篇，写的或是微贱的人，或是游戏笔墨，只能比作稗官小说一类。"
+    },
+    {
+      "type": "p",
+      "text": "他说的碑、志、状，是另一条更宽的路。人死了，子孙请人写行状，刻墓志，立墓碑，为的是把名字留住。北宋曾巩请欧阳修为祖父写了墓碑铭，回信道谢，信里把墓志和史书放在一起比较："
+    },
+    {
+      "type": "quote",
+      "original": "夫铭志之著于世，义近于史，而亦有与史异者。葢史之于善恶，无所不书；而铭者，葢古之人有功德、材行、志义之美者，惧后世之不知，则必铭而见之",
+      "translation": "墓铭墓志流传于世，其意义近于史书，但也有与史书不同的地方。大概史书对于善与恶，没有什么不记载的；而铭文，大概是古人中有功业德行、才能操行、志向道义之美的人，担心后世不知道，就一定要刻铭来使之显扬。",
+      "cite": {
+        "corpus": "guwen",
+        "slug": "guwenguanzhi",
+        "ch": 199,
+        "label": "古文观止 · 寄欧阳舍人书"
+      }
+    },
+    {
+      "type": "p",
+      "text": "史书善恶都写，墓志只写善的。曾巩接着说，后来做子孙的个个想夸耀先人，写的人碍着情面，「于是乎铭始不实」。这话值得记着，因为官修史书的列传，材料往往就取自行状与墓志。一个人的好话先由家里人说出来，刻上石头，再抄进国史。读正史里的传，应当想到它中间转过几道手。"
+    },
+    {
+      "type": "p",
+      "text": "宋以后，文集里的传越来越多。苏轼写《方山子传》，写一个少年时仰慕朱家、郭解的人，后来弃了车马冠服躲进山里；朱家、郭解正是《游侠列传》里的人物。明代袁宏道写《徐文长传》，末尾一段用「石公曰」领起，石公是他自己的号，学的就是「太史公曰」。这些篇目都在《古文观止》里，从《五柳先生传》一路读到《徐文长传》，可以看到史传的格式怎样被文人拆开，拿去装别的东西。"
+    },
+    {
+      "type": "h2",
+      "text": "从看不懂到挑毛病"
+    },
+    {
+      "type": "p",
+      "text": "史传的读法也变过几回。最先要解决的是看不懂。《史记》用的字和说的事，过了几百年就要人注，从南北朝到唐代，出了几家集大成的注，后人合刻在正文底下，细节见书级导读。注家做的是识字、认地名、核年代，把别的书里的异文抄来放在旁边。没有他们，后面的人无从读起。"
+    },
+    {
+      "type": "p",
+      "text": "宋代以后，另一种读法起来了：把史传当文章读。古文家学司马迁，看的是他怎么起头、怎么收尾、详略怎么安排。明代评点盛行，归有光有圈点《史记》的本子，茅坤编过《史记钞》，凌稚隆把各家评语汇在一处，刻成《史记评林》；明末清初的金圣叹把《史记》与《庄子》《离骚》、杜诗、《水浒》《西厢》并列，都称才子书。清代方苞讲文章的「义法」，也从《春秋》和《史记》里找根据。《古文观止》正是这股风气里编出来的，它收《史记》十四篇，论赞和序多，整篇的传少，这本选本怎样取舍，古文组的家级导读已经细讲过。选本流行以后，不少人是先从这十来篇认识《史记》的。"
+    },
+    {
+      "type": "p",
+      "text": "还有一种读法是翻案：拿一篇传作题目，另写一篇议论，说当事人本该怎么做，或者说史公看错了。圯上老人送书给张良，司马迁自己也觉得蹊跷："
+    },
+    {
+      "type": "quote",
+      "original": "学者多言无鬼神，然言有物。至如留侯所见老父予书，亦可怪矣。",
+      "translation": "学者大多说没有鬼神，然而又说有精怪。至于像留侯所遇见的老人给他书的事，也可算是奇怪了。",
+      "cite": {
+        "corpus": "shi",
+        "slug": "shiji",
+        "ch": 3,
+        "label": "史记 · 留侯世家"
+      }
+    },
+    {
+      "type": "p",
+      "text": "一千多年后，苏轼接过这个疑问，给了一个不用鬼神的解释："
+    },
+    {
+      "type": "quote",
+      "original": "夫子房受书于圯上之老人也，其事甚怪。然亦安知其非秦之世有隐君子者，出而试之？",
+      "translation": "张良在桥上从老人那里接受了书，这件事非常怪异。然而又怎么知道那不是秦朝时有隐居的君子，出来考验他呢？",
+      "cite": {
+        "corpus": "guwen",
+        "slug": "guwenguanzhi",
+        "ch": 181,
+        "label": "古文观止 · 留侯论"
+      }
+    },
+    {
+      "type": "table",
+      "caption": "一篇传，后来又长出一篇论。右边几篇都在《古文观止》，左边除《孟尝君列传》外，都在本站《史记》选目里，可以一前一后对读。论是后人借题发挥，立场各异，本站不评高下。",
+      "head": [
+        "史传",
+        "后人的论",
+        "论的是什么"
+      ],
+      "rows": [
+        [
+          "《留侯世家》圯上受书",
+          "苏轼《留侯论》",
+          "老人的用意在教张良能忍，书倒在其次"
+        ],
+        [
+          "《项羽本纪》范增离去",
+          "苏轼《范增论》",
+          "范增该走，只恨走得不够早"
+        ],
+        [
+          "《管晏列传》管仲相齐",
+          "苏洵《管仲论》",
+          "管仲临死没有举荐贤人，祸乱由此而起"
+        ],
+        [
+          "《刺客列传》豫让",
+          "方孝孺《豫让论》",
+          "既受国士之待，应在事前力谏，不该等到败亡之后才拼死"
+        ],
+        [
+          "《魏公子列传》窃符救赵",
+          "唐顺之《信陵君救赵论》",
+          "救赵没有错，错在心里只有姻亲，没有魏王"
+        ],
+        [
+          "《廉颇蔺相如列传》完璧",
+          "王世贞《蔺相如完璧归赵论》",
+          "完璧一事理亏而侥幸，璧得保全近于天意"
+        ],
+        [
+          "《屈原贾生列传》贾谊",
+          "苏轼《贾谊论》",
+          "有才而不善于等待，也不善于用自己的才"
+        ],
+        [
+          "《孟尝君列传》（本站未选）",
+          "王安石《读孟尝君传》",
+          "鸡鸣狗盗之徒出入门下，真正的士就不来了"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "这一类文章，有不少与科举作论的风气有关，练的是从旧材料里翻出新意。论得对不对是一回事，它们至少说明，这些传在宋明读书人那里熟到什么程度：不用复述情节，提个名字，大家就知道说的是哪一件事。"
+    },
+    {
+      "type": "p",
+      "text": "到清代，读法又一变，考证家把史书当作需要核对的材料。梁玉绳的《史记志疑》逐条挑年代、人名、地名的错；钱大昕、王鸣盛、赵翼各有通考历代正史的书。他们不大谈文章，关心的是这一条与那一条能不能对上。站内各篇延伸里常说某年某事与《左传》不合、与《战国策》不合，做的也是这一类核对，其中《孔子世家》《伯夷列传》两篇就引了《史记志疑》。二十世纪初，梁启超写《新史学》，批评旧史只写帝王将相，知有个人而不知有群体；十九世纪末以来，甲骨、竹简、帛书又陆续出土，又让人能拿地下的文字去核对纸上的传。以人立传这种写法，从此不再是写历史的唯一办法，却也没有人把它丢掉。"
+    },
+    {
+      "type": "h2",
+      "text": "二十四篇怎么选，怎么读"
+    },
+    {
+      "type": "p",
+      "text": "最后说本站收了什么。《史记》自称五十二万六千五百字，本站选的二十四篇约九万六千字，不到两成。选到的篇，整篇照录，不作删节；篇目和次序是本站定的，与原书不同。"
+    },
+    {
+      "type": "table",
+      "caption": "选目以人物为主，偏重楚汉之际、先秦诸子与战国人物。没选不等于不重要，表和书两体尤其如此。",
+      "head": [
+        "体裁",
+        "选了",
+        "没选的，举几例"
+      ],
+      "rows": [
+        [
+          "本纪",
+          "项羽",
+          "五帝、秦始皇、高祖、吕太后"
+        ],
+        [
+          "表",
+          "无",
+          "六国年表、秦楚之际月表等十篇全缺"
+        ],
+        [
+          "书",
+          "无",
+          "封禅、河渠、平准等八篇全缺"
+        ],
+        [
+          "世家",
+          "陈涉、留侯、萧相国、越王勾践、孔子",
+          "齐、鲁、晋、楚、赵诸国，外戚"
+        ],
+        [
+          "先秦人物传",
+          "伯夷、管晏、老子韩非、孙子吴起、商君、孟子荀卿、仲尼弟子、魏公子、廉颇蔺相如、李斯，以及屈原贾生（后半入汉）",
+          "苏秦、张仪、白起、孟尝君、平原君、吕不韦"
+        ],
+        [
+          "汉代人物传",
+          "淮阴侯、李将军",
+          "卫将军骠骑、司马相如、扁鹊仓公（扁鹊为先秦人）"
+        ],
+        [
+          "类传与自序",
+          "刺客、游侠、滑稽、货殖，太史公自序",
+          "循吏、儒林、酷吏、日者、龟策等类传；匈奴、大宛等写四方的传"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "这样选，有得有失。得在每一篇都能单独读，而且多数能与站内别的组接上。失在看不到《史记》的骨架：没有表，就看不出他怎样处理年代；没有书，就看不出他怎样写制度；世家只剩五篇，诸国兴亡的长线断了。只读这二十四篇，容易以为《史记》是一部人物故事集，这个印象要自己修正。《古文观止》里有几篇能补一点：《五帝本纪赞》《秦楚之际月表》《高祖功臣侯年表》《外戚世家序》《酷吏列传序》，都是本站史部没有收的篇目里的序或赞。"
+    },
+    {
+      "type": "p",
+      "text": "读的次序，可以跟着这篇文章讲的变化走一遍。先在《古文观止》里读《左传》写子产的五篇，试着把他拼成一个人；再读《国语》的《诸稽郢行成于吴》和《左传》的《吴许越成》，接着读《越王勾践世家》。三篇都写到越国向吴国求和，《国语》派去的是诸稽郢，大半篇是他的说辞；《左传》派去的是大夫种，主角却是进谏的伍员；《世家》把前因后果连成了勾践的一生。然后拿《战国策》的《荆轲刺秦王》对《刺客列传》，看一件事怎样变成一个人。"
+    },
+    {
+      "type": "p",
+      "text": "走到这里，再读《项羽本纪》《留侯世家》《淮阴侯列传》，三篇合看楚汉之际，留心同一件事在哪一篇详、在哪一篇略。诸子的几篇不必连着读，读到哪一家的书，就回来翻哪一篇：读《论语》时看《孔子世家》《仲尼弟子列传》，读《孙子》时看《孙子吴起列传》，读《商君书》《韩非子》时看商君、老子韩非两传。传里的说法与各家书里的记载常有出入，不必急着判哪边对。《伯夷列传》和《太史公自序》留到最后，前一篇问什么样的人能留下名字，后一篇交代这部书为什么要写。"
+    },
+    {
+      "type": "p",
+      "text": "全部读完，还可以回到渑池的酒席上再看一眼。秦、赵两国的御史各写了一行，按编年的规矩，事情到此就记完了。我们今天知道那天蔺相如说过「五步之内」，知道秦王怎样不情愿地敲了一下，是因为后来有人觉得，单记这一行不够，还应当写一写站在旁边的这个人。"
+    },
+    {
+      "type": "refs",
+      "items": [
+        "本篇是史部一组的**家级导读**。史部眼下只有《史记》一部选本，不成流派，所以本篇讲史书写法的变迁，司马迁只占一节；他的生平、《史记》的成书、流传、三家注与版本，见**书级导读**。",
+        "引文块均逐字取自本站底本：《史记（选）》、《古文观止》（内收《左传》《国语》《公羊传》《汉书》与唐宋明人文章）、纵横组《战国策（选）》，可点回原篇核对。《古文观止》中凡课本所收的篇目，正文依统编版课本。",
+        "《孟子·离娄下》论《乘》《梼杌》《春秋》，见儒组《孟子》，此处转述。",
+        "**站外材料只作转述**：《左传》太史书崔杼事、《礼记·玉藻》与《汉书·艺文志》论左右史、《史记·六国年表》序、《汉书》之《艺文志》与《司马迁传》、《后汉书》之班固与蔡邕两传、旧注所引卫宏语、刘知几《史通》、顾炎武《日知录》、梁启超《新史学》，均取大意，以原书为准。",
+        "《竹书纪年》出土、睡虎地秦简《编年记》，据通行的介绍转述。",
+        "**有争议而不作裁断的**：孔子是否作《春秋》；《左传》《国语》的作者与年代；《荆轲刺秦王》与《刺客列传》孰先孰后；《史记》十篇有录无书与褚少孙补书的范围；《陈涉世家》末段《过秦论》由谁引入；司马迁受刑的缘由。",
+        "《左传》各篇的鲁公年份与公元对照，按通行年表换算。",
+        "历代史书的作者、体例与类传名目，据通行著录；史馆设置、隋代禁私撰国史，据史书通行记载。",
+        "篇数、字数按本站底本与选目实计，只计汉字；全书字数是《太史公自序》自报的数目。",
+        "本组取史学与文献视角：讲书怎样写成、怎样被读，**不作现代政治影射，不作权术与处世发挥**，也不评定各家史书的高下。"
+      ]
+    }
+  ]
+}
