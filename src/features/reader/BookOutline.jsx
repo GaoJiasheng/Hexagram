@@ -51,7 +51,9 @@ export default function BookOutline({ corpus, slug, basePath, volumes, beforeToc
   }, [corpus, slug])
 
   // 透镜只给「章即一篇」的两支(平铺 / 按卷);hook 须在提前 return 之前
-  const flatLike = !!meta && !meta.poemTitles && !meta.pieces && !meta.singlePage
+  // 只有几篇长的才分条的书(史记选:项羽本纪四条、伯夷列传整篇一条)仍是「章即一篇」,条目缩在那一篇下面;整书分条的(传习录)才按条列
+  const somePieces = !!meta?.pieces && meta.pieces.some((x) => x.ch) && new Set(meta.pieces.map((x) => x.ch)).size < meta.sections
+  const flatLike = !!meta && !meta.poemTitles && (!meta.pieces || somePieces) && !meta.singlePage
   const words = flatLike ? lensWords(meta) : null
   const { activeSet } = useLens(chapters || NO_WORDS, words || NO_WORDS, lensActive)
   const read = useMemo(() => readChapters(corpus, slug), [corpus, slug])
@@ -61,7 +63,7 @@ export default function BookOutline({ corpus, slug, basePath, volumes, beforeToc
   const resumeCh = (meta.sections > 1 && getReadingProgress()[slug]) || 0
   const tier = sizeTier(slug)
   const poemBook = !!meta.poemTitles
-  const grouped = poemBook || !!meta.pieces          // 章内有自然边界的书:章名下逐首 / 逐条列
+  const grouped = poemBook || (!!meta.pieces && !somePieces)          // 章内有自然边界的书:章名下逐首 / 逐条列
   const anchorUnit = poemBook ? '首' : '条'
   const single = !!meta.singlePage
   const itemClass = (c) => [
@@ -74,6 +76,15 @@ export default function BookOutline({ corpus, slug, basePath, volumes, beforeToc
         <span className="book-toc__no">{c.no}</span>{c.title || `第 ${c.no} ${meta.sectionUnit}`}
         {c.source && <span className="book-toc__src">{c.source}</span>}
       </Link>
+      {somePieces && meta.pieces.some((x) => x.ch === c.no) && (
+        <span className="book-toc__subs">
+          {(chapterAnchors(c, meta) || []).map((a) => {
+            const cps = chapterParts(c, meta)
+            const pi = cps ? cps.findIndex((x) => a.from >= x.from && a.from < x.to) : -1
+            return <Link key={a.from} to={`${basePath}/${slug}/${c.no}${pi >= 0 ? `?p=${pi + 1}` : ''}#${a.id}`}>{a.label}</Link>
+          })}
+        </span>
+      )}
     </li>
   )
   const parts = Array.isArray(meta.parts) && meta.parts.length ? meta.parts : null

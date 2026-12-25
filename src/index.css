@@ -4822,6 +4822,8 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 .book-toc__poems a { color: var(--ink-soft); text-decoration: none; }
 .book-toc__poems a:hover, .book-toc__link--current { color: var(--cinnabar); }
 .book-toc__poems--flat { margin-top: 12px; }
+.book-toc__subs { display: block; padding: 1px 0 3px 34px; font-size: .88em; }
+.book-toc__subs a { display: block; padding: 1px 0; color: var(--ink-faint); }
 .book-toc__poems--flat .book-toc__no { min-width: 26px; }
 .book-home__others { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--ink-soft); }
 .book-home__others a { color: var(--ink); }

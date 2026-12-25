@@ -125,6 +125,17 @@ if (IS_HEX) {
         text: inlineText({ paragraphs: body }, pc.from),
       })
     }
+    // 只有几篇长的才分条的书(史记选):没分条的篇整篇一单元
+    const pieced = new Set(meta.pieces.map((x) => x.ch))
+    if (pieced.size < book.chapters.length) {
+      for (const c of book.chapters) {
+        if (pieced.has(c.no) || (chFrom != null && c.no < chFrom) || (chTo != null && c.no > chTo)) continue
+        if ((CH_ONLY && !CH_ONLY.has(String(c.no))) || CH_SKIP.has(String(c.no)) || done.has(String(c.no))) continue
+        units.push({ corpus, book: slug, no: c.no, title: c.title || `第${c.no}${unit}`, chars: c.paragraphs.map((p) => p.original).join('').length, featured: c.no === firstNo, text: inlineText(c) })
+      }
+      // 首篇是项羽本纪,不是全书总纲
+      if (corpus === 'shi') units.forEach((u) => { u.featured = false })
+    }
   } else {
   units = book.chapters
     .filter((c) => (chFrom == null || c.no >= chFrom) && (chTo == null || c.no <= chTo))
@@ -211,6 +222,15 @@ const THICK = new Set([])   // 整组走加厚档的 corpus(空:当前无整组�
 // 按「书」加厚(只某 corpus 里的部分书走加厚,其余书普通档)——owner 2026-06-22:道只道德经、纵横只鬼谷子(战国策选普通档)
 // 逐书补充的写法约束(在组红线之外,针对该书特有的坑)。键为 <corpus>/<slug>。
 const BOOK_STYLE = {
+  'shi/shiji': [
+    '【本书特有】《史记》选二十四篇,史传不是格言集:',
+    '- 主线是**把事情讲清楚**:谁、在哪一年、什么处境、怎么走到这一步;人物一多先给一张人物关系图或地名形势图,年代一多给时间线(时间线这本书常用得上)。',
+    '- 再讲史公怎么写:详略、对话、细节、互见(同一件事在别篇怎么写,只提站内收的篇或确有把握的)、「太史公曰」说了什么没说什么。',
+    '- 站内译文已逐段译过,**不必逐段复述**;挑三到六处关键段落细读,其余用几句话带过,但不能漏掉改变局势的环节。',
+    '- 年份换算、官职、今地、兵数里程,以原文与站内注疏为准;原文没有、你又不十分确定的一律不写。《史记》与《左传》《战国策》《汉书》有出入处可讲,拿不准写「一说」。',
+    '- 共情入口用日常处境即可,**不写职场、管理、成功学**;不替历史人物下道德总评,不影射当代。',
+    '- 《滑稽列传》「褚先生曰」以下是褚少孙补的,《太史公自序》里的小序一条说一篇,可归类讲、不必条条讲。',
+  ].join('\n'),
   'dao/wuzhenpian': [
     '【本书特有】《悟真篇》是**内丹**诗词集,通篇「铅汞、龙虎、鼎炉、抽添、火候、金丹」全是隐语:',
     '- 隐语一律**照字面直译 + 说明它是丹家术语**,再讲这套比喻在说什么样的身心工夫理路;',
