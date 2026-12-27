@@ -99,10 +99,23 @@ if (cmd === 'check') {
   process.exit(errs.length ? 1 : 0)
 }
 
+// 复核时新补(起草里同章同段没有)的图列出来,给 tu-fill-wf.js 的 addedOnly 再核;没有新补的片不出文件
+if (cmd === 'added') {
+  const ids = []; let n = 0
+  for (const d of ['added', 'fin']) fs.mkdirSync(path.join(DIR, d), { recursive: true })
+  for (const s of rj(path.join(DIR, 'shards.json'))) {
+    const r = path.join(DIR, 'rev', s.nn + '.json'); if (!fs.existsSync(r)) { console.log(s.nn, '还没复核'); continue }
+    const left = {}; for (const t of rj(path.join(DIR, 'out', s.nn + '.json')).tu) left[`${t.ch}-${t.seg}`] = (left[`${t.ch}-${t.seg}`] || 0) + 1
+    const add = rj(r).tu.map((t, i) => ({ i, ...t })).filter((t) => !(left[`${t.ch}-${t.seg}`]-- > 0))
+    if (add.length) { ids.push(s.nn); n += add.length; fs.writeFileSync(path.join(DIR, 'added', s.nn + '.json'), JSON.stringify(add, null, 1)) }
+  }
+  console.log(n, '张', JSON.stringify(ids))
+}
+
 if (cmd === 'apply') {
   const write = rest.includes('--write'), by = {}, skips = {}
   for (const s of rj(path.join(DIR, 'shards.json'))) {
-    const a = audit(s.nn, 'rev')
+    const a = audit(s.nn, fs.existsSync(path.join(DIR, 'fin', s.nn + '.json')) ? 'fin' : 'rev')
     if (a.errs.length) { console.log(s.nn, '✗', a.errs.slice(0, 3).join(' | ')); continue }
     ;(by[s.id] ||= []).push(...a.tu); (skips[s.id] ||= []).push(...a.skip)
   }
