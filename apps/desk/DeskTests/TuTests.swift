@@ -256,4 +256,14 @@ final class TuTests: XCTestCase {
         XCTAssertEqual(TuArrow.point(a, b, bend: 20, at: 0), a)
         XCTAssertLessThan(TuArrow.point(a, b, bend: 20, at: 0.26).x, m.x - 10)
     }
+
+    /// 四柱图的号码:两条弧起点相同、一条打叉时,号码从前叠在一起;现在要隔开。
+    func testBadgesKeepApart() {
+        let p = CGPoint(x: 0, y: 0), short = TuPan.Course(p: p, q: CGPoint(x: 66, y: 0), bend: 16, no: false, aside: 0)
+        let long = TuPan.Course(p: p, q: CGPoint(x: 148, y: 0), bend: 26, no: true, aside: 0)
+        for order in [[short, long], [long, short], [short, short, long]] {
+            let s = TuPan.badgeSpots(order, u: 1)
+            for i in s.indices { for j in s.indices where j > i { XCTAssertGreaterThanOrEqual(hypot(s[i].x - s[j].x, s[i].y - s[j].y), 13) } }
+        }
+    }
 }

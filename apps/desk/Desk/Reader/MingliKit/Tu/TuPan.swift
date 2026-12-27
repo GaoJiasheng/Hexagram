@@ -43,7 +43,10 @@ struct TuPan: View {
                         cell(p[1], on: lit.contains("z\(i)"), me: false, size: tile).position(P("z\(i)"))
                     }
                 }
+                // 先画完所有的线,再统一放号码:后画的长弧不会从先画的号码上穿过去
                 ForEach(Array(links.enumerated()), id: \.offset) { _, l in line(l, P, tile: tile) }
+                let spots = Self.badgeSpots(links.map { course($0, P, tile: tile) }, u: u)
+                ForEach(Array(links.enumerated()), id: \.offset) { i, l in badge(l).position(spots[i]) }
             }
             .frame(width: w, height: h)
             legend(links, notes: notes, ps: ps)
@@ -62,23 +65,38 @@ struct TuPan: View {
             .opacity(on ? 1 : 0.42)
     }
 
-    @ViewBuilder private func line(_ l: Link, _ P: (String) -> CGPoint, tile: CGFloat) -> some View {
+    /// 一条线怎么走:起止点 + 弯度(上下两排之间的是直线,号码挪开一点,免得压住线)。
+    struct Course { let p: CGPoint, q: CGPoint, bend: CGFloat, no: Bool, aside: CGFloat }
+    private func course(_ l: Link, _ P: (String) -> CGPoint, tile: CGFloat) -> Course {
         let u = ctx.u, a = P(l.a), b = P(l.b), half = tile / 2
-        let span = CGFloat(abs(Self.col(l.a) - Self.col(l.b)))
         if l.a.first == l.b.first {
-            let up = l.a.hasPrefix("g"), s: CGFloat = up ? -1 : 1
+            let span = CGFloat(abs(Self.col(l.a) - Self.col(l.b))), up = l.a.hasPrefix("g"), s: CGFloat = up ? -1 : 1
             let off = (b.x > a.x ? 7 : -7) * u
-            let p = CGPoint(x: a.x + off, y: a.y + s * (half + 2 * u)), q = CGPoint(x: b.x - off, y: b.y + s * (half + 2 * u))
-            let bend = (b.x > a.x ? 1 : -1) * (up ? 1 : -1) * (6 + 11 * span) * u * 0.92
-            TuArrow(a: p, b: q, kind: l.r, bend: bend, blocked: l.no, u: u * 0.9)
-            badge(l).position(TuArrow.point(p, q, bend: bend, at: l.no ? 0.26 : 0.5))
-        } else {
-            let v: CGFloat = b.y > a.y ? 1 : -1
-            let dx = b.x - a.x, sx = dx == 0 ? 0 : (dx > 0 ? 1 : -1) * 9 * u
-            let p = CGPoint(x: a.x + sx, y: a.y + v * (half + 2 * u)), q = CGPoint(x: b.x - sx, y: b.y - v * (half + 2 * u))
-            TuArrow(a: p, b: q, kind: l.r, blocked: l.no, u: u * 0.9)
-            badge(l).position(x: (p.x + q.x) / 2 + (dx == 0 || l.no ? 13 * u : 0), y: (p.y + q.y) / 2)
+            return Course(p: CGPoint(x: a.x + off, y: a.y + s * (half + 2 * u)), q: CGPoint(x: b.x - off, y: b.y + s * (half + 2 * u)),
+                          bend: (b.x > a.x ? 1 : -1) * (up ? 1 : -1) * (6 + 11 * span) * u * 0.92, no: l.no, aside: 0)
         }
+        let v: CGFloat = b.y > a.y ? 1 : -1, dx = b.x - a.x, sx = dx == 0 ? 0 : (dx > 0 ? 1 : -1) * 9 * u
+        return Course(p: CGPoint(x: a.x + sx, y: a.y + v * (half + 2 * u)), q: CGPoint(x: b.x - sx, y: b.y - v * (half + 2 * u)),
+                      bend: 0, no: l.no, aside: dx == 0 || l.no ? 13 * u : 0)
+    }
+    private func line(_ l: Link, _ P: (String) -> CGPoint, tile: CGFloat) -> some View {
+        let c = course(l, P, tile: tile)
+        return TuArrow(a: c.p, b: c.q, kind: l.r, bend: c.bend, blocked: l.no, u: ctx.u * 0.9)
+    }
+    /// 号码放哪:先按老位置(线的正中;打叉的偏到一头),和已放下的挨上了就沿线另找一处;都挨着就取离得最开的。
+    static func badgeSpots(_ courses: [Course], u: CGFloat) -> [CGPoint] {
+        var out: [CGPoint] = []
+        for c in courses {
+            let ats: [CGFloat] = c.no ? [0.26, 0.74, 0.18, 0.82] : [0.5, 0.36, 0.64, 0.24, 0.76]
+            let pts = ats.map { t -> CGPoint in
+                if c.bend != 0 { return TuArrow.point(c.p, c.q, bend: c.bend, at: t) }
+                let k = c.no ? 0.5 : t
+                return CGPoint(x: c.p.x + (c.q.x - c.p.x) * k + c.aside, y: c.p.y + (c.q.y - c.p.y) * k)
+            }
+            let room: (CGPoint) -> CGFloat = { p in out.map { hypot($0.x - p.x, $0.y - p.y) }.min() ?? .infinity }
+            out.append(pts.first { room($0) >= 15 * u } ?? pts.max { room($0) < room($1) }!)
+        }
+        return out
     }
     private func badge(_ l: Link) -> some View {
         Text("\(l.n)").font(ctx.sys(9.5, .bold)).foregroundStyle(Ink.card).frame(width: 14 * ctx.u, height: 14 * ctx.u).background(l.r.color, in: Circle())

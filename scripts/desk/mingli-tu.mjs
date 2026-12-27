@@ -104,11 +104,14 @@ function scenes(cells, hand) {
   const out = []
   for (const list of by.values()) {
     const c = list[0]
+    // 几个月合讲时:说法相同的月并成一句;月份条上几个月都亮(zhis;旧版 App 只认 zhi,亮头一个月)
+    const says = new Map(); for (const x of list) says.set(x.gist, [...(says.get(x.gist) || []), x.month])
+    const names = (ms) => ms.join('、').replace(/月、/g, '、')
     out.push({
       ch: c.at.ch, seg: c.at.seg, k: c.at.k, kind: 'scene', auto: 1,
-      title: `${list.map((x) => x.month).join('、').replace(/月、/g, '、')}的${c.gan}${WX[c.gan]}，要什么`,
-      say: list.length > 1 && new Set(list.map((x) => x.gist)).size > 1 ? list.map((x) => `${x.month}：${x.gist}`).join('；') + '。' : c.gist + '。',
-      main: c.gan, with: [...new Set(list.flatMap((x) => x.yong))].slice(0, 4), zhi: c.zhi,
+      title: `${names(list.map((x) => x.month))}的${c.gan}${WX[c.gan]}，要什么`,
+      say: says.size > 1 ? [...says].map(([g, ms]) => `${names(ms)}：${g}`).join('；') + '。' : c.gist + '。',
+      main: c.gan, with: [...new Set(list.flatMap((x) => x.yong))].slice(0, 4), zhi: c.zhi, ...(list.length > 1 ? { zhis: list.map((x) => x.zhi) } : {}),
     })
   }
   return out

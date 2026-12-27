@@ -62,7 +62,7 @@ struct TuScene: View {
             }
             .frame(width: w, height: h)
             .clipShape(RoundedRectangle(cornerRadius: 9))
-            if let z { strip(z, width: w) }
+            if let z { strip(d["zhis"]?.strings ?? [z], width: w) }
         }
     }
 
@@ -83,16 +83,16 @@ struct TuScene: View {
         }
     }
 
-    /// 十二个月一条:这一章说的是哪个月。
-    private func strip(_ z: String, width: CGFloat) -> some View {
+    /// 十二个月一条:这一章说的是哪个月(几个月合讲的都亮)。
+    private func strip(_ zs: [String], width: CGFloat) -> some View {
         HStack(spacing: 2) {
             ForEach(0..<12, id: \.self) { i in
-                let on = Self.months[i] == z
+                let on = zs.contains(Self.months[i])
                 let c = Self.tint[i / 3]
                 Text(on ? Self.monthNames[i] + "月" : Self.monthNames[i]).font(ctx.sys(on ? 11 : 10, on ? .bold : .regular))
                     .foregroundStyle(on ? Color(UIColor.pair("#FFFFFF", "#171513")) : c.opacity(0.9))
                     .lineLimit(1).minimumScaleFactor(0.7)
-                    .frame(maxWidth: on ? 40 * ctx.u : .infinity).frame(height: 18 * ctx.u)
+                    .frame(maxWidth: on ? (zs.count > 1 ? 30 : 40) * ctx.u : .infinity).frame(height: 18 * ctx.u)
                     .background(on ? c : c.opacity(0.13), in: RoundedRectangle(cornerRadius: 3))
             }
         }
@@ -157,9 +157,9 @@ struct TuVs: View {
                     ForEach(r * per..<min(items.count, (r + 1) * per), id: \.self) { i in
                         let it = items[i], t = it["t"]?.string ?? "", c = TuColor.wx(it["wx"]?.string) ?? TuColor.of(t)
                         VStack(spacing: 1 * ctx.u) {
-                            TuIcon(name: TuIconName(rawValue: it["icon"]?.string ?? "") ?? .seed, size: 32 * ctx.u, color: c)
+                            if let ic = TuIconName(rawValue: it["icon"]?.string ?? "") { TuIcon(name: ic, size: 32 * ctx.u, color: c) }   // 没给小画就不画,别拿种子充数
                             Text(t).font(ctx.song(13, bold: true)).foregroundStyle(c)
-                            if let s = it["say"]?.string { Text(s).font(ctx.sys(11)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.8) }
+                            if let s = it["say"]?.string { Text(s).font(ctx.sys(11)).foregroundStyle(Ink.soft).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8) }
                         }
                         .frame(width: cw)
                     }
