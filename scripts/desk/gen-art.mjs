@@ -53,6 +53,8 @@ const CAT_RULES = {
   诗词曲: '- Period follows the text (Tang, Song or Yuan where it is): architecture, boats, dress at a distance and objects of that era. One concrete scene from the poem, not a generic landscape.',
   古文: '- Period follows the text (from pre-Qin up to Ming–Qing): architecture and objects of the era the piece was written in or describes.',
   心学: '- Period is Ming: a scholar\'s study, an academy courtyard, bamboo, a mountain path — plain and quiet.',
+  史部: '- This is Sima Qian\'s Records of the Grand Historian, read as history writing. Period runs from the Spring and Autumn era to early Western Han: rammed-earth walls, timber halls, chariots, bronze vessels, bamboo slips and wooden tablets only (no paper books, no Ming-style furniture). No portraits of the persons, no killing, blood, execution or suicide, no triumphant battle scenes; prefer the place or the one object the chapter turns on, at rest (a river crossing, an empty tent at night, a gate, a bridge, a jade disc in its box, a cart on the road).',
+  蒙学: '- A traditional primer, read as the history of teaching children. Period may be Song to Qing: a plain village schoolroom, a low desk with brush and inkstone, a courtyard, fields, seasons, the plain things the lines name. Children only small and from behind; no punishment, no ruler raised, no kneeling to elders, no auspicious New Year poster style.',
   儒: '- No portraits of Confucius or disciples and no temple worship scenes; prefer the school courtyard, the apricot terrace, ritual vessels at rest, a zither, a cart on the road, fields and seasons.',
 }
 export const categoryOf = (id) => DESK_BOOKS.find((b) => b.id === id)?.category || ''
