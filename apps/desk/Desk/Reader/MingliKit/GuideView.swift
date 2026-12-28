@@ -77,6 +77,8 @@ struct GuideBlock: View {
     /// 还有没拆过的下一例(没有是 nil)。
     var nextTitle: String?
     var next: () -> Void
+    /// 走步的按钮钉在表单底栏里(手机),这里就不出。
+    var pinned = false
     @Environment(\.accessibilityReduceMotion) private var reduce
 
     var body: some View {
@@ -106,7 +108,8 @@ struct GuideBlock: View {
                 dots(asking: pending != nil)
                 if pending == nil, let s = g.steps[safe: state.at] { row(state.at, s) }
             }
-            if let p = pending { question(p.ask) } else { controls }
+            if let p = pending { question(p.ask) }
+            if !pinned { GuideBar(g: g, state: $state, accent: accent, original: original, nextTitle: nextTitle, next: next) }
         }
         .padding(14)
         .background(Ink.card, in: RoundedRectangle(cornerRadius: 14))
@@ -180,10 +183,8 @@ struct GuideBlock: View {
             } else {
                 Label("在上面的盘里点一个字", systemImage: "hand.tap").font(Fonts.sys(14, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
             }
-            HStack {
-                Text(state.missed.isEmpty ? " " : "书里看的不是这个\u{FF0C}再找找").font(Fonts.sys(13.5, grow: Fonts.growGrid)).foregroundStyle(accent)
-                Spacer(minLength: 8)
-                kitButton("直接看", icon: "eye", disabled: false, accent: accent) { withAnimation(KitMotion.fade(0.25)) { state.peek(g) } }
+            if !state.missed.isEmpty {
+                Text("书里看的不是这个\u{FF0C}再找找").font(Fonts.sys(13.5, grow: Fonts.growGrid)).foregroundStyle(accent)
             }
         }
         .padding(12)
@@ -199,41 +200,60 @@ struct GuideBlock: View {
         withAnimation(KitMotion.fade(0.25)) { state.wrappedValue = s }
         UIAccessibility.post(notification: .announcement, argument: ok ? "找到了" + FW.comma + (g.steps[safe: s.at]?.say ?? "") : "书里看的不是这个\u{FF0C}再找找")
     }
+}
 
-    // MARK: 往下走
+// MARK: 往下走
 
-    @ViewBuilder private var controls: some View {
-        let done = state.done(g)
-        HStack(spacing: 8) {
-            if let s = g.steps[safe: state.at] {
-                kitButton("回原文", icon: "text.book.closed", disabled: false, accent: accent) { original(s) }
-            }
-            Spacer(minLength: 0)
-            if !done {
-                Text("\(state.shown) / \(g.steps.count)").font(Fonts.num(13, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
-                    .accessibilityLabel("第 \(state.shown) 步，共 \(g.steps.count) 步")
-                kitButton("下一步", icon: "arrow.down", disabled: false, accent: accent) {
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                    withAnimation(KitMotion.fade(0.25)) { state.next(g) }
-                    if state.pending(g) == nil, let s = g.steps[safe: state.at] { UIAccessibility.post(notification: .announcement, argument: s.say ?? s.quote) }
+/// 走步的一排按钮:回原文、走到第几步、下一步;问着的时候是「直接看」;走完了是「再走一遍」与下一例。
+/// 手机上钉在表单底栏(盘、这一步、按钮三样同时看得见,不用每走一步滚一下);iPad 上跟在卡底。
+struct GuideBar: View {
+    let g: StudyPack.Guide
+    @Binding var state: GuideState
+    let accent: Color
+    var original: (StudyPack.Walk.Step) -> Void
+    var nextTitle: String?
+    var next: () -> Void
+
+    var body: some View {
+        let done = state.done(g), asking = state.pending(g) != nil
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                if !asking, let s = g.steps[safe: state.at] {
+                    kitButton("回原文", icon: "text.book.closed", disabled: false, accent: accent) { original(s) }
                 }
-            } else {
-                kitButton("再走一遍", icon: "arrow.counterclockwise", disabled: false, accent: accent) { withAnimation(KitMotion.fade(0.25)) { state = .start(g) } }
+                Spacer(minLength: 0)
+                if done {
+                    kitButton("再走一遍", icon: "arrow.counterclockwise", disabled: false, accent: accent) { withAnimation(KitMotion.fade(0.25)) { state = .start(g) } }
+                } else {
+                    Text("\(asking ? state.shown + 1 : state.shown) / \(g.steps.count)").font(Fonts.num(13, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
+                        .accessibilityLabel("第 \(asking ? state.shown + 1 : state.shown) 步，共 \(g.steps.count) 步")
+                    if asking {
+                        kitButton("直接看", icon: "eye", disabled: false, accent: accent) { withAnimation(KitMotion.fade(0.25)) { state.peek(g) } }
+                    } else {
+                        Button {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            withAnimation(KitMotion.fade(0.25)) { state.next(g) }
+                            if state.pending(g) == nil, let s = g.steps[safe: state.at] { UIAccessibility.post(notification: .announcement, argument: s.say ?? s.quote) }
+                        } label: { solid("下一步", icon: "arrow.down").padding(.horizontal, 18) .frame(minHeight: 44).background(accent, in: Capsule()).contentShape(Capsule()) }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            if done, let t = nextTitle {
+                Button(action: next) {
+                    solid("下一例" + FW.colon + t, icon: "arrow.right")
+                        .frame(maxWidth: .infinity, minHeight: 46).padding(.horizontal, 14).background(accent, in: RoundedRectangle(cornerRadius: 12)).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
         }
-        if done, let t = nextTitle {
-            Button(action: next) {
-                HStack(spacing: 6) {
-                    Text("下一例" + FW.colon + t).font(Fonts.sys(15, weight: .semibold, grow: Fonts.growGrid)).lineLimit(2).multilineTextAlignment(.leading)
-                    Spacer(minLength: 0)
-                    Image(systemName: "arrow.right").font(Fonts.sys(12, weight: .bold, grow: Fonts.growGrid)).accessibilityHidden(true)
-                }
-                .foregroundStyle(Color.white)
-                .padding(.horizontal, 16).frame(minHeight: 48)
-                .background(accent, in: RoundedRectangle(cornerRadius: 12))
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
+    }
+
+    private func solid(_ t: String, icon: String) -> some View {
+        HStack(spacing: 6) {
+            Text(t).font(Fonts.sys(15, weight: .semibold, grow: Fonts.growGrid)).lineLimit(1).minimumScaleFactor(0.8)
+            Image(systemName: icon).font(Fonts.sys(12, weight: .bold, grow: Fonts.growGrid)).accessibilityHidden(true)
         }
+        .foregroundStyle(Color.white)
     }
 }

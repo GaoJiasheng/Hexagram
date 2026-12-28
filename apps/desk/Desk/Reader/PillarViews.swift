@@ -41,6 +41,9 @@ struct PillarChartPage: View {
     /// 够宽(iPad 页式表单,竖屏也够):盘在左、评语与镜头在右;手机上下排。
     private var wide: Bool { width >= 700 }
 
+    /// 手机上拆命例:走步的按钮钉在底栏。
+    private var pinned: Bool { walking && !wide }
+
     private var study: StudyPack? { StudyStore.pack(owner) }
     private var ownerPack: BookPack? { owner == book.id ? pack : CrossBook.pack(owner) }
     private var ownerTitle: String { owner == book.id ? book.title : (CrossBook.info(owner)?.title ?? owner) }
@@ -79,7 +82,7 @@ struct PillarChartPage: View {
                 .frame(maxWidth: pad ? 1080 : 640, alignment: .leading)
                 .padding(.horizontal, pad ? 28 : 20).padding(.top, 22).padding(.bottom, 20)
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured = $0 + 12 + 44 }
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured = $0 + 12 + (pinned && walk != nil ? 84 : 44) }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             #if DEBUG
@@ -93,8 +96,11 @@ struct PillarChartPage: View {
             }
             .id(cur)      // 换到下一例:从盘顶看起
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                Text(Self.footnote).font(Fonts.sys(13, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
-                    .frame(maxWidth: .infinity).padding(.vertical, 12)
+                VStack(spacing: 6) {
+                    if pinned, let walk { guideBar(walk) }
+                    Text(Self.footnote).font(Fonts.sys(pinned && walk != nil ? 11.5 : 13, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
+                }
+                    .frame(maxWidth: .infinity).padding(.horizontal, 20).padding(.top, pinned && walk != nil ? 10 : 12).padding(.bottom, pinned && walk != nil ? 4 : 12)
                     .background(alignment: .top) {
                         Ink.paper.overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5) }.ignoresSafeArea(edges: .bottom)
                     }
@@ -296,17 +302,23 @@ struct PillarChartPage: View {
         })
     }
 
+    private func upNext(_ g: StudyPack.Guide) -> StudyPack.Guide? { study.flatMap { GuideDone.next($0.guide, after: g.id, done: GuideDone.all(owner)) } }
+    private func goNext(_ g: StudyPack.Guide) {
+        guard let nxt = upNext(g), let i = study?.pillarIndex(of: nxt) else { return }
+        withAnimation(KitMotion.fade(0.25)) { moved = i; guideState = .start(nxt); pick = nil; lit = nil }
+    }
+    private func goOriginal(_ g: StudyPack.Guide, _ s: StudyPack.Walk.Step) {
+        jump(StudyPack.Loc(ch: g.ch, seg: s.seg, k: s.quote, book: owner == book.id ? nil : owner))
+    }
+    private func guideBar(_ g: StudyPack.Guide) -> some View {
+        GuideBar(g: g, state: binding(g), accent: accent, original: { goOriginal(g, $0) }, nextTitle: upNext(g)?.title, next: { goNext(g) })
+    }
+
     private func guideBlock(_ pc: PillarCase, _ g: StudyPack.Guide) -> some View {
-        let nxt = study.flatMap { GuideDone.next($0.guide, after: g.id, done: GuideDone.all(owner)) }
-        return VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 10) {
             GuideBlock(g: g, state: binding(g), accent: accent,
                        concept: g.concept.flatMap { base?.concept(named: $0) }.map { id in { open(id) } },
-                       original: { s in jump(StudyPack.Loc(ch: g.ch, seg: s.seg, k: s.quote, book: owner == book.id ? nil : owner)) },
-                       nextTitle: nxt?.title,
-                       next: {
-                           guard let nxt, let i = study?.pillarIndex(of: nxt) else { return }
-                           withAnimation(KitMotion.fade(0.25)) { moved = i; guideState = .start(nxt); pick = nil; lit = nil }
-                       })
+                       original: { goOriginal(g, $0) }, nextTitle: upNext(g)?.title, next: { goNext(g) }, pinned: pinned)
             Text("这里讲的是怎么读懂书里的命例\u{FF0C}不是怎么给人断命。")
                 .font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
         }

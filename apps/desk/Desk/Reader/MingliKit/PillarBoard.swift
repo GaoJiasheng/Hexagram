@@ -243,9 +243,9 @@ struct PillarBoard: View {
                 VStack(spacing: 2) {
                     ForEach(Array(chart.pillars[i].cangGan.enumerated()), id: \.offset) { j, cg in cangCell(i, j, cg) }
                 }
-                .frame(minHeight: 120, alignment: .top)
+                .frame(minHeight: compact ? 76 : 120, alignment: .top)
             } else if layers.contains(.canggan) {
-                Color.clear.frame(height: 120)
+                Color.clear.frame(height: compact ? 76 : 120)
             }
             if layers.contains(.nayin) {
                 Text(GanzhiRules.nayin(gz) ?? "").font(Fonts.sys(10.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).lineLimit(1).minimumScaleFactor(0.7)
