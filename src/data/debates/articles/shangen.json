@@ -5,7 +5,7 @@
  "blocks": [
   {
    "type": "lead",
-   "text": "《善之根源》最容易被当成《人性之辨》的第二轮——同样是孟子对荀子，同样引《告子上》与《性恶篇》那两章。可两场问的不是一件事：那一场问**人生来如何**，这一场问**判定善的那个凭据安放在哪里**——放在我自己心里，放在圣人做出来的礼义里，还是放在一个对谁都一样的天上。何况这一场还多了一个墨子，他一开口就换了问题的方向，那方向孟荀都没有正面处理过。"
+   "text": "《善之根源》最容易被当成《人性之辨》的第二轮——同样是孟子对荀子，同样引《告子上》与《性恶篇》那两章。可两场问的不是一件事：那一场问**人生来如何**，这一场问**判定善的那个凭据安放在哪里**——放在我自己心里，放在圣人做出来的礼义里，还是放在一个对谁都一样的天上。何况这一场还多了一个墨子，他一开口就换了问题的方向：先问拿什么当尺子。"
   },
   {
    "type": "h2",
@@ -17,7 +17,7 @@
   },
   {
    "type": "p",
-   "text": "两者挨得极近，却不重合。一个人尽可以承认人生来带着一点向善的苗头，同时认为拿这点苗头当公共标准并不够用——墨子差不多就站在这里。反过来也可以说善全是后天做出来的，却仍把这套做出来的东西当最硬的凭据——荀子正是如此。"
+   "text": "两者挨得极近，却不重合。一个人尽可以承认人生来带着一点向善的苗头，同时认为拿这点苗头当公共标准并不够用——墨子没谈过苗头，但他要的尺子确实在人心之外。反过来也可以说善全是后天做出来的，却仍把这套做出来的东西当最硬的凭据——荀子正是如此。"
   },
   {
    "type": "callout",
@@ -87,7 +87,7 @@
   },
   {
    "type": "p",
-   "text": "留意他推举天的理由，一条也没提到天多么高远神圣，提的全是很实在的性质：**广而无私**——覆盖所有人不偏向谁；**施厚而不德**——给出去而不居功；**明久而不衰**——长久稳定不忽然改口。他要的是一把**没有立场、不偏私、不变形**的尺子。父母、老师、国君不合格不是因为他们坏，是因为**各有各的位置**，一有位置就有偏向。"
+   "text": "留意他推举天的理由，一条也没提到天多么高远神圣，提的全是很实在的性质：**广而无私**——覆盖所有人不偏向谁；**施厚而不德**——给出去而不居功；**明久而不衰**——长久稳定不忽然改口。他要的是一把**没有立场、不偏私、不变形**的尺子。父母、老师、国君不合格，他说得很直白：这三种人数目虽多，**仁的却少**，照着学就会学到不仁。"
   },
   {
    "type": "p",
@@ -123,7 +123,7 @@
    "type": "figure",
    "ftype": "结构图",
    "caption": "《法仪》先把三条现成的路堵死，才推出「莫若法天」。",
-   "svg": "<svg viewBox=\"0 0 760 430\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><title>墨子法仪篇的排除法</title><text x=\"380\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"600\">《法仪》的排除法：拿什么当尺子</text><line x1=\"40\" y1=\"50\" x2=\"720\" y2=\"50\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"60\" y=\"88\" style=\"fill:var(--ink-soft)\" font-size=\"15\">治天下总得有一把可度量的尺子，那么——</text><rect x=\"60\" y=\"106\" width=\"180\" height=\"52\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"150\" y=\"139\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">法其父母？</text><rect x=\"60\" y=\"170\" width=\"180\" height=\"52\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"150\" y=\"203\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">法其学（师）？</text><rect x=\"60\" y=\"234\" width=\"180\" height=\"52\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"150\" y=\"267\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">法其君？</text><text x=\"266\" y=\"139\" style=\"fill:var(--ink-soft)\" font-size=\"14\">众而仁者寡 → 此法不仁</text><text x=\"266\" y=\"203\" style=\"fill:var(--ink-soft)\" font-size=\"14\">众而仁者寡 → 此法不仁</text><text x=\"266\" y=\"267\" style=\"fill:var(--ink-soft)\" font-size=\"14\">众而仁者寡 → 此法不仁</text><line x1=\"248\" y1=\"132\" x2=\"256\" y2=\"132\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><line x1=\"248\" y1=\"196\" x2=\"256\" y2=\"196\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><line x1=\"248\" y1=\"260\" x2=\"256\" y2=\"260\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"620\" y=\"139\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"14\">各有各的位置</text><text x=\"620\" y=\"203\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"14\">一有位置</text><text x=\"620\" y=\"267\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"14\">就有偏向</text><line x1=\"150\" y1=\"286\" x2=\"150\" y2=\"318\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><line x1=\"150\" y1=\"318\" x2=\"380\" y2=\"318\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><line x1=\"380\" y1=\"318\" x2=\"380\" y2=\"336\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"380,342 374,329 386,329\" style=\"fill:var(--line)\"/><rect x=\"196\" y=\"348\" width=\"368\" height=\"60\" rx=\"3\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.2\"/><text x=\"380\" y=\"374\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"18\">莫若法天</text><text x=\"380\" y=\"398\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">广而无私 · 施厚而不德 · 明久而不衰</text></svg>"
+   "svg": "<svg viewBox=\"0 0 760 430\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><title>墨子法仪篇的排除法</title><text x=\"380\" y=\"32\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"600\">《法仪》的排除法：拿什么当尺子</text><line x1=\"40\" y1=\"50\" x2=\"720\" y2=\"50\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"60\" y=\"88\" style=\"fill:var(--ink-soft)\" font-size=\"15\">治天下总得有一把可度量的尺子，那么——</text><rect x=\"60\" y=\"106\" width=\"180\" height=\"52\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"150\" y=\"139\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">法其父母？</text><rect x=\"60\" y=\"170\" width=\"180\" height=\"52\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"150\" y=\"203\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">法其学（师）？</text><rect x=\"60\" y=\"234\" width=\"180\" height=\"52\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"150\" y=\"267\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">法其君？</text><text x=\"266\" y=\"139\" style=\"fill:var(--ink-soft)\" font-size=\"14\">众而仁者寡 → 此法不仁</text><text x=\"266\" y=\"203\" style=\"fill:var(--ink-soft)\" font-size=\"14\">众而仁者寡 → 此法不仁</text><text x=\"266\" y=\"267\" style=\"fill:var(--ink-soft)\" font-size=\"14\">众而仁者寡 → 此法不仁</text><line x1=\"248\" y1=\"132\" x2=\"256\" y2=\"132\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><line x1=\"248\" y1=\"196\" x2=\"256\" y2=\"196\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><line x1=\"248\" y1=\"260\" x2=\"256\" y2=\"260\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"620\" y=\"139\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"14\">仁的人太少</text><text x=\"620\" y=\"203\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"14\">照着学</text><text x=\"620\" y=\"267\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"14\">也会不仁</text><line x1=\"150\" y1=\"286\" x2=\"150\" y2=\"318\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><line x1=\"150\" y1=\"318\" x2=\"380\" y2=\"318\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><line x1=\"380\" y1=\"318\" x2=\"380\" y2=\"336\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"380,342 374,329 386,329\" style=\"fill:var(--line)\"/><rect x=\"196\" y=\"348\" width=\"368\" height=\"60\" rx=\"3\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.2\"/><text x=\"380\" y=\"374\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"18\">莫若法天</text><text x=\"380\" y=\"398\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">广而无私 · 施厚而不德 · 明久而不衰</text></svg>"
   },
   {
    "type": "h2",
@@ -153,7 +153,7 @@
   {
    "type": "quote",
    "original": "人之性恶，其善者伪也。",
-   "translation": "人的资质是会走偏的，那些善的东西，是人做出来的。"
+   "translation": "人的本性是恶的，那些善的东西，是人做出来的。"
   },
   {
    "type": "callout",
@@ -190,11 +190,11 @@
   },
   {
    "type": "p",
-   "text": "**墨子那一记，完全不碰「现成不现成」。**他甚至不否认人心里真有那么一点善端，只指出另一件事：**各人之心未必同向**。你以你的心为准，我以我的心为准，一人一把尺子，就等于没有尺子。他问的不是善端的有无，是它**够不够当公器**。"
+   "text": "**墨子那一记，完全不碰「现成不现成」。**墨子比孟子早，没有当面驳过他，也没谈过善端；这一记是照他的道理设想的：**各人之心未必同向**，《尚同中》就说「一人一义，十人十义」。你以你的心为准，我以我的心为准，一人一把尺子，就等于没有尺子。他问的不是善端的有无，是它**够不够当公器**。"
   },
   {
    "type": "p",
-   "text": "这一点值得停一停：孟荀争的是同一个问题的两个答案，墨子提的却是**一个孟荀都没正面处理过的新问题**——一个对所有人都成立的公共标准从哪里来。这正是那套排除法要办的事：父母、老师、国君都不合格，不因为他们不善，是因为**他们不公**。"
+   "text": "这一点值得停一停：孟荀争的是同一个问题的两个答案，墨子问的却是**另一个问题**——一个对所有人都成立的公共标准从哪里来。这正是那套排除法要办的事：父母、老师、国君都不合格，因为其中**仁的人少**；天合格，因为它**广而无私**。"
   },
   {
    "type": "figure",
@@ -213,7 +213,7 @@
   },
   {
    "type": "p",
-   "text": "留意句式：不是「恻隐之心可以养成仁」，是「恻隐之心，**就是**仁」。那一下不忍、那一下羞愧，当下即仁义本身，不是仁义的原料。凭据于是锁在**每个人此刻就能验的那一点**上——不必信任何人，回头看自己刚才那一下心动就够。"
+   "text": "留意句式：这里直说「恻隐之心，**就是**仁」，比《公孙丑上》把它叫作仁的「端」（开头）更直接。那一下不忍、那一下羞愧，就是仁义在人身上露了面。凭据于是锁在**每个人此刻就能验的那一点**上——不必信任何人，回头看自己刚才那一下心动就够。"
   },
   {
    "type": "p",
@@ -230,7 +230,7 @@
   },
   {
    "type": "p",
-   "text": "他不上推于天。礼义出自圣人的人为造作，是**人安立起来的准则**——既不是天性里自涌，也不是从天上取下来的。荀墨都不认为善在人性里现成待着，这一点一致；可接下来往哪儿找凭据，两人就分道了：墨子往上走，荀子守在人这一边。"
+   "text": "他不上推于天。礼义出自圣人的人为造作，是**人安立起来的准则**——既不是天性里自涌，也不是从天上取下来的。荀墨都不拿各人的本心当凭据，这一点一致；可接下来往哪儿找凭据，两人就分道了：墨子往上走，荀子守在人这一边。"
   },
   {
    "type": "pull",
@@ -283,7 +283,7 @@
     "**三家都在为善找一个可凭之据。**没有一家认为善可以悬在空中；分歧只在这个「据」安放在哪儿。",
     "**三家都不认为人听任现成的自己就行。**孟子要你反求，荀子要你学与化，墨子要你立起法仪去度量自己的动作，没有一家说「你本来就好，撂着不用管」。",
     "**孟子并不否认教化有用。**他讲「求」「养」「思」，全是费力气的字；荀子所攻的那种「性既本善，顺着走就行」，孟子本人并没这么说过。",
-    "**墨子也不否认有善端。**他嫌的不是那点东西不真，是它**不够当公器**——不是贬低人心，是换了一把尺：够不够公。"
+    "**墨子也没有说人心本来就坏。**他没谈过善端，只说仁的人少，所以要另找一把**大家共用的尺子**——换了一个问法：够不够公。"
    ]
   },
   {
@@ -309,7 +309,7 @@
   {
    "type": "refs",
    "items": [
-    "本场所据章节：《孟子·告子上》（/ru/mengzi/11）、《荀子·性恶篇》（/ru/xunzi/23）、《墨子·法仪》（/mo/mozi/4）；本文引文均出自这三章，不跨章取材。",
+    "本场所据章节：《孟子·告子上》（/ru/mengzi/11）、《荀子·性恶篇》（/ru/xunzi/23）、《墨子·法仪》（/mo/mozi/4）；成段引文均出自这三章；行文另提到《孟子·公孙丑上》与《墨子·尚同中》各一处。",
     "本篇与《人性之辨》所据章节有两章重合，问题却不同：那一场辨「性」字三指，这一场辨凭据的安放处；「伪」「端」两字的详辨见那一场导读。",
     "古今义三则：「铄」在《孟子》为熔铸、由外浇灌；「法仪」在《墨子》为效法与准器标尺；「伪」在《荀子》为人为、造作，非虚伪。**一处分寸**：墨子之「天」有欲有恶，与后世理学所言「天理」不是一路，亦非自然界之天，本文如实标出，不作调和。",
     "《荀子·性恶篇》数处引「孟子曰」，与今本《孟子》文字不尽相同；所针对者是孟子本人还是当时孟学传人，历来有争论，本文不作论断。",

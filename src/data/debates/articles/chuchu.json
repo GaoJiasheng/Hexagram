@@ -13,7 +13,7 @@
   },
   {
    "type": "p",
-   "text": "它不是书斋里想出来的题目。那个年代的读书人手里有一门手艺——治国的手艺,而这门手艺只有一个买家:各国的国君。买家昏乱,或者买了不用,或者用了要你改口,手艺人怎么办?《论语·微子》整整一篇,记的几乎全是这类去留:微子出走,箕子装疯为奴,比干进谏而死;柳下惠三次被罢官;孔子在齐国被晾在一边,又因鲁国当政者受了一批女乐三天不上朝而离开。同一篇里还挤着一群选了「处」的人:楚狂接舆唱着歌从孔子车前过去,长沮、桀溺在田里并肩耕作,荷蓧丈人拄着杖除草。"
+   "text": "它不是书斋里想出来的题目。那个年代的读书人手里有一门手艺——治国的手艺,而这门手艺只有一个买家:各国的国君。买家昏乱,或者买了不用,或者用了要你改口,手艺人怎么办?《论语·微子》整整一篇,记的几乎全是这类去留:微子出走,箕子装疯为奴,比干进谏而死;柳下惠三次被罢官;孔子在齐国被晾在一边,又因鲁国当政者受了一批女乐三天不上朝而离开。同一篇里还挤着一群选了「处」的人:楚狂接舆唱着歌从孔子车前过去,长沮、桀溺在田里并肩耕作,荷蓧丈人把杖插在地上除草。"
   },
   {
    "type": "quote",
@@ -45,7 +45,7 @@
   },
   {
    "type": "p",
-   "text": "再往后是荷蓧丈人那一章。丈人留子路住了一夜,第二天人已不知去向,子路对着空处把孔门的立场讲了出来:"
+   "text": "再往后是荷蓧丈人那一章。丈人留子路住了一夜。第二天子路赶上孔子说起这事,孔子叫他回去再见一面,到了那里人已经走了,子路便把孔门的立场讲了出来:"
   },
   {
    "type": "quote",
@@ -54,7 +54,7 @@
   },
   {
    "type": "p",
-   "text": "最后七个字是全场分量最重的一处:「道之不行,已知之矣」。他没有说道会行,他说的是明知不行。于是孔门与隐者的分歧就不在对世道的诊断上——两边的诊断是同一个。分歧发生在诊断之后:知道走不通,还走不走。"
+   "text": "最后八个字是全场分量最重的一处:「道之不行,已知之矣」。他没有说道会行,他说的是明知不行。于是孔门与隐者的分歧就不在对世道的诊断上——两边的诊断是同一个。分歧发生在诊断之后:知道走不通,还走不走。"
   },
   {
    "type": "callout",
@@ -66,7 +66,7 @@
   },
   {
    "type": "p",
-   "text": "庄子那一边,同样不认为世道有救。他开口就把整件事放下:"
+   "text": "庄子那一边,对世道同样不抱指望:《人间世》里接舆唱「方今之时,仅免刑焉」。《逍遥游》里,他借连叔讲神人的话,把整件事放下:"
   },
   {
    "type": "quote",
@@ -89,7 +89,7 @@
   },
   {
    "type": "p",
-   "text": "孔子驳庄子这一路,不争清高不清高,只指代价:欲洁其身,而乱大伦。着力点在「身」与「伦」的关系——你退居保住的是自己这一身,可君臣长幼那一层的责任,并不因为你退居就消失了。"
+   "text": "孔子驳庄子这一路,不争清高不清高,只指代价:欲洁其身,而乱大伦。着力点在「身」与「伦」的关系——你退居保住的是自己这一身,可君臣那一层的责任,并不因为你退居就消失了——长幼之节尚且不可废,何况君臣之义。"
   },
   {
    "type": "p",
@@ -121,15 +121,15 @@
    "type": "figure",
    "ftype": "分歧结构图",
    "caption": "两个层次与三个人的位置",
-   "svg": "<svg viewBox=\"0 0 820 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><title>两个层次:士的抉择与国家的制度</title><text x=\"410\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"600\">他们不在同一层上说话</text><rect x=\"60\" y=\"56\" width=\"700\" height=\"150\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"80\" y=\"82\" style=\"fill:var(--ink-faint)\" font-size=\"14\">第一层 · 士自己该怎么选</text><circle cx=\"250\" cy=\"146\" r=\"44\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"250\" y=\"144\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">庄子</text><text x=\"250\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">辞世全身</text><circle cx=\"560\" cy=\"146\" r=\"44\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"560\" y=\"144\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">孔子</text><text x=\"560\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">知不可而为</text><line x1=\"294\" y1=\"146\" x2=\"516\" y2=\"146\" style=\"stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><text x=\"405\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\">乱大伦 ↔ 所见者小</text><rect x=\"60\" y=\"230\" width=\"700\" height=\"112\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"80\" y=\"256\" style=\"fill:var(--ink-faint)\" font-size=\"14\">第二层 · 国家该怎么摆</text><circle cx=\"250\" cy=\"300\" r=\"40\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"250\" y=\"298\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">韩非</text><text x=\"250\" y=\"320\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">务法不务德</text><text x=\"330\" y=\"292\" style=\"fill:var(--ink-soft)\" font-size=\"14\">治乱不系于一二贤者的出与处</text><text x=\"330\" y=\"316\" style=\"fill:var(--ink-soft)\" font-size=\"14\">——他把整道题面一并撤了</text><text x=\"410\" y=\"374\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">朱线表示互相诘难的方向,非评断</text></svg>"
+   "svg": "<svg viewBox=\"0 0 820 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><title>两个层次:士的抉择与国家的制度</title><text x=\"410\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"600\">他们不在同一层上说话</text><rect x=\"60\" y=\"56\" width=\"700\" height=\"150\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"80\" y=\"82\" style=\"fill:var(--ink-faint)\" font-size=\"14\">第一层 · 士自己该怎么选</text><circle cx=\"250\" cy=\"146\" r=\"44\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"250\" y=\"144\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">庄子</text><text x=\"250\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">避世全身</text><circle cx=\"560\" cy=\"146\" r=\"44\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"560\" y=\"144\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">孔子</text><text x=\"560\" y=\"166\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">知不可而为</text><line x1=\"294\" y1=\"146\" x2=\"516\" y2=\"146\" style=\"stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><text x=\"405\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\">乱大伦 ↔ 所见者小</text><rect x=\"60\" y=\"230\" width=\"700\" height=\"112\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"80\" y=\"256\" style=\"fill:var(--ink-faint)\" font-size=\"14\">第二层 · 国家该怎么摆</text><circle cx=\"250\" cy=\"300\" r=\"40\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"250\" y=\"298\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"19\">韩非</text><text x=\"250\" y=\"320\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">务法不务德</text><text x=\"330\" y=\"292\" style=\"fill:var(--ink-soft)\" font-size=\"14\">治乱不系于一二贤者的出与处</text><text x=\"330\" y=\"316\" style=\"fill:var(--ink-soft)\" font-size=\"14\">——他把整道题面一并撤了</text><text x=\"410\" y=\"374\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">朱线表示互相诘难的方向,非评断</text></svg>"
   },
   {
    "type": "h2",
-   "text": "四、韩非:他根本不在这道题里"
+   "text": "四、韩非:他没有顺着这道题答"
   },
   {
    "type": "p",
-   "text": "韩非三次发言,没有一次在说士该不该出仕。他说的是国家该怎么摆。"
+   "text": "韩非书里其实谈过隐士,而且很严厉:《外储说右上》讲太公望杀了不肯出仕的狂矞兄弟,理由是赏罚管不动他们。可这一场他三次发言,没有一次在说士该不该出仕,说的都是国家该怎么摆。"
   },
   {
    "type": "quote",
@@ -167,7 +167,7 @@
   },
   {
    "type": "p",
-   "text": "庄子说「孰弊弊焉以天下为事」,意思是至人不把天下接过来当自己的差事;韩非说「不恃人之为吾善」,意思是国家不该把治乱押在个别人的品格上。一个往身上收,收到连「有用」这把尺都不要;一个往制度上放,放到人主动不主动向善都不打紧。方向恰好背对背,而两人都把同一样东西卸了下来——「天下的好坏取决于某几个人肯不肯挺身而出」这个想法。"
+   "text": "庄子说「孰弊弊焉以天下为事」,意思是神人不把天下接过来当自己的差事;韩非说「不恃人之为吾善」,意思是国家不该把治乱押在个别人的品格上。一个往身上收,收到连「有用」这把尺都不要;一个往制度上放,放到人主动不主动向善都不打紧。方向恰好背对背,而两人都把同一样东西卸了下来——「天下的好坏取决于某几个人肯不肯挺身而出」这个想法。"
   },
   {
    "type": "p",
@@ -202,7 +202,7 @@
   {
    "type": "refs",
    "items": [
-    "本篇为站内辩题「出处」的白话讲解,所据章节即该场各轮引文所在:《庄子·逍遥游》、《论语·微子》、《韩非子·五蠹》《韩非子·显学》,均见站内原文。",
+    "本篇为站内辩题「出处」的白话讲解,所据章节即该场各轮引文所在:《庄子·逍遥游》、《论语·微子》、《韩非子·五蠹》《韩非子·显学》;另旁引《庄子·人间世》《韩非子·外储说右上》,均见站内原文。",
     "引文逐字取自站内原文,白话为对照直译。《论语》底本、《庄子》内篇底本与《韩非子》底本见站内各书撰人小传。",
     "「不仕无义」一段为子路语,《论语·微子》所记,历来读作孔门立场之转述,本篇已如实标出。",
     "「世蕲乎乱」的「乱」字旧有如字与反训两解,本篇并陈,不取一说为定。",

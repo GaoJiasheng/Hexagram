@@ -61,7 +61,7 @@
   },
   {
    "type": "p",
-   "text": "这里名分一点没乱——君还是君，臣还是臣，位置一个不错。坏掉的是名与实之间的**尺寸**：所有人嘴上说的那个数，比实际大了三倍，而且一说就是一辈子。"
+   "text": "这里名分一点没乱——君还是君，臣还是臣，位置一个不错。坏掉的是名与实之间的**尺寸**：所有人嘴上说的那个数，是实际的三倍，而且一说就是一辈子。"
   },
   {
    "type": "callout",
@@ -88,7 +88,7 @@
   {
    "type": "quote",
    "original": "故君子名之必可言也，言之必可行也。君子于其言，无所苟而已矣。",
-   "translation": "所以君子给一样东西定名，一定要能说得出口；说出口的话，一定要能行得通。君子对自己说的话，从不肯马虎。"
+   "translation": "所以君子定下一个名分，一定要能说得出口；说出口的话，一定要能行得通。君子对自己说的话，从不肯马虎。"
   },
   {
    "type": "p",
@@ -117,12 +117,12 @@
    "tone": "warn",
    "label": "最易读浅的词",
    "items": [
-    "「约定俗成」四个字就出自这里，是荀子造的。今天多半当「大家习惯了就这样」讲，语气里带点将就；在荀子那儿它是个正经的**根据**——一个名合不合适，不取决于事物本身，取决于**人群的共许**。这一步把名的地基从物挪到了人，分量极重。"
+    "「约定俗成」四个字就出自这里。今天多半当「大家习惯了就这样」讲，语气里带点将就；在荀子那儿它是个正经的**根据**——一个名合不合适，不取决于事物本身，取决于**人群的共许**。这一步把名的地基从物挪到了人。但也不是谁都能改：同一篇里，擅自造名、搅乱正名的，他叫「大奸」。"
    ]
   },
   {
    "type": "p",
-   "text": "那共许又靠什么不散架？荀子往下还补了一层地基的地基："
+   "text": "那共许又靠什么不散架？荀子在前文已经铺了一层更深的地基："
   },
   {
    "type": "quote",
@@ -144,12 +144,12 @@
   },
   {
    "type": "p",
-   "text": "要紧的是最后一步——**事以检名**。名不是单向地贴到物上去就完了，还得拿实际发生的事回来量它一遍。这是个回环，两头互相校对。九石之弓之所以能挂三十年，正是因为少了这最后一步：从没有人把弓拿来实拉一次。"
+   "text": "要紧的是最后一步——**事以检名**。名不是单向地贴到物上去就完了，还得拿实际发生的事回来量它一遍。这是个回环，两头互相校对。宣王之所以一辈子信那九石，正是这最后一步走了样：左右都拿弓试拉过，却故意只拉到一半就停，谎称「不下九石」。"
   },
   {
    "type": "figure",
    "ftype": "structure",
-   "svg": "<svg viewBox=\"0 0 660 320\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"330\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">尹文子那一路：名与形两头互相校对</text><rect x=\"252\" y=\"56\" width=\"156\" height=\"52\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.5\"/><text x=\"330\" y=\"89\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">形</text><rect x=\"470\" y=\"160\" width=\"156\" height=\"52\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.5\"/><text x=\"548\" y=\"193\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">名</text><rect x=\"34\" y=\"160\" width=\"156\" height=\"52\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.5\"/><text x=\"112\" y=\"193\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">事</text><line x1=\"412\" y1=\"92\" x2=\"500\" y2=\"154\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><polygon points=\"504,158 491,153 498,146\" style=\"fill:var(--line)\"/><text x=\"482\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">形以定名</text><line x1=\"470\" y1=\"200\" x2=\"196\" y2=\"200\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><polygon points=\"192,200 204,194 204,206\" style=\"fill:var(--line)\"/><text x=\"330\" y=\"192\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">名以定事</text><line x1=\"150\" y1=\"156\" x2=\"248\" y2=\"94\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><polygon points=\"252,91 243,101 237,92\" style=\"fill:var(--line)\"/><path d=\"M150,214 C210,282 450,282 512,216\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"515,212 505,222 500,213\" style=\"fill:var(--cinnabar-pure)\"/><text x=\"330\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15\">事以检名　——　最后这一步，九石之弓正是缺了它</text></svg>",
+   "svg": "<svg viewBox=\"0 0 660 320\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"330\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">尹文子那一路：名与形两头互相校对</text><rect x=\"252\" y=\"56\" width=\"156\" height=\"52\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.5\"/><text x=\"330\" y=\"89\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">形</text><rect x=\"470\" y=\"160\" width=\"156\" height=\"52\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.5\"/><text x=\"548\" y=\"193\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">名</text><rect x=\"34\" y=\"160\" width=\"156\" height=\"52\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.5\"/><text x=\"112\" y=\"193\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">事</text><line x1=\"412\" y1=\"92\" x2=\"500\" y2=\"154\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><polygon points=\"504,158 491,153 498,146\" style=\"fill:var(--line)\"/><text x=\"482\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">形以定名</text><line x1=\"470\" y1=\"200\" x2=\"196\" y2=\"200\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><polygon points=\"192,200 204,194 204,206\" style=\"fill:var(--line)\"/><text x=\"330\" y=\"192\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">名以定事</text><line x1=\"150\" y1=\"156\" x2=\"248\" y2=\"94\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><polygon points=\"252,91 243,101 237,92\" style=\"fill:var(--line)\"/><path d=\"M150,214 C210,282 450,282 512,216\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"515,212 505,222 500,213\" style=\"fill:var(--cinnabar-pure)\"/><text x=\"330\" y=\"286\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15\">事以检名　——　最后这一步，九石之弓正坏在这里</text></svg>",
    "caption": "由形定名、由名定事，再以事回检名——尹文子这一路的着力处全在最后那道虚线上。"
   },
   {
@@ -203,7 +203,7 @@
   },
   {
    "type": "p",
-   "text": "**尹文子对孔子那一记，走的是第三条路。**他同样不争名分该不该正，只指出：正了还不够。名分再顺，若没有一个外部的对照物拿来核，照样可以名存实亡——九石之弓就是现成的样子：君臣名分一样不缺，实情差着三倍。"
+   "text": "**尹文子对孔子那一记，走的是第三条路。**他同样不争名分该不该正，只指出：正了还不够。名分再顺，若没有一个外部的对照物拿来核，照样可以名存实亡——九石之弓就是现成的样子：君臣名分一样不缺，名头却是实情的三倍。"
   },
   {
    "type": "p",
@@ -237,7 +237,7 @@
   },
   {
    "type": "p",
-   "text": "这一引值得停一下。尹文子把孔子那句话搬来，当自己名法之路的起点；可他接手的时候，已经悄悄换了所指——孔子的「形」落在人伦位分上，尹文子的「形」是方圆白黑那种看得见、量得着的形。**同一句话，两条路的起点。**先秦思想的承接常常就是这么发生的：不是照单全收，是拿走一个说法，装进自己的问题里。"
+   "text": "这一引值得停一下。尹文子把孔子那句话搬来，当自己名法之路的起点；可他接手的时候，已经悄悄换了所指——孔子的话里没有「形」字，说的是人伦位分；尹文子添上一个「形」，先举的是方圆白黑那种看得见、量得着的东西。**同一句话，两条路的起点。**先秦思想的承接常常就是这么发生的：不是照单全收，是拿走一个说法，装进自己的问题里。"
   },
   {
    "type": "pull",
@@ -250,7 +250,7 @@
     "**荀子不驳正名之必要，只补它的根据。**他从头到尾没说过名分不该正；他做的是把孔子那句话缺的一截接上——名是怎么立起来的。这是补，不是替。",
     "**三把尺分管三件不同的事**：名与位称不称、名与物怎么系上、名与实差多少。任何一把都答不了另两件，所以谁也顶不掉谁。",
     "**三家共认同一种后果。**名一松，报应全落在实处：孔子说到「民无所措手足」，荀子说到「守法之吏，诵数之儒，亦皆乱也」，尹文子说到名存实亡。没有一家把正名当成语言洁癖——他们担心的都是**事情办不下去**。",
-    "**被针对的，常常是彼此的邻居而不是彼此。**荀子力斥的「奇辞」，指的是当时那批以名相高的辩说；尹文子书中要防的名实之差，也不是儒者的名分论。三家真正共同面对的，是一个名与实到处对不上账的世道。"
+    "**荀子与尹文子，有一处真的对撞，也有一处相近。**荀子把「见侮不辱」（受了欺侮不觉得耻辱）列作乱名的头一例，《大道上》里却把它算进仁君之德；可荀子也讲「稽实定数」，要查考实物、定下它是一个还是两个，再来制名，这又和尹文子相近。三家真正共同面对的，是一个名与实到处对不上账的世道。"
    ]
   },
   {

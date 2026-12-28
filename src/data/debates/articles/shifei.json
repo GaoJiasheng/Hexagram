@@ -52,7 +52,7 @@
   {
    "type": "figure",
    "ftype": "structure",
-   "svg": "<svg viewBox=\"0 0 700 296\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">两个问题，一路错身</text><rect x=\"30\" y=\"58\" width=\"284\" height=\"96\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"172\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"18\">墨子问的</text><text x=\"172\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">立言有没有一把可复核的尺？</text><text x=\"172\" y=\"142\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——方法与程序的问题，要的是工具</text><rect x=\"386\" y=\"58\" width=\"284\" height=\"96\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"528\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"18\">庄子问的</text><text x=\"528\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">是非这种判断，有没有终审？</text><text x=\"528\" y=\"142\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——立场与根据的问题，要的是根据</text><line x1=\"172\" y1=\"158\" x2=\"330\" y2=\"238\" style=\"stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"528\" y1=\"158\" x2=\"370\" y2=\"238\" style=\"stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><rect x=\"238\" y=\"238\" width=\"224\" height=\"44\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.6\"/><text x=\"350\" y=\"266\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"16\">唯一真正咬住的一点</text><text x=\"350\" y=\"196\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\" opacity=\"0.85\">前四个回合都在错开——直到「效验也要有人去认」</text></svg>",
+   "svg": "<svg viewBox=\"0 0 700 296\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">两个问题，一路错身</text><rect x=\"30\" y=\"58\" width=\"284\" height=\"96\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"172\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"18\">墨子问的</text><text x=\"172\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">立言有没有一把可复核的尺？</text><text x=\"172\" y=\"142\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——方法与程序的问题，要的是工具</text><rect x=\"386\" y=\"58\" width=\"284\" height=\"96\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"528\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"18\">庄子问的</text><text x=\"528\" y=\"118\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">是非这种判断，有没有终审？</text><text x=\"528\" y=\"142\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——立场与根据的问题，要的是根据</text><line x1=\"172\" y1=\"158\" x2=\"330\" y2=\"238\" style=\"stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"528\" y1=\"158\" x2=\"370\" y2=\"238\" style=\"stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><rect x=\"238\" y=\"238\" width=\"224\" height=\"44\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.6\"/><text x=\"350\" y=\"266\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"16\">唯一真正咬住的一点</text><text x=\"350\" y=\"196\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\" opacity=\"0.85\">前两个回合都在错开——直到「效验也要有人去认」</text></svg>",
    "caption": "前几个回合都在错开：一问要工具，一问要根据。"
   },
   {
@@ -106,17 +106,17 @@
   },
   {
    "type": "p",
-   "text": "往上溯古者圣王做过的事，往下察百姓耳目所见所闻的实情，最后把它拿去施行为刑法政令，看结果落在百姓身上是利是害。**第三条才是分量所在：准在效验，不在谁说的。**"
+   "text": "往上溯古者圣王做过的事，往下察百姓耳目所见所闻的实情，最后把它拿去施行为刑法政令，看结果落在百姓身上是利是害。**三条在书里并列，第三条看的是施行下去的效果。**"
   },
   {
    "type": "figure",
    "ftype": "structure",
-   "svg": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">墨子那把尺：三道手续，准在效验</text><ellipse cx=\"128\" cy=\"128\" rx=\"76\" ry=\"26\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"1.6\" opacity=\"0.75\"/><path d=\"M62,142 C74,168 182,168 194,142\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"1.6\" opacity=\"0.55\"/><line x1=\"128\" y1=\"128\" x2=\"128\" y2=\"70\" style=\"stroke:var(--cinnabar-pure)\" stroke-width=\"1.8\"/><path d=\"M176,96 A66,66 0 0 1 196,124\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"198,130 188,120 197,116\" style=\"fill:var(--line)\"/><text x=\"128\" y=\"200\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15\">运钧之上而立朝夕</text><text x=\"128\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.85\">轮盘一直在转，</text><text x=\"128\" y=\"244\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.85\">方位就无从标起</text><line x1=\"238\" y1=\"58\" x2=\"238\" y2=\"270\" style=\"stroke:var(--line)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><g style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"><rect x=\"278\" y=\"62\" width=\"392\" height=\"46\" rx=\"6\"/><rect x=\"278\" y=\"122\" width=\"392\" height=\"46\" rx=\"6\"/></g><rect x=\"278\" y=\"182\" width=\"392\" height=\"46\" rx=\"6\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.6\"/><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\"><text x=\"300\" y=\"91\">本　上溯古者圣王之事</text><text x=\"300\" y=\"151\">原　下察百姓耳目之实</text><text x=\"300\" y=\"211\">用　施于刑政，观其于百姓之利</text></g><text x=\"474\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15\">第三条才是分量所在：准在效验，不在谁说的</text><text x=\"350\" y=\"288\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.8\">他要的是一件谁拿去用都一样的标准件——像度量衡</text></svg>",
+   "svg": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">墨子那把尺：三道手续，准在效验</text><ellipse cx=\"128\" cy=\"128\" rx=\"76\" ry=\"26\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"1.6\" opacity=\"0.75\"/><path d=\"M62,142 C74,168 182,168 194,142\" style=\"fill:none;stroke:var(--ink)\" stroke-width=\"1.6\" opacity=\"0.55\"/><line x1=\"128\" y1=\"128\" x2=\"128\" y2=\"70\" style=\"stroke:var(--cinnabar-pure)\" stroke-width=\"1.8\"/><path d=\"M176,96 A66,66 0 0 1 196,124\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"198,130 188,120 197,116\" style=\"fill:var(--line)\"/><text x=\"128\" y=\"200\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15\">运钧之上而立朝夕</text><text x=\"128\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.85\">轮盘一直在转，</text><text x=\"128\" y=\"244\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.85\">方位就无从标起</text><line x1=\"238\" y1=\"58\" x2=\"238\" y2=\"270\" style=\"stroke:var(--line)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><g style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"><rect x=\"278\" y=\"62\" width=\"392\" height=\"46\" rx=\"6\"/><rect x=\"278\" y=\"122\" width=\"392\" height=\"46\" rx=\"6\"/></g><rect x=\"278\" y=\"182\" width=\"392\" height=\"46\" rx=\"6\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.6\"/><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\"><text x=\"300\" y=\"91\">本　上溯古者圣王之事</text><text x=\"300\" y=\"151\">原　下察百姓耳目之实</text><text x=\"300\" y=\"211\">用　施于刑政，观其于百姓之利</text></g><text x=\"474\" y=\"256\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15\">三条并列；第三条看的是施行的效果</text><text x=\"350\" y=\"288\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.8\">他要的是一件谁拿去用都一样的标准件——像度量衡</text></svg>",
    "caption": "转动的陶轮上标不出方位；墨子要的是一件不动的、谁拿去用都一样的标准件。"
   },
   {
    "type": "p",
-   "text": "而且他不是空口讲方法——他当场示范了一遍怎么用这把尺："
+   "text": "而且他不是空口讲方法——他当场拿第一条「圣王之事」示范了一遍："
   },
   {
    "type": "quote",
@@ -263,7 +263,7 @@
    "tone": "note",
    "label": "另一头也别读偏",
    "items": [
-    "墨子的三表也不是「圣王说过所以对」。第一表是溯源，第三表才是分量所在——他反复讲的是拿去施行、看它落在百姓身上是利是害，准在效验而不在权威。"
+    "墨子的三表也不是「圣王说过所以对」。第一表上溯圣王，确实借重古人；可他没有停在这里，还要查百姓的见闻，再拿去施行，看它落在百姓身上是利是害。三条要合起来用。"
    ]
   },
   {
@@ -295,7 +295,7 @@
    "items": [
     "本场会讲所据章节：《墨子·非命上》（/mo/mozi/28）、《庄子·齐物论》（/dao/zhuangzi-neipian/2）。本文引文均出自这两章，不跨章取材。",
     "「以明」旧注多解为以空明之心照之，文中从此解；另有读作「使之明白」者，语意相去甚远，此处存而不取。",
-    "墨子三表的现场是驳「执有命者」之说，文中所引桀纣汤武一段即其自用三表之例，均出自《非命上》本章。",
+    "墨子三表的现场是驳「执有命者」之说，文中所引桀纣汤武一段即其自用第一表（圣王之事）之例，均出自《非命上》本章。",
     "「䲡」即泥鳅，「蝍蛆」旧注多谓蜈蚣，「耆」通「嗜」；译文从通行注解，个别字训各家小有出入。",
     "同场另有《言辩，能明是非，还是辩无定准》一题，同据《齐物论》与《非命上》而三家入场，着眼于「辩之所止」；两篇可对看，此处不重复。"
    ]

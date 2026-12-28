@@ -1,11 +1,11 @@
 {
  "title": "命与力：两个人吵的，其实不是同一个「命」字",
  "subtitle": "孔子那一路的命是一条界线，墨子所非的命是一句借口——而两人在一件事上从不松口：不许人撒手不干",
- "centralIdea": "这场不是「世上到底有没有命」的争论。孔子一路的「命」是求得来与求不来之间的那条分际，是「知」的对象，用来止住不该求的那一头；墨子所非的「命」是另一副面孔——命富则富、命贫则贫，用来免去用力这件事。墨子判一句话不看它真不真，只看信了之后人还干不干活；孔子这一边的回应则始终落在人该怎么自处。两把刀砍在不同的层上，而底下共着一条线：谁也不许人把该做的事推给命。",
+ "centralIdea": "这场不只是「世上到底有没有命」的争论。孔子一路的「命」是求得来与求不来之间的那条分际，是「知」的对象，用来止住不该求的那一头；墨子所非的「命」是另一副面孔——命富则富、命贫则贫，用来免去用力这件事。墨子既说从来没人见过命，更要追问信了之后人还干不干活；孔子这一边的回应则始终落在人该怎么自处。两把刀砍在不同的层上，而底下共着一条线：谁也不许人把该做的事推给命。",
  "blocks": [
   {
    "type": "lead",
-   "text": "点开《命与力》，两句话摆在一起：孔子那边是「死生有命，富贵在天」，墨子那边是「执有命者之言不可不非，此天下之大害也」。第一眼像在争一个形上问题——世上到底有没有命。可两人谁也没停在这个问题上。孔子那边讲的是一个人怎么自处，墨子那边非的是一套流行说辞被人拿去做什么用。他们嘴里的「命」几乎不是同一个词。不先把这个字拆开，后面每一句都像在打空拳。这篇文章只做一件事：把它拆成两半，再看这两半之间还牵着哪几根线。"
+   "text": "点开《命与力》，两句话摆在一起：孔子那边是「死生有命，富贵在天」，墨子那边是「执有命者之言不可不非，此天下之大害也」。第一眼像在争一个形上问题——世上到底有没有命。墨子确实说过没有（见《非命中》），可两人用力最多的地方不在这里。孔子那边讲的是一个人怎么自处，墨子那边非的是一套流行说辞被人拿去做什么用。他们嘴里的「命」几乎不是同一个词。不先把这个字拆开，后面每一句都像在打空拳。这篇文章只做一件事：把它拆成两半，再看这两半之间还牵着哪几根线。"
   },
   {
    "type": "callout",
@@ -21,7 +21,7 @@
   },
   {
    "type": "p",
-   "text": "墨子开篇先摆的不是道理，是一个现象：当官的都想国家富、人口多、刑政治，结果偏偏得了贫、得了寡、得了乱。他给的诊断很具体——"
+   "text": "墨子开篇先摆的不是道理，是一个现象：古时候的王公大人都想国家富、人口多、刑政治，结果偏偏得了贫、得了寡、得了乱。他给的诊断很具体——"
   },
   {
    "type": "quote",
@@ -89,7 +89,7 @@
   },
   {
    "type": "p",
-   "text": "**墨子所非的「命」，是一句借口。**这里有个字要先看准：「非命」的非是动词，批驳、不认这套说法，不是断言「没有命」。他攻的是一个流行的说辞，不是一个宇宙论命题。而这说辞长什么样，他追到了出处上。上一世的穷民，贪于饮食、懒于做事，衣食不够、饥寒来了，不说「我不成器、干活不卖力」，只说——"
+   "text": "**墨子所非的「命」，是一句借口。**这里有个字要先看准：「非命」的非是动词，批驳、不认这套说法。墨子在《非命中》里也直说命是没有的，从来没人见过、听过；不过他攻得最重的，还是这套说辞的害处。而这说辞长什么样，他追到了出处上。上古的穷民，贪于饮食、懒于做事，衣食不够、饥寒来了，不说「我不成器、干活不卖力」，只说——"
   },
   {
    "type": "quote",
@@ -98,7 +98,7 @@
   },
   {
    "type": "p",
-   "text": "上一世的暴王，纵着耳目之欲，把国家丢了，不说「我不成器、为政不善」，只说——"
+   "text": "上古的暴王，纵着耳目之欲，把国家丢了，不说「我不成器、为政不善」，只说——"
   },
   {
    "type": "quote",
@@ -139,7 +139,7 @@
   {
    "type": "figure",
    "ftype": "structure",
-   "svg": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">墨子判一句话的三条刻度</text><rect x=\"40\" y=\"52\" width=\"620\" height=\"62\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"40\" y=\"126\" width=\"620\" height=\"62\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"40\" y=\"200\" width=\"620\" height=\"72\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><text x=\"76\" y=\"90\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">本</text><text x=\"76\" y=\"164\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">原</text><text x=\"76\" y=\"240\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">用</text><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\"><text x=\"120\" y=\"82\">上本之于古者圣王之事</text><text x=\"120\" y=\"156\">下原察百姓耳目之实</text><text x=\"120\" y=\"230\">废以为刑政，观其利</text></g><g style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.85\"><text x=\"120\" y=\"104\">往上查古书所记的先王之政</text><text x=\"120\" y=\"178\">往下察百姓亲眼所见亲耳所闻</text><text x=\"120\" y=\"252\">拿去施行，看它合不合国家百姓之利</text></g><text x=\"640\" y=\"240\" text-anchor=\"end\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"14\">重量全压在这一条</text></svg>",
+   "svg": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">墨子判一句话的三条刻度</text><rect x=\"40\" y=\"52\" width=\"620\" height=\"62\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"40\" y=\"126\" width=\"620\" height=\"62\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"40\" y=\"200\" width=\"620\" height=\"72\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><text x=\"76\" y=\"90\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">本</text><text x=\"76\" y=\"164\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">原</text><text x=\"76\" y=\"240\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">用</text><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\"><text x=\"120\" y=\"82\">上本之于古者圣王之事</text><text x=\"120\" y=\"156\">下原察百姓耳目之实</text><text x=\"120\" y=\"230\">废以为刑政，观其利</text></g><g style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.85\"><text x=\"120\" y=\"104\">往上查古书所记的先王之政</text><text x=\"120\" y=\"178\">往下察百姓亲眼所见亲耳所闻</text><text x=\"120\" y=\"252\">拿去施行，看它合不合国家百姓之利</text></g><text x=\"640\" y=\"240\" text-anchor=\"end\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"14\">说得最重的一条</text></svg>",
    "caption": "三表之中，墨子真正倚重的是最后一条——看它施行起来的后果。"
   },
   {
@@ -153,7 +153,7 @@
   },
   {
    "type": "p",
-   "text": "所以墨子自始至终没有去证明「命不存在」——他绕开了这件事，只问：信了它之后会怎样？"
+   "text": "墨子并不是没论过命存不存在：《非命中》就拿众人的耳目见闻来问，从古到今谁见过命、听过命的声音？可他逼得最紧的是另一问：信了它之后会怎样？"
   },
   {
    "type": "quote",
@@ -184,7 +184,7 @@
   {
    "type": "figure",
    "ftype": "insight",
-   "svg": "<svg viewBox=\"0 0 660 340\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">两把刀，砍在不同的层上</text><rect x=\"40\" y=\"56\" width=\"250\" height=\"112\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><rect x=\"370\" y=\"56\" width=\"250\" height=\"112\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"165\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">墨子问：信了会怎样</text><text x=\"165\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">上不听治，下不从事</text><text x=\"165\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">他量的是这套说法的用处</text><text x=\"165\" y=\"158\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——不问命有没有</text><text x=\"495\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">孔子答：人该怎么自处</text><text x=\"495\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">不知命，无以为君子也</text><text x=\"495\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">他说的是立身的前提</text><text x=\"495\" y=\"158\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——不接后果这条线</text><line x1=\"290\" y1=\"112\" x2=\"364\" y2=\"112\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\"/><rect x=\"40\" y=\"204\" width=\"580\" height=\"108\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"330\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">而在这一条上，两家从不松口</text><line x1=\"180\" y1=\"248\" x2=\"480\" y2=\"248\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"0.8\"/><text x=\"330\" y=\"276\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"19\">不许人把该做的事推给命</text><g style=\"fill:var(--ink)\" font-size=\"13\" text-anchor=\"middle\" opacity=\"0.85\"><text x=\"330\" y=\"300\">一个从正面说「敬而无失」，一个从反面堵「怠于从事」</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 660 340\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">两把刀，砍在不同的层上</text><rect x=\"40\" y=\"56\" width=\"250\" height=\"112\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><rect x=\"370\" y=\"56\" width=\"250\" height=\"112\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"165\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">墨子问：信了会怎样</text><text x=\"165\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">上不听治，下不从事</text><text x=\"165\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">他量的是这套说法的用处</text><text x=\"165\" y=\"158\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——最要紧的是后果</text><text x=\"495\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">孔子答：人该怎么自处</text><text x=\"495\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">不知命，无以为君子也</text><text x=\"495\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">他说的是立身的前提</text><text x=\"495\" y=\"158\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——不接后果这条线</text><line x1=\"290\" y1=\"112\" x2=\"364\" y2=\"112\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\"/><rect x=\"40\" y=\"204\" width=\"580\" height=\"108\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"330\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">而在这一条上，两家从不松口</text><line x1=\"180\" y1=\"248\" x2=\"480\" y2=\"248\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"0.8\"/><text x=\"330\" y=\"276\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"19\">不许人把该做的事推给命</text><g style=\"fill:var(--ink)\" font-size=\"13\" text-anchor=\"middle\" opacity=\"0.85\"><text x=\"330\" y=\"300\">一个从正面说「敬而无失」，一个从反面堵「怠于从事」</text></g></svg>",
    "caption": "问的与答的不落在同一层——而在最下面那一条上，两家其实站在一起。"
   },
   {
@@ -201,7 +201,7 @@
   },
   {
    "type": "p",
-   "text": "还有一层错身值得留意：两人举的例子根本不在同一堆里。墨子反复举的是治乱兴亡——"
+   "text": "还有一层错身值得留意：两人举的例子多半不在同一堆里。富贵贫贱两边都提到了，可墨子反复举的是治乱兴亡——"
   },
   {
    "type": "quote",
@@ -215,7 +215,7 @@
   },
   {
    "type": "p",
-   "text": "他量的这一段，确实是人做得动的。而子夏转述那句话所处理的，是「人皆有兄弟，我独亡」这一类事——有没有兄弟，不是努力可以挣来的。这一点若不看清，会以为他们在互相打岔。"
+   "text": "他量的这一段，在他看来是人做得动的。而子夏转述那句话所处理的，是「人皆有兄弟，我独亡」这一类事——有没有兄弟，不是努力可以挣来的。这一点若不看清，会以为他们在互相打岔。"
   },
   {
    "type": "h2",
@@ -230,8 +230,8 @@
    "ordered": true,
    "items": [
     "**都不许人把该做的事推给命。**墨子非命，反的是「命富则富，命贫则贫」那种躺平的说辞；而孔子这一路，「死生有命」的下一句紧接着就是「君子敬而无失，与人恭而有礼」——把人推回做得到的事上。两句的方向其实一致，只是一个从正面说，一个从反面堵。",
-    "**两边的落点都在人事上。**《论语》最末一章讲从政，说的是「因民之所利而利之」，是谨权量、审法度、修废官、兴灭国、继绝世、举逸民，桩桩要去办；墨子那边更直白——王公大人蚤朝晏退、农夫蚤出暮入，凭的是同一个信念：「彼以为强必治，不强必乱」。",
-    "**甲所攻的，多半是乙的末流而不是乙本人。**墨子攻的那副面孔——「命，虽强劲，何益哉」——恰恰是孔子这一路最要防的读法：把「知命」读成「认了」。两人真正对立的地方，比看上去窄得多。"
+    "**两边的落点都在人事上。**《论语》最末一篇讲为政，说的是「因民之所利而利之」，是谨权量、审法度、修废官、兴灭国、继绝世、举逸民，桩桩要去办；墨子那边更直白——王公大人蚤朝晏退、农夫蚤出暮入，凭的是同一个信念：「彼以为强必治，不强必乱」。",
+    "**甲所攻的，和乙自己所说的，不全是一回事。**墨子在《公孟》里确实点名批儒者「以命为有」，说这足以丧天下。可他攻的那副面孔——「命，虽强劲，何益哉」——恰恰是孔子这一路最要防的读法：把「知命」读成「认了」。两人真正对立的地方，比看上去窄得多。"
    ]
   },
   {
@@ -246,11 +246,11 @@
    "type": "list",
    "items": [
     "**命**——孔子这一路的命是所遇的分际，是「知」的对象；墨子所非的命是「命富则富，命贫则贫」以下那一套（命既已定，虽强劲何益）。前者用来止住不该求的那一头，后者用来免去用力这件事。",
-    "**非**——「非命」的非是动词：批驳、不认这套说法，不是断言「没有命」。",
+    "**非**——「非命」的非是动词：批驳、不认这套说法。《非命中》还直说命是没有的。",
     "**知**——「知命」的知是分辨得清，不是「知道有这么回事」，更不是「认了」。这个字读偏，孔子那一路就翻了个面。",
     "**强／力**——墨子的强力不是气力，是「疾从事」：上勤于听治，下勤于从事。它的反面词不是弱，是怠。",
     "**仪**——标准、准绳，墨家立言的法度。三表就是这把尺上的三条刻度。",
-    "**本·原·用**——三表各自的方向：往上查古书所记，往下察百姓所见所闻，最后看施行的效果。墨子的重量全压在最后一条。"
+    "**本·原·用**——三表各自的方向：往上查古书所记，往下察百姓所见所闻，最后看施行的效果。墨子说得最重的是最后一条。"
    ]
   },
   {
@@ -271,11 +271,11 @@
   },
   {
    "type": "p",
-   "text": "所以这场辩的落点不在有没有命，在这个词被谁、在什么时候拿出来用。孔子这边把它用在事已至此、无可如何的地方，用完立刻转回「敬而无失」；墨子所非的那一套，是把它提前搬到事情还没做之前，用来省掉做事这一步。两人所对治的病本就不同：一个治的是分不清可求与不可求而白费力气，一个治的是拿一句定分之说把人的力气先卸掉。至于成败究竟系于何处，此处不代读者判定，也不作任何命理之说。"
+   "text": "所以这场辩的落点不只在有没有命，更在这个词被谁、在什么时候拿出来用。孔子这边把它用在事已至此、无可如何的地方，用完立刻转回「敬而无失」；墨子所非的那一套，是事前拿它省掉做事这一步，事后再拿它替失败盖章。两人所对治的病本就不同：一个治的是分不清可求与不可求而白费力气，一个治的是拿一句定分之说把人的力气先卸掉。至于成败究竟系于何处，此处不代读者判定，也不作任何命理之说。"
   },
   {
    "type": "p",
-   "text": "看清了这一层，再回到辩论页上那几轮往复：为什么墨子每一句都在问「信了会怎样」而从不问「命是什么」，为什么孔子这一边的回应总是掉头去讲君子如何自立——大约都能对上号了。"
+   "text": "看清了这一层，再回到辩论页上那几轮往复：为什么墨子在这里总要追问「信了会怎样」，为什么孔子这一边的回应总是掉头去讲君子如何自立——大约都能对上号了。"
   },
   {
    "type": "refs",

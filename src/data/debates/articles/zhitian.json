@@ -1,11 +1,11 @@
 {
- "title": "知天可求否：三边都说「知天」，说的却是三件事",
- "subtitle": "《系辞》观其象，荀子尽其分，庄子止其畛——没有一方主张预知，争的是「知」这个动作该朝哪儿去、到哪儿为止",
- "centralIdea": "这场不是「天有没有规律、人能不能认识它」的现代问法，三边也没有一方反对知：《系辞》说知幽明之故，荀子自己也说「夫是之谓知天」，庄子说知止其所不知。分歧在于三种给「知」画界的画法——《系辞》从看得见的入手而落点在开物成务、在乐天知命故不忧，不许人把知滑成预知；荀子把边钉在「见象之可以期者」，并把「知天」整个改写成尽人；庄子嫌的不是知得多，是划线这个动作本身。而三人的「知」的正面样子，都指向如何自处，没有一处指向预测。",
+ "title": "知天可求否：三边都谈「知天」，说的却是三件事",
+ "subtitle": "《系辞》观其象，荀子尽其分，庄子止其畛——这场不争能不能预知，争的是「知」这个动作该朝哪儿去、到哪儿为止",
+ "centralIdea": "这场不是「天有没有规律、人能不能认识它」的现代问法，三边也没有一方反对知：《系辞》说知幽明之故，荀子自己也说「夫是之谓知天」，庄子说知止其所不知。分歧在于三种给「知」画界的画法——《系辞》从看得见的入手而落点在开物成务、在乐天知命故不忧（它别处也讲「神以知来」，本场只带过一句）；荀子把边钉在「见象之可以期者」，并把「知天」整个改写成尽人；庄子嫌的不是知得多，是划线这个动作本身。而本场末一轮三人各引的那句「知」，都指向如何自处。",
  "blocks": [
   {
    "type": "lead",
-   "text": "点开《知天可求否》，三句话摆在一起：《系辞》说仰观俯察便「知幽明之故」，荀子说「唯圣人为不求知天」，庄子说六合之外「存而不论」。第一眼像一方主张能知、一方主张不能知。可有意思的是：三边都用了「知天」两个字——荀子自己就说过「夫是之谓知天」。所以这里没有主知与反知两派，只有三种给「知」画界的画法。这篇文章只做一件事：把三条界线画出来给你看。"
+   "text": "点开《知天可求否》，三句话摆在一起：《系辞》说仰观俯察便「知幽明之故」，荀子说「唯圣人为不求知天」，庄子说六合之外「存而不论」。第一眼像一方主张能知、一方主张不能知。可有意思的是：三边都在讲「知」——连荀子自己也说过「夫是之谓知天」。所以这里没有主知与反知两派，只有三种给「知」画界的画法。这篇文章只做一件事：把三条界线画出来给你看。"
   },
   {
    "type": "callout",
@@ -35,7 +35,7 @@
    "type": "figure",
    "ftype": "立场对照",
    "caption": "三条界线：观其象、尽其分、止其畛。",
-   "svg": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三家都说「知天」，三个「知」不是一件事</text><rect x=\"20\" y=\"56\" width=\"208\" height=\"220\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"246\" y=\"56\" width=\"208\" height=\"220\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"472\" y=\"56\" width=\"208\" height=\"220\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"124\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"18\">《系辞》</text><text x=\"350\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"19\">荀 子</text><text x=\"576\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"19\">庄 子</text><line x1=\"48\" y1=\"102\" x2=\"200\" y2=\"102\" style=\"stroke:var(--line)\" stroke-width=\"0.9\"/><line x1=\"274\" y1=\"102\" x2=\"426\" y2=\"102\" style=\"stroke:var(--line)\" stroke-width=\"0.9\"/><line x1=\"500\" y1=\"102\" x2=\"652\" y2=\"102\" style=\"stroke:var(--line)\" stroke-width=\"0.9\"/><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"23\" text-anchor=\"middle\"><text x=\"124\" y=\"142\">观其象</text><text x=\"350\" y=\"142\">尽其分</text><text x=\"576\" y=\"142\">止其畛</text></g><g style=\"fill:var(--ink)\" font-size=\"13.5\" text-anchor=\"middle\" opacity=\"0.85\"><text x=\"124\" y=\"182\">仰观俯察，通显与隐</text><text x=\"124\" y=\"204\">落点在开物成务</text><text x=\"350\" y=\"182\">只取可期之象</text><text x=\"350\" y=\"204\">把「知天」改写成尽人</text><text x=\"576\" y=\"182\">一分辩便已入畛</text><text x=\"576\" y=\"204\">知止于所不知</text></g><g style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"14\" text-anchor=\"middle\"><text x=\"124\" y=\"250\">知幽明之故</text><text x=\"350\" y=\"250\">唯圣人为不求知天</text><text x=\"576\" y=\"250\">存而不论</text></g></svg>"
+   "svg": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三家都谈「知天」，三个「知」不是一件事</text><rect x=\"20\" y=\"56\" width=\"208\" height=\"220\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"246\" y=\"56\" width=\"208\" height=\"220\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"472\" y=\"56\" width=\"208\" height=\"220\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"124\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"18\">《系辞》</text><text x=\"350\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"19\">荀 子</text><text x=\"576\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"19\">庄 子</text><line x1=\"48\" y1=\"102\" x2=\"200\" y2=\"102\" style=\"stroke:var(--line)\" stroke-width=\"0.9\"/><line x1=\"274\" y1=\"102\" x2=\"426\" y2=\"102\" style=\"stroke:var(--line)\" stroke-width=\"0.9\"/><line x1=\"500\" y1=\"102\" x2=\"652\" y2=\"102\" style=\"stroke:var(--line)\" stroke-width=\"0.9\"/><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"23\" text-anchor=\"middle\"><text x=\"124\" y=\"142\">观其象</text><text x=\"350\" y=\"142\">尽其分</text><text x=\"576\" y=\"142\">止其畛</text></g><g style=\"fill:var(--ink)\" font-size=\"13.5\" text-anchor=\"middle\" opacity=\"0.85\"><text x=\"124\" y=\"182\">仰观俯察，通显与隐</text><text x=\"124\" y=\"204\">落点在开物成务</text><text x=\"350\" y=\"182\">只取可期之象</text><text x=\"350\" y=\"204\">把「知天」改写成尽人</text><text x=\"576\" y=\"182\">一分辩便已入畛</text><text x=\"576\" y=\"204\">知止于所不知</text></g><g style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"14\" text-anchor=\"middle\"><text x=\"124\" y=\"250\">知幽明之故</text><text x=\"350\" y=\"250\">唯圣人为不求知天</text><text x=\"576\" y=\"250\">存而不论</text></g></svg>"
   },
   {
    "type": "p",
@@ -51,7 +51,7 @@
    "tone": "warn",
    "label": "幽明二字",
    "items": [
-    "「幽明」不是阴间与阳间。幽是隐而未显，明是显而可见；「知幽明之故」说的是通得过显与隐之间的那个缘故，与通灵、预言无涉。同一章紧接着还有一句必须合看——「旁行而不流，乐天知命，故不忧」：所谓知，是安于所处而不忧，**不是预先知道将要发生什么**。"
+    "「幽明」不是阴间与阳间。幽是隐而未显，明是显而可见；「知幽明之故」说的是通得过显与隐之间的那个缘故，与通灵、预言无涉。同一章后面还有一句必须合看——「旁行而不流，乐天知命，故不忧」：这里的知命，**是安于所处而不忧**。《系辞》别章确有「神以知来」的话，那是讲蓍草占问，另是一层。"
    ]
   },
   {
@@ -69,7 +69,7 @@
   },
   {
    "type": "p",
-   "text": "要紧的是这句不是「知不到」，是「不该往那儿使劲」。他上文刚讲完天、地、人各有职分，这句是接着说：那一段是天的职分，不归人。所以他给可知的范围钉了一道边——"
+   "text": "要紧的是这句不只在说「知不到」（上一句确有「莫知其无形」），更在说「不该往那儿使劲」。他上文刚讲完天、地、人各有职分，这句是接着说：那一段是天的职分，不归人。所以他给可知的范围钉了一道边——"
   },
   {
    "type": "quote",
@@ -101,7 +101,7 @@
    "type": "figure",
    "ftype": "分歧结构图",
    "caption": "两处交火：荀子钉边，庄子攻立象这个动作。",
-   "svg": "<svg viewBox=\"0 0 660 330\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">两处交火：一处钉边，一处攻动作</text><rect x=\"40\" y=\"56\" width=\"250\" height=\"106\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><rect x=\"370\" y=\"56\" width=\"250\" height=\"106\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"165\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15.5\">荀子：给可知的范围钉边</text><text x=\"165\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">能记取的只是见象之</text><text x=\"165\" y=\"134\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">可以期者，余不列入</text><text x=\"495\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15.5\">《系辞》：自陈本业</text><text x=\"495\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">易所通的是人事的开</text><text x=\"495\" y=\"134\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">与成，本不窥天何以如此</text><line x1=\"290\" y1=\"109\" x2=\"364\" y2=\"109\" style=\"stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\"/><rect x=\"40\" y=\"196\" width=\"250\" height=\"106\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><rect x=\"370\" y=\"196\" width=\"250\" height=\"106\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"165\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15.5\">庄子：攻「立象」这个动作</text><text x=\"165\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">一落分辩就必有所不见，</text><text x=\"165\" y=\"274\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">愈辩，看不见的愈多</text><text x=\"495\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15.5\">《系辞》：正因言不尽意</text><text x=\"495\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">才立象；象不是辩，</text><text x=\"495\" y=\"274\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">故不落进是非之畛</text><line x1=\"290\" y1=\"249\" x2=\"364\" y2=\"249\" style=\"stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\"/></svg>"
+   "svg": "<svg viewBox=\"0 0 660 330\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">两处交火：一处钉边，一处攻动作</text><rect x=\"40\" y=\"56\" width=\"250\" height=\"106\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><rect x=\"370\" y=\"56\" width=\"250\" height=\"106\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"165\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15.5\">荀子：给可知的范围钉边</text><text x=\"165\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">能记取的只是见象之</text><text x=\"165\" y=\"134\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">可以期者，余不列入</text><text x=\"495\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15.5\">《系辞》：自陈本业</text><text x=\"495\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">易所通的是人事的开</text><text x=\"495\" y=\"134\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">与成，明天道而察民情</text><line x1=\"290\" y1=\"109\" x2=\"364\" y2=\"109\" style=\"stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\"/><rect x=\"40\" y=\"196\" width=\"250\" height=\"106\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><rect x=\"370\" y=\"196\" width=\"250\" height=\"106\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"165\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15.5\">庄子：攻「立象」这个动作</text><text x=\"165\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">一落分辩就必有所不见，</text><text x=\"165\" y=\"274\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">愈辩，看不见的愈多</text><text x=\"495\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15.5\">《系辞》：正因言不尽意</text><text x=\"495\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">才立象；象不是辩，</text><text x=\"495\" y=\"274\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">故不落进是非之畛</text><line x1=\"290\" y1=\"249\" x2=\"364\" y2=\"249\" style=\"stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\"/></svg>"
   },
   {
    "type": "p",
@@ -118,7 +118,7 @@
   },
   {
    "type": "p",
-   "text": "开物成务——开通事物、办成事情，全是往做事上说的。这一手实际上接受了荀子画的界，再说自己一直在界内。两边于是不像正反，倒像各认各的地界。"
+   "text": "开物成务——开通事物、办成事情，全是往做事上说的。同章还说「明于天之道，而察于民之故」：天道它是要明的，只是落点在民事。它没有接受荀子画的界，只说明观天原是为了人间的事。两边于是不像正反，倒像从两头往人事上走。"
   },
   {
    "type": "p",
@@ -184,13 +184,13 @@
    "type": "figure",
    "ftype": "联系图",
    "caption": "三种知的正面样子，都落在如何自处上。",
-   "svg": "<svg viewBox=\"0 0 680 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"340\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三种「知」的正面样子，都不指向预测</text><circle cx=\"150\" cy=\"112\" r=\"44\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><circle cx=\"340\" cy=\"112\" r=\"44\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><circle cx=\"530\" cy=\"112\" r=\"44\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><text x=\"150\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"17\">《系辞》</text><text x=\"340\" y=\"119\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"19\">荀子</text><text x=\"530\" y=\"119\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"19\">庄子</text><g style=\"fill:var(--ink)\" font-size=\"13.5\" text-anchor=\"middle\" opacity=\"0.88\"><text x=\"150\" y=\"184\">乐天知命故不忧，</text><text x=\"150\" y=\"204\">安土敦乎仁</text><text x=\"340\" y=\"184\">行曲治、养曲适、</text><text x=\"340\" y=\"204\">生不伤</text><text x=\"530\" y=\"184\">注焉而不满，</text><text x=\"530\" y=\"204\">酌焉而不竭</text></g><line x1=\"150\" y1=\"222\" x2=\"150\" y2=\"244\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><line x1=\"340\" y1=\"222\" x2=\"340\" y2=\"244\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><line x1=\"530\" y1=\"222\" x2=\"530\" y2=\"244\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><line x1=\"150\" y1=\"244\" x2=\"530\" y2=\"244\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"340\" y=\"278\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"16\">三处说的都是如何自处，没有一处说预先知道会怎样</text></svg>"
+   "svg": "<svg viewBox=\"0 0 680 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"340\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三句「知」的正面样子，都不指向预测</text><circle cx=\"150\" cy=\"112\" r=\"44\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><circle cx=\"340\" cy=\"112\" r=\"44\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><circle cx=\"530\" cy=\"112\" r=\"44\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><text x=\"150\" y=\"108\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"17\">《系辞》</text><text x=\"340\" y=\"119\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"19\">荀子</text><text x=\"530\" y=\"119\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"19\">庄子</text><g style=\"fill:var(--ink)\" font-size=\"13.5\" text-anchor=\"middle\" opacity=\"0.88\"><text x=\"150\" y=\"184\">乐天知命故不忧，</text><text x=\"150\" y=\"204\">安土敦乎仁</text><text x=\"340\" y=\"184\">行曲治、养曲适、</text><text x=\"340\" y=\"204\">生不伤</text><text x=\"530\" y=\"184\">注焉而不满，</text><text x=\"530\" y=\"204\">酌焉而不竭</text></g><line x1=\"150\" y1=\"222\" x2=\"150\" y2=\"244\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><line x1=\"340\" y1=\"222\" x2=\"340\" y2=\"244\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><line x1=\"530\" y1=\"222\" x2=\"530\" y2=\"244\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><line x1=\"150\" y1=\"244\" x2=\"530\" y2=\"244\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"340\" y=\"278\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"16\">三处说的都是如何自处，没有一处说预先知道会怎样</text></svg>"
   },
   {
    "type": "list",
    "ordered": true,
    "items": [
-    "**三种「知」的正面样子，没有一处指向预测。**荀子自道的知天是「其行曲治，其养曲适，其生不伤」——行事治办、供养得当、生长不受伤害；《系辞》的是「乐天知命，故不忧」与「安土敦乎仁，故能爱」；庄子的是「注焉而不满，酌焉而不竭，而不知其所由来」的葆光。三处说的都是如何自处，这也许才是「知天」在先秦的实际重量。",
+    "**三句「知」的正面样子，没有一处指向预测。**荀子自道的知天是「其行曲治，其养曲适，其生不伤」——行事治办、供养得当、生命不受伤害；《系辞》的是「乐天知命，故不忧」与「安土敦乎仁，故能爱」；庄子的是「注焉而不满，酌焉而不竭，而不知其所由来」的葆光。三处说的都是如何自处，这也许才是「知天」在先秦的实际重量。",
     "**荀子与庄子，共用同一个动作。**都在给追问画界：一个说无用之辩弃而不治，一个说六合之外存而不论。所以他们之间不是要不要设限之争，只是限设在哪里、凭什么理由。",
     "**《系辞》与庄子，共认同一个困难。**庄子说「辩也者，有不见也」，《系辞》说「书不尽言，言不尽意」——两人都承认言辩兜不住要说的东西。共用一个前提，走出两条路：一个据此不论，一个据此立象。"
    ]
@@ -202,7 +202,7 @@
   {
    "type": "quote",
    "original": "其行曲治，其养曲适，其生不伤，夫是之谓知天",
-   "translation": "行事处处治办得当，供养处处适宜，生长不受损伤，这就叫做知天。"
+   "translation": "行事处处治办得当，供养处处适宜，生命不受损伤，这就叫做知天。"
   },
   {
    "type": "p",
@@ -233,7 +233,7 @@
   },
   {
    "type": "pull",
-   "text": "三边都说「知天」，说的却是三件事：观其象、尽其分、止其畛。"
+   "text": "三边都谈「知天」，说的却是三件事：观其象、尽其分、止其畛。"
   },
   {
    "type": "p",
@@ -241,13 +241,13 @@
   },
   {
    "type": "p",
-   "text": "看清了这一层，再回到辩论页上那几轮往复，为什么《系辞》一方从不接「能不能预知」的话头、为什么荀子说「不求知天」之后又自己说「夫是之谓知天」、为什么庄子的诘难总落在动作而不落在结论上——大约都能对上号了。至于天之所以然究竟可求与否，此处不代读者判定，也不作任何预测之说。"
+   "text": "看清了这一层，再回到辩论页上那几轮往复，为什么《系辞》一方提了「神以知来」，却把知命落在不忧上、为什么荀子说「不求知天」之后又自己说「夫是之谓知天」、为什么庄子的诘难总落在动作而不落在结论上——大约都能对上号了。至于天之所以然究竟可求与否，此处不代读者判定，也不作任何预测之说。"
   },
   {
    "type": "refs",
    "items": [
     "本篇为站内辩题「知天可求否」的白话讲解，所据章节即该场各轮引文所在：《系辞上》第四章·第十一章·第十二章、《荀子·天论》、《庄子·齐物论》《养生主》，均见站内原文。",
-    "引文逐字取自站内原文，白话为对照直译。《系辞》底本按站内九章分法，章次以站内为准；《荀子》「日切瑳而不舍」的「瑳」照站内底本录。",
+    "引文逐字取自站内原文，白话为对照直译。《系辞上》站内分十二章，章次以站内为准；《荀子》「日切瑳而不舍」的「瑳」照站内底本录。",
     "《系辞》旧题孔子作，今多以为战国以下所集，非一人一时之笔；此为学界通说，本篇只作交代，不细考其成书。",
     "本篇为思想史层面的研习文字：只讲三家如何给「知」画界。不涉占法，不教推算，不作预测或吉凶断语，不作趋避之说。",
     "「幽明」作隐显解、「畛」作界限解、「志」作记取解，均据上下文与站内注疏训读，不作现代引申。",

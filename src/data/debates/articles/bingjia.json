@@ -5,7 +5,7 @@
  "blocks": [
   {
    "type": "lead",
-   "text": "前面几场辩,都是兵家与别派对讲;这一场是兵家自己人坐在一起。孙子、吴子、尉缭子三部书都被收进后世的「武经七书」,同属一门,而问「用兵的根本在哪里」,答案却是三个方向:一个说在临阵的变,一个说在国内的本,一个说在号令刑赏之制。最容易读岔的地方,是把这三个答案当成三种打法在较量。真读进去会发现,他们回答的根本不是同一个问题;而更值得看的一层是——三家的书里其实都装着另外两家的东西。分歧不在有没有,在把哪一样排在第一位。"
+   "text": "兵家在别的场次里,多是与别派对讲;这一场是兵家自己人坐在一起。孙子、吴子、尉缭子三部书都被收进后世的「武经七书」,同属一门,而问「用兵的根本在哪里」,答案却是三个方向:一个说在临阵的变,一个说在国内的本,一个说在号令刑赏之制。最容易读岔的地方,是把这三个答案当成三种打法在较量。真读进去会发现,他们回答的根本不是同一个问题;而更值得看的一层是——三家的书里其实都装着另外两家的东西。分歧不在有没有,在把哪一样排在第一位。"
   },
   {
    "type": "h2",
@@ -17,7 +17,7 @@
   },
   {
    "type": "p",
-   "text": "孙子(孙武,春秋末年吴国将领,其书成篇年代学界仍有争议)写的是给决策者与将领看的通论;吴子(吴起,约前 440—前 381,先仕魏、后仕楚,是三人中留下事迹最多的一位)的书是问答体,答的多是魏文侯、武侯这样的君主,所以话头常从「治国」起;《尉缭子》旧有伪托之疑,1972 年山东临沂银雀山汉墓出土的竹简中有其残篇,可知其书不致晚出,但作者与成书仍无定论——此处只就书中所言而论。"
+   "text": "孙子(孙武,春秋末年吴国将领,其书成篇年代学界仍有争议)写的是给决策者与将领看的通论;吴子(吴起,约前 440—前 381,先后仕鲁、魏、楚,是三人中留下事迹最多的一位)的书是问答体,答的多是魏文侯、武侯这样的君主,所以话头常从「治国」起;《尉缭子》旧有伪托之疑,1972 年山东临沂银雀山汉墓出土的竹简中有其残篇,可知其书不致晚出,但作者与成书仍无定论——此处只就书中所言而论。"
   },
   {
    "type": "callout",
@@ -38,11 +38,11 @@
   {
    "type": "quote",
    "original": "兵者，诡道也",
-   "translation": "用兵是一条要变的路。"
+   "translation": "用兵,是一条诡诈多变的路。"
   },
   {
    "type": "p",
-   "text": "这个「诡」是变,不是品行上的奸诈——能而示之不能、近而示之远,说的是不循定法、随敌而改,属于判断与信息的事。他要的取效之处,在虚实之变。"
+   "text": "这个「诡」是诡诈多变——能打装作不能打,要逼近装作要远去,都是做给敌人看的假象,再随敌情改打法。它说的是对敌的手段,不是称许做人奸诈。他要的取效之处,在虚实之变。"
   },
   {
    "type": "p",
@@ -83,7 +83,7 @@
   {
    "type": "list",
    "items": [
-    "**诡**——孙子的诡是变:示形、因利制权,不循定法而已。读成奸诈,他整篇的重心就偏了。",
+    "**诡**——孙子的诡是诡诈多变:做出假象给敌人看(示形),看准有利处随机应变(因利制权)。说的是对敌的手段,不是做人的品行。",
     "**势**——不是气势。「求之于势,不责于人」是把成效放在形势的安排上,不寄望某几个人的勇怯;所以他讲激水漂石、转圆石于千仞之山,讲的都是位置与落差。",
     "**治**——吴子答「兵以何为胜」曰「以治为胜」,这个治是治军:训练、纪律、上下相安。与他讲「图国」时的治国之治相连而不相同,一个是内部的整齐,一个是国之本。",
     "**文德**——「内修文德」的文德不是文辞修养,指教化与礼义的一面,与武备对举。",
@@ -101,7 +101,7 @@
   {
    "type": "quote",
    "original": "兵以何为胜？」起对曰：「以治为胜",
-   "translation": "「军队靠什么取效?」吴起答:「靠整治。」"
+   "translation": "「军队靠什么取胜?」吴起答:「靠治理得严整。」"
   },
   {
    "type": "p",
@@ -109,7 +109,7 @@
   },
   {
    "type": "p",
-   "text": "尉缭子从另一侧压过来:权变须有所附丽。"
+   "text": "尉缭子从另一侧压过来:应变也要有个依托。"
   },
   {
    "type": "quote",
@@ -140,7 +140,7 @@
   },
   {
    "type": "p",
-   "text": "《图国》说得很细:不和于国,不可以出军;不和于军,不可以出阵;不和于阵,不可以进战;不和于战,不可以决胜——四层「不和」层层挡着。法制周审固不可少,但四和不立,只拿刑赏驱使,士未必肯用命。"
+   "text": "《图国》说得很细:不和于国,不可以出军;不和于军,不可以出阵;不和于阵,不可以进战;不和于战,不可以决胜——四层「不和」层层挡着。法制周审固不可少,但这四层不和,只拿刑赏驱使,士未必肯用命。"
   },
   {
    "type": "p",
@@ -149,7 +149,7 @@
   {
    "type": "quote",
    "original": "知之者胜，不知者不胜",
-   "translation": "懂得这五项的能取效,不懂的不能。"
+   "translation": "真正懂得这五项的能取胜,不懂的不能。"
   },
   {
    "type": "p",
@@ -224,11 +224,11 @@
   },
   {
    "type": "p",
-   "text": "第三,被看作文德一路的吴子,自己的治军也全靠赏罚与法令:「进有重赏,退有重刑」是他的话,「法令不明、赏罚不信,虽有百万何益于用」也是他的话。他甚至把训练排在最前——「用兵之法,教戒为先」,一人学战教成十人,十人教成百人,一路推到三军。"
+   "text": "第三,被看作文德一路的吴子,自己的治军也全靠赏罚与法令:「进有重赏,退有重刑」是他的话,「若法令不明,赏罚不信……虽有百万,何益于用」也是他的话。他甚至把训练排在最前——「用兵之法,教戒为先」,一人学战教成十人,十人教成百人,一路推到三军。"
   },
   {
    "type": "figure",
-   "svg": "<svg viewBox=\"0 0 700 268\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\" font-weight=\"600\">同样三样东西，三种排序——三家书里其实都有</text><text x=\"215\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\" font-weight=\"600\">孙子</text><text x=\"390\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\" font-weight=\"600\">吴子</text><text x=\"565\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\" font-weight=\"600\">尉缭子</text><line x1=\"20\" y1=\"82\" x2=\"680\" y2=\"82\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"30\" y=\"112\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">人心与教化</text><text x=\"215\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">五事之首：道</text><text x=\"390\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">图国之本：先教百姓</text><text x=\"565\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">先亲爱而后律其身</text><line x1=\"20\" y1=\"138\" x2=\"680\" y2=\"138\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"30\" y=\"168\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">号令与法制</text><text x=\"215\" y=\"168\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">五事之末：法</text><text x=\"390\" y=\"168\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">法令不明则无用</text><text x=\"565\" y=\"168\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">号令明，法制审</text><line x1=\"20\" y1=\"194\" x2=\"680\" y2=\"194\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"30\" y=\"224\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">临阵之变</text><text x=\"215\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">诡道·奇正·任势</text><text x=\"390\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">四轻二重一信</text><text x=\"565\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">发能中利，动则有功</text><line x1=\"20\" y1=\"240\" x2=\"680\" y2=\"240\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"350\" y=\"260\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">分歧不在有无，在把哪一样排在第一位</text></svg>",
+   "svg": "<svg viewBox=\"0 0 700 268\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\" font-weight=\"600\">同样三样东西，三种排序——三家书里其实都有</text><text x=\"215\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\" font-weight=\"600\">孙子</text><text x=\"390\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\" font-weight=\"600\">吴子</text><text x=\"565\" y=\"62\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\" font-weight=\"600\">尉缭子</text><line x1=\"20\" y1=\"82\" x2=\"680\" y2=\"82\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"30\" y=\"112\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">人心与教化</text><text x=\"215\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">五事之首：道</text><text x=\"390\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">图国之本：先教百姓</text><text x=\"565\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">先亲爱而后律其身</text><line x1=\"20\" y1=\"138\" x2=\"680\" y2=\"138\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"30\" y=\"168\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">号令与法制</text><text x=\"215\" y=\"168\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">五事之末：法</text><text x=\"390\" y=\"168\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">法令不明则无用</text><text x=\"565\" y=\"168\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">号令明，法制审</text><line x1=\"20\" y1=\"194\" x2=\"680\" y2=\"194\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"30\" y=\"224\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">临阵之变</text><text x=\"215\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">诡道·奇正·任势</text><text x=\"390\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">因形用权</text><text x=\"565\" y=\"224\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">正兵贵先，奇兵贵后</text><line x1=\"20\" y1=\"240\" x2=\"680\" y2=\"240\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"350\" y=\"260\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12\">分歧不在有无，在把哪一样排在第一位</text></svg>",
    "caption": "同样三样东西,三种排序:三家书里其实都有,只是次第不同。",
    "ftype": "对照图"
   },
@@ -246,7 +246,7 @@
   },
   {
    "type": "figure",
-   "svg": "<svg viewBox=\"0 0 700 216\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\" font-weight=\"600\">三层不重合，故往复常像各答各的</text><rect x=\"40\" y=\"46\" width=\"620\" height=\"44\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"70\" y=\"74\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">本</text><text x=\"140\" y=\"74\" style=\"fill:var(--ink)\" font-size=\"13\">国内先立：教百姓、亲万民、四和既立而后出军</text><text x=\"640\" y=\"74\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"12\">吴子</text><rect x=\"40\" y=\"102\" width=\"620\" height=\"44\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"70\" y=\"130\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">制</text><text x=\"140\" y=\"130\" style=\"fill:var(--ink)\" font-size=\"13\">号令明、法制审、赏罚立于前后，众乃可使</text><text x=\"640\" y=\"130\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"12\">尉缭子</text><rect x=\"40\" y=\"158\" width=\"620\" height=\"44\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"70\" y=\"186\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">变</text><text x=\"140\" y=\"186\" style=\"fill:var(--ink)\" font-size=\"13\">临阵知敌而制其变：因利制权、择人而任势</text><text x=\"640\" y=\"186\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"12\">孙子</text></svg>",
+   "svg": "<svg viewBox=\"0 0 700 216\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\" font-weight=\"600\">三层不重合，故往复常像各答各的</text><rect x=\"40\" y=\"46\" width=\"620\" height=\"44\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"70\" y=\"74\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">本</text><text x=\"140\" y=\"74\" style=\"fill:var(--ink)\" font-size=\"13\">国内先立：教百姓、亲万民、先和于国而后出军</text><text x=\"640\" y=\"74\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"12\">吴子</text><rect x=\"40\" y=\"102\" width=\"620\" height=\"44\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"70\" y=\"130\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">制</text><text x=\"140\" y=\"130\" style=\"fill:var(--ink)\" font-size=\"13\">号令明、法制审、赏罚立于前后，众乃可使</text><text x=\"640\" y=\"130\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"12\">尉缭子</text><rect x=\"40\" y=\"158\" width=\"620\" height=\"44\" rx=\"8\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"70\" y=\"186\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13\" font-weight=\"600\">变</text><text x=\"140\" y=\"186\" style=\"fill:var(--ink)\" font-size=\"13\">临阵知敌而制其变：因利制权、择人而任势</text><text x=\"640\" y=\"186\" text-anchor=\"end\" style=\"fill:var(--ink-faint)\" font-size=\"12\">孙子</text></svg>",
    "caption": "三层不重合:本、制、变各在一处,故往复常像各答各的。",
    "ftype": "结构图"
   },
@@ -263,7 +263,7 @@
    "tone": "warn",
    "label": "读法提醒",
    "items": [
-    "这三部书都长在战国的处境里,谈的是那个时代的军制、征发与战法。此处只作思想史与文本的对看:不取为用兵之实操,也不引申为今日的竞争、管理或谋略之术。书中如实呈现的严刻处(如以刑赏驱众、连坐之法),此处照其本来面目呈现,只为看清其论证的走向与代价。《尉缭子》成书存疑一节,已在前文标出。"
+    "这三部书长在春秋末到战国的处境里,谈的是那个时代的军制、征发与战法。此处只作思想史与文本的对看:不取为用兵之实操,也不引申为今日的竞争、管理或谋略之术。书中如实呈现的严刻处(如以刑赏驱众、连坐之法),此处照其本来面目呈现,只为看清其论证的走向与代价。《尉缭子》成书存疑一节,已在前文标出。"
    ]
   },
   {

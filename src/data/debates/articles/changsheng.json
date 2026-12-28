@@ -1,11 +1,11 @@
 {
  "title": "长生这个话头,道门自己就没说到一处去",
  "subtitle": "丹经问造化有没有规矩,庄子问那颗不甘的心该不该放下",
- "centralIdea": "这场不是「人能不能不死」的判断题。《参同契》与庄子共用「天地为炉、造化为大冶」这同一个比喻,一边取「化」而任其所之,一边取「冶」而说变化有节度可寻;《悟真篇》承丹家之绪却自言未明本性则犹滞于幻形,把性与命并举,反而离庄子近了一截。分歧最后落成两问:造化有没有可循之纪(朝外),那份不甘就化的心该不该先看住(朝内)。",
+ "centralIdea": "这场不是「人能不能不死」的判断题。庄子把天地比作熔炉、造化比作冶匠,取「化」而任其所之;《参同契》也拿冶炼说事,却说「陶冶有法度」,变化有节度可寻;《悟真篇》承丹家之绪却自言未明本性则犹滞于幻形,把性与命并举,反而离庄子近了一截。分歧最后落成两问:造化有没有可循之纪(朝外),那份不甘就化的心该不该先看住(朝内)。",
  "blocks": [
   {
    "type": "lead",
-   "text": "这一场三个人全在道藏这一组里,却是道门内部最深的一道裂缝。《参同契》托《周易》的卦象讲阴阳交构,《悟真篇》承它的路子而自立门户,庄子则根本不谈修不修。最容易把这场读岔的地方,是把它当成「人到底能不能不死」的判断题——三边都不是在答这个。丹经那一边并没有停在寿数上,庄子那一边压根不在「修得成修不成」上立论,他立论的地方是「悦生恶死」这颗心。"
+   "text": "这一场三个人全在道藏这一组里,却是道门内部最深的一道裂缝。《参同契》托《周易》的卦象讲阴阳交构,《悟真篇》承它的路子而自立门户,庄子则不从修不修谈起。最容易把这场读岔的地方,是把它当成「人到底能不能不死」的判断题——这道题装不下三边的话。丹经那一边讲延年,却没有停在寿数上,庄子那一边压根不在「修得成修不成」上立论,他立论的地方是「悦生恶死」这颗心。"
   },
   {
    "type": "callout",
@@ -88,13 +88,13 @@
   },
   {
    "type": "p",
-   "text": "读这几句要同时记住两件事:一是全书托象,金砂、朱雀、黄土同为借号,该书的读法本不许径逐其辞;二是本篇只如实照录其辞,既不代其立信,也不为其作保。这一场里《参同契》一方最后申说的正是这一层:隐语既是为了防泄,也因此致误,读它的人当求其纪、勿逐其辞。"
+   "text": "读这几句要同时记住两件事:一是全书托象,金砂、朱雀、黄土同为借号,第三十一章也自说是有意写得隐晦;二是本篇只如实照录其辞,既不代其立信,也不为其作保。这一场里《参同契》一方最后申说的正是这一层:写明了怕泄漏,不写又怕失传,所以有意写得隐晦,留给读的人细想。"
   },
   {
    "type": "figure",
    "ftype": "读法提醒",
    "caption": "丹经名目的读法",
-   "svg": "<svg viewBox=\"0 0 820 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><title>丹经名目的读法提醒</title><text x=\"410\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"600\">这些名目,一个也不能按字面读</text><line x1=\"40\" y1=\"50\" x2=\"780\" y2=\"50\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"70\" y=\"88\" style=\"fill:var(--ink-faint)\" font-size=\"14\">书中所见</text><text x=\"70\" y=\"120\" style=\"fill:var(--ink)\" font-size=\"16\">黄土 · 流珠 · 朱雀 · 龙虎 · 铅汞 · 坎离 · 鼎炉 · 火候</text><line x1=\"70\" y1=\"140\" x2=\"750\" y2=\"140\" style=\"stroke:var(--line)\" stroke-width=\"0.5\"/><text x=\"70\" y=\"176\" style=\"fill:var(--ink-faint)\" font-size=\"14\">是什么</text><text x=\"70\" y=\"208\" style=\"fill:var(--cinnabar-pure)\" font-size=\"16\">借物为号的术语,所纪在阴阳消长之理</text><line x1=\"70\" y1=\"228\" x2=\"750\" y2=\"228\" style=\"stroke:var(--line)\" stroke-width=\"0.5\"/><text x=\"70\" y=\"264\" style=\"fill:var(--ink-faint)\" font-size=\"14\">两条提醒</text><text x=\"70\" y=\"292\" style=\"fill:var(--ink-soft)\" font-size=\"15\">历代所指并不一致,丹经自陈其辞非其实;本篇不作实指、不述工法</text></svg>"
+   "svg": "<svg viewBox=\"0 0 820 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><title>丹经名目的读法提醒</title><text x=\"410\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"600\">这些名目,一个也不能按字面读</text><line x1=\"40\" y1=\"50\" x2=\"780\" y2=\"50\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"70\" y=\"88\" style=\"fill:var(--ink-faint)\" font-size=\"14\">书中所见</text><text x=\"70\" y=\"120\" style=\"fill:var(--ink)\" font-size=\"16\">黄土 · 流珠 · 朱雀 · 龙虎 · 铅汞 · 坎离 · 鼎炉 · 火候</text><line x1=\"70\" y1=\"140\" x2=\"750\" y2=\"140\" style=\"stroke:var(--line)\" stroke-width=\"0.5\"/><text x=\"70\" y=\"176\" style=\"fill:var(--ink-faint)\" font-size=\"14\">是什么</text><text x=\"70\" y=\"208\" style=\"fill:var(--cinnabar-pure)\" font-size=\"16\">借物为号的术语,所纪在阴阳消长之理</text><line x1=\"70\" y1=\"228\" x2=\"750\" y2=\"228\" style=\"stroke:var(--line)\" stroke-width=\"0.5\"/><text x=\"70\" y=\"264\" style=\"fill:var(--ink-faint)\" font-size=\"14\">两条提醒</text><text x=\"70\" y=\"292\" style=\"fill:var(--ink-soft)\" font-size=\"15\">历代所指并不一致,丹经自陈有意写得隐晦;本篇不作实指、不述工法</text></svg>"
   },
   {
    "type": "h2",
@@ -106,7 +106,7 @@
   },
   {
    "type": "p",
-   "text": "《悟真篇》的回应并不与他强争,只答其所对:此为不甘只作枯待者说的,忘与不忘,各人自省,不必强同。这是一种很实在的答法——它承认庄子说的是另一条路,而没有说那条路走不通。两边到这里就把彼此的位置认下来了:一个说这份心可以放下,一个说放不下的人也自有其去处。"
+   "text": "《悟真篇》并不与他强争。序里说,只甘心等死,临终一念有差,后悔就来不及了;可同一篇序也点了《庄子》的名,说他「推穷物累逍遥之性」,已经贴近性命的奥义。它没有把庄子推开,只是不肯停在这里:性上的话你说得近,命这一头,不甘干等着的人仍要去修。两边到这里就把彼此的位置认下来了:一个说这份心可以放下,一个说放不下的人也自有其去处。"
   },
   {
    "type": "p",
@@ -114,7 +114,7 @@
   },
   {
    "type": "h2",
-   "text": "四、最实的一处交锋:同一个比喻,两边各取一半"
+   "text": "四、最实的一处交锋:同说冶炼,两边各看一头"
   },
   {
    "type": "p",
@@ -131,7 +131,7 @@
   },
   {
    "type": "p",
-   "text": "《参同契》接过的是同一个比喻,读出的却是相反的意思——既然叫「冶」,就有法度:"
+   "text": "《参同契》没有引庄子这句,可它也拿冶炼说事,意思却相反:第十三章说「陶冶有法度」。本场所引的第十一章也说,土在四季之间守着界限:"
   },
   {
    "type": "quote",
@@ -140,13 +140,13 @@
   },
   {
    "type": "p",
-   "text": "这是全场最实的一记。庄子取「化」那一头,推向任其所之;《参同契》取「冶」那一头,推向变化自有节度,故可托象把它记下来。同一个比喻分成两路,争点也就从「该不该修」挪成了「造化究竟有没有可循之纪」。这一层不看清,后面几个回合会显得各说各话。"
+   "text": "这是全场最实的一记。庄子取「化」那一头,推向任其所之;《参同契》取「冶」那一头,推向变化自有节度,故可托象把它记下来。同说冶炼却分成两路,争点也就从「该不该修」挪成了「造化究竟有没有可循之纪」。这一层不看清,后面几个回合会显得各说各话。"
   },
   {
    "type": "figure",
    "ftype": "分歧结构图",
-   "caption": "大冶之喻的两个方向",
-   "svg": "<svg viewBox=\"0 0 820 380\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><title>大冶之喻:同一个比喻的两个方向</title><text x=\"410\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"600\">同一个比喻,两边各取一半</text><rect x=\"230\" y=\"52\" width=\"360\" height=\"66\" rx=\"3\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1\"/><text x=\"410\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"17\">天地为大炉,造化为大冶</text><text x=\"410\" y=\"100\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">人之成形,不过是炉中的一块金属</text><path d=\"M320 118 L200 164\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><path d=\"M500 118 L620 164\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><rect x=\"60\" y=\"164\" width=\"280\" height=\"116\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"200\" y=\"192\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">庄子取「化」这一头</text><text x=\"200\" y=\"220\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">往哪儿去都行</text><text x=\"200\" y=\"246\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">恶乎往而不可哉</text><rect x=\"480\" y=\"164\" width=\"280\" height=\"116\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"620\" y=\"192\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">参同契取「冶」这一头</text><text x=\"620\" y=\"220\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">是冶,就有节度可寻</text><text x=\"620\" y=\"246\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">守界定规矩</text><line x1=\"60\" y1=\"304\" x2=\"760\" y2=\"304\" style=\"stroke:var(--line)\" stroke-width=\"0.5\"/><text x=\"410\" y=\"332\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">争点于是从「该不该修」挪成了「造化有没有可循之纪」</text><text x=\"410\" y=\"358\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">此为文本对读,不判孰是</text></svg>"
+   "caption": "冶炼之喻的两个方向",
+   "svg": "<svg viewBox=\"0 0 820 380\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><title>同说冶炼的两个方向</title><text x=\"410\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"21\" font-weight=\"600\">同说冶炼,两边各看一头</text><rect x=\"230\" y=\"52\" width=\"360\" height=\"66\" rx=\"3\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1\"/><text x=\"410\" y=\"78\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"17\">两家都拿冶炼说事,庄子的比方是:</text><text x=\"410\" y=\"100\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"13\">人之成形,不过是炉中的一块金属</text><path d=\"M320 118 L200 164\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><path d=\"M500 118 L620 164\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><rect x=\"60\" y=\"164\" width=\"280\" height=\"116\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"200\" y=\"192\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">庄子取「化」这一头</text><text x=\"200\" y=\"220\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">往哪儿去都行</text><text x=\"200\" y=\"246\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">恶乎往而不可哉</text><rect x=\"480\" y=\"164\" width=\"280\" height=\"116\" rx=\"3\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\"/><text x=\"620\" y=\"192\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"17\">参同契取「冶」这一头</text><text x=\"620\" y=\"220\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">是冶,就有节度可寻</text><text x=\"620\" y=\"246\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">陶冶有法度</text><line x1=\"60\" y1=\"304\" x2=\"760\" y2=\"304\" style=\"stroke:var(--line)\" stroke-width=\"0.5\"/><text x=\"410\" y=\"332\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"14\">争点于是从「该不该修」挪成了「造化有没有可循之纪」</text><text x=\"410\" y=\"358\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"13\">此为文本对读,不判孰是</text></svg>"
   },
   {
    "type": "h2",
@@ -181,7 +181,7 @@
   {
    "type": "quote",
    "original": "今之学者，有取铅汞为二气，指藏府为五行，分心肾为坎离，以肝肺为龙虎，用神气为子母，执津液为铅汞，不识浮沉，宁分主客？何异认他财为己物，呼别姓为亲儿",
-   "translation": "如今学这一路的人,有把铅汞当作二气的,把脏腑指为五行的,把心肾分作坎离的,把肝肺当作龙虎的,把神气当作子母的,把津液坐实为铅汞的——分不清浮沉,又哪里分得出主客?这跟把别人家的财物认作自己的、把别家的姓氏叫作亲儿子有什么两样?"
+   "translation": "如今学这一路的人,有把铅汞当作二气的,把脏腑指为五行的,把心肾分作坎离的,把肝肺当作龙虎的,把神气当作子母的,把津液坐实为铅汞的——分不清浮沉,又哪里分得出主客?这跟把别人家的财物认作自己的、把别姓人家的孩子叫作亲儿子有什么两样?"
   },
   {
    "type": "p",
@@ -216,8 +216,8 @@
   {
    "type": "refs",
    "items": [
-    "本篇为站内辩题「长生」的白话讲解,所据章节即该场各轮引文所在:《悟真篇》序、《周易参同契》二土全功章第十一、《庄子·大宗师》《庄子·养生主》,均见站内道藏原文。",
-    "引文逐字取自站内原文,白话为对照直译。《悟真篇》为北宋张伯端(平叔)所撰,序末自署;《参同契》旧题东汉魏伯阳,站内底本为三十五章分法;《庄子》内篇底本见站内撰人小传。",
+    "本篇为站内辩题「长生」的白话讲解,所据章节即该场各轮引文所在:《悟真篇》序、《周易参同契》二土全功章第十一(兼引第十三、三十一章)、《庄子·大宗师》《庄子·养生主》,均见站内道藏原文。",
+    "引文逐字取自站内原文,白话为对照直译。《悟真篇》为北宋张伯端(平叔)所撰,序末自署;《参同契》旧题东汉魏伯阳,站内底本为三十五章分法;《庄子》只取内篇,外篇《在宥》另有广成子谈「长生」的话。",
     "丹经名目(铅汞、龙虎、鼎炉、火候、黄土、流珠、坎离等)历代所指不一,本篇只说明其为借物之号,不作实指。",
     "本篇为思想史与文献层面的研习文字,不作宗教宣化,不承诺长生成仙或任何效验,不述任何修炼工法,亦不判三家高下。"
    ]

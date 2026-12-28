@@ -1,7 +1,7 @@
 {
  "title": "理与气：争的不是世界由什么组成，是这两个字该不该分开说",
- "subtitle": "程朱分言，为的是给工夫留一级台阶；阳明合言，为的是不让理悬空——而「二之则不是」这句家训，两边都在引",
- "centralIdea": "这场不是本体论之争：两家都不否认理在、气也在，争的是这两个字该不该拆开来讲，以及一旦拆开，「理」会不会被讲成另一件独立之物。程朱把性切成天地之性与气质之性，为的是安放人的昏明厚薄，并给「变化气质」腾出下手处；阳明说理是气的条理、气是理的运用，为的是不让理离了气而无所着落。分歧在「怎么讲」，而怎么讲的后面连着工夫从哪里起步。更要紧的是，两边都引同一句「论性不论气，不备；论气不论性，不明。二之则不是」，也都自陈分言只是权说——所争者不在理气之有无，而在如何言之。",
+ "subtitle": "程朱分言，为的是给工夫留一级台阶；阳明合言，为的是不让理悬空——而程门自己的家训里，就有一句「二之则不是」",
+ "centralIdea": "这场不是本体论之争：两家都不否认理在、气也在，争的是这两个字该不该拆开来讲，以及一旦拆开，「理」会不会被讲成另一件独立之物。程朱把性切成天地之性与气质之性，为的是安放人的昏明厚薄，并给「变化气质」腾出下手处；阳明说理是气的条理、气是理的运用，为的是不让理离了气而无所着落。分歧在「怎么讲」，而怎么讲的后面连着工夫从哪里起步。更要紧的是，「论性不论气，不备；论气不论性，不明」这句程门的话，阳明也引；程门在后面还接了一句「二之则不是」，自己就不许看成两截——所争者不在理气之有无，而在如何言之。",
  "blocks": [
   {
    "type": "lead",
@@ -90,7 +90,7 @@
   {
    "type": "quote",
    "original": "德不胜气，性命于气。德胜其气，性命于德",
-   "translation": "德压不住气，性就听命于气；德胜过了气，性就听命于德。"
+   "translation": "德压不住气，性与命就都由气作主；德胜过了气，性与命就都由德作主。"
   },
   {
    "type": "p",
@@ -152,7 +152,7 @@
   {
    "type": "figure",
    "ftype": "contrast",
-   "svg": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">一分一合，各为解一个难题</text><rect x=\"30\" y=\"56\" width=\"310\" height=\"220\" rx=\"8\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><rect x=\"362\" y=\"56\" width=\"310\" height=\"220\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"185\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"18\">程朱：分言</text><text x=\"517\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"18\">阳明：合言</text><line x1=\"60\" y1=\"102\" x2=\"310\" y2=\"102\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"0.9\"/><line x1=\"392\" y1=\"102\" x2=\"642\" y2=\"102\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"0.9\"/><g style=\"fill:var(--ink)\" font-size=\"13.5\" text-anchor=\"middle\" opacity=\"0.88\"><text x=\"185\" y=\"132\">要解的难题：</text><text x=\"185\" y=\"156\">人明明有昏明厚薄之别</text><text x=\"185\" y=\"178\">不分说，这件实事无处安放</text><text x=\"185\" y=\"206\">工夫落在：变化气质、善反其初</text><text x=\"517\" y=\"132\">要解的难题：</text><text x=\"517\" y=\"156\">理若离了气，既无从运用</text><text x=\"517\" y=\"178\">也无从被看见，遂悬空无着</text><text x=\"517\" y=\"206\">工夫落在：不外气以求理，只致良知</text></g><text x=\"185\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15\">分言者所以立工夫之阶</text><text x=\"517\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15\">分在言说，不分在事上</text></svg>",
+   "svg": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">一分一合，各为解一个难题</text><rect x=\"30\" y=\"56\" width=\"310\" height=\"220\" rx=\"8\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><rect x=\"362\" y=\"56\" width=\"310\" height=\"220\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"185\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"18\">程朱：分言</text><text x=\"517\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"18\">阳明：合言</text><line x1=\"60\" y1=\"102\" x2=\"310\" y2=\"102\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"0.9\"/><line x1=\"392\" y1=\"102\" x2=\"642\" y2=\"102\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"0.9\"/><g style=\"fill:var(--ink)\" font-size=\"13.5\" text-anchor=\"middle\" opacity=\"0.88\"><text x=\"185\" y=\"132\">要解的难题：</text><text x=\"185\" y=\"156\">人明明有昏明厚薄之别</text><text x=\"185\" y=\"178\">不分说，这件实事无处安放</text><text x=\"185\" y=\"206\">工夫落在：变化气质、善反其初</text><text x=\"517\" y=\"132\">要解的难题：</text><text x=\"517\" y=\"156\">理若离了气，既无从运用</text><text x=\"517\" y=\"178\">也无从被看见，遂悬空无着</text><text x=\"517\" y=\"206\">工夫落在：不外气以求理，只致良知</text></g><text x=\"185\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15\">分开说，工夫才有台阶</text><text x=\"517\" y=\"252\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15\">分在言说，不分在事上</text></svg>",
    "caption": "一分一合，各自要解的难题并不相同：一个要安放昏明厚薄的实事，一个要防止理被说悬空。"
   },
   {
@@ -179,7 +179,7 @@
   {
    "type": "figure",
    "ftype": "insight",
-   "svg": "<svg viewBox=\"0 0 660 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">一处错身：问的是本体，答的是工夫</text><rect x=\"40\" y=\"56\" width=\"250\" height=\"112\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><rect x=\"370\" y=\"56\" width=\"250\" height=\"112\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"165\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">阳明问</text><text x=\"165\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">离析之后，那个理还剩什么</text><text x=\"165\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">无运用则无以见其条理</text><text x=\"165\" y=\"158\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——他在说本体不可拆</text><text x=\"495\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">程朱答</text><text x=\"495\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">不分说，工夫就没有下手处</text><text x=\"495\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">德与气可以相持，故可变</text><text x=\"495\" y=\"158\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——他在说台阶不可撤</text><line x1=\"290\" y1=\"112\" x2=\"364\" y2=\"112\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\"/><rect x=\"40\" y=\"200\" width=\"580\" height=\"76\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"330\" y=\"228\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">而这一句家训，两边都在引</text><text x=\"330\" y=\"258\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"19\">论性不论气，不备；论气不论性，不明。二之则不是</text></svg>",
+   "svg": "<svg viewBox=\"0 0 660 300\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">一处错身：问的是本体，答的是工夫</text><rect x=\"40\" y=\"56\" width=\"250\" height=\"112\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><rect x=\"370\" y=\"56\" width=\"250\" height=\"112\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"165\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">阳明问</text><text x=\"165\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">离析之后，那个理还剩什么</text><text x=\"165\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">无运用则无以见其条理</text><text x=\"165\" y=\"158\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——他在说本体不可拆</text><text x=\"495\" y=\"84\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">程朱答</text><text x=\"495\" y=\"112\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">不分说，工夫就没有下手处</text><text x=\"495\" y=\"136\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">德与气可以相持，故可变</text><text x=\"495\" y=\"158\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\">——他在说台阶不可撤</text><line x1=\"290\" y1=\"112\" x2=\"364\" y2=\"112\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\"/><rect x=\"40\" y=\"200\" width=\"580\" height=\"76\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"330\" y=\"228\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">程门这条家训，前两句阳明也引</text><text x=\"330\" y=\"258\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"19\">论性不论气，不备；论气不论性，不明。二之则不是</text></svg>",
    "caption": "一个问「拆开之后理还剩什么」，一个答「不拆就没处下脚」——两句都成立，因为不在同一层上。"
   },
   {
@@ -188,7 +188,7 @@
   },
   {
    "type": "p",
-   "text": "阳明另一记也值得留意：他攻的其实不是分说本身，而是分说之后学者会滑到哪里去。他评前人一分一合之间的分寸时，用的是这样的措辞——"
+   "text": "阳明另一记也值得留意：他攻的其实不是分说本身，而是分说之后学者会滑到哪里去。比如他评朱熹讲「心与理」的一段话（那段先分说、再合说），用的是这样的措辞——"
   },
   {
    "type": "quote",
@@ -211,9 +211,9 @@
    "type": "list",
    "ordered": true,
    "items": [
-    "**有一句家训，两边都在引。**程门自己说：「论性不论气，不备；论气不论性，不明。二之则不是。」——只讲性不讲气，说不周全；只讲气不讲性，说不明白；而把两者看成两个东西，那就错了。末四字尤其要紧：分说的一方，自己先立了不许分成两物的界。阳明在《传习录》里两次引这句，引的正是它。",
-    "**分说的一方本就否认在立两物。**明道讲性时同一条里说得明白：「然不是性中元有此两物相对而生也」——不是性里头原本就有善恶两样东西对着长出来。另一处更直接：「在天为命，在物为理，在人为性，主于身为心，其实一也」。名目分四处，末三字却是「其实一也」。",
-    "**两边最后都收在一个「一」字上，只是落处不同。**程朱那边收在「穷理尽性，则性天德，命天理」；阳明这边收在「心一而已」与「天地万物俱在我良知的发用流行中」。一个把这个「一」落在天地之气上，一个落在此心上；姿势是同一个姿势。"
+    "**程门有一句家训，阳明也在引。**程门自己说：「论性不论气，不备；论气不论性，不明。二之则不是。」——只讲性不讲气，说不周全；只讲气不讲性，说不明白；而把两者看成两个东西，那就错了。末一句尤其要紧：分说的一方，自己先立了不许分成两物的界。阳明在《传习录》里两次引这条，都只引到「不明」为止，接着自己说：气也是性，性也是气。",
+    "**程门自己也不肯立两物。**明道讲性时，说的是善与恶：「然不是性中元有此两物相对而生也」——不是性里头原本就有善恶两样东西对着长出来。另一处更直接：「在天为命，在物为理，在人为性，主于身为心，其实一也」。名目分四处，末一句却是「其实一也」。",
+    "**两边最后都往一处收，只是落处不同。**程朱那边收在「穷理尽性，则性天德，命天理」；阳明这边收在「心一而已」与「天地万物俱在我良知的发用流行中」。一个收到天理上，一个收到此心上；姿势是同一个姿势。"
    ]
   },
   {
@@ -232,7 +232,7 @@
   },
   {
    "type": "p",
-   "text": "换句话说，他并不认为分说是错的，只认为那是**因病立方的权说**：为着学者容易偏向一边，才不得不那样讲。而程朱这一路末了自明本意时，说的也正是同一种口气——分言是为立工夫的阶级，并非真把理与气看作两个东西。两边对这件事的性质，其实认得差不多。"
+   "text": "换句话说，他并不认为分说是错的，只认为那是**因病立方的权说**：为着学者容易偏向一边，才不得不那样讲。程门那句「二之则不是」，也是提醒人别把性与气看成两截。两边在这一点上靠得很近；只是程朱仍要留住「天地之性」「气质之性」两个名目，工夫才有下手处。"
   },
   {
    "type": "h2",
@@ -246,7 +246,7 @@
     "**性**——被切成两层：天地之性（本然之理）与气质之性（理落在这副气质里的样子）。「君子有弗性者焉」不是说它不算性，是说君子不把它认作性之本然。",
     "**才**——禀气而成的材质与能力。把才与性分开说，昏明厚薄才有安放处——这个字容易滑过，却是程朱分说的关键。",
     "**条理·运用**——阳明的一对术语：条理是纹路，运用是动作，两名一事。没有纹路无从运作，没有运作也看不见纹路。",
-    "**分**——这场的题眼。它有两个用法：把一物析成两物（两家都不主张），与为讲说方便而对举着说（程朱所取）。混了这两个用法，整场就读不清了。"
+    "**分**——这场的题眼。它有两个用法：把一物析成两截（程门说「二之则不是」，阳明也不许），与为讲说方便而对举着说（程朱所取）。混了这两个用法，整场就读不清了。"
    ]
   },
   {
@@ -279,8 +279,8 @@
     "本篇为站内辩题「理与气」的白话讲解，所据章节即该场各轮引文所在：《近思录·道体》《近思录·为学》、《传习录·卷中》《卷下》，均见站内原文。",
     "引文逐字取自站内原文，白话为对照直译。《近思录》为朱熹、吕祖谦所辑，所录多为周、张、二程之语；本篇于可考处如实注明（如「气块然太虚」为横渠语，「生之谓性」一条为明道语）。",
     "《传习录·卷中》多为答问书信，卷下为门人所记语录；本篇引文一仍站内底本，不作校改。",
-    "「论性不论气，不备；论气不论性，不明。二之则不是」见《近思录·为学》；阳明于《传习录》卷中、卷下两处引用此语，本篇据此说明两家共用同一句家训。",
-    "阳明「未免已启学者心、理为二之弊」一句，原文所评为前贤一分一合之间的分寸；本篇按其字面训读，说明其所攻在「启学者之弊」，不作进一步推断。",
+    "「论性不论气，不备；论气不论性，不明。二之则不是」见《近思录·为学》；阳明于《传习录》卷中、卷下两处引用此语，都只引前两句，未引「二之则不是」。本篇的程朱一方只据《近思录》；朱熹在《答刘叔文》里另有理与气「决是二物」的话，也说在具体事物上两者分不开。",
+    "阳明「未免已启学者心、理为二之弊」一句，原文所评为朱熹「人之所以为学者，心与理而已」一段，讲的是心与理；本篇按其字面训读，说明其所攻在「启学者之弊」，不作进一步推断。",
     "本篇为思想史层面的研习文字：只讲两家如何讲理与气、他们在争哪一点，不作现代心性发挥，不作修养指南。",
     "两家分属儒（程朱）与心学（阳明），本场为会讲，本篇如实并陈各家落点，不判高下。"
    ]

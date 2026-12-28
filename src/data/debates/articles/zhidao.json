@@ -72,7 +72,7 @@
   {
    "type": "quote",
    "original": "奉法者强，则国强；奉法者弱，则国弱",
-   "translation": "奉行法度的力量强,国家就强;奉行法度的力量弱,国家就弱。"
+   "translation": "奉行法度的人坚定,国家就强;奉行法度的人软弱,国家就弱。"
   },
   {
    "type": "p",
@@ -95,9 +95,9 @@
   {
    "type": "list",
    "items": [
-    "**德**——孔子的「德」重在能生出感召之力,是位置与自守,不是道德说教;韩非嘴里的「德」几乎等于「指望人自愿向善」,他那记反驳驳的是这个意思上的德。两人说的不完全是同一样东西。",
-    "**无为**——不是什么都不做。主语是在上者,意思是少生事、少扰动。若读成撒手不管,老子自己后面那句「为无为,则无不治」就自相矛盾了:「为」无为,是要做的,做的内容是不妄为。",
-    "**法**——韩非的法指公开成文、上下共守的准绳,重心在「让人做不成坏事」这一层制度性,不在刑罚的轻重;它由君主颁立,与今天讲的法治(那里含有对权力本身的约束)不是一回事。",
+    "**德**——孔子的「德」重在能生出感召之力,是位置与自守,不是道德说教;韩非嘴里的「德」是待人宽厚、指望人自愿向善,他那记反驳驳的是这个意思上的德。两人说的不完全是同一样东西。",
+    "**无为**——不是什么都不做。主语是在上者,意思是少生事、少扰动。若读成撒手不管,老子自己在三章说的「为无为,则无不治」就自相矛盾了:「为」无为,是要做的,做的内容是不妄为。",
+    "**法**——韩非的法指公开成文、上下共守的准绳,重心在「让人做不成坏事」,《有度》明说要靠严刑来推行命令;它由君主颁立,与今天讲的法治(那里含有对权力本身的约束)不是一回事。",
     "**耻与格**——「民免而无耻」的「免」是苟且逃过处罚;「有耻且格」的「格」是至、是归于正,分的是外部服从与内心认可两种效果。"
    ]
   },
@@ -122,7 +122,7 @@
   {
    "type": "quote",
    "original": "恃人之为吾善也，境内不什数；用人不得为非，一国可使齐",
-   "translation": "靠人自愿对我行善,一国之内凑不出十几个;靠制度让人做不成坏事,一整个国家都能整齐。"
+   "translation": "靠人自愿对我行善,一国之内凑不出十个;靠制度让人做不成坏事,一整个国家都能整齐。"
   },
   {
    "type": "p",
@@ -135,7 +135,7 @@
   },
   {
    "type": "p",
-   "text": "天生笔直的箭杆当然有,但太少,撑不起一间箭铺,所以要有「隐栝」——把弯木夹直的那种工具。这一记反驳打的是「够不够用」,与「对不对」无关。"
+   "text": "天生笔直的箭杆,他说一百代也没有一支;就算真有,也撑不起一间箭铺,所以要有「隐栝」——把弯木夹直的那种工具。这一记反驳打的是「够不够用」,与「对不对」无关。"
   },
   {
    "type": "p",
@@ -170,7 +170,7 @@
   },
   {
    "type": "p",
-   "text": "这句前面还排着同样结构的话:「天下多忌讳,而民弥贫」「人多伎巧,奇物滋起」。讲的是同一件事——治理的动作本身会生出反作用:禁忌一多,百姓越穷;条文一密,琢磨怎么绕过去的人就越多。他攻的不是法的内容,是「多立一条就多一处可绕」这个机制。"
+   "text": "这句前面还排着同样结构的话:「天下多忌讳,而民弥贫」「人多伎巧,奇物滋起」。头一句和这一句讲的都是治理的动作会生出反作用:禁忌一多,百姓越穷;条文一密,琢磨怎么绕过去的人就越多。老子没有细说缘故,「多立一条就多一处可绕」是顺着字面替他往下推的。"
   },
   {
    "type": "p",
@@ -193,7 +193,7 @@
    "type": "figure",
    "ftype": "结构图",
    "caption": "三条追问各成一轴,两端是该家眼中最坏与最好的状态;三轴不重合,故各家的话常擦肩而过。",
-   "svg": "<svg viewBox=\"0 0 700 302\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\" font-weight=\"600\">三个人问的不是同一道题</text><text x=\"20\" y=\"52\" text-anchor=\"start\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13.5\" font-weight=\"600\">韩非问：够不够用</text><line x1=\"24\" y1=\"78\" x2=\"676\" y2=\"78\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><circle cx=\"24\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/><circle cx=\"676\" cy=\"78\" r=\"4\" style=\"fill:var(--cinnabar-pure)\"/><text x=\"28\" y=\"100\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">自愿为善者不什数</text><text x=\"672\" y=\"100\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">一国可使齐</text><text x=\"20\" y=\"128\" text-anchor=\"start\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13.5\" font-weight=\"600\">孔子问：到不到心里</text><line x1=\"24\" y1=\"154\" x2=\"676\" y2=\"154\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><circle cx=\"24\" cy=\"154\" r=\"4\" style=\"fill:var(--ink-soft)\"/><circle cx=\"676\" cy=\"154\" r=\"4\" style=\"fill:var(--cinnabar-pure)\"/><text x=\"28\" y=\"176\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">民免而无耻</text><text x=\"672\" y=\"176\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">有耻且格</text><text x=\"20\" y=\"204\" text-anchor=\"start\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13.5\" font-weight=\"600\">老子问：动作本身会不会生乱</text><line x1=\"24\" y1=\"230\" x2=\"676\" y2=\"230\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><circle cx=\"24\" cy=\"230\" r=\"4\" style=\"fill:var(--ink-soft)\"/><circle cx=\"676\" cy=\"230\" r=\"4\" style=\"fill:var(--cinnabar-pure)\"/><text x=\"28\" y=\"252\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">法令滋彰</text><text x=\"672\" y=\"252\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">我无为而民自化</text><text x=\"350\" y=\"288\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12.5\">三条轴各自成立，却不重合</text></svg>"
+   "svg": "<svg viewBox=\"0 0 700 302\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\" font-weight=\"600\">三个人问的不是同一道题</text><text x=\"20\" y=\"52\" text-anchor=\"start\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13.5\" font-weight=\"600\">韩非问：够不够用</text><line x1=\"24\" y1=\"78\" x2=\"676\" y2=\"78\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><circle cx=\"24\" cy=\"78\" r=\"4\" style=\"fill:var(--ink-soft)\"/><circle cx=\"676\" cy=\"78\" r=\"4\" style=\"fill:var(--cinnabar-pure)\"/><text x=\"28\" y=\"100\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">自愿为善的没十个</text><text x=\"672\" y=\"100\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">一国可使齐</text><text x=\"20\" y=\"128\" text-anchor=\"start\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13.5\" font-weight=\"600\">孔子问：到不到心里</text><line x1=\"24\" y1=\"154\" x2=\"676\" y2=\"154\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><circle cx=\"24\" cy=\"154\" r=\"4\" style=\"fill:var(--ink-soft)\"/><circle cx=\"676\" cy=\"154\" r=\"4\" style=\"fill:var(--cinnabar-pure)\"/><text x=\"28\" y=\"176\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">民免而无耻</text><text x=\"672\" y=\"176\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">有耻且格</text><text x=\"20\" y=\"204\" text-anchor=\"start\" style=\"fill:var(--cinnabar-pure)\" font-size=\"13.5\" font-weight=\"600\">老子问：动作本身会不会生乱</text><line x1=\"24\" y1=\"230\" x2=\"676\" y2=\"230\" style=\"stroke:var(--line)\" stroke-width=\"1.4\"/><circle cx=\"24\" cy=\"230\" r=\"4\" style=\"fill:var(--ink-soft)\"/><circle cx=\"676\" cy=\"230\" r=\"4\" style=\"fill:var(--cinnabar-pure)\"/><text x=\"28\" y=\"252\" text-anchor=\"start\" style=\"fill:var(--ink-soft)\" font-size=\"12\">法令滋彰</text><text x=\"672\" y=\"252\" text-anchor=\"end\" style=\"fill:var(--ink-soft)\" font-size=\"12\">我无为而民自化</text><text x=\"350\" y=\"288\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12.5\">三条轴各自成立，却不重合</text></svg>"
   },
   {
    "type": "h2",
@@ -214,7 +214,7 @@
   },
   {
    "type": "p",
-   "text": "三张诊断书写的病因不同,手指的却是同一处;谁也没有说「乱是因为百姓太坏」——韩非说自愿为善的人少,是在算数量,不是在骂人。这个共用的前提就是这场辩的地面。"
+   "text": "三张诊断书写的病因不同,手指的却是同一处;这几处都没有说「乱是因为百姓太坏」:韩非说自愿为善的人少,是在算数量;《显学》末段说百姓的见识像婴儿、靠不住,讲的是为政不能一味迁就民意,乱仍算在治国的人头上。这个共用的前提就是这场辩的地面。"
   },
   {
    "type": "p",

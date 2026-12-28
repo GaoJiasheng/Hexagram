@@ -5,7 +5,7 @@
  "blocks": [
   {
    "type": "lead",
-   "text": "《诚与明》这一场，第一道坎在一个字上。今天说「诚」，多半想到诚实、不撒谎。可《中庸》开口就说「诚者，天之道也」——天并不说话，哪来的撒不撒谎？把诚读成诚实，这一句立刻不通；再往下的「不诚无物」更是不知所云。**《中庸》的「诚」是真实无妄**，是一个讲存在的词，说的是一样东西实实在在是它自己、没有一点掺假走样。这个字摆正，三家的分歧才浮得出来——而分歧不在「诚是什么」，在**从哪儿下手**。"
+   "text": "《诚与明》这一场，第一道坎在一个字上。今天说「诚」，多半想到诚实、不撒谎。可《中庸》里明明白白写着「诚者，天之道也」——天并不说话，哪来的撒不撒谎？把诚读成诚实，这一句立刻不通；再往下的「不诚无物」更是不知所云。**《中庸》的「诚」，朱熹注作「真实无妄」**，说的是一样东西实实在在是它自己、没有一点掺假走样。这个字摆正，三家的分歧才浮得出来——而分歧不在「诚是什么」，在**从哪儿下手**。"
   },
   {
    "type": "h2",
@@ -14,7 +14,7 @@
   {
    "type": "figure",
    "ftype": "contrast",
-   "svg": "<svg viewBox=\"0 0 700 214\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">同一个「诚」字，今义与本义</text><rect x=\"30\" y=\"56\" width=\"290\" height=\"132\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"380\" y=\"56\" width=\"290\" height=\"132\" rx=\"8\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.5\"/><text x=\"175\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"17\" opacity=\"0.75\">今 义</text><text x=\"525\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">本 义</text><text x=\"175\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"24\">诚 实</text><text x=\"525\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"24\">真实无妄</text><text x=\"175\" y=\"156\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.8\">一种待人态度</text><text x=\"525\" y=\"156\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.8\">一样东西实实在在是它自己</text><text x=\"175\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\" opacity=\"0.7\">天之道·不诚无物 皆讲不通</text><text x=\"525\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\" opacity=\"0.7\">故可说它是天之道</text></svg>",
+   "svg": "<svg viewBox=\"0 0 700 214\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"30\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">同一个「诚」字，两种读法</text><rect x=\"30\" y=\"56\" width=\"290\" height=\"132\" rx=\"8\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"380\" y=\"56\" width=\"290\" height=\"132\" rx=\"8\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.5\"/><text x=\"175\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"17\" opacity=\"0.75\">今 义</text><text x=\"525\" y=\"88\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\">朱熹注</text><text x=\"175\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"24\">诚 实</text><text x=\"525\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"24\">真实无妄</text><text x=\"175\" y=\"156\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.8\">一种待人态度</text><text x=\"525\" y=\"156\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.8\">一样东西实实在在是它自己</text><text x=\"175\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\" opacity=\"0.7\">天之道·不诚无物 皆讲不通</text><text x=\"525\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\" opacity=\"0.7\">故可说它是天之道</text></svg>",
    "caption": "读成「诚实」，「诚者，天之道也」与「不诚无物」两句都会卡住；读成「真实无妄」，两句才通。"
   },
   {
@@ -24,7 +24,7 @@
   },
   {
    "type": "p",
-   "text": "这一句是全场的地基，而**它本身就已经是两句**。「诚者」说的是天——四时行、百物生，从不掺假，也不用努力。「诚之者」说的是人——人做不到不勉而中，只能一点点去做到。《中庸》紧接着把这两条路取了名字："
+   "text": "这一句是全场的地基，而**它本身就已经是两句**。「诚者」说的是天——四时行、百物生，从不掺假，也不用努力。「诚之者」说的是人——常人做不到「不勉而中」（不费力就合宜），只能一点点去做到。《中庸》紧接着把这两条路取了名字："
   },
   {
    "type": "quote",
@@ -98,7 +98,7 @@
   },
   {
    "type": "p",
-   "text": "荀子的诘难只有一个着力点，而且落在后果上：**若诚真是天之道，圣人岂不是可以不学而至？**他要守的是「学」这一条不被取消，所以搬出圣人来举证——"
+   "text": "荀子的诘难只有一个着力点，而且落在后果上：**若人凭天性就能诚，圣人岂不是可以不学而至？**他要守的是「学」这一条不被取消，所以搬出圣人来举证——"
   },
   {
    "type": "quote",
@@ -146,7 +146,7 @@
   },
   {
    "type": "p",
-   "text": "他要的是「**化万物**」这个词里那份看得见的效验：化万物总得有事功可指，不能只是一段觉照。这是拿「可指」去量「昭明灵觉」——**凡是说诚可以直下而得的，他都要问一句：那学与事功摆在哪里。**这两记诘难看似打向两个不同的对手，其实是同一把尺子量了两次。"
+   "text": "这一段接着说，圣人不诚「则不能化万民」，诚是「**政事之本**」。他要的就是这份看得见的效验：诚总得有事功可指，不能只是一段觉照。这是拿「可指」去量「昭明灵觉」——**凡是说诚可以直下而得的，他都要问一句：那学与事功摆在哪里。**这两记诘难看似打向两个不同的对手，其实是同一把尺子量了两次。"
   },
   {
    "type": "h2",
@@ -181,8 +181,8 @@
   {
    "type": "figure",
    "ftype": "insight",
-   "svg": "<svg viewBox=\"0 0 700 224\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">一句「不诚无物」，两边同用</text><rect x=\"246\" y=\"48\" width=\"208\" height=\"48\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.6\"/><text x=\"350\" y=\"79\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"19\">不诚无物</text><line x1=\"280\" y1=\"96\" x2=\"170\" y2=\"132\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"162,137 176,132 172,142\" style=\"fill:var(--line)\"/><line x1=\"420\" y1=\"96\" x2=\"530\" y2=\"132\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"538,137 524,132 528,142\" style=\"fill:var(--line)\"/><text x=\"150\" y=\"162\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">《中庸》拿它诘问</text><text x=\"150\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.82\">物在外，故诚须在成物处见</text><text x=\"550\" y=\"162\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">阳明拿它自证</text><text x=\"550\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.82\">物不在心外，意之所在便是物</text><text x=\"350\" y=\"214\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.75\">分歧不在这句文句，在「物」字落在哪里</text></svg>",
-   "caption": "同一句经文被两方各取所需，说明真正分开他们的不是文句，而是「物」这个字被安放在心外还是心内。"
+   "svg": "<svg viewBox=\"0 0 700 224\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">一句「不诚无物」，两边同用</text><rect x=\"246\" y=\"48\" width=\"208\" height=\"48\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.6\"/><text x=\"350\" y=\"79\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"19\">不诚无物</text><line x1=\"280\" y1=\"96\" x2=\"170\" y2=\"132\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"162,137 176,132 172,142\" style=\"fill:var(--line)\"/><line x1=\"420\" y1=\"96\" x2=\"530\" y2=\"132\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"538,137 524,132 528,142\" style=\"fill:var(--line)\"/><text x=\"150\" y=\"162\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">《中庸》拿它诘问</text><text x=\"150\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.82\">诚不止成己，还须成物</text><text x=\"550\" y=\"162\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"16\">阳明拿它自证</text><text x=\"550\" y=\"186\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.82\">物不在心外，意之所在便是物</text><text x=\"350\" y=\"214\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.75\">分歧不在这句文句，在「物」字怎么读</text></svg>",
+   "caption": "同一句经文被两方各取所需，说明真正分开他们的不是文句，而是「物」这个字怎么读：是要去成全的事物，还是意念所落的那件事。"
   },
   {
    "type": "h2",
@@ -193,7 +193,7 @@
    "ordered": true,
    "items": [
     "**没有一方主张废学。**《中庸》有「博学审问慎思明辨笃行」与「人一己百」，荀子有「真积力久则入」，阳明也从没说不必用功——他说的是心上若无一诚，所积的便是外面装点，要的是个头脑，不是要把工夫拆掉。",
-    "**荀子与《中庸》共用同一批词。**荀子讲诚，紧接着讲「以慎其独者也」；《中庸》开篇讲的也正是「故君子慎其独也」。两家在这个字上是同一条脉，分的只是诚的来处——一个说人一步步做到，一个说天本来如此、人则努力去到。",
+    "**荀子与《中庸》共用同一批词。**荀子讲诚，紧接着讲「以慎其独者也」；《中庸》开篇讲的也正是「故君子慎其独也」。荀子同一段也说天地四时有常，是「以至其诚者也」。两家在这个字上是同一条脉，分的只是人怎么到——一个只认一步步积，一个还留着圣人「不勉而中」那条路。",
     "**荀子那两记诘难是同一把尺子。**他诘《中庸》问「学摆在哪」，诘阳明问「事功摆在哪」，问法不同，标准是一个：可指、可积、可验。看清这一点，就不会把他当成对两家有两套意见。",
     "**《中庸》与阳明的距离，比表面上近。**《中庸》说诚「合外内之道也」，阳明说「无心外之物」——两句都在拒绝把内与外切成两截。他们的分歧不在要不要合内外，而在合的那个接点安在哪儿：一个安在「成物」的实处，一个安在「意之所在」的念上。"
    ]

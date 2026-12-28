@@ -13,7 +13,7 @@
   },
   {
    "type": "p",
-   "text": "四家在时间上分成两截。孟荀同属战国，年岁相接，是真能对上话的；程朱在两宋，阳明在明代，隔着一千多年读前人的书。这个差别在原文里留着痕迹——四家之中，只有荀子是直接点名对帐的："
+   "text": "四家在时间上分成两截。孟荀同属战国，年岁相接，荀子驳的是前一辈人的说法；程朱在两宋，阳明在明代，隔着一千多年读前人的书。这个差别在原文里留着痕迹——本场所引的几句里，只有荀子是直接点名对帐的："
   },
   {
    "type": "quote",
@@ -22,7 +22,7 @@
   },
   {
    "type": "p",
-   "text": "把对方的话原样引出来再逐条驳，这是当面对帐的写法。而程朱与阳明的那几句，都是隔代读书人对前人文本的处置——不是回嘴，是**接手**。所以这张圆桌上，前一半在争，后一半在读。看清这一层，后面「谁逼出了谁」的那些说法才不至于被误会成现场交锋。"
+   "text": "把对方的主张摆出来再逐条驳，这是点名对帐的写法。而程朱与阳明的那几句，都是隔代读书人对前人文本的处置——不是回嘴，是**接手**。所以这张圆桌上，前一半在争，后一半在读。看清这一层，后面「谁逼出了谁」的那些说法才不至于被误会成现场交锋。"
   },
   {
    "type": "callout",
@@ -35,7 +35,7 @@
   {
    "type": "figure",
    "ftype": "timeline",
-   "svg": "<svg viewBox=\"0 0 700 234\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">一条线，四次改写</text><line x1=\"48\" y1=\"108\" x2=\"652\" y2=\"108\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><g style=\"fill:var(--cinnabar-pure)\"><circle cx=\"96\" cy=\"108\" r=\"6\"/><circle cx=\"216\" cy=\"108\" r=\"6\"/><circle cx=\"440\" cy=\"108\" r=\"6\"/><circle cx=\"600\" cy=\"108\" r=\"6\"/></g><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"18\" text-anchor=\"middle\"><text x=\"96\" y=\"88\">孟 子</text><text x=\"216\" y=\"88\">荀 子</text><text x=\"440\" y=\"88\">程 朱</text><text x=\"600\" y=\"88\">阳 明</text></g><g style=\"fill:var(--ink)\" font-size=\"12\" text-anchor=\"middle\" opacity=\"0.7\"><text x=\"96\" y=\"64\">战国中期</text><text x=\"216\" y=\"64\">战国晚期</text><text x=\"440\" y=\"64\">两宋</text><text x=\"600\" y=\"64\">明</text></g><g style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\" text-anchor=\"middle\"><text x=\"96\" y=\"140\">放 失</text><text x=\"216\" y=\"140\">在性里</text><text x=\"440\" y=\"140\">气 禀</text><text x=\"600\" y=\"140\">遮 蔽</text></g><g style=\"fill:var(--ink)\" font-size=\"12.5\" text-anchor=\"middle\" opacity=\"0.85\"><text x=\"96\" y=\"166\">求其放心</text><text x=\"216\" y=\"166\">化性起伪</text><text x=\"440\" y=\"166\">澄治之功</text><text x=\"600\" y=\"166\">去人欲存天理</text></g><line x1=\"300\" y1=\"56\" x2=\"300\" y2=\"180\" style=\"stroke:var(--line)\" stroke-width=\"0.9\" stroke-dasharray=\"4 4\"/><text x=\"172\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.75\">此段是当面对帐</text><text x=\"500\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.75\">此段是隔代读书人处置前人文本</text></svg>",
+   "svg": "<svg viewBox=\"0 0 700 234\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">一条线，四次改写</text><line x1=\"48\" y1=\"108\" x2=\"652\" y2=\"108\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><g style=\"fill:var(--cinnabar-pure)\"><circle cx=\"96\" cy=\"108\" r=\"6\"/><circle cx=\"216\" cy=\"108\" r=\"6\"/><circle cx=\"440\" cy=\"108\" r=\"6\"/><circle cx=\"600\" cy=\"108\" r=\"6\"/></g><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"18\" text-anchor=\"middle\"><text x=\"96\" y=\"88\">孟 子</text><text x=\"216\" y=\"88\">荀 子</text><text x=\"440\" y=\"88\">程 朱</text><text x=\"600\" y=\"88\">阳 明</text></g><g style=\"fill:var(--ink)\" font-size=\"12\" text-anchor=\"middle\" opacity=\"0.7\"><text x=\"96\" y=\"64\">战国中期</text><text x=\"216\" y=\"64\">战国晚期</text><text x=\"440\" y=\"64\">两宋</text><text x=\"600\" y=\"64\">明</text></g><g style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\" text-anchor=\"middle\"><text x=\"96\" y=\"140\">放 失</text><text x=\"216\" y=\"140\">在性里</text><text x=\"440\" y=\"140\">气 禀</text><text x=\"600\" y=\"140\">遮 蔽</text></g><g style=\"fill:var(--ink)\" font-size=\"12.5\" text-anchor=\"middle\" opacity=\"0.85\"><text x=\"96\" y=\"166\">求其放心</text><text x=\"216\" y=\"166\">化性起伪</text><text x=\"440\" y=\"166\">澄治之功</text><text x=\"600\" y=\"166\">去人欲存天理</text></g><line x1=\"300\" y1=\"56\" x2=\"300\" y2=\"180\" style=\"stroke:var(--line)\" stroke-width=\"0.9\" stroke-dasharray=\"4 4\"/><text x=\"172\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.75\">此段荀子点名驳孟</text><text x=\"500\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.75\">此段是隔代读书人处置前人文本</text></svg>",
    "caption": "上排是四家与年代，下排是「恶」在各家手里的安放处与随之而来的工夫。虚线左右，交锋的性质并不相同。"
   },
   {
@@ -44,7 +44,7 @@
   },
   {
    "type": "p",
-   "text": "为什么说这条线的主题不是「善还是恶」？因为四家在两件事上没有分歧：**人可以变好**，**变好要下工夫**。荀子被贴了一辈子「性恶」的标签，可他明明白白写着路上随便一个人都能成为禹；程朱与阳明更不必说。既然人人都承认人可以成善，那么真正的技术难题就只剩一个——现实里那些争夺、偏私、糊涂，该记到哪一栏去？记进性里，性善这条根就断了；记到性外，又得说清它究竟是什么、从哪来。"
+   "text": "为什么说这条线的主题不是「善还是恶」？因为四家在两件事上没有分歧：**人可以变好**，**变好要下工夫**。荀子历来被贴着「性恶」的标签，可他明明白白写着路上随便一个人都可以成为禹；程朱与阳明更不必说。既然人人都承认人可以成善，那么真正的技术难题就只剩一个——现实里那些争夺、偏私、糊涂，该记到哪一栏去？记进性里，性善这条根就断了；记到性外，又得说清它究竟是什么、从哪来。"
   },
   {
    "type": "p",
@@ -92,7 +92,7 @@
   {
    "type": "quote",
    "original": "人之性恶，其善者伪也",
-   "translation": "人的资质是会走偏的，那些善的部分是人做出来的。"
+   "translation": "人的本性是恶的，那些善的部分是人做出来的。"
   },
   {
    "type": "callout",
@@ -104,12 +104,12 @@
   },
   {
    "type": "p",
-   "text": "而且他并没有把人说死。同一篇里他写得很清楚：「涂之人可以为禹」——路上随便一个人都可以成为禹。可见这一支同样属于「人可以成善」的传统，只是善的来源被挪到了后天。**但他自己也把随之而来的那一问写进了文里：**"
+   "text": "而且他并没有把人说死。同一篇里他写得很清楚：「涂之人可以为禹」——路上随便一个人都可以成为禹，只是未必真能做到。可见这一支同样属于「人可以成善」的传统，只是善的来源被挪到了后天。**但他自己也把随之而来的那一问写进了文里：**"
   },
   {
    "type": "quote",
    "original": "人之性恶，则礼义恶生？",
-   "translation": "既然人的资质会走偏，那礼义又是从哪儿生出来的？"
+   "translation": "既然人的本性是恶的，那礼义又是从哪儿生出来的？"
   },
   {
    "type": "quote",
@@ -126,7 +126,7 @@
   },
   {
    "type": "p",
-   "text": "理学这一步最值得看清：它**不是站到孟荀中的哪一边，而是把账拆成两栏记**。一栏叫性，一栏叫气。"
+   "text": "理学这一步最值得看清：它**论性站在孟子一边，但把账拆成两栏记**。一栏叫性，一栏叫气。"
   },
   {
    "type": "quote",
@@ -154,7 +154,7 @@
   },
   {
    "type": "p",
-   "text": "浊水仍旧是水；澄干净之后也不是换了一桶清水进来，更不是把浊舀出去搁在角落里。恶于是同时保住了两头：它是**真的**（水确实浊了，不必否认），又**不必写进性**（浊不是水之所以为水）。工夫叫「澄治之功」——把它澄清。这一步换来了体面的两全，代价是名目变多：性、才、气禀、心，得先分辨清楚，工夫的链条也随之拉长。"
+   "text": "浊水仍旧是水（同段原文说「恶亦不可不谓之性也」：连着气禀说，恶也得算性）；澄干净之后也不是换了一桶清水进来，更不是把浊舀出去搁在角落里。恶于是同时保住了两头：它是**真的**（水确实浊了，不必否认），又**不算性的本来面目**（水原本是清的）。工夫叫「澄治之功」——把它澄清。这一步换来了体面的两全，代价是名目变多：性、才、气禀、心，得先分辨清楚，工夫的链条也随之拉长。"
   },
   {
    "type": "figure",
@@ -177,7 +177,7 @@
   },
   {
    "type": "p",
-   "text": "追问随之而来：既然已发的念头里确实有不善，那么把心直接说成理，这些不善又归到哪一栏去？所以他坚持性与心要分辨，不可一概而论。而阳明的答法不是去回答这个分类问题，是**把分类取消**："
+   "text": "追问随之而来：既然已发的念头里确实有不善，那么把心直接说成理，这些不善又归到哪一栏去？所以他坚持本来的心与发出来的念头要分开说，不可一概而论。而阳明的答法不是去回答这个分类问题，是**把分类取消**："
   },
   {
    "type": "quote",

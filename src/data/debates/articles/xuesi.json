@@ -56,8 +56,8 @@
    "type": "list",
    "items": [
     "**孔子的思**：就所学反复推寻。所以一旦没有可凭借的东西，它就只是空转——这正是他通宵无所得的缘故。",
-    "**荀子的思**：近于凭空悬想，所以抵不过片刻之学。他要拿「学」把这种悬想换成有凭据的东西。",
-    "**孟子的思**：心作主的那一下反身。它不是动脑筋——他自己明说良知是「不虑而知」的。"
+    "**荀子的思**：在这一句里近于凭空悬想，所以抵不过片刻之学。他并不废思，同一篇后面就说「思索以通之」，只是要先有所学。",
+    "**孟子的思**：心回过头来，体认自己本来就有的东西。他说仁义礼智「我固有之也，弗思耳矣」——本来就有，只是没有用心去求。他在《尽心上》把这份本来就有的叫作良能、良知："
    ]
   },
   {
@@ -69,7 +69,7 @@
    "type": "callout",
    "tone": "warn",
    "items": [
-    "把孟子的「思」读成动脑筋，「思则得之」就成了「多想想就会」——而他整段的意思正相反：那个知恰恰是「不虑而知」的。同一个字，三种动作。"
+    "「思则得之」不是「多想想就什么都会」。孟子说的「得」，是得着自己心里本来就有的仁义礼智，不是想出一样新知识来。同一个字，三种用法。"
    ]
   },
   {
@@ -103,7 +103,7 @@
   },
   {
    "type": "p",
-   "text": "孟子当即反用同一个字："
+   "text": "孟子比荀子早，话不是冲他说的，可用的也是这个字，意思正相反："
   },
   {
    "type": "quote",
@@ -112,13 +112,13 @@
   },
   {
    "type": "p",
-   "text": "同一个「物」，一个说它是梯子，一个说它是钩子。**这一记之所以驳得到，是因为它没有另起炉灶**，而是顺着对方的比喻再推一步：一味借外物的，先被外物借了去。"
+   "text": "同一个「物」，一个说它是梯子，一个说它是钩子。**两段话并排一放，就成了一正一反**：荀子看到外物可以借力，孟子担心的是耳目一碰上外物，人先被它牵走。"
   },
   {
    "type": "figure",
    "ftype": "contrast",
-   "svg": "<svg viewBox=\"0 0 700 244\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">同一个「物」字，一个说是梯子，一个说是钩子</text><rect x=\"266\" y=\"52\" width=\"168\" height=\"44\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><text x=\"350\" y=\"80\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"18\">物</text><line x1=\"266\" y1=\"96\" x2=\"150\" y2=\"140\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"144,142 156,146 152,134\" style=\"fill:var(--line)\"/><line x1=\"434\" y1=\"96\" x2=\"550\" y2=\"140\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"556,142 548,134 544,146\" style=\"fill:var(--line)\"/><rect x=\"24\" y=\"146\" width=\"252\" height=\"66\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.1\"/><text x=\"150\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15\">荀子：善假于物</text><text x=\"150\" y=\"194\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\" opacity=\"0.84\">登高、乘马、假舟楫——借它上去</text><rect x=\"424\" y=\"146\" width=\"252\" height=\"66\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.1\"/><text x=\"550\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15\">孟子：蔽于物</text><text x=\"550\" y=\"194\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\" opacity=\"0.84\">物交物，则引之——被它牵走</text><text x=\"350\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"14\">驳得到，是因为没有另起炉灶：顺着对方的比喻再推一步</text></svg>",
-   "caption": "这是全场结构最紧的一记：不换比喻，只把它推到下一步。"
+   "svg": "<svg viewBox=\"0 0 700 244\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">同一个「物」字，一个说是梯子，一个说是钩子</text><rect x=\"266\" y=\"52\" width=\"168\" height=\"44\" rx=\"7\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><text x=\"350\" y=\"80\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"18\">物</text><line x1=\"266\" y1=\"96\" x2=\"150\" y2=\"140\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"144,142 156,146 152,134\" style=\"fill:var(--line)\"/><line x1=\"434\" y1=\"96\" x2=\"550\" y2=\"140\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><polygon points=\"556,142 548,134 544,146\" style=\"fill:var(--line)\"/><rect x=\"24\" y=\"146\" width=\"252\" height=\"66\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.1\"/><text x=\"150\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15\">荀子：善假于物</text><text x=\"150\" y=\"194\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\" opacity=\"0.84\">登高、乘马、假舟楫——借它上去</text><rect x=\"424\" y=\"146\" width=\"252\" height=\"66\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.1\"/><text x=\"550\" y=\"172\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"15\">孟子：蔽于物</text><text x=\"550\" y=\"194\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\" opacity=\"0.84\">物交物，则引之——被它牵走</text><text x=\"350\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"14\">孟子在前，荀子在后：两段话并排放，正好一正一反</text></svg>",
+   "caption": "同一个「物」字，荀子看到的是可以借力，孟子担心的是被它牵走。"
   },
   {
    "type": "h2",
@@ -126,7 +126,7 @@
   },
   {
    "type": "p",
-   "text": "面对「良能良知不学而能」，荀子没有去争这话真假，他举了三个人名："
+   "text": "孟子的性善说，荀子在《性恶》里正面驳过。这里另取他《大略》里的一句，只举三个人名："
   },
   {
    "type": "quote",
@@ -135,7 +135,7 @@
   },
   {
    "type": "p",
-   "text": "拿对方最尊崇的圣人来断掉「本自具足」的退路——**这一驳的着力点不在道理，在人证。**若最完满的人尚且各有师承，那么「学只是不使其失」就撑不住了。"
+   "text": "拿对方最尊崇的圣人来断掉「本自具足」的退路——**这一驳的着力点不在道理，在人证。**若最完满的人尚且各有师承，那么「学只是不使其失」就得答一句：圣人又何必从师？"
   },
   {
    "type": "p",
@@ -148,7 +148,7 @@
   },
   {
    "type": "p",
-   "text": "知在他那里是一层层积上来的，不是自己冒出来的。同一篇里他还有一句把话说得更死：「师法者，所得乎积，非所受乎性」——师法这东西是从积累里来的，不是从天性里领的。"
+   "text": "原文紧接着还有「知之不若行之」，学到能行才算到头。单说知这一头，它在他那里是一层层积上来的，不是自己冒出来的。同一篇里他还有一句把话说得更死：「师法者，所得乎积，非所受乎性」——师法这东西是从积累里来的，不是从天性里领的。"
   },
   {
    "type": "p",
@@ -161,7 +161,7 @@
   },
   {
    "type": "p",
-   "text": "弈秋是全国最善弈的人，同时教两个人：一个专心听，一个心里惦着天上要来的鸿鹄，结果两样。**同一个老师，得不得终究系于心作不作主**——他等于说：师承这一项，解释不了差别。"
+   "text": "弈秋是全国最善弈的人，同时教两个人：一个专心听，一个心里惦着天上要来的鸿鹄，结果两样。**同一个老师，得不得终究系于心作不作主**——孟子接着还自问自答：是他不如人家聪明吗？不是的。"
   },
   {
    "type": "h2",
@@ -191,12 +191,12 @@
   },
   {
    "type": "p",
-   "text": "**闻见须裁断，裁断须闻见**，两头本自咬合。而荀子对他那一记颇重：两端并举尚未及要害，真正的分野在有没有师法——"
+   "text": "**闻见须裁断，裁断须闻见**，两头本自咬合。荀子推尊孔子，并没有驳过这话；只是他另外看重一条，要紧处在有没有师法——"
   },
   {
    "type": "quote",
    "original": "有师法者，人之大宝也；无师法者，人之大殃也",
-   "translation": "有师法的人，是人的大宝贝；没有师法的人，是人的大祸殃。"
+   "translation": "有师法，是人的大宝；没有师法，是人的大祸。"
   },
   {
    "type": "p",
@@ -226,7 +226,7 @@
    "items": [
     "**没有一家废学。**孟子把用力处收回身内，可他从不说学可以不要；荀子的「参省」也不废心上那一转，只是排在学之后：先得有学过的东西，才有可省的。",
     "**孔子不是和稀泥。**「学而不思则罔，思而不学则殆」两句是两种病症，不是折中；他要的是两头咬合，缺一皆病。",
-    "**荀子的「学」不止读书。**它是把人放进师法与礼义之中；孟子的「思」也不是琢磨，是心作主。两个词都被后人缩小过。",
+    "**荀子的「学」不止读书。**它是把人放进师法与礼义之中；孟子的「思」也不是泛泛琢磨，是让心作主。两个词都被后人缩小过。",
     "**攻中的多半是对方的末流。**「只堆见闻」与「凭空自信」都是走样的样子，不是任何一家的主张。"
    ]
   },

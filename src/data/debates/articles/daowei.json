@@ -1,7 +1,7 @@
 {
  "title": "道之为道：三个人各持一个「道」字，其实各答一问",
  "subtitle": "老子说它以自己为准，庄子说它真而不可见，荀子说它就是人走的路——争点不在谁定得准，在三人站的不是同一层",
- "centralIdea": "三家不是在给同一个词下定义比高低。老子的道是万物所由的那一层，以自身本然为法，再往上无所取法；庄子接住这一层，补出它「有情有信」、真而不可见，故不落言辩；荀子开口即划论域，只谈人据以立身行事的那条路，即礼义。分歧的真正所在是：「道」这个字同时担着「万物凭什么如此」与「人该照什么活」两副担子，三人各担一副，故常常答非所问；而三人之间又有补、有共认、有同一个否定的绕法。",
+ "centralIdea": "三家不是在给同一个词下定义比高低。老子的道是万物所由的那一层，以自身本然为法，再往上无所取法；庄子接住这一层，补出它「有情有信」、真而不可见，故不落言辩；荀子开口即划论域，只谈人据以立身行事的那条路，即礼义。分歧的真正所在是：「道」这个字同时担着「万物凭什么如此」与「人该照什么活」两副担子，三人各担一副，故常常答非所问；而三人之间又有补、有共认、有相近的起手处。",
  "blocks": [
   {
    "type": "lead",
@@ -79,7 +79,7 @@
   },
   {
    "type": "p",
-   "text": "「人之所以道也」的第二个「道」用作动词，即由此而行。这条路的内容是什么？同段前一句已经写明：「曷谓中？曰：礼义是也」。所以荀子的道就是礼义——不是天地之所从来，是人脚下走的规矩。他不与老庄争上面那一层，他只把人这一段拿走。"
+   "text": "「人之所以道也」的「道」用作动词，即由此而行。这条路的内容是什么？同段前一句已经写明：「曷谓中？曰：礼义是也」。所以荀子的道就是礼义——不是天地之所从来，是人脚下走的规矩。他不与老庄争上面那一层，他只把人这一段拿走。"
   },
   {
    "type": "h2",
@@ -89,7 +89,7 @@
    "type": "figure",
    "ftype": "分歧结构图",
    "caption": "三问分层：他们并不总在同一层上交手。",
-   "svg": "<svg viewBox=\"0 0 700 320\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三问不同层，故常常答非所问</text><rect x=\"40\" y=\"52\" width=\"620\" height=\"74\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"40\" y=\"140\" width=\"620\" height=\"74\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"40\" y=\"228\" width=\"620\" height=\"74\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"70\" y=\"82\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"16\">第一问</text><text x=\"70\" y=\"170\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"16\">第二问</text><text x=\"70\" y=\"258\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"16\">第三问</text><text x=\"164\" y=\"82\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"17\">万物所由的那一层，是什么样的</text><text x=\"164\" y=\"170\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"17\">这一层，说得出来吗</text><text x=\"164\" y=\"258\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"17\">人脚下该走的那条路，从哪里定</text><g style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\"><text x=\"164\" y=\"108\">老子说以自身本然为法；庄子说无形而真实，自为本根。</text><text x=\"164\" y=\"196\">老子说一说出便不是它了；庄子说可得而不可见，故不落言辩。</text><text x=\"164\" y=\"284\">荀子说在礼义，是人一代代积出来的；他不在前两问上立说。</text></g></svg>"
+   "svg": "<svg viewBox=\"0 0 700 320\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"28\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三问不同层，故常常答非所问</text><rect x=\"40\" y=\"52\" width=\"620\" height=\"74\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"40\" y=\"140\" width=\"620\" height=\"74\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><rect x=\"40\" y=\"228\" width=\"620\" height=\"74\" rx=\"7\" style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"/><text x=\"70\" y=\"82\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"16\">第一问</text><text x=\"70\" y=\"170\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"16\">第二问</text><text x=\"70\" y=\"258\" style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"16\">第三问</text><text x=\"164\" y=\"82\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"17\">万物所由的那一层，是什么样的</text><text x=\"164\" y=\"170\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"17\">这一层，说得出来吗</text><text x=\"164\" y=\"258\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"17\">人脚下该走的那条路，从哪里定</text><g style=\"fill:var(--ink)\" font-size=\"13.5\" opacity=\"0.85\"><text x=\"164\" y=\"108\">老子说以自身本然为法；庄子说无形而真实，自为本根。</text><text x=\"164\" y=\"196\">老子说一说出便不是它了；庄子说可得而不可见，故不落言辩。</text><text x=\"164\" y=\"284\">荀子说在礼义，是圣人积思虑定的；他不在前两问上立说。</text></g></svg>"
   },
   {
    "type": "p",
@@ -102,7 +102,7 @@
   },
   {
    "type": "p",
-   "text": "留意这一句其实并不与老子相反：老子也不认为道会因人而改。荀子真正的意思是下半截——正因为天自有常，人才该各尽其治分，而不是拿自然去顶替人事。"
+   "text": "留意这一句其实并不与老子相反：老子也不认为道会因人而改。荀子真正的意思是下半截——正因为天自有常，人才该做好自己那一份治理，而不是拿自然去顶替人事。"
   },
   {
    "type": "p",
@@ -111,7 +111,7 @@
   {
    "type": "quote",
    "original": "道常无为而无不为",
-   "translation": "道常常不去做什么，却没有一件事不是它成的。"
+   "translation": "道永远不去强做什么，却没有一件事不是它成的。"
   },
   {
    "type": "p",
@@ -124,7 +124,7 @@
   {
    "type": "quote",
    "original": "道行之而成，物谓之而然",
-   "translation": "道是走出来才成为道的，物是被称谓才成为那个样子的。"
+   "translation": "路是人走出来的，物是人叫出名字才这样称呼的。"
   },
   {
    "type": "p",
@@ -150,7 +150,7 @@
   },
   {
    "type": "p",
-   "text": "「分」读作职分之分，是分工，不是把天人切开对立。他还有一句更清楚：「天有其时，地有其财，人有其治，夫是之谓能参」——参读作三，人与天地各出一份，凑成一件事。所以荀子的回答其实是：我不否认你说的那个通而为一，我只是不在那儿做事。"
+   "text": "「分」读作职分之分，是分工，不是把天人切开对立。他还有一句更清楚：「天有其时，地有其财，人有其治，夫是之谓能参」——参是并立为三，人与天地各出一份，凑成一件事。《解蔽》里他评庄子更直：「庄子蔽于天而不知人」。所以荀子的回答其实是：你看见了天那一头，漏了人这一头。"
   },
   {
    "type": "p",
@@ -173,7 +173,7 @@
    "type": "figure",
    "ftype": "联系图",
    "caption": "分歧之外，两两之间都有实在的连接。",
-   "svg": "<svg viewBox=\"0 0 660 336\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三条接得上的线</text><circle cx=\"330\" cy=\"86\" r=\"42\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><circle cx=\"150\" cy=\"252\" r=\"42\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><circle cx=\"510\" cy=\"252\" r=\"42\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><text x=\"330\" y=\"93\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">老子</text><text x=\"150\" y=\"259\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">庄子</text><text x=\"510\" y=\"259\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">荀子</text><line x1=\"299\" y1=\"115\" x2=\"181\" y2=\"223\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><line x1=\"361\" y1=\"115\" x2=\"479\" y2=\"223\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><line x1=\"192\" y1=\"252\" x2=\"468\" y2=\"252\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><g style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.88\"><text x=\"168\" y=\"166\">同一脉：庄子补一句</text><text x=\"168\" y=\"186\">「有情有信」，防人把</text><text x=\"168\" y=\"206\">那不可名者读成空洞</text><text x=\"382\" y=\"166\">同认世界有定则：老子</text><text x=\"382\" y=\"186\">「不知常，妄作凶」，荀子</text><text x=\"382\" y=\"206\">「天有常道矣」</text><text x=\"330\" y=\"300\" text-anchor=\"middle\">都不把道当可指之物——一个说不落言辩，</text><text x=\"330\" y=\"320\" text-anchor=\"middle\">一个说所谈只在人这一段</text></g></svg>"
+   "svg": "<svg viewBox=\"0 0 660 336\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三条接得上的线</text><circle cx=\"330\" cy=\"86\" r=\"42\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><circle cx=\"150\" cy=\"252\" r=\"42\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><circle cx=\"510\" cy=\"252\" r=\"42\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.4\"/><text x=\"330\" y=\"93\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">老子</text><text x=\"150\" y=\"259\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">庄子</text><text x=\"510\" y=\"259\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\">荀子</text><line x1=\"299\" y1=\"115\" x2=\"181\" y2=\"223\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><line x1=\"361\" y1=\"115\" x2=\"479\" y2=\"223\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><line x1=\"192\" y1=\"252\" x2=\"468\" y2=\"252\" style=\"stroke:var(--line)\" stroke-width=\"1.2\"/><g style=\"fill:var(--ink)\" font-size=\"13\" opacity=\"0.88\"><text x=\"168\" y=\"166\">同一脉：庄子补一句</text><text x=\"168\" y=\"186\">「有情有信」，防人把</text><text x=\"168\" y=\"206\">那不可名者读成空洞</text><text x=\"382\" y=\"166\">同认世界有定则：老子</text><text x=\"382\" y=\"186\">「不知常，妄作凶」，荀子</text><text x=\"382\" y=\"206\">「天有常道矣」</text><text x=\"330\" y=\"300\" text-anchor=\"middle\">都从分清天与人说起——一个接着疑这条界，</text><text x=\"330\" y=\"320\" text-anchor=\"middle\">一个守住人这一段</text></g></svg>"
   },
   {
    "type": "list",
@@ -181,7 +181,7 @@
    "items": [
     "**老子与庄子，是补，不是驳**：老子把道说到「不可名」为止，这话最容易被听成一句空的。庄子接上「有情有信」，正是防这一层被读成虚无；而两人都不肯在道之上再找一个根据——一个说以自身本然为法，一个说自本自根。",
     "**老子与荀子，共认世界有定则**：老子说「不知常，妄作凶」——不认得那个常就胡来，是要出事的；荀子说「天有常道矣，地有常数矣，君子有常体矣」，三个常并列。两人都主张人当依则而行，分歧只在这个则该从哪一头去认。",
-    "**庄子与荀子，共用一个否定**：都不把道当作可以摆出来指给人看的东西。庄子的办法是不落言辩，荀子的办法是索性不谈那一层、只谈人走的这一段。同一个难题，两种绕法。"
+    "**庄子与荀子，都从分清天与人说起**：《大宗师》开篇说「知天之所为，知人之所为者，至矣」，《天论》说「明于天人之分，则可谓至人矣」。往下才岔开：庄子接着疑这条界线划不划得清，荀子认定了界线，只做人这一段。"
    ]
   },
   {
@@ -195,7 +195,7 @@
   },
   {
    "type": "p",
-   "text": "他说的是「见其一偏」，不是「全说错了」。同一段里慎子、墨子、宋子都各得一句同样句式的评语。这也提示我们：荀子攻的那个「废人事而空想天命」，更像是这一路传下去的末流，而不是老子本人的主张——老子讲的是侯王守之，是「镇之以无名之朴」，并没有教人躺下。"
+   "text": "他说的是只看见一偏；同段开头还说，守着一偏就自以为懂了道，是「无知也」。慎子、墨子、宋子也各得一句同样句式的评语。至于丢开人事、只去想天，《天论》里说过「错人而思天，则失万物之情」，没有点名；《解蔽》里点了名的是庄子（「蔽于天而不知人」），也不是老子——老子讲的是侯王守之，是「镇之以无名之朴」，并没有教人躺下。"
   },
   {
    "type": "h2",
@@ -209,7 +209,7 @@
     "**道（荀子）**——「人之所以道也」的道是动词，所由以行；其内容是礼义。他不与老庄争天地之所从来。",
     "**小成**——局部的、各成一套的见解。「道隐于小成」是说定名立说反遮其全，不是说成就本身不好。",
     "**分**——职分、分际。「天人之分」是分工，不是把天与人切成对立两半。",
-    "**参**——读作三，并列为三。人与天地各出一份，不是人凌驾天地。",
+    "**参**——并立为三。人与天地各出一份，不是人凌驾天地。",
     "**诎、信**——即屈与伸。荀子评老子「有见于诎」，说的是只看见守柔退让那一头。"
    ]
   },
@@ -227,7 +227,7 @@
   },
   {
    "type": "p",
-   "text": "老子问的是万物所由的那一层是什么样的，答案是：它以自己为准，再往上没有了；庄子问的是这一层是不是真的、能不能说，答案是：真而不可见，故不落言辩；荀子问的是人脚下的路从哪里定，答案是：在礼义，在人自己积起来的规矩。三问都真，三答也都落在各自的问上。"
+   "text": "老子问的是万物所由的那一层是什么样的，答案是：它以自己为准，再往上没有了；庄子问的是这一层是不是真的、能不能说，答案是：真而不可见，故不落言辩；荀子问的是人脚下的路从哪里定，答案是：在礼义，在圣人为人立下的规矩。三问都真，三答也都落在各自的问上。"
   },
   {
    "type": "p",
@@ -236,10 +236,10 @@
   {
    "type": "refs",
    "items": [
-    "本篇为站内辩题「道之为道」的白话讲解，所据章节即该场各轮引文所在：《道德经》一章·二十五章·三十七章、《庄子·齐物论》《庄子·大宗师》、《荀子·儒效》《天论》，均见站内原文。",
+    "本篇为站内辩题「道之为道」的白话讲解，所据章节即该场各轮引文所在：《道德经》一章·二十五章·三十七章、《庄子·齐物论》《庄子·大宗师》、《荀子·儒效》《天论》；另引《道德经》十六章、《荀子·解蔽》。均见站内原文。",
     "引文逐字取自站内原文，白话为对照直译。《道德经》底本为王弼本，章次按站内分章。",
     "「道法自然」的「自然」作「自己如此」解，为历来注家通说；本篇按其上下文训读，不作现代引申。",
-    "荀子「老子有见于诎，无见于信」一句为《天论》篇末评诸家语，同段另有评慎子、墨子、宋子之语，句式一律；本篇据此说明其为「见其一偏」之评，不代其判是非。",
+    "荀子「老子有见于诎，无见于信」一句为《天论》篇末评诸家语，同段另有评慎子、墨子、宋子之语，句式一律；本篇据此说明其为评人只见一偏，不代其判是非。",
     "三家分属道、儒两家，本场为会讲，本篇如实并陈各家落点，不判高下。",
     "本篇为思想史层面的研习文字，不作信仰宣化，不作现代处世指点。"
    ]

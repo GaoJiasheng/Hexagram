@@ -1,7 +1,7 @@
 {
  "title": "将与君：授权与制衡，能不能同时成立",
- "subtitle": "《六韬》算的是临敌那几日，韩非算的是君位那些年，尉缭子把将的自由重新定义成守法的自由——三家计算的不是同一段时间的风险",
- "centralIdea": "这不是「将军该不该听话」的品德题，是一道制度题。《六韬》从临敌的时效着眼，故要君以斧钺明授、以不疑相付；韩非从君位的长期安危着眼，凡权柄外借者其势渐移，故列专制擅命为亡征；尉缭子居中，把将权系在法令上——将之所以能专，因其所行者是法而非私。三家计算的风险不在同一段时间上，这是这场最要看清的错位；而《六韬》授权的那套辞令里本就写满了自我约束，制衡并不是韩非一个人的顾虑。",
+ "subtitle": "《六韬》算的是临敌那几日，韩非算的是君位那些年，尉缭子算的是军中号令只能有一道——三家计算的不是同一段时间的风险",
+ "centralIdea": "这不是「将军该不该听话」的品德题，是一道制度题。《六韬》从临敌的时效着眼，故要君以斧钺明授、不再遥制；韩非从君位的长期安危着眼，凡权柄外借者其势渐移，故列专制擅命为亡征；尉缭子居中，把将权系在法令上——将之所以能专，因其所行者是法而非私。三家计算的风险不在同一段时间上，这是这场最要看清的错位；而《六韬》授权的那套辞令里本就写满了自我约束，制衡并不是韩非一个人的顾虑。",
  "blocks": [
   {
    "type": "lead",
@@ -109,7 +109,7 @@
    "type": "figure",
    "ftype": "立场对照",
    "svg": "<svg viewBox=\"0 0 700 320\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三家计算的不是同一段时间的风险</text><g style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"><rect x=\"20\" y=\"46\" width=\"208\" height=\"238\" rx=\"8\"/><rect x=\"246\" y=\"46\" width=\"208\" height=\"238\" rx=\"8\"/><rect x=\"472\" y=\"46\" width=\"208\" height=\"238\" rx=\"8\"/></g><g style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"17\" text-anchor=\"middle\"><text x=\"124\" y=\"74\">《六韬》</text><text x=\"350\" y=\"74\">韩非</text><text x=\"576\" y=\"74\">尉缭子</text></g><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"13\" text-anchor=\"middle\" opacity=\"0.8\"><text x=\"124\" y=\"96\">托名太公·兵家</text><text x=\"350\" y=\"96\">法家</text><text x=\"576\" y=\"96\">兵家</text></g><g style=\"fill:none;stroke:var(--line)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"><line x1=\"40\" y1=\"110\" x2=\"208\" y2=\"110\"/><line x1=\"266\" y1=\"110\" x2=\"434\" y2=\"110\"/><line x1=\"492\" y1=\"110\" x2=\"660\" y2=\"110\"/></g><g style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15\" text-anchor=\"middle\"><text x=\"124\" y=\"138\">算的是临敌那几日</text><text x=\"350\" y=\"138\">算的是君位那些年</text><text x=\"576\" y=\"138\">算的是号令那一条</text></g><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"13\" text-anchor=\"middle\" opacity=\"0.88\"><text x=\"124\" y=\"172\">请示的代价是失机</text><text x=\"124\" y=\"196\">疑志本身就是损耗</text><text x=\"124\" y=\"220\">故君避正殿、授之斧钺</text><text x=\"124\" y=\"244\">军中之事皆由将出</text><text x=\"350\" y=\"172\">柄与势一旦借出</text><text x=\"350\" y=\"196\">臣得其一而用为百</text><text x=\"350\" y=\"220\">故列专制擅命</text><text x=\"350\" y=\"244\">为亡国之征</text><text x=\"576\" y=\"172\">将之专不在人品</text><text x=\"576\" y=\"196\">在军令唯一</text><text x=\"576\" y=\"220\">二令者诛、留令者诛</text><text x=\"576\" y=\"244\">刑上究而赏下流</text></g><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"13.5\" text-anchor=\"middle\"><text x=\"124\" y=\"272\">军不从中御</text><text x=\"350\" y=\"272\">权势不可借人</text><text x=\"576\" y=\"272\">将威在法令</text></g><text x=\"350\" y=\"306\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"13.5\" opacity=\"0.85\">三处交锋看似赌气，实因各自计算的时段不同</text></svg>",
-   "caption": "临敌那几日、君位那些年、号令那一条：三段时间。"
+   "caption": "临敌那几日、君位那些年、号令那一条：三笔账。"
   },
   {
    "type": "h2",
@@ -126,7 +126,7 @@
   },
   {
    "type": "p",
-   "text": "临敌是有时限的，请示一趟的代价就是失机。更要紧的是它把**疑虑本身也算作战力的损耗**：君若不疑将，则智者为之谋、勇者为之斗；疑志一生，法令也成虚设。"
+   "text": "临敌是有时限的，请示一趟的代价就是失机。更要紧的是它把**疑虑本身也算作战力的损耗**：将心里犹疑，就应不了敌；君在后面不牵制，才有智者替他谋、勇者替他斗。"
   },
   {
    "type": "quote",
@@ -148,7 +148,7 @@
   },
   {
    "type": "p",
-   "text": "第三个位置最巧。尉缭子同样承认将权要专，可他给「专」重新下了定义："
+   "text": "第三个位置最巧。尉缭子同样承认将权要专，话说得也很满："
   },
   {
    "type": "quote",
@@ -157,7 +157,7 @@
   },
   {
    "type": "p",
-   "text": "这话听着比《六韬》还硬，可他随即把它落回法令上——所谓不受制，说的是**不为私意所挠**，不是不受任何约束。他的准绳只有一句："
+   "text": "这话听着比《六韬》还硬，可原文紧接着讲的是将自己要站得稳：**激他不怒，拿钱买不动**。约束另在《将令》篇，君主亲手授斧钺时当面立下规矩："
   },
   {
    "type": "quote",
@@ -166,7 +166,7 @@
   },
   {
    "type": "p",
-   "text": "这一句宜双向看：它既不许朝廷在军中另出一令，也不许将在法令之外另立私令。**约束的不止一边**——尉缭子之所以能站在两家之间，凭的正是这一点。韩非攻的是这一环仍落在人身上：徒恃将之自律，势已下移；故须人臣处国无私朝、居军无私交。尉缭子的答复是把法令兑现成可操作的赏罚："
+   "text": "同一段话里还有一条：左、右、中军各有职分，越过职分向上请示的，处死。**令由君授，军中却只许一道**——尉缭子之所以能站在两家之间，凭的正是这一点。韩非攻的是这一环仍落在人身上：徒恃将之自律，势已下移；故须人臣处国无私朝、居军无私交。尉缭子的答复是把法令兑现成可操作的赏罚："
   },
   {
    "type": "quote",
@@ -180,7 +180,7 @@
   {
    "type": "figure",
    "ftype": "分歧结构图",
-   "svg": "<svg viewBox=\"0 0 700 276\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三家把关口设在三个不同的位置</text><g style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"><line x1=\"60\" y1=\"92\" x2=\"640\" y2=\"92\"/></g><g style=\"fill:var(--cinnabar-pure)\"><circle cx=\"160\" cy=\"92\" r=\"6\"/><circle cx=\"350\" cy=\"92\" r=\"6\"/><circle cx=\"540\" cy=\"92\" r=\"6\"/></g><g style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15.5\" text-anchor=\"middle\"><text x=\"160\" y=\"74\">授权之前</text><text x=\"350\" y=\"74\">授权之时</text><text x=\"540\" y=\"74\">授权之后</text></g><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"14\" text-anchor=\"middle\"><text x=\"160\" y=\"126\">《六韬》：置将不可不察</text><text x=\"350\" y=\"126\">尉缭子：军无二令</text><text x=\"540\" y=\"126\">韩非：柄与势操之于上</text></g><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"12.5\" text-anchor=\"middle\" opacity=\"0.85\"><text x=\"160\" y=\"154\">将有五材十过</text><text x=\"160\" y=\"176\">风险前移到选任</text><text x=\"350\" y=\"154\">既不许朝廷在军中另出一令</text><text x=\"350\" y=\"176\">也不许将在法令外另立私令</text><text x=\"540\" y=\"154\">察将可以，但察之在法不在心</text><text x=\"540\" y=\"176\">徒恃将之自律，势已下移</text></g><rect x=\"60\" y=\"204\" width=\"580\" height=\"54\" rx=\"8\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><text x=\"350\" y=\"228\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"14.5\">三家共认一件事：军中之令必须唯一</text><text x=\"350\" y=\"250\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"13.5\" opacity=\"0.85\">分歧只在这个唯一的令从哪里来、由什么担保</text></svg>",
+   "svg": "<svg viewBox=\"0 0 700 276\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"20\" font-weight=\"600\">三家把关口设在三个不同的位置</text><g style=\"fill:none;stroke:var(--line)\" stroke-width=\"1.2\"><line x1=\"60\" y1=\"92\" x2=\"640\" y2=\"92\"/></g><g style=\"fill:var(--cinnabar-pure)\"><circle cx=\"160\" cy=\"92\" r=\"6\"/><circle cx=\"350\" cy=\"92\" r=\"6\"/><circle cx=\"540\" cy=\"92\" r=\"6\"/></g><g style=\"fill:var(--cinnabar-pure);font-family:var(--font-serif)\" font-size=\"15.5\" text-anchor=\"middle\"><text x=\"160\" y=\"74\">授权之前</text><text x=\"350\" y=\"74\">授权之时</text><text x=\"540\" y=\"74\">授权之后</text></g><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"14\" text-anchor=\"middle\"><text x=\"160\" y=\"126\">《六韬》：置将不可不察</text><text x=\"350\" y=\"126\">尉缭子：军无二令</text><text x=\"540\" y=\"126\">韩非：柄与势操之于上</text></g><g style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"12.5\" text-anchor=\"middle\" opacity=\"0.85\"><text x=\"160\" y=\"154\">将有五材十过</text><text x=\"160\" y=\"176\">风险前移到选任</text><text x=\"350\" y=\"154\">君授斧钺时当面立下</text><text x=\"350\" y=\"176\">越职向上请示，也处死</text><text x=\"540\" y=\"154\">察将可以，但察之在法不在心</text><text x=\"540\" y=\"176\">徒恃将之自律，势已下移</text></g><rect x=\"60\" y=\"204\" width=\"580\" height=\"54\" rx=\"8\" style=\"fill:none;stroke:var(--cinnabar-pure)\" stroke-width=\"1.3\"/><text x=\"350\" y=\"228\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"14.5\">三家共认一件事：军中之令必须唯一</text><text x=\"350\" y=\"250\" text-anchor=\"middle\" style=\"fill:var(--ink);font-family:var(--font-serif)\" font-size=\"13.5\" opacity=\"0.85\">分歧只在这个唯一的令从哪里来、由什么担保</text></svg>",
    "caption": "关口分设在授权之前、授权之时、授权之后。"
   },
   {
@@ -190,10 +190,10 @@
   {
    "type": "list",
    "items": [
-    "**两部兵书用了几乎同一句话形容将的独立，意思却不同。**《六韬》说受命之后「无天于上，无地于下，无敌于前，无君于后」，讲的是受命之后的处境；尉缭子说「上不制于天，下不制于地，中不制于人」，讲的是不为私意所挠。字面相近，指的不是一件事。",
+    "**两部兵书用了几乎同一句话形容将的独立。**《六韬》说受命之后「无天于上，无地于下，无敌于前，无君于后」；《尉缭子·武议》也说「无天于上，无地于下，无主于后，无敌于前」，意思是一样的：临战时没有谁在后面牵制。在将须独断这一点上，两书站在一边。",
     "**制衡不是韩非独有的顾虑。**授钺辞令本身就是一串「勿」字，将的回话又是一串「不可」。《六韬》并没有把专断说成无所约束，它只是把约束放在了受命的那一刻，而不是放在军中。",
-    "**《六韬》把风险前移到选任。**「将有五材十过，故置将不可不察」——这等于承认权柄外授确有风险，只是把关口挪到了给出去之前。韩非只改一个字回他：察将可以，但察之在法不在心。",
-    "**尉缭子给「重将」找的根据不是人品。**他说「故人主重将」，理由紧接在刑上究、赏下流之后——君主之所以看重将，是因为这套刑赏能上下贯通，而不是因为这个人可靠。这一点上他与韩非其实同调。",
+    "**《六韬》把风险前移到选任。**「将有五材十过」「故置将不可不察也」——这等于承认权柄外授确有风险，只是把关口挪到了给出去之前。韩非只改一个字回他：察将可以，但察之在法不在心。",
+    "**尉缭子给「重将」找的根据不是人品。**他说「故人主重将」，理由紧接在刑上究、赏下流之后——君主之所以看重将，是因为这套刑赏能上下贯通，而不是因为这个人可靠。看重刑赏，他与韩非相近；可他把刑赏交给将去行，韩非却要君自己握着。",
     "**三家共认一件事：军中之令必须唯一。**没有人主张两道号令并行。分歧只在这个唯一的令从哪里来——来自受命时的正式转移，来自君位始终握住的柄与势，还是来自一套谁也不能例外的法令。",
     "**尉缭子末一记回到用兵之慎。**「兵起，非可以忿也。见胜则兴，不见胜则止」——他把话拉回开战与否那一步：真正要防的不止是将的擅命，还有庙堂上的一时意气。"
    ],
@@ -209,7 +209,7 @@
   },
   {
    "type": "p",
-   "text": "回到开头。三句立论摆在一起，像是「一个要放权、一个要收权、一个和稀泥」。现在看得出不是。三个人其实都承认同一件事：**军中的号令只能有一个来源。**分开他们的是紧接着的下一步——《六韬》说那个来源在受命的一刻已经正式转移了，转移之后再遥控就是自误；韩非说柄与势从来不曾真的转移，能转移的只是事权；尉缭子说来源既不在朝廷也不在将本人，在那套谁也不能例外的法令上。"
+   "text": "回到开头。三句立论摆在一起，像是「一个要放权、一个要收权、一个和稀泥」。现在看得出不是。三个人其实都承认同一件事：**军中的号令只能有一个来源。**分开他们的是紧接着的下一步——《六韬》说那个来源在受命的一刻已经正式转移了，转移之后再遥控就是自误；韩非说柄与势从来不曾真的转移，能转移的只是事权；尉缭子说号令是君授斧钺时当面立下的，立下之后军中就只此一道，身份再贵重，犯了也不例外。"
   },
   {
    "type": "p",

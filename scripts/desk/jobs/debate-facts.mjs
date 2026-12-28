@@ -16,9 +16,13 @@ function test(p, t) {
 }
 const files = cmd === 'check' ? [one + '.json'] : fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).sort()
 let ok = 0, bad = 0; const log = []
-for (const f of files) for (const p of JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))) {
+// 复验:zm-veto/<片名>.json = [{ i: 第几条, new?: 改用这句, why }];没有 new 就是整条否掉
+const VD = path.join(DIR, '../zm-veto'), veto = (f) => { const v = path.join(VD, f); return new Map(fs.existsSync(v) ? JSON.parse(fs.readFileSync(v, 'utf8')).map((x) => [x.i, x]) : []) }
+let cut = 0, alt = 0
+for (const f of files) { const V = veto(f); for (const [i, p0] of JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')).entries()) {
+  const v = V.get(i); if (v && !v.new) { cut++; continue } if (v) alt++; const p = v ? { ...p0, new: v.new } : p0
   let e; try { e = test(p, p.file && fs.existsSync(path.join(SRC, p.file)) ? text(p.file) : '{}') } catch (x) { e = x.message }
   if (e) { bad++; console.log('✗', f, e) } else { ok++; texts[p.file] = text(p.file).replace(esc(p.old), () => esc(p.new)); log.push(p) }
-}
+} }
 if (cmd === 'apply') { fs.writeFileSync(path.join(DIR, 'log.txt'), log.map((p) => `${p.file}\n- ${p.old}\n+ ${p.new}\n  ${p.why}\n`).join('\n')); if (process.argv.includes('--write')) for (const [f, t] of Object.entries(texts)) fs.writeFileSync(path.join(SRC, f), t) }
-console.log(bad ? `✗ ${bad} 条不行,${ok} 条可用` : `OK ${ok} 条`); if (cmd === 'check' && bad) process.exit(1)
+console.log(bad ? `✗ ${bad} 条不行,${ok} 条可用` : `OK ${ok} 条`, `否 ${cut} 另改 ${alt}`); if (cmd === 'check' && bad) process.exit(1)

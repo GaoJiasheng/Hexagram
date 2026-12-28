@@ -4,7 +4,7 @@
 //   needs 每章真正要先懂的概念(2–5 个)             → scripts/authored/desk-learn/needs.json
 //   reads 学完一课能读懂哪几段 + 十四本的先后         → scripts/authored/desk-learn/reads.json
 //   year  十干走一年:十二个月之间变了什么            → scripts/authored/desk-learn/year.json
-// 用法:learn.mjs prep | check <kind> <NNN> [out|rev] | apply <kind> [--write]
+// 用法:learn.mjs prep | check <kind> <NNN> [out|rev|fin] | apply <kind> [--write]
 import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT, jobDir, rj, wj, len } from './jobs-lib.mjs'
@@ -30,7 +30,7 @@ function sameGroups() {
   return Object.entries(by).filter(([, v]) => new Set(v.map((x) => x.book)).size > 1).map(([k, v]) => ({ key: k, at: v }))
 }
 if (cmd === 'prep') {
-  for (const k of ['same', 'needs', 'reads', 'year']) for (const d of ['in', 'out', 'rev', 'tmp']) fs.mkdirSync(path.join(DIR, k, d), { recursive: true })
+  for (const k of ['same', 'needs', 'reads', 'year']) for (const d of ['in', 'out', 'rev', 'fin', 'tmp']) fs.mkdirSync(path.join(DIR, k, d), { recursive: true })
   // same
   const gs = sameGroups()
   for (let i = 0; i * 9 < gs.length; i++) {
@@ -107,9 +107,9 @@ function load(k, n, w) {
 }
 if (cmd === 'check') { const { e } = load(kind, id, where); if (e.length) { console.log(e.join('\n')); console.log(`✗ ${e.length} 处`); process.exit(1) } console.log('OK') }
 if (cmd === 'apply') {
-  let out = kind === 'needs' ? {} : kind === 'same' || kind === 'year' ? [] : null, bad = 0
+  let out = kind === 'needs' ? rj(path.join(OUT, 'needs.json')) : /* 别的组的也在同一个文件里,只换命理的 */ kind === 'same' || kind === 'year' ? [] : null, bad = 0
   for (const f of fs.readdirSync(path.join(DIR, kind, 'in')).filter((x) => x.endsWith('.txt')).sort()) {
-    const n = f.slice(0, 3), w = fs.existsSync(path.join(DIR, kind, 'rev', n + '.json')) ? 'rev' : 'out', { e, r, ids } = load(kind, n, w)
+    const n = f.slice(0, 3), w = ['fin', 'rev', 'out'].find((d) => fs.existsSync(path.join(DIR, kind, d, n + '.json'))) || 'out', { e, r, ids } = load(kind, n, w)
     if (e.length) { bad++; console.log(n, w, e.slice(0, 3).join(' | ')); continue }
     if (w === 'out' && kind !== 'needs') console.log(n, '⚠ 只有起草稿')
     if (kind === 'needs') { const o = (out[ids.book] ||= {}); for (const c of ids.chs) o[c] = r[c].map((x) => idOf.get(x)) }

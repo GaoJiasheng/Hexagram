@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 命例一步步拆(2026-12-28):备料 → 起草 → 复核 → 入库。规格 docs/desk-reading-spec.md §6.15。
 //   node scripts/desk/jobs/guide.mjs prep            → scripts/.desk-jobs/guide/in/NNN.txt + NNN.ids.json
-//   node scripts/desk/jobs/guide.mjs check NNN [out|rev]
+//   node scripts/desk/jobs/guide.mjs check NNN [out|rev|fin]
 //   node scripts/desk/jobs/guide.mjs apply [--write]  rev/ → scripts/authored/desk-guide/<书>.json(按 id 覆盖)
 import fs from 'node:fs'
 import path from 'node:path'
@@ -46,7 +46,7 @@ if (cmd === 'prep') {
     }
   }
   fs.mkdirSync(path.join(DIR, 'in'), { recursive: true })
-  for (const d of ['out', 'rev', 'tmp']) fs.mkdirSync(path.join(DIR, d), { recursive: true })
+  for (const d of ['out', 'rev', 'fin', 'tmp']) fs.mkdirSync(path.join(DIR, d), { recursive: true })
   shards.forEach((s, i) => {
     const nn = String(i + 1).padStart(3, '0'), L = [`书:${s.book}《${book(s.book).title}》`]
     let ch = null
@@ -87,7 +87,7 @@ if (cmd === 'check') {
 if (cmd === 'apply') {
   const by = {}; let bad = 0, n = 0, q = 0
   for (const f of fs.readdirSync(path.join(DIR, 'in')).filter((x) => x.endsWith('.ids.json')).sort()) {
-    const nn = f.slice(0, 3), r = load(nn, 'rev')
+    const nn = f.slice(0, 3), r = load(nn, fs.existsSync(path.join(DIR, 'fin', nn + '.json')) ? 'fin' : 'rev')
     if (r.errs.length) { console.log(nn, r.errs.slice(0, 4).join(' | ')); bad++; if (!r.items) continue }
     const g = (by[r.ids.book] ||= loadGuide(r.ids.book) || { book: r.ids.book, v: 1, items: [], skip: {} })
     if (r.errs.length) continue

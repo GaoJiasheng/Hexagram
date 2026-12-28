@@ -1,7 +1,7 @@
 {
- "title": "刑之轻重:两家说到了「无刑」,一家偏不说",
+ "title": "刑之轻重:三家都想让刑用不上,走的是三条路",
  "subtitle": "商鞅、荀子、孔子——争的不是严一点还是宽一点,是刑到底是干什么用的、它该安放在哪个时间点上",
- "centralIdea": "这场辩看着像程度之争,底下是三种对「刑的功用」的判断:商鞅把刑当作压住念头的威慑装置,指向未然;荀子把刑当作与爵赏对称的一环,指向已然的相报;孔子把刑当作不得已的末端手段,认为它到不了羞耻那一层。同一个起点是三家共用的——刑要防未然;分岔在于能不能为此突破「相称」。收尾处两家明说「无刑」「无讼」,荀子偏不说无。分歧落在那个不必用刑的局面各自设想它怎么来,不落在轻重的度数上。",
+ "centralIdea": "这场辩看着像程度之争,底下是三种对「刑的功用」的判断:商鞅把刑当作压住念头的威慑装置,指向未然;荀子把刑当作与爵赏对称的一环,指向已然的相报;孔子把刑当作不得已的末端手段,认为它到不了羞耻那一层。商鞅与荀子有一个共同的起点——刑要防未然;分岔在于能不能为此突破「相称」。收尾处商鞅说「无刑」,孔子说「无讼」,荀子在《议兵》里也引过「刑错而不用」。分歧落在那个不必用刑的局面各自设想它怎么来,不落在轻重的度数上。",
  "blocks": [
   {
    "type": "lead",
@@ -171,7 +171,7 @@
    "tone": "warn",
    "label": "如实并观",
    "items": [
-    "商君一派的重刑主张,配套是很硬的:《赏刑》里明说「重刑连其罪,则民不敢试」——罪责连坐;又说守法守职之吏若不行王法,「罪死不赦,刑及三族」,并以告发者免罪相激。这些是原书的主张,不是后人的构陷;秦行其法而民苦,也同样是史实。此处如实呈现其论证的走向与代价,只为看清它怎么推、代价落在谁身上,不为严刑张目,也不作今日之用。"
+    "商君一派的重刑主张,配套是很硬的:《赏刑》里明说「重刑连其罪,则民不敢试」——罪责连坐;又说守法守职之吏若不行王法,「罪死不赦,刑及三族」,并以告发者免罪相激。这些是原书的主张,不是后人的构陷;至于后果,《史记》记新法先遭民怨、十年后秦民又大悦,也记赵良当面说它「残伤民以峻刑」。此处如实呈现其论证的走向与代价,只为看清它怎么推、代价落在谁身上,不为严刑张目,也不作今日之用。"
    ]
   },
   {
@@ -194,7 +194,7 @@
   },
   {
    "type": "p",
-   "text": "注意他承认了「惩其未」这一面——防未然本来就是刑的题中之义,这恰恰是商鞅所要的。但他说,若只盯着「民敢不敢试」而一味加重,刑就离开了它自己的本。孔子随后接上另一条线:"
+   "text": "注意他承认了「惩其未」这一面——防未然本来就是刑的题中之义,这恰恰是商鞅所要的。但要留意,这句话在《正论》里是驳「象刑」太轻的;拿来挡重刑,得配上他在《君子》篇说的「刑不过罪」——防未然可以,重过了罪不行。孔子随后接上另一条线:"
   },
   {
    "type": "quote",
@@ -215,7 +215,7 @@
   },
   {
    "type": "p",
-   "text": "第二,孔子与荀子同属儒门,这一场里却也彼此有诘。孔子说,善人治国百年,也就可以化去残暴、废置杀戮:"
+   "text": "第二,孔子与荀子同属儒门,这一场里却也彼此有诘。孔子引过一句老话,并说它讲得对——善人治国百年,也就可以化去残暴、废置杀戮:"
   },
   {
    "type": "quote",
@@ -271,7 +271,7 @@
   },
   {
    "type": "p",
-   "text": "偏偏站中间的荀子不说「无」。他在这里给的是刑为什么不会消失的解释:"
+   "text": "站中间的荀子,在《正论》里讲的是刑为什么随世道有轻有重:"
   },
   {
    "type": "quote",
@@ -281,23 +281,23 @@
   {
    "type": "figure",
    "ftype": "结构图",
-   "caption": "两家明说「无」,一家偏不说无;三个收尾各自预设了不同的来路。",
-   "svg": "<svg viewBox=\"0 0 700 262\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\" font-weight=\"600\">三条路，三个收尾</text><rect x=\"24\" y=\"48\" width=\"208\" height=\"158\" rx=\"9\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.3\"/><text x=\"128\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"15\" font-weight=\"600\">商鞅</text><text x=\"128\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">刑重而必行</text><text x=\"128\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">民不敢试</text><text x=\"128\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" font-weight=\"600\">→ 无刑</text><text x=\"128\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">刑被搁置，不是废止</text><rect x=\"246\" y=\"48\" width=\"208\" height=\"158\" rx=\"9\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.3\"/><text x=\"350\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"15\" font-weight=\"600\">荀子</text><text x=\"350\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">刑与罪始终相当</text><text x=\"350\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">世情自有升降</text><text x=\"350\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" font-weight=\"600\">→ 不设想无刑</text><text x=\"350\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">杀人者死是百王之所同</text><rect x=\"468\" y=\"48\" width=\"208\" height=\"158\" rx=\"9\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.3\"/><text x=\"572\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"15\" font-weight=\"600\">孔子</text><text x=\"572\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">德礼在先</text><text x=\"572\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">争讼根本不起</text><text x=\"572\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" font-weight=\"600\">→ 无讼</text><text x=\"572\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">指望移到刑之外</text><text x=\"350\" y=\"240\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12.5\">两家明说「无」，一家偏不说无——分歧不在刑该多重，在那个局面怎么来</text></svg>"
+   "caption": "三家都设想过刑用不上的局面;三个收尾各自预设了不同的来路。",
+   "svg": "<svg viewBox=\"0 0 700 262\" style=\"width:100%;height:auto;font-family:var(--font-serif)\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\" font-weight=\"600\">三条路，三个收尾</text><rect x=\"24\" y=\"48\" width=\"208\" height=\"158\" rx=\"9\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.3\"/><text x=\"128\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"15\" font-weight=\"600\">商鞅</text><text x=\"128\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">刑重而必行</text><text x=\"128\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">民不敢试</text><text x=\"128\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" font-weight=\"600\">→ 无刑</text><text x=\"128\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">刑被搁置，不是废止</text><rect x=\"246\" y=\"48\" width=\"208\" height=\"158\" rx=\"9\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.3\"/><text x=\"350\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"15\" font-weight=\"600\">荀子</text><text x=\"350\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">刑与罪始终相当</text><text x=\"350\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">受罚的人心服</text><text x=\"350\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" font-weight=\"600\">→ 刑搁着不用</text><text x=\"350\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">《议兵》：刑错而不用</text><rect x=\"468\" y=\"48\" width=\"208\" height=\"158\" rx=\"9\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1.3\"/><text x=\"572\" y=\"76\" text-anchor=\"middle\" style=\"fill:var(--cinnabar-pure)\" font-size=\"15\" font-weight=\"600\">孔子</text><text x=\"572\" y=\"104\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">德礼在先</text><text x=\"572\" y=\"126\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12.5\">争讼根本不起</text><text x=\"572\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"13.5\" font-weight=\"600\">→ 无讼</text><text x=\"572\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"11.5\">指望移到刑之外</text><text x=\"350\" y=\"240\" text-anchor=\"middle\" style=\"fill:var(--ink-faint)\" font-size=\"12.5\">三家都想到刑用不上——分歧不在刑该多重，在那个局面怎么来</text></svg>"
   },
   {
    "type": "p",
-   "text": "这句极易读反——他不是主张治世下手更狠,而是说:世道已经治了还去犯,那罪的分量本身就重;乱世里犯下的,情节相对轻。变的是罪,不是尺子。刑随世而有轻重,却始终与罪对得上,所以在他的图里,刑不会走到「无」那一格去。"
+   "text": "这句极易读反——他不是主张治世下手更狠,而是说:世道已经治了还去犯,那罪的分量本身就重;乱世里犯下的,情节相对轻。变的是罪,不是尺子。刑随世而有轻重,却始终与罪对得上。他也想过刑用不上的一天:《议兵》说,先把道理讲明、把百姓爱护好,再对不听的用刑,受罚的人自知有罪,刑罚就省,还引古语「刑错而不用」(刑罚搁着不用)。"
   },
   {
    "type": "p",
-   "text": "若把这场辩收拢成一句话,那句话不是「刑该重些还是轻些」,而是:刑的功用究竟安放在哪个时间点上——未然、已然,还是压根不该指望它;以及那个不必用刑的局面,各家设想它是怎么来的。商鞅指望它由威慑压出来,孔子指望它由德礼化出来,荀子干脆不设想它,只守住罪与刑始终对得上。三条路各有各的预设,分歧就落在这里,并不落在轻重的度数上。"
+   "text": "若把这场辩收拢成一句话,那句话不是「刑该重些还是轻些」,而是:刑的功用究竟安放在哪个时间点上——未然、已然,还是压根不该指望它;以及那个不必用刑的局面,各家设想它是怎么来的。商鞅指望它由威慑压出来,孔子指望它由德礼化出来,荀子指望它由教化在先、罚得公道省出来,所以守住罪与刑始终对得上。三条路各有各的预设,分歧就落在这里,并不落在轻重的度数上。"
   },
   {
    "type": "callout",
    "tone": "warn",
    "label": "读法提醒",
    "items": [
-    "这三家的说法都长在先秦的土壤里,面对的是编户齐民、君主一人之治的处境,与今天的刑事制度不是一回事:那时的「法」由君主颁立,连坐、族刑、肉刑都在其中。本文取思想史与文本的视角,只看各家怎么推、预设了什么,不作今日刑事政策的主张,更不作权术之用。把这些说法直接搬进今天的争论,既冤枉古人,也帮不上今人。"
+    "这三家的说法都长在先秦的土壤里,面对的是贵族或君主说了算的处境,与今天的刑事制度不是一回事:那时的「法」由君主颁立,连坐、族刑、肉刑都在其中。本文取思想史与文本的视角,只看各家怎么推、预设了什么,不作今日刑事政策的主张,更不作权术之用。把这些说法直接搬进今天的争论,既冤枉古人,也帮不上今人。"
    ]
   },
   {
@@ -307,10 +307,10 @@
     "《商君书·说民》",
     "《商君书·开塞》",
     "《商君书·赏刑》",
-    "《荀子·正论篇》",
+    "《荀子》正论、君子、议兵三篇",
     "《论语·为政第二》",
     "《论语·颜渊第十二》",
-    "《论语·子路第十三》"
+    "《论语·子路第十三》;《史记·商君列传》"
    ]
   }
  ]
