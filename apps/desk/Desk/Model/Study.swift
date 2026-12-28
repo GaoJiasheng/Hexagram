@@ -477,6 +477,44 @@ struct StudyPack: Decodable {
             var record: Bool?
         }
     }
+    /// 命例一步步拆(观数;规格 §6.15;真源 scripts/authored/desk-guide):走读的下一代——同一段几处命例靠 raw 分,每例带「先想一下」。
+    /// 老包没有这个键时,由 walk 顶上(没有问句)。
+    var guide: [Guide] = []
+    struct Guide: Decodable, Hashable, Identifiable {
+        var id: String
+        var ch: Int
+        var seg: Int
+        var raw: String?
+        var title: String
+        var concept: String?
+        var why: String?
+        var ask: [Ask]
+        var steps: [Walk.Step]
+        /// 先想一下:答案揭在第 at 步(0 起),问在那一步之前。pick = 在盘上点一个字;opts = 两三个说法里选一个。
+        struct Ask: Decodable, Hashable {
+            var at: Int
+            var q: String
+            var pick: [String]?
+            var opts: [String]?
+            var ans: Int?
+            /// 认得的问法(App 不认识的形状不问,直接往下走)。
+            var valid: Bool { (pick?.isEmpty == false) || (opts.map { o in ans.map { o.indices.contains($0) } ?? false } ?? false) }
+        }
+        init(id: String, ch: Int, seg: Int, raw: String?, title: String, concept: String?, why: String?, ask: [Ask], steps: [Walk.Step]) {
+            self.id = id; self.ch = ch; self.seg = seg; self.raw = raw; self.title = title; self.concept = concept; self.why = why; self.ask = ask; self.steps = steps
+        }
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: K.self)
+            id = try c.decode(String.self, forKey: .id); ch = try c.decode(Int.self, forKey: .ch); seg = try c.decode(Int.self, forKey: .seg)
+            raw = try? c.decode(String.self, forKey: .raw); title = try c.decode(String.self, forKey: .title)
+            concept = try? c.decode(String.self, forKey: .concept); why = try? c.decode(String.self, forKey: .why)
+            steps = (try c.decode([Lenient<Walk.Step>].self, forKey: .steps)).compactMap(\.value)
+            let n = steps.count
+            ask = ((try? c.decode([Lenient<Ask>].self, forKey: .ask)) ?? []).compactMap(\.value).filter { $0.valid && $0.at >= 0 && $0.at < n }
+            if steps.isEmpty { throw DecodingError.dataCorruptedError(forKey: .steps, in: c, debugDescription: "没有步骤") }
+        }
+        private enum K: String, CodingKey { case id, ch, seg, raw, title, concept, why, ask, steps }
+    }
     /// 本章图 / 段尾图(机算,观数第 3 批;规格 §6.10):seg 为 nil 的排在章首「本章图」条上,有 seg 的在那一段段尾一枚「图」。
     /// kit 是底座件名(MingliKit 的十件之一),s 是件的初始状态,lit 是高亮的几项;why 一句说是什么,k 是依据(章题或原文子串)。
     var figs: [Fig] = []
@@ -726,6 +764,16 @@ struct StudyPack: Decodable {
         guard let p = pillars[safe: i] else { return nil }
         return walk.first { $0.ch == p.ch && $0.seg == p.seg }
     }
+    /// 这一处四柱(全书下标)的一步步拆:先找 guide(同段几例按 raw 分),没有就拿老的 walk 顶上。
+    func guide(forPillar i: Int) -> Guide? {
+        guard let p = pillars[safe: i] else { return nil }
+        if let g = guide.first(where: { $0.ch == p.ch && $0.seg == p.seg && ($0.raw == nil || $0.raw == p.raw) }) { return g }
+        return walk(forPillar: i).map { Guide(id: $0.id, ch: $0.ch, seg: $0.seg, raw: p.raw, title: $0.title, concept: $0.concept, why: $0.why, ask: [], steps: $0.steps) }
+    }
+    /// 一条拆法落在哪一处四柱(全书下标)。
+    func pillarIndex(of g: Guide) -> Int? {
+        pillars.firstIndex { $0.kind == "case" && $0.ch == g.ch && $0.seg == g.seg && (g.raw == nil || $0.raw == g.raw) }
+    }
     /// 这一章要用到的概念 id(没有的是空)。
     func needs(ch: Int) -> [String] { needs[String(ch)] ?? [] }
 
@@ -763,6 +811,7 @@ struct StudyPack: Decodable {
         needs = (try? c.decode([String: [Lenient<String>]].self, forKey: .needs))?.mapValues { $0.compactMap(\.value) } ?? [:]
         pillars = (try? c.decode([Lenient<PillarSpot>].self, forKey: .pillars))?.compactMap(\.value) ?? []
         walk = (try? c.decode([Lenient<Walk>].self, forKey: .walk))?.compactMap(\.value) ?? []
+        guide = (try? c.decode([Lenient<Guide>].self, forKey: .guide))?.compactMap(\.value) ?? []
         figs = (try? c.decode([Lenient<Fig>].self, forKey: .figs))?.compactMap(\.value).filter { FigKit(rawValue: $0.kit) != nil } ?? []
         tu = ((try? c.decode([JSONValue].self, forKey: .tu)) ?? []).enumerated().compactMap { Tu($1, index: $0) }
         xing = (try? c.decode(Xing.self, forKey: .xing)).flatMap { Xing.kinds.contains($0.kind) ? $0 : nil }
@@ -785,7 +834,7 @@ struct StudyPack: Decodable {
         // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
         if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, tu, figs, xing, prosody, guali, meihua, bolun, qili }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, guide, tu, figs, xing, prosody, guali, meihua, bolun, qili }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 

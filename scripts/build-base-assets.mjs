@@ -28,6 +28,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { loadSources, resolveBases, deriveNeeds } from './desk/build-base.mjs'
+import { curatedNeeds } from './desk/mingli-learn.mjs'
 import { DESK_BOOKS } from './desk/books.mjs'
 import { loadBook, textsOf, YIJING_TEXTS } from './lib/xiangzhu.mjs'
 import { CONCEPT_GROUPS, ALLUSION_GROUPS, cardsPath, coursePath, courseTitle, hubPath, conceptSites, conceptGroupsOfSite, dianguPath, chunkOf } from '../src/features/base/baseSites.js'
@@ -258,7 +259,7 @@ export function collectBase() {
         const bySite = {}
         for (const dc of dcs) {
           if (dc.corpus === 'yijing' && dc.slug === 'hexagrams') continue
-          const list = per[dc.no] || []
+          const list = g === 'mingli' ? curatedNeeds(deskId, dc.no, concepts) || (per[dc.no] || []).slice(0, 3) : per[dc.no] || []
           if (list.length) (bySite[`${dc.corpus}/${dc.slug}`] ||= {})[dc.ch] = list
         }
         for (const [b, ch] of Object.entries(bySite)) {

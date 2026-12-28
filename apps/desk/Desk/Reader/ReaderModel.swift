@@ -383,6 +383,8 @@ final class ReaderModel {
 
     /// 这本书的注里有没有分得出的概念词(挂了带概念的组包):设置里才出「只显概念词」。
     var hasConceptLines: Bool { StudyStore.pack(book.id)?.base.flatMap { BaseStore.shared.pack($0) }.map { !$0.concepts.isEmpty } ?? false }
+    /// 观数各书:设置里多一条「看过的词不再划线」。
+    var fadesTerms: Bool { hasConceptLines && StudyStore.pack(book.id)?.base == TermSeen.group }
     /// 这本书有没有原文旁的图:设置里才出那个开关。
     var hasTu: Bool { StudyStore.pack(book.id).map { !$0.tu.isEmpty || !$0.meihua.isEmpty } ?? false }
     /// 设置里拨了「原文旁的图」:重排,落回原来那一段。

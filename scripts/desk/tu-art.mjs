@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 书桌命理:原文旁的手绘插图(tu 的 kind "art",规格 docs/desk-reading-spec.md §6.14)。画面描述在 scripts/authored/desk-art/tu.json,图由本机 Codex 出。
 //   node scripts/desk/tu-art.mjs gen [--line 99] [--only a,b] [--concurrency 2]   没出过的逐张出;Codex 周额度读数到线即不再派新的
+//   node scripts/desk/tu-art.mjs year                                            把「走一年」四十张季节图的描述并进 tu.json
 //   node scripts/desk/tu-art.mjs export                                          选定的导成 JPEG(长边 1200)→ public/desk/v1/art/<书>/tu-<键>.jpg
 import fs from 'node:fs'
 import os from 'node:os'
@@ -15,6 +16,17 @@ const argv = process.argv.slice(2), opt = (n, d) => { const i = argv.indexOf(n);
 const png = (k) => path.join(DIR, k + '.png')
 fs.mkdirSync(DIR, { recursive: true })
 
+if (argv[0] === 'year') {   // 「走一年」四十张季节图(组包 year,规格 §6.19):画面描述取自 desk-learn/year.json,记进 tu.json(year: true,不进正文旁的图)
+  const pre = 'Chinese ink-wash painting with light translucent color washes (淡彩水墨): soft ink lines and wet brush gradients, tinted with pale mineral blue-green, warm ochre and a touch of cinnabar; warm off-white rice-paper ground; airy, luminous, lots of breathing space. '
+  const post = ' Everything belongs to ancient China. Layout: landscape 3:2; the scene fills the whole width with the main subject clearly readable at small size, and all four edges dissolve softly into blank rice paper. No text, letters, numerals, seals, signatures or frames anywhere in the picture; no human faces, and any people are small, seen from behind or far away.'
+  const { seasonArt } = await import('./mingli-learn.mjs')
+  let n = 0
+  for (const y of JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/authored/desk-learn/year.json'), 'utf8'))) y.seasons.forEach((x, i) => {
+    const b = x.basis[0], k = seasonArt(y.gan, i)
+    spec[k] = { book: 'qiongtong', ch: b.ch || '甲乙丙丁戊己庚辛壬癸'.indexOf(y.gan) + 2, seg: b.seg, k: b.k, title: x.title, say: x.say, prompt: pre + x.scene.trim() + post, basis: x.basis.map((z) => z.k), year: true }; n++
+  })
+  fs.writeFileSync(SPEC, JSON.stringify(spec, null, 1) + '\n'); console.log('季节图', n)
+}
 if (argv[0] === 'export') {
   for (const [k, s] of Object.entries(spec)) {
     if (!fs.existsSync(png(k)) || s.drop) continue
@@ -31,7 +43,9 @@ if (argv[0] === 'gen') {
   const one = (k) => new Promise((res) => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tuart-'))
     fs.writeFileSync(path.join(tmp, 'prompt.txt'), spec[k].prompt)
-    const ins = 'Use your image generation tool to create exactly ONE image from the prompt in prompt.txt (use it verbatim), landscape 3:2, 1536x1024, and save it in the current directory as out.png. Do not read any other files, do not search the web. When finished, print only the absolute path of out.png.'
+    const ref = k.match(/^(nian-[a-z]+)-[234]$/)?.[1]      // 走一年:后三季照第一季那张画,同一样东西、同一处地方
+    const useRef = ref && fs.existsSync(png(ref + '-1')); if (useRef) fs.copyFileSync(png(ref + '-1'), path.join(tmp, 'ref.png'))
+    const ins = (useRef ? 'ref.png in the current directory is the same subject and place in early spring: pass it to the image generation tool as the reference image, and keep the same main subject, viewpoint, composition and painting style, changing only the season and condition as the prompt says. ' : '') + 'Use your image generation tool to create exactly ONE image from the prompt in prompt.txt (use it verbatim), landscape 3:2, 1536x1024, and save it in the current directory as out.png. Do not read any other files, do not search the web. When finished, print only the absolute path of out.png.'
     const p = spawn('codex', ['exec', '--skip-git-repo-check', '-C', tmp, '-s', 'workspace-write', ins], { stdio: ['ignore', 'pipe', 'pipe'] })
     let log = '', seen = '', since = 0; const out = path.join(tmp, 'out.png')
     p.stdout.on('data', (d) => (log += d)); p.stderr.on('data', (d) => (log += d))
@@ -50,7 +64,7 @@ if (argv[0] === 'gen') {
 if (argv[0] === 'merge') {   // 出好的图按落点并进 desk-tu 真源(已有的只更新题与说明)
   const books = opt('--books')?.split(',')
   for (const [k, s] of Object.entries(spec)) {
-    if (!fs.existsSync(png(k)) || s.drop || (books && !books.includes(s.book))) continue
+    if (!fs.existsSync(png(k)) || s.drop || s.year || (books && !books.includes(s.book))) continue
     const f = path.join(ROOT, `scripts/authored/desk-tu/${s.book}.json`), d = JSON.parse(fs.readFileSync(f, 'utf8'))
     const e = { ch: s.ch, seg: s.seg, k: s.k, title: s.title, kind: 'art', say: s.say, art: k, basis: s.basis, fixed: '新画' }
     const i = d.tu.findIndex((t) => t.art === k)

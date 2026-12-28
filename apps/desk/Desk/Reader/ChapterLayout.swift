@@ -5,6 +5,8 @@ extension NSAttributedString.Key {
     static let deskSeg = NSAttributedString.Key("desk.seg")
     /// 带注释的字词:值是 "段下标:注释下标"。
     static let deskNote = NSAttributedString.Key("desk.note")
+    /// 观数:这处注的词(TermSeen 的值:「c:概念id」/「p:词头」,一章里第二处起尾上加「*」)。画线时按它决定还画不画(看过的词、重复的词不画)。
+    static let deskTerm = NSAttributedString.Key("desk.term")
     /// 展开的译文段:值是底色框底边在末行字下面留出的高度。
     static let deskTrans = NSAttributedString.Key("desk.trans")
     /// 正文本身(不含爻题、条号等前缀和段尾换行):值是层名,"o" 原文 · "t" 译文。划线的偏移按它算。
@@ -51,6 +53,8 @@ extension NSAttributedString.Key {
     /// 命例的四柱签(观数,规格 desk-mingli-interactive-design §3 第 1 条):值是读法包 pillars 的全书下标。
     /// 字的五行色由 .foregroundColor 管;每个干支下的小块、整枚的细框与末尾的「›」由 DeskLayoutManager 画(不进排版)。
     static let deskPillar = NSAttributedString.Key("desk.pillar")
+    /// 这一处四柱有「一步步拆」:签尾的「›」换成一枚「拆」字小章(值恒为 true)。
+    static let deskGuide = NSAttributedString.Key("desk.guide")
     /// 增删卜易的装卦表(观数第 5 批):值是读法包 guali 的下标。整张表一圈细框、行间空格换成同段换行(一字换一字,偏移不动),由 DeskLayoutManager 画框。
     static let deskGua = NSAttributedString.Key("desk.gua")
     /// 例句里的卦名(「巽之涣」):值是 guali 下标;画法同四柱签的框与「›」。
@@ -230,6 +234,16 @@ final class DeskLayoutManager: NSLayoutManager, NSLayoutManagerDelegate {
         }
     }
 
+    /// 注释词的线:看过的词、同一章里重复的词不再画(TermSeen;只有打了 .deskTerm 的观数各书)。字照样点得开。
+    override func drawUnderline(forGlyphRange glyphRange: NSRange, underlineType underlineVal: NSUnderlineStyle, baselineOffset: CGFloat, lineFragmentRect lineRect: CGRect,
+                                lineFragmentGlyphRange lineGlyphRange: NSRange, containerOrigin: CGPoint) {
+        if let ts = textStorage, glyphRange.length > 0 {
+            let c = characterIndexForGlyph(at: glyphRange.location)
+            if c < ts.length, let t = ts.attribute(.deskTerm, at: c, effectiveRange: nil) as? String, TermSeen.hidden(t) { return }
+        }
+        super.drawUnderline(forGlyphRange: glyphRange, underlineType: underlineVal, baselineOffset: baselineOffset, lineFragmentRect: lineRect, lineFragmentGlyphRange: lineGlyphRange, containerOrigin: containerOrigin)
+    }
+
     /// 四柱签:整枚一圈细框(跨行的每行一截)、每个干支下一道小块(左半干的五行色、右半支的五行色)、末字后的「›」。
     private func drawPillarSigns(_ ts: NSTextStorage, chars: NSRange, glyphsToShow: NSRange, origin: CGPoint) {
         ts.enumerateAttribute(.deskPillar, in: chars) { v, r, _ in
@@ -245,7 +259,15 @@ final class DeskLayoutManager: NSLayoutManager, NSLayoutManagerDelegate {
                 tint.withAlphaComponent(0.06).setFill(); path.fill()
                 tint.withAlphaComponent(0.55).setStroke(); path.lineWidth = 0.9; path.stroke()
                 if bi == boxes.count - 1, endsHere, let font = ts.attribute(.font, at: NSMaxRange(r) - 1, effectiveRange: nil) as? UIFont {
-                    // 「›」:画在末字让出的字距里
+                    // 「拆」小章 / 「›」:画在末字让出的字距里
+                    if ts.attribute(.deskGuide, at: r.location, effectiveRange: nil) != nil {
+                        let side = font.pointSize * 0.8
+                        let q = CGRect(x: box.maxX - 3 - side, y: box.midY - side / 2, width: side, height: side)
+                        tint.setFill(); UIBezierPath(roundedRect: q, cornerRadius: side * 0.24).fill()
+                        let t = NSAttributedString(string: "拆", attributes: [.font: UIFont.systemFont(ofSize: side * 0.68, weight: .bold), .foregroundColor: UIColor.white])
+                        let z = t.size(); t.draw(at: CGPoint(x: q.midX - z.width / 2, y: q.midY - z.height / 2))
+                        continue
+                    }
                     let w = font.pointSize * 0.62
                     let cx = box.maxX - 4 - w * 0.5, cy = box.midY, h = font.pointSize * 0.22
                     let chev = UIBezierPath()
@@ -523,6 +545,8 @@ struct ReaderStyle: Equatable {
 /// 注释词下的线(观数第 3 批 §4 第 3 条「点线分层」):这本书挂了带概念的组包时,注的词头是组包概念名 / 别称的画朱色细实线
 /// (点了出注、注顶上一条「概念 ›」),普通详注退成淡点线;没有组包的书照旧一种主题色点线。
 enum NoteLines {
+    /// 看过的词不再划线(观数;设置里的开关,默认开)。
+    static let fadeKey = "desk.notes.fade"
     static let conceptOnlyKey = "desk.notes.conceptOnly"
     /// 概念词那道线的颜色:朱色(深浅两色各一),不随书的主题色变——一眼认得出「这个词有卡」。
     static let concept = UIColor.pair("#C8472F", "#E0654A")
@@ -699,7 +723,7 @@ final class ChapterLayout {
     }
 
     /// 前置条的小签重画一遍(读过一张概念卡回来:变淡;不动排版)。
-    func redrawChips() { redraw(ifHas: .deskChip) }
+    func redrawChips() { redraw(ifHas: .deskChip); redraw(ifHas: .deskTerm) }
     /// 原文旁的插图下到了:重画(占位换成画,尺寸不变)。
     func redrawArt() { redraw(ifHas: .deskTu) }
     private func redraw(ifHas key: NSAttributedString.Key) {
@@ -1496,6 +1520,7 @@ final class ChapterLayout {
         let spreads = study?.spreads(ch: ch.no) ?? [:]
         // 点线分层用的组包(带概念的才算;只有典故的组照旧一种点线)与这一章的段尾图
         let conceptBase: BasePack? = study?.base.flatMap { BaseStore.shared.pack($0) }.flatMap { $0.concepts.isEmpty ? nil : $0 }
+        var termsOnce = Set<String>()      // 观数:这一章里已经画过线的词(第二处起不再画)
         let segFigMap = study?.segFigs(ch: ch.no) ?? [:]
         // 卜筮两本(观数第 5 批):增删的装卦表与例句卦名、梅花的「演算」签。读法包没有这两个键的书是空表,一个字节不变
         let tuMap = style.tu ? TuLines.chapter(study, ch) : [:]
@@ -2025,6 +2050,10 @@ final class ChapterLayout {
                 // 线靠 .underlineStyle,出注由页面的轻点手势按 .deskNote 判断。
                 // 点线分层(观数第 3 批):挂了带概念组包的书,词头是概念名 / 别称的画朱色细实线,普通注退成淡点线(「只显概念词」时不画线、点字照样出注)
                 if let cb = conceptBase {
+                    if cb.group == TermSeen.group {
+                        let t = cb.concept(named: n.k).map { "c:" + $0 } ?? "p:" + n.k
+                        para.addAttribute(.deskTerm, value: termsOnce.insert(t).inserted ? t : t + "*", range: r)
+                    }
                     if cb.concept(named: n.k) != nil {
                         para.addAttributes([.deskNote: "\(i):\(j)", .underlineStyle: NSUnderlineStyle.single.rawValue, .underlineColor: NoteLines.concept], range: r)
                     } else if style.conceptOnly {
@@ -2178,7 +2207,9 @@ final class ChapterLayout {
                         if let w = GanzhiRules.wuxingOf(c), let col = WuxingColor.ui[w] { para.addAttribute(.foregroundColor, value: col, range: NSRange(location: a + k, length: 1)) }
                     }
                     let font = para.attribute(.font, at: a, effectiveRange: nil) as? UIFont ?? style.face.ui(style.fontSize)
-                    para.addAttribute(.kern, value: font.pointSize * 0.62, range: NSRange(location: b - 1, length: 1))
+                    let guided = study?.guide(forPillar: e.idx) != nil
+                    if guided { para.addAttribute(.deskGuide, value: true, range: r) }
+                    para.addAttribute(.kern, value: font.pointSize * (guided ? 0.96 : 0.62), range: NSRange(location: b - 1, length: 1))
                 }
             }
             let pillarShift: (Int) -> Int = { off in pillarIns.filter { $0.off <= off }.reduce(0) { $0 + $1.len } }

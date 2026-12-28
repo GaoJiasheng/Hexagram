@@ -393,7 +393,7 @@ struct StudyBrowser: View {
             return AnyView(BaseHistoryPage(base: base, accent: accent))
         case .course:
             guard let base else { return AnyView(EmptyView()) }
-            return AnyView(CourseListPage(base: base, accent: accent, open: { push(.lesson($0)) }))
+            return AnyView(CourseListPage(base: base, accent: accent, here: book.id, jump: jumpTo, open: { push(.lesson($0)) }))
         case .lesson(let i):
             guard let base else { return AnyView(EmptyView()) }
             return AnyView(CourseLessonPage(book: book, pack: pack, base: base, lesson: i, accent: accent,

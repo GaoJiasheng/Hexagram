@@ -155,7 +155,7 @@ struct MingliWidget: View {
         case .extra(.sanxing): ZhiRing(show: [.xing], selected: seed.pick, accent: accent, accent2: a2)
         case .extra(.geju): GejuSteps(accent: accent, here: book.id, open: jump)
         case .extra(.tiaohou):
-            if let t = BaseStore.shared.pack(for: book.id)?.tiaohou { TiaohouMatrix(t: t, accent: accent, open: jump) }
+            if let b = BaseStore.shared.pack(for: book.id), let t = b.tiaohou { TiaohouPage(t: t, years: b.year, accent: accent, open: jump) }
         }
     }
 }

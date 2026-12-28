@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadSources, resolveBases, isConceptGroup } from './build-base.mjs'
+import { loadGuide } from './mingli-guide.mjs'
 import { checkStudy, collectBackrefs, loadBookPack, makeBookGetter, TOP_KEYS, STUDY_CACHE, BASE_CACHE, BASE_AUTHORED, MACHINE_KEYS } from './check-desk-study.mjs'
 import { applyMingliRecite, deriveGejue } from './mingli-recite.mjs'
 
@@ -268,6 +269,8 @@ function attachBase(out0) {
   const pillars = rd(`${out.book}.pillars.json`)?.items || []
   // 命例走读(观数:站内 cases/<书>.json 有才有,build-base 换成书桌落点并过了闸)
   const walk = pillars.length ? rd(`${out.book}.walk.json`)?.items || [] : []
+  // 命例一步步拆(观数;真源 scripts/authored/desk-guide/<书>.json,mingli-guide.mjs)
+  const guide = pillars.length ? loadGuide(out.book)?.items || [] : []
   // 本章图 / 段尾图(观数第 3 批,mingli-figs.mjs)
   const figs = rd(`${out.book}.figs.json`)?.items || []
   // 进阶书各自的形(观数第 4 批,mingli-xing.mjs)
@@ -292,7 +295,7 @@ function attachBase(out0) {
     out.marks = marks
   }
   // 没有前置条、没有四柱的书也要挂上组包(只有典故的组:古文、诗词曲、儒、法、纵横——不挂的话 App 里这本书的典故永远出不来)
-  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(figs.length ? { figs } : {}), ...(tu ? { tu } : {}), ...(xing ? { xing } : {}), ...(guali.length ? { guali } : {}), ...(meihua.length ? { meihua } : {}), ...(bolun ? { bolun } : {}), ...(qili ? { qili } : {}) }
+  return { ...out, base: g, ...(Object.keys(needs).length ? { needs } : {}), ...(pillars.length ? { pillars } : {}), ...(walk.length ? { walk } : {}), ...(guide.length ? { guide } : {}), ...(figs.length ? { figs } : {}), ...(tu ? { tu } : {}), ...(xing ? { xing } : {}), ...(guali.length ? { guali } : {}), ...(meihua.length ? { meihua } : {}), ...(bolun ? { bolun } : {}), ...(qili ? { qili } : {}) }
 }
 // 属于组包、没有人写真源的书:只含机算键的读法包;全空返回 null
 // 观数组没有人写真源的书(第 4 批并进来的新五本):背诵照观数组那把尺子(mingli-recite.mjs)机取「歌诀」组,够 8 条才出,连同「接下句」自测。

@@ -211,6 +211,8 @@ struct ReadingSettingsButton<Label: View>: View {
     var paging = true
     /// 这本书分得出概念词(挂了带概念的组包):多一组「注释」与「只显概念词」开关。
     var conceptLines = false
+    /// 观数各书:多一条「看过的词不再划线」。
+    var fades = false
     var hasTu = false
     var onChange: () -> Void = {}
     @ViewBuilder let label: () -> Label
@@ -219,7 +221,7 @@ struct ReadingSettingsButton<Label: View>: View {
         Button { open = true } label: { label() }
             .accessibilityLabel("阅读设置")
             .popover(isPresented: $open, arrowEdge: .top) {
-                ReadingSettingsPanel(paging: paging, conceptLines: conceptLines, hasTu: hasTu, onChange: onChange)
+                ReadingSettingsPanel(paging: paging, conceptLines: conceptLines, fades: fades, hasTu: hasTu, onChange: onChange)
                     .presentationCompactAdaptation(.popover)
             }
     }
@@ -228,9 +230,13 @@ struct ReadingSettingsButton<Label: View>: View {
 struct ReadingSettingsPanel: View {
     var paging = true
     var conceptLines = false
+    /// 观数各书:多一条「看过的词不再划线」。
+    var fades = false
     var hasTu = false
     var onChange: () -> Void = {}
     @AppStorage(NoteLines.conceptOnlyKey) private var conceptOnly = false
+    @AppStorage(NoteLines.fadeKey) private var fade = true
+    @State private var refreshed = false
     @AppStorage(TuLines.key) private var showTu = true
     @AppStorage(TextSize.key) private var size = TextSize.standard.rawValue
     @AppStorage(ReadingFont.key) private var font = ReadingFont.song.rawValue
@@ -297,6 +303,25 @@ struct ReadingSettingsPanel: View {
                     .padding(.horizontal, 12).padding(.vertical, 8)
                     .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
                     .accessibilityHint("开着时，普通注释下面不画线，只有能进概念卡的词画朱线")
+                    if fades {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Toggle(isOn: $fade) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("看过的词不再划线").font(Fonts.sys(15)).foregroundStyle(Ink.text)
+                                    Text("点开看过的、同一章里重复的，线就收起；字照样点得开").font(Fonts.sys(11.5)).foregroundStyle(Ink.faint)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                            .tint(Ink.cinnabar)
+                            .onChange(of: fade) { _, _ in onChange() }
+                            if fade {
+                                Button(refreshed ? "已重新划上" : "都重新划上") { TermSeen.reset(); refreshed = true; onChange() }
+                                    .font(Fonts.sys(13.5, weight: .semibold)).tint(Ink.cinnabar).disabled(refreshed).frame(minHeight: 32)
+                            }
+                        }
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                        .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
+                    }
                 }
             }
             GestureSettingsSection()      // 手势各项开关(默认收着)

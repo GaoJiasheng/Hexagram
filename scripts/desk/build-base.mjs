@@ -26,6 +26,7 @@
 //   这一单只出文件,不并进读法包(build-study.mjs 不动)。
 //   机算小表(base-tables.mjs,§6.7「小表按组加」):中医「六经与藏象」「药方索引」、内丹「隐语表」、周易「占辞」——过完真源的闸之后
 //   算出来写进 <组>.base.json 的 tables(真源里没有这个键,也不许有;网站回流只读真源,不带它),再过 checkTables(落点回查)。
+import { loadLearn, curatedNeeds } from './mingli-learn.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -280,6 +281,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         if (terr.length) { bad += terr.length; console.error(`✗ ${grp}:调候矩阵 ${terr.length} 处不合,不落盘`); continue }
         pack = { ...pack, tiaohou }
       }
+      if (grp === 'mingli') {      // 同一个命造几本书对看 / 学完去读 / 十四本先后 / 走一年(mingli-learn.mjs)
+        const lerr = [], learn = loadLearn(books, lerr)
+        for (const e of lerr) console.error('✗ ' + e)
+        if (lerr.length) { bad += lerr.length; console.error(`✗ ${grp}:学习内容 ${lerr.length} 处不合,不落盘`); continue }
+        pack = { ...pack, ...learn }
+        console.log(`  学习内容:同造 ${learn.same?.length || 0} · 去读 ${learn.reads?.flat().length || 0} · 先后 ${learn.road?.length || 0} 站 · 走一年 ${learn.year?.length || 0} 干`)
+      }
       fs.writeFileSync(path.join(OUT, `${grp}.base.json`), JSON.stringify(pack) + '\n')
       console.log(`✓ ${grp}.base.json(概念 ${Object.keys(pack.concepts || {}).length} · 出典 ${Object.keys(pack.allusions || {}).length}${mergedIds.size ? `,其中并入 ${mergedIds.size}` : ''} · 书 ${pack.books.length}${tables.length ? ` · 小表 ${tables.map((t) => t.title).join('、')}` : ''})`)
       for (const n of tnotes) console.log('  · ' + n)
@@ -289,6 +297,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       if (!bp) { console.error(`✗ ${grp}/${id}:清单里没有这本书`); bad++; continue }
       if (pack?.concepts && Object.keys(pack.concepts).length) {
         const ch = deriveNeeds(bp, pack.concepts)
+        if (grp === 'mingli') for (const no of Object.keys(ch)) ch[no] = curatedNeeds(id, no, pack.concepts) || ch[no].slice(0, 3)      // 挑过的用挑过的
         fs.writeFileSync(path.join(OUT, `${id}.needs.json`), JSON.stringify({ book: id, chapters: ch }) + '\n')
         const filled = Object.values(ch).filter((a) => a.length).length
         console.log(`  ${id}.needs.json:${Object.keys(ch).length} 章,有前置条的 ${filled} 章`)

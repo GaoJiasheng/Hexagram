@@ -47,12 +47,15 @@ struct CourseListPage: View {
     let base: BasePack
     let accent: Color
     var open: (Int) -> Void
+    /// 十四本先后(组包 road;观数):正开着的书与「去那本书」。
+    var here = ""
+    var jump: (StudyPack.Loc) -> Void = { _ in }
     @AppStorage private var marksRaw: String
     @AppStorage private var seenRaw: String
     private var library: Library { .shared }
 
-    init(base: BasePack, accent: Color, open: @escaping (Int) -> Void) {
-        self.base = base; self.accent = accent; self.open = open
+    init(base: BasePack, accent: Color, here: String = "", jump: @escaping (StudyPack.Loc) -> Void = { _ in }, open: @escaping (Int) -> Void) {
+        self.base = base; self.accent = accent; self.open = open; self.here = here; self.jump = jump
         _marksRaw = AppStorage(wrappedValue: "", CourseProgress.key(base.group))
         _seenRaw = AppStorage(wrappedValue: "", ConceptSeen.key(base.group))
     }
@@ -73,6 +76,9 @@ struct CourseListPage: View {
                     row(s)
                 }
                 Rectangle().fill(Ink.line).frame(height: 0.5).accessibilityHidden(true)
+                if !base.road.isEmpty {
+                    BookRoad(road: base.road, lessons: status.prefix { $0.seen == $0.total }.count, here: here, accent: accent, jump: jump).padding(.top, 34)
+                }
             }
             .frame(maxWidth: 640, alignment: .leading)
             .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 32)
@@ -167,6 +173,9 @@ struct CourseLessonPage: View {
                             stepRow(n: n, last: n == steps.count - 1, index: s.index, step: s.step,
                                     seen: base.isStepSeen(lesson, s.index, s.step, marks: marks, concepts: seen))
                         }
+                    }
+                    if case let rs = base.reads(after: lesson), !rs.isEmpty {
+                        ReadsNow(reads: rs, book: book, pack: pack, done: status.first { $0.lesson == lesson }.map { $0.seen == $0.total } ?? false, accent: accent, jump: jump)
                     }
                     if let nextIndex, let next {
                         Button { next(nextIndex) } label: {

@@ -5,7 +5,7 @@ import UIKit
 // 正文里的「四柱签」点开的一层表单。盘面是底座件 PillarBoard(分层开关、关系线、五行计数、大运时间条);
 // 右(iPad)/ 下(iPhone)是「书里的话」——评语里的干支、十神、位置词点了盘上对得上的格亮起来,
 // 「巳酉丑金局」「子午冲」「透丙」「通根于亥」这类关系词点了盘上画出那条关系(规则识别,见 Model/PillarRelations.swift);
-// 滴天髓 17 例另有「走读」(读法包 walk:上一步 / 下一步,每步亮几个字 + 任氏原话 + 一句人话);盘底三派镜头(PillarLens)。
+// 有拆法的命例(读法包 guide,老包的 walk 顶上)一进来就是「一步步拆」(MingliKit/GuideView.swift),原话在另一页;盘底三派镜头(PillarLens)。
 // 我方的字不出现吉凶、强弱、格局成败的判断。
 
 /// 命例盘一层。owner:四柱所在的书(从概念卡跨书过来时不是本书);index:那本书读法包 pillars 的下标。
@@ -14,6 +14,9 @@ struct PillarChartPage: View {
     let pack: BookPack?
     let owner: String
     let index: Int
+    /// 「下一例」在这一层里换过去之后看着的那一处(nil = 点进来的那一处)。
+    @State private var moved: Int?
+    private var cur: Int { moved ?? index }
     let accent: Color
     @Binding var measured: CGFloat
     /// 进概念卡(组包的概念 id)。
@@ -26,8 +29,9 @@ struct PillarChartPage: View {
     private struct Pick: Equatable { var quote: Int; var token: Int; var phrase: Bool }
     @State private var pick: Pick?
     @State private var lit: PillarBoard.Lit?
-    @State private var walking = false
-    @State private var step = 0
+    /// 一步步拆 / 原话。有拆法的命例一进来就是拆。
+    @State private var walking = true
+    @State private var guideState: GuideState?
     @State private var width: CGFloat = 0
     #if DEBUG
     @State private var debugYun: Int? = ProcessInfo.processInfo.environment["DESK_PILLAR_YUN"].flatMap(Int.init)
@@ -48,9 +52,9 @@ struct PillarChartPage: View {
     static let footnote = "只排结构\u{FF0C}不作断语。"
 
     var body: some View {
-        if let study, let pc = study.pillarCase(index), let c = ownerPack?.chapter(pc.spot.ch) {
+        if let study, let pc = study.pillarCase(cur), let c = ownerPack?.chapter(pc.spot.ch) {
             let quotes = PillarQuotes.quotes(pc.spot, spots: study.pillars, text: { c.segs[safe: $0]?.o })
-            let walk = study.walk(forPillar: index)
+            let walk = study.guide(forPillar: cur)
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
@@ -60,14 +64,16 @@ struct PillarChartPage: View {
                             boardBlock(pc, walk: walk).frame(width: min(470, width * 0.5))
                             VStack(alignment: .leading, spacing: 18) {
                                 sideBlock(pc, quotes, walk: walk).id("side")
-                                PillarLens(chart: pc.chart, accent: accent, tiaohou: base?.tiaohou, current: book.id, jump: jump).id("lens")
+                                sameBlock(pc)
+                                if !walking || walk == nil { PillarLens(chart: pc.chart, accent: accent, tiaohou: base?.tiaohou, current: book.id, jump: jump).id("lens") }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     } else {
                         boardBlock(pc, walk: walk)
                         sideBlock(pc, quotes, walk: walk).id("side")
-                        PillarLens(chart: pc.chart, accent: accent, tiaohou: base?.tiaohou, current: book.id, jump: jump).id("lens")
+                        sameBlock(pc)
+                        if !walking || walk == nil { PillarLens(chart: pc.chart, accent: accent, tiaohou: base?.tiaohou, current: book.id, jump: jump).id("lens") }
                     }
                 }
                 .frame(maxWidth: pad ? 1080 : 640, alignment: .leading)
@@ -85,6 +91,7 @@ struct PillarChartPage: View {
             }
             #endif
             }
+            .id(cur)      // 换到下一例:从盘顶看起
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 Text(Self.footnote).font(Fonts.sys(13, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
                     .frame(maxWidth: .infinity).padding(.vertical, 12)
@@ -100,15 +107,15 @@ struct PillarChartPage: View {
         }
     }
 
-    private func header(_ pc: PillarCase, walk: StudyPack.Walk?) -> some View {
+    private func header(_ pc: PillarCase, walk: StudyPack.Guide?) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("命例盘 · 《\(ownerTitle)》" + (ownerPack.map { " " + StudyPlace.name(CrossBook.info(owner) ?? book, $0, ch: pc.spot.ch) } ?? ""))
                 .font(Fonts.sys(13, weight: .semibold, grow: Fonts.growGrid)).kerning(1.2).foregroundStyle(accent)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             if walk != nil {
-                TwoWay(names: ["书里的话", "走读"], selected: walking ? 1 : 0, accent: accent, spokenPrefix: "盘下看") { i in
-                    withAnimation(KitMotion.fade(0.2)) { walking = i == 1; pick = nil; lit = nil; step = 0 }
+                TwoWay(names: ["一步步拆", "看原话"], selected: walking ? 0 : 1, accent: accent, spokenPrefix: "盘下看") { i in
+                    withAnimation(KitMotion.fade(0.2)) { walking = i == 0; pick = nil; lit = nil }
                 }
                 .frame(maxWidth: 360)
             }
@@ -117,25 +124,33 @@ struct PillarChartPage: View {
 
     // MARK: 盘
 
-    @ViewBuilder private func boardBlock(_ pc: PillarCase, walk: StudyPack.Walk?) -> some View {
-        let focus: Set<String> = {
-            guard walking, let w = walk, let s = w.steps[safe: step], s.record != true else { return [] }
-            return Set(s.focus ?? [])
-        }()
+    @ViewBuilder private func boardBlock(_ pc: PillarCase, walk: StudyPack.Guide?) -> some View {
+        let on = walking && walk != nil
+        let st = walk.map { state($0) }
+        let focus: Set<String> = on ? walk.flatMap { st?.focus($0) } ?? [] : []
+        let picking = on && walk.flatMap { st?.pending($0) }?.ask.pick != nil
+        let answer: ((String) -> Void)? = picking ? { v in if let walk { GuideBlock.answer(v, walk, binding(walk)) } } : nil
         #if DEBUG
-        PillarBoard(chart: pc.chart, accent: accent, accent2: accent2, dayun: pc.chart.dayun, lit: walking ? nil : lit, focus: focus,
-                    layers: Self.debugLayers() ?? [.shishen, .canggan, .lines], picked: debugCell, yun: debugYun)
-            .id(pc.spot.raw ?? "")
+        PillarBoard(chart: pc.chart, accent: accent, accent2: accent2, dayun: pc.chart.dayun, lit: on ? nil : lit, focus: focus,
+                    layers: Self.debugLayers() ?? [.shishen, .canggan, .lines], picked: debugCell, yun: debugYun, answer: answer, missed: st?.missed ?? [], compact: on)
+            .id((pc.spot.raw ?? "") + (on ? "|c" : ""))
         #else
-        PillarBoard(chart: pc.chart, accent: accent, accent2: accent2, dayun: pc.chart.dayun, lit: walking ? nil : lit, focus: focus)
-            .id(pc.spot.raw ?? "")
+        PillarBoard(chart: pc.chart, accent: accent, accent2: accent2, dayun: pc.chart.dayun, lit: on ? nil : lit, focus: focus, answer: answer, missed: st?.missed ?? [], compact: on)
+            .id((pc.spot.raw ?? "") + (on ? "|c" : ""))
         #endif
+    }
+
+    /// 别的书也讲过这个造:底下并排摆出来。
+    @ViewBuilder private func sameBlock(_ pc: PillarCase) -> some View {
+        if let s = base?.same(pc.spot.pillars) {
+            SameChart(s: s, owner: owner, ch: pc.spot.ch, seg: pc.spot.seg, accent: accent, jump: { jump($0.normalized(book.id)) })
+        }
     }
 
     // MARK: 书里的话 / 走读
 
-    @ViewBuilder private func sideBlock(_ pc: PillarCase, _ quotes: [PillarQuote], walk: StudyPack.Walk?) -> some View {
-        if walking, let w = walk { walkBlock(pc, w) } else { quoteBlock(pc, quotes) }
+    @ViewBuilder private func sideBlock(_ pc: PillarCase, _ quotes: [PillarQuote], walk: StudyPack.Guide?) -> some View {
+        if walking, let w = walk { guideBlock(pc, w) } else { quoteBlock(pc, quotes) }
     }
 
     private func quoteBlock(_ pc: PillarCase, _ quotes: [PillarQuote]) -> some View {
@@ -273,82 +288,36 @@ struct PillarChartPage: View {
         UIAccessibility.post(notification: .announcement, argument: lit.map { l in l.rels.isEmpty ? pc.litAnnouncement(l.cells) : "画出" + FW.colon + l.rels.map(\.name).joined(separator: FW.dun) } ?? "复原")
     }
 
-    private func walkBlock(_ pc: PillarCase, _ w: StudyPack.Walk) -> some View {
-        let cur = w.steps[safe: step]
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("走读").font(Fonts.sys(12.5, weight: .semibold, grow: Fonts.growGrid)).kerning(2).foregroundStyle(accent).accessibilityAddTraits(.isHeader)
-                if let c = w.concept { Text(c).font(Fonts.sys(11.5, weight: .semibold, grow: Fonts.growGrid)).foregroundStyle(accent).padding(.horizontal, 6).padding(.vertical, 1).overlay(Capsule().stroke(accent.opacity(0.5), lineWidth: 0.6)) }
-                Text("跟着任铁樵的眼睛\u{FF0C}一步亮几个字").font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
-            }
-            Text(w.title).font(Fonts.song(20, bold: true, grow: Fonts.growGrid)).foregroundStyle(Ink.text)
-            if let why = w.why { Text(why).font(Fonts.sys(14, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true) }
-            VStack(alignment: .leading, spacing: 8) {
-                ForEach(Array(w.steps.enumerated()), id: \.offset) { i, s in stepRow(w, i, s) }
-            }
-            HStack(spacing: 8) {
-                kitButton("上一步", icon: "backward.end.fill", disabled: step <= 0, accent: accent) { go(step - 1, w) }
-                Text("第 \(step + 1) / \(w.steps.count) 步").font(Fonts.num(13, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.soft)
-                    .frame(maxWidth: .infinity)
-                    .accessibilityAddTraits(.updatesFrequently)
-                kitButton("下一步", icon: "forward.end.fill", disabled: step >= w.steps.count - 1, accent: accent) { go(step + 1, w) }
-            }
-            if let s = cur {
-                goButton("回原文读整段", spoken: "回原文读整段") { jump(StudyPack.Loc(ch: w.ch, seg: s.seg, k: s.quote, book: owner == book.id ? nil : owner)) }
-            }
-            Text("走读教的是怎么读懂书里的命例\u{FF0C}不是怎么给人断命\u{FF1B}任氏记下的其人生平照录\u{FF0C}本站不为之背书。")
-                .font(Fonts.sys(11.5, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(14)
-        .background(Ink.card, in: RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12).stroke(accent.opacity(0.25), lineWidth: 0.75))
+    private func state(_ g: StudyPack.Guide) -> GuideState { guideState ?? .start(g) }
+    private func binding(_ g: StudyPack.Guide) -> Binding<GuideState> {
+        Binding(get: { state(g) }, set: { s in
+            guideState = s
+            if s.done(g) { GuideDone.mark(owner, g.id) }
+        })
     }
 
-    private func go(_ i: Int, _ w: StudyPack.Walk) {
-        guard w.steps.indices.contains(i) else { return }
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        withAnimation(KitMotion.fade(0.25)) { step = i }
-        if let s = w.steps[safe: i] { UIAccessibility.post(notification: .announcement, argument: "第 \(i + 1) 步" + FW.comma + s.quote + FW.semi + (s.say ?? "")) }
-    }
-
-    private func stepRow(_ w: StudyPack.Walk, _ i: Int, _ s: StudyPack.Walk.Step) -> some View {
-        let on = i == step
-        let record = s.record == true
-        return Button { go(i, w) } label: {
-            HStack(alignment: .top, spacing: 10) {
-                Text(record ? "记" : "\(i + 1)").font(Fonts.num(13, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(on ? Ink.card : accent)
-                    .frame(width: 24, height: 24).background(on ? accent : accent.opacity(0.1), in: Circle())
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("「" + s.quote + "」").font(Fonts.song(16, bold: on, grow: Fonts.growGrid)).foregroundStyle(Ink.text).fixedSize(horizontal: false, vertical: true)
-                    if on || wide {
-                        Text(record ? "原书所记其人生平——照录\u{FF0C}非本站判断。" : (s.say ?? "")).font(Fonts.sys(14, grow: Fonts.growGrid)).lineSpacing(3)
-                            .foregroundStyle(record ? Ink.faint : Ink.soft).fixedSize(horizontal: false, vertical: true)
-                    }
-                    if on, let f = s.focus, !f.isEmpty {
-                        HStack(spacing: 4) {
-                            Text("盘上亮").font(Fonts.sys(11, grow: Fonts.growGrid)).foregroundStyle(Ink.faint)
-                            ForEach(f, id: \.self) { c in Text(c).font(Fonts.song(14, bold: true, grow: Fonts.growGrid)).foregroundStyle(gColor(c)) }
-                        }
-                    }
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 8).padding(.vertical, 6)
-            .background(on ? accent.opacity(0.07) : .clear, in: RoundedRectangle(cornerRadius: 10))
-            .contentShape(Rectangle())
+    private func guideBlock(_ pc: PillarCase, _ g: StudyPack.Guide) -> some View {
+        let nxt = study.flatMap { GuideDone.next($0.guide, after: g.id, done: GuideDone.all(owner)) }
+        return VStack(alignment: .leading, spacing: 10) {
+            GuideBlock(g: g, state: binding(g), accent: accent,
+                       concept: g.concept.flatMap { base?.concept(named: $0) }.map { id in { open(id) } },
+                       original: { s in jump(StudyPack.Loc(ch: g.ch, seg: s.seg, k: s.quote, book: owner == book.id ? nil : owner)) },
+                       nextTitle: nxt?.title,
+                       next: {
+                           guard let nxt, let i = study?.pillarIndex(of: nxt) else { return }
+                           withAnimation(KitMotion.fade(0.25)) { moved = i; guideState = .start(nxt); pick = nil; lit = nil }
+                       })
+            Text("这里讲的是怎么读懂书里的命例\u{FF0C}不是怎么给人断命。")
+                .font(Fonts.sys(12, grow: Fonts.growGrid)).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
         }
-        .buttonStyle(.plain)
-        .opacity(on ? 1 : 0.72)
-        .accessibilityLabel("第 \(i + 1) 步" + FW.comma + s.quote)
-        .accessibilityValue(on ? "当前" : "")
     }
 
     #if DEBUG
     /// 截图用:DESK_PILLAR_LIT=<词> 开盘后亮这个词(同点了评语里的这个词;关系词如「巳酉丑金局」画出那条关系)·
     /// DESK_PILLAR_CELL=g1 / z3 / c0.1 开盘后出这一格的说明 · DESK_PILLAR_YUN=<k> 开盘即选第 k 步大运 ·
     /// DESK_PILLAR_LAYERS=shishen,canggan,changsheng,nayin,kong,lines 开哪几层 ·
-    /// DESK_PILLAR_WALK=<步> 开盘即进走读并停在第几步(0 起;-1 = 末步)· DESK_PILLAR_WALK_AUTO=<秒> 走读自动逐步往下。
-    private func debugOpen(_ pc: PillarCase, _ quotes: [PillarQuote], walk: StudyPack.Walk?) {
+    /// DESK_PILLAR_WALK=<步> 一步步拆停在第几步(0 起;-1 = 末步)· DESK_PILLAR_QUOTE=1 开盘即看原话。
+    private func debugOpen(_ pc: PillarCase, _ quotes: [PillarQuote], walk: StudyPack.Guide?) {
         let env = ProcessInfo.processInfo.environment
         if let t = env["DESK_PILLAR_LIT"], !t.isEmpty {
             for (qi, q) in quotes.enumerated() {
@@ -365,19 +334,12 @@ struct PillarChartPage: View {
             }
         }
         if let w = walk, let v = env["DESK_PILLAR_WALK"].flatMap(Int.init) {
-            walking = true
-            step = v < 0 ? w.steps.count - 1 : min(v, w.steps.count - 1)
-            if let sec = env["DESK_PILLAR_WALK_AUTO"].flatMap(Double.init) {
-                Task { @MainActor in
-                    while step < w.steps.count - 1 {
-                        try? await Task.sleep(nanoseconds: UInt64(sec * 1_000_000_000))
-                        go(step + 1, w)
-                        print("[walk] \(w.id) 第 \(step + 1) / \(w.steps.count) 步")
-                    }
-                    print("[walk] \(w.id) 到底")
-                }
-            }
+            var st = GuideState.start(w)
+            let to = v < 0 ? w.steps.count : min(v + 1, w.steps.count)
+            while st.shown < to { if st.pending(w) != nil { st.peek(w) } else { st.next(w) } }
+            guideState = st
         }
+        if env["DESK_PILLAR_QUOTE"] == "1" { walking = false }
     }
     static func debugCell() -> PillarCell? {
         guard let v = ProcessInfo.processInfo.environment["DESK_PILLAR_CELL"], let k = v.first else { return nil }

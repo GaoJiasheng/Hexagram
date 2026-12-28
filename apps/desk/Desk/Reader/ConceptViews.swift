@@ -643,6 +643,14 @@ struct BaseShelfSection: View {
                         .accessibilityIdentifier("入门课")
                 }
             }
+            // 命例一步步拆(规格 §6.15):接着上次没拆的那一例
+            if let book, let st = StudyStore.pack(book), !st.guide.isEmpty {
+                let done = GuideDone.all(book), n = st.guide.filter { done.contains($0.id) }.count
+                if let g = GuideDone.next(st.guide, after: nil, done: done) ?? st.guide.first, let i = st.pillarIndex(of: g) {
+                    row("命例\u{FF0C}一步步拆", sub: n == 0 ? "\(st.guide.count) 例" : n == st.guide.count ? "\(n) 例都拆过了" : "拆过 \(n) / \(st.guide.count)\u{FF0C}接着拆", icon: "square.grid.2x2") { open(.pillar(i)) }
+                        .accessibilityIdentifier("一步步拆")
+                }
+            }
             // 机算小表(规格 §6.7):一张一行
             ForEach(base.tables) { t in
                 row(t.title, sub: t.summary, icon: "tablecells") { open(.table(t.key)) }

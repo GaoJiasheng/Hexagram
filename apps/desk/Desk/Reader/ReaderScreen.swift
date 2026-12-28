@@ -236,7 +236,7 @@ struct ReaderScreen: View {
         .onChange(of: other == nil) { _, none in if none { model.resume() } else { model.pause() } }   // 叠开的另一本书自己计时
         .onChange(of: deep == nil) { _, none in if none { model.resume() } else { model.pause() } }    // 白话深读自己计时(记在同一章)
         .onChange(of: recite == nil) { _, none in if none { model.resume() } else { model.pause() } }  // 背诵自己计时
-        .onChange(of: sheet?.id) { _, _ in model.touch() }
+        .onChange(of: sheet?.id) { _, _ in model.touch(); markTerm() }
         .onReceive(NotificationCenter.default.publisher(for: ArtStore.tuArrived)) { _ in model.redrawArt() }     // 原文旁的插图下到了
         .onChange(of: sheet == nil) { _, closed in if closed { model.redrawChips() } }     // 读过一张概念卡回来:章首前置条上那一签变淡
         .onChange(of: model.current) { _, _ in if peek != nil { withAnimation(.easeOut(duration: 0.2)) { peek = nil } } }   // 翻走了就收起预览条
@@ -320,6 +320,11 @@ struct ReaderScreen: View {
                     onLift: { ph in liftChanged(ph) },
                     onPinch: { ph in pinchChanged(ph) })
             .id(curl)       // 换翻页方式:重建翻页控制器,停在同一页
+    }
+
+    /// 观数各书:点开看过注的词记一笔,回来那道线就收了。
+    private func markTerm() {
+        if case .note(let n, _) = sheet, StudyStore.pack(model.book.id)?.base == TermSeen.group { TermSeen.mark(n.k) }
     }
 
     @ViewBuilder private func sheetView(_ s: ReaderSheet) -> some View {
@@ -931,7 +936,7 @@ struct ReaderScreen: View {
     }
 
     private var settingsButton: some View {
-        ReadingSettingsButton(conceptLines: model.hasConceptLines, hasTu: model.hasTu, onChange: { model.touch() }) {
+        ReadingSettingsButton(conceptLines: model.hasConceptLines, fades: model.fadesTerms, hasTu: model.hasTu, onChange: { model.touch(); model.redrawChips() }) {
             Image(systemName: "textformat.size").font(Fonts.sys(15, weight: .semibold)).frame(width: ReaderChrome.dot, height: ReaderChrome.dot)
                 .foregroundStyle(Ink.text)
                 .background(.ultraThinMaterial, in: Circle())

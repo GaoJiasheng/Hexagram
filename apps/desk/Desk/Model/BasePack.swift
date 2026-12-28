@@ -48,6 +48,12 @@ struct BasePack: Decodable {
         func cell(gan: String, zhi: String) -> Cell? { cells.first { $0.gan == gan && $0.zhi == zhi } }
     }
 
+    /// 同造对看 / 学完去读 / 十四本先后 / 走一年(观数;见 MingliKit/LearnViews.swift)。老包没有,空着。
+    var same: [Same] = []
+    var reads: [[Read]] = []
+    var road: [RoadStop] = []
+    var year: [Year] = []
+
     /// 落点(一律带 book;用的时候按正读的书归一成本书 / 跨书)。
     typealias Loc = StudyPack.Loc
 
@@ -186,6 +192,10 @@ struct BasePack: Decodable {
         course = (try? c.decode([StudyPack.Lenient<Lesson>].self, forKey: .course))?.compactMap(\.value) ?? []
         tables = (try? c.decode([StudyPack.Lenient<BaseTable>].self, forKey: .tables))?.compactMap(\.value) ?? []
         tiaohou = try? c.decode(Tiaohou.self, forKey: .tiaohou)
+        same = (try? c.decode([StudyPack.Lenient<Same>].self, forKey: .same))?.compactMap(\.value) ?? []
+        reads = (try? c.decode([[StudyPack.Lenient<Read>]].self, forKey: .reads))?.map { $0.compactMap(\.value) } ?? []
+        road = (try? c.decode([StudyPack.Lenient<RoadStop>].self, forKey: .road))?.compactMap(\.value) ?? []
+        year = (try? c.decode([StudyPack.Lenient<Year>].self, forKey: .year))?.compactMap(\.value) ?? []
         index = Self.makeIndex(concepts)
         usesIndex = Self.makeUsesIndex(allusions)
     }
@@ -194,7 +204,7 @@ struct BasePack: Decodable {
         index = Self.makeIndex(concepts)
         usesIndex = Self.makeUsesIndex(allusions)
     }
-    private enum K: String, CodingKey { case group, v, books, concepts, history, allusions, course, tables, tiaohou }
+    private enum K: String, CodingKey { case group, v, books, concepts, history, allusions, course, tables, tiaohou, same, reads, road, year }
 
     /// 典故用处的反查:书 → 「章:段」→ (典故 id, 那一处的 k)。见 Allusions.swift 的 allusions(book:ch:seg:k:)。
     private(set) var usesIndex: [String: [String: [(id: String, k: String)]]] = [:]
@@ -544,6 +554,47 @@ enum ConceptSeen {
         var s = all(group)
         guard s.insert(id).inserted else { return }
         UserDefaults.standard.set(s.sorted().joined(separator: ","), forKey: key(group))
+    }
+}
+
+// MARK: 看过的词
+
+/// 观数各书:点开看过注的词(本机;键 desk.term.seen)与打开过的概念卡,正文里不再划线——越读越清爽,还划着的就是没见过的。
+/// 排版的绘制逐处问它,所以集合留在内存里(加锁,不限主线程)。
+enum TermSeen {
+    static let group = "mingli"
+    static let key = "desk.term.seen"
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var plain: Set<String>?
+    nonisolated(unsafe) private static var concepts: (raw: String, ids: Set<String>)?
+
+    static var on: Bool { UserDefaults.standard.object(forKey: NoteLines.fadeKey) as? Bool ?? true }
+    static func mark(_ k: String) {
+        lock.lock(); defer { lock.unlock() }
+        var s = plain ?? load()
+        guard s.insert(k).inserted else { return }
+        plain = s
+        UserDefaults.standard.set(s.sorted().joined(separator: ","), forKey: key)
+    }
+    /// 都重新划上。概念卡的打勾是另一回事、不动它:只记下「到此为止看过的」,算作没看过。
+    static func reset() {
+        lock.lock(); defer { lock.unlock() }
+        plain = []
+        UserDefaults.standard.removeObject(forKey: key)
+        UserDefaults.standard.set(UserDefaults.standard.string(forKey: ConceptSeen.key(group)) ?? "", forKey: key + ".base")
+        concepts = nil
+    }
+    private static func load() -> Set<String> { ConceptSeen.parse(UserDefaults.standard.string(forKey: key) ?? "") }
+    /// 这处线藏不藏。t 见 NSAttributedString.Key.deskTerm。
+    static func hidden(_ t: String) -> Bool {
+        guard on else { return false }
+        if t.hasSuffix("*") { return true }
+        lock.lock(); defer { lock.unlock() }
+        let k = String(t.dropFirst(2))
+        if t.hasPrefix("p:") { let s = plain ?? load(); plain = s; return s.contains(k) }
+        let raw = UserDefaults.standard.string(forKey: ConceptSeen.key(group)) ?? ""
+        if concepts?.raw != raw { concepts = (raw, ConceptSeen.parse(raw).subtracting(ConceptSeen.parse(UserDefaults.standard.string(forKey: key + ".base") ?? ""))) }
+        return concepts?.ids.contains(k) ?? false
     }
 }
 

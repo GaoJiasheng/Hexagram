@@ -33,6 +33,13 @@ struct PillarBoard: View {
     /// focus 亮的字之外的淡下去(走读要;白话图注只点名、不淡别的字)。
     var focusDims = true
     var showToggles = true
+    /// 「先想一下」时点盘上的字作答(只收八个正字,藏干照旧说明);nil = 平时。
+    var answer: ((String) -> Void)? = nil
+    /// 点过、不是答案的字(画一道淡叉线)。
+    var missed: Set<String> = []
+
+    /// 一步步拆时的紧凑盘:不出开关、计数条、大运条与说明;关系线只画亮着的几个字之间的。
+    var compact = false
 
     @State private var layers: Set<Layer>
     @State private var picked: PillarCell?
@@ -44,7 +51,9 @@ struct PillarBoard: View {
     private var a2: Color { accent2 ?? accent }
 
     init(chart: GanzhiRules.Chart, accent: Color, accent2: Color? = nil, dayun: [String] = [], lit: Lit? = nil, focus: Set<String> = [],
-         layers: Set<Layer> = [.shishen, .canggan, .lines], focusDims: Bool = true, showToggles: Bool = true, picked: PillarCell? = nil, yun: Int? = nil) {
+         layers: Set<Layer> = [.shishen, .canggan, .lines], focusDims: Bool = true, showToggles: Bool = true, picked: PillarCell? = nil, yun: Int? = nil,
+         answer: ((String) -> Void)? = nil, missed: Set<String> = [], compact: Bool = false) {
+        self.answer = answer; self.missed = missed; self.compact = compact
         self.chart = chart; self.accent = accent; self.accent2 = accent2; self.dayun = dayun.filter(GanzhiRules.isValidGanZhi)
         self.lit = lit; self.focus = focus; self.focusDims = focusDims; self.showToggles = showToggles
         _layers = State(initialValue: layers)
@@ -58,6 +67,7 @@ struct PillarBoard: View {
 
     /// 盘上要画的线:关系线层开着时画原局全部(通根细线另算)+ 大运那一步;评语点的那条总是画。
     private var drawn: [PillarRel] {
+        if compact { let f = Set(focusCells); return natalRels.filter { !f.isEmpty && Set($0.cells).isSubset(of: f) } }
         var out: [PillarRel] = layers.contains(.lines) ? natalRels : []
         out += yunRels
         for r in litRels where !out.contains(r) { out.append(r) }
@@ -97,16 +107,16 @@ struct PillarBoard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if showToggles { toggles }
+            if showToggles && !compact { toggles }
             board
             if let n = lit?.note {
                 Text(n).font(Fonts.sys(12.5, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                     .transition(.opacity)
             }
             if layers.contains(.kong) { kongRow }
-            countBar
-            if !dayun.isEmpty { dayunStrip }
-            KitDetail(data: detail, hint: "轻点一个字\u{FF0C}看它是怎么来的\u{FF1B}点线上的小签\u{FF0C}看那条关系。", accent: accent)
+            if !compact { countBar }
+            if !dayun.isEmpty && !compact { dayunStrip }
+            if !compact || picked != nil || pickedRel != nil { KitDetail(data: detail, hint: "轻点一个字\u{FF0C}看它是怎么来的\u{FF1B}点线上的小签\u{FF0C}看那条关系。", accent: accent) }
         }
         .animation(KitMotion.anim(reduce, 0.3), value: lit)
         .animation(KitMotion.anim(reduce, 0.3), value: yun)
@@ -176,7 +186,7 @@ struct PillarBoard: View {
         // 通根细线:平时只画日主的(满盘都画会交叉成一团);点了哪一干画哪一干的;评语点的通根 / 透照画
         let rootsOf: (PillarCell) -> [PillarRel] = { g in PillarRelations.tongen(chart).filter { $0.cells[0] == g } }
         var roots: [PillarRel] = lit?.rels.filter { $0.kind == .tongen || $0.kind == .tou } ?? []
-        if layers.contains(.lines), roots.isEmpty {
+        if layers.contains(.lines), roots.isEmpty, !compact {
             if let p = picked, case .gan(let i) = p, i < 4 { roots = rootsOf(p) } else { roots = rootsOf(.gan(2)) }
         }
         let n = yunGZ == nil ? 4 : 5
@@ -265,11 +275,17 @@ struct PillarBoard: View {
             guard layers.contains(.kong), case .zhi(let i) = c, i < 4 else { return false }
             return PillarRelations.kong(chart).day.contains(ch)
         }()
-        return Button { tap(c) } label: {
+        let wrong = answer != nil && missed.contains(ch)
+        return Button { if let answer, !isYunCell(c) { answer(ch) } else { tap(c) } } label: {
             Text(ch).font(Fonts.song(30, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(wx))
                 .frame(width: 50, height: 46)
                 .background(st.on ? accent.opacity(0.18) : (st.warm ? a2.opacity(0.13) : Ink.card), in: RoundedRectangle(cornerRadius: 9))
                 .overlay(RoundedRectangle(cornerRadius: 9).stroke(st.on ? accent.opacity(0.7) : (st.warm ? a2.opacity(0.5) : .clear), lineWidth: 1.2))
+                .overlay {
+                    if answer != nil, !isYunCell(c) {
+                        RoundedRectangle(cornerRadius: 9).stroke(accent.opacity(wrong ? 0.12 : 0.5), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                    }
+                }
                 .overlay(alignment: .topTrailing) {
                     if kong {
                         Text("空").font(Fonts.sys(9, weight: .bold, grow: Fonts.growGrid)).foregroundStyle(accent)
@@ -281,10 +297,14 @@ struct PillarBoard: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .opacity(st.dim ? 0.3 : 1)
+        .opacity(st.dim || wrong ? 0.3 : 1)
         .accessibilityLabel(spoken + (kong ? FW.comma + "日柱旬空" : ""))
         .accessibilityValue(st.on ? "亮着" : "")
-        .accessibilityHint("说这个字是怎么来的")
+        .accessibilityHint(answer == nil ? "说这个字是怎么来的" : "选这个字作答")
+    }
+    /// 大运那一柱(盘上第五列)不是四柱的字。
+    private func isYunCell(_ c: PillarCell) -> Bool {
+        switch c { case .gan(let i), .zhi(let i), .cang(let i, _): return i > 3 }
     }
 
     private func cangCell(_ i: Int, _ j: Int, _ cg: GanzhiRules.Chart.Cang) -> some View {
@@ -293,12 +313,12 @@ struct PillarBoard: View {
         return Button { tap(c) } label: {
             VStack(spacing: 0) {
                 Text(cg.char).font(Fonts.song(16, bold: true, grow: Fonts.growGrid)).foregroundStyle(WuxingColor.of(cg.wuxing))
-                if layers.contains(.shishen) {
+                if layers.contains(.shishen) && !compact {
                     Text(cg.shishen).font(Fonts.sys(10, grow: Fonts.growGrid)).foregroundStyle(Ink.soft).lineLimit(1).minimumScaleFactor(0.75)
                 }
             }
             .frame(width: 44)
-            .frame(minHeight: 36)
+            .frame(minHeight: compact ? 24 : 36)
             .background(st.on ? accent.opacity(0.18) : (st.warm ? a2.opacity(0.13) : Ink.card), in: RoundedRectangle(cornerRadius: 8))
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(st.on ? accent.opacity(0.7) : .clear, lineWidth: 1.1))
             .anchorPreference(key: BoardAnchors.self, value: .bounds) { [c: $0] }

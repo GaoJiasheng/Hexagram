@@ -119,7 +119,7 @@ struct MingliFormBody: View {
         switch form {
         case .geju: GejuSteps(accent: accent, here: book.id, open: open)
         case .tiaohou:
-            if let t = BaseStore.shared.pack(for: book.id)?.tiaohou { TiaohouMatrix(t: t, accent: accent, focus: focus, open: open) }
+            if let b = BaseStore.shared.pack(for: book.id), let t = b.tiaohou { TiaohouPage(t: t, years: b.year, accent: accent, focus: focus, open: open) }
         case .rishi:
             if let o = st.flatMap(RishiTable.outline) { RishiTable(outline: o, accent: accent, open: open) }
         case .peishu:
