@@ -66,7 +66,7 @@ node scripts/desk/notes-apply.mjs <corpus>/<slug>                     # 机器�
 ## 5 · 谁在用
 
 - **书桌 App**:`scripts/build-desk-packs.mjs` 按每章的 `src {corpus, slug, ch}` 取详注并进内容包(详注优先,位置不重叠的简注照留)。
-- **网站(及观象 App,它是网站的壳)**:`scripts/build-content-assets.mjs` 把真源拆成 `public/content/xiangzhu/<corpus>/<slug>/<章号>.json`(易经卦:`…/yijing/hexagrams/<卦序>.json`)+ 一份 `public/content/xiangzhu/index.json`(哪本书哪些章有详注)。阅读页打开一章时按需取这一章的分片,与简注合并(同上规则)后挂到原文上;气泡里先显示释义,下面是「展开」一段。设置里的注释开关同时管两层。
+- **网站(及观象 App,它是网站的壳)**:`scripts/build-content-assets.mjs` 把真源按章序合成小包 `public/content/xiangzhu/<corpus>/<slug>.<序>-<哈希>.json`(相邻几章一包,2026-12-28 起;易经卦在 `yijing/hexagrams`)+ 一份 `public/content/xiangzhu/index.json`(哪本书哪一章在哪一包)。阅读页打开一章时按需取这一章所在的包,与简注合并(同上规则)后挂到原文上;气泡里先显示释义,下面是「展开」一段。设置里的注释开关同时管两层。
 
 ## 6 · 全站顺序
 

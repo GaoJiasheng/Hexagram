@@ -69,8 +69,21 @@ function stripPrivateForNative() {
   }
 }
 
+// 字体分片只出 woff2:2017 年起的浏览器都认,老格式 woff 那 294 个文件谁也不会取,白占部署文件数和 App 体积。
+function woff2Only() {
+  return {
+    name: 'woff2-only',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/@fontsource\/.*\.css$/.test(id.split('?')[0])) return null
+      return { code: code.replace(/,\s*url\([^)]*\.woff\)\s*format\(['"]woff['"]\)/g, ''), map: null }
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
+    woff2Only(),
     stripPrivateForNative(),
     statsMeta(),
     licenseAsset(),

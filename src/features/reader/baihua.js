@@ -1,49 +1,21 @@
 // 白话模块按需加载。
-// 构建前由 scripts/build-content-assets.mjs 将 src/data/*/baihua/*.json 输出为「按章一文件」:
-//   public/content/baihua/<corpus>/<slug>/<章号>.json = article（该章内容本身）
-// 前端先取轻量 manifest（章级标题/featured/path），打开抽屉/整页时再按需 fetch 这一章并缓存。
-//
-// 2026-08 由「按书一文件」改回「按章一文件」——此前收成按书一文件，是为了迁就 CF 后台
-// 拖拽上传（≤1000 文件）；但部署早已改用 `wrangler pages deploy` CLI（限 2 万文件，见
-// CLAUDE.md「部署」节），那层迁就已无必要，代价却是打开任意一章白话都要先把整本书下下来
-// （最大的书 7MB+，如诗经）。改回一章一文件后，点开一章只取这一章（约 24KB 均值），
-// 文件数从 74 涨到约两千，仍在 CLI 上限内。
+// 构建前由 scripts/build-content-assets.mjs 把 src/data/*/baihua/*.json 按章序合成小包:
+//   public/content/baihua/<corpus>/<slug>.<序>-<哈希>.json = { "<章键>": article … }(相邻几章,约 128 KB 一包)
+// 前端先取轻量 manifest(章级标题 / featured / pack),打开抽屉或整页时再取这一章所在的包。
+// 沿革:一书一文件(最大 7 MB+,太重)→ 2026-08 一章一文件(文件数涨到四千多)→ 2026-12-28 相邻几章一包。
+import { manifestLoader, loadChapter } from './chapterPack.js'
 
-const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
-const urlFor = (p) => `${BASE}${p.startsWith('/') ? p : `/${p}`}`
+const manifest = manifestLoader('/content/manifest.json')
+const metaIn = (m, corpus, slug, chapter) => m?.baihua?.[corpus]?.[slug]?.chapters?.[String(chapter)] || null
 
-let manifestPromise = null
-const articleCache = new Map()   // path（章级）→ Promise<article | null>
-
-export async function loadBaihuaManifest() {
-  if (!manifestPromise) {
-    manifestPromise = fetch(urlFor('/content/manifest.json'))
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null)
-  }
-  return manifestPromise
-}
+export const loadBaihuaManifest = () => manifest.get()
 
 export async function getBaihuaMeta(corpus, slug, chapter) {
-  const manifest = await loadBaihuaManifest()
-  return manifest?.baihua?.[corpus]?.[slug]?.chapters?.[String(chapter)] || null
+  return metaIn(await manifest.get(), corpus, slug, chapter)
 }
 
-function loadArticle(path) {
-  if (!articleCache.has(path)) {
-    articleCache.set(
-      path,
-      fetch(urlFor(path)).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    )
-  }
-  return articleCache.get(path)
-}
-
-export async function loadBaihua(corpus, slug, chapter) {
-  const meta = await getBaihuaMeta(corpus, slug, chapter)
-  if (!meta?.path) return null
-  return loadArticle(meta.path)
-}
+export const loadBaihua = (corpus, slug, chapter) =>
+  loadChapter(manifest, (m) => metaIn(m, corpus, slug, chapter)?.pack || null, chapter)
 
 export async function hasBaihua(corpus, slug, chapter) {
   return !!(await getBaihuaMeta(corpus, slug, chapter))

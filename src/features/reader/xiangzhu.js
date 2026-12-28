@@ -1,43 +1,21 @@
 // 详注层(docs/xiangzhu-spec.md §5)的运行时装载与合并。
 // 构建期 scripts/build-content-assets.mjs 把真源 src/data/<corpus>/xiangzhu/<slug>.json 按章拆成
-//   public/content/xiangzhu/<corpus>/<slug>/<章号>.json   = { "<段下标>": [ {k,d,x,r?} ] }
-//   (易经卦:yijing/hexagrams/<卦序>.json = { "<部位键>": [...] })
-//   public/content/xiangzhu/index.json                     = { "<corpus>/<slug>": [章号…] }
-// 真源几 MB 且还在长,**不进 bundle**:先取一次 index,打开一章才取这一章的分片,内存缓存。
+//   public/content/xiangzhu/<corpus>/<slug>.<序>-<哈希>.json = { "<章号>": { "<段下标>": [ {k,d,x,r?} ] } }(相邻几章一包)
+//   (易经卦:yijing/hexagrams,章号即卦序,里层的键是「部位键」)
+//   public/content/xiangzhu/index.json = { v:2, books: { "<corpus>/<slug>": { "<章号>": 包的路径 } } }
+// 真源几 MB 且还在长,**不进 bundle**:先取一次 index,打开一章才取它所在的那一包,内存缓存。
 // 一律软失败——网络错、404、SPA 回退成 HTML(JSON 解析失败)都当「没有详注」,绝不挡页面。
-// /content/ 在 PWA 里是 StaleWhileRevalidate(vite.config.js),与白话分片同一套。
 import { useEffect, useState } from 'react'
+import { manifestLoader, loadChapter } from './chapterPack.js'
 
-const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
-const urlFor = (p) => `${BASE}${p.startsWith('/') ? p : `/${p}`}`
-
-const getJson = (p) =>
-  fetch(urlFor(p)).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-
-let indexPromise = null
-let indexSets = null              // 解析后的 index:`${corpus}/${slug}` → Set<章号字符串>
+const index = manifestLoader('/content/xiangzhu/index.json')
+const packIn = (m, corpus, slug, ch) => m?.books?.[`${corpus}/${slug}`]?.[String(ch)] || null
 const shardPromises = new Map()   // `${corpus}/${slug}/${ch}` → Promise<shard | null>
 const shardData = new Map()       // 同键 → 已到手的分片(或 null),供同步读,回访一章不闪
 
-function loadIndex() {
-  if (!indexPromise) {
-    indexPromise = getJson('/content/xiangzhu/index.json').then((idx) => {
-      indexSets = {}
-      if (idx && typeof idx === 'object') {
-        for (const [k, nos] of Object.entries(idx)) {
-          if (Array.isArray(nos)) indexSets[k] = new Set(nos.map(String))
-        }
-      }
-      return indexSets
-    })
-  }
-  return indexPromise
-}
-
 /** 这一章有没有详注(先取 index)。 */
 export async function hasXiangzhu(corpus, slug, ch) {
-  const sets = await loadIndex()
-  return !!sets[`${corpus}/${slug}`]?.has(String(ch))
+  return !!packIn(await index.get(), corpus, slug, ch)
 }
 
 /** 同步读已到手的分片;没取过返回 undefined,取过但没有返回 null。 */
@@ -49,9 +27,7 @@ export function peekXiangzhu(corpus, slug, ch) {
 export function loadXiangzhu(corpus, slug, ch) {
   const key = `${corpus}/${slug}/${ch}`
   if (!shardPromises.has(key)) {
-    shardPromises.set(key, hasXiangzhu(corpus, slug, ch).then((yes) =>
-      (yes ? getJson(`/content/xiangzhu/${corpus}/${slug}/${ch}.json`) : null),
-    ).then((d) => {
+    shardPromises.set(key, loadChapter(index, (m) => packIn(m, corpus, slug, ch), ch).then((d) => {
       const shard = d && typeof d === 'object' && !Array.isArray(d) ? d : null
       shardData.set(key, shard)
       return shard

@@ -578,11 +578,21 @@ async function main() {
     return `/${corpus}/${slug}/baihua/${ch}`
   }
 
+  // 白话 / 详注按小包存:清单说这一章在哪一包,就真去那一包里找到它
+  const packKeys = new Map()
+  const inPack = (p, ch) => {
+    if (!p) return false
+    if (!packKeys.has(p)) { const f = path.join(ROOT, 'public', p); packKeys.set(p, exists(f) ? new Set(Object.keys(JSON.parse(fs.readFileSync(f, 'utf8')))) : new Set()) }
+    return packKeys.get(p).has(String(ch))
+  }
+  const xzIndex = path.join(ROOT, 'public/content/xiangzhu/index.json')
+  if (!exists(xzIndex)) err('详注清单缺失: public/content/xiangzhu/index.json')
+  else for (const [book, chs] of Object.entries(JSON.parse(fs.readFileSync(xzIndex, 'utf8')).books || {})) for (const [ch, p] of Object.entries(chs)) if (!inPack(p, ch)) err(`详注资源缺失: ${book}#${ch} -> ${p}`)
+
   for (const [corpus, books] of Object.entries(manifest.baihua || {})) {
     for (const [slug, data] of Object.entries(books)) {
       for (const [ch, meta] of Object.entries(data.chapters || {})) {
-        const file = path.join(ROOT, 'public', meta.path)
-        if (!exists(file)) err(`白话资源缺失: ${corpus}/${slug}#${ch} -> ${meta.path}`)
+        if (!inPack(meta.pack, ch)) err(`白话资源缺失: ${corpus}/${slug}#${ch} -> ${meta.pack}`)
         if (!verifyPath(baihuaRoute(corpus, slug, ch))) err(`白话路由无效: ${corpus}/${slug}#${ch}`)
       }
     }

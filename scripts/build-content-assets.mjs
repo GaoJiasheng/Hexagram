@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { ogShardKey, normPath } from '../server/og-index.js'
+import { packChapters } from './lib/pack-chapters.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_DATA = path.join(ROOT, 'src/data')
@@ -223,7 +224,7 @@ function buildSearchAssets(records) {
   })
 }
 
-function indexBaihuaArticle(records, manifest, corpus, slug, ch, article, bookTitle) {
+function indexBaihuaArticle(records, manifest, corpus, slug, ch, article, bookTitle, pack) {
   addRecord(records, {
     id: `baihua:${corpus}:${slug}:${ch}`,
     kind: '白话',
@@ -238,17 +239,24 @@ function indexBaihuaArticle(records, manifest, corpus, slug, ch, article, bookTi
     title: article.title || '',
     subtitle: article.subtitle || '',
     featured: !!article.featured || !!article.hero,
-    // 按章一文件:public/content/baihua/<corpus>/<slug>/<章号>.json，内容即该章 article 本身。
-    // 2026-08 由「按书一文件」改回「按章一文件」——当初收成一书一文件是为了迁就 CF 后台
-    // 拖拽上传（≤1000 文件），但部署早已改用 `wrangler pages deploy` CLI（限 2 万文件，见
-    // CLAUDE.md「部署」节），这层迁就已无必要，反而让打开任意一章白话都要先拉整本书
-    // （最大的书 7MB+）。改回一章一文件后单次请求只取这一章，其余不受影响。
-    path: `/content/baihua/${corpus}/${slug}/${chapterFileKey(ch)}.json`,
+    pack,   // 这一章在哪一包(相邻几章一包,scripts/lib/pack-chapters.mjs);旧字段名是 path(一章一文件),换名是让旧版前端当作没有、而不是把整包当成一章
   }
   manifest.baihua[corpus] ??= {}
   manifest.baihua[corpus][slug] ??= { chapters: {}, count: 0 }
   manifest.baihua[corpus][slug].chapters[String(ch)] = meta
   manifest.baihua[corpus][slug].count += 1
+}
+
+// 一本书的逐章内容写成小包,回 { 章键: 包的地址 }
+function writePacks(outDir, kind, corpus, slug, entries) {
+  const where = {}
+  packChapters(entries).forEach((p, i) => {
+    const file = `${slug}.${i}-${p.hash}.json`
+    fs.mkdirSync(path.join(outDir, corpus), { recursive: true })
+    fs.writeFileSync(path.join(outDir, corpus, file), p.json)
+    for (const k of p.keys) where[k] = `/content/${kind}/${corpus}/${file}`
+  })
+  return where
 }
 
 function buildBaihuaAssets(records, manifest) {
@@ -259,11 +267,8 @@ function buildBaihuaAssets(records, manifest) {
       const slug = file.replace(/\.json$/, '')
       const book = readJson(path.join(dir, file))
       const bookTitle = titleForBook(corpus, slug)
-      for (const ch of Object.keys(book).sort()) {
-        indexBaihuaArticle(records, manifest, corpus, slug, ch, book[ch], bookTitle)
-        // 按章写一个文件 = article 本身
-        writeJson(path.join(OUT_BAIHUA, corpus, slug, `${chapterFileKey(ch)}.json`), book[ch])
-      }
+      const packOf = writePacks(OUT_BAIHUA, 'baihua', corpus, slug, Object.keys(book).map((ch) => [chapterFileKey(ch), book[ch]]))
+      for (const ch of Object.keys(book).sort()) indexBaihuaArticle(records, manifest, corpus, slug, ch, book[ch], bookTitle, packOf[ch])
     }
   }
 }
@@ -1160,13 +1165,13 @@ function buildLlmsTxt() {
 //     (owner 明确要这个:本地内容 + 登录才看 + 离线放开)
 // 同一份前端代码,不必分支 —— 白话当初已经趟过这条路。
 // 详注(docs/xiangzhu-spec.md §5):真源 src/data/<corpus>/xiangzhu/<slug>.json 按章拆成
-//   public/content/xiangzhu/<corpus>/<slug>/<章号>.json(易经卦:yijing/hexagrams/<卦序>.json),内容即真源里这一章的对象,原样不动;
-//   public/content/xiangzhu/index.json = { "<corpus>/<slug>": [章号…] }(哪本书哪些章有详注,阅读页据此决定取不取分片)
+//   public/content/xiangzhu/<corpus>/<slug>.<序>-<哈希>.json = { "<章号>": 真源里这一章的对象 }(相邻几章一包;易经卦 yijing/hexagrams,章号即卦序);
+//   public/content/xiangzhu/index.json = { v:2, books: { "<corpus>/<slug>": { "<章号>": 包的地址 } } }(阅读页据此决定取不取、取哪一包)
 function buildXiangzhuAssets() {
   const out = path.join(OUT_ROOT, 'xiangzhu')
   cleanOutDir(out)
   const index = {}
-  let nFiles = 0
+  let nCh = 0
   for (const corpus of fs.readdirSync(SRC_DATA).sort()) {
     const dir = path.join(SRC_DATA, corpus, 'xiangzhu')
     if (!exists(dir) || !fs.statSync(dir).isDirectory()) continue
@@ -1176,12 +1181,12 @@ function buildXiangzhuAssets() {
       const book = readJson(path.join(dir, file))
       const chs = Object.keys(book).filter((ch) => book[ch] && Object.keys(book[ch]).length).sort((a, b) => Number(a) - Number(b))
       if (!chs.length) continue
-      for (const ch of chs) { writeJson(path.join(out, corpus, slug, `${chapterFileKey(ch)}.json`), book[ch]); nFiles++ }
-      index[`${corpus}/${slug}`] = chs.map(Number)
+      nCh += chs.length
+      index[`${corpus}/${slug}`] = writePacks(out, 'xiangzhu', corpus, slug, chs.map((ch) => [chapterFileKey(ch), book[ch]]))
     }
   }
-  writeJson(path.join(out, 'index.json'), index)
-  console.log(`xiangzhu assets: ${Object.keys(index).length} 本 / ${nFiles} 章`)
+  writeJson(path.join(out, 'index.json'), { v: 2, books: index })
+  console.log(`xiangzhu assets: ${Object.keys(index).length} 本 / ${nCh} 章`)
 }
 
 function buildBooksAssets() {
