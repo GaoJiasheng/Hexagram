@@ -63,7 +63,10 @@ export function buildCross({ root, out, books, essay, err }) {
     if (!o?.includes(a.k)) err(`对着看 ${x.id}「${x.title}」:「${a.k}」不在 ${a.book} ${a.ch}-${a.seg}`)
   }
   // 话题给起草看的写得长(「引《诗》(一):同一句诗……」),界面上只用冒号前那几个字,(一)(二)并成一类
-  const short = (t) => t.split(/[:：]/)[0].replace(/[(（][^)）]*[)）]/g, '').replace(/,/g, '，')
+  // 话题名是派活时写的,太长的换个短的给读者看
+  const NAME = { '仁义、兼爱、孝与亲疏': '仁义、兼爱与孝', '诗词曲里的同一处典故、同一个意象': '诗词曲里的同一个典故', '蒙学一句话背后的那件事': '蒙学一句话背后的事', '古文名篇与它的出处、与它对话的篇': '古文名篇和它的出处', '对韵书与故实书里的一句，原来是什么事': '对韵书里的典故', '丹经怎么借《易》《老》的话': '丹经借《易》《老》的话', '几本蒙书教同一件事': '蒙书教同一件事' }
+  const short = (t) => { const x = short0(t); return NAME[x] || x }
+  const short0 = (t) => t.split(/[:：]/)[0].replace(/[(（][^)）]*[)）]/g, '').replace(/,/g, '，')
   const json = JSON.stringify({ v: 1, divisions: DIVISIONS.map(([key, title]) => ({ key, title })), topics, cmp: cmp.map((x) => ({ ...x, topic: short(x.topic) })) })
   const file = `cross.${hash(json)}.json`; fs.writeFileSync(path.join(out, file), json)
   return { info: { file, bytes: Buffer.byteLength(json), topics: topics.length, cmp: cmp.length },

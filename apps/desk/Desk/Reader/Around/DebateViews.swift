@@ -267,6 +267,7 @@ struct AroundScreen: View {
     @State private var store = CrossStore.shared
     @State private var path: [Item] = []
     @State private var face = 0
+    @State private var unfolded: Set<String> = []
     @State private var other: OtherReader?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var hsc
@@ -282,7 +283,7 @@ struct AroundScreen: View {
             await store.ensure()
             if let s = start, path.isEmpty, store.topic(s) != nil { path = [.debate(s)] }
             #if DEBUG
-            if let f = ProcessInfo.processInfo.environment["DESK_AROUND"] { if f == "cmp" { face = 1 } else if store.topic(f) != nil { path = [.debate(f)] } else if store.pack?.cmp.contains(where: { $0.id == f }) == true { path = [.cmp(f)] } }
+            if let f = ProcessInfo.processInfo.environment["DESK_AROUND"] { if f == "cmp" { face = 1; if let k = store.pack?.cmp.first?.topic, ProcessInfo.processInfo.environment["DESK_UNFOLD"] == "1" { unfolded = [k] } } else if store.topic(f) != nil { path = [.debate(f)] } else if store.pack?.cmp.contains(where: { $0.id == f }) == true { path = [.cmp(f)] } }
             #endif
         }
         .fullScreenCover(item: $other) { ReaderScreen(model: $0.model) }
@@ -336,10 +337,9 @@ struct AroundScreen: View {
                             } }
                         }
                     } else {
-                        ForEach(topics(p.cmp), id: \.self) { k in
-                            section(k) { ForEach(p.cmp.filter { ($0.topic ?? "") == k }) { c in
-                                AroundRow(title: c.title, sub: AroundChapter.books(c, except: ""), tag: c.kindName, accent: accent) { path.append(.cmp(c.id)) }
-                            } }
+                        // 几百组一列到底翻不到头:按话题收着,点开哪个看哪个
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach(topics(p.cmp), id: \.self) { k in fold(k, p.cmp.filter { ($0.topic ?? "") == k }) }
                         }
                     }
                 } else if store.failed {
@@ -353,6 +353,26 @@ struct AroundScreen: View {
     }
 
     private func topics(_ xs: [StudyPack.Cmp]) -> [String] { var out: [String] = []; for x in xs { let k = x.topic ?? ""; if !out.contains(k) { out.append(k) } }; return out }
+
+    private func fold(_ k: String, _ xs: [StudyPack.Cmp]) -> some View {
+        let on = unfolded.contains(k)
+        return VStack(alignment: .leading, spacing: 0) {
+            Button { withAnimation(.easeInOut(duration: 0.2)) { if on { unfolded.remove(k) } else { unfolded.insert(k) } } } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Text(k).font(Fonts.song(18, bold: true)).foregroundStyle(on ? accent : Ink.text).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 8)
+                    Text("\(xs.count)").font(Fonts.num(14)).foregroundStyle(Ink.faint)
+                    Image(systemName: "chevron.down").font(Fonts.sys(12, weight: .semibold)).foregroundStyle(Ink.faint).rotationEffect(.degrees(on ? 180 : 0))
+                }
+                .padding(.vertical, 13).frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).accessibilityLabel("\(k)\u{FF0C}\(xs.count) 组").accessibilityValue(on ? "已展开" : "已收起")
+            if on {
+                ForEach(xs) { c in AroundRow(title: c.title, sub: AroundChapter.books(c, except: ""), tag: c.kindName, accent: accent) { path.append(.cmp(c.id)) } }.padding(.leading, 12)
+            }
+            Rectangle().fill(Ink.line).frame(height: 0.5)
+        }
+    }
 
     private func section<V: View>(_ title: String, @ViewBuilder _ rows: () -> V) -> some View {
         VStack(alignment: .leading, spacing: 0) {
