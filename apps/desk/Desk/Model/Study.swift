@@ -593,6 +593,9 @@ struct StudyPack: Decodable {
     }
     /// 增删卜易的卦例(机算,观数第 5 批;规格 §6.12):每张装卦表一条——表在 (ch, seg),rows 照录原文(下标 0 = 初爻),
     /// head 是表前的例句(卦名 k、例句 q),date 是例句里的月建 / 日辰,say 是表后紧接的书里的话(段号)。
+    /// 几本书对着看(碰到这本书的几组)· 周易各卦六爻走一遍(CrossStore.swift)。
+    var cmp: [Cmp] = []
+    var yao: [YaoWalk] = []
     var guali: [Guali] = []
     struct Guali: Decodable, Hashable {
         var ch: Int
@@ -816,6 +819,8 @@ struct StudyPack: Decodable {
         tu = ((try? c.decode([JSONValue].self, forKey: .tu)) ?? []).enumerated().compactMap { Tu($1, index: $0) }
         xing = (try? c.decode(Xing.self, forKey: .xing)).flatMap { Xing.kinds.contains($0.kind) ? $0 : nil }
         guali = (try? c.decode([Lenient<Guali>].self, forKey: .guali))?.compactMap(\.value).filter { LiuyaoRules.binary($0.ben) != nil && $0.rows.count == 6 } ?? []
+        cmp = (try? c.decode([Lenient<Cmp>].self, forKey: .cmp))?.compactMap(\.value) ?? []
+        yao = (try? c.decode([Lenient<YaoWalk>].self, forKey: .yao))?.compactMap(\.value) ?? []
         meihua = (try? c.decode([Lenient<MeihuaCase>].self, forKey: .meihua))?.compactMap(\.value) ?? []
         bolun = try? c.decode(Bolun.self, forKey: .bolun)
         qili = (try? c.decode(Qili.self, forKey: .qili)).flatMap { $0.demos.isEmpty ? nil : $0 }
@@ -834,7 +839,7 @@ struct StudyPack: Decodable {
         // 伪书不给背诵、自测、读法(闸也挡;这里再收一道,老包、手写的试验包不至于漏出来)
         if kind == "forgery" { recite = []; quiz = []; paths = [] }
     }
-    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, guide, tu, figs, xing, prosody, guali, meihua, bolun, qili }
+    private enum K: String, CodingKey { case book, v, kind, layers, marks, cards, outline, indexes, xrefs, backrefs, sets, speakers, recite, quiz, paths, parallel, skeleton, wenyan, gua, flaws, dissect, stanzas, base, needs, pillars, walk, guide, tu, figs, xing, prosody, guali, meihua, bolun, qili, cmp, yao }
 
     var isSupported: Bool { (v ?? 1) <= Self.supportedVersion }
 
@@ -1134,6 +1139,8 @@ enum StudyEntry {
     case guali(Int)
     /// 「@qigua:<i>」梅花易数占例的「演算」(观数第 5 批):读法包 meihua 的第 i 例。
     case qigua(Int)
+    /// 「@cmp:章:段」段尾「对看」小签:这一段在别的书里也有,几本书对着看。
+    case cmp(ch: Int, seg: Int)
     init?(_ raw: String) {
         guard raw.hasPrefix("@") else { return nil }
         let p = raw.dropFirst().split(separator: ":").map(String.init)
@@ -1144,6 +1151,7 @@ enum StudyEntry {
         else if p.count == 3, p[0] == "tu", let c = Int(p[1]) { self = .tu(ch: c, p[2]) }
         else if p.count == 2, p[0] == "guali", let i = Int(p[1]) { self = .guali(i) }
         else if p.count == 2, p[0] == "qigua", let i = Int(p[1]) { self = .qigua(i) }
+        else if p.count == 3, p[0] == "cmp", let c = Int(p[1]), let s = Int(p[2]) { self = .cmp(ch: c, seg: s) }
         else if p.count == 2, p[0] == "skeleton", let c = Int(p[1]) { self = .skeleton(ch: c) }
         else if p.count == 2, p[0] == "dissect", let c = Int(p[1]) { self = .dissect(ch: c) }
         else if p.count == 2, p[0] == "flaw", let i = Int(p[1]) { self = .flaw(i) }
@@ -1170,6 +1178,7 @@ enum StudyEntry {
         case .form(let k): return "@form:" + k
         case .guali(let i): return "@guali:\(i)"
         case .qigua(let i): return "@qigua:\(i)"
+        case .cmp(let c, let s): return "@cmp:\(c):\(s)"
         }
     }
     /// 旁白自定义动作的名字。
@@ -1189,6 +1198,7 @@ enum StudyEntry {
         case .form(let k): return k.hasPrefix("ziwei") ? "十二宫安星" : "回到这本书的形"
         case .guali: return "卦例盘"
         case .qigua: return "起卦演算"
+        case .cmp: return "几本书对着看"
         }
     }
 }

@@ -241,11 +241,11 @@ struct BookRoad: View {
     }
 
     @ViewBuilder private func item(_ b: BasePack.RoadStop.Item) -> some View {
-        let local = b.book == here || CrossBook.isLocal(b.book), title = CrossBook.bookTitle(b.book)
+        let local = b.book == here || CrossBook.isLocal(b.book), title = CrossBook.bookTitle(b.book), unit = CrossBook.info(b.book)?.unit ?? "章"
         VStack(alignment: .leading, spacing: 5) {
             Text(title).font(Fonts.song(16, bold: true)).foregroundStyle(Ink.text)
             Text(b.why).font(Fonts.sys(13.5)).lineSpacing(3).foregroundStyle(Ink.soft).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-            if local { LearnGo(title: "从第\(Numerals.chinese(b.ch))章读起", spoken: title + "从第\(b.ch)章读起", accent: accent) { jump(StudyPack.Loc(ch: b.ch, seg: nil, k: nil, book: b.book == here ? nil : b.book)) } }
+            if local { LearnGo(title: "从第\(Numerals.chinese(b.ch))\(unit)读起", spoken: title + "从第\(b.ch)\(unit)读起", accent: accent) { jump(StudyPack.Loc(ch: b.ch, seg: nil, k: nil, book: b.book == here ? nil : b.book)) } }
             else if let i = CrossBook.info(b.book) { AddBookButton(book: i, accent: accent) }
         }
         .padding(12).frame(maxWidth: .infinity, alignment: .leading)

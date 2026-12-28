@@ -5,6 +5,7 @@
 // 落点 {ch, seg?, k?}:ch 是内容包 chapters[].no(1 起),seg 是 segs 下标(0 起),k 须是该段原文 segs[].o 的精确子串。
 import { checkWalk } from './mingli-extras.mjs'
 import { checkGuide } from './mingli-guide.mjs'
+import { checkAround } from './around-learn.mjs'
 import { checkFigs } from './mingli-figs.mjs'
 import { checkBasis, checkTu } from './mingli-tu.mjs'
 import { checkXing } from './mingli-xing.mjs'
@@ -26,7 +27,7 @@ export const STUDY_CACHE = path.join(ROOT, 'scripts/.cache/desk-study')
 export const BASE_CACHE = path.join(ROOT, 'scripts/.cache/desk-base')
 export const BASE_AUTHORED = path.join(ROOT, 'scripts/authored/desk-base')
 // 机算键(组包的接线,docs/desk-reading-spec.md §1 / §6.4b):由 build-study 从组包与 scripts/.cache/desk-base/ 并进来,人写的真源里不许出现
-export const MACHINE_KEYS = ['base', 'needs', 'pillars', 'walk', 'figs', 'xing', 'guali', 'meihua', 'bolun', 'qili', 'tu', 'guide']
+export const MACHINE_KEYS = ['base', 'needs', 'pillars', 'walk', 'figs', 'xing', 'guali', 'meihua', 'bolun', 'qili', 'tu', 'guide', 'yao', 'cmp']
 export const NEEDS_MAX = 6
 export const PILLAR_KINDS = ['case', 'generic']
 
@@ -37,7 +38,7 @@ export function loadBase(group, cacheDir = BASE_CACHE, authoredDir = BASE_AUTHOR
   return null
 }
 
-export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'prosody', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua', 'base', 'needs', 'pillars', 'walk', 'guide', 'figs', 'xing', 'guali', 'meihua', 'bolun', 'qili', 'tu']
+export const TOP_KEYS = ['book', 'v', 'kind', 'source', 'layers', 'marks', 'cards', 'outline', 'indexes', 'xrefs', 'sets', 'speakers', 'recite', 'quiz', 'paths', 'parallel', 'skeleton', 'stanzas', 'prosody', 'flaws', 'dissect', 'backrefs', 'wenyan', 'gua', 'base', 'needs', 'pillars', 'walk', 'guide', 'figs', 'xing', 'guali', 'meihua', 'bolun', 'qili', 'tu', 'yao', 'cmp']
 export const LAYER_STYLES = ['flush', 'flush-bold', 'indent', 'rule', 'quiet']
 export const OUTLINE_KINDS = ['tree', 'grid', 'matrix', 'list', 'chain']
 export const FLAW_KINDS = ['misquote', 'unsourced', 'staged', 'selfclash', 'history']
@@ -994,6 +995,9 @@ export function checkStudy(pack, book, opts = {}) {
     if (!Array.isArray(pack.pillars)) err('guide', '有 guide 却没有 pillars')
     else for (const e of checkGuide(pack.guide, book, pack.pillars)) err('guide', e)
   }
+
+  // —— 六爻走一遍、几本书对着看(真源 desk-learn,around-learn.mjs;spec §6.20、§6.21) ——
+  for (const e of checkAround(pack, book, opts.books || (() => null))) err('around', e)
 
   // —— 观数组的背诵只收韵语(第 3 批;spec §6.10):每一条过韵文判定,非韵语书另不许有断语用字 ——
   if (pack.base === 'mingli') for (const e of checkMingliRecite(id, pack.recite, book)) err('recite', e)

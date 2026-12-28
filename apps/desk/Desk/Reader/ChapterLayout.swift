@@ -1522,6 +1522,7 @@ final class ChapterLayout {
         let conceptBase: BasePack? = study?.base.flatMap { BaseStore.shared.pack($0) }.flatMap { $0.concepts.isEmpty ? nil : $0 }
         var termsOnce = Set<String>()      // 观数:这一章里已经画过线的词(第二处起不再画)
         let segFigMap = study?.segFigs(ch: ch.no) ?? [:]
+        let cmpSegs = study?.cmpSegs(ch: ch.no) ?? []
         // 卜筮两本(观数第 5 批):增删的装卦表与例句卦名、梅花的「演算」签。读法包没有这两个键的书是空表,一个字节不变
         let tuMap = style.tu ? TuLines.chapter(study, ch) : [:]
         let gualiSegMap = study?.gualiSegs(ch: ch.no) ?? [:]
@@ -2320,6 +2321,18 @@ final class ChapterLayout {
                 if atStart { t.append(NSAttributedString(string: "\u{2004}", attributes: [.font: style.face.ui(style.fontSize)])) }
                 t.addAttributes([.paragraphStyle: ps, .deskSeg: i], range: NSRange(location: 0, length: t.length))
                 para.insert(t, at: atStart ? min(lead, para.length) : max(para.length - 1, 0))
+            }
+            // 几本书对着看(规格 §6.21):这一段在别的书里也有,段尾一枚「对看」签
+            if !isTitle, cmpSegs.contains(i) {
+                let tagFont = UIFont.systemFont(ofSize: small, weight: .semibold)
+                let ps = para.attribute(.paragraphStyle, at: max(para.length - 1, 0), effectiveRange: nil) ?? os
+                let t = NSMutableAttributedString(string: "\u{2004}", attributes: [.font: style.face.ui(style.fontSize)])
+                let chip = NSMutableAttributedString(string: "\u{2005}\u{2060}对\u{2060}看\u{2060}\u{2005}", attributes: [.font: tagFont])
+                chip.addAttributes([.foregroundColor: style.accent, .kern: 0.5, .deskChip: "cmp|\(ch.no):\(i)", .deskCard: StudyEntry.cmp(ch: ch.no, seg: i).raw],
+                                   range: NSRange(location: 0, length: chip.length))
+                t.append(chip)
+                t.addAttributes([.paragraphStyle: ps, .deskSeg: i], range: NSRange(location: 0, length: t.length))
+                para.insert(t, at: max(para.length - 1, 0))
             }
             // 起卦演算(梅花易数):书里给了起卦数的那一段,段首一枚「演算」签(同段尾图的签,插在段首、不进正文层)
             if !isTitle, segFigMap[i] == nil, let mi = meihuaSegMap[i] {

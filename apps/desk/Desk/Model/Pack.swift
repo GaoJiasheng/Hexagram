@@ -5,6 +5,8 @@ struct Manifest: Codable {
     var v: Int
     /// 门类次序(添书 → 典籍按它分栏);老清单没有。
     var categories: [String]?
+    /// 百家争鸣与对着看的索引(CrossStore);老清单没有。
+    var cross: CrossInfo?
     var books: [BookInfo]
 
     init(v: Int, categories: [String]? = nil, books: [BookInfo]) { self.v = v; self.categories = categories; self.books = books }
@@ -13,6 +15,7 @@ struct Manifest: Codable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         v = try c.decode(Int.self, forKey: .v)
         categories = try c.decodeIfPresent([String].self, forKey: .categories)
+        cross = try? c.decodeIfPresent(CrossInfo.self, forKey: .cross)
         // 一本书解不开不连累整份书目(清单是新加字段最多的地方)
         books = (try c.decode([Lenient<BookInfo>].self, forKey: .books)).compactMap(\.value)
         // 官方典籍的声明:清单写的是 medical / divination / 自写一句,换成要显示的句子(与书包同一套,标准 §6)

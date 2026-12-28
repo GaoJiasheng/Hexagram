@@ -339,6 +339,8 @@ struct GuaSheetPage: View {
     var jump: (StudyPack.Loc) -> Void
     /// 长按展开着的那一爻
     @State private var held: Int?
+    /// 有「六爻走一遍」的卦:0 走一遍 · 1 卦画
+    @State private var face = 0
 
     var body: some View {
         ScrollView {
@@ -348,11 +350,19 @@ struct GuaSheetPage: View {
                         Text("卦画 · 第\(Numerals.chinese(ch))卦").font(Fonts.sys(13, weight: .semibold)).kerning(1.5).foregroundStyle(accent)
                         Text(g.fullName.isEmpty ? g.name : g.fullName).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
                             .accessibilityAddTraits(.isHeader)
-                        Text("上卦\(g.upper) · 下卦\(g.lower) · 点一爻去读它\u{FF0C}按住看它变成什么卦").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
+                        Text(walk != nil && face == 0 ? "上卦\(g.upper) · 下卦\(g.lower) · 从最下面一爻往上读" : "上卦\(g.upper) · 下卦\(g.lower) · 点一爻去读它\u{FF0C}按住看它变成什么卦").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
                     }
                     .padding(.bottom, 14)
-                    VStack(spacing: 0) {
-                        ForEach((1...6).reversed(), id: \.self) { pos in lineRow(c, g.binary, pos) }
+                    if walk != nil {
+                        TwoWay(names: ["六爻走一遍", "爻辞与变卦"], selected: face, accent: accent, spokenPrefix: "看法") { i in withAnimation(.easeInOut(duration: 0.2)) { face = i } }
+                            .frame(maxWidth: 360).padding(.bottom, 16)
+                    }
+                    if let w = walk, face == 0 {
+                        YaoWalkView(w: w, binary: g.binary, accent: accent, start: lit.min() ?? 1, jump: jump)
+                    } else {
+                        VStack(spacing: 0) {
+                            ForEach((1...6).reversed(), id: \.self) { pos in lineRow(c, g.binary, pos) }
+                        }
                     }
                     RelatedGuaView(book: book, pack: pack, study: study, ch: ch, accent: accent, go: jump)
                         .padding(.top, 26)
@@ -365,9 +375,11 @@ struct GuaSheetPage: View {
             }
         }
         #if DEBUG
-        .onAppear { if let p = ProcessInfo.processInfo.environment["DESK_GUA_HOLD"].flatMap(Int.init), (1...6).contains(p) { held = p } }
+        .onAppear { if let p = ProcessInfo.processInfo.environment["DESK_GUA_HOLD"].flatMap(Int.init), (1...6).contains(p) { face = 1; held = p } }
         #endif
     }
+
+    private var walk: StudyPack.YaoWalk? { study.yaoWalk(ch: ch) }
 
     private func toggle(_ pos: Int) {
         UIImpactFeedbackGenerator(style: .soft).impactOccurred()

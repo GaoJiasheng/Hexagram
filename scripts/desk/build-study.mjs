@@ -20,6 +20,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadSources, resolveBases, isConceptGroup } from './build-base.mjs'
 import { loadGuide } from './mingli-guide.mjs'
+import { yaoItems, cmpItems } from './around-learn.mjs'
 import { checkStudy, collectBackrefs, loadBookPack, makeBookGetter, TOP_KEYS, STUDY_CACHE, BASE_CACHE, BASE_AUTHORED, MACHINE_KEYS } from './check-desk-study.mjs'
 import { applyMingliRecite, deriveGejue } from './mingli-recite.mjs'
 
@@ -190,6 +191,12 @@ const stripCards = (cards) => Object.fromEntries(Object.entries(cards || {}).map
   return [k, { ...c, eg }]
 }))
 
+// 六爻走一遍(周易)与几本书对着看(碰到这本书的几组)
+function attachAround(out) {
+  const yao = out.book === 'yijing' ? yaoItems() : [], cmp = cmpItems(out.book)
+  return { ...out, ...(yao.length ? { yao } : {}), ...(cmp.length ? { cmp } : {}) }
+}
+
 // 第一步:合并真源(不过闸;跨书的 backrefs 要等所有书合并完才算得出,过闸放在第二步)
 function assemble(id) {
   const errs = []
@@ -214,7 +221,7 @@ function assemble(id) {
   if (fs.existsSync(dDir)) for (const f of fs.readdirSync(dDir).filter((f) => f.endsWith('.json')).sort()) merge(out, JSON.parse(fs.readFileSync(path.join(dDir, f), 'utf8')), `derived/${id}/${f}`, err)
   if (id === 'yijing' && src.backrefs !== undefined) err(`${id}.json:backrefs 是机算的(build-study 从别的书的 xrefs 汇来),真源里不许写`)
   expandLayerCards(out)
-  out = ordered(attachBase(out))
+  out = ordered(attachAround(attachBase(out)))
   // 观数组的背诵只收韵语(第 3 批,mingli-recite.mjs):「歌诀」组全书逐段机筛重取,别的组逐条筛;点名了被去掉的组的「接下句」一并去掉
   if (out.base === 'mingli' && (out.recite || out.quiz)) {
     const bp = loadBookPack(id)
@@ -308,7 +315,7 @@ function assembleBaseOnly(id) {
     if (group) { out = { ...out, recite: [group], quiz: [{ kind: 'next-line', title: '接下句 · 歌诀', recite: '歌诀' }] }; console.log(`  · ${id} 背诵:机取歌诀 ${group.items.length} 条(全书押韵的 ${n} 条)`) }
     else console.log(`  · ${id} 背诵:全书押韵的只有 ${n} 条,不出背诵组`)
   }
-  return { out: ordered(out), errs: [] }
+  return { out: ordered(attachAround(out)), errs: [] }
 }
 
 // 第二步:过闸(跨书落点按清单取别的书的内容包回查)

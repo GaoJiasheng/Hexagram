@@ -279,6 +279,7 @@ struct ReaderScreen: View {
                         if let e = StudyEntry(k) {
                             // 筛读略掉的那一行:就地展开这一处
                             if case .fold(let c, let a, let b) = e { UIImpactFeedbackGenerator(style: .light).impactOccurred(); model.unfold(ch: c, from: a, to: b); return }
+                            if case .cmp(let c, let s) = e { sheet = .study(.cmp((StudyStore.pack(model.book.id)?.cmps(ch: c, seg: s) ?? []).map(\.id))); return }
                             sheet = StudyRoute(e).map { .study($0) }
                         } else { openCard(k) }
                     },
@@ -703,6 +704,8 @@ struct ReaderScreen: View {
                 }
             }
             else if let k = env["DESK_CARD"], !k.isEmpty { openCard(k) }      // 周易「line|九二」在卦里出爻位卡
+            else if env["DESK_OPEN"] == "gua" { sheet = .study(.gua(model.current.ch)) }      // 卦画 / 六爻走一遍(DESK_YAO=<爻位>)
+            else if let n = env["DESK_CMP"].flatMap(Int.init) { sheet = .study(.cmp((StudyStore.pack(model.book.id)?.cmps(ch: model.current.ch, seg: n < 0 ? nil : n) ?? []).map(\.id))) }
             // 小表:DESK_WIDGET=<shishen|shengke|yueling|changsheng|hechong|nayin|jieqi> 开带这张表的卡并滚到表
             // (另认 DESK_WIDGET_PICK、DESK_WIDGET_RULE,见 WidgetSeed.debug)
             else if let w = env["DESK_WIDGET"].flatMap(MingliTables.Kind.init(rawValue:)),
@@ -1345,12 +1348,16 @@ struct ReaderScreen: View {
                 DeepReadCard(book: model.book, chapter: ch, open: { model.touch(); openDeep(r.ch) },
                              openSub: { k in model.touch(); openDeep(r.ch, sub: k) },
                              showAll: { model.touch(); sheet = .subs(r.ch) })
+                if let g = ch.gua, let w = StudyStore.pack(model.book.id)?.yaoWalk(ch: r.ch) {
+                    YaoWalkEntry(w: w, binary: g.binary, accent: theme.accentColor) { model.touch(); sheet = .study(.gua(r.ch)) }.padding(.top, 4)
+                }
                 if let y = ch.yanyi, !y.isEmpty {
                     Text("延伸").font(Fonts.sys(12, weight: .semibold)).foregroundStyle(theme.accentColor).kerning(2)
                     ForEach(y, id: \.self) { p in
                         Text(p).font(Fonts.sys(15)).lineSpacing(7).foregroundStyle(Ink.soft)
                     }
                 }
+                AroundChapter(book: model.book, ch: r.ch, accent: theme.accentColor) { route in model.touch(); sheet = .study(route) }
                 // 周易每卦:相连的卦(综、错、互、卦序前后,序卦 / 杂卦说它的那一句)
                 if ch.gua != nil, let study = StudyStore.pack(model.book.id) {
                     RelatedGuaView(book: model.book, pack: model.pack, study: study, ch: r.ch, accent: theme.accentColor) { loc in

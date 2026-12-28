@@ -2,6 +2,7 @@
 // 书桌命理:原文旁的手绘插图(tu 的 kind "art",规格 docs/desk-reading-spec.md §6.14)。画面描述在 scripts/authored/desk-art/tu.json,图由本机 Codex 出。
 //   node scripts/desk/tu-art.mjs gen [--line 99] [--only a,b] [--concurrency 2]   没出过的逐张出;Codex 周额度读数到线即不再派新的
 //   node scripts/desk/tu-art.mjs year                                            把「走一年」四十张季节图的描述并进 tu.json
+//   node scripts/desk/tu-art.mjs yao                                             把六爻走一遍每卦一张的画面描述并进 tu.json(描述改过、图已出的会报出来)
 //   node scripts/desk/tu-art.mjs export                                          选定的导成 JPEG(长边 1200)→ public/desk/v1/art/<书>/tu-<键>.jpg
 import fs from 'node:fs'
 import os from 'node:os'
@@ -16,9 +17,9 @@ const argv = process.argv.slice(2), opt = (n, d) => { const i = argv.indexOf(n);
 const png = (k) => path.join(DIR, k + '.png')
 fs.mkdirSync(DIR, { recursive: true })
 
+const pre = 'Chinese ink-wash painting with light translucent color washes (淡彩水墨): soft ink lines and wet brush gradients, tinted with pale mineral blue-green, warm ochre and a touch of cinnabar; warm off-white rice-paper ground; airy, luminous, lots of breathing space. '
+const post = ' Everything belongs to ancient China. Layout: landscape 3:2; the scene fills the whole width with the main subject clearly readable at small size, and all four edges dissolve softly into blank rice paper. No text, letters, numerals, seals, signatures or frames anywhere in the picture; no human faces, and any people are small, seen from behind or far away.'
 if (argv[0] === 'year') {   // 「走一年」四十张季节图(组包 year,规格 §6.19):画面描述取自 desk-learn/year.json,记进 tu.json(year: true,不进正文旁的图)
-  const pre = 'Chinese ink-wash painting with light translucent color washes (淡彩水墨): soft ink lines and wet brush gradients, tinted with pale mineral blue-green, warm ochre and a touch of cinnabar; warm off-white rice-paper ground; airy, luminous, lots of breathing space. '
-  const post = ' Everything belongs to ancient China. Layout: landscape 3:2; the scene fills the whole width with the main subject clearly readable at small size, and all four edges dissolve softly into blank rice paper. No text, letters, numerals, seals, signatures or frames anywhere in the picture; no human faces, and any people are small, seen from behind or far away.'
   const { seasonArt } = await import('./mingli-learn.mjs')
   let n = 0
   for (const y of JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/authored/desk-learn/year.json'), 'utf8'))) y.seasons.forEach((x, i) => {
@@ -26,6 +27,15 @@ if (argv[0] === 'year') {   // 「走一年」四十张季节图(组包 year,规
     spec[k] = { book: 'qiongtong', ch: b.ch || '甲乙丙丁戊己庚辛壬癸'.indexOf(y.gan) + 2, seg: b.seg, k: b.k, title: x.title, say: x.say, prompt: pre + x.scene.trim() + post, basis: x.basis.map((z) => z.k), year: true }; n++
   })
   fs.writeFileSync(SPEC, JSON.stringify(spec, null, 1) + '\n'); console.log('季节图', n)
+}
+if (argv[0] === 'yao') {    // 六爻走一遍,一卦一张(读法包 yao,规格 §6.20):画面描述取自 desk-learn/yao.json
+  const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/authored/desk-learn/yao.json'), 'utf8')), redo = []
+  for (const x of list) {
+    const k = `yao-${x.ch}`, prompt = pre + x.scene.trim() + post
+    if (spec[k] && spec[k].prompt !== prompt && fs.existsSync(png(k))) redo.push(k)
+    spec[k] = { book: 'yijing', ch: x.ch, seg: x.steps[0].seg, k: x.steps[0].k, title: x.title, say: x.caption, prompt, yao: true }
+  }
+  fs.writeFileSync(SPEC, JSON.stringify(spec, null, 1) + '\n'); console.log('六爻图', list.length, redo.length ? '描述改过、要重画的 ' + redo.join(',') : '')
 }
 if (argv[0] === 'export') {
   for (const [k, s] of Object.entries(spec)) {

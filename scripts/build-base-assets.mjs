@@ -259,7 +259,7 @@ export function collectBase() {
         const bySite = {}
         for (const dc of dcs) {
           if (dc.corpus === 'yijing' && dc.slug === 'hexagrams') continue
-          const list = g === 'mingli' ? curatedNeeds(deskId, dc.no, concepts) || (per[dc.no] || []).slice(0, 3) : per[dc.no] || []
+          const list = curatedNeeds(deskId, dc.no, concepts) || (per[dc.no] || []).slice(0, 3)
           if (list.length) (bySite[`${dc.corpus}/${dc.slug}`] ||= {})[dc.ch] = list
         }
         for (const [b, ch] of Object.entries(bySite)) {

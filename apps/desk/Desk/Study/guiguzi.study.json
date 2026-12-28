@@ -3709,68 +3709,71 @@
  "base": "zongheng",
  "needs": {
   "1": [
-   "yinyang",
-   "shengren",
-   "baihe",
-   "chuai",
-   "mou"
+   "yinyang"
   ],
   "2": [
-   "shengren",
-   "fanting"
+   "baihe"
   ],
   "3": [
-   "shengren",
-   "yinyang",
-   "neijian",
-   "mou"
-  ],
-  "4": [
-   "shengren",
-   "dixi",
-   "baihe",
-   "mou"
-  ],
-  "5": [
-   "dixi",
-   "chuai",
-   "feiqian"
-  ],
-  "6": [
-   "shengren",
-   "wuhe",
-   "feiqian",
-   "mou"
-  ],
-  "7": [
    "chuai"
   ],
-  "8": [
-   "shengren"
+  "4": [
+   "baihe"
   ],
-  "9": [
-   "shengren"
+  "5": [
+   "chuai",
+   "dixi"
+  ],
+  "6": [
+   "feiqian"
+  ],
+  "8": [
+   "chuai"
   ],
   "10": [
-   "shengren",
    "chuai",
-   "mou"
+   "mo"
   ],
   "11": [
-   "shengren"
-  ],
-  "12": [
-   "shengren"
-  ],
-  "13": [
-   "shengren",
-   "yinyang",
-   "yangzhi",
-   "fanting",
-   "mou"
-  ],
-  "15": [
-   "shengren"
+   "yinyang"
   ]
- }
+ },
+ "cmp": [
+  {
+   "title": "不出门，凭什么知道天下",
+   "kind": "angle",
+   "note": "老子说跑得越远知道得越少，没细说凭什么能知道。三家各补一个答案：《韩非子》说心神别被外物掏空，《文子》说靠众人的眼睛和本事，《鬼谷子》说先静下心，好盘算计谋。",
+   "at": [
+    {
+     "book": "daodejing",
+     "ch": 47,
+     "seg": 0,
+     "k": "不出户，知天下；不闚牖，见天道",
+     "say": "不出门能知天下，不望窗外能见天道。下一句还说：走得越远，知道得越少。"
+    },
+    {
+     "book": "hanfeizi",
+     "ch": 21,
+     "seg": 16,
+     "k": "此言神明之不离其实也",
+     "say": "耳朵眼睛整天追着声色跑，心里就没了主，祸福大得像山也认不出。这话是说精神别离开身子。"
+    },
+    {
+     "book": "wenzi",
+     "ch": 9,
+     "seg": 12,
+     "k": "夫人君者不出户以知天下者，因物以识物，因人以知人",
+     "say": "说的是君主：专靠自己的本事，很快就不够用。要借物认物、借人知人，合大家的力气和主意。"
+    },
+    {
+     "book": "guiguzi",
+     "ch": 13,
+     "seg": 2,
+     "k": "不出户而知天下，不窥牖而见天道",
+     "say": "搬来形容心静到头的样子。前面说得明白：心安静了，好主意才出来，计谋才成得了。"
+    }
+   ],
+   "id": "c145"
+  }
+ ]
 }

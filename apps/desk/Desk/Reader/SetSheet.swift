@@ -36,8 +36,12 @@ enum StudyRoute: Hashable, Identifiable {
     case form(String)
     /// 卦例盘(观数第 5 批,见 MingliKit/GuaKit.swift):读法包 guali 的第几张 · 起卦演算(MingliKit/MeihuaKit.swift):读法包 meihua 的第几例。
     case guali(Int), qigua(Int)
+    /// 几本书对着看(读法包 cmp 的 id,一段里可能有几组)· 一场争鸣(CrossStore 的题 id)。见 Reader/Around。
+    case cmp([String]), debate(String)
     var id: String {
         switch self {
+        case .cmp(let ids): return "cmp:" + ids.joined(separator: ",")
+        case .debate(let id): return "db:" + id
         case .guali(let i): return "gl:\(i)"
         case .qigua(let i): return "qg:\(i)"
         case .form(let k): return "fm:" + k
@@ -85,11 +89,12 @@ enum StudyRoute: Hashable, Identifiable {
         case .form(let k): self = .form(k)
         case .guali(let i): self = .guali(i)
         case .qigua(let i): self = .qigua(i)
+        case .cmp: return nil      // 要看是哪几组:阅读页自己开
         }
     }
     /// 表单按内容高的一层(说明卡、爻位卡);别的是半屏 / 全屏两档。
     var isCard: Bool {
-        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .conceptAt, .pillar, .allusion, .prosody, .fig, .tu, .guali, .qigua: return true; default: return false }
+        switch self { case .card, .yao, .flaw, .stanza, .note, .concept, .conceptAt, .pillar, .allusion, .prosody, .fig, .tu, .guali, .qigua, .cmp: return true; default: return false }
     }
 }
 
@@ -302,7 +307,7 @@ struct StudyBrowser: View {
                 r
             } else if let study {
                 switch top {
-                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell, .fig, .tu, .form, .guali, .qigua: EmptyView()
+                case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell, .fig, .tu, .form, .guali, .qigua, .cmp, .debate: EmptyView()
                 case .card(let c):
                     StudyCardPage(ref: c, study: study, accent: accent, measured: $measured, openCard: { push(.card(StudyCardRef(book: book.id, raw: $0))) },
                                   openSet: { push(.set($0)) })
@@ -345,7 +350,7 @@ struct StudyBrowser: View {
         .modifier(SheetEdgeFade())       // 上滚时字不从表单上下沿、圆角处漏出去(见 EdgeFadeMask)
         .background(Ink.paper)
         .modifier(StudyDetents(cardOnly: stack.allSatisfy(\.isCard), height: measured + (stack.count > 1 ? 44 : 0), detent: $detent,
-                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept, .conceptAt, .allusion: return 700; case .pillar, .fig, .guali, .qigua: return 760; default: return 620 } }()))
+                               cap: { switch top { case .yao: return 780; case .stanza: return 720; case .concept, .conceptAt, .allusion: return 700; case .pillar, .fig, .guali, .qigua, .cmp: return 760; default: return 620 } }()))
         .presentationDragIndicator(.visible)
         .modifier(PillarSizing(on: { if case .pillar = stack.first { return true }; return false }()))
     }
@@ -399,6 +404,12 @@ struct StudyBrowser: View {
             return AnyView(CourseLessonPage(book: book, pack: pack, base: base, lesson: i, accent: accent,
                                             openConcept: { push(.concept($0)) }, jump: jumpTo,
                                             next: { n in withAnimation(.easeOut(duration: 0.2)) { replaceTop(.lesson(n)) } }))
+        case .cmp(let ids):
+            let all = StudyStore.pack(book.id)?.cmp ?? []
+            return AnyView(CmpPage(items: ids.compactMap { id in all.first { $0.id == id } }, here: here.map { StudyPack.Loc(ch: $0.ch, seg: nil, k: nil, book: book.id) }, accent: accent, measured: $measured, jump: jumpTo))
+        case .debate(let id):
+            guard let t = CrossStore.shared.topic(id) else { return AnyView(EmptyView()) }
+            return AnyView(ScrollView { DebateBody(topic: t, accent: accent, jump: jumpTo).frame(maxWidth: 680).padding(.horizontal, 22).padding(.top, 26).padding(.bottom, 40).frame(maxWidth: .infinity) })
         case .form(let k):
             guard let pack else { return AnyView(EmptyView()) }
             return AnyView(MingliFormPage(book: book, pack: pack, key: k, accent: accent, jump: jumpTo))
@@ -442,6 +453,8 @@ struct StudyBrowser: View {
         case .fig, .tu: return "图"
         case .guali: return "卦例盘"
         case .qigua: return "起卦演算"
+        case .cmp: return "对着看"
+        case .debate(let id): return CrossStore.shared.topic(id)?.title ?? "争鸣"
         case .form(let k): return MingliForm(rawValue: String(k.split(separator: ":").first ?? "")).map(\.title) ?? "返回"
         case .table(let k, _, _): return BaseStore.shared.pack(for: book.id)?.table(k)?.title ?? "表"
         case .tableCell(let k, let p, let r, _): return BaseStore.shared.pack(for: book.id)?.table(k)?.parts[safe: p]?.rows.first { $0.key == r }?.title ?? "各处"
@@ -449,7 +462,7 @@ struct StudyBrowser: View {
         }
         guard let study else { return "返回" }
         switch stack[stack.count - 2] {
-        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell, .fig, .tu, .form, .guali, .qigua: return "返回"
+        case .note, .concept, .conceptAt, .concepts, .history, .pillar, .allusion, .allusions, .course, .lesson, .table, .tableCell, .fig, .tu, .form, .guali, .qigua, .cmp, .debate: return "返回"
         case .card(let c): return study.card(c.key)?.name ?? "说明"
         case .set(let k): return study.set(k)?.name ?? "汇读"
         case .index(let k): return study.index(k)?.title ?? "目录"

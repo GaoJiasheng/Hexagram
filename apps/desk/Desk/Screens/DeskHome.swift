@@ -34,6 +34,8 @@ struct DeskHome: View {
         library.shelfBooks.max { (progress.pos[$0.id]?.at ?? .distantPast) < (progress.pos[$1.id]?.at ?? .distantPast) }
     }
 
+    @State private var around: AroundOpen?
+
     var body: some View {
         NavigationStack {
             page
@@ -67,6 +69,7 @@ struct DeskHome: View {
                                     WenguHomeCard { openWengu($0) }
                                     week(wide: false)
                                     today
+                                    aroundCard
                                 }
                                 .frame(width: 340)
                             }
@@ -78,6 +81,7 @@ struct DeskHome: View {
                             week(wide: pad && contentW >= 720)      // iPad mini 竖屏放不下右边三句(会截成「1 小时 2…」)
                             shelf
                             today
+                            aroundCard
                             libraryStrip
                         }
                         if !pad && !library.shelf.isEmpty { addButton }     // 书桌空着时上面已经有一个「添书」了(此前手机上会出两个)
@@ -89,7 +93,8 @@ struct DeskHome: View {
             }
         }
         .background(Ink.paper.ignoresSafeArea())
-        .task { await library.refresh() }
+        .task { await library.refresh(); await CrossStore.shared.ensure() }
+        .fullScreenCover(item: $around) { a in AroundScreen(start: a.topic) }
         .sheet(isPresented: $showCatalog) {
             CatalogSheet(library: library, focus: $catalogFocus) { b in
                 showCatalog = false
@@ -126,6 +131,7 @@ struct DeskHome: View {
         // DESK_OPEN=bookhome DESK_BOOK=…:走真实的弹出方式打开书首页(iPad 全屏、手机页卡)
         .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "bookhome", let b = library.book(ProcessInfo.processInfo.environment["DESK_BOOK"] ?? "") { try? await Task.sleep(nanoseconds: 1_200_000_000); home = b } }
         .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "stats" { try? await Task.sleep(nanoseconds: 900_000_000); openStats() } }
+        .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "around" { try? await Task.sleep(nanoseconds: 1_200_000_000); around = AroundOpen(topic: nil) } }
         // DESK_OPEN=wengu / review:直接打开温故的札记 / 温习
         .task {
             let o = ProcessInfo.processInfo.environment["DESK_OPEN"]
@@ -486,10 +492,15 @@ struct DeskHome: View {
         }
     }
 
+    private var aroundCard: some View { AroundHomeCard(scale: pad ? 1.25 : 1) { around = AroundOpen(topic: $0) } }
+
     private func sectionTitle(_ s: String) -> some View {
         Text(s).font(Fonts.song(20 * (pad ? 1.25 : 1), bold: true)).foregroundStyle(Ink.text)
     }
 }
+
+/// 打开争鸣页:topic 有值就直接进那一场。
+struct AroundOpen: Identifiable { let id = UUID(); var topic: String? }
 
 struct Opening: Identifiable {
     let book: BookInfo

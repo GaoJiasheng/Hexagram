@@ -43,6 +43,7 @@ import { subChapter, isSubKey } from './lib/sub-chapter.mjs'
 import { artKeyFor, exportPath as baseArtExport } from './desk/base-art.mjs'
 import { deskWidget, CAP_REWRITES } from './desk/baihua-widgets.mjs'
 import { deskYanyi } from './desk/desk-wording.mjs'
+import { buildCross } from './desk/cross.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(ROOT, 'public/desk/v1')
@@ -599,13 +600,17 @@ CAP_REWRITES.forEach(([from], i) => { if (!widgetTally.capUsed.has(i)) err(`交�
   const getBook = (id) => { if (!corePaths.has(id)) return null; if (!cache.has(id)) cache.set(id, JSON.parse(fs.readFileSync(corePaths.get(id), 'utf8'))); return cache.get(id) }
   for (const { pack, body } of studyChecks) for (const e of checkStudy(pack, body, { books: getBook }).errors) err(`读法包 ${e}`)
 }
+// 百家争鸣 + 几本书对着看(scripts/desk/cross.mjs):引文要回查书包原文,故在书包之后
+const crossR = rep('cross'), crossFc = { n: 0, done: 0, drawn: 0 }
+const cross = buildCross({ root: ROOT, out: OUT, books, err, essay: (src, where) => essayOf(src, normBlocks(src.blocks, where, {}, crossR, crossFc), '') })
 if (errors.length) { console.error(errors.slice(0, 30).join('\n')); console.error(`✗ ${errors.length} 处校验未过`); process.exit(1) }
 {
   const tmp = path.join(OUT, `.manifest.${process.pid}.tmp`)
-  fs.writeFileSync(tmp, JSON.stringify({ v: 1, categories: CATEGORIES.filter((c) => books.some((b) => b.category === c)), books }, null, 1))
+  fs.writeFileSync(tmp, JSON.stringify({ v: 1, categories: CATEGORIES.filter((c) => books.some((b) => b.category === c)), cross: cross.info, books }, null, 1))
   fs.renameSync(tmp, path.join(OUT, 'manifest.json'))
   // 新清单不指的包文件(上一版的旧哈希)这时才清
-  const keep = new Set()
+  const keep = new Set([cross.info.file])
+  cross.prune()
   for (const b of books) for (const f of [b.file, b.baihua?.file, b.study?.file, b.base?.file, b.base?.art?.file]) if (f) keep.add(f)
   let gone = 0
   for (const f of fs.readdirSync(OUT)) if (isPackFile(f) && !keep.has(f)) { fs.rmSync(path.join(OUT, f)); gone++ }
@@ -630,6 +635,7 @@ for (const b of books) {
   if (b.disclaimer) bits.push(`声明 ${JSON.stringify(b.disclaimer)}`)
   console.log(`${b.bundled ? '★' : ' '} ${b.category} ${b.id} ${b.title}  ${bits.join(' · ')}`)
 }
+console.log(`争鸣 ${cross.info.topics} 场(长文图 ${crossFc.drawn}) · 对着看 ${cross.info.cmp} 组 · 索引 ${kb(cross.info.bytes)}`)
 const total = books.reduce((n, b) => n + b.bytes + (b.baihua?.bytes || 0), 0)
 const byCat = CATEGORIES.map((c) => { const xs = books.filter((b) => b.category === c); return `${c} ${xs.length}` }).join(' · ')
 console.log(`门类:${byCat}`)

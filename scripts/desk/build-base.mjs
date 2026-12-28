@@ -281,8 +281,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         if (terr.length) { bad += terr.length; console.error(`✗ ${grp}:调候矩阵 ${terr.length} 处不合,不落盘`); continue }
         pack = { ...pack, tiaohou }
       }
-      if (grp === 'mingli') {      // 同一个命造几本书对看 / 学完去读 / 十四本先后 / 走一年(mingli-learn.mjs)
-        const lerr = [], learn = loadLearn(books, lerr)
+      {      // 学完去读 / 先读哪本(各组都有);命理另有同造对看、走一年(mingli-learn.mjs)
+        const lerr = [], learn = loadLearn(books, lerr, grp)
         for (const e of lerr) console.error('✗ ' + e)
         if (lerr.length) { bad += lerr.length; console.error(`✗ ${grp}:学习内容 ${lerr.length} 处不合,不落盘`); continue }
         pack = { ...pack, ...learn }
@@ -297,7 +297,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       if (!bp) { console.error(`✗ ${grp}/${id}:清单里没有这本书`); bad++; continue }
       if (pack?.concepts && Object.keys(pack.concepts).length) {
         const ch = deriveNeeds(bp, pack.concepts)
-        if (grp === 'mingli') for (const no of Object.keys(ch)) ch[no] = curatedNeeds(id, no, pack.concepts) || ch[no].slice(0, 3)      // 挑过的用挑过的
+        for (const no of Object.keys(ch)) ch[no] = curatedNeeds(id, no, pack.concepts) || ch[no].slice(0, 3)      // 挑过的用挑过的
         fs.writeFileSync(path.join(OUT, `${id}.needs.json`), JSON.stringify({ book: id, chapters: ch }) + '\n')
         const filled = Object.values(ch).filter((a) => a.length).length
         console.log(`  ${id}.needs.json:${Object.keys(ch).length} 章,有前置条的 ${filled} 章`)
