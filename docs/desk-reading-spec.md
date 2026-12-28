@@ -804,7 +804,7 @@ Claude 这边三到四个界面单,估 150–190 万 token;Codex 那边按详注
 ### 6.23 其余各组:学完去读、先后、章首前置词(2026-12-28)
 
 §6.16 的 `needs`、§6.18 的 `reads` / `road` 推到另外十五个组:真源 `desk-learn/reads-<组>.json`、`needs.json`。书只有一两本的组、诗词不排先后(`road` 空)。前置词最多三个,一章里没有非懂不可的词就空着;没策展到的退回机器挑的头三个。网站章首前置条同用。
-四样的起草与复核:`scripts/desk/jobs/around.mjs`(prep / check / apply)+ `around-wf.js`。
+四样的起草与复核:`scripts/desk/jobs/around.mjs`(prep / check / apply)+ `around-wf.js`(起草 + 第一遍复核)→ `around-second-wf.js`(换人再核一遍;前置词的第一次独立复核也在这里)。第二遍又改了 588 处,这类跨书的话只核一遍不够。
 
 ## 7 · 回流网站(2026-12-01)
 

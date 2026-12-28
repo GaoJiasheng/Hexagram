@@ -4,7 +4,7 @@
 //   cmp   同一句话、同一件事、同一个问题,几本书对着看   → scripts/authored/desk-learn/cmp.json
 //   reads 十五套入门课:学完去读 + 这几本先读哪本       → scripts/authored/desk-learn/reads-<组>.json
 //   needs 每章真正要先懂的概念                         → 并进 scripts/authored/desk-learn/needs.json
-// 用法:around.mjs prep | check <kind> <NNN> [out|rev] | apply <kind> [--write]
+// 用法:around.mjs prep | check <kind> <NNN> [out|rev|fin] | apply <kind> [--write]
 import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT, jobDir, rj, wj, len } from './jobs-lib.mjs'
@@ -68,7 +68,7 @@ const study = (id) => { const f = path.join(ROOT, `scripts/.cache/desk-study/${i
 const known = (bs) => bs.flatMap((b) => (study(b).xrefs || []).filter((x) => x.to.book && x.to.book !== b && bs.includes(x.to.book)).map((x) => `${b} ${x.from.ch}.${x.from.seg ?? 0}「${x.from.k || ''}」→ ${x.to.book} ${x.to.ch}.${x.to.seg ?? 0}:${x.note || x.kind}`)).slice(0, 90)
 
 if (cmd === 'prep') {
-  for (const k of ['yao', 'cmp', 'reads', 'needs']) for (const d of ['in', 'out', 'rev', 'tmp']) fs.mkdirSync(path.join(DIR, k, d), { recursive: true })
+  for (const k of ['yao', 'cmp', 'reads', 'needs']) for (const d of ['in', 'out', 'rev', 'fin', 'tmp']) fs.mkdirSync(path.join(DIR, k, d), { recursive: true })
   const put = (k, i, txt, ids) => { fs.writeFileSync(path.join(DIR, k, 'in', nn(i) + '.txt'), txt); if (ids) wj(path.join(DIR, k, 'in', nn(i) + '.ids.json'), ids) }
   // 周易
   const gs = pack('yijing').chapters.filter((c) => c.kind === 'gua')
@@ -154,9 +154,10 @@ if (cmd === 'apply') {
   const write = process.argv.includes('--write'), list = [], needs = kind === 'needs' ? rj(path.join(OUT, 'needs.json')) : null; let bad = 0, n = 0
   const lines = (a) => '[\n' + a.map((x) => JSON.stringify(x)).join(',\n') + '\n]\n'
   for (const f of fs.readdirSync(path.join(DIR, kind, 'in')).filter((x) => x.endsWith('.txt')).sort()) {
-    const no = f.slice(0, 3), w = fs.existsSync(path.join(DIR, kind, 'rev', no + '.json')) ? 'rev' : 'out', { e, r, ids, idOf } = load(kind, no, w)
+    const no = f.slice(0, 3), w = ['fin', 'rev', 'out'].find((d) => fs.existsSync(path.join(DIR, kind, d, no + '.json'))) || 'out', { e, r, ids, idOf } = load(kind, no, w)
     if (e.length) { bad++; console.log(no, w, e.slice(0, 3).join(' | ')); continue }
     if (w === 'out' && kind !== 'needs') console.log(no, '⚠ 只有起草稿')
+    if (kind === 'yao' && w === 'fin') { const v = new Map(rj(path.join(DIR, kind, 'rev', no + '.json')).items.map((x) => [x.ch, x])); for (const x of r.items) { x.scene = v.get(x.ch).scene; x.caption = v.get(x.ch).caption } }      // 图已照第一遍的描述出了
     if (kind === 'needs') for (const k of ids.ks) { const [b, c] = k.split('#'); (needs[b] ||= {})[c] = r[k].map((x) => idOf.get(x)); n++ }
     else if (kind === 'reads') { n++; if (write) fs.writeFileSync(path.join(OUT, `reads-${ids.g}.json`), JSON.stringify({ lessons: r.lessons, road: r.road || [] }, null, 1) + '\n') }
     else list.push(...r.items.map((x) => (kind === 'cmp' ? { topic: ids.topic, ...x } : x)))
