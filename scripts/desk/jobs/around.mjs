@@ -4,7 +4,7 @@
 //   cmp   同一句话、同一件事、同一个问题,几本书对着看   → scripts/authored/desk-learn/cmp.json
 //   reads 十五套入门课:学完去读 + 这几本先读哪本       → scripts/authored/desk-learn/reads-<组>.json
 //   needs 每章真正要先懂的概念                         → 并进 scripts/authored/desk-learn/needs.json
-// 用法:around.mjs prep | check <kind> <NNN> [out|rev|fin] | apply <kind> [--write]
+// 用法:around.mjs prep [kind] [从第几片起,0 起] | check <kind> <NNN> [out|rev|fin] | apply <kind> [--write]
 import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT, jobDir, rj, wj, len } from './jobs-lib.mjs'
@@ -52,6 +52,31 @@ export const TOPICS = [
   ['蒙学一句话背后的那件事', 'sanzijing qianziwen youxueqionglin longwenbianying shiji zhanguoce lunyu', 9],
   ['古文名篇与它的出处、与它对话的篇', 'guwenguanzhi kewen shiji zhanguoce liji mengzi', 9],
   ['养生、气与形神:医书与道书怎么用同一个词(只比词义与说法,不谈治病)', 'suwen lingshu nanjing huangting baopuzi zhuangzi', 6],
+  // —— 第二轮(2026-12-28 晚):补还没碰到、碰得少的书 ——
+  ['坐忘、清静、定:几部道经怎么用同一个词', 'qingjingjing zuowanglun dingguanjing tianyinzi zhuangzi daodejing', 8],
+  ['丹经怎么借《易》《老》的话(只讲文本与隐语,不讲工法)', 'cantongqi wuzhenpian huangting yinfujing yijing daodejing', 8],
+  ['善恶有没有报应:各书怎么说(只讲书里的说法,不劝信)', 'ganyingpian zengguang mozi xunzi shiji yijiaojing', 8],
+  ['佛教几部短经之间', 'yijiaojing badaren sishierzhang amituojing baiyujing weimojie', 8],
+  ['医书之间:同一个词、同一句话(只比词义与说法,不谈治病用药)', 'shanghanlun jinkui suwen lingshu nanjing bencaojing', 8],
+  ['开口说服人:鬼谷子与别家', 'guiguzi hanfeizi xunzi zhanguoce lunyu mengzi', 8],
+  ['几本蒙书教同一件事', 'dizigui sanzijing qianziwen zengguang youxueqionglin xiaojing liji', 9],
+  ['对韵书与故实书里的一句,原来是什么事', 'shenglvqimeng liwengduiyun longwenbianying baijiaxing tangshi300 shiji', 9],
+  ['课本古文与别的书', 'kewen lunyu mengzi zhuangzi liezi shijing', 8],
+  ['带兵的规矩:赏罚、军礼、选将', 'wuzi sanlue liutao simafa weiliaozi', 9],
+  ['唐诗里的老话', 'tangshi300 shijing zhuangzi lunyu shiji', 9],
+  ['宋词化用唐诗', 'songci300 songci-buyi tangshi300 shijing', 9],
+  ['元曲翻旧案', 'yuanqu shiji zhuangzi tangshi300 songci300', 8],
+  ['项羽、刘邦、韩信:史书、文章与诗词', 'shiji guwenguanzhi changduanjing tangshi300 yuanqu', 9],
+  ['商鞅与吴起:功过各说', 'shiji hanfeizi shangjunshu zhanguoce guwenguanzhi', 8],
+  ['屈原与贾谊', 'shiji guwenguanzhi kewen tangshi300 songci300 yuanqu', 8],
+  ['《庄子》《列子》都讲的故事', 'zhuangzi liezi', 9],
+  ['尧舜禅让与汤武:让出来的,打出来的', 'mengzi xunzi hanfeizi zhuangzi lunyu shiji', 9],
+  ['交朋友', 'lunyu mengzi liji zhuangzi yanshi zengguang weiluyehua', 8],
+  ['节俭、饮酒与吃穿', 'yanshi guwenguanzhi shijing hanfeizi mozi caigentan', 8],
+  ['教孩子与一家人', 'yanshi mengzi zengguang liji jinsilu dizigui', 8],
+  ['书该怎么读', 'yanshi jinsilu chuanxilu xiangshan weiluyehua xiaochuangyouji', 9],
+  ['说不出来的道理:言与意', 'daodejing zhuangzi yijing tanjing weimojie liezi', 8],
+  ['守中与变通', 'zhongyong mengzi lunyu chuanxilu jinsilu yijing', 8],
 ]
 function grams(books, n = 7) {
   const m = new Map()
@@ -69,7 +94,7 @@ const known = (bs) => bs.flatMap((b) => (study(b).xrefs || []).filter((x) => x.t
 
 if (cmd === 'prep') {
   for (const k of ['yao', 'cmp', 'reads', 'needs']) for (const d of ['in', 'out', 'rev', 'fin', 'tmp']) fs.mkdirSync(path.join(DIR, k, d), { recursive: true })
-  const put = (k, i, txt, ids) => { fs.writeFileSync(path.join(DIR, k, 'in', nn(i) + '.txt'), txt); if (ids) wj(path.join(DIR, k, 'in', nn(i) + '.ids.json'), ids) }
+  const put = (k, i, txt, ids) => { if (kind && (k !== kind || i < +(id || 0))) return; fs.writeFileSync(path.join(DIR, k, 'in', nn(i) + '.txt'), txt); if (ids) wj(path.join(DIR, k, 'in', nn(i) + '.ids.json'), ids) }
   // 周易
   const gs = pack('yijing').chapters.filter((c) => c.kind === 'gua')
   for (let i = 0; i * 4 < gs.length; i++) {
@@ -82,7 +107,7 @@ if (cmd === 'prep') {
     put('yao', i, L.join('\n') + '\n', gs.slice(i * 4, i * 4 + 4).map((c) => c.no))
   }
   // 对着看
-  TOPICS.forEach(([t, bs, n], i) => { const a = bs.split(' '); put('cmp', i, `话题:${t}\n要 ${n} 组左右(宁缺毋滥,够格的多就多两组)\n主要的书:${a.map((b) => `${b}《${info(b).title}》`).join('、')}(不够可以到别的书里找,命理类不收)\n书桌全部书:${man.books.filter((b) => b.base?.group !== 'mingli').map((b) => b.id + '《' + b.title + '》').join(' ')}\n\n机器找到的重出句(书 章.段;只是线索,一字不同的机器找不到,要自己翻):\n${grams(a).join('\n') || '(无)'}\n\n书桌里已有的跨书互见(也只是线索):\n${known(a).join('\n') || '(无)'}\n`, { topic: t, n }) })
+  TOPICS.forEach(([t, bs, n], i) => { const a = bs.split(' '); put('cmp', i, `话题:${t}\n${i >= 25 ? `已经有的在 ${DIR}/cmp-existing.txt,先看,同一处同一意思的不要再写\n` : ''}要 ${n} 组左右(宁缺毋滥,够格的多就多两组)\n主要的书:${a.map((b) => `${b}《${info(b).title}》`).join('、')}(不够可以到别的书里找,命理类不收)\n书桌全部书:${man.books.filter((b) => b.base?.group !== 'mingli').map((b) => b.id + '《' + b.title + '》').join(' ')}\n\n机器找到的重出句(书 章.段;只是线索,一字不同的机器找不到,要自己翻):\n${grams(a).join('\n') || '(无)'}\n\n书桌里已有的跨书互见(也只是线索):\n${known(a).join('\n') || '(无)'}\n`, { topic: t, n }) })
   // 去读与先后
   const words = []
   GROUPS.forEach((g, i) => {
