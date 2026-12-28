@@ -13,6 +13,9 @@
 //   剔除;书首「序」核实为乾隆四十一年(1776)胡焜倬原序(清人,非徐乐吾),保留并标题「原序」。
 import { readFileSync as _readFileSync, existsSync as _existsSync } from 'node:fs'
 const _typosFile = new URL('./shenfeng-typos.json', import.meta.url)
+// 2026-12-28 底本疑误核对:代理找别本 / 旁证 / 推算,另一代理独立复核,两边都认的才收;各书通用,接在该书原有 inlineFixes 之后跑。
+// 依据逐条在这份清单里(grade:A 别本或原页如此 · B 站内别处引同一句且本处不通 · C 干支五行推算、改法唯一)。有断句层的段 from / to 不带标点。
+const _fixes1228 = JSON.parse(_readFileSync(new URL('./mingli-fixes-2026-12-28.json', import.meta.url), 'utf8'))
 const SHENFENG_TYPOS = _existsSync(_typosFile) ? JSON.parse(_readFileSync(_typosFile, 'utf8')) : []
 
 // 穷通宝鉴(殆知阁本):原书按五行(木火土金水)分部、每部再分阴阳二干,故「论木」「论金」等元素总论
@@ -445,7 +448,7 @@ const DITIANSUI_TYPOS = [
   { from: '戊为头神', to: '戊为喜神', expect: 1, reason: '[A] 第53章(十九、合局)第2段:古诗文本作「喜神」;「癸为凶神，戊为喜神」对举' },
   { from: '神，尰癸', to: '神，戊癸', expect: 1, reason: '[A] 第53章(十九、合局)第2段:古诗文本作「戊癸合」' },
   { from: '而化来这', to: '而化来之', expect: 1, reason: '[B] 第53章(十九、合局)第2段:与上「忌神合而化未能去之」对举' },
-  { from: '齐业，仁路', to: '齐业，仕路', expect: 1, reason: '[B] 第53章(十九、合局)第6段:仕路 28 见' },
+  { from: '齐业，仁路一安', to: '齐来，仕路平安', expect: 1, reason: '[A] 第53章:网上另几种录文(渊海拾遗、梦注、《征义》一系)皆作「水木齐来，仕路平安」;本书第 9、51 章另有「水木齐来」(2026-12-28 复核,原只改「仕」字)' },
   { from: '则上不搞君', to: '则上不抗君', expect: 1, reason: '[B] 第54章(二十、君象)第2段:搞/抗(「搞」为后起字)' },
   { from: '庚是辛未', to: '庚午辛未', expect: 1, reason: '[B] 第54章(二十、君象)第4段:大运庚午 辛未' },
   { from: '壬申间寅克丙', to: '壬申冲寅克丙', expect: 1, reason: '[B] 第54章(二十、君象)第4段:申冲寅' },
@@ -1074,4 +1077,12 @@ export const BOOKS = [
     punctLayer: true,        // 圈点本 → 断句层(scripts/lib/punct-layer.mjs:去标点后须与底本逐字相等)
     mergeGanzhiRuns: true,   // 润德堂存稿 / 起例列式的单行四柱 → 命例段
   },
+]
+for (const b of BOOKS) {
+  const more = _fixes1228.filter((x) => x.book === b.slug)
+  if (more.length) b.inlineFixes = [...(b.inlineFixes || []), ...more]
+}
+BOOKS.find((b) => b.slug === 'ditiansui').insertCases = [
+  { ch: 13, before: '丙火生于初秋', pillars: ['戊寅', '庚申', '丙申', '丙申'], dayun: ['辛酉', '壬戌', '癸亥', '甲子', '乙丑', '丙寅', '丁卯'],
+    reason: '劝学网、古诗文网两本此段前都有这一造四柱与七步大运,维基本脱;月时柱由年日遁得、大运顺行,推算都合' },
 ]

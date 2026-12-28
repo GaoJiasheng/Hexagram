@@ -18,7 +18,7 @@ const BY_ID = Object.fromEntries(RULES.map((r) => [r.id, r]))
 const CH = table.source.ch
 const paraHref = (p) => `/mingli/${table.source.slug}/${CH}?seg=${p - 1}#p${p}`
 // 魁钺异文:规则表 kuiyue.variants 的头一组(他本);开关在盘下,默认开不开看该组 defaultOn
-// (owner 2026-12-14 定:盘默认按通行他本「丙丁猪鸡位」,本书原句照录、可换回)。引擎本身默认仍照本书
+// (owner 2026-12-14 定:盘默认按通行他本「六辛逢马虎」,本书原句照录、可换回)。引擎本身默认仍照本书
 const KY_VAR = BY_ID.kuiyue.variants?.[0] || null
 const KY_BOOK = KY_VAR ? Object.keys(KY_VAR.lines).map((k) => `「${BY_ID.kuiyue.quotes[k].kw}」`).join('') : ''
 const KY_TA = KY_VAR ? Object.values(KY_VAR.lines).map((l) => `「${l}」`).join('') : ''

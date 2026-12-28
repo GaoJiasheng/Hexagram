@@ -133,18 +133,18 @@ describe('每条规则一例', () => {
     const lu = Object.fromEntries(GAN.map((g, i) => [g, where(run({ yearGan: g, yearZhi: ZHI[i] }), '禄存')]))
     expect(lu).toEqual({ 甲: '寅', 乙: '卯', 丙: '巳', 丁: '午', 戊: '巳', 己: '午', 庚: '申', 辛: '酉', 壬: '亥', 癸: '子' })
   })
-  it('魁钺按年干(照本书:辛虎马、丙丁猪狗)', () => {
+  it('魁钺按年干(照本书:辛虎马、丙丁猪鸡)', () => {
     const ky = (g, i) => { const x = run({ yearGan: g, yearZhi: ZHI[i] }); return where(x, '天魁') + where(x, '天钺') }
-    expect(GAN.map(ky)).toEqual(['丑未', '子申', '亥戌', '亥戌', '丑未', '子申', '丑未', '寅午', '卯巳', '卯巳'])
+    expect(GAN.map(ky)).toEqual(['丑未', '子申', '亥酉', '亥酉', '丑未', '子申', '丑未', '寅午', '卯巳', '卯巳'])
   })
-  it('魁钺他本(规则表 variants):辛马虎、丙丁猪鸡,其余同本书;用到的那一步记 variant', () => {
+  it('魁钺他本(规则表 variants):辛马虎,其余同本书;用到的那一步记 variant', () => {
     const v = table.rules.find((r) => r.id === 'kuiyue').variants.find((x) => x.id === 'taben')
     const ky = (g, i) => {
       const x = anxing({ ...base, yearGan: g, yearZhi: ZHI[i] }, { variants: { kuiyue: v } })
       const s = x.steps.find((t) => t.ruleId === 'kuiyue')
       return where(x, '天魁') + where(x, '天钺') + (s.variant ? '*' : '')
     }
-    expect(GAN.map(ky)).toEqual(['丑未', '子申', '亥酉*', '亥酉*', '丑未', '子申', '丑未', '午寅*', '卯巳', '卯巳'])
+    expect(GAN.map(ky)).toEqual(['丑未', '子申', '亥酉', '亥酉', '丑未', '子申', '丑未', '午寅*', '卯巳', '卯巳'])
     const x = anxing({ ...base, yearGan: '辛', yearZhi: '未' }, { variants: { kuiyue: v } })
     const s = x.steps.find((t) => t.ruleId === 'kuiyue')
     expect([s.result, s.basis, s.qk]).toEqual(['天魁午 天钺寅', '年干辛(他本)', '辛'])

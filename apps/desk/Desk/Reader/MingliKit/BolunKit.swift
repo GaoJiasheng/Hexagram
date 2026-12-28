@@ -223,7 +223,7 @@ struct BolunBoard: View {
             }
         } else if let l = b.li.first(where: { $0.key == pick }) {
             card(title: l.title, kicker: "立说") {
-                Text(l.gist).font(Fonts.sys(14)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                Text(l.gist).font(Fonts.sys(14, for: l.gist)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                 BolunQuote(label: "张楠", at: l.at, tint: accent, pack: pack, accent: accent, open: open)
                 if l.key == "bingyao", let by = b.bingyao {
                     BingyaoBoard(by: by, pack: pack, accent: accent, open: open)

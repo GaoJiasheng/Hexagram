@@ -211,7 +211,7 @@ struct StudyFlawPage: View {
                             ForgeryHead(text: "这句里的字词")
                             ForEach(words, id: \.k) { n in
                                 (Text(n.k).font(Fonts.song(15, bold: true)).foregroundColor(Ink.text)
-                                 + Text((n.r.map { "(\($0))" } ?? "") + "  " + n.d).font(Fonts.sys(14.5)).foregroundColor(Ink.soft))
+                                 + Text((n.r.map { "(\($0))" } ?? "") + "  " + n.d).font(Fonts.sys(14.5, for: n.d)).foregroundColor(Ink.soft))
                                     .lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                             }
                         }

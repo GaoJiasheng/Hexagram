@@ -275,7 +275,7 @@
       "type": "figure",
       "ftype": "比例",
       "caption": "段数一比一，字数一比九点八。所谓「读珞琭子」，历来读的多半是注。",
-      "svg": "<svg viewBox=\"0 0 660 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"330\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">一篇赋，一部注：本站底本的分量</text><text x=\"20\" y=\"57\" style=\"fill:var(--ink-soft)\" font-size=\"12\">汉字</text><rect x=\"95\" y=\"40\" width=\"54\" height=\"24\" rx=\"3\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"160\" y=\"57\" style=\"fill:var(--cinnabar)\" font-size=\"12\">赋 1,922 字</text><rect x=\"95\" y=\"76\" width=\"520\" height=\"24\" rx=\"3\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/><text x=\"355\" y=\"93\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">注 18,779 字</text><text x=\"20\" y=\"145\" style=\"fill:var(--ink-soft)\" font-size=\"12\">段数</text><rect x=\"95\" y=\"128\" width=\"260\" height=\"24\" rx=\"3\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"225\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">赋 77 段</text><rect x=\"355\" y=\"128\" width=\"260\" height=\"24\" rx=\"3\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/><text x=\"485\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">注 77 段</text><text x=\"330\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">一段赋、一段注，相间到底：卷上 32 对，卷下 45 对，共 154 段。</text><text x=\"330\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">段数相等，字数将近十倍——传下来的，多半是注。</text></svg>"
+      "svg": "<svg viewBox=\"0 0 660 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"330\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">一篇赋，一部注：本站底本的分量</text><text x=\"20\" y=\"57\" style=\"fill:var(--ink-soft)\" font-size=\"12\">汉字</text><rect x=\"95\" y=\"40\" width=\"54\" height=\"24\" rx=\"3\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"160\" y=\"57\" style=\"fill:var(--cinnabar)\" font-size=\"12\">赋 1,922 字</text><rect x=\"95\" y=\"76\" width=\"520\" height=\"24\" rx=\"3\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/><text x=\"355\" y=\"93\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">注 18,780 字</text><text x=\"20\" y=\"145\" style=\"fill:var(--ink-soft)\" font-size=\"12\">段数</text><rect x=\"95\" y=\"128\" width=\"260\" height=\"24\" rx=\"3\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"225\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12\">赋 77 段</text><rect x=\"355\" y=\"128\" width=\"260\" height=\"24\" rx=\"3\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/><text x=\"485\" y=\"145\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">注 77 段</text><text x=\"330\" y=\"182\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">一段赋、一段注，相间到底：卷上 32 对，卷下 45 对，共 154 段。</text><text x=\"330\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">段数相等，字数将近十倍——传下来的，多半是注。</text></svg>"
     },
     {
       "type": "p",
@@ -408,7 +408,7 @@
     },
     {
       "type": "p",
-      "text": "所以书目上那行「诸本文字互有出入」不是套话，依据就摆在本站三部书里，谁都可以逐字复核。本站的做法是照录底本、不代为校改：哪一处是讹字、哪一处只是异文，本篇只举证，不改字。"
+      "text": "所以书目上那行「诸本文字互有出入」不是套话，依据就摆在本站三部书里，谁都可以逐字复核。本站的做法是照录底本，只有少数有据可依的讹字才改；上面举的这些出入，哪一处是讹字、哪一处只是异文，本篇只举证，不改字。"
     },
     {
       "type": "h2",
@@ -495,9 +495,9 @@
         "**撰人不可考**。太子晋说、六朝说、梁昭明说三条转述自《三命通会》卷十一万民英之语（太子晋说宋人已驳；另有楚颐序陶弘景说、四库提要北宋人所作说），他自己用的字也只是「疑」与「诬」，本篇不再加码。赋文成于何时、初刻于何年，**一概不给确数**。",
         "**徐子平生平几无可考**。「五代宋初」「把主位从年挪到日」「名居易」「与陈抟、麻衣道者同隐华山」皆属后世相传，无同时代记载可坐实，本篇一律标「相传」。",
         "王廷光、李仝、通玄子的年代与履历本篇**不给**——手边没有可坐实的材料，文中只说他们的解在站内以何种形式留存。两种注本同收于《四库全书》一事，据底本页名。",
-        "**三本异文的比对**，是在本站《珞琭子三命消息赋》《三命通会》《渊海子平》三部书的原文上以脚本逐字做的，可复核。哪一处是讹字、哪一处只是异文，本篇**只举证、不改字**：底本一字不改，校勘不代为施行。",
+        "**三本异文的比对**，是在本站《珞琭子三命消息赋》《三命通会》《渊海子平》三部书的原文上以脚本逐字做的，可复核。哪一处是讹字、哪一处只是异文，本篇**只举证、不改字**：底本除少数讹字有据改正之外照录，这里比对的几处都没有动。",
         "择本理由与卷上卷下的切分依据（按四库本卷下首句「生月带禄」为界），见 `scripts/sources/mingli/SOURCES.md`。",
-        "文中所有计数（赋 1,922 字、注 18,779 字、赋注各 77 段、「日主」「用神」零见等）均在本站底本上以脚本统计所得，可复核。",
+        "文中所有计数（赋 1,922 字、注 18,780 字、赋注各 77 段、「日主」「用神」零见等）均在本站底本上以脚本统计所得，可复核。",
         "本站作命理典籍的**文献研读，研习不断命**：原典中的贵贱、吉凶、寿夭断语一概照录为文献，不删不讳，也不代表本站的判断；这一套学说的命题无从验证，本篇不为其背书，不教人据以推断任何人的境遇。"
       ]
     }

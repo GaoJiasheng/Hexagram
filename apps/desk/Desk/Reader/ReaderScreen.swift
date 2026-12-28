@@ -1465,11 +1465,11 @@ struct NoteContent: View {
             Text(note.k).font(Fonts.song(28, bold: true)).foregroundStyle(Ink.text)
             if let r = note.r { Text(r).font(Fonts.num(15, weight: .medium)).foregroundStyle(accent) }
         }
-        Text(note.d).font(Fonts.sys(17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text)
+        Text(note.d).font(Fonts.sys(17, weight: .medium, for: note.d)).lineSpacing(5).foregroundStyle(Ink.text)
         if let x = note.x {
             HStack(alignment: .top, spacing: 12) {
                 RoundedRectangle(cornerRadius: 2).fill(accent.opacity(0.7)).frame(width: 3)
-                Text(x).font(Fonts.sys(16)).lineSpacing(7).foregroundStyle(Ink.soft)
+                Text(x).font(Fonts.sys(16, for: x)).lineSpacing(7).foregroundStyle(Ink.soft)
             }
             .padding(.top, 2)
         }

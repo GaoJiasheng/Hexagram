@@ -60,7 +60,7 @@ export const EXAMPLES = [
   { id: 'kuzhi', ch: 38, seg: 0, title: '枯枝坠地占', up: [P('槁木 · 离', 3, '槁木为离，作上卦')], down: [P('兑方', 2, '兑方为下卦')],
     extra: [P('辰时', 5, '加辰时五数')], sums: ['总十数'], yk: '去六余四', nk: { ben: '得火泽睽', bian: '变山泽损', hu: '互见坎、离' }, say: [1] },
   { id: 'wang', ch: 96, seg: 0, title: '起卦加数 · 王姓', up: [...HEAD3, P('王姓', 4, '加王姓四画')], down: [P('午时', 7, '又加午时，七数')], add: true,
-    sums: ['得二十数', '总二十七数'], yk: '余三为初爻', ynote: '原文写「余三为初爻」；余数是三，所记变卦「震」也是丰卦第三爻变出来的', nk: { ben: '得丰变震', bian: '得丰变震', hu: '互见兑、巽' } },
+    sums: ['得二十数', '总二十七数'], yk: '余三为爻', nk: { ben: '得丰变震', bian: '得丰变震', hu: '互见兑、巽' } },
   { id: 'tian', ch: 96, seg: 0, title: '起卦加数 · 田姓', up: [...HEAD3, P('田姓', 6, '田字六画')], down: [P('午时', 7, '又加午时，七数')], add: true,
     nk: { ben: '得水风井', bian: '变升', hu: '互见离、兑' } },
   { id: 'han', ch: 96, seg: 0, title: '起卦加数 · 韩姓', up: [...HEAD3, P('韩姓', 21, '二十一画')], down: [P('午时', 7, '又加午时，七数')], add: true,
@@ -133,7 +133,7 @@ export function checkMeihua(list, pack) {
     if (e.yk != null) {
       if (!o.includes(e.yk)) errs.push(`${w}:「${e.yk}」不是原文子串`)
       else {
-        // 「余一为动爻」看余数;「第四爻变」「余三为初爻」另看写的是哪一爻
+        // 「余一为动爻」看余数;「第四爻变」一类另看写的是哪一爻
         const pm = /([初二三四五六上])爻/.exec(e.yk)
         const pos = pm ? { 初: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 上: 6 }[pm[1]] : null
         if ((!e.yk.includes(cnum(r.dong)) || (pos != null && pos !== r.dong)) && !e.ynote) errs.push(`${w}:算出第 ${r.dong} 爻动,原文「${e.yk}」对不上(须写 ynote 交代)`)

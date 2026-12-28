@@ -1116,8 +1116,8 @@ async function main() {
     // inlineFixes([{ch, from, to, reason}]):段内字符级勘误(2026-12-07,古文观止《卜居》源页「以“媮生乎」多一个录入残留的「“」)。
     // 与 fixes 同一性质,只是不必整段照抄:from 须在该章**恰好命中一处**(多于一处或未命中即报错不动手),不改段数段界。
     // 有 chapterWitness 的书(增删卜易)整体换章在后头,勘误须等换完章、归正字形后再跑(章号、文字都以站内所见为准),见下。
-    const runInlineFixes = () => {
-      for (const fx of book.inlineFixes || []) {
+    const runInlineFixes = (late = false) => {
+      for (const fx of (book.inlineFixes || []).filter((x) => !!x.late === late)) {   // late:命例合并、标点归整之后才成形的文字,留到那时再改
         const c = chapters.find((x) => x.no === fx.ch)
         const hits = c ? c.paragraphs.filter((p) => p.original.includes(fx.from)) : []
         const n = hits.reduce((s, p) => s + p.original.split(fx.from).length - 1, 0)
@@ -1222,6 +1222,16 @@ async function main() {
         c.paragraphs = c.paragraphs.filter((p) => p !== hits[0])
         console.log(`  剔段 第${d.ch}章「${d.match || d.pillars}」(${d.reason})`)
       }
+    }
+
+    runInlineFixes(true)
+    // insertCases([{ch, before, pillars, dayun, reason}]):底本整行脱去的命例四柱,据别本在段首为 before 的那一段前补一段(2026-12-28,滴天髓第 13 章)。
+    for (const r of book.insertCases || []) {
+      const ps = chapters.find((x) => x.no === r.ch)?.paragraphs || []
+      const at = ps.flatMap((p, i) => (p.original.startsWith(r.before) ? [i] : []))
+      if (at.length !== 1) { errors.push(`${book.title}: insertCases 第${r.ch}章「${r.before}」命中 ${at.length} 段,未动`); continue }
+      ps.splice(at[0], 0, { original: [...r.pillars, ...r.dayun].join(' '), translation: null, kind: 'mingli', pillars: r.pillars, dayun: r.dayun })
+      console.log(`  补命例行 第${r.ch}章(${r.reason})`)
     }
 
     // reorderParas([{ch, order, expect, reason}]):命例错简归位(2026-12-25,滴天髓第 53 章)。跑在 mergeGanzhiRuns / dropParas 之后;

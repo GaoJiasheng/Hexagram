@@ -164,7 +164,7 @@ struct ZenPanel: View {
                         if let r = n.note.r { Text(r).font(Fonts.num(13, weight: .medium)).foregroundStyle(accent) }
                         Spacer(minLength: 0)
                     }
-                    Text(n.note.d).font(Fonts.sys(body1 - 1)).lineSpacing(4).foregroundStyle(Ink.text)
+                    Text(n.note.d).font(Fonts.sys(body1 - 1, for: n.note.d)).lineSpacing(4).foregroundStyle(Ink.text)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -177,7 +177,7 @@ struct ZenPanel: View {
                 if expanded {
                     HStack(alignment: .top, spacing: 12) {
                         RoundedRectangle(cornerRadius: 2).fill(accent.opacity(0.6)).frame(width: 3)
-                        Text(x).font(Fonts.sys(body1 - 2)).lineSpacing(6).foregroundStyle(Ink.soft)
+                        Text(x).font(Fonts.sys(body1 - 2, for: x)).lineSpacing(6).foregroundStyle(Ink.soft)
                             .textSelection(.enabled)
                             .fixedSize(horizontal: false, vertical: true)
                     }

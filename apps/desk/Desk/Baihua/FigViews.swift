@@ -153,7 +153,7 @@ struct FigItemText: View {
                     .foregroundStyle(headColor ?? (item.accent ? ctx.accent : Ink.text))
             }
             ForEach(Array(item.body.enumerated()), id: \.offset) { _, b in
-                Text(b).font(Fonts.sys(max(13, headSize - 1.5))).lineSpacing(3).foregroundStyle(Ink.soft)
+                Text(b).font(Fonts.sys(max(13, headSize - 1.5), for: b)).lineSpacing(3).foregroundStyle(Ink.soft)
             }
         }
         .multilineTextAlignment(center ? .center : .leading)
@@ -402,7 +402,7 @@ struct FigFlow: View {
         VStack(spacing: 4) {
             Text(r.head).font(Fonts.song(17, bold: true)).foregroundStyle(.white).multilineTextAlignment(.center)
             ForEach(Array(r.body.enumerated()), id: \.offset) { _, b in
-                Text(b).font(Fonts.sys(13.5)).foregroundStyle(.white.opacity(0.88)).multilineTextAlignment(.center)
+                Text(b).font(Fonts.sys(13.5, for: b)).foregroundStyle(.white.opacity(0.88)).multilineTextAlignment(.center)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -427,7 +427,7 @@ struct FigTree: View {
     private func rootBox(_ r: FigItem) -> some View {
         VStack(spacing: 4) {
             Text(r.head).font(Fonts.song(17, bold: true)).foregroundStyle(.white).multilineTextAlignment(.center)
-            ForEach(Array(r.body.enumerated()), id: \.offset) { _, b in Text(b).font(Fonts.sys(13)).foregroundStyle(.white.opacity(0.88)).multilineTextAlignment(.center) }
+            ForEach(Array(r.body.enumerated()), id: \.offset) { _, b in Text(b).font(Fonts.sys(13, for: b)).foregroundStyle(.white.opacity(0.88)).multilineTextAlignment(.center) }
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 20).padding(.vertical, 12)
@@ -646,7 +646,7 @@ struct FigGuaView: View {
                             Text(y.head).font(Fonts.song(14.5, bold: true)).foregroundStyle(y.accent ? ctx.accent : Ink.text)
                         }
                         ForEach(Array(y.body.enumerated()), id: \.offset) { _, b in
-                            Text(b).font(Fonts.sys(14.5, weight: hot ? .semibold : .regular)).foregroundStyle(hot ? ctx.accent : Ink.text)
+                            Text(b).font(Fonts.sys(14.5, weight: hot ? .semibold : .regular, for: b)).foregroundStyle(hot ? ctx.accent : Ink.text)
                         }
                     }
                     .fixedSize(horizontal: false, vertical: true)
@@ -752,7 +752,7 @@ struct FigRing: View {
             Text(Self.names[it.at ?? ""] ?? "").font(Fonts.sys(10, weight: .semibold)).foregroundStyle(Ink.faint)
             Text(it.head).font(Fonts.song(17, bold: true)).foregroundStyle(it.accent ? .white : ctx.accent)
             ForEach(Array(it.body.enumerated()), id: \.offset) { _, b in
-                Text(b).font(Fonts.sys(11.5)).foregroundStyle(it.accent ? .white.opacity(0.9) : Ink.soft).multilineTextAlignment(.center)
+                Text(b).font(Fonts.sys(11.5, for: b)).foregroundStyle(it.accent ? .white.opacity(0.9) : Ink.soft).multilineTextAlignment(.center)
             }
         }
         .fixedSize(horizontal: false, vertical: true)

@@ -87,7 +87,7 @@ struct StudySkeletonPage: View {
                             Image(systemName: "chevron.right").font(Fonts.sys(11, weight: .bold)).foregroundStyle(Ink.faint)
                         }
                         ForEach(Array(gists.enumerated()), id: \.offset) { _, g in
-                            Text(g).font(Fonts.sys(15)).lineSpacing(4).foregroundStyle(Ink.soft)
+                            Text(g).font(Fonts.sys(15, for: g)).lineSpacing(4).foregroundStyle(Ink.soft)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }

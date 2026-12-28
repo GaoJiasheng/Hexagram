@@ -207,6 +207,15 @@ enum Fonts {
     static func sys(_ size: CGFloat, weight: Font.Weight? = nil, design: Font.Design? = nil, relativeTo style: UIFont.TextStyle? = nil, grow: CGFloat = growMax) -> Font {
         .system(size: scaled(size, style, grow: grow), weight: weight, design: design)
     }
+    /// 给内容文字用的无衬线:文字里有扩展 B 区以后的字(系统字体没有,会成方框)时接上生僻字回落,没有就与 sys 完全相同。
+    static func sys(_ size: CGFloat, weight: Font.Weight? = nil, relativeTo style: UIFont.TextStyle? = nil, grow: CGFloat = growMax, for text: String) -> Font {
+        hasRare(text) ? sysExt(scaled(size, style, grow: grow), weight ?? .regular) : sys(size, weight: weight, relativeTo: style, grow: grow)
+    }
+    static func hasRare(_ s: String) -> Bool { s.unicodeScalars.contains { (0x20000...0x3FFFF).contains($0.value) } }
+    static func sysExt(_ size: CGFloat, _ weight: Font.Weight) -> Font {
+        let w: UIFont.Weight = switch weight { case .medium: .medium; case .semibold: .semibold; case .bold: .bold; case .heavy: .heavy; case .light: .light; default: .regular }
+        return Font(withExt(.systemFont(ofSize: size, weight: w)) as CTFont)
+    }
     static func uiSong(_ size: CGFloat, bold: Bool = false) -> UIFont {
         // 同一字号的宋体(带生僻字回落链)建一次就留着(走查 P-15:此前每次现建,界面上一屏几百处)。UIFont 不可变,可跨线程共用
         let key = SongKey(size: size, bold: bold)

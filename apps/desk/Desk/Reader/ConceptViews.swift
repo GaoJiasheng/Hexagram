@@ -548,7 +548,7 @@ struct BaseHistoryPage: View {
                         VStack(alignment: .leading, spacing: 10) {
                             if !h.title.isEmpty { Text(h.title).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text).accessibilityAddTraits(.isHeader) }
                             ForEach(h.body, id: \.self) { p in
-                                Text(p).font(Fonts.sys(16)).lineSpacing(7).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
+                                Text(p).font(Fonts.sys(16, for: p)).lineSpacing(7).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                             }
                             ForEach(h.quotes, id: \.self) { DaoduQuote(quote: $0, tint: accent) }
                         }

@@ -100,7 +100,7 @@ final class ZiweiRulesTests: XCTestCase {
     }
 
     /// 异文读法(魁钺「他本」):传入规则表里那一组后与站内逐项一致;魁钺那一步的文字、variant 标记一字不差;
-    /// 同本书的年干不带 variant,辛 / 丙 / 丁年落宫与默认不同。
+    /// 同本书的年干不带 variant,辛年落宫与默认不同。
     func testVariantCasesMatchSite() throws {
         let f = Self.fx
         let t = try XCTUnwrap(Z.table)
@@ -124,14 +124,14 @@ final class ZiweiRulesTests: XCTestCase {
         XCTAssertGreaterThan(nOver, 0)
         // 不传读法:照本书,不带 variant
         XCTAssertTrue(Z.anxing(.bookExample)!.steps.allSatisfy { $0.variant == nil })
-        // 辛年:本书魁寅钺午 → 他本魁午钺寅;丙年钺戌 → 他本钺酉
+        // 辛年:本书魁寅钺午 → 他本魁午钺寅;丙年两本同,钺酉
         let v = try XCTUnwrap(t.variant("kuiyue", "taben"))
         let xin = Z.Input(yearGan: "辛", yearZhi: "未", month: 1, day: 1, hour: 0, gender: "男")
         XCTAssertEqual([Z.anxing(xin)!.whereIs("天魁"), Z.anxing(xin)!.whereIs("天钺")], ["寅", "午"])
         XCTAssertEqual([Z.anxing(xin, variants: ["kuiyue": v])!.whereIs("天魁"), Z.anxing(xin, variants: ["kuiyue": v])!.whereIs("天钺")], ["午", "寅"])
         let bing = Z.Input(yearGan: "丙", yearZhi: "寅", month: 1, day: 1, hour: 0, gender: "男")
         XCTAssertEqual(Z.anxing(bing, variants: ["kuiyue": v])!.whereIs("天钺"), "酉")
-        XCTAssertEqual(v.lines, ["辛": "六辛逢马虎", "丙丁": "丙丁猪鸡位"])
+        XCTAssertEqual(v.lines, ["辛": "六辛逢马虎"])
     }
 
     /// 魁钺那一步说现用哪种读法:照本书 / 开着他本、这一年另落 / 开着他本、这一年两本同句;别的步不说。
@@ -143,7 +143,7 @@ final class ZiweiRulesTests: XCTestCase {
         let ky = { (c: Z.Chart) in c.steps[c.step("kuiyue")!] }
         let book = try XCTUnwrap(ZiweiText.readingLine(ky(Z.anxing(xin)!), table: t, taben: false))
         XCTAssertTrue(book.hasPrefix("现照本书"), book)
-        XCTAssertTrue(book.contains("「六辛逢马虎」「丙丁猪鸡位」"), "他本两句按歌诀先后:\(book)")
+        XCTAssertTrue(book.contains("「六辛逢马虎」"), book)
         let on = try XCTUnwrap(ZiweiText.readingLine(ky(Z.anxing(xin, variants: ["kuiyue": v])!), table: t, taben: true))
         XCTAssertTrue(on.contains("现用他本") && on.contains("「六辛逢马虎」") && on.contains("本书作「六辛逢虎马」"), on)
         let same = try XCTUnwrap(ZiweiText.readingLine(ky(Z.anxing(jia, variants: ["kuiyue": v])!), table: t, taben: true))
@@ -157,9 +157,9 @@ final class ZiweiRulesTests: XCTestCase {
         // 页面开关默认开(owner 2026-12-14 定),引擎默认仍照本书;盘下那句两种状态都说清现照哪种、另一种是什么
         XCTAssertEqual(v.defaultOn, true)
         let noteOn = try XCTUnwrap(ZiweiText.tabenNote(t, on: true))
-        XCTAssertTrue(noteOn.contains("默认按通行的他本歌诀「六辛逢马虎」「丙丁猪鸡位」") && noteOn.contains("本书原句「六辛逢虎马」「丙丁猪狗位」照录"), noteOn)
+        XCTAssertTrue(noteOn.contains("默认按通行的他本歌诀「六辛逢马虎」") && noteOn.contains("本书原句「六辛逢虎马」照录"), noteOn)
         let noteOff = try XCTUnwrap(ZiweiText.tabenNote(t, on: false))
-        XCTAssertTrue(noteOff.hasPrefix("天魁天钺现照本书「六辛逢虎马」「丙丁猪狗位」"), noteOff)
+        XCTAssertTrue(noteOff.hasPrefix("天魁天钺现照本书「六辛逢虎马」"), noteOff)
         // 回放头几步外圈空着,中宫说一句;到安紫微那一步起不说
         let zi = try XCTUnwrap(t.index("ziwei"))
         let hint = try XCTUnwrap(ZiweiText.emptyHint(t, upto: 0))

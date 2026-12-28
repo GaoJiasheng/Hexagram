@@ -12,8 +12,8 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const VERDICT_RE = /(吉|凶|祸|贵乡|贵方|主贵|富贵|夭|寿|灾|科甲|主科)/
-// 魁钺歌诀里的生肖 → 地支(「免」是底本讹字,当作「兔」)
-const ANIMAL = { 鼠: '子', 牛: '丑', 虎: '寅', 兔: '卯', 免: '卯', 龙: '辰', 蛇: '巳', 马: '午', 羊: '未', 猴: '申', 鸡: '酉', 狗: '戌', 猪: '亥' }
+// 魁钺歌诀里的生肖 → 地支
+const ANIMAL = { 鼠: '子', 牛: '丑', 虎: '寅', 兔: '卯', 龙: '辰', 蛇: '巳', 马: '午', 羊: '未', 猴: '申', 鸡: '酉', 狗: '戌', 猪: '亥' }
 const animals = (s) => [...s].filter((c) => ANIMAL[c]).map((c) => ANIMAL[c]).join('')
 
 export default async function check({ ROOT, err, info, readJson }) {

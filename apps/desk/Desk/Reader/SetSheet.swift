@@ -532,7 +532,7 @@ struct StudyCardPage: View {
                 }
                 if let b = card?.brief { Text(b).font(Fonts.sys(17, weight: .medium)).lineSpacing(5).foregroundStyle(Ink.text) }
                 ForEach(card?.body ?? [], id: \.self) { p in
-                    Text(p).font(Fonts.sys(16)).lineSpacing(7).foregroundStyle(Ink.soft)
+                    Text(p).font(Fonts.sys(16, for: p)).lineSpacing(7).foregroundStyle(Ink.soft)
                 }
                 if let eg = card?.eg {
                     HStack(alignment: .top, spacing: 12) {

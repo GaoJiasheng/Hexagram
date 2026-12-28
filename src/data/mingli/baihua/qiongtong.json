@@ -2239,7 +2239,7 @@
         "tone": "mute",
         "label": "版本存疑",
         "items": [
-          "这部书文字讹脱不少，读时心里有数即可，不必替它圆：二月条「非不能去乙」显然脱了一个「庚」字（站内译文用括号补出）；八月条「比弃命从才」的「比」当作「此」；五月条「右以火出」当作「又以火出」；正月条「又主妻甲子早」一句，译文也直接标了「此句有脱讹」。抄本流传的书多半如此。"
+          "这部书文字讹脱不少，读时心里有数即可，不必替它圆：二月条「非庚不能去乙」，底本原脱「庚」字，已据别本补上；八月条「比弃命从才」的「比」当作「此」；五月条「右以火出」当作「又以火出」；正月条「又主妻甲子早」一句，译文也直接标了「此句有脱讹」。抄本流传的书多半如此。"
         ]
       },
       {
@@ -2394,8 +2394,8 @@
       },
       {
         "type": "quote",
-        "original": "二月丁火，湿乙伤丁，先庚后甲，非不能去乙，非甲不能引丁。",
-        "translation": "二月的丁火，湿润的乙木反而伤丁，先取庚金、后取甲木——没有（庚金）就去不掉乙木，没有甲木就引不燃丁火。"
+        "original": "二月丁火，湿乙伤丁，先庚后甲，非庚不能去乙，非甲不能引丁。",
+        "translation": "二月的丁火，湿润的乙木反而伤丁，先取庚金、后取甲木——没有庚金就去不掉乙木，没有甲木就引不燃丁火。"
       },
       {
         "type": "p",
@@ -2403,7 +2403,7 @@
       },
       {
         "type": "p",
-        "text": "要留意句式：「先庚后甲」和正月的「姑用庚金」不是一回事。正月的庚是用来加工甲的，二月的庚是先用来清场的，甲随后才上。原书把次序写得极死——「非（庚）不能去乙，非甲不能引丁」，两句分说两件事，不能囫囵并成一句「庚甲并用」。调候之所以难，难就难在这种地方：结论一样，先后不一样，用法就整个不一样。"
+        "text": "要留意句式：「先庚后甲」和正月的「姑用庚金」不是一回事。正月的庚是用来加工甲的，二月的庚是先用来清场的，甲随后才上。原书把次序写得极死——「非庚不能去乙，非甲不能引丁」，两句分说两件事，不能囫囵并成一句「庚甲并用」。调候之所以难，难就难在这种地方：结论一样，先后不一样，用法就整个不一样。"
       },
       {
         "type": "quote",
@@ -2855,7 +2855,7 @@
       },
       {
         "type": "p",
-        "text": "这一问答值得记住，因为六月那一节会直接用上。原书的解释是：辰土里带着木气，木克土，所以它旺得有折扣；戌土里带着金气，金泄土，也是旺中有漏；只有未土带着火气，火生土，一点折扣没有，所以未土最旺。旺到什么程度？旺到「若土临此旺未月，见四柱土重，多作火炎土燥，不可作稼穑看」——连土旺成格这条路都被堵了，因为它不是肥沃的旺，是烤干的旺。"
+        "text": "这一问答值得记住，因为六月那一节会直接用上。原书的解释是：辰土里带着木气，木克土，所以它旺得有折扣；戌土、丑土里带着金气，金泄土，也是旺中有漏；只有未土带着火气，火生土，一点折扣没有，所以未土最旺。旺到什么程度？旺到「若土临此旺未月，见四柱土重，多作火炎土燥，不可作稼穑看」——连土旺成格这条路都被堵了，因为它不是肥沃的旺，是烤干的旺。"
       },
       {
         "type": "h2",
@@ -2956,12 +2956,12 @@
       },
       {
         "type": "quote",
-        "original": "正二月先丙后，癸又次之，三月先甲后丙，癸又次之，因戊土司权故也",
-        "translation": "正月、二月先用丙，后用〔甲〕，癸又在其次；三月先用甲，后用丙，癸又在其次——因为三月戊土当令的缘故。"
+        "original": "正二月先丙后甲，癸又次之，三月先甲后丙，癸又次之，因戊土司权故也",
+        "translation": "正月、二月先用丙，后用甲，癸又在其次；三月先用甲，后用丙，癸又在其次——因为三月戊土当令的缘故。"
       },
       {
         "type": "p",
-        "text": "这一句是全章的方法论宣言，可惜也是残的：「先丙后」下面脱了一个字，从上下文看应当是「甲」，站内译文用方括号补出，本文沿用，但不掩饰这是补的。"
+        "text": "这一句是全章的方法论宣言。底本「先丙后」下面原脱「甲」字，不成句，今据别本补上；补上以后，正好与下半句「先甲后丙」相对。"
       },
       {
         "type": "p",
@@ -2974,7 +2974,7 @@
       {
         "type": "figure",
         "ftype": "结构图",
-        "svg": "<svg viewBox=\"0 0 700 476\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:17px\">戊土逐月取用次序（照《论戊土》原文排出）</text><rect x=\"14\" y=\"44\" width=\"330\" height=\"190\" rx=\"3\" style=\"fill:none;stroke:var(--line);stroke-width:1\"/><text x=\"179\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:15px\">春　其势虚浮</text><text x=\"179\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">正二月　丙 → 〔甲〕 → 癸</text><text x=\"179\" y=\"140\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">三　月　甲 → 丙 → 癸</text><text x=\"179\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:12px\">先除寒；三月土司权，改先疏劈</text><text x=\"179\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:11px\">〔甲〕处原文脱一字，依上下文补</text><rect x=\"356\" y=\"44\" width=\"330\" height=\"190\" rx=\"3\" style=\"fill:none;stroke:var(--line);stroke-width:1\"/><text x=\"521\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:15px\">夏　其势燥烈</text><text x=\"521\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">四　月　甲 → 丙、癸为佐</text><text x=\"521\" y=\"140\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">五　月　壬 → 甲（丙酌用、癸力微）</text><text x=\"521\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">六　月　癸 → 丙、甲</text><text x=\"521\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:12px\">火最猛的五月，要江河不要甘霖</text><rect x=\"14\" y=\"250\" width=\"330\" height=\"190\" rx=\"3\" style=\"fill:none;stroke:var(--line);stroke-width:1\"/><text x=\"179\" y=\"280\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:15px\">秋　子旺母衰</text><text x=\"179\" y=\"316\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">七　月　丙 → 癸 → 甲</text><text x=\"179\" y=\"346\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">八　月　丙 → 癸（不必木疏）</text><text x=\"179\" y=\"376\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">九　月　甲 → 癸（见金则癸 → 丙）</text><text x=\"179\" y=\"412\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:12px\">八月已被金泄弱，同一味甲木明说不必</text><rect x=\"356\" y=\"250\" width=\"330\" height=\"190\" rx=\"3\" style=\"fill:none;stroke:var(--line);stroke-width:1\"/><text x=\"521\" y=\"280\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:15px\">冬　外寒内温</text><text x=\"521\" y=\"316\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">十　月　甲 → 丙</text><text x=\"521\" y=\"346\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">十一二月　丙为尊 → 甲为佐</text><text x=\"521\" y=\"386\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:12px\">严寒冰冻，先把地暖过来</text><text x=\"350\" y=\"466\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:12px\">同样是丙、甲、癸三味，次序一换，就是另一张方子</text></svg>",
+        "svg": "<svg viewBox=\"0 0 700 476\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"350\" y=\"26\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:17px\">戊土逐月取用次序（照《论戊土》原文排出）</text><rect x=\"14\" y=\"44\" width=\"330\" height=\"190\" rx=\"3\" style=\"fill:none;stroke:var(--line);stroke-width:1\"/><text x=\"179\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:15px\">春　其势虚浮</text><text x=\"179\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">正二月　丙 → 甲 → 癸</text><text x=\"179\" y=\"140\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">三　月　甲 → 丙 → 癸</text><text x=\"179\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:12px\">先除寒；三月土司权，改先疏劈</text><text x=\"179\" y=\"204\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:11px\">「甲」字底本原脱，今据别本补</text><rect x=\"356\" y=\"44\" width=\"330\" height=\"190\" rx=\"3\" style=\"fill:none;stroke:var(--line);stroke-width:1\"/><text x=\"521\" y=\"74\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:15px\">夏　其势燥烈</text><text x=\"521\" y=\"110\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">四　月　甲 → 丙、癸为佐</text><text x=\"521\" y=\"140\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">五　月　壬 → 甲（丙酌用、癸力微）</text><text x=\"521\" y=\"170\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">六　月　癸 → 丙、甲</text><text x=\"521\" y=\"206\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:12px\">火最猛的五月，要江河不要甘霖</text><rect x=\"14\" y=\"250\" width=\"330\" height=\"190\" rx=\"3\" style=\"fill:none;stroke:var(--line);stroke-width:1\"/><text x=\"179\" y=\"280\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:15px\">秋　子旺母衰</text><text x=\"179\" y=\"316\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">七　月　丙 → 癸 → 甲</text><text x=\"179\" y=\"346\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">八　月　丙 → 癸（不必木疏）</text><text x=\"179\" y=\"376\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">九　月　甲 → 癸（见金则癸 → 丙）</text><text x=\"179\" y=\"412\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:12px\">八月已被金泄弱，同一味甲木明说不必</text><rect x=\"356\" y=\"250\" width=\"330\" height=\"190\" rx=\"3\" style=\"fill:none;stroke:var(--line);stroke-width:1\"/><text x=\"521\" y=\"280\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:15px\">冬　外寒内温</text><text x=\"521\" y=\"316\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">十　月　甲 → 丙</text><text x=\"521\" y=\"346\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:14px\">十一二月　丙为尊 → 甲为佐</text><text x=\"521\" y=\"386\" text-anchor=\"middle\" style=\"fill:var(--ink-soft);font-size:12px\">严寒冰冻，先把地暖过来</text><text x=\"350\" y=\"466\" text-anchor=\"middle\" style=\"fill:var(--ink-faint);font-size:12px\">同样是丙、甲、癸三味，次序一换，就是另一张方子</text></svg>",
         "caption": "把本章十节里每一节开头的取用次序抄出来排成一张表。箭头是原书自己写的「先……后……又次之」，不是我们加的。看一眼就明白：这本书的信息量几乎全在先后上。"
       },
       {

@@ -1249,17 +1249,17 @@
         "tone": "mute",
         "label": "留意用字",
         "items": [
-          "简体字在这里把原书的区别抹平了。站内译文说三种写法是「干」「簳」「干」，第一种和第三种在简体里长得一模一样。从上下文推想，繁体底本里第一种当是「幹」（树幹、幹濟之幹），第三种才是本来的「干」（与「竿」相通）。读简体本读到这里，别被两个一样的「干」绕晕。"
+          "简体字容易把原书的区别抹平。第一种写法「幹」，今天简化作「干」，跟第三种长得一模一样，所以本站的原文和译文在这里都保留「幹」字（树幹、幹济的「幹」）；第三种才是本来的「干」，萧吉拿「竿」来讲它。读别的简体本，要是见到三种写法里有两个一样的「干」，别被绕晕。"
         ]
       },
       {
         "type": "quote",
-        "original": "又作干者。干济为义。支者。支任为义。以此日辰。任济万事。故云支干。",
-        "translation": "又写作「干」的，取「干济」（担当成事）之义；「支」，取「支任」（支撑承担）之义：用这些日辰来承担、成就万事，所以叫「支干」。"
+        "original": "又作幹者。幹济为义。支者。支任为义。以此日辰。任济万事。故云支干。",
+        "translation": "又写作「幹」的，取「幹济」（担当成事）之义；「支」，取「支任」（支撑承担）之义：用这些日辰来承担、成就万事，所以叫「支干」。"
       },
       {
         "type": "p",
-        "text": "第二种理解从「长相」转到了「功能」。干是「干济」，把事办成；支是「支任」，把事撑住。古人举事讲究挑日子，祭祀、出行、营建都要择日，日辰就成了承托万事的框架。换成今天的话，干支像日程表的两根坐标轴，所有事情都得在上面找个格子挂上去。"
+        "text": "第二种理解从「长相」转到了「功能」。幹是「幹济」，把事办成；支是「支任」，把事撑住。古人举事讲究挑日子，祭祀、出行、营建都要择日，日辰就成了承托万事的框架。换成今天的话，干支像日程表的两根坐标轴，所有事情都得在上面找个格子挂上去。"
       },
       {
         "type": "p",
@@ -1488,7 +1488,7 @@
         "tone": "mute",
         "label": "留意文字",
         "items": [
-          "午年这一条，底本文字看来有错乱。通行本《尔雅》作「敦牂」（䍧即牂），这里却写成「午名䍧」，后面又冒出一句不大通的「欃枪敦」。站内译文照底本译出，没有强改；读者知道通行叫法是「敦牂」就好。另外「作鄂」通行本作「作噩」，「掩茂」作「阉茂」，都是同一个名目的不同写法。"
+          "午年这一条，名叫「敦䍧」，通行本《尔雅》作「敦牂」（䍧即牂）。底本原来只写「午名䍧」，脱了「敦」字，已据《淮南子》《尔雅》补上。后面那句不大通的「欃枪敦」，没有别本可以核对，照录未改。另外「作鄂」通行本作「作噩」，「掩茂」作「阉茂」，都是同一个名目的不同写法。"
         ]
       },
       {
@@ -3518,7 +3518,7 @@
   "9": {
     "title": "白话五行大义 · 第三论支干数",
     "subtitle": "子为什么是九、巳为什么是四——汉代人给干支配数的规矩与理由",
-    "centralIdea": "萧吉把干支之数分成两层：通数说明天干为何是十、地支为何是十二；别数则按关系定值——地支相对者同数（九到四），天干相合者同数（九到五）——再让这些数随五行王相休死之气涨落，一套纪时符号由此变成既能运算、又随天时而动的数。",
+    "centralIdea": "萧吉把干支之数分成两层：通数说明天干为何是十、地支为何是十二；别数则按关系定值——地支相对者同数（九到四），天干相合者同数（九到五）——再让这些数随五行王相休囚死之气涨落，一套纪时符号由此变成既能运算、又随天时而动的数。",
     "blocks": [
       {
         "type": "lead",
@@ -3561,7 +3561,7 @@
         "items": [
           "通数：为什么天干是十个、地支是十二个",
           "别数：每个干支各值几——地支从子午九到巳亥四，天干从甲己九到戊癸五，以及这些数的推法",
-          "数随气变：五行处在王、相、休、死不同状态时，数或加倍、或十倍、或如本、或减半"
+          "数随气变：五行处在王、相、休、囚、死不同状态时，数或加倍、或十倍、或如本、或减半"
         ]
       },
       {
@@ -3883,11 +3883,11 @@
       },
       {
         "type": "h2",
-        "text": "七、数会涨会落：王、相、休、死"
+        "text": "七、数会涨会落：王、相、休、囚、死"
       },
       {
         "type": "quote",
-        "original": "五行及支干之数。相则倍之。王则十而倍之。休则如本。因死半之。以此四而孳。数乃无极。此竝从气增减。气盛则多。气衰则少也。",
+        "original": "五行及支干之数。相则倍之。王则十而倍之。休则如本。囚死半之。以此四而孳。数乃无极。此竝从气增减。气盛则多。气衰则少也。",
         "translation": "五行以及支干之数，处于「相」就加倍，处于「王」就以十倍计，处于「休」就如其本数，处于「囚」「死」就减半；依这四者递相孳生，数便没有穷尽。这些都是随气而增减：气盛则数多，气衰则数少。"
       },
       {
@@ -3904,15 +3904,15 @@
           "处「相」，数加倍：九成了十八",
           "处「王」，以十倍计：九成了九十",
           "处「休」，保持本数：仍是九",
-          "遇「死」，减去一半：只剩四个半"
+          "处「囚」「死」，减去一半：只剩四个半"
         ]
       },
       {
         "type": "callout",
         "tone": "mute",
-        "label": "一处存疑",
+        "label": "一处校改",
         "items": [
-          "通常说五行有王、相、休、囚、死五种状态，这里却只列了相、王、休、死四项，下文也说「以此四而孳」。原文作「因死半之」，站内译文照字面理解为「因其死就减半」；「因」与「囚」字形相近，读作「囚、死减半」也说得通。底本如此，这里两种读法并陈，不替读者定。上面甲九的算例只是照字面试算，原书并没有给出。"
+          "通常说五行有王、相、休、囚、死五种状态，这里把囚、死并作一项，同是减半，所以下文说「以此四而孳」。底本「囚死半之」的「囚」原误作形近的「因」，已据文义改正。上面甲九的算例只是照字面试算，原书并没有给出。"
         ]
       },
       {
@@ -3955,7 +3955,7 @@
       },
       {
         "type": "p",
-        "text": "三件事背后，是同一种世界观：汉代以来的象数之学相信，天地万物由一套数理贯通，音律、历法、五行、干支都可以换算成数，彼此对账。给干支配了数，干支就能和律吕接上（阳支四十二、阴支三十六），能和五行的盛衰接上（王相休死），也能在后来被别的术数借去推算。**配数的目的，是让一套纪时的符号变得能算，而且算出来的东西还会随天时变化。**"
+        "text": "三件事背后，是同一种世界观：汉代以来的象数之学相信，天地万物由一套数理贯通，音律、历法、五行、干支都可以换算成数，彼此对账。给干支配了数，干支就能和律吕接上（阳支四十二、阴支三十六），能和五行的盛衰接上（王相休囚死），也能在后来被别的术数借去推算。**配数的目的，是让一套纪时的符号变得能算，而且算出来的东西还会随天时变化。**"
       },
       {
         "type": "callout",
@@ -3979,7 +3979,7 @@
         "items": [
           "西汉末，扬雄仿《周易》作《太玄》，今本《太玄·玄数》已列出子午九、丑未八直到巳亥四，以及甲己九到戊癸五这一组数",
           "两汉之际，纬书盛行，《礼稽命征》《援神契》《元命苞》等从天地、四时、三才上论十干十二支之数；这些书后来亡佚，本章所引是萧吉的转述",
-          "隋代，萧吉在《五行大义》里把这些说法汇在一处，记下两种推法（左数定数、阳极递减），又附上王相休死的增减之说",
+          "隋代，萧吉在《五行大义》里把这些说法汇在一处，记下两种推法（左数定数、阳极递减），又附上王相休囚死的增减之说",
           "旧题李虚中注、杂有宋人之说的《李虚中命书》，卷中写成「甲己子午九……巳亥支数四」，干支之数已合为一句口诀",
           "明代《三命通会》，卷一论纳音时录有「又一说」，拿这组「太玄数」推算纳音；卷三论暗金的煞，又把它称作「先天数」"
         ]
@@ -4277,7 +4277,7 @@
       },
       {
         "type": "quote",
-        "original": "子午属庚。震卦所直日辰也。丑未属辛。巽卦所直日辰也。寅申属戊。坎卦所直日辰也。卯酉属己。离卦所直日辰也。辰戌属丙。艮卦所直日辰也。己亥属丁。兑卦所直日辰也。",
+        "original": "子午属庚。震卦所直日辰也。丑未属辛。巽卦所直日辰也。寅申属戊。坎卦所直日辰也。卯酉属己。离卦所直日辰也。辰戌属丙。艮卦所直日辰也。巳亥属丁。兑卦所直日辰也。",
         "translation": "子午属庚，是震卦所值的日辰；丑未属辛，是巽卦所值的日辰；寅申属戊，是坎卦所值的日辰；卯酉属己，是离卦所值的日辰；辰戌属丙，是艮卦所值的日辰；巳亥属丁，是兑卦所值的日辰。"
       },
       {
@@ -4352,7 +4352,7 @@
         "tone": "mute",
         "label": "底本一处",
         "items": [
-          "底本这里写作「坤一索而得离。曰长男」，「离」当是「震」之误——离是中女，不是长男，下文也明说「震为长子」；站内注疏已经出校，译文按「震」译。另外，本章好几处「巳」被刻成了形近的「己」，如「己亥属丁」「得坤之己」，读时按「巳」理解。"
+          "底本这里原作「坤一索而得离。曰长男」，「离」是「震」之误——离是中女，不是长男，下文也明说「震为长子」；站内原文已改作「震」。另外，本章好几处「巳」原被刻成了形近的「己」，如「己亥属丁」「得坤之己」，也已一并改作「巳」。"
         ]
       },
       {
@@ -5227,7 +5227,7 @@
       },
       {
         "type": "p",
-        "text": "这是因为两把尺子量的东西不同。第二段量的是一行自己的路程，走到头叫死，好比演员的戏份演完了，下场卸妆。第三段量的是它和当家那位的关系，「所畏为死者。以其身王。能制杀之」，当令的那一行正好克你，你就被压得出不了声，好比人还站在台上，灯光全打在对手身上。同一个字，一处说自己唱完了，一处说被别人盖住了。"
+        "text": "这是因为两把尺子量的东西不同。第二段量的是一行自己的路程，走到头叫死，好比演员的戏份演完了，下场卸妆。第三段量的是它和当家那位的关系，「所刻为死者。以其身王。能制杀之」，当令的那一行正好克你，你就被压得出不了声，好比人还站在台上，灯光全打在对手身上。同一个字，一处说自己唱完了，一处说被别人盖住了。"
       },
       {
         "type": "figure",
@@ -6384,7 +6384,7 @@
       },
       {
         "type": "p",
-        "text": "几个字先扫清：王，读 wàng，就是旺；相，读 xiàng，辅佐的意思；竝，即「并」；「所刻者」的刻，通「克」；女弟，就是妹妹；「甲以女弟乙妻庚」的妻，读 qì，作动词，意思是把女子嫁给某人；雠（chóu），仇敌。柳世隆那段物象里还有几个生字：荻（dí）、莱（lái）、椽（chuán）、榛（zhēn）、椁（guǒ）、镬（huò）、陂（bēi）、渎（dú）；犂即「犁」。"
+        "text": "几个字先扫清：王，读 wàng，就是旺；相，读 xiàng，辅佐的意思；竝，即「并」；「所刻为死」的刻，通「克」；女弟，就是妹妹；「甲以女弟乙妻庚」的妻，读 qì，作动词，意思是把女子嫁给某人；雠（chóu），仇敌。柳世隆那段物象里还有几个生字：荻（dí）、莱（lái）、椽（chuán）、榛（zhēn）、椁（guǒ）、镬（huò）、陂（bēi）、渎（dú）；犂即「犁」。"
       },
       {
         "type": "callout",
@@ -6481,14 +6481,14 @@
       },
       {
         "type": "quote",
-        "original": "所畏为死者。以其身王。能制杀之。所刻者为囚者。以其子为相。能囚雠敌也。",
-        "translation": "畏惧自己的一方为「死」，因为自身当王，能制伏杀掉它；克制自己的一方为「囚」，因为自己的子为相，能囚住仇敌。"
+        "original": "所刻为死者。以其身王。能制杀之。所畏者为囚者。以其子为相。能囚雠敌也。",
+        "translation": "自己所克制的一方为「死」，因为自身当王，能制伏杀掉它；自己所畏惧的一方为「囚」，因为自己的子为相，能囚住仇敌。"
       },
       {
         "type": "callout",
         "tone": "warn",
         "items": [
-          "这两句的主语很容易看反。「所畏」不是「王所畏惧的」，而是「畏惧王的」——也就是王所克的那一行：春天木克土，土怕木，所以土「死」。「所刻者」照字面像是「被克的」，但放回上下文——要靠儿子出手才能囚住的「雠敌」——只能是克王的那一行：金克木，本是木的仇家，所以金「囚」。站内译文正是这样理解的。"
+          "「刻」和「畏」都要从当王的那一行说起。「所刻」是王所克的那一行：春天木克土，所以土「死」。「所畏」是王所畏惧的，也就是克王的那一行：金克木，本是木的仇家，要靠儿子出手才能囚住，所以金「囚」。底本把这两句的「畏」「刻」写倒了，与前面那张表对不上，已据《命理探原》所引改正。"
         ]
       },
       {
@@ -6782,7 +6782,7 @@
       },
       {
         "type": "p",
-        "text": "萧吉在这一篇里做的，是把散落各处的旧说收拢，按「五行—干支—八卦」三层排开，再附上两家的发挥。他自己的话不多，最要紧的是中间那一段道理——子为相，父母为休，所畏为死，所刻为囚——把三张查表，变成了一套讲得通的逻辑。"
+        "text": "萧吉在这一篇里做的，是把散落各处的旧说收拢，按「五行—干支—八卦」三层排开，再附上两家的发挥。他自己的话不多，最要紧的是中间那一段道理——子为相，父母为休，所刻为死，所畏为囚——把三张查表，变成了一套讲得通的逻辑。"
       },
       {
         "type": "callout",
@@ -11708,8 +11708,8 @@
       },
       {
         "type": "quote",
-        "original": "至如命待熊蹯。饥探雀重耳外奔。申生赐尽。河内则夫妇相残。塞外则君臣杀夺。此岂非害乎。",
-        "translation": "至于性命只等着一盘熊掌，饥饿中掏取雀鸟，重耳出奔在外，申生被赐死，河内则有夫妇互相残杀，塞外则有君臣互相杀夺，这难道不是害吗？"
+        "original": "至如命待熊蹯。饥探雀𪆪重耳外奔。申生赐尽。河内则夫妇相残。塞外则君臣杀夺。此岂非害乎。",
+        "translation": "至于性命只等着一盘熊掌，饥饿中掏取雀巢里的雏鸟，重耳出奔在外，申生被赐死，河内则有夫妇互相残杀，塞外则有君臣互相杀夺，这难道不是害吗？"
       },
       {
         "type": "p",
@@ -11720,7 +11720,7 @@
         "ordered": false,
         "items": [
           "「命待熊蹯」：当指春秋时的楚成王。据《左传·文公元年》，太子商臣带兵围宫，成王请求吃了熊掌再死，熊掌难熟，意在拖延，商臣不许，成王自缢。这是子逼父死。",
-          "「饥探雀」：当指战国时的赵武灵王。据《史记·赵世家》，沙丘之乱中，已传位的主父被围在宫里三个多月，没有吃的，掏雀鸟的幼雏充饥，终于饿死。祸根起于他在两个儿子之间摇摆不定。",
+          "「饥探雀𪆪」：当指战国时的赵武灵王。据《史记·赵世家》，沙丘之乱中，已传位的主父被围在宫里三个多月，没有吃的，掏雀鸟的幼雏充饥，终于饿死。祸根起于他在两个儿子之间摇摆不定。",
           "「重耳外奔」「申生赐尽」：春秋时晋献公宠爱骊姬，太子申生被逼自尽，公子重耳出奔在外十九年。父子之间，夫妻（献公与骊姬）从中牵动。",
           "「河内则夫妇相残」「塞外则君臣杀夺」：萧吉没有点名，具体所指一时难以坐实，这里不硬猜。"
         ]
@@ -11730,7 +11730,7 @@
         "tone": "mute",
         "label": "留意底本",
         "items": [
-          "「饥探雀重耳外奔」读着别扭：前后都是四字句，命待熊蹯、重耳外奔、申生赐尽，唯独这一句只有三个字。对照《史记》「探爵鷇而食之」，这里很可能脱了一个「鷇」字。这只是我们的推测，站内原文照底本不改。"
+          "「饥探雀𪆪重耳外奔」是两句连在一起，要在「重耳」前停一下，才和命待熊蹯、申生赐尽一样，都是四字句。「𪆪」当即「鷇」字，指还要靠母鸟喂食的雏鸟，正对得上《史记》的「探爵鷇而食之」（「爵」通「雀」）。"
         ]
       },
       {
@@ -13125,7 +13125,7 @@
       },
       {
         "type": "p",
-        "text": "萧吉称这一段出自《大戴礼·观人篇》；今本《大戴礼记》里相近的文字见于《文王官人》篇，字句有出入。核心就是「五气诚在乎中，发形于外」——心里有，脸上就藏不住。喜、怒、欲、惧、忧五种情，各有样子：喜色油然而出，怒色怫然带着侵犯之意，惧色薄然低下，忧悲之色惊惶而归于沉静。原文「欲色然以愉」一句，「然」字前似脱一字，站内译文按意思作「欲色显得愉悦」。"
+        "text": "萧吉称这一段出自《大戴礼·观人篇》；今本《大戴礼记》里相近的文字见于《文王官人》篇，字句有出入。核心就是「五气诚在乎中，发形于外」——心里有，脸上就藏不住。喜、怒、欲、惧、忧五种情，各有样子：喜色油然而出，怒色怫然带着侵犯之意，惧色薄然低下，忧悲之色惊惶而归于沉静。欲色则是「𭞺然以愉」，「𭞺」字从忄从熙，当是和悦的样子，说的是脸上透着愉快。"
       },
       {
         "type": "figure",
@@ -14403,7 +14403,7 @@
         "tone": "mute",
         "label": "留意底本",
         "items": [
-          "原文「辛葎任」三字文义不通，站内译文照录未改；看上下文的排比，这里应当是说辛味入某一脏，多半是传抄走了样——这是推测，姑且存疑。同样，后文「心色亦」的「亦」，照五色的排比似当作「赤」，也属推测。"
+          "原文「辛葎任」三字文义不通，看上下文的排比，五脏里只缺肺，这里应当是说「辛入肺」，多半是传抄走了样。这是推测，所以原文照底本保留，只在站内译文里按「辛入肺」译出。另外，后文「心色赤」的「赤」，底本原误作「亦」，已据五色的排比和第 32 章所引《甲乙经》「其色赤」改正。"
         ]
       },
       {
@@ -17219,12 +17219,12 @@
       {
         "type": "figure",
         "ftype": "结构图",
-        "svg": "<svg viewBox='0 0 600 500' style='width:100%;height:auto;font-family:var(--font-serif)'><rect x='6' y='6' width='588' height='488' rx='6' style='fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2'/><line x1='200' y1='48' x2='190' y2='110' style='stroke:var(--line);stroke-width:1.5'/><line x1='190' y1='110' x2='270' y2='126' style='stroke:var(--line);stroke-width:1.5'/><line x1='270' y1='126' x2='284' y2='72' style='stroke:var(--line);stroke-width:1.5'/><line x1='284' y1='72' x2='200' y2='48' style='stroke:var(--line);stroke-width:1.5'/><line x1='284' y1='72' x2='350' y2='84' style='stroke:var(--line);stroke-width:1.5'/><line x1='350' y1='84' x2='412' y2='96' style='stroke:var(--line);stroke-width:1.5'/><line x1='412' y1='96' x2='476' y2='134' style='stroke:var(--line);stroke-width:1.5'/><circle cx='200' cy='48' r='6' style='fill:var(--cinnabar)'/><circle cx='190' cy='110' r='6' style='fill:var(--ink)'/><circle cx='270' cy='126' r='6' style='fill:var(--ink)'/><circle cx='284' cy='72' r='6' style='fill:var(--ink)'/><circle cx='350' cy='84' r='6' style='fill:var(--ink)'/><circle cx='412' cy='96' r='6' style='fill:var(--ink)'/><circle cx='476' cy='134' r='6' style='fill:var(--cinnabar)'/><text x='186' y='42' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>一</text><text x='172' y='124' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>二</text><text x='274' y='148' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>三</text><text x='292' y='62' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>四</text><text x='352' y='72' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>五</text><text x='416' y='84' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>六</text><text x='492' y='152' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>七</text><text x='237' y='98' text-anchor='middle' style='fill:var(--ink-faint);font-size:16px'>魁</text><text x='395' y='128' text-anchor='middle' style='fill:var(--ink-faint);font-size:16px'>杓</text><text x='300' y='184' text-anchor='middle' style='fill:var(--ink-faint);font-size:12px'>第一至第四为魁 · 第五至第七为杓 · 朱点为子午「独属」的两星</text><text x='60' y='220' text-anchor='middle' style='fill:var(--cinnabar);font-size:14px'>星序</text><text x='165' y='220' text-anchor='middle' style='fill:var(--cinnabar);font-size:14px'>《合诚图》</text><text x='290' y='220' text-anchor='middle' style='fill:var(--cinnabar);font-size:14px'>《黄帝斗图》</text><text x='410' y='220' text-anchor='middle' style='fill:var(--cinnabar);font-size:14px'>所属（原文）</text><text x='520' y='220' text-anchor='middle' style='fill:var(--cinnabar);font-size:14px'>五行（原文）</text><line x1='18' y1='234' x2='582' y2='234' style='stroke:var(--line);stroke-width:1.2'/><text x='60' y='262' text-anchor='middle' style='fill:var(--ink);font-size:15px'>一</text><text x='165' y='262' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>枢</text><text x='290' y='262' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>贪狼</text><text x='410' y='262' text-anchor='middle' style='fill:var(--cinnabar);font-size:15px'>子</text><text x='520' y='262' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>水</text><text x='60' y='294' text-anchor='middle' style='fill:var(--ink);font-size:15px'>二</text><text x='165' y='294' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>璇</text><text x='290' y='294' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>巨门</text><text x='410' y='294' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>丑亥</text><text x='520' y='294' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>水土</text><text x='60' y='326' text-anchor='middle' style='fill:var(--ink);font-size:15px'>三</text><text x='165' y='326' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>玑</text><text x='290' y='326' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>禄存</text><text x='410' y='326' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>寅戌</text><text x='520' y='326' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>木土</text><text x='60' y='358' text-anchor='middle' style='fill:var(--ink);font-size:15px'>四</text><text x='165' y='358' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>权</text><text x='290' y='358' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>文曲</text><text x='410' y='358' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>卯酉</text><text x='520' y='358' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>金木</text><text x='60' y='390' text-anchor='middle' style='fill:var(--ink);font-size:15px'>五</text><text x='165' y='390' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>衡</text><text x='290' y='390' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>廉贞</text><text x='410' y='390' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>辰申</text><text x='520' y='390' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>金土</text><text x='60' y='422' text-anchor='middle' style='fill:var(--ink);font-size:15px'>六</text><text x='165' y='422' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>开阳</text><text x='290' y='422' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>武曲</text><text x='410' y='422' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>己未＊</text><text x='520' y='422' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>火土</text><text x='60' y='454' text-anchor='middle' style='fill:var(--ink);font-size:15px'>七</text><text x='165' y='454' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>标光</text><text x='290' y='454' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>破军</text><text x='410' y='454' text-anchor='middle' style='fill:var(--cinnabar);font-size:15px'>午</text><text x='520' y='454' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>火</text><line x1='18' y1='373' x2='582' y2='373' style='stroke:var(--line);stroke-width:1;stroke-dasharray:4 3'/><text x='26' y='318' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>魁</text><text x='26' y='430' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>杓</text><text x='300' y='484' text-anchor='middle' style='fill:var(--ink-faint);font-size:12px'>＊ 按左右对称之例当作「巳未」，此处照底本</text></svg>",
+        "svg": "<svg viewBox='0 0 600 500' style='width:100%;height:auto;font-family:var(--font-serif)'><rect x='6' y='6' width='588' height='488' rx='6' style='fill:var(--paper-raised);stroke:var(--line);stroke-width:1.2'/><line x1='200' y1='48' x2='190' y2='110' style='stroke:var(--line);stroke-width:1.5'/><line x1='190' y1='110' x2='270' y2='126' style='stroke:var(--line);stroke-width:1.5'/><line x1='270' y1='126' x2='284' y2='72' style='stroke:var(--line);stroke-width:1.5'/><line x1='284' y1='72' x2='200' y2='48' style='stroke:var(--line);stroke-width:1.5'/><line x1='284' y1='72' x2='350' y2='84' style='stroke:var(--line);stroke-width:1.5'/><line x1='350' y1='84' x2='412' y2='96' style='stroke:var(--line);stroke-width:1.5'/><line x1='412' y1='96' x2='476' y2='134' style='stroke:var(--line);stroke-width:1.5'/><circle cx='200' cy='48' r='6' style='fill:var(--cinnabar)'/><circle cx='190' cy='110' r='6' style='fill:var(--ink)'/><circle cx='270' cy='126' r='6' style='fill:var(--ink)'/><circle cx='284' cy='72' r='6' style='fill:var(--ink)'/><circle cx='350' cy='84' r='6' style='fill:var(--ink)'/><circle cx='412' cy='96' r='6' style='fill:var(--ink)'/><circle cx='476' cy='134' r='6' style='fill:var(--cinnabar)'/><text x='186' y='42' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>一</text><text x='172' y='124' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>二</text><text x='274' y='148' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>三</text><text x='292' y='62' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>四</text><text x='352' y='72' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>五</text><text x='416' y='84' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>六</text><text x='492' y='152' text-anchor='middle' style='fill:var(--ink-soft);font-size:13px'>七</text><text x='237' y='98' text-anchor='middle' style='fill:var(--ink-faint);font-size:16px'>魁</text><text x='395' y='128' text-anchor='middle' style='fill:var(--ink-faint);font-size:16px'>杓</text><text x='300' y='184' text-anchor='middle' style='fill:var(--ink-faint);font-size:12px'>第一至第四为魁 · 第五至第七为杓 · 朱点为子午「独属」的两星</text><text x='60' y='220' text-anchor='middle' style='fill:var(--cinnabar);font-size:14px'>星序</text><text x='165' y='220' text-anchor='middle' style='fill:var(--cinnabar);font-size:14px'>《合诚图》</text><text x='290' y='220' text-anchor='middle' style='fill:var(--cinnabar);font-size:14px'>《黄帝斗图》</text><text x='410' y='220' text-anchor='middle' style='fill:var(--cinnabar);font-size:14px'>所属（原文）</text><text x='520' y='220' text-anchor='middle' style='fill:var(--cinnabar);font-size:14px'>五行（原文）</text><line x1='18' y1='234' x2='582' y2='234' style='stroke:var(--line);stroke-width:1.2'/><text x='60' y='262' text-anchor='middle' style='fill:var(--ink);font-size:15px'>一</text><text x='165' y='262' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>枢</text><text x='290' y='262' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>贪狼</text><text x='410' y='262' text-anchor='middle' style='fill:var(--cinnabar);font-size:15px'>子</text><text x='520' y='262' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>水</text><text x='60' y='294' text-anchor='middle' style='fill:var(--ink);font-size:15px'>二</text><text x='165' y='294' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>璇</text><text x='290' y='294' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>巨门</text><text x='410' y='294' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>丑亥</text><text x='520' y='294' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>水土</text><text x='60' y='326' text-anchor='middle' style='fill:var(--ink);font-size:15px'>三</text><text x='165' y='326' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>玑</text><text x='290' y='326' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>禄存</text><text x='410' y='326' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>寅戌</text><text x='520' y='326' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>木土</text><text x='60' y='358' text-anchor='middle' style='fill:var(--ink);font-size:15px'>四</text><text x='165' y='358' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>权</text><text x='290' y='358' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>文曲</text><text x='410' y='358' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>卯酉</text><text x='520' y='358' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>金木</text><text x='60' y='390' text-anchor='middle' style='fill:var(--ink);font-size:15px'>五</text><text x='165' y='390' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>衡</text><text x='290' y='390' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>廉贞</text><text x='410' y='390' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>辰申</text><text x='520' y='390' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>金土</text><text x='60' y='422' text-anchor='middle' style='fill:var(--ink);font-size:15px'>六</text><text x='165' y='422' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>开阳</text><text x='290' y='422' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>武曲</text><text x='410' y='422' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>巳未＊</text><text x='520' y='422' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>火土</text><text x='60' y='454' text-anchor='middle' style='fill:var(--ink);font-size:15px'>七</text><text x='165' y='454' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>标光</text><text x='290' y='454' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>破军</text><text x='410' y='454' text-anchor='middle' style='fill:var(--cinnabar);font-size:15px'>午</text><text x='520' y='454' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>火</text><line x1='18' y1='373' x2='582' y2='373' style='stroke:var(--line);stroke-width:1;stroke-dasharray:4 3'/><text x='26' y='318' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>魁</text><text x='26' y='430' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>杓</text><text x='300' y='484' text-anchor='middle' style='fill:var(--ink-faint);font-size:12px'>＊ 底本原误作「己未」，已据别本改正</text></svg>",
         "caption": "北斗七星的魁与杓，以及《合诚图》《黄帝斗图》两套星名、原文所列「所属」与五行；子、午两辰各独属一星（朱色），其余两两共属。另有《孔子元辰经》《遁甲经》两套名字，表中从略。据本章「北斗为七政」一节。"
       },
       {
         "type": "quote",
-        "original": "黄帝斗图云。一名贪狼。子生人所属。二名巨门。丑亥生人所属。三名禄存。寅戌生人所属。四名文曲。卯酉生人所属。五名廉贞。辰申生人所属。六名武曲。己未生人所属。七名破军。午生人所属。",
+        "original": "黄帝斗图云。一名贪狼。子生人所属。二名巨门。丑亥生人所属。三名禄存。寅戌生人所属。四名文曲。卯酉生人所属。五名廉贞。辰申生人所属。六名武曲。巳未生人所属。七名破军。午生人所属。",
         "translation": "《黄帝斗图》说：第一名贪狼，子年生人所属；第二名巨门，丑、亥年生人所属；第三名禄存，寅、戌年生人所属；第四名文曲，卯、酉年生人所属；第五名廉贞，辰、申年生人所属；第六名武曲，巳、未年生人所属；第七名破军，午年生人所属。"
       },
       {
@@ -17241,14 +17241,14 @@
       },
       {
         "type": "p",
-        "text": "倒是这一列的排法很有意思：子、午各独占一星，其余地支两两共属一星——丑亥、寅戌、卯酉、辰申，都是以子午为轴、左右对称的一对。萧吉的解释是「子午为天地之经」：斗的第一星和第七星，也就是魁与刚，正是斗建所用来指向的，所以独属；其余不是所指，所以两两共属。"
+        "text": "倒是这一列的排法很有意思：子、午各独占一星，其余地支两两共属一星——丑亥、寅戌、卯酉、辰申、巳未，都是以子午为轴、左右对称的一对。萧吉的解释是「子午为天地之经」：斗的第一星和第七星，也就是魁与刚，正是斗建所用来指向的，所以独属；其余不是所指，所以两两共属。"
       },
       {
         "type": "callout",
         "tone": "mute",
         "label": "留意用字",
         "items": [
-          "照这个左右对称的规律，第六星该是「巳未」生人所属，原文却作「己未」。「己」与「巳」字形极近，古书里常常互讹，这里多半是传写之误；不过这只是按体例推断，站内原文与译文仍照底本作「己」。"
+          "第六星配「巳未」，正合这个左右对称的规律。底本原误作「己未」——「己」与「巳」字形极近，古书里常常互讹——已据别本改正。"
         ]
       },
       {
@@ -17575,8 +17575,8 @@
       },
       {
         "type": "quote",
-        "original": "艮在西北者。其卦一阳在上。象立春之时。阳气已发。在于地上。下有重阴。象阴气犹厚。阳气尚微。",
-        "translation": "艮在西北，是因为此卦一阳在上，象立春之时阳气已经发出、处在地上；下面有重叠的阴，象阴气还厚、阳气尚微。"
+        "original": "艮在东北者。其卦一阳在上。象立春之时。阳气已发。在于地上。下有重阴。象阴气犹厚。阳气尚微。",
+        "translation": "艮在东北，是因为此卦一阳在上，象立春之时阳气已经发出、处在地上；下面有重叠的阴，象阴气还厚、阳气尚微。"
       },
       {
         "type": "p",
@@ -17585,9 +17585,9 @@
       {
         "type": "callout",
         "tone": "mute",
-        "label": "一处存疑",
+        "label": "一处改字",
         "items": [
-          "这里的「艮在西北」，与上文《易通卦验》的「艮。东北」、下文的「丑寅属艮」都对不上——丑寅正在东北。萧吉讲艮，一路说的都是立春、丑位，指的显然是东北，「西北」当是传写之误。站内原文与译文照底本录，读时心里改作「东北」即可。"
+          "这里的「艮在东北」，底本原作「西北」，那样就与上文《易通卦验》的「艮。东北」、下文的「丑寅属艮」都对不上——丑寅正在东北。萧吉讲艮，一路说的都是立春、丑位，指的正是东北，站内原文已据影印本改正。"
         ]
       },
       {
@@ -18670,7 +18670,7 @@
       },
       {
         "type": "p",
-        "text": "接下来是全篇的主体，萧吉引作《春秋繁露·治顺五行篇》。开头先排了一张表：木、火、土、金、水轮流「用事」——也就是轮流当值——每行七十二天，五个七十二天合三百六十天，正好是一年的约数。每一行当值时，天地之气各有颜色和质地：木气浊而青，火气阳而赤，土气温浊而黄，金气坚凝而白，水气清寒而黑。"
+        "text": "接下来是全篇的主体，萧吉引作《春秋繁露·治顺五行篇》。开头先排了一张表：木、火、土、金、水轮流「用事」——也就是轮流当值——每行七十二天，五个七十二天合三百六十天，正好是一年的约数。每一行当值时，天地之气各有颜色和质地：木气燥浊而青，火气燥阳而赤，土气温浊而黄，金气坚凝而白，水气清寒而黑。"
       },
       {
         "type": "p",
@@ -19637,7 +19637,7 @@
         "tone": "mute",
         "label": "版本存疑",
         "items": [
-          "这一节有几处读来不齐，照录不强解：一是天逢、天内、天冲三神都说「在斗居破军星」，三神同配一星，令人生疑；二是《遁甲经》宜忌里把第七神写作「天性」，与上文的「天柱」不一；三是名字与五行配法都和后世奇门遁甲的通行说法不同——后世多写作「天蓬」「天芮」，且天蓬属水、天英属火，这里却是天逢为木神、天英为土神。哪一种是早期面貌、哪一处是传写之误，本文不下判断。"
+          "这一节有两处读来不齐，照录不强解：一是天逢、天内、天冲三神都说「在斗居破军星」，三神同配一星，令人生疑；二是名字与五行配法都和后世奇门遁甲的通行说法不同——后世多写作「天蓬」「天芮」，且天蓬属水、天英属火，这里却是天逢为木神、天英为土神。哪一种是早期面貌、哪一处是传写之误，本文不下判断。"
         ]
       },
       {
@@ -22432,7 +22432,7 @@
           "脰（dòu）：脖颈",
           "虿（chài）：蝎子一类的毒虫",
           "翮（hé）：羽毛的硬茎，代指翅膀",
-          "龁（hé）：咬；龃（jǔ）：咀嚼",
+          "龁（hé）：咬；龃𪚅（jǔ jué）：咀嚼",
           "蚋（ruì）：一种小飞虫",
           "狢（hé）：同「貉」",
           "叡（ruì）：同「睿」，通达",
@@ -22476,7 +22476,7 @@
       },
       {
         "type": "quote",
-        "original": "龁吞者。八窍而卵生。龃者。九窍胎生。",
+        "original": "龁吞者。八窍而卵生。龃𪚅者。九窍胎生。",
         "translation": "囫囵吞咽的，有八窍而卵生；咀嚼而食的，有九窍而胎生。"
       },
       {
@@ -22494,7 +22494,7 @@
       },
       {
         "type": "p",
-        "text": "标准朴素到不能再朴素：看有没有羽毛、有没有四条腿。可麻烦马上就来：蜉蝣有翅膀，蟭蟟也有翅膀；百足虫会飞，蚊蚋有六只「手」。照标准，它们该进禽、兽两格，萧吉却一概划回虫。还有那些「朝生暮死」、从腐烂湿秽里冒出来的东西——古人以为是「变化而生」——也统统算虫。"
+        "text": "标准朴素到不能再朴素：看有没有羽毛、有没有四条腿。可麻烦马上就来：蜉蝣有翅膀，蟭蟟也有翅膀；𧊒（cì）虫会飞，有百只足；蚊蚋有六只「手」。照标准，它们该进禽、兽两格，萧吉却一概划回虫。还有那些「朝生暮死」、从腐烂湿秽里冒出来的东西——古人以为是「变化而生」——也统统算虫。"
       },
       {
         "type": "p",
@@ -23145,8 +23145,8 @@
       {
         "type": "figure",
         "ftype": "结构图",
-        "svg": "<svg viewBox='0 0 640 590' style='width:100%;height:auto;font-family:var(--font-serif)'><rect x='20' y='20' width='600' height='40' rx='6' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='65' y='47' text-anchor='middle' style='fill:var(--ink-soft);font-size:17px'>支</text><text x='155' y='47' text-anchor='middle' style='fill:var(--ink-soft);font-size:17px'>孟仲季</text><text x='270' y='47' text-anchor='middle' style='fill:var(--ink-soft);font-size:17px'>旦(朝)</text><text x='410' y='47' text-anchor='middle' style='fill:var(--ink-soft);font-size:17px'>昼</text><text x='550' y='47' text-anchor='middle' style='fill:var(--ink-soft);font-size:17px'>暮</text><line x1='20' y1='102' x2='620' y2='102' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='90' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>子</text><text x='155' y='90' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>仲</text><text x='270' y='90' text-anchor='middle' style='fill:var(--ink);font-size:18px'>䴏</text><rect x='364' y='69' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='410' y='90' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>鼠</text><text x='550' y='90' text-anchor='middle' style='fill:var(--ink);font-size:18px'>伏翼</text><rect x='20' y='102' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='140' x2='620' y2='140' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='128' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>丑</text><text x='155' y='128' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>季</text><rect x='224' y='107' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='270' y='128' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>牛</text><text x='410' y='128' text-anchor='middle' style='fill:var(--ink);font-size:18px'>蟹</text><text x='550' y='128' text-anchor='middle' style='fill:var(--ink);font-size:18px'>鼈</text><line x1='20' y1='178' x2='620' y2='178' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='166' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>寅</text><text x='155' y='166' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>孟</text><text x='270' y='166' text-anchor='middle' style='fill:var(--ink);font-size:18px'>狸</text><text x='410' y='166' text-anchor='middle' style='fill:var(--ink);font-size:18px'>豹</text><rect x='504' y='145' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='550' y='166' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>虎</text><rect x='20' y='178' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='216' x2='620' y2='216' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='204' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>卯</text><text x='155' y='204' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>仲</text><text x='270' y='204' text-anchor='middle' style='fill:var(--ink);font-size:18px'>猬</text><rect x='364' y='183' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='410' y='204' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>兔</text><text x='550' y='204' text-anchor='middle' style='fill:var(--ink);font-size:18px'>貉</text><line x1='20' y1='254' x2='620' y2='254' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='242' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>辰</text><text x='155' y='242' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>季</text><rect x='224' y='221' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='270' y='242' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>龙</text><text x='410' y='242' text-anchor='middle' style='fill:var(--ink);font-size:18px'>蛟</text><text x='550' y='242' text-anchor='middle' style='fill:var(--ink);font-size:18px'>鱼</text><rect x='20' y='254' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='292' x2='620' y2='292' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='280' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>巳</text><text x='155' y='280' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>孟</text><text x='270' y='280' text-anchor='middle' style='fill:var(--ink);font-size:18px'>蟮</text><text x='410' y='280' text-anchor='middle' style='fill:var(--ink);font-size:18px'>蚯蚓</text><rect x='504' y='259' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='550' y='280' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>鱼蛇</text><line x1='20' y1='330' x2='620' y2='330' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='318' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>午</text><text x='155' y='318' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>仲</text><text x='270' y='318' text-anchor='middle' style='fill:var(--ink);font-size:18px'>鹿</text><rect x='364' y='297' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='410' y='318' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>马</text><text x='550' y='318' text-anchor='middle' style='fill:var(--ink);font-size:18px'>獐</text><rect x='20' y='330' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='368' x2='620' y2='368' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='356' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>未</text><text x='155' y='356' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>季</text><rect x='224' y='335' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='270' y='356' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>羊</text><text x='410' y='356' text-anchor='middle' style='fill:var(--ink);font-size:18px'>鹰</text><text x='550' y='356' text-anchor='middle' style='fill:var(--ink);font-size:18px'>鴈</text><line x1='20' y1='406' x2='620' y2='406' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='394' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>申</text><text x='155' y='394' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>孟</text><text x='270' y='394' text-anchor='middle' style='fill:var(--ink);font-size:18px'>猫</text><text x='410' y='394' text-anchor='middle' style='fill:var(--ink);font-size:18px'>猨</text><rect x='504' y='373' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='550' y='394' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>猴</text><rect x='20' y='406' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='444' x2='620' y2='444' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='432' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>酉</text><text x='155' y='432' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>仲</text><text x='270' y='432' text-anchor='middle' style='fill:var(--ink);font-size:18px'>雉</text><rect x='364' y='411' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='410' y='432' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>鸡</text><text x='550' y='432' text-anchor='middle' style='fill:var(--ink);font-size:18px'>马＊</text><line x1='20' y1='482' x2='620' y2='482' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='470' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>戌</text><text x='155' y='470' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>季</text><rect x='224' y='449' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='270' y='470' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>狗</text><text x='410' y='470' text-anchor='middle' style='fill:var(--ink);font-size:18px'>狼</text><text x='550' y='470' text-anchor='middle' style='fill:var(--ink);font-size:18px'>豺</text><rect x='20' y='482' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='520' x2='620' y2='520' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='508' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>亥</text><text x='155' y='508' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>孟</text><text x='270' y='508' text-anchor='middle' style='fill:var(--ink);font-size:18px'>豕</text><text x='410' y='508' text-anchor='middle' style='fill:var(--ink);font-size:18px'>玃</text><rect x='504' y='487' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='550' y='508' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>猪</text><text x='320' y='556' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>朱框为生肖本尊：孟支在暮 · 仲支在昼 · 季支在旦</text><text x='320' y='580' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>＊酉暮王简作「马」，下文释义作「乌」，存疑</text></svg>",
-        "caption": "三十六禽总表（依萧吉所引王简之说）。朱框为十二生肖本尊：寅申巳亥（孟）在暮，子午卯酉（仲）在昼，辰戌丑未（季）在旦，正合「孟则在暮，仲则在中，季则在旦」。巳暮原作「鱼蛇」，下文释义只称蛇；酉暮王简作「马」，下文释义作「乌」，繁体「烏」「馬」形近，或是传抄之误，存疑。"
+        "svg": "<svg viewBox='0 0 640 590' style='width:100%;height:auto;font-family:var(--font-serif)'><rect x='20' y='20' width='600' height='40' rx='6' style='fill:var(--paper-raised);stroke:var(--line)'/><text x='65' y='47' text-anchor='middle' style='fill:var(--ink-soft);font-size:17px'>支</text><text x='155' y='47' text-anchor='middle' style='fill:var(--ink-soft);font-size:17px'>孟仲季</text><text x='270' y='47' text-anchor='middle' style='fill:var(--ink-soft);font-size:17px'>旦(朝)</text><text x='410' y='47' text-anchor='middle' style='fill:var(--ink-soft);font-size:17px'>昼</text><text x='550' y='47' text-anchor='middle' style='fill:var(--ink-soft);font-size:17px'>暮</text><line x1='20' y1='102' x2='620' y2='102' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='90' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>子</text><text x='155' y='90' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>仲</text><text x='270' y='90' text-anchor='middle' style='fill:var(--ink);font-size:18px'>䴏</text><rect x='364' y='69' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='410' y='90' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>鼠</text><text x='550' y='90' text-anchor='middle' style='fill:var(--ink);font-size:18px'>伏翼</text><rect x='20' y='102' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='140' x2='620' y2='140' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='128' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>丑</text><text x='155' y='128' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>季</text><rect x='224' y='107' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='270' y='128' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>牛</text><text x='410' y='128' text-anchor='middle' style='fill:var(--ink);font-size:18px'>蟹</text><text x='550' y='128' text-anchor='middle' style='fill:var(--ink);font-size:18px'>鼈</text><line x1='20' y1='178' x2='620' y2='178' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='166' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>寅</text><text x='155' y='166' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>孟</text><text x='270' y='166' text-anchor='middle' style='fill:var(--ink);font-size:18px'>狸</text><text x='410' y='166' text-anchor='middle' style='fill:var(--ink);font-size:18px'>豹</text><rect x='504' y='145' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='550' y='166' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>虎</text><rect x='20' y='178' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='216' x2='620' y2='216' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='204' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>卯</text><text x='155' y='204' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>仲</text><text x='270' y='204' text-anchor='middle' style='fill:var(--ink);font-size:18px'>猬</text><rect x='364' y='183' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='410' y='204' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>兔</text><text x='550' y='204' text-anchor='middle' style='fill:var(--ink);font-size:18px'>貉</text><line x1='20' y1='254' x2='620' y2='254' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='242' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>辰</text><text x='155' y='242' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>季</text><rect x='224' y='221' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='270' y='242' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>龙</text><text x='410' y='242' text-anchor='middle' style='fill:var(--ink);font-size:18px'>蛟</text><text x='550' y='242' text-anchor='middle' style='fill:var(--ink);font-size:18px'>鱼</text><rect x='20' y='254' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='292' x2='620' y2='292' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='280' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>巳</text><text x='155' y='280' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>孟</text><text x='270' y='280' text-anchor='middle' style='fill:var(--ink);font-size:18px'>蟮</text><text x='410' y='280' text-anchor='middle' style='fill:var(--ink);font-size:18px'>蚯蚓</text><rect x='504' y='259' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='550' y='280' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>鱼蛇</text><line x1='20' y1='330' x2='620' y2='330' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='318' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>午</text><text x='155' y='318' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>仲</text><text x='270' y='318' text-anchor='middle' style='fill:var(--ink);font-size:18px'>鹿</text><rect x='364' y='297' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='410' y='318' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>马</text><text x='550' y='318' text-anchor='middle' style='fill:var(--ink);font-size:18px'>獐</text><rect x='20' y='330' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='368' x2='620' y2='368' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='356' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>未</text><text x='155' y='356' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>季</text><rect x='224' y='335' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='270' y='356' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>羊</text><text x='410' y='356' text-anchor='middle' style='fill:var(--ink);font-size:18px'>鹰</text><text x='550' y='356' text-anchor='middle' style='fill:var(--ink);font-size:18px'>鴈</text><line x1='20' y1='406' x2='620' y2='406' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='394' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>申</text><text x='155' y='394' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>孟</text><text x='270' y='394' text-anchor='middle' style='fill:var(--ink);font-size:18px'>猫</text><text x='410' y='394' text-anchor='middle' style='fill:var(--ink);font-size:18px'>猨</text><rect x='504' y='373' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='550' y='394' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>猴</text><rect x='20' y='406' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='444' x2='620' y2='444' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='432' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>酉</text><text x='155' y='432' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>仲</text><text x='270' y='432' text-anchor='middle' style='fill:var(--ink);font-size:18px'>雉</text><rect x='364' y='411' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='410' y='432' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>鸡</text><text x='550' y='432' text-anchor='middle' style='fill:var(--ink);font-size:18px'>乌＊</text><line x1='20' y1='482' x2='620' y2='482' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='470' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>戌</text><text x='155' y='470' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>季</text><rect x='224' y='449' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='270' y='470' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>狗</text><text x='410' y='470' text-anchor='middle' style='fill:var(--ink);font-size:18px'>狼</text><text x='550' y='470' text-anchor='middle' style='fill:var(--ink);font-size:18px'>豺</text><rect x='20' y='482' width='600' height='38' style='fill:var(--paper-raised);opacity:0.55'/><line x1='20' y1='520' x2='620' y2='520' style='stroke:var(--line);stroke-width:0.8'/><text x='65' y='508' text-anchor='middle' style='fill:var(--ink);font-size:19px;font-weight:bold'>亥</text><text x='155' y='508' text-anchor='middle' style='fill:var(--ink-faint);font-size:15px'>孟</text><text x='270' y='508' text-anchor='middle' style='fill:var(--ink);font-size:18px'>豕</text><text x='410' y='508' text-anchor='middle' style='fill:var(--ink);font-size:18px'>玃</text><rect x='504' y='487' width='92' height='28' rx='5' style='fill:none;stroke:var(--cinnabar);stroke-width:1.4'/><text x='550' y='508' text-anchor='middle' style='fill:var(--cinnabar);font-size:18px;font-weight:bold'>猪</text><text x='320' y='556' text-anchor='middle' style='fill:var(--ink-soft);font-size:15px'>朱框为生肖本尊：孟支在暮 · 仲支在昼 · 季支在旦</text><text x='320' y='580' text-anchor='middle' style='fill:var(--ink-faint);font-size:13px'>＊酉暮底本原作「马」，据下文释义改「乌」</text></svg>",
+        "caption": "三十六禽总表（依萧吉所引王简之说）。朱框为十二生肖本尊：寅申巳亥（孟）在暮，子午卯酉（仲）在昼，辰戌丑未（季）在旦，正合「孟则在暮，仲则在中，季则在旦」。巳暮原作「鱼蛇」，下文释义只称蛇；酉暮的「乌」底本原作「马」，繁体「烏」「馬」形近而误，据下文释义改。"
       },
       {
         "type": "p",

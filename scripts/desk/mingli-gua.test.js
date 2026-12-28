@@ -90,12 +90,12 @@ describe('梅花易数占例起数', () => {
     const s = qiGuaByTime({ nianZhi: 5, yue: 12, ri: 17, shiZhi: 9 })
     expect([s.upper, s.lower, s.dongYao]).toEqual(['dui', 'li', 1])
   })
-  it('数改错、卦名对不上即拦;王姓例原文「初爻」靠 ynote 交代', () => {
+  it('数改错、卦名对不上即拦;动爻的写法与余数对不上须写 ynote', () => {
     const e = EXAMPLES.find((x) => x.id === 'guanmei')
     expect(checkMeihua([{ ...e, up: [{ ...e.up[0], n: 6 }, ...e.up.slice(1)] }], mh).join()).toMatch(/看不出|对不上|没有/)
     const w = EXAMPLES.find((x) => x.id === 'wang')
-    const { ynote: _n, ...noNote } = w
-    expect(checkMeihua([noNote], mh).join()).toMatch(/ynote/)
+    expect(checkMeihua([w], mh)).toEqual([])
+    expect(checkMeihua([{ ...w, yk: '得四，震为上卦' }], mh).join()).toMatch(/ynote/)
     expect(cnum(34)).toBe('三十四')
   })
   it('本章图:起卦法诸章挂起卦演算,增删法则章挂装卦分步', () => {

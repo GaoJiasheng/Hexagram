@@ -40,7 +40,7 @@ struct BasePack: Decodable {
             /// 这一格那一节的起头段(书里「正月甲木」那一段)。
             var sec: Int?
             var gist: String?
-            /// 原书前后说法有出入的交代(13 格)。
+            /// 原书前后说法有出入的交代(11 格)。
             var unsure: String?
             /// 与邻月合论(「五六月」)。
             var shared: String?

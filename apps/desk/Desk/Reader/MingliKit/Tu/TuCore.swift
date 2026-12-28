@@ -12,9 +12,11 @@ struct TuCtx {
     var accent2: Color
     var study: StudyPack? = nil
     var pack: BookPack? = nil
+    /// 这张图里有扩展 B 区以后的字(小字改用带生僻字回落的那款)
+    var rare = false
 
     func song(_ s: CGFloat, bold: Bool = false) -> Font { Fonts.song(s * u, bold: bold, grow: Fonts.fixed) }
-    func sys(_ s: CGFloat, _ w: Font.Weight = .regular) -> Font { Fonts.sys(s * u, weight: w, grow: Fonts.fixed) }
+    func sys(_ s: CGFloat, _ w: Font.Weight = .regular) -> Font { rare ? Fonts.sysExt(s * u, w) : Fonts.sys(s * u, weight: w, grow: Fonts.fixed) }
     /// 正文字号 → 图里的倍数。默认 21 点时为 1;窄屏上不放得太大,免得一行只剩几个字。
     static func scale(fontSize: CGFloat, width: CGFloat) -> CGFloat {
         let s = min(max(fontSize / 21, 0.86), 1.5)
@@ -27,7 +29,12 @@ struct TuCtx {
 struct TuView: View {
     let tu: Tu
     let ctx: TuCtx
-    var framed = true
+    var framed: Bool
+
+    init(tu: Tu, ctx: TuCtx, framed: Bool = true) {
+        var c = ctx; c.rare = Fonts.hasRare(tu.title) || Fonts.hasRare(tu.say) || tu.d.hasRare
+        self.tu = tu; self.ctx = c; self.framed = framed
+    }
 
     private var inner: CGFloat { ctx.width - (framed ? 28 * min(ctx.u, 1.2) : 0) }
 
@@ -316,6 +323,18 @@ struct TuFig: View {
                 }
                 if i < fig.items.count - 1 { Rectangle().fill(Ink.line).frame(height: 0.6) }
             }
+        }
+    }
+}
+
+extension JSONValue {
+    /// 里头有没有扩展 B 区以后的字(图的小字据此换带生僻字回落的那款)。
+    var hasRare: Bool {
+        switch self {
+        case .string(let s): Fonts.hasRare(s)
+        case .array(let a): a.contains { $0.hasRare }
+        case .object(let o): o.values.contains { $0.hasRare }
+        default: false
         }
     }
 }
