@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { allTrigrams, trigramById, TRIGRAM_ORDER } from '../data.js'
+import { trigramById, TRIGRAM_ORDER } from '../data.js'
+import { baguaLevels, DIRECTION_ANGLE } from '../engine/baguaTree.js'
 import QuizCard from '../components/QuizCard.jsx'
 import { markRead } from '../storage.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import LearnNextLink from '../components/LearnNextLink.jsx'
 
-const XIANTIAN_ORDER = ['qian', 'dui', 'li', 'zhen', 'xun', 'kan', 'gen', 'kun']
+const LEVELS = baguaLevels(TRIGRAM_ORDER.map((id) => trigramById[id]))
 
 function YaoSvg({ isYang }) {
   return (
@@ -24,13 +25,7 @@ function YaoSvg({ isYang }) {
 }
 
 function TreeNode({ depth, index, expanded, onToggle, children }) {
-  const LABELS = [
-    ['太极'],
-    ['阴', '阳'],
-    ['老阴', '少阳', '少阴', '老阳'],
-    TRIGRAM_ORDER.map(id => trigramById[id].name),
-  ]
-  const label = LABELS[depth]?.[index] || ''
+  const label = LEVELS[depth]?.[index] || ''
   const hasChildren = depth < 3
   const isOpen = expanded[`${depth}-${index}`]
   return (
@@ -141,8 +136,8 @@ export default function YinYangPage() {
           <div className="bagua-map">
             <h3 className="bagua-map__title">先天八卦（伏羲）</h3>
             <svg viewBox="0 0 240 240" width="240" height="240" className="bagua-svg">
-              {XIANTIAN_ORDER.map((id, i) => {
-                const angle = (i * 45 - 90) * (Math.PI / 180)
+              {TRIGRAM_ORDER.map((id) => {
+                const angle = DIRECTION_ANGLE[trigramById[id].directionXiantian] * (Math.PI / 180)
                 const cx = 120 + 90 * Math.cos(angle)
                 const cy = 120 + 90 * Math.sin(angle)
                 const t = trigramById[id]
@@ -163,17 +158,8 @@ export default function YinYangPage() {
           <div className="bagua-map">
             <h3 className="bagua-map__title">后天八卦（文王）</h3>
             <svg viewBox="0 0 240 240" width="240" height="240" className="bagua-svg">
-              {[
-                { id: 'li',   angle: -90 },
-                { id: 'kun',  angle: -45 },
-                { id: 'dui',  angle: 0   },
-                { id: 'qian', angle: 45  },
-                { id: 'kan',  angle: 90  },
-                { id: 'gen',  angle: 135 },
-                { id: 'zhen', angle: 180 },
-                { id: 'xun',  angle: -135 },
-              ].map(({ id, angle }) => {
-                const a = angle * (Math.PI / 180)
+              {TRIGRAM_ORDER.map((id) => {
+                const a = DIRECTION_ANGLE[trigramById[id].directionHoutian] * (Math.PI / 180)
                 const cx = 120 + 90 * Math.cos(a)
                 const cy = 120 + 90 * Math.sin(a)
                 const t = trigramById[id]

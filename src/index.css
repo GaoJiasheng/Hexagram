@@ -2263,6 +2263,8 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
   border-radius: 4px;
   padding: 8px 20px;
   font-size: 0.9rem;
+  line-height: 1.5rem; /* 定死:个别字落到后备字体时不把这一格撑高,同层才对得齐 */
+  height: calc(1.5rem + 18px);
   color: var(--ink);
   font-family: var(--font-serif);
   transition: background 0.15s, border-color 0.15s;
@@ -2280,6 +2282,15 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
   padding-top: 12px;
   border-top: 1px solid var(--line);
   animation: fadeIn 0.2s ease;
+}
+
+/* 手机:八卦一行排满屏宽(各占八分之一,卦符在上、卦名在下),不把页面横向撑破 */
+@media (max-width: 600px) {
+  .bagua-tree { padding: 16px 6px; }
+  .tree-children { gap: 0; width: 100%; }
+  .tree-children > .tree-node { flex: 1 1 0; min-width: 0; }
+  .tree-node__btn { padding: 8px 12px; margin: 4px 2px; white-space: nowrap; }
+  .tree-node--depth3 .tree-node__btn { padding: 6px 0; width: calc(100% - 4px); height: calc(3rem + 14px); white-space: normal; }
 }
 
 /* 八卦卡片 */
