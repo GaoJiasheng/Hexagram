@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { useAuth } from '../auth/AuthContext.jsx'
@@ -7,7 +7,10 @@ import {
   getBookmarks, getCorpusMarks, getCorpusNotes, getDivinations, getHighlights, getNotes, getProgress, getReadPos, getReadRecent, getStudyList, getStudyStats, saveChapterMarks, setInStudyList,
 } from '../yijing/storage.js'
 import { STUDY_BOOKS, STUDY_GROUPS, accentVar, bookOfSection, placeOf, studyBook } from './books.js'
-import { bookProgress, cheng, overall, percent } from './progress.js'
+import { bookProgress, cheng, overall } from './progress.js'
+import { SCENE_ALT, lineOfDay, sceneOf } from './scene.js'
+import BookCover from './BookCover.jsx'
+import SchoolAvatar from '../auth/SchoolAvatar.jsx'
 import { progressContext } from './settle.js'
 import ReadTime from './ReadTime.jsx'
 import { LEARN_TOPICS } from '../yijing/learnTopics.js'
@@ -16,29 +19,39 @@ import './shufang.css'
 // 我的书房(2027-01-01,owner:读者要看得到自己读了多少,但只统计自己挑的书;页面要雅,不打扰人)。
 // 同日 owner 又定:研读统计并进来,一页看完「读到哪里」与「读了多久」(ReadTime.jsx),/stats 转到这里。
 // 规则在 progress.js,书桌同一套。这一页不弹窗、不催、不排名。
-const R = 62
-const LEN = 2 * Math.PI * R
 
-function Ring({ f, empty }) {
-  return (
-    <div className="shufang-ring" role="img" aria-label={empty ? '书单还空着' : `合计读了 ${percent(f)}`}>
-      <svg viewBox="0 0 140 140" aria-hidden="true">
-        <circle cx="70" cy="70" r={R} className="shufang-ring__base" />
-        {f > 0 && <circle cx="70" cy="70" r={R} className="shufang-ring__ink" strokeDasharray={`${Math.max(f * LEN, 3)} ${LEN}`} transform="rotate(-90 70 70)" />}
-      </svg>
-      <span className="shufang-ring__text">{empty ? '' : cheng(f)}</span>
-    </div>
-  )
+// 2027-01-01 晚 owner 嫌素,重画:页头一幅按钟点换天光的书斋(scene.js),书单摆成一架线装书(BookCover.jsx)。
+const MINGJU = () => import('../../data/mingju.json')
+// 还什么都没读过的人,先摆四本在架上给他挑
+const STARTERS = ['tangshi:tangshi300', 'ru:lunyu', 'dao:daodejing', 'yijing:hexagrams']
+
+function useDark(theme) {
+  const mq = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null
+  const [sys, setSys] = useState(!!mq?.matches)
+  useEffect(() => {
+    if (!mq) return undefined
+    const on = (e) => setSys(e.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [mq])
+  return theme === 'dark' || ((!theme || theme === 'system') && sys)
 }
 
-function Strip({ cells }) {
-  return (
-    <span className="shufang-strip" aria-hidden="true">
-      {cells.map((c) => (
-        <i key={c.key} className={c.v === 1 ? 'is-read' : undefined} style={c.v > 0 && c.v < 1 ? { '--f': `${Math.round(c.v * 100)}%` } : undefined} data-part={c.v > 0 && c.v < 1 ? '' : undefined} />
-      ))}
-    </span>
-  )
+function Scene({ dark }) {
+  const key = sceneOf(new Date().getHours(), dark)
+  return <img className="shufang-scene" src={`/scene/shufang-${key}.webp`} width="1440" height="712" alt={SCENE_ALT[key]} />
+}
+
+// 案头一句:书单里的书,一天一句
+function DeskLine({ books }) {
+  const [all, setAll] = useState(null)
+  useEffect(() => { let on = true; MINGJU().then((m) => on && setAll(m.default)).catch(() => {}); return () => { on = false } }, [])
+  const keys = useMemo(() => new Set(books.map((b) => b.key)), [books])
+  const d = new Date()
+  const m = all && lineOfDay(all, keys, Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5))
+  const at = m && placeOf(m.corpus, m.slug, m.ch)
+  if (!at) return null
+  return <Link to={at.href} className="shufang-line"><q>{m.q}</q><span>{m.label}</span></Link>
 }
 
 // 展开一本书:逐章一格,点一下标成读过,再点划掉
@@ -151,6 +164,8 @@ export default function ShufangPage() {
     return [...m].sort((a, b) => b[1] - a[1]).map(([k]) => studyBook(k))
   }, [ctx])
 
+  const dark = useDark(settings.theme)
+  const fOf = (b) => { const p = prog.get(b.key); return p?.chars ? p.read / p.chars : 0 }
   const progs = [...prog.values()]
   const f = overall(progs)
   const done = progs.filter((p) => p.finished).length
@@ -162,56 +177,70 @@ export default function ShufangPage() {
   return (
     <div className="page-content shufang">
       <div className="basics-breadcrumb"><Link to="/" className="basics-breadcrumb__link">← 诸学门户</Link></div>
-      <h1 className="shufang__title">我的书房</h1>
-
-      <section className="shufang-head" aria-label="合计">
-        <Ring f={f} empty={!books.length} />
-        {books.length ? (
-          <div className="shufang-head__text">
-            <p className="shufang-head__sum">书单 {books.length} 部{done > 0 ? `，读完 ${done} 部` : ''}，合计 {percent(f)}</p>
-            {next && <Link to={next.href} className="shufang-head__next"><span>接着读</span>{next.book.title}{next.label ? ` · ${next.label}` : ''} ›</Link>}
+      <header className="shufang-top">
+        <Scene dark={dark} />
+        <div className="shufang-plaque">
+          {user && <span className="shufang-plaque__avatar"><SchoolAvatar seed={user.avatarSeed} size={76} /></span>}
+          <div className="shufang-plaque__text">
+            <h1 className="shufang__title">{user?.displayName ? `${user.displayName}的书房` : '我的书房'}</h1>
+            {books.length > 0
+              ? <p className="shufang-plaque__sum">架上 {books.length} 部{done > 0 ? `，读完 ${done} 部` : ''}，合计{f > 0 ? `读了${cheng(f)}` : '还没翻开'}</p>
+              : <p className="shufang-plaque__sum">把打算读的书放上架，这里就会记下每一本读到哪里。没放进来的不统计。</p>}
           </div>
-        ) : (
-          <div className="shufang-head__text">
-            <p className="shufang-head__sum">书单还空着</p>
-            <p className="shufang-head__hint">把打算读的书放进来，这里就会记下每一本读到哪里。没放进来的书不统计。</p>
-          </div>
-        )}
-      </section>
+        </div>
+      </header>
 
-      {books.length > 0 && (
-        <section className="shufang-list" aria-label="书单">
+      {next && (
+        <Link to={next.href} className="shufang-next">
+          <BookCover book={next.book} f={fOf(next.book)} small />
+          <span className="shufang-next__text">
+            <span className="shufang-next__tag">接着读</span>
+            <span className="shufang-next__title">{next.book.title}</span>
+            <span className="shufang-next__at">{[next.label, fOf(next.book) >= 0.01 ? `已读${cheng(fOf(next.book))}` : '初展卷'].filter(Boolean).join(' · ')}</span>
+          </span>
+          <span className="shufang-next__go" aria-hidden="true">›</span>
+        </Link>
+      )}
+      {books.length > 0 && <DeskLine books={books} />}
+
+      <section className="shufang-list" aria-label="书单">
+        <div className="shufang-list__head">
+          <h2 className="shufang__h2">{books.length ? '书架' : '先放几本'}</h2>
+          <button type="button" className="shufang-edit__btn" aria-expanded={editing} onClick={() => setEditing(!editing)}>{editing ? '收起' : books.length ? '调整书单' : '自己挑书'}</button>
+        </div>
+        {editing && <Picker list={list} onToggle={toggle} />}
+        <div className="shufang-shelf">
           {books.map((b) => {
             const p = prog.get(b.key)
             const isOpen = open === b.key
             return (
-              <div key={b.key} className="shufang-book">
-                <button type="button" className="shufang-book__row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? '' : b.key)}>
-                  <span className="shufang-book__line">
-                    <span className="shufang-book__title">{b.title}</span>
-                    {p.finished && <span className="shufang-seal">毕</span>}
-                    <span className="shufang-book__n">{p.done} / {p.count} {b.unit}</span>
-                  </span>
-                  <Strip cells={p.cells} />
+              <Fragment key={b.key}>
+                <button type="button" className={`shufang-vol ${isOpen ? 'is-open' : ''}`} aria-expanded={isOpen} aria-label={`${b.title}，读过 ${p.done} ${b.unit}，共 ${p.count} ${b.unit}`} onClick={() => setOpen(isOpen ? '' : b.key)}>
+                  <span className="shufang-vol__stand"><BookCover book={b} f={fOf(b)} finished={p.finished} /></span>
+                  <span className="shufang-vol__title">{b.title}</span>
+                  <span className="shufang-vol__n">{p.done} / {p.count} {b.unit}</span>
                 </button>
                 {isOpen && <Chapters book={b} p={p} onMark={mark} />}
-              </div>
+              </Fragment>
             )
           })}
-        </section>
-      )}
+          {(books.length ? [] : [...new Set([...seen, ...STARTERS.map(studyBook).filter(Boolean)])].slice(0, 6)).map((b) => (
+            <button key={b.key} type="button" className="shufang-vol shufang-vol--offer" aria-label={`把《${b.title}》放上书架`} onClick={() => toggle(b.key, true)}>
+              <span className="shufang-vol__stand"><BookCover book={b} /></span>
+              <span className="shufang-vol__title">{b.title}</span>
+              <span className="shufang-vol__n">＋ 放上架</span>
+            </button>
+          ))}
+          <span className="shufang-shelf__rest" aria-hidden="true" />
+        </div>
+      </section>
 
-      {offered.length > 0 && (!books.length || editing) && (
+      {offered.length > 0 && editing && (
         <p className="shufang-offer">
           <span>读过的书</span>
           {offered.map((b) => <button key={b.key} type="button" className="shufang-offer__btn" onClick={() => toggle(b.key, true)}>＋ {b.title}</button>)}
         </p>
       )}
-      <div className="shufang-edit">
-        <button type="button" className="shufang-edit__btn" aria-expanded={editing} onClick={() => setEditing(!editing)}>{editing ? '收起' : books.length ? '调整书单' : '挑书'}</button>
-      </div>
-      {editing && <Picker list={list} onToggle={toggle} />}
-
       <ReadTime shared={user ? settings.shareReading !== false : undefined} />
 
       {kept.all.length > 0 && (
@@ -219,7 +248,7 @@ export default function ShufangPage() {
           <h2 className="shufang__h2">收藏与批注</h2>
           <ul>
             {(allKept ? kept.all : kept.all.slice(0, KEPT)).map((k, i) => (
-              <li key={i}>
+              <li key={i} style={{ '--accent': accentVar(k.place.book.corpus) }}>
                 <Link to={k.place.href}>
                   <span className="shufang-kept__text">{k.text}</span>
                   <span className="shufang-kept__meta">{k.kind} · {k.place.book.title}{k.text === k.place.label ? '' : ` · ${k.place.label}`}{k.sub ? ` · 「${k.sub}」` : ''}</span>
@@ -232,10 +261,10 @@ export default function ShufangPage() {
       )}
 
       <p className="shufang-foot">
-        <span>收藏 {kept.marks.length}</span><span>批注 {kept.notes.length}</span>
-        <Link to="/zhaji">划线 {lines} ›</Link>
-        <Link to="/me">易经推演记录 {yi.div} ›</Link>
-        <Link to="/me#xuetang">学堂 {yi.learn} / {LEARN_TOPICS.length} ›</Link>
+        <span>收藏 <b>{kept.marks.length}</b></span><span>批注 <b>{kept.notes.length}</b></span>
+        <Link to="/zhaji">划线 <b>{lines}</b> ›</Link>
+        <Link to="/me">易经推演记录 <b>{yi.div}</b> ›</Link>
+        <Link to="/me#xuetang">学堂 <b>{yi.learn} / {LEARN_TOPICS.length}</b> ›</Link>
       </p>
       <p className="shufang-note">
         一章停够了时间、又读到了末尾，就算读过；算错了，点开那本书可以自己改。

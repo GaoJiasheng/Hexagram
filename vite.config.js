@@ -120,8 +120,8 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            // 可选头像(public/avatars):看过的留一份,离线也有头像
-            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/avatars/'),
+            // 可选头像(public/avatars)与书房页头的画(public/scene):看过的留一份,离线也有
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && (url.pathname.startsWith('/avatars/') || url.pathname.startsWith('/scene/')),
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'avatars', expiration: { maxEntries: 150, maxAgeSeconds: 30 * 24 * 3600 } },
           },

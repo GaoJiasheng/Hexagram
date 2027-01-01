@@ -37,6 +37,7 @@ function rec(site, t) {
     sectionUnit: t.sectionUnit || null,
     dubious: !!t.dubious,
     caveat: t.caveat || null,
+    art: t.art?.file || null,    // 题图(书房的封面用)
   }
 }
 

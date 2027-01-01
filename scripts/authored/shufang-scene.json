@@ -1,0 +1,8 @@
+{
+ "_readme": "「我的书房」页头的四幅书斋(2027-01-01,Codex 出图):先出 zhou 的底稿,其余以它为参考图只改天光。原图在 scripts/.cache/shufang/,裁 y104 高 760、缩到宽 1440 → public/scene/shufang-<键>.webp。",
+ "prompt": "Wide illustration in the manner of Chinese coloured woodblock prints (木版水印): confident ink outlines, flat soft translucent colour, restrained and elegant. The inside of a small ancient Chinese scholar's studio seen straight on, no people. In the centre a large round moon window without glass, through it distant layered hills and a pine branch. In front of the window a long low dark-wood writing desk, on it: an open blank thread-bound book, a brush resting on a brush stand, a round inkstone, a small celadon vase with one plum twig, a small bronze oil lamp. On the left a tall open wooden bookcase filled with stacked blue and ochre thread-bound books lying flat and some rolled scrolls. On the right a hanging bamboo blind half rolled up and a large pot with bamboo. The walls are plain warm cream with lots of calm empty space. The important things lie in the middle horizontal band of the picture (the top quarter and the bottom quarter will be cropped away). Landscape 3:2. No text, no letters, no Chinese characters, no seal, no signature, no border, no frame, no people.\nTIME OF DAY: \n",
+ "chen": "very early morning, mist, peach glow, lamp not lit",
+ "zhou": "bright clear midday, lamp not lit",
+ "mu": "sunset, low vermilion sun, lamp not lit",
+ "ye": "deep night, full moon, lamp lit"
+}

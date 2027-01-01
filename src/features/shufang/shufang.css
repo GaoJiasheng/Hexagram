@@ -1,36 +1,73 @@
-/* 我的书房:纸、墨、一点朱。字大留白,线条细,不用卡片。 */
-.shufang { max-width: 720px; margin-inline: auto; }
-.shufang__title { margin: 8px 0 0; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; letter-spacing: 0.24em; text-indent: 0.24em; text-align: center; color: var(--ink); }
-.shufang__h2 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 1rem; font-weight: 500; letter-spacing: 0.1em; color: var(--ink-soft); }
+/* 我的书房(2027-01-01 晚重画):一幅书斋、一架线装书、几张笺。 */
+.shufang { max-width: 920px; margin-inline: auto; }
+.shufang__h2 { margin: 0; font-family: var(--font-serif); font-size: 1.16rem; font-weight: 500; letter-spacing: 0.1em; color: var(--ink); }
 
-.shufang-head { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 34px 0 44px; text-align: center; }
-.shufang-ring { position: relative; width: 156px; height: 156px; }
-.shufang-ring svg { width: 100%; height: 100%; display: block; }
-.shufang-ring circle { fill: none; stroke-linecap: round; }
-.shufang-ring__base { stroke: var(--line); stroke-width: 1.5; }
-.shufang-ring__ink { stroke: var(--ink); stroke-width: 3; }
-.shufang-ring__text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 1.6rem; letter-spacing: 0.14em; text-indent: 0.14em; color: var(--ink); }
-.shufang-head__text p { margin: 0; }
-.shufang-head__sum { font-size: 0.95rem; color: var(--ink-soft); }
-.shufang-head__hint { max-width: 26em; margin-top: 8px !important; font-size: 0.88rem; line-height: 1.8; color: var(--ink-soft); }
-.shufang-head__next { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; min-height: 44px; font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink); text-decoration: none; }
-.shufang-head__next span { font-size: 0.8rem; color: var(--ink-soft); }
-.shufang-head__next:hover { color: var(--cinnabar-pure); }
+/* 页头:一幅书斋,按钟点换天光(scene.js);下缘化进纸里,头像与名字压在下缘上 */
+.shufang-top { margin-top: 12px; }
+.shufang-scene { display: block; width: 100%; height: auto; aspect-ratio: 2.2; object-fit: cover; object-position: 50% 22%; border-radius: 10px; background: var(--paper-raised); }
+.shufang-plaque { display: flex; align-items: flex-start; gap: 16px; padding: 0 20px; }
+.shufang-plaque__avatar { position: relative; flex: none; margin-top: -38px; padding: 4px; border-radius: 50%; background: var(--paper); }
+.shufang-plaque__avatar .school-avatar { display: block; }
+.shufang-plaque__text { min-width: 0; padding-top: 16px; }
+.shufang__title { margin: 0; font-family: var(--font-serif); font-size: 1.6rem; font-weight: 500; line-height: 1.35; letter-spacing: 0.08em; color: var(--ink); overflow-wrap: anywhere; }
+.shufang-plaque__sum { margin: 4px 0 0; font-size: 0.94rem; line-height: 1.7; color: var(--ink-soft); }
 
-.shufang-list { border-top: 1px solid var(--line); }
-.shufang-book { border-bottom: 1px solid var(--line); }
-.shufang-book__row { display: block; width: 100%; padding: 18px 2px 18px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.shufang-book__line { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
-.shufang-book__title { font-family: var(--font-serif); font-size: 1.14rem; color: var(--ink); }
-.shufang-book__row:hover .shufang-book__title { color: var(--cinnabar-pure); }
-.shufang-book__n { margin-left: auto; font-size: 0.82rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.shufang-seal { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 3px; background: var(--cinnabar-pure); color: #fff; font-family: var(--font-serif); font-size: 0.74rem; line-height: 1; }
-.shufang-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(6px, 1fr)); gap: 3px 2px; }
-.shufang-strip i { height: 5px; border-radius: 1px; background: var(--line); }
-.shufang-strip i.is-read { background: var(--ink); opacity: 0.82; }
-.shufang-strip i[data-part] { background: linear-gradient(to right, var(--ink-soft) var(--f), var(--line) var(--f)); }
+/* 接着读 */
+.shufang-next { display: flex; align-items: center; gap: 20px; margin-top: 26px; padding: 16px 22px 16px 18px; border-radius: 10px; background: var(--paper-raised); color: inherit; text-decoration: none; }
+.shufang-next__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.shufang-next__tag { font-size: 0.82rem; letter-spacing: 0.1em; color: color-mix(in srgb, var(--cinnabar-pure) 78%, var(--ink)); }
+.shufang-next__title { font-family: var(--font-serif); font-size: 1.34rem; color: var(--ink); }
+.shufang-next__at { font-size: 0.88rem; color: var(--ink-soft); }
+.shufang-next__go { margin-left: auto; font-size: 1.6rem; color: var(--ink-faint); transition: transform 0.18s ease, color 0.18s ease; }
+.shufang-next:hover .shufang-next__go { color: var(--cinnabar-pure); transform: translateX(4px); }
 
-.shufang-chapters { padding: 2px 2px 20px; }
+/* 案头一句 */
+.shufang-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 14px; margin: 30px 0 0; padding: 4px 12px; text-align: center; text-decoration: none; }
+.shufang-line q { quotes: none; font-family: var(--font-serif); font-size: 1.16rem; line-height: 1.8; letter-spacing: 0.06em; color: var(--ink); }
+.shufang-line span { font-size: 0.82rem; color: var(--ink-soft); }
+.shufang-line:hover q { color: var(--cinnabar-pure); }
+
+/* 线装书:书衣是实物的颜色,题签、订线、丝带不随主题变,深色里只压暗书衣 */
+.cover { --cloth: color-mix(in srgb, var(--accent) 86%, #1d1a16); position: relative; display: block; width: 100%; aspect-ratio: 3 / 4.1; border-radius: 2px 3px 3px 2px; overflow: hidden; background: linear-gradient(100deg, rgb(255 255 255 / 0.1), transparent 30%, rgb(0 0 0 / 0.1)), var(--cloth); box-shadow: 1px 1px 0 #efe6d2, 2px 2px 0 #cfc4ac, 3px 3px 0 #efe6d2, 4px 5px 10px rgb(30 22 12 / 0.24); }
+[data-theme='dark'] .cover { --cloth: color-mix(in srgb, var(--accent) 52%, #17140f); box-shadow: 1px 1px 0 #a99f8b, 2px 2px 0 #6f675a, 3px 3px 0 #a99f8b, 4px 5px 12px rgb(0 0 0 / 0.5); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .cover { --cloth: color-mix(in srgb, var(--accent) 52%, #17140f); box-shadow: 1px 1px 0 #a99f8b, 2px 2px 0 #6f675a, 3px 3px 0 #a99f8b, 4px 5px 12px rgb(0 0 0 / 0.5); } }
+.cover i { font-style: normal; }
+.cover__slip { position: absolute; top: 7%; left: 9%; max-height: 74%; padding: 0.5em 0.26em; border: 1px solid #c9bb9a; outline: 2px solid #f7f0df; background: #f7f0df; color: #2b2620; font-family: var(--font-serif); font-size: 0.98rem; line-height: 1.16; letter-spacing: 0.08em; writing-mode: vertical-rl; white-space: nowrap; }
+.cover__slip--long { font-size: 0.8rem; letter-spacing: 0.02em; }
+.cover__art { position: absolute; right: -6%; bottom: -4%; width: 122%; aspect-ratio: 1; background: #f8efd9; opacity: 0.95; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.cover__gua { position: absolute; right: 20%; bottom: 10%; width: 42%; display: flex; flex-direction: column; gap: 5px; opacity: 0.85; }
+.cover__gua b { height: 5px; background: #f4ead2; }
+.cover__gua b.is-yin { background: linear-gradient(to right, #f4ead2 42%, transparent 42% 58%, #f4ead2 58%); }
+.cover__thread { position: absolute; inset: 0 0 0 auto; width: 8%; border-left: 1px solid rgb(247 240 223 / 0.6); background: linear-gradient(rgb(247 240 223 / 0.6), rgb(247 240 223 / 0.6)) 0 12% / 100% 1px no-repeat, linear-gradient(rgb(247 240 223 / 0.6), rgb(247 240 223 / 0.6)) 0 37% / 100% 1px no-repeat, linear-gradient(rgb(247 240 223 / 0.6), rgb(247 240 223 / 0.6)) 0 63% / 100% 1px no-repeat, linear-gradient(rgb(247 240 223 / 0.6), rgb(247 240 223 / 0.6)) 0 88% / 100% 1px no-repeat; }
+.cover__ribbon { position: absolute; top: 0; right: 17%; width: 7px; height: calc(var(--f) * 100%); background: #e2b657; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4px), 0 100%); box-shadow: 0 0 2px rgb(0 0 0 / 0.3); }
+.cover__seal { position: absolute; top: 7%; right: 16%; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 3px; background: #b92b27; box-shadow: 0 0 0 1px #f7f0df; color: #fbf3e2; font-family: var(--font-serif); font-size: 0.86rem; }
+.cover--small { flex: none; width: 74px; }
+.cover--small .cover__slip { font-size: 0.66rem; }
+.cover--small .cover__slip--long { font-size: 0.56rem; }
+.cover--small .cover__ribbon { width: 5px; }
+
+/* 书架:每格一段搁板,末一格的搁板拉到头 */
+.shufang-list { margin-top: 44px; }
+.shufang-list__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.shufang-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); grid-auto-flow: dense; margin-top: 10px; overflow: hidden; }
+.shufang-vol { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 18px 0 20px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.shufang-vol__stand { position: relative; display: block; width: 100%; padding: 0 17px 7px; }
+.shufang-vol__stand::after { content: ''; position: absolute; left: 0; right: -1px; bottom: -3px; height: 9px; background: linear-gradient(#a98158, #8a6440 60%, #6d4c2f); }
+[data-theme='dark'] .shufang-vol__stand::after { background: linear-gradient(#5d4631, #473524 60%, #33261a); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .shufang-vol__stand::after { background: linear-gradient(#5d4631, #473524 60%, #33261a); } }
+.shufang-vol:has(+ .shufang-shelf__rest) .shufang-vol__stand::after { right: -1000px; }
+.shufang-shelf__rest { display: none; }
+.shufang-vol .cover { transition: transform 0.2s ease; transform-origin: bottom; }
+.shufang-vol:hover .cover, .shufang-vol.is-open .cover { transform: translateY(-7px); }
+.shufang-vol__title { margin-top: 16px; padding: 0 6px; font-family: var(--font-serif); font-size: 0.98rem; line-height: 1.4; color: var(--ink); }
+.shufang-vol.is-open .shufang-vol__title { color: color-mix(in srgb, var(--cinnabar-pure) 78%, var(--ink)); }
+.shufang-vol__n { margin-top: 2px; font-size: 0.78rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.shufang-vol--offer .cover { opacity: 0.72; }
+.shufang-vol--offer:hover .cover { opacity: 1; }
+.shufang-vol--offer .shufang-vol__n { color: color-mix(in srgb, var(--cinnabar-pure) 78%, var(--ink)); }
+@media (prefers-reduced-motion: reduce) { .shufang-vol .cover, .shufang-next__go { transition: none; } }
+
+.shufang-chapters { grid-column: 1 / -1; margin: 0 0 18px; padding: 10px 18px 12px; border-radius: 10px; background: var(--paper-raised); }
 .shufang-chapters__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 0.82rem; color: var(--ink-soft); }
 .shufang-chapters__bar .btn-text { flex: none; min-height: 40px; color: var(--ink); }
 .shufang-chapters__group { margin-bottom: 12px; }
@@ -45,8 +82,7 @@
 .shufang-offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 22px 0 0; font-size: 0.86rem; color: var(--ink-soft); }
 .shufang-offer__btn { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 18px; background: none; color: var(--ink); font: inherit; font-family: var(--font-serif); cursor: pointer; }
 .shufang-offer__btn:hover { border-color: var(--cinnabar-pure); color: var(--cinnabar-pure); }
-.shufang-edit { display: flex; justify-content: center; margin: 18px 0 0; }
-.shufang-edit__btn { min-height: 44px; padding: 0 20px; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 0.9rem; letter-spacing: 0.08em; cursor: pointer; }
+.shufang-edit__btn { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 0.9rem; letter-spacing: 0.08em; cursor: pointer; }
 .shufang-edit__btn:hover { color: var(--cinnabar-pure); }
 .shufang-picker { padding: 12px 0 8px; }
 .shufang-picker__group { margin-top: 10px; }
@@ -59,41 +95,46 @@
 .shufang-picker__book { font-family: var(--font-serif); font-size: 0.96rem; color: var(--ink); }
 .shufang-picker .switch { flex: none; }
 
-.shufang-kept { margin-top: 44px; }
-.shufang-kept ul { list-style: none; margin: 0; padding: 0; }
-.shufang-kept li { border-bottom: 1px solid var(--line); }
-.shufang-kept li a { display: flex; flex-direction: column; gap: 4px; padding: 13px 2px; text-decoration: none; }
-.shufang-kept__text { font-family: var(--font-serif); font-size: 0.98rem; line-height: 1.7; color: var(--ink); }
+/* 收藏与批注:一条一张笺,底色带一点那本书所属一组的颜色 */
+.shufang-kept { margin-top: 52px; }
+.shufang-kept ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; }
+.shufang-kept li a { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; height: 100%; padding: 16px 18px 13px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 9%, var(--paper)); text-decoration: none; }
+.shufang-kept__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; font-family: var(--font-serif); font-size: 0.98rem; line-height: 1.75; color: var(--ink); }
 .shufang-kept li a:hover .shufang-kept__text { color: var(--cinnabar-pure); }
-.shufang-kept__meta { font-size: 0.78rem; color: var(--ink-soft); }
+.shufang-kept__meta { font-size: 0.78rem; color: color-mix(in srgb, var(--accent) 55%, var(--ink-soft)); }
 .shufang-kept .btn-text { min-height: 44px; }
-/* 读了多久:原研读统计页并进来的一段。热力图在这一页用墨色,不用朱 */
-.shufang-time { margin-top: 52px; padding-top: 30px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+/* 读了多久:原研读统计页并进来的一段。热力图在这一页用竹青,不用朱 */
+.shufang-time { margin-top: 52px; scroll-margin-top: 72px; }
 .shufang-time__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .shufang-time__head .shufang__h2 { margin: 0; }
 .shufang-time__wins { display: flex; gap: 2px; margin-inline: -10px; }
 .shufang-time__wins button { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 0.86rem; cursor: pointer; }
 .shufang-time__wins button[aria-pressed='true'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--cinnabar-pure); text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .shufang-time__sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 14px 0 18px; }
-.shufang-time__sum strong { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 500; color: var(--ink); }
+.shufang-time__sum strong { font-family: var(--font-serif); font-size: 2.1rem; font-weight: 500; color: var(--ink); }
 .shufang-time__sum span { font-size: 0.86rem; color: var(--ink-soft); }
 .shufang-time__none { margin: 14px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
 .shufang-time__books, .shufang-time__recent { list-style: none; margin: 0; padding: 0; }
-.shufang-time__books li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; border-bottom: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.shufang-time__books li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; font-size: 0.8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.shufang-time__books li::before, .shufang-time__books li::after { content: ''; position: absolute; left: 0; bottom: 3px; height: 4px; border-radius: 2px; }
+.shufang-time__books li::before { width: 100%; background: var(--line); opacity: 0.6; }
+.shufang-time__books li::after { width: calc(var(--w) * 100%); background: var(--accent); }
 .shufang-time__books li > :first-child { padding: 8px 0; font-family: var(--font-serif); font-size: 0.98rem; color: var(--ink); text-decoration: none; }
 .shufang-time__books li > a:hover { color: var(--cinnabar-pure); }
 .shufang-time__sub { margin: 30px 0 12px; font-family: var(--font-serif); font-size: 0.92rem; font-weight: 500; letter-spacing: 0.06em; color: var(--ink-soft); }
-.shufang-time .read-heat { --cinnabar: var(--ink); --cinnabar-pure: var(--ink); }
+.shufang-time .read-heat { --cinnabar: var(--confucian); --cinnabar-pure: var(--confucian); }
+.shufang-time__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 44px; }
 .shufang-time__recent li { border-bottom: 1px solid var(--line); }
 .shufang-time__recent a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 12px; min-height: 46px; padding: 6px 0; text-decoration: none; font-family: var(--font-serif); font-size: 0.96rem; color: var(--ink); }
 .shufang-time__recent a:hover { color: var(--cinnabar-pure); }
 .shufang-time__recent a span:last-child { font-family: var(--font-body, inherit); font-size: 0.8rem; color: var(--ink-soft); }
-.shufang-time > .btn-text { min-height: 44px; color: var(--ink-soft); }
+.shufang-time .btn-text { min-height: 44px; color: var(--ink-soft); }
 .shufang-time__note { margin: 20px 0 0; font-size: 0.78rem; line-height: 1.8; color: var(--ink-soft); }
 
-.shufang-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 40px 0 0; font-size: 0.86rem; line-height: 2.4; color: var(--ink-soft); }
+.shufang-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin: 48px 0 0; padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.86rem; line-height: 2.4; color: var(--ink-soft); }
+.shufang-foot b { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; color: var(--ink); }
 .shufang-foot a { color: inherit; text-decoration: none; }
-.shufang-foot a:hover { color: var(--cinnabar-pure); }
+.shufang-foot a:hover, .shufang-foot a:hover b { color: var(--cinnabar-pure); }
 .shufang-note { max-width: 36em; margin: 6px auto 0; font-size: 0.78rem; line-height: 1.8; text-align: center; color: var(--ink-soft); }
 
 .study-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 14px 0 0; }
@@ -104,7 +145,17 @@
 .study-toggle__more:hover { color: var(--cinnabar); }
 
 @media (max-width: 560px) {
-  .shufang-head { margin: 26px 0 34px; }
+  .shufang-scene { aspect-ratio: 1.6; object-position: 42% 50%; }
+  .shufang-plaque { gap: 12px; padding: 0 6px; }
+  .shufang-plaque__avatar { margin-top: -30px; }
+  .shufang__title { font-size: 1.36rem; }
+  .shufang-next { gap: 16px; padding: 14px; }
+  .shufang-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shufang-vol__stand { padding-inline: 9px; }
+  .shufang-vol__title { font-size: 0.9rem; }
+  .cover__slip { font-size: 0.84rem; }
+  .cover__slip--long { font-size: 0.68rem; }
+  .shufang-time__cols { grid-template-columns: minmax(0, 1fr); }
   .shufang-picker__books { grid-template-columns: 1fr; }
 }
 .home-hero ~ .study-toggle, .home-hero .study-toggle { justify-content: center; }
