@@ -99,6 +99,8 @@ export default function BookOutline({ corpus, slug, basePath, volumes, beforeToc
       </p>
       <p className="dao-text-brief">{meta.brief}</p>
       {meta.howto && <p className="book-howto"><span className="book-howto__tag">读法</span>{meta.howto}</p>}
+      <DaoduEntry corpus={corpus} slug={slug} bookTitle={meta.title} line />
+      {meta.authorNote && <details className="book-home__author"><summary>撰人小传</summary><p>{meta.authorNote}</p></details>}
       <StudyToggle key={`${corpus}:${slug}`} corpus={corpus} slug={slug} done={read.size} count={meta.sections} unit={meta.sectionUnit} />
       {meta.dubious && <p className="dubious-badge">⚠ 托名·真伪存疑：学界多判为现代伪作。本站作文献批判材料研读，非处世权术教程。</p>}
       {meta.caveat && !meta.dubious && <p className="caveat-badge">⚠ {meta.caveat}——详见撰人小传，本站作文献存疑研读。</p>}
@@ -117,10 +119,6 @@ export default function BookOutline({ corpus, slug, basePath, volumes, beforeToc
               </div>
             </>
           ) : headText}
-        </div>
-        <div className="dao-text-aside">
-          {meta.authorNote && <p className="dao-text-authornote">{meta.authorNote}</p>}
-          <DaoduEntry corpus={corpus} slug={slug} bookTitle={meta.title} />
         </div>
         {resumeCh > 0 && !hideResume && (
           <Link to={`${basePath}/${slug}/${resumeCh}`} className="dao-text-resume">

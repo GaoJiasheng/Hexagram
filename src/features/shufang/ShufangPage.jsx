@@ -4,12 +4,13 @@ import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import { useSettings } from '../yijing/SettingsContext.jsx'
 import {
-  getBookmarks, getCorpusMarks, getCorpusNotes, getHighlights, getReadPos, getReadRecent, getStudyList, saveChapterMarks, setInStudyList,
+  getBookmarks, getCorpusMarks, getCorpusNotes, getDivinations, getHighlights, getNotes, getProgress, getReadPos, getReadRecent, getStudyList, getStudyStats, saveChapterMarks, setInStudyList,
 } from '../yijing/storage.js'
 import { STUDY_BOOKS, STUDY_GROUPS, accentVar, bookOfSection, placeOf, studyBook } from './books.js'
 import { bookProgress, cheng, overall, percent } from './progress.js'
 import { progressContext } from './settle.js'
 import ReadTime from './ReadTime.jsx'
+import { LEARN_TOPICS } from '../yijing/learnTopics.js'
 import './shufang.css'
 
 // 我的书房(2027-01-01,owner:读者要看得到自己读了多少,但只统计自己挑的书;页面要雅,不打扰人)。
@@ -117,7 +118,9 @@ function collectKept() {
   const from = (kind) => (m) => { const at = placeOf(m.corpus, m.slug, m.ch); return at && { kind, at: m.at || '', text: m.text || m.snippet, sub: m.text ? m.snippet : '', place: at } }
   const hex = getBookmarks().map((id) => ({ kind: '收藏', at: '', text: `第 ${id} 卦`, sub: '', place: placeOf('yijing', 'hexagrams', id) }))
   const marks = [...Object.values(getCorpusMarks()).map(from('收藏')).filter(Boolean), ...hex]
-  const notes = Object.values(getCorpusNotes()).map(from('批注')).filter(Boolean)
+  // 早先写在整卦上的笔记(写入面已下线)也列进来,别让人找不到
+  const guaNotes = Object.entries(getNotes()).filter(([, n]) => n?.text).map(([id, n]) => ({ kind: '笔记', at: n.updatedAt || '', text: n.text, sub: '', place: placeOf('yijing', 'hexagrams', Number(id)) })).filter((n) => n.place)
+  const notes = [...Object.values(getCorpusNotes()).map(from('批注')).filter(Boolean), ...guaNotes]
   return { marks, notes, all: [...marks, ...notes].sort((a, b) => b.at.localeCompare(a.at)) }
 }
 
@@ -137,6 +140,9 @@ export default function ShufangPage() {
   const books = useMemo(() => STUDY_BOOKS.filter((b) => list[b.key]).sort((a, b) => (list[a.key].at || '').localeCompare(list[b.key].at || '')), [list])
   const prog = useMemo(() => new Map(books.map((b) => [b.key, bookProgress(b, ctx)])), [books, ctx])
   const kept = useMemo(collectKept, [])
+  // 易经那一组自己的两样:推演记录、学堂读到第几篇(/me)
+  const yi = useMemo(() => { const r = getProgress()?.read || {}; return { div: getDivinations().length, learn: LEARN_TOPICS.filter((t) => r[t.id]).length } }, [])
+  const unsaved = useMemo(() => { const s = getStudyStats(); return !s.exported && s.total >= 8 ? s.total : 0 }, [])
   const lines = useMemo(() => Object.keys(getHighlights()).length, [])
   // 读过、还没放进书单的:按读的时间多少排,挑书时先给出来
   const seen = useMemo(() => {
@@ -228,10 +234,13 @@ export default function ShufangPage() {
       <p className="shufang-foot">
         <span>收藏 {kept.marks.length}</span><span>批注 {kept.notes.length}</span>
         <Link to="/zhaji">划线 {lines} ›</Link>
+        <Link to="/me">易经推演记录 {yi.div} ›</Link>
+        <Link to="/me#xuetang">学堂 {yi.learn} / {LEARN_TOPICS.length} ›</Link>
       </p>
       <p className="shufang-note">
         一章停够了时间、又读到了末尾，就算读过；算错了，点开那本书可以自己改。
         {user ? '书单和读过的章跟着账号走。' : '现在只记在这台设备上，登录后跟着账号走。'}
+        {!user && unsaved > 0 && `已经攒了 ${unsaved} 处收藏与批注，可在设置的「数据管理」里导出一份备份。`}
       </p>
     </div>
   )

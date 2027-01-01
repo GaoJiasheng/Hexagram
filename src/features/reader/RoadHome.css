@@ -1,4 +1,4 @@
-/* 读经站组首页 · 路线版(RoadHome.jsx)。颜色只走 token;主色只用在这条线、当前一步和链接上。 */
+/* 各组首页(homeParts.jsx / RoadHome.jsx 及各组自己的首页)。颜色只走 token;主色只用在这条线、当前一步和链接上。 */
 .road-home { --road: color-mix(in srgb, var(--cinnabar) 52%, var(--line)); --node: 46px; display: flex; flex-direction: column; }
 .road-home .page-header { margin-bottom: 18px; }
 
@@ -7,6 +7,8 @@
 .school-line__title { flex: none; font-family: var(--font-serif); color: var(--cinnabar); border-bottom: 1px solid color-mix(in srgb, var(--cinnabar) 40%, transparent); }
 .school-line__sub { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .school-line__go { flex: none; color: var(--cinnabar); }
+
+.road-disclaimer { margin: 0 0 16px; padding-left: 10px; border-left: 2px solid var(--line); font-size: 0.82rem; line-height: 1.75; color: var(--ink-soft); }
 
 /* 接着读:一行 */
 .road-resume { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0; padding: 0 2px; border-block: 1px solid var(--line); font-size: 0.88rem; color: var(--ink-soft); }
@@ -23,14 +25,15 @@
 .road-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-bottom: 20px; }
 .road-head__title { margin: 0; font-family: var(--font-serif); font-size: 1.3rem; font-weight: 500; color: var(--ink); }
 .road-head__basis { margin: 0; font-size: 0.82rem; line-height: 1.7; color: var(--ink-soft); }
-.road-head__basis .shelf-basis__label { color: var(--ink-soft); }
+.road-head__label { margin-right: 8px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 3px; font-size: 0.72rem; }
+.road-head__src { margin-left: 8px; color: var(--cinnabar); text-decoration: none; white-space: nowrap; }
 
 /* 主线:序号串在线上。线画在每一步的 ::before 里,最后一步的线走到右边再往下拐,接分叉 */
 .road-steps { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .road-step { position: relative; min-width: 0; }
 .road-step::before { content: ''; position: absolute; left: var(--node); right: 0; top: calc(var(--node) / 2 - 1px); bottom: 0; border: 0 none var(--road); border-top: 2px solid var(--road); }
 .road-step:last-child::before { display: none; }
-.road--forks .road-step:last-child::before { display: block; border-right: 2px solid var(--road); border-top-right-radius: 20px; }
+.road-steps--fork .road-step:last-child::before { display: block; border-right: 2px solid var(--road); border-top-right-radius: 20px; }
 .road .road-step--done::before { border-color: var(--cinnabar); }
 /* 快到下一步时一个箭头,指明往哪边走 */
 .road-step:not(:last-child)::after { content: ''; position: absolute; right: 9px; top: calc(var(--node) / 2 - 5px); width: 8px; height: 8px; border: solid var(--cinnabar); border-width: 2px 2px 0 0; transform: rotate(45deg); }
@@ -47,6 +50,7 @@
 .road-step__link:hover .road-step__title, .road-row:hover .road-row__title { white-space: nowrap; color: var(--cinnabar); }
 
 .road-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 0.78rem; color: var(--ink-soft); }
+.road-meta__label { color: var(--cinnabar); }
 .road-meta__caveat { padding: 0 5px; border: 1px solid var(--line); border-radius: 3px; }
 .road-meta__dubious { color: var(--cinnabar-pure); font-weight: 600; }
 .road-meta__read { color: var(--cinnabar); }
@@ -72,6 +76,59 @@
 .road-more__books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
 @media (max-width: 980px) { .road-more__books { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* 命理:一条竖线串六站 */
+.road-stages { margin: 0; padding: 0; list-style: none; }
+.road-stage { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); padding-bottom: 30px; }
+.road-stage::before { content: ''; position: absolute; left: calc(var(--node) / 2 - 1px); top: var(--node); bottom: 0; border-left: 2px solid var(--road); }
+.road-stage:last-child { padding-bottom: 0; }
+.road-stage:last-child::before { display: none; }
+.road-stage--now .road-step__no { border-color: var(--cinnabar); background: var(--cinnabar); color: var(--paper); }
+.road-stage__body { min-width: 0; padding-top: 5px; }
+.road-stage__body .road-step__sign { display: block; margin: 0; padding: 0; }
+.road-stage__title { margin: 0; font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; line-height: 1.45; color: var(--ink); }
+.road-stage__title a { color: inherit; text-decoration: none; }
+.road-stage__title a:hover { color: var(--cinnabar); }
+.road-stage__books { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 0 32px; }
+
+/* 易经首页 */
+.home-page.road-home .home-hero { padding: 34px 0 20px; }
+.home-guides { display: flex; flex-direction: column; align-items: center; }
+.home-guides .road-doors-line { justify-content: center; }
+.home-guides .study-toggle { justify-content: center; }
+
+/* 书头:里面那几行不许把窄屏撑宽 */
+.road-home .book-head > * { min-width: 0; }
+@media (max-width: 720px) {
+  .road-home .book-head { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .road-home .book-head__art .book-art { width: 112px !important; height: 112px !important; }
+}
+
+/* 书头里的撰人小传:收着,点开看 */
+.book-home__author { margin-top: 10px; font-size: 0.88rem; color: var(--ink-soft); }
+.book-home__author summary { cursor: pointer; }
+.book-home__author p { margin: 8px 0 0; line-height: 1.8; }
+.road-home .book-home__book { margin: 22px 0 20px; padding: 0; border: 0; border-radius: 0; background: none; }
+
+/* 不排先后的组:几区并排,不编号、不画线 */
+.road-zones { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); grid-template-rows: auto auto 1fr; gap: 0 32px; }
+.road-zone { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; grid-template-rows: subgrid; grid-row: span 3; min-width: 0; padding-top: 12px; border-top: 2px solid var(--road); }
+.road-zone--dubious { border-top-style: dashed; }
+@media (max-width: 980px) { .road-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; row-gap: 28px; } }
+
+/* 门道 */
+.road-doors { margin-top: 38px; }
+.road-doors .road-head__title { margin-bottom: 10px; }
+.road-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px; margin-bottom: 16px; }
+.road-cards__item { display: flex; flex-direction: column; gap: 3px; padding: 10px 0 12px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.road-cards__title { font-family: var(--font-serif); font-size: 1.08rem; }
+.road-cards__title small { margin-left: 10px; font-size: 0.78rem; color: var(--cinnabar); }
+.road-cards__sub { font-size: 0.82rem; line-height: 1.65; color: var(--ink-soft); }
+.road-cards__item:hover .road-cards__title { color: var(--cinnabar); }
+.road-doors-line { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 0; font-size: 0.88rem; }
+.road-doors-line a { color: var(--ink-soft); text-decoration: none; }
+.road-doors-line a:hover { color: var(--cinnabar); }
+.road-doors-line small { margin-left: 5px; font-size: 0.76rem; color: var(--ink-soft); }
+
 /* 手机:线竖过来,一路到底 */
 @media (max-width: 720px) {
   .road-home { --node: 40px; --in: 56px; }
@@ -79,8 +136,10 @@
   .road-resume__more { display: none; }
   .road-resume__main { flex: 1; }
   .road-resume__go { margin-left: auto; }
+  .road-zones { grid-template-columns: 1fr; }
+  .road-stage { grid-template-columns: var(--in) minmax(0, 1fr); }
   .road-steps, .road-branches { grid-template-columns: 1fr; grid-template-rows: none; }
-  .road-step::before, .road--forks .road-step:last-child::before { left: calc(var(--node) / 2 - 1px); right: auto; top: var(--node); bottom: 0; border: 0; border-left: 2px solid var(--road); border-radius: 0; }
+  .road-step::before, .road-steps--fork .road-step:last-child::before { left: calc(var(--node) / 2 - 1px); right: auto; top: var(--node); bottom: 0; border: 0; border-left: 2px solid var(--road); border-radius: 0; }
   .road-step:not(:last-child)::after { right: auto; left: calc(var(--node) / 2 - 5px); top: auto; bottom: 9px; transform: rotate(135deg); }
   .road-more__books { grid-template-columns: 1fr; }
   .road-step__link { grid-template-columns: var(--in) 1fr; padding: 0 0 22px; }

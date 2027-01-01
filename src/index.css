@@ -351,10 +351,12 @@ button { cursor: pointer; font-family: var(--font-serif); color: inherit; }
 }
 
 .nav-icon-btn:hover { color: var(--ink); background: var(--cinnabar-bg); }
+.nav-shufang-btn { text-decoration: none; }
+.nav-shufang-btn.active { color: var(--cinnabar); }
 .nav-text-btn { width: auto; padding: 0 8px; font-family: var(--font-serif); font-size: 0.95rem; letter-spacing: 0.05em; }
-/* 手机(≤640):顶栏只留 印章 / 搜索 / 设置;「跋」走首页缘起块的链接,「我的」走底栏(T5/T8,2026-10-01) */
+/* 手机(≤640):顶栏只留 印章 / 搜索 / 设置;「跋」走首页缘起块的链接,书房走底栏(没有底栏的页面——首页、书房等——仍留在顶栏) */
 @media (max-width: 640px) {
-  .nav-colophon-btn, .nav-me-btn { display: none; }
+  .nav-colophon-btn, body:has(.mobile-nav) .nav-shufang-btn { display: none; }
 }
 
 .nav-search-expanded {
@@ -411,7 +413,7 @@ button { cursor: pointer; font-family: var(--font-serif); color: inherit; }
 /* 「搜索」项是 button,不重置就带浏览器默认的灰底方框,与旁边两项不一个样 */
 button.mobile-nav__item { border: 0; background: none; font-family: inherit; line-height: inherit; cursor: pointer; }
 
-.mobile-nav__icon { font-size: 1.1rem; }
+.mobile-nav__icon { display: flex; align-items: center; height: 1.55rem; font-size: 1.1rem; }
 
 /* ── Footer ────────────────────────────────────────────────── */
 
@@ -1111,9 +1113,6 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 
 /* 首页四个模块展开(2026-10-01,替代原「四个入口」卡):
    六十四卦全列 / 六法 / 五部经传 / 八经卦 + 学堂十二篇 */
-.home-guides { display: flex; flex-direction: column; gap: 0; }
-.home-guides .school-entry { margin-bottom: 10px; }
-.home-guides .daodu-entry:not(.school-entry) { margin-top: 0; }
 
 .home-block { padding-top: 22px; border-top: 1px solid var(--line); }
 .home-block__head { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 6px; align-items: baseline; margin-bottom: 16px; }
@@ -2198,23 +2197,9 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 .chapter-notes__note { flex: 1; min-width: 0; margin: 0; color: var(--ink-soft); }
 
 /* 读经站「我的」(Tier 2) */
-.corpus-me { max-width: var(--read-w); margin: 0 auto; }
-.corpus-me__empty { padding: 36px 0; text-align: center; line-height: 1.7; }
-.corpus-me__section { margin-top: 28px; }
 /* 里程碑 + 备份提示(#149) */
-.me-milestone { margin: 4px 0 0; font-size: 0.9rem; color: var(--cinnabar); }
-.me-backup { margin: 12px 0 0; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--cinnabar) 35%, var(--line)); border-radius: 6px; background: color-mix(in srgb, var(--cinnabar) 5%, transparent); font-size: 0.84rem; line-height: 1.7; color: var(--ink-soft); }
 
 /* 铁律/真伪声明横幅(#149)——从 page-subtitle 一行升为独立横幅,权重够、不被略过 */
-.shelf-disclaimer { margin: 4px 0 18px; padding: 10px 14px; border-left: 3px solid var(--cinnabar); border-radius: 0 5px 5px 0; background: color-mix(in srgb, var(--cinnabar) 6%, transparent); font-size: calc(0.84rem * var(--read-scale)); line-height: 1.7; color: var(--ink-soft); }
-.corpus-me__title { font-size: 0.95rem; color: var(--ink-soft); margin: 0 0 12px; font-weight: 600; }
-.corpus-me__list { display: flex; flex-direction: column; gap: 8px; }
-.corpus-me__row { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); text-decoration: none; transition: border-color 0.15s; }
-.corpus-me__row:hover { border-color: var(--cinnabar); }
-.corpus-me__book { font-family: var(--font-serif); font-size: 1rem; color: var(--ink); }
-.corpus-me__snippet { font-family: var(--font-serif); font-size: 0.92rem; color: var(--ink); line-height: 1.6; }
-.corpus-me__note-text { font-size: 0.9rem; color: var(--ink); line-height: 1.6; }
-.corpus-me__meta { font-size: 0.78rem; color: var(--cinnabar); }
 
 /* ── Basics Page ────────────────────────────────────────────── */
 
@@ -2378,27 +2363,8 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 
 .tab-content { min-height: 300px; }
 
-.bookmarks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 12px;
-}
 
-.notes-list { display: flex; flex-direction: column; gap: 8px; }
 
-.note-item {
-  display: block;
-  padding: 14px 16px;
-  background: var(--paper-raised);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  text-decoration: none !important;
-  color: var(--ink);
-  transition: border-color 0.15s;
-}
-.note-item:hover { border-color: var(--ochre); }
-.note-item__header { display: flex; justify-content: space-between; margin-bottom: 6px; }
-.note-item__preview { margin: 0; font-size: 0.875rem; color: var(--ink-soft); }
 
 .div-list { display: flex; flex-direction: column; gap: 6px; }
 
@@ -2485,7 +2451,6 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 }
 
 /* Settings */
-.settings-page { max-width: 500px; }
 /* 全站设置浮层(Tier 0) */
 .settings-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.3); display: flex; align-items: flex-start; justify-content: center; padding: 10vh 16px 16px; backdrop-filter: blur(2px); overflow-y: auto; }
 .settings-sheet { width: 100%; max-width: 460px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
@@ -3813,46 +3778,6 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 .dao-book__status { order: -1; align-self: flex-start; margin-bottom: 2px; line-height: 1.5; font-size: calc(0.68rem * var(--read-scale)); padding: 1px 7px; border-radius: 3px; border: 1px solid var(--line); color: var(--ink-faint); }
 .dao-book__status--done { color: var(--cinnabar); border-color: currentColor; }
 
-/* 观数(命理研习)组首页——学习路径图,不是书架:学堂 → 入门 → 进阶三书(格局/旺衰/调候)分叉
-   → 汇合 → 集大成 → 源头,书卡沿用 .dao-book 系列;新增的只是「路」本身的骨架与连接线。 */
-.mingli-path { display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
-.mingli-path__level { display: flex; flex-direction: column; align-items: center; width: 100%; }
-.mingli-path__row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; width: 100%; }
-.mingli-path__cell { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px; }
-.mingli-path__row--triple .mingli-path__cell { flex: 1 1 240px; max-width: 300px; }
-.mingli-path__row--quad .mingli-path__cell { flex: 1 1 200px; max-width: 250px; }
-.mingli-path__card { width: 100%; flex: 1; }
-.mingli-path__shape { align-self: stretch; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px dashed color-mix(in srgb, var(--cinnabar) 45%, transparent); border-radius: 8px; font-size: 0.86rem; color: var(--cinnabar); text-decoration: none; background: color-mix(in srgb, var(--cinnabar) 4%, transparent); }
-.mingli-path__shape:hover { background: color-mix(in srgb, var(--cinnabar) 10%, transparent); border-style: solid; }
-.mingli-path__shape-tag { font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; }
-.mingli-path__gate--tool { border-style: dashed; }
-/* 学堂入口:圆角药丸,不与下方的书卡同形——它是「门」不是「书」 */
-.mingli-path__gate { display: flex; align-items: center; gap: 10px; padding: 12px 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper-raised); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
-.mingli-path__gate:hover { border-color: var(--cinnabar); transform: translateY(-1px); }
-.mingli-path__gate-tag { font-size: calc(0.7rem * var(--read-scale)); color: var(--ink-faint); }
-.mingli-path__gate-title { font-family: var(--font-serif); font-size: calc(1.05rem * var(--read-scale)); color: var(--ink); }
-.mingli-path__gate-arrow { color: var(--cinnabar); }
-/* 「格局/旺衰/调候」镜头标签——书卡左上角 */
-/* 流派标签(格局/旺衰/调候):原先绝对定位在左上角,正好压在书名上 —— 改成书名上方的一行 */
-.mingli-path__lens { display: inline-block; margin: 0 0 8px; font-size: calc(0.72rem * var(--read-scale)); padding: 2px 10px; border-radius: 10px; background: var(--cinnabar-bg); color: var(--cinnabar); letter-spacing: 0.08em; }
-.mingli-branch { margin: 48px auto 0; max-width: 1080px; border-top: 1px solid var(--line); padding-top: 24px; }
-.mingli-branch__title { text-align: center; font-size: calc(1.1rem * var(--read-scale)); letter-spacing: 0.2em; font-weight: 600; margin: 0; }
-.mingli-branch .mingli-path__note { margin-bottom: 18px; }
-.mingli-path__note { max-width: 640px; margin: 14px auto 0; text-align: center; font-size: calc(0.82rem * var(--read-scale)); line-height: 1.8; color: var(--ink-soft); }
-/* 连接线:普通一段(单书 → 单书)是一条竖线;分叉/汇合段是一条内联 SVG(桌面),
-   窄屏隐藏 SVG 改回简单竖线(见下方 media query)——「相应简化」而不是消失。 */
-.mingli-path__connector { display: flex; justify-content: center; }
-.mingli-path__connector-line { width: 2px; height: 30px; background: var(--line); }
-.mingli-path__connector--branch { position: relative; width: 100%; }
-.mingli-path__fork { display: block; width: min(100%, 560px); height: 56px; margin: 0 auto; }
-
-@media (max-width: 768px) {
-  .mingli-path__fork { display: none; }
-  .mingli-path__connector--branch::before { content: ''; display: block; width: 2px; height: 30px; background: var(--line); margin: 0 auto; }
-  .mingli-path__row--triple { flex-direction: column; align-items: center; }
-  .mingli-path__row--triple .mingli-path__cell { max-width: 420px; width: 100%; flex: none; }
-}
-
 /* 观数 · 学堂单篇:上一篇/下一篇并排接力(learn-next 默认靠右单条,这里左右各一) */
 .learn-next--between { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
 .mingli-topic-num { margin: 0 0 4px; font-size: calc(0.78rem * var(--read-scale)); color: var(--ink-faint); }
@@ -4874,6 +4799,7 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 .book-home__others { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--ink-soft); }
 .book-home__others a { color: var(--ink); }
 /* 书少的组(≤ EXPAND_MAX_BOOKS 本)书架首页直接展开每本书:两本之间一道虚线隔开 */
+.shelf-disclaimer { margin: 4px 0 18px; padding: 10px 14px; border-left: 3px solid var(--cinnabar); border-radius: 0 5px 5px 0; background: color-mix(in srgb, var(--cinnabar) 6%, transparent); font-size: calc(0.84rem * var(--read-scale)); line-height: 1.7; color: var(--ink-soft); }
 .shelf-outline + .shelf-outline { margin-top: 34px; padding-top: 12px; border-top: 1px dashed var(--line); }
 @media (max-width: 900px) { .book-toc__poems { columns: 2; } }
 @media (max-width: 560px) { .book-toc__poems { columns: 1; } .book-home__book { padding: 14px 14px 12px; } }
@@ -4884,6 +4810,7 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 .read-heat__axis { fill: var(--ink-faint); font-size: 9px; font-family: var(--font-serif); }
 .read-heat__legend { position: sticky; left: 0; display: flex; align-items: center; gap: 4px; justify-content: flex-end; margin-top: 6px; font-size: 0.7rem; color: var(--ink-faint); }
 .read-heat__legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.me-section { margin: 34px 0 14px; font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; }
 .me-read-line { margin: 6px 0 0; font-size: 0.82rem; }
 .me-read-line a { color: var(--cinnabar); text-decoration: none; }
 .settings-read__row { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }

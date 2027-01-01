@@ -7,7 +7,10 @@ import { LEARN_TOPICS } from '../learnTopics.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import SchoolEntry from '../../reader/SchoolEntry.jsx'
 import StudyHomeEntry from '../../study/StudyHomeEntry.jsx'
-import BaseHomeEntry from '../../base/BaseHomeEntry.jsx'
+import { useConceptCards } from '../../base/BaseHomeEntry.jsx'
+import { RoadSteps } from '../../reader/homeParts.jsx'
+import { bookProgress } from '../../shufang/progress.js'
+import { progressContext } from '../../shufang/settle.js'
 import StudyToggle from '../../shufang/StudyToggle.jsx'
 import DaoduEntry from '../../reader/DaoduEntry.jsx'
 
@@ -65,6 +68,23 @@ export default function HomePage() {
   }, [])
 
   const hasHistory = recent.length > 0 || lastDiv || lastRead
+  const cards = useConceptCards('yijing')
+  // 四步各走到哪:学堂按读过的篇数,卦与十翼按「我的书房」的规则;推演没有读完一说
+  const [read] = useState(() => {
+    const ctx = progressContext()
+    const of = (slugs) => bookProgress({ sections: slugs.map((slug) => ({ corpus: 'yijing', slug })) }, ctx)
+    const f = (p) => (p.finished ? 1 : p.chars ? p.read / p.chars : 0)
+    const gua = of(['hexagrams']); const yi = of(CLASSICS_META.map((m) => m.key))
+    return { gua: f(gua), guaN: gua.done, yi: f(yi), yiN: yi.done, yiAll: yi.count }
+  })
+  const learnN = LEARN_TOPICS.filter((t) => learnProg?.read?.[t.id]).length
+  const meta = (all, got) => <span className="road-meta"><span>{all}</span>{got && <span className="road-meta__read">{got}</span>}</span>
+  const steps = [
+    { key: 'basics', to: '/basics', title: '八卦基础', why: '先认八个字母', brief: '八卦的象与德、爻位、消息与河洛。', f: learnN / LEARN_TOPICS.length, meta: meta(`学堂 ${LEARN_TOPICS.length} 篇`, learnN > 0 && `读过 ${learnN} 篇`) },
+    { key: 'gua', to: '/hexagrams', title: '六十四卦', why: '从乾坤读起', brief: '卦辞爻辞、彖传象传，逐句译注。', f: read.gua, meta: meta('64 卦', read.guaN > 0 && `读过 ${read.guaN} 卦`) },
+    { key: 'yi', to: '/classics', title: '经传通读', why: '回头看古人怎么总论', brief: '系辞、说卦、序卦、杂卦五部。', f: read.yi, meta: meta(`${read.yiAll} 章`, read.yiN > 0 && `读过 ${read.yiN} 章`) },
+    { key: 'tui', to: '/workbench', title: '卦变推演', why: '自己动手起一卦', brief: '只释卦象、列断辞依据，不断吉凶。', f: 0, meta: meta('六种起卦入口') },
+  ]
   const upper = allHexagrams.filter((h) => h.id <= 30)
   const lower = allHexagrams.filter((h) => h.id > 30)
 
@@ -77,18 +97,22 @@ export default function HomePage() {
   )
 
   return (
-    <div className="home-page">
+    <div className="home-page road-home">
       {/* Hero */}
       <section className="home-hero">
         <h1 className="home-hero__title">观 象</h1>
         <p className="home-hero__quote">观其象而玩其辞，观其变而玩其占。</p>
-        <div className="home-hero__actions">
-          <Link to="/hexagrams" className="btn btn--primary">浏览六十四卦</Link>
-          <Link to="/workbench" className="btn btn--secondary">开始推演</Link>
-          {/* 全站搜索不在首页占位:顶栏已有放大镜图标,/ 或 ⌘K 亦可触发 */}
-        </div>
-        <StudyToggle corpus="yijing" slug="hexagrams" />
       </section>
+      {/* 来路、前世今生各一行,读法与占辞卡再一行 */}
+      <div className="home-guides">
+        <SchoolEntry corpus="yijing" line />
+        <DaoduEntry corpus="yijing" slug="zhouyi" bookTitle="周易" line />
+        <nav className="road-doors-line" aria-label="另有">
+          <StudyHomeEntry corpus="yijing" slug="hexagrams" />
+          {cards.map((c) => <Link key={c.key} to={c.path}>{c.title}<small>{c.n} 张</small></Link>)}
+        </nav>
+        <StudyToggle corpus="yijing" slug="hexagrams" />
+      </div>
 
       {/* 继续研习 */}
       {hasHistory && (
@@ -115,87 +139,16 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 两层导读:一家之来路(易学怎么长成一门学问)+ 前世今生(《周易》这本书) */}
-      <section className="home-section home-guides">
-        <SchoolEntry corpus="yijing" />
-        <DaoduEntry corpus="yijing" slug="zhouyi" bookTitle="周易" />
-        <StudyHomeEntry corpus="yijing" slug="hexagrams" sub="六十四卦与十翼怎么排、经传互指、一爻的经传各处、大象六十四条。" />
-        <BaseHomeEntry corpus="yijing" />
+      {/* 从哪里读起:四步一条线,下面四块照这个次序展开(2027-01-01 改版) */}
+      <section className="road home-road" aria-label="从哪里读起">
+        <div className="road-head">
+          <h2 className="road-head__title">从哪里读起</h2>
+          <p className="road-head__basis"><span className="road-head__label">本站建议</span>先认八卦，再读卦，再读十翼，最后学推演。想先看哪一块，直接点进去就是。</p>
+        </div>
+        <RoadSteps steps={steps} />
       </section>
 
-      {/* ① 原文研读:六十四卦全列 */}
-      <section className="home-section home-block">
-        <SectionHead
-          title="原文研读"
-          note="六十四卦，一卦一页：卦画、卦辞爻辞与译文、彖传大象小象、字词注疏、卦主与纳甲、筮例与史事回链、白话深读。"
-          to="/hexagrams" more="六十四卦总览"
-        />
-        <h3 className="home-block__sub">上经 <span className="home-block__sub-note">乾至离 · 三十卦</span></h3>
-        <div className="home-hexgrid">{upper.map(renderHex)}</div>
-        <h3 className="home-block__sub">下经 <span className="home-block__sub-note">咸至未济 · 三十四卦</span></h3>
-        <div className="home-hexgrid">{lower.map(renderHex)}</div>
-        <div className="home-block__chips">
-          <span className="home-block__chips-label">总览另有四种看法</span>
-          {VIEWS.map(([v, label]) => (
-            <Link key={v} to={v === 'matrix' ? '/hexagrams' : `/hexagrams?view=${v}`} className="history-chip">{label}</Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ② 卦变推演:六法 */}
-      <section className="home-section home-block">
-        <SectionHead
-          title="卦变推演"
-          note="起卦 → 标动爻 → 读断法。工作台只释卦象、列断辞依据，不作吉凶断语；六种入口分「拼卦」与「起卦」两类。"
-          to="/workbench" more="进入工作台"
-        />
-        <div className="home-methods">
-          {METHODS.map((m) => (
-            <Link key={m.key} to={`/workbench?method=${m.key}`} className="home-method">
-              <span className="home-method__kind">{m.kind}</span>
-              <span className="home-method__title">{m.title}</span>
-              <span className="home-method__desc">{m.desc}</span>
-              {m.learn && (
-                <span className="home-method__learn">学堂有讲</span>
-              )}
-            </Link>
-          ))}
-        </div>
-        <div className="home-block__chips">
-          <Link to="/basics/tuiyan" className="history-chip">推演入门 · 先读这篇</Link>
-          <Link to="/workbench?gua=1&dong=5" className="history-chip">示范：乾之大有（九五动）</Link>
-          <Link to="/shili" className="history-chip">春秋筮例 · 二十一条</Link>
-          <Link to="/me" className="history-chip">我的占例</Link>
-        </div>
-      </section>
-
-      {/* ③ 经传通读:十翼 */}
-      <section className="home-section home-block">
-        <SectionHead
-          title="经传通读"
-          note="十翼之中，彖传、象传、文言随各卦附读；系辞、说卦、序卦、杂卦五部在此通读，每章带译文、锚定注疏与白话。"
-          to="/classics" more="经传目录"
-        />
-        <div className="home-classics">
-          {CLASSICS_META.map((b) => {
-            const done = readProg[b.key] || 0
-            return (
-              <Link key={b.key} to={`/classics/${b.key}/${done || 1}`} className="home-classic">
-                <span className="home-classic__title">{b.title}</span>
-                <span className="home-classic__meta">{b.chapters} 章{done > 0 ? ` · 读至第 ${done} 章` : ''}</span>
-                <span className="home-classic__desc">{b.desc}</span>
-              </Link>
-            )
-          })}
-          <Link to="/hexagram/1" className="home-classic home-classic--aside">
-            <span className="home-classic__title">彖传 · 象传 · 文言</span>
-            <span className="home-classic__meta">随卦附读</span>
-            <span className="home-classic__desc">彖释卦辞、大象释卦象、小象释爻辞，附在各卦页原文之下；文言传独乾坤两卦有之。</span>
-          </Link>
-        </div>
-      </section>
-
-      {/* ④ 八卦基础:八经卦 + 学堂 */}
+      {/* ① 八卦基础:八经卦 + 学堂 */}
       <section className="home-section home-block">
         <SectionHead
           title="八卦基础"
@@ -227,6 +180,78 @@ export default function HomePage() {
           })}
         </ol>
       </section>
+      {/* ② 原文研读:六十四卦全列 */}
+      <section className="home-section home-block">
+        <SectionHead
+          title="原文研读"
+          note="六十四卦，一卦一页：卦画、卦辞爻辞与译文、彖传大象小象、字词注疏、卦主与纳甲、筮例与史事回链、白话深读。"
+          to="/hexagrams" more="六十四卦总览"
+        />
+        <h3 className="home-block__sub">上经 <span className="home-block__sub-note">乾至离 · 三十卦</span></h3>
+        <div className="home-hexgrid">{upper.map(renderHex)}</div>
+        <h3 className="home-block__sub">下经 <span className="home-block__sub-note">咸至未济 · 三十四卦</span></h3>
+        <div className="home-hexgrid">{lower.map(renderHex)}</div>
+        <div className="home-block__chips">
+          <span className="home-block__chips-label">总览另有四种看法</span>
+          {VIEWS.map(([v, label]) => (
+            <Link key={v} to={v === 'matrix' ? '/hexagrams' : `/hexagrams?view=${v}`} className="history-chip">{label}</Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ③ 经传通读:十翼 */}
+      <section className="home-section home-block">
+        <SectionHead
+          title="经传通读"
+          note="十翼之中，彖传、象传、文言随各卦附读；系辞、说卦、序卦、杂卦五部在此通读，每章带译文、锚定注疏与白话。"
+          to="/classics" more="经传目录"
+        />
+        <div className="home-classics">
+          {CLASSICS_META.map((b) => {
+            const done = readProg[b.key] || 0
+            return (
+              <Link key={b.key} to={`/classics/${b.key}/${done || 1}`} className="home-classic">
+                <span className="home-classic__title">{b.title}</span>
+                <span className="home-classic__meta">{b.chapters} 章{done > 0 ? ` · 读至第 ${done} 章` : ''}</span>
+                <span className="home-classic__desc">{b.desc}</span>
+              </Link>
+            )
+          })}
+          <Link to="/hexagram/1" className="home-classic home-classic--aside">
+            <span className="home-classic__title">彖传 · 象传 · 文言</span>
+            <span className="home-classic__meta">随卦附读</span>
+            <span className="home-classic__desc">彖释卦辞、大象释卦象、小象释爻辞，附在各卦页原文之下；文言传独乾坤两卦有之。</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* ④ 卦变推演:六法 */}
+      <section className="home-section home-block">
+        <SectionHead
+          title="卦变推演"
+          note="起卦 → 标动爻 → 读断法。工作台只释卦象、列断辞依据，不作吉凶断语；六种入口分「拼卦」与「起卦」两类。"
+          to="/workbench" more="进入工作台"
+        />
+        <div className="home-methods">
+          {METHODS.map((m) => (
+            <Link key={m.key} to={`/workbench?method=${m.key}`} className="home-method">
+              <span className="home-method__kind">{m.kind}</span>
+              <span className="home-method__title">{m.title}</span>
+              <span className="home-method__desc">{m.desc}</span>
+              {m.learn && (
+                <span className="home-method__learn">学堂有讲</span>
+              )}
+            </Link>
+          ))}
+        </div>
+        <div className="home-block__chips">
+          <Link to="/basics/tuiyan" className="history-chip">推演入门 · 先读这篇</Link>
+          <Link to="/workbench?gua=1&dong=5" className="history-chip">示范：乾之大有（九五动）</Link>
+          <Link to="/shili" className="history-chip">春秋筮例 · 二十一条</Link>
+          <Link to="/me" className="history-chip">我的推演记录</Link>
+        </div>
+      </section>
+
     </div>
   )
 }

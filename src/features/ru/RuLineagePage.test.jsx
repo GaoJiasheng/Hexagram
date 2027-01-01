@@ -2,7 +2,6 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import RuLineagePage from './RuLineagePage.jsx'
-import LineageEntry from './LineageEntry.jsx'
 import DATA from '../../data/ru-lineage.json'
 
 const render = (el) => renderToStaticMarkup(<MemoryRouter>{el}</MemoryRouter>)
@@ -29,9 +28,5 @@ describe('儒门学脉图页', () => {
     expect(html).toContain('href="/xin"')
     expect(html).toContain('凡例')
     expect(html).toContain(DATA.end.items[0].label)
-  })
-
-  it('两组首页的一行入口指向 /ru/lineage', () => {
-    expect(render(<LineageEntry />)).toContain('href="/ru/lineage"')
   })
 })

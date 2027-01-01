@@ -28,7 +28,6 @@ export const SITES = [
       { to: '/hexagrams', label: '卦', icon: '☵', match: ['/hexagrams', '/hexagram/'] },
       { to: '/workbench', label: '推演', icon: '☲' },
       { to: '/classics', label: '经传', icon: '☷' },
-      { to: '/me', label: '我的', icon: '☶' },
     ],
     mobileSwitch: false,
   },

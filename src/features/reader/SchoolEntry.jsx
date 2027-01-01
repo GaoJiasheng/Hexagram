@@ -6,6 +6,7 @@ import { SITE_MAP } from '../../sites/registry.js'
 
 // 家级导读入口(挂组首页书架之上)。点开走与白话/书级导读同款的右侧抽屉,⤢ 再进整页。
 // 位置在书架前:先知道这一架书是怎么来的,再挑一本读。
+// line:一行文字(各组首页的页头;2027-01-01 起都用这一种,命理两支的来路也是)。
 // 没写该组导读时返回 null —— 组首页保持原样,不留空壳。
 export default function SchoolEntry({ corpus, sub = null, tag = '一家之来路', line = false }) {
   const key = sub ? `${corpus}/${sub}` : corpus

@@ -58,7 +58,7 @@ export default function ReadTime({ shared }) {
             {recent.map((r) => (
               <li key={r.id}>
                 <Link to={r.href || '/'}>
-                  <span>{r.title}{r.ch ? ` · 第 ${r.ch} ${r.unit}` : ''}</span>
+                  <span>{r.title}{r.ch === 'daodu' ? ' · 导读' : r.ch ? ` · 第 ${r.ch} ${r.unit}` : ''}</span>
                   <span>{timeLabel(r.t)} · {fmtSec(r.sec)}</span>
                 </Link>
               </li>

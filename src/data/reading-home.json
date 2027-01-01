@@ -1,5 +1,5 @@
 {
-  "_readme": "读经站组首页的「从哪里读起」(docs/reading-home-proposal.md;2026-11-15 儒、道两组先上,11-16 推到佛 / 兵 / 法 / 中医 / 谋略)。有这一组的条目,组首页就从平铺书架换成 ShelfHome(接着读 / 从哪里读起 / 再往外读 / 这一家的门道);没有的组照旧。main = 主线(画箭头);branches = 主线之外的几路(branchesTitle 是那一段的标题);more = 再往外读;zones = 不排次序、只分区(谋略:真书 / 托名伪书,伪书区标 dubious:true,闸核两类不混排),有 zones 可以没有 main。why ≤ 14 字;带 cite 的 why 与 basis.quote 必须是该组书级导读的精确子串(闸 check-reading-home 回查),不带 cite 的是本站的话,basis.label 须标「本站建议」;basis.note(≤ 90 字)是本站对这个排法的一句交代,替掉页面上的默认说明。一本书只出现一次,全组的书都要排到。",
+  "_readme": "读经站组首页的「从哪里读起」(docs/reading-home-proposal.md;2026-11-15 儒、道两组先上,11-16 推到佛 / 兵 / 法 / 中医 / 谋略)。有这一组的条目,组首页就从平铺书架换成 RoadHome(接着读 / 从哪里读起 / 再往外读 / 这一家的门道);没有的组照旧。main = 主线(画成一条线);branches = 主线之外的几路(branchesTitle 是那一段的标题);more = 再往外读;zones = 不排次序、只分区(谋略:真书 / 托名伪书,伪书区标 dubious:true,闸核两类不混排),有 zones 可以没有 main。why ≤ 14 字;带 cite 的 why 与 basis.quote 必须是该组书级导读的精确子串(闸 check-reading-home 回查),不带 cite 的是本站的话,basis.label 须标「本站建议」;basis.note(≤ 90 字)是本站对这个排法的一句交代,替掉页面上的默认说明。一本书只出现一次,全组的书都要排到。",
   "ru": {
     "main": [
       {

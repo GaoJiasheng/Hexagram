@@ -10,7 +10,7 @@ import bingAll from '../../data/bing/texts.json'
 import faAll from '../../data/fa/texts.json'
 import zhongyiAll from '../../data/zhongyi/texts.json'
 import moulueAll from '../../data/moulue/texts.json'
-import { homePlan } from './ShelfHome.jsx'
+import { homePlan } from './homeParts.jsx'
 
 // 整理中的书不上架
 const ready = (l) => l.filter((t) => t.status !== 'pending')
@@ -36,9 +36,9 @@ describe('书架首页:书少的组直接展开目录', () => {
     expect(html).toContain('《鬼谷子》目录')   // 章名异步载入前先出骨架,带书名的标题已在
     expect(html).toContain('《战国策（选）》目录')
     // 目录之前有「这一家的门道」一行(七国图进了这一行);没有阅读记录时不出「接着读」
-    expect(html).toContain('shelf-sec--compact')
+    expect(html).toContain('road-doors-line')
     expect(html).toContain('href="/zong/zhanguoce/map"')
-    expect(html).not.toContain('shelf-resume')
+    expect(html).not.toContain('road-resume')
   })
   it('短经(大学问)不列目录,只给「读全文」', () => {
     const html = shelf('xin', xinTexts, { expand: true })   // 心学组加了象山语录成三本,默认走「从哪里读起」,这里强制展开
@@ -56,7 +56,7 @@ describe('书架首页:书少的组直接展开目录', () => {
       const plan = homePlan(corpus)
       const html = shelf(corpus, texts)
       expect(html).not.toContain('class="dao-book"')
-      expect(html.match(/class="shelf-step"/g)).toHaveLength(plan.main.length)
+      expect(html.match(/class="road-step__link"/g)).toHaveLength(plan.main.length)
       for (const t of texts) expect(html).toContain(`href="/${corpus}/${t.slug}"`)
       expect(html).toContain('本站建议')
       expect(html).toContain(plan.basis.note)
@@ -64,21 +64,21 @@ describe('书架首页:书少的组直接展开目录', () => {
   })
   it('谋略不排次序:没有主线,真书与托名伪书分两区,伪书卡带「托名」', () => {
     const html = shelf('moulue', moulueTexts)
-    expect(html).not.toContain('class="shelf-step"')
-    expect(html.match(/class="shelf-zone /g)).toHaveLength(2)
-    expect(html.match(/shelf-zone--dubious/g)).toHaveLength(1)
-    const [real, fake] = html.split('shelf-zone--dubious')
+    expect(html).not.toContain('class="road-step__link"')
+    expect(html.match(/class="road-zone /g)).toHaveLength(2)
+    expect(html.match(/road-zone--dubious/g)).toHaveLength(1)
+    const [real, fake] = html.split('road-zone--dubious')
     for (const t of moulueTexts) {
       expect(html).toContain(`href="/moulue/${t.slug}"`)
       expect((t.dubious ? fake : real)).toContain(`href="/moulue/${t.slug}"`)
     }
-    expect(fake.match(/shelf-mini__dubious/g)).toHaveLength(moulueTexts.filter((t) => t.dubious).length)
-    expect(real).not.toContain('shelf-mini__dubious')
+    expect(fake.match(/road-meta__dubious/g)).toHaveLength(moulueTexts.filter((t) => t.dubious).length)
+    expect(real).not.toContain('road-meta__dubious')
   })
   it('排了「从哪里读起」的组(儒)走新版首页:主线四步、全组的书都在、依据引导读原文', () => {
     const html = shelf('ru', ruTexts)
     expect(html).not.toContain('class="dao-book"')
-    expect(html.match(/class="shelf-step"/g)).toHaveLength(4)
+    expect(html.match(/class="road-step__link"/g)).toHaveLength(4)
     for (const t of ruTexts) expect(html).toContain(`href="/ru/${t.slug}"`)
     expect(html).toContain('定其规模')
     expect(html).toContain('href="/ru/daxue/daodu"')

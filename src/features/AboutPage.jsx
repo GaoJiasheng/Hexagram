@@ -54,7 +54,7 @@ export default function AboutPage() {
           <li><strong>划线与札记</strong>:选中原文或译文即可划线、写批注,四种颜色;都收在 <Link to="/zhaji">札记</Link> 里,可筛选、可搜索,点一条回到原处。</li>
           <li><strong>搜索</strong>:顶栏放大镜或按 <kbd>/</kbd> 键,可搜经名、正文、译文、注疏、延伸;<strong>一次横跨诸组</strong>,可直接搜跨派概念(如「无为 / 格物 / 致良知」)。</li>
           <li><strong>设置</strong>:顶栏齿轮——主题(观火 / 观水 / 跟随系统)、字号、行宽、译文开关、数据导出导入。</li>
-          <li><strong>我的</strong>:顶栏 ☯——本组的续读、收藏与批注汇总。</li>
+          <li><strong>我的书房</strong>:顶栏屋檐下一本书的图标(手机在底栏)——<Link to="/shufang">书单、读到哪里、读了多久、收藏与批注</Link>都在一处。</li>
           <li><strong>易经</strong>另有推演工作台、学堂十二篇、卦画闪卡、春秋筮例等。</li>
         </ul>
       </section>

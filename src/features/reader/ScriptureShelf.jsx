@@ -2,10 +2,9 @@ import { Link } from 'react-router-dom'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { getReadingProgress } from '../yijing/storage.js'
 import { sizeTier } from './bookSizes.js'
-import SchoolEntry from './SchoolEntry.jsx'
-import BaseHomeEntry from '../base/BaseHomeEntry.jsx'
 import BookOutline from './BookOutline.jsx'
-import ShelfHome, { homePlan, groupRecent, ShelfResume, ShelfDoors } from './ShelfHome.jsx'
+import RoadHome from './RoadHome.jsx'
+import { HomeHead, ShelfDoors, groupRecent, homePlan } from './homeParts.jsx'
 
 const STATUS_LABEL = { pending: '整理中', partial: '可读·译注中', done: '可阅读' }
 
@@ -26,25 +25,14 @@ export default function ScriptureShelf({ texts: allTexts, title, subtitle, baseP
   const expanded = expand ?? (!!corpus && texts.length > 0 && texts.length <= EXPAND_MAX_BOOKS && texts.every((t) => t.status !== 'pending'))
   // 排了「从哪里读起」的组(src/data/reading-home.json)走新版首页;其余照旧平铺书架
   if (!expanded && corpus && homePlan(corpus)) {
-    return <ShelfHome corpus={corpus} texts={texts} title={title} subtitle={subtitle} basePath={basePath} disclaimer={disclaimer} />
+    return <RoadHome corpus={corpus} texts={texts} title={title} subtitle={subtitle} basePath={basePath} disclaimer={disclaimer} />
   }
-  // 书少、直接展开目录的组(心 / 墨 / 纵横):目录照旧,顶上加「接着读」、目录前加「这一家的门道」一行
+  // 书少、直接展开目录的组(心 / 墨 / 纵横):目录照旧,页头与门道都压成一行,让目录早点出现
   const recent = expanded && corpus ? groupRecent(corpus) : []
   return (
-    <div className={`dao-home ${expanded ? 'book-home' : ''}`}>
-      <div className="page-header">
-        <h1 className="page-title">{title}</h1>
-        <p className="page-subtitle">{subtitle}</p>
-      </div>
-
-      {disclaimer && <div className="shelf-disclaimer" role="note">⚠ {disclaimer}</div>}
-
-      <ShelfResume recent={recent} />
-
-      {corpus && <SchoolEntry corpus={corpus} />}
-      {corpus && <BaseHomeEntry corpus={corpus} />}
-
-      {expanded && corpus && <ShelfDoors corpus={corpus} texts={texts} basePath={basePath} compact />}
+    <div className={`dao-home road-home ${expanded ? 'book-home' : ''}`}>
+      <HomeHead corpus={corpus} title={title} subtitle={subtitle} disclaimer={disclaimer} recent={recent} />
+      {expanded && corpus && <ShelfDoors corpus={corpus} texts={texts} basePath={basePath} line />}
 
       {expanded ? (
         <div className="shelf-outlines">

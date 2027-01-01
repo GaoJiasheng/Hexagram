@@ -15,6 +15,7 @@ import { ensureSerifFont } from './features/fonts.js'
 import { useReadClock } from './features/reading/readClock.js'
 import { useSearchFlash } from './features/search/searchFlash.js'
 import BaseDrawerHost from './features/base/BaseDrawerHost.jsx'
+import ShufangIcon from './features/shufang/ShufangIcon.jsx'
 import { useBooksSecretTap } from './features/books/booksSecretTap.js'
 import { useShell } from './shell/shell.js'
 import AppTabs from './shell/AppTabs.jsx'
@@ -98,7 +99,6 @@ const SanmingRishiPage = lazy(() => import('./features/mingli/SanmingRishiPage.j
 const ZiweiAnxingPage = lazy(() => import('./features/mingli/ZiweiAnxingPage.jsx'))
 const CorpusReadPage = lazy(() => import('./features/reader/CorpusReadPage.jsx'))
 const BaihuaPage = lazy(() => import('./features/reader/BaihuaPage.jsx'))
-const CorpusMePage = lazy(() => import('./features/reader/CorpusMePage.jsx'))
 const MasterPortalPage = lazy(() => import('./features/MasterPortalPage.jsx'))
 const AboutPage = lazy(() => import('./features/AboutPage.jsx'))
 const PrivacyPage = lazy(() => import('./features/PrivacyPage.jsx'))
@@ -260,6 +260,10 @@ function Nav({ module, canSwitch, otherSite, onSearch, onPortal, onSettings, onC
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
         </button>
+        {/* 书房在头像左边(2027-01-01,owner:原来这里是各组各一个的 ☯「我的」,与书房重复) */}
+        <NavLink to="/shufang" className={({ isActive }) => `nav-icon-btn nav-shufang-btn ${isActive ? 'active' : ''}`} aria-label="我的书房" title="我的书房">
+          <ShufangIcon />
+        </NavLink>
         {/* 登录后单独出头像:切换账户/退出不必先猜「它在设置里」。未登录只有齿轮(内含登录) */}
         {user && (
           <button
@@ -270,16 +274,6 @@ function Nav({ module, canSwitch, otherSite, onSearch, onPortal, onSettings, onC
           >
             <SchoolAvatar seed={user.avatarSeed} size={22} />
           </button>
-        )}
-        {!neutral && module.hasSearch && (
-          <NavLink
-            to={module.key === 'yijing' ? '/me' : `${module.home}/me`}
-            className={({ isActive }) => `nav-icon-btn nav-me-btn ${isActive ? 'active' : ''}`}
-            aria-label="我的"
-            style={{ textDecoration: 'none', fontSize: '1.1rem' }}
-          >
-            ☯
-          </NavLink>
         )}
         {/* 桌面右上角的组内互切钮(易经 ⇄ / 道藏 ⇄)2026-10-01 按 owner 意见去掉:首页门户与易经首页的「道藏研读」格已够用。
             手机底栏的同款项仍在(MobileNav),要一起去掉删 registry 里 mobileSwitch 即可。 */}
@@ -295,9 +289,8 @@ function MobileNav({ module, canSwitch, otherSite, onPortal, onSearch }) {
   return (
     <div className="mobile-nav" role="navigation" aria-label="底部导航">
       <div className="mobile-nav__inner">
-        {/* 底栏若没列「我的」(诗词曲/古文等只列了「经典」),自动补一项——手机顶栏的 ☯ 已隐藏(T8),入口统一在底栏 */}
-        {[...module.mobileNav, ...(module.hasSearch && !module.mobileNav.some((m) => m.label === '我的')
-          ? [{ to: module.key === 'yijing' ? '/me' : `${module.home}/me`, label: '我的', icon: '☯', exact: false }] : [])].map(({ to, label, icon, exact, match }, idx) => {
+        {/* 各站栏目 + 搜索 + 书房(手机顶栏的书房钮在有底栏的页面收起) */}
+        {module.mobileNav.map(({ to, label, icon, exact, match }, idx) => {
           const isActive = match
             ? match.some((p) => location.pathname === p || location.pathname.startsWith(p))
             : exact ? location.pathname === to : location.pathname.startsWith(to)
@@ -318,6 +311,10 @@ function MobileNav({ module, canSwitch, otherSite, onPortal, onSearch }) {
           <span className="mobile-nav__icon" aria-hidden="true">⌕</span>
           <span>搜索</span>
         </button>
+        <NavLink to="/shufang" className="mobile-nav__item" aria-label="我的书房">
+          <span className="mobile-nav__icon" aria-hidden="true"><ShufangIcon size={19} /></span>
+          <span>书房</span>
+        </NavLink>
         {module.mobileSwitch && (otherSite ? (
           <NavLink to={otherSite.home} className="mobile-nav__item" aria-label={`切到${switchTargetName(otherSite)}`}>
             <span className="mobile-nav__icon" aria-hidden="true">⇄</span>
@@ -601,9 +598,9 @@ function AppContent() {
           <Route path="/mingli/school/:sub" element={<SchoolPage corpus="mingli" />} />
           <Route path="/mingli/:slug/daodu" element={<DaoduPage corpus="mingli" />} />
           <Route path="/mingli/:slug/:chapter" element={<CorpusReadPage corpus="mingli" />} />
-          {/* 读经站「我的」(Tier 2):续读 + 收藏 + 批注;静态段优先于 /:slug,顺序无关 */}
+          {/* 各站原来的「我的」(续读 + 收藏 + 批注)2027-01-01 并进我的书房,老地址转过去 */}
           {['fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'dao', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng', 'shi'].map((c) => (
-            <Route key={c} path={`/${c}/me`} element={<CorpusMePage corpus={c} />} />
+            <Route key={c} path={`/${c}/me`} element={<Navigate to="/shufang" replace />} />
           ))}
           {/* 白话「整页研读」(design-v22 A2):/<corpus>/:slug/baihua/:chapter,4 段路由不与逐章 :chapter(3 段)冲突 */}
           {['dao', 'fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng', 'shi'].map((c) => (

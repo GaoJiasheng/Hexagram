@@ -51,7 +51,7 @@ export default function PortalStudyTrail({ hideResume = false }) {
           {marks.length > 0 && <span>★ {marks.length} 收藏</span>}
           {notes.length > 0 && <span>✎ {notes.length} 批注</span>}
           {hlN > 0 && <Link to="/zhaji">{hlN} 条划线 · 札记 →</Link>}
-          <span className="portal-trail__hint">各站「我的」页见详情</span>
+          <Link to="/shufang">都在我的书房 →</Link>
         </p>
       )}
 

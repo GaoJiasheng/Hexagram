@@ -2,240 +2,90 @@ import { Link } from 'react-router-dom'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { corpusTexts } from '../reader/corpus.js'
 import SchoolEntry from '../reader/SchoolEntry.jsx'
-import BaseHomeEntry from '../base/BaseHomeEntry.jsx'
+import { HomeHead, Row, ShelfDoors, groupRecent, useHomeProgress } from '../reader/homeParts.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
 
-// 观数(命理研习)组首页——**学习路径图,不是书架**。区别于其余读经站直接铺 ScriptureShelf:
-// 这几部书不是平行的,硬啃《三命通会》读不下去,通行的进阶次序本身就是这一页的骨架
-// (docs/mingli-and-interactive-plan.md §2):
-//
-//   学堂(前置知识) → 《渊海子平》入门 → 三条不同的路(《子平真诠》格局 /
-//   《滴天髓阐微》旺衰 / 《穷通宝鉴》调候)→ 汇合 → 《三命通会》集大成 → 源头诸书
-//
-// 全部节点走 corpusTexts('mingli') 数据驱动(《三命通会》与源头四书 2026-09 已入库、全 done);
-// PLACEHOLDER_STAGES 只在某档一时没书时兜底,正常不会渲染。
-const STATUS_LABEL = { pending: '整理中', partial: '可读·译注中', done: '可阅读' }
-
-// 进阶三书固定按「格局 / 旺衰 / 调候」次序陈列,不依赖 texts.json 的书写顺序
+// 观数(命理研习)组首页:这几部书不是平行的,通行的进阶次序就是这一页的骨架——
+//   学堂(前置知识)→《渊海子平》入门 → 三条不同的路(格局 / 旺衰 / 调候)→ 自己排一个 →《三命通会》→ 源头诸书
+// 2026-12 扩书:主线之外的八字书(诸家辨析)与另两套体系(卜筮 / 紫微)按 texts.json 的 `system` 另列,不进主线。
+// 2027-01-01 改版:原来是居中的大卡片一层层往下摞(3500 多像素高),现在一条竖线串六站,书一行一本。
 const ADVANCED_ORDER = ['zhenquan', 'ditiansui', 'qiongtong']
+const TEXTS = corpusTexts('mingli')
 
-const PLACEHOLDER_STAGES = [
-  { key: 'sanming', title: '三命通会', note: '明·万民英，十二卷，命理集大成之书——当百科查，不必通读。' },
-  { key: 'yuantou', title: '源头诸书', note: '《五行大义》《李虚中命书》《珞琭子三命消息赋》《玉照定真经》——想知道这套东西从哪来的，再读这几部。' },
-]
-
-function BookCard({ t }) {
-  const pending = !t.status || t.status === 'pending'
-  const inner = (
-    <>
-      {t.lens && <div><span className="mingli-path__lens">{t.lens}一路</span></div>}
-      <div className="dao-book__title">{t.title}</div>
-      {t.alias && <div className="dao-book__alias">{t.alias}</div>}
-      <div className="dao-book__meta">
-        <span>{t.era}</span>
-        <span className="dao-book__meta-long">{t.attribution}</span>
+function Stage({ no, title, note, now = false, children }) {
+  return (
+    <li className={`road-stage ${now ? 'road-stage--now' : ''}`}>
+      <span className="road-step__no" aria-hidden="true">{no}</span>
+      <div className="road-stage__body">
+        {now && <span className="road-step__sign">从这里开始</span>}
+        <h3 className="road-stage__title">{title}</h3>
+        {note && <p className="road-branch__note">{note}</p>}
+        {children}
       </div>
-      <p className="dao-book__brief">{t.brief}</p>
-      {t.dubious && <div className="dao-book__dubious">⚠ 托名·疑现代伪作</div>}
-      {t.caveat && !t.dubious && <div className="dao-book__caveat">⚠ {t.caveat}</div>}
-      <span className={`dao-book__status dao-book__status--${t.status || 'pending'}`}>
-        {STATUS_LABEL[t.status] || '整理中'}
-      </span>
-    </>
-  )
-  // 卡片本身是一个链接,「这本书的形状」入口不能嵌在里面(a 套 a 不合法)→ 作为同格的第二个链接挂在卡片下
-  return (
-    <div className="mingli-path__cell">
-      {pending
-        ? <div className="dao-book dao-book--pending mingli-path__card" aria-disabled="true">{inner}</div>
-        : <Link to={`/mingli/${t.slug}`} className="dao-book mingli-path__card">{inner}</Link>}
-      {t.shape && !pending && (
-        <Link to={t.shape.href} className="mingli-path__shape">
-          <span className="mingli-path__shape-tag">动手</span>{t.shape.label} →
-        </Link>
-      )}
-    </div>
-  )
-}
-
-function PlaceholderCard({ stage }) {
-  return (
-    <div className="dao-book dao-book--pending mingli-path__card" aria-disabled="true">
-      <div className="dao-book__title">{stage.title}</div>
-      <p className="dao-book__brief">{stage.note}</p>
-      <span className="dao-book__status">整理中</span>
-    </div>
-  )
-}
-
-// 普通连接段(单 → 单):一条竖线。分叉/汇合段(variant)桌面走内联 SVG,窄屏由 CSS 换回竖线。
-function Connector({ variant }) {
-  if (variant === 'fork' || variant === 'merge') {
-    const stroke = { stroke: 'var(--line)', strokeWidth: 2, fill: 'none' }
-    return (
-      <div className="mingli-path__connector mingli-path__connector--branch" aria-hidden="true">
-        <svg viewBox="0 0 300 56" className="mingli-path__fork" preserveAspectRatio="none">
-          {variant === 'fork' ? (
-            <>
-              <line x1="150" y1="0" x2="150" y2="16" style={stroke} />
-              <path d="M150 16 C150 34 50 30 50 56" style={stroke} />
-              <line x1="150" y1="16" x2="150" y2="56" style={stroke} />
-              <path d="M150 16 C150 34 250 30 250 56" style={stroke} />
-            </>
-          ) : (
-            <>
-              <path d="M50 0 C50 26 150 22 150 38" style={stroke} />
-              <line x1="150" y1="0" x2="150" y2="38" style={stroke} />
-              <path d="M250 0 C250 26 150 22 150 38" style={stroke} />
-              <line x1="150" y1="38" x2="150" y2="56" style={stroke} />
-            </>
-          )}
-        </svg>
-      </div>
-    )
-  }
-  return (
-    <div className="mingli-path__connector" aria-hidden="true">
-      <span className="mingli-path__connector-line" />
-    </div>
+    </li>
   )
 }
 
 export default function MingliHomePage() {
   usePageTitle(null, '观数')
-  const texts = corpusTexts('mingli')
-  const entry = texts.find((t) => t.tier === '入门')
-  const advanced = ADVANCED_ORDER.map((slug) => texts.find((t) => t.slug === slug)).filter(Boolean)
-  const jicheng = texts.filter((t) => t.tier === '集成')
-  const yuantou = texts.filter((t) => t.tier === '源头')
-  // 2026-12 扩书:主线之外的八字书(诸家辨析)与另两套体系(卜筮 / 紫微)按 texts.json 的 `system` 分区,
-  // 主线(入门 → 三路 → 集成 → 源头)不动。没写 system 的老书一律当 bazi。
+  const prog = useHomeProgress('mingli', TEXTS)
+  const recent = groupRecent('mingli')
   const inPath = (t) => t.tier || ADVANCED_ORDER.includes(t.slug)
-  const zhujia = texts.filter((t) => (t.system || 'bazi') === 'bazi' && !inPath(t))
-  const bushi = texts.filter((t) => t.system === 'bushi')
-  const ziwei = texts.filter((t) => t.system === 'ziwei')
+  const pick = (fn) => TEXTS.filter(fn)
+  const books = (list) => (
+    <div className="road-stage__books">
+      {list.map((t) => <Row key={t.slug} t={t} basePath="/mingli" p={prog[t.slug]} label={typeof t.lens === 'string' ? `${t.lens}一路` : undefined} />)}
+    </div>
+  )
+  const sides = [
+    { title: '诸家辨析', note: '子平法成形之后，后人怎样挑旧说的毛病、又怎样重新整理它。读完主线再来看。', list: pick((t) => (t.system || 'bazi') === 'bazi' && !inPath(t)) },
+    { title: '卜筮', sub: 'bushi', note: '同属术数，但不看生辰，看起出来的卦。卦例与断语照录照译，本站不替人起卦断事。', list: pick((t) => t.system === 'bushi') },
+    { title: '紫微斗数', sub: 'ziwei', note: '另一套体系：把诸星排进十二宫看。书中断语照录照译，不为之背书。', list: pick((t) => t.system === 'ziwei') },
+  ].filter((x) => x.list.length)
   // 私藏书(版权期内,只给管理员读;正文不在仓库、边缘鉴权)——非管理员不渲染、也不留任何痕迹
   const { user } = useAuth()
 
   return (
-    <div className="dao-home">
-      <div className="page-header">
-        <h1 className="page-title">命理研读</h1>
-        <p className="page-subtitle">
-          子平八字的典籍与门径——不是算命工具，是一条把《渊海子平》《子平真诠》《滴天髓》《穷通宝鉴》
-          这些书真正读进去的路；主线之外，也收卜筮与紫微斗数的几部书。
-        </p>
-      </div>
+    <div className="dao-home road-home">
+      <HomeHead
+        corpus="mingli"
+        title="命理研读"
+        subtitle="子平八字的典籍与门径——不是算命工具，是一条把《渊海子平》《子平真诠》《滴天髓》《穷通宝鉴》这些书真正读进去的路；主线之外，也收卜筮与紫微斗数的几部书。"
+        disclaimer="研习不断命：本组是命理典籍的文献研读。原典中的断语照译不讳，但注疏与白话只作训诂与学说史，不为之背书，也不提供任何算命或预测。"
+        recent={recent}
+      />
 
-      <div className="shelf-disclaimer" role="note">
-        ⚠ 研习不断命：本组是命理典籍的文献研读。原典中的断语照译不讳，但注疏与白话只作训诂与学说史，
-        不为之背书，也不提供任何算命或预测。
-      </div>
-
-      <SchoolEntry corpus="mingli" />
-      <BaseHomeEntry corpus="mingli" />
-
-      <div className="mingli-path">
-        <div className="mingli-path__level">
-          <Link to="/mingli/learn" className="mingli-path__gate">
-            <span className="mingli-path__gate-tag">前置知识 · 学堂 6 篇</span>
-            <span className="mingli-path__gate-title">学堂</span>
-            <span className="mingli-path__gate-arrow" aria-hidden="true">→</span>
-          </Link>
+      <section className="road" aria-label="从哪里读起">
+        <div className="road-head">
+          <h2 className="road-head__title">从哪里读起</h2>
+          <p className="road-head__basis"><span className="road-head__label">本站建议</span>先懂几个名词，再读入门书，然后三条路各看一遍；类书和源头放在最后。</p>
         </div>
+        <ol className="road-stages">
+          <Stage no="一" now={!recent.length} title={<Link to="/mingli/learn">学堂六篇 →</Link>} note="前置知识：干支、藏干、十神、月令这些词，书里不会停下来解释，先在这里认一遍。" />
+          <Stage no="二" title="入门">{books(pick((t) => t.tier === '入门'))}</Stage>
+          <Stage no="三" title="三条不同的路" note="同一个八字，《子平真诠》先问月令成什么格，《滴天髓》先问日主强弱与气势，《穷通宝鉴》先问生在几月、是寒是暖。">
+            {books(ADVANCED_ORDER.map((slug) => TEXTS.find((t) => t.slug === slug)).filter(Boolean))}
+          </Stage>
+          <Stage no="四" title={<Link to="/mingli/paipan">排盘台 →</Link>} note="读到这里，自己排一个。只排结构，不作断语。" />
+          <Stage no="五" title="集大成" note="明代万民英把此前各路说法汇成一部类书。当百科查，不必通读。">{books(pick((t) => t.tier === '集成'))}</Stage>
+          <Stage no="六" title="回头看源头" note="五行干支之说的渊薮，和「以年为主」的早期禄命术——子平法就是从它们那里转出来的。">{books(pick((t) => t.tier === '源头'))}</Stage>
+        </ol>
+      </section>
 
-        <Connector />
-
-        {entry && (
-          <div className="mingli-path__level">
-            <div className="mingli-path__row">
-              <BookCard t={entry} />
+      <section className="road-more" aria-label="主线之外">
+        <div className="road-head"><h2 className="road-head__title">主线之外</h2></div>
+        <div className="road-zones" style={{ '--n': sides.length }}>
+          {sides.map((x) => (
+            <div key={x.title} className="road-zone">
+              <h3 className="road-branch__title">{x.title}</h3>
+              <div className="road-branch__note">{x.note}{x.sub && <SchoolEntry corpus="mingli" sub={x.sub} tag="这一支的来路" line />}</div>
+              <div className="road-branch__books">{x.list.map((t) => <Row key={t.slug} t={t} basePath="/mingli" p={prog[t.slug]} />)}</div>
             </div>
-          </div>
-        )}
-
-        <Connector variant="fork" />
-
-        <div className="mingli-path__level">
-          <div className="mingli-path__row mingli-path__row--triple">
-            {advanced.map((t) => <BookCard key={t.slug} t={t} />)}
-          </div>
-          <p className="mingli-path__note">
-            同一个八字，《子平真诠》先问月令成什么格，《滴天髓》先问日主强弱与气势，
-            《穷通宝鉴》先问生在几月、是寒是暖——三本书是三条不同的路。
-          </p>
+          ))}
         </div>
+      </section>
 
-        <Connector variant="merge" />
-
-        <div className="mingli-path__level">
-          <Link to="/mingli/paipan" className="mingli-path__gate mingli-path__gate--tool">
-            <span className="mingli-path__gate-tag">读到这里,自己排一个 · 只排结构,不作断语</span>
-            <span className="mingli-path__gate-title">排盘台</span>
-            <span className="mingli-path__gate-arrow" aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        <Connector />
-
-        <div className="mingli-path__level">
-          <div className="mingli-path__row">
-            {jicheng.length ? jicheng.map((t) => <BookCard key={t.slug} t={t} />) : <PlaceholderCard stage={PLACEHOLDER_STAGES[0]} />}
-          </div>
-          <p className="mingli-path__note">明代万民英把此前各路说法汇成一部类书。当百科查,不必通读。</p>
-        </div>
-
-        <Connector />
-
-        <div className="mingli-path__level">
-          <div className="mingli-path__row mingli-path__row--quad">
-            {yuantou.length ? yuantou.map((t) => <BookCard key={t.slug} t={t} />) : <PlaceholderCard stage={PLACEHOLDER_STAGES[1]} />}
-          </div>
-          <p className="mingli-path__note">
-            想知道这套东西从哪来的,再读这几部:五行干支之说的渊薮,和「以年为主」的早期禄命术——子平法就是从它们那里转出来的。
-          </p>
-        </div>
-      </div>
-
-      {zhujia.length > 0 && (
-        <section className="mingli-branch">
-          <h2 className="mingli-branch__title">诸家辨析</h2>
-          <p className="mingli-path__note">
-            子平法成形之后，后人怎样挑旧说的毛病、又怎样重新整理它：《神峰通考》以「病药」立说、逐条辩驳旧书，
-            《命理探原》汇集前人之说并加按语。读完主线再来看。
-          </p>
-          <div className="mingli-path__row mingli-path__row--quad">
-            {zhujia.map((t) => <BookCard key={t.slug} t={t} />)}
-          </div>
-        </section>
-      )}
-
-      {bushi.length > 0 && (
-        <section className="mingli-branch">
-          <h2 className="mingli-branch__title">卜筮</h2>
-          <p className="mingli-path__note">
-            同属术数，但不看生辰，看起出来的卦：《增删卜易》讲六爻纳甲，《梅花易数》讲以数起卦、体用生克。
-            书中卦例与断语照录照译，本站不替人起卦断事。
-          </p>
-          <SchoolEntry corpus="mingli" sub="bushi" tag="这一支的来路" />
-          <div className="mingli-path__row mingli-path__row--quad">
-            {bushi.map((t) => <BookCard key={t.slug} t={t} />)}
-          </div>
-        </section>
-      )}
-
-      {ziwei.length > 0 && (
-        <section className="mingli-branch">
-          <h2 className="mingli-branch__title">紫微斗数</h2>
-          <p className="mingli-path__note">
-            另一套体系：不用四柱干支论生克，而把诸星排进十二宫看。书中断语照录照译，不为之背书。
-          </p>
-          <SchoolEntry corpus="mingli" sub="ziwei" tag="这一支的来路" />
-          <div className="mingli-path__row mingli-path__row--quad">
-            {ziwei.map((t) => <BookCard key={t.slug} t={t} />)}
-          </div>
-        </section>
-      )}
+      <ShelfDoors corpus="mingli" texts={TEXTS} basePath="/mingli" />
 
       {user?.isAdmin && (
         <p className="mingli-private" role="note">
