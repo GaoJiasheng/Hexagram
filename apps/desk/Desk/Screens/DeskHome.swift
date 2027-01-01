@@ -113,7 +113,7 @@ struct DeskHome: View {
             // 先收起正开着的面板,再打开
             let busy = showCatalog || showAccount || showGoal || home != nil || reading != nil
             showCatalog = false; showAccount = false; showGoal = false; home = nil; reading = nil; showStats = false
-            DispatchQueue.main.asyncAfter(deadline: .now() + (busy ? 0.6 : 0)) { if r.home { home = b } else { read(b, chapter: r.ch) } }
+            DispatchQueue.main.asyncAfter(deadline: .now() + (busy ? 0.6 : 0)) { if r.home { home = b } else { read(b, chapter: r.ch, seg: r.seg) } }
         }
         .sheet(isPresented: $showAccount) { AccountSheet() }
         // 深链 guanxiangdesk://wengu[/review]:先收起正开着的面板,再打开温故(已开着的由温故自己换面)
@@ -173,8 +173,8 @@ struct DeskHome: View {
         read(b, chapter: chapter)
     }
 
-    private func read(_ b: BookInfo, chapter: Int?) {
-        var start = chapter.map { ReadPos(ch: $0, seg: 0, at: Date()) } ?? progress.pos[b.id]
+    private func read(_ b: BookInfo, chapter: Int?, seg: Int? = nil) {
+        var start = chapter.map { ReadPos(ch: $0, seg: seg ?? 0, at: Date()) } ?? progress.pos[b.id]
         // 文章书从目录点进某一章:落到上次在那一章读到的那一块
         if b.isArticleBook, let ch = chapter { start = ReadPos(ch: ch, seg: BaihuaPos.get(b.id, ch) ?? 0, at: Date()) }
         reading = Opening(book: b, start: start)

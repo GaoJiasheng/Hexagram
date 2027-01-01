@@ -188,4 +188,30 @@ describe('sync client', () => {
     await vi.advanceTimersByTimeAsync(60_000)
     expect(fetchMock).toHaveBeenCalledOnce()
   })
+
+  it('退到后台马上推没推的;回到前台离上一轮久了再取一次', async () => {
+    vi.useFakeTimers()
+    const doc = Object.assign(new EventTarget(), { visibilityState: 'visible' })
+    vi.stubGlobal('document', doc)
+    const fetchMock = vi.fn(async () => ({ status: 401, ok: false }))
+    vi.stubGlobal('fetch', fetchMock)
+    startSyncLoop()
+    await syncNow()
+    const flip = async (state) => { doc.visibilityState = state; doc.dispatchEvent(new Event('visibilitychange')); await vi.advanceTimersByTimeAsync(0) }
+
+    await flip('hidden')
+    expect(fetchMock).toHaveBeenCalledTimes(1)                 // 没有要推的,不发
+    window.dispatchEvent(new window.CustomEvent('gx:data-changed', { detail: { key: 'readDays' } }))
+    await flip('hidden')
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    await flip('visible')
+    expect(fetchMock).toHaveBeenCalledTimes(2)                 // 刚推过
+    await vi.advanceTimersByTimeAsync(31_000)
+    await flip('visible')
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+    stopSyncLoop()
+    await vi.advanceTimersByTimeAsync(31_000)
+    await flip('visible')
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+  })
 })

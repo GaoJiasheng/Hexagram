@@ -129,6 +129,22 @@ describe('/sync 新键与形状', () => {
     expect(data.readDays.value).toEqual(readDays)
   })
 
+  it('关了「研读时长计入账号」:别的客户端交的时长不收;打开后照收', async () => {
+    const token = await registerNative()
+    const day = { '2026-11-20|dao|daodejing|3|ipad-1': { sec: 120, n: 2, at: '2026-11-20T08:00:00.000Z' } }
+    const send = async (settings, at) => (await (await sync(token, { ...(settings && { settings: { value: settings, at } }), readDays: { value: day, at } })).json()).data.readDays.value
+    expect(await send({ shareReading: false }, 100)).toEqual({})
+    expect(await send(null, 200)).toEqual({})
+    expect(await send({ shareReading: true }, 300)).toEqual(day)
+  })
+
+  it('两台设备各读各的书,readPos 不互相盖掉', async () => {
+    const token = await registerNative()
+    await sync(token, { readPos: { value: { daodejing: { ch: 3, seg: 2, at: '2026-11-20T08:00:00.000Z' } }, at: 300 } })
+    const res = await sync(token, { readPos: { value: { lunyu: { ch: 1, seg: 0, at: '2026-11-20T07:00:00.000Z' } }, at: 100 } })
+    expect(Object.keys((await res.json()).data.readPos.value).sort()).toEqual(['daodejing', 'lunyu'])
+  })
+
   it('reviews 逐条按 at 合并、默认值为 {}(书桌温习进度,2026-12-07)', async () => {
     const token = await registerNative()
     let data = (await (await sync(token, {})).json()).data

@@ -1,8 +1,9 @@
 import { bookBySlug, chapterHref } from '../features/reader/booksIndex.js'
-import { getReadingProgress, getReadPos, getReadRecent } from '../features/yijing/storage.js'
+import { getReadDays, getReadingProgress, getReadPos } from '../features/yijing/storage.js'
+import { recentReads } from '../features/reading/readStats.js'
 import { SITE_MAP } from '../sites/registry.js'
 
-// 「接着读」用的最近在读书目:先按研读统计的最近会话(readRecent,带时间)排,再补只有章级进度的旧足迹。
+// 「接着读」用的最近在读书目:先按阅读记录(readDays,跟着账号走,书桌上读的也在)排,再补只有章级进度的旧足迹。
 // 一书一条;章号取整数章(细粒度白话的「组-序」键不当章号用);能落到段的带上 ?seg=。
 export function recentBooks(limit = 12) {
   const seen = new Set()
@@ -22,7 +23,7 @@ export function recentBooks(limit = 12) {
       site: (SITE_MAP[book.corpus]?.portalTitle || '').replace(/(研读|研习)$/, ''),
     })
   }
-  for (const r of getReadRecent()) push(r?.slug, r?.ch, r?.t)
+  for (const r of recentReads(getReadDays())) push(r.slug, r.ch, r.t)
   for (const [slug, ch] of Object.entries(getReadingProgress())) push(slug, ch, null)
   return out.slice(0, limit)
 }

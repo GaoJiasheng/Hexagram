@@ -4,15 +4,16 @@ import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import { useSettings } from '../yijing/SettingsContext.jsx'
 import {
-  getBookmarks, getCorpusMarks, getCorpusNotes, getDivinations, getHighlights, getNotes, getProgress, getReadPos, getReadRecent, getStudyList, getStudyStats, saveChapterMarks, setInStudyList,
+  getBookmarkRecs, getCorpusMarks, getCorpusNotes, getDivinations, getHighlights, getNotes, getProgress, getReadDays, getReadPos, getStudyList, getStudyStats, saveChapterMarks, setInStudyList,
 } from '../yijing/storage.js'
 import { STUDY_BOOKS, STUDY_GROUPS, accentVar, bookOfSection, placeOf, studyBook } from './books.js'
-import { bookProgress, cheng, overall } from './progress.js'
+import { bookProgress, cheng, overall, percent } from './progress.js'
 import { SCENE_ALT, lineOfDay, sceneOf } from './scene.js'
 import BookCover from './BookCover.jsx'
 import SchoolAvatar from '../auth/SchoolAvatar.jsx'
 import { progressContext } from './settle.js'
 import ReadTime from './ReadTime.jsx'
+import { recentReads } from '../reading/readStats.js'
 import { LEARN_TOPICS } from '../yijing/learnTopics.js'
 import './shufang.css'
 
@@ -107,11 +108,11 @@ function Picker({ list, onToggle }) {
   )
 }
 
-// 接着读:书单里最近读的那一本。上次那一章已经读完的,往后找第一章没读的
+// 接着读:书单里最近读的那一本,哪台设备上读的都算。上次那一章已经读完的,往后找第一章没读的
 function nextUp(books, prog) {
   const pos = getReadPos()
-  for (const r of getReadRecent()) {
-    const book = r?.slug && bookOfSection(r.corpus, r.slug)
+  for (const r of recentReads(getReadDays())) {
+    const book = bookOfSection(r.corpus, r.slug)
     if (!book || !books.includes(book)) continue
     const p = prog.get(book.key)
     if (p.finished) continue
@@ -126,18 +127,27 @@ function nextUp(books, prog) {
   return null
 }
 
-// 收藏与批注:全站的放到一处,新的在前
+// 进度条:总的一条用墨,一本书用它自己的颜色;读了一点就看得见一点
+function Bar({ f, color }) {
+  return <span className="shufang-bar" aria-hidden="true" style={color ? { '--bar': color } : undefined}><i style={{ width: f > 0 ? `max(4px, ${Math.min(1, f) * 100}%)` : 0 }} /></span>
+}
+
+// 收藏、划线与批注:全站的放到一处,新的在前。划线与书桌是同一份,那边划的也在
 function collectKept() {
   const from = (kind) => (m) => { const at = placeOf(m.corpus, m.slug, m.ch); return at && { kind, at: m.at || '', text: m.text || m.snippet, sub: m.text ? m.snippet : '', place: at } }
-  const hex = getBookmarks().map((id) => ({ kind: '收藏', at: '', text: `第 ${id} 卦`, sub: '', place: placeOf('yijing', 'hexagrams', id) }))
+  const hex = getBookmarkRecs().map(({ id, at }) => ({ kind: '收藏', at, text: `第 ${id} 卦`, sub: '', place: placeOf('yijing', 'hexagrams', id) }))
   const marks = [...Object.values(getCorpusMarks()).map(from('收藏')).filter(Boolean), ...hex]
   // 早先写在整卦上的笔记(写入面已下线)也列进来,别让人找不到
   const guaNotes = Object.entries(getNotes()).filter(([, n]) => n?.text).map(([id, n]) => ({ kind: '笔记', at: n.updatedAt || '', text: n.text, sub: '', place: placeOf('yijing', 'hexagrams', Number(id)) })).filter((n) => n.place)
   const notes = [...Object.values(getCorpusNotes()).map(from('批注')).filter(Boolean), ...guaNotes]
-  return { marks, notes, all: [...marks, ...notes].sort((a, b) => b.at.localeCompare(a.at)) }
+  const lines = Object.values(getHighlights()).map((h) => {
+    const at = placeOf(h.corpus, h.slug, h.ch)
+    return at && { kind: h.note ? '批注' : '划线', at: h.at || '', text: h.note || h.text, sub: h.note ? h.text : '', place: at }
+  }).filter(Boolean)
+  return { marks, notes: [...notes, ...lines.filter((l) => l.kind === '批注')], lines: lines.length, all: [...marks, ...notes, ...lines].sort((a, b) => b.at.localeCompare(a.at)) }
 }
 
-const KEPT = 5
+const KEPT = 6
 export default function ShufangPage() {
   usePageTitle('我的书房')
   // 老地址 /stats 转来的带 #shichang:直接落到「读了多久」
@@ -149,14 +159,20 @@ export default function ShufangPage() {
   const [open, setOpen] = useState('')
   const [editing, setEditing] = useState(false)
   const [allKept, setAllKept] = useState(false)
+  // 同步回来(别的设备、书桌上读的与划的):整页按新数据重算
+  const [rev, setRev] = useState(0)
+  useEffect(() => {
+    const on = () => { setList(getStudyList()); setCtx(progressContext()); setRev((n) => n + 1) }
+    window.addEventListener('gx:sync-complete', on)
+    return () => window.removeEventListener('gx:sync-complete', on)
+  }, [])
 
   const books = useMemo(() => STUDY_BOOKS.filter((b) => list[b.key]).sort((a, b) => (list[a.key].at || '').localeCompare(list[b.key].at || '')), [list])
   const prog = useMemo(() => new Map(books.map((b) => [b.key, bookProgress(b, ctx)])), [books, ctx])
-  const kept = useMemo(collectKept, [])
+  const kept = useMemo(collectKept, [rev])
   // 易经那一组自己的两样:推演记录、学堂读到第几篇(/me)
   const yi = useMemo(() => { const r = getProgress()?.read || {}; return { div: getDivinations().length, learn: LEARN_TOPICS.filter((t) => r[t.id]).length } }, [])
   const unsaved = useMemo(() => { const s = getStudyStats(); return !s.exported && s.total >= 8 ? s.total : 0 }, [])
-  const lines = useMemo(() => Object.keys(getHighlights()).length, [])
   // 读过、还没放进书单的:按读的时间多少排,挑书时先给出来
   const seen = useMemo(() => {
     const m = new Map()
@@ -184,10 +200,19 @@ export default function ShufangPage() {
           <div className="shufang-plaque__text">
             <h1 className="shufang__title">{user?.displayName ? `${user.displayName}的书房` : '我的书房'}</h1>
             {books.length > 0
-              ? <p className="shufang-plaque__sum">架上 {books.length} 部{done > 0 ? `，读完 ${done} 部` : ''}，合计{f > 0 ? `读了${cheng(f)}` : '还没翻开'}</p>
+              ? <p className="shufang-plaque__sum">架上 {books.length} 部{done > 0 ? `，读完 ${done} 部` : ''}</p>
               : <p className="shufang-plaque__sum">把打算读的书放上架，这里就会记下每一本读到哪里。没放进来的不统计。</p>}
           </div>
         </div>
+        {books.length > 0 && (
+          <div className="shufang-total" role="img" aria-label={`架上的书合计读了 ${percent(f)}`}>
+            <span className="shufang-total__n">{percent(f)}</span>
+            <span className="shufang-total__side">
+              <span className="shufang-total__label">合计{f > 0 ? `读了${cheng(f)}` : '还没翻开'}</span>
+              <Bar f={f} />
+            </span>
+          </div>
+        )}
       </header>
 
       {next && (
@@ -196,7 +221,8 @@ export default function ShufangPage() {
           <span className="shufang-next__text">
             <span className="shufang-next__tag">接着读</span>
             <span className="shufang-next__title">{next.book.title}</span>
-            <span className="shufang-next__at">{[next.label, fOf(next.book) >= 0.01 ? `已读${cheng(fOf(next.book))}` : '初展卷'].filter(Boolean).join(' · ')}</span>
+            <span className="shufang-next__at">{[next.label, fOf(next.book) > 0 ? `已读 ${percent(fOf(next.book))}` : '初展卷'].filter(Boolean).join(' · ')}</span>
+            <Bar f={fOf(next.book)} color={accentVar(next.book.corpus)} />
           </span>
           <span className="shufang-next__go" aria-hidden="true">›</span>
         </Link>
@@ -215,9 +241,11 @@ export default function ShufangPage() {
             const isOpen = open === b.key
             return (
               <Fragment key={b.key}>
-                <button type="button" className={`shufang-vol ${isOpen ? 'is-open' : ''}`} aria-expanded={isOpen} aria-label={`${b.title}，读过 ${p.done} ${b.unit}，共 ${p.count} ${b.unit}`} onClick={() => setOpen(isOpen ? '' : b.key)}>
+                <button type="button" className={`shufang-vol ${isOpen ? 'is-open' : ''}`} aria-expanded={isOpen} aria-label={`${b.title}，读了 ${percent(fOf(b))}，${p.done} ${b.unit}，共 ${p.count} ${b.unit}`} onClick={() => setOpen(isOpen ? '' : b.key)}>
                   <span className="shufang-vol__stand"><BookCover book={b} f={fOf(b)} finished={p.finished} /></span>
                   <span className="shufang-vol__title">{b.title}</span>
+                  <span className="shufang-vol__pct">{percent(fOf(b))}</span>
+                  <Bar f={fOf(b)} color={accentVar(b.corpus)} />
                   <span className="shufang-vol__n">{p.done} / {p.count} {b.unit}</span>
                 </button>
                 {isOpen && <Chapters book={b} p={p} onMark={mark} />}
@@ -241,11 +269,11 @@ export default function ShufangPage() {
           {offered.map((b) => <button key={b.key} type="button" className="shufang-offer__btn" onClick={() => toggle(b.key, true)}>＋ {b.title}</button>)}
         </p>
       )}
-      <ReadTime shared={user ? settings.shareReading !== false : undefined} />
+      <ReadTime rev={rev} shared={user ? settings.shareReading !== false : undefined} />
 
       {kept.all.length > 0 && (
-        <section className="shufang-kept" aria-label="收藏与批注">
-          <h2 className="shufang__h2">收藏与批注</h2>
+        <section className="shufang-kept" aria-label="收藏、划线与批注">
+          <h2 className="shufang__h2">收藏、划线与批注</h2>
           <ul>
             {(allKept ? kept.all : kept.all.slice(0, KEPT)).map((k, i) => (
               <li key={i} style={{ '--accent': accentVar(k.place.book.corpus) }}>
@@ -262,7 +290,7 @@ export default function ShufangPage() {
 
       <p className="shufang-foot">
         <span>收藏 <b>{kept.marks.length}</b></span><span>批注 <b>{kept.notes.length}</b></span>
-        <Link to="/zhaji">划线 <b>{lines}</b> ›</Link>
+        <Link to="/zhaji">划线 <b>{kept.lines}</b> ›</Link>
         <Link to="/me">易经推演记录 <b>{yi.div}</b> ›</Link>
         <Link to="/me#xuetang">学堂 <b>{yi.learn} / {LEARN_TOPICS.length}</b> ›</Link>
       </p>

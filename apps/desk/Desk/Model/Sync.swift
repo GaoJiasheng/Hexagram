@@ -10,7 +10,9 @@ import UIKit
 ///   之前改的先攒着(dirty 不清),认了以后的下一轮一起推。
 ///   `drillRecs`(背诵与自测「会了 / 再来」,2026-12-07,见 DrillSync)同此:回包 keys 里见到它才推。
 /// - `readPos`:整值新者胜。先取云端值,只改自己读过的那些 slug,其余原样带回;书桌的条目多带 at、dev。
-/// - `settings`:整值新者胜,是网站的设置。先取云端值,只合进书桌自己的字段(deskGoal)再推,不动网站写的其余字段。
+/// - `corpusMarks` / `corpusNotes` / `bookmarks`:网站上的收藏与批注,只取不推(KeptStore,2027-01-01)。
+/// - `settings`:整值新者胜,是网站的设置。其中 `shareReading == false`(「把我的研读时长计入账号」关着)时,时长不推也不取。
+///   先取云端值,只合进书桌自己的字段(deskGoal)再推,不动网站写的其余字段。
 ///
 /// 增量回传(2026-12-07,docs/sync-delta.md):请求带 `since`(上一轮回包的 `cursor`;没有就是 null = 要整表),
 /// 新服务端回 `delta: true`,data 里只放 since 之后云端变过的条目、以及本机交上去却没被采纳的条目;逐条合并的键是「部分表」,
@@ -30,6 +32,8 @@ final class SyncEngine {
     private(set) var syncing = false
     private(set) var failing = false
     private(set) var lastSyncAt: Date?
+    /// 学习时长跟不跟账号走(网站设置里的开关;关着时只记在本机)。
+    private(set) var readingShared = true
     /// 云端(另一台设备)读到的位置:书 → 章(书内序号)、段。
     private(set) var pending: [String: ReadPos] = [:]
 
@@ -45,6 +49,10 @@ final class SyncEngine {
         var drillOK: Bool? = nil
         /// 服务端认不认 `studyList` / `chapterMarks`(同 reviewsOK,两个键同时上的)。
         var shufangOK: Bool? = nil
+        /// 取过网站的收藏与批注没有(2027-01-01 起取;nil = 游标已经越过它们,头一回要整表)。
+        var keptOK: Bool? = nil
+        /// 账号里「把我的研读时长计入账号」关着(网站的设置);nil = 开着。
+        var readingOff: Bool? = nil
         /// 增量同步游标(服务端上一轮回包的 cursor,毫秒);nil = 下一轮要整表。
         var cursor: Int64? = nil
         /// 整值键云端那份的缓存(JSON 的 {value, at}):增量回包里没变的键不回,拿这份做底。
@@ -67,7 +75,8 @@ final class SyncEngine {
         if let d = UserDefaults.standard.data(forKey: "desk.sync.meta"), let m = try? JSONDecoder().decode(Meta.self, from: d) {
             meta = m; pending = m.pending; lastSyncAt = m.lastSyncAt
             // 上一版不认这两个键,游标已经越过了别的设备写下的那些:头一回从头要整表
-            if m.shufangOK == nil { meta.cursor = nil }
+            if m.shufangOK == nil || m.keptOK == nil { meta.cursor = nil }
+            readingShared = m.readingOff != true
         }
     }
 
@@ -129,7 +138,9 @@ final class SyncEngine {
         meta = Meta()
         pending = [:]
         lastSyncAt = nil
+        readingShared = true
         loginMerge = true
+        KeptStore.shared.resetAll()
         HighlightStore.shared.markAllDirty()
         ReadDaysStore.shared.markAllDirty()
         FinishedStore.shared.markAllDirty()
@@ -148,6 +159,7 @@ final class SyncEngine {
         meta = Meta()
         pending = [:]
         lastSyncAt = nil
+        readingShared = true
         failing = false
         failures = 0; retryAt = nil; firstDirty = nil
         save()
@@ -197,7 +209,7 @@ final class SyncEngine {
         // 本机记录文件一时读不出(held):这一份先不推(内存里只有读不出以后新记的,推上去会盖掉云端)
         let rv = ReviewStore.shared
         rv.retryHeld()
-        let hSnap = hs.held ? [:] : hs.dirty.stamps, rSnap = rd.held ? [:] : rd.dirty.stamps, fSnap = fin.dirty.stamps
+        let hSnap = hs.held ? [:] : hs.dirty.stamps, rSnap = rd.held || !readingShared ? [:] : rd.dirty.stamps, fSnap = fin.dirty.stamps
         let vSnap = (rv.held || meta.reviewsOK != true) ? [:] : rv.dirty.stamps
         let dr = DrillSync.shared
         let dSnap = meta.drillOK != true ? [:] : dr.dirty.stamps
@@ -235,12 +247,15 @@ final class SyncEngine {
         let sOK = a1.keys.map { $0.contains(sl.name) } ?? (d1[sl.name] != nil)
         if sOK, meta.shufangOK != true, !sl.dirty.isEmpty || !cm.dirty.isEmpty { again = true }
         meta.shufangOK = sOK
+        let reopened = noteReadingSwitch(((d1["settings"] as? [String: Any])?["value"] as? [String: Any])?["shareReading"] as? Bool != false)
         // 逐条合并的表在后台解好,主线程只做比较与并入(走查 P-8;新服务端只回变了的条目,老服务端仍是整表)
         let parsed = await Task.detached(priority: .utility) { RemoteTables(d1) }.value
         apply(d1, parsed)
         // 游标:老服务端作废;本机哪张表一时读不出、云端的没并进去,游标不前进(下一轮从旧游标再取)
         if !a1.delta { meta.cursor = nil }
-        else if !(hs.held || rd.held || rv.held || sl.held || cm.held) { meta.cursor = a1.cursor }
+        else if !(hs.held || rd.held || rv.held || sl.held || cm.held || KeptStore.shared.held) { meta.cursor = a1.cursor }
+        if reopened { meta.cursor = nil }
+        if !KeptStore.shared.held { meta.keptOK = true }
 
         if loginMerge {
             // 登录那一刻:本机有位置、云端没提示冲突的书,把本机位置推上去(有冲突的先不推,等用户选)
@@ -319,6 +334,7 @@ final class SyncEngine {
         var drill: [DrillSync.Remote]?
         var list: [(key: String, rec: RecStore.Rec)]?
         var marks: [(key: String, rec: RecStore.Rec)]?
+        var kept: [(key: String, rec: KeptStore.Rec)]
         nonisolated init(_ d: [String: Any]) {
             func value(_ k: String) -> [String: Any]? { (d[k] as? [String: Any])?["value"] as? [String: Any] }
             highlights = value("highlights").map(HighlightStore.parseRemote)
@@ -328,22 +344,35 @@ final class SyncEngine {
             drill = value("drillRecs").map(DrillSync.parseRemote)
             list = value("studyList").map(RecStore.parseRemote)
             marks = value("chapterMarks").map(RecStore.parseRemote)
+            kept = KeptStore.wireKeys.flatMap { k in value(k).map { KeptStore.parseRemote(k, $0) } ?? [] }
         }
     }
 
     private func apply(_ d: [String: Any], _ t: RemoteTables) {
         if let m = t.highlights { HighlightStore.shared.applyRemote(parsed: m) }
-        if let m = t.readDays { ReadDaysStore.shared.applyRemote(parsed: m) }
+        if readingShared, let m = t.readDays { ReadDaysStore.shared.applyRemote(parsed: m) }
         if let m = t.finished { FinishedStore.shared.applyRemote(parsed: m) }
         if let m = t.reviews { ReviewStore.shared.applyRemote(parsed: m, known: Set(HighlightStore.shared.items.map(\.id))) }
         if let m = t.drill { DrillSync.shared.applyRemote(parsed: m) }
         if let m = t.list { RecStore.list.applyRemote(parsed: m) }
         if let m = t.marks { RecStore.marks.applyRemote(parsed: m) }
+        if !t.kept.isEmpty { KeptStore.shared.applyRemote(parsed: t.kept) }
         if let s = d["settings"] as? [String: Any], let v = s["value"] as? [String: Any], let at = (s["at"] as? NSNumber)?.doubleValue {
             DeskSettings.shared.applyRemote(v, at: Date(timeIntervalSince1970: at / 1000))
         }
         if let rp = d["readPos"] as? [String: Any] { detect(rp["value"]) }
         save()
+    }
+
+    /// 网站上把「计入账号」关了 / 开了。关着时本机的先攒着;重新打开,全部补推一遍(关着那段时间服务端一律不收)。
+    /// 回 true = 刚重新打开:关着时略过的云端时长要从头取,游标作废。
+    private func noteReadingSwitch(_ on: Bool) -> Bool {
+        guard on != readingShared else { return false }
+        readingShared = on
+        meta.readingOff = on ? nil : true
+        ReadDaysStore.shared.markAllDirty()
+        if on { again = true }
+        return on
     }
 
     // MARK: 进度冲突

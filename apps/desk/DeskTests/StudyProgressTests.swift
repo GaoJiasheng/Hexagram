@@ -100,4 +100,63 @@ final class StudyProgressTests: XCTestCase {
         XCTAssertEqual(StudyShelf.listKey("yijing:shuogua"), "yijing:hexagrams")
         XCTAssertEqual(StudyShelf.listKey("dao:zhuangzi-neipian"), "dao:zhuangzi-neipian")
     }
+
+    /// 网站上读的导读(章号不是一个数)算进总时长,不归哪一章;首页停留(没有书)不算。
+    func testNonChapterTimeCounts() {
+        let at = Date()
+        var days = ["2027-01-01|dao|daodejing|3|web": ReadDay(sec: 60, n: 1, at: at, c: 0, e: 1),
+                    "2027-01-01|dao|daodejing|daodu|web": ReadDay(sec: 100, n: 1, at: at, c: 0)]
+        let t = DayTotals.full(days, bookOf: [Src(corpus: "dao", slug: "daodejing", ch: 1): "daodejing"])
+        XCTAssertEqual(t.perDay["2027-01-01"]?.sec, 160)
+        XCTAssertEqual(t.perBookDay["daodejing"]?["2027-01-01"]?.sec, 100)
+        XCTAssertEqual(t.bySrc, [src: 60])
+        days["2027-01-01||||web"] = ReadDay(sec: 30, n: 1, at: at, c: 0)
+        XCTAssertEqual(DayTotals.full(days, bookOf: [:]).perDay["2027-01-01"]?.sec, 160)
+    }
+
+    /// 最近读过:各设备同日同章合成一行,时刻取后读的(网站 readStats.test.js 同)。
+    func testRecentReadsMatchesWeb() {
+        let now = Date(timeIntervalSince1970: 1_798_800_000)
+        let rows = StudyShelf.recentReads([
+            "2027-01-01|ru|lunyu|1|a": ReadDay(sec: 600, n: 2, at: now.addingTimeInterval(-900), c: 0),
+            "2027-01-01|ru|lunyu|1|b": ReadDay(sec: 60, n: 1, at: now, c: 0),
+            "2027-01-01|dao|daodejing|daodu|a": ReadDay(sec: 30, n: 1, at: now.addingTimeInterval(-60), c: 0),
+            "2027-01-01||||a": ReadDay(sec: 30, n: 1, at: now, c: 0),
+        ])
+        XCTAssertEqual(rows.map(\.ch), ["1", "daodu"])
+        XCTAssertEqual(rows[0].sec, 660)
+        XCTAssertEqual(rows[0].at, now)
+    }
+
+    /// 案头一句与网站同一条规矩:书单里的书,按本地日子轮。
+    func testQuotesAndScene() {
+        let qs = StudyShelf.quotes
+        XCTAssertGreaterThan(qs.count, 1000)
+        let now = Date(timeIntervalSince1970: 1_798_800_000)
+        let day = Int((now.timeIntervalSince1970 + Double(TimeZone.current.secondsFromGMT(for: now))) / 86400)
+        let mine = qs.filter { $0.slug == "daodejing" }
+        XCTAssertEqual(StudyShelf.lineOfDay(qs, on: { $0 == "dao:daodejing" }, now: now), mine[day % mine.count])
+        XCTAssertNil(StudyShelf.lineOfDay(qs, on: { _ in false }))
+        XCTAssertEqual([(4, false), (6, false), (12, false), (17, false), (19, false), (12, true)].map { ShufangArt.scene(hour: $0.0, dark: $0.1) }, ["ye", "chen", "zhou", "mu", "ye", "ye"])
+        for s in ["chen", "zhou", "mu", "ye"] { XCTAssertNotNil(ShufangArt.image("shufang-\(s)")) }
+        XCTAssertNotNil(ShufangArt.image("avatar-crane"))
+        for id in StudySizes.shared.books.keys where id != "yijing" { XCTAssertNotNil(ShufangArt.image("art-\(id)"), "\(id) 缺题图:重跑 build-shufang-art.py") }
+    }
+
+    /// 网站的收藏与批注:三张表的形状、墓碑、按时刻新者胜、落盘读得回来。
+    func testKeptStore() {
+        let f = dir.appendingPathComponent("webKept.json")
+        let s = KeptStore(file: f)
+        let t = Date(timeIntervalSince1970: 1_798_000_000)
+        s.applyRemote(parsed: KeptStore.parseRemote("corpusMarks", ["ru:lunyu:1:0": ["corpus": "ru", "slug": "lunyu", "ch": 1, "i": 0, "snippet": "学而时习之", "at": API.iso(t)]])
+                      + KeptStore.parseRemote("corpusNotes", ["ru:lunyu:2:3": ["corpus": "ru", "slug": "lunyu", "ch": "2", "i": 3, "text": "记一笔", "snippet": "为政以德", "at": API.iso(t)]])
+                      + KeptStore.parseRemote("bookmarks", ["11": ["at": API.iso(t)]]))
+        XCTAssertEqual(s.items.count, 3)
+        XCTAssertEqual(s.recs["corpusNotes/ru:lunyu:2:3"]?.ch, 2)
+        XCTAssertEqual(s.recs["bookmarks/11"]?.slug, "hexagrams")
+        s.applyRemote(parsed: KeptStore.parseRemote("corpusMarks", ["ru:lunyu:1:0": ["deleted": true, "at": API.iso(t.addingTimeInterval(5))]]))
+        s.applyRemote(parsed: KeptStore.parseRemote("bookmarks", ["11": ["deleted": true, "at": API.iso(t.addingTimeInterval(-5))]]))
+        XCTAssertEqual(Set(s.items.map(\.id)), ["corpusNotes/ru:lunyu:2:3", "bookmarks/11"])
+        XCTAssertEqual(KeptStore(file: f).recs, s.recs)
+    }
 }

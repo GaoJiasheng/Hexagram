@@ -1,7 +1,28 @@
 import SwiftUI
 import AuthenticationServices
 
-/// 书桌右上角的账号入口:未登录显示「登录」,已登录是带昵称首字的圆形头像。
+/// 头像:与网站同一张。画好的小品随 App 带;这一版还没带上的新图去网站取;没换过头像的(流派印记、早先的几何图案)用昵称首字。
+struct AvatarView: View {
+    let user: DeskUser
+    let size: CGFloat
+    private var key: String? { user.avatarSeed.flatMap { $0.hasPrefix("p:") ? String($0.dropFirst(2)) : nil } }
+    var body: some View {
+        Group {
+            if let k = key, let i = ShufangArt.image("avatar-\(k)") { Image(uiImage: i).resizable() }
+            else if let k = key {
+                AsyncImage(url: API.base.deletingLastPathComponent().appendingPathComponent("avatars/\(k).webp")) { $0.resizable() } placeholder: { letter }
+            } else { letter }
+        }
+        .frame(width: size, height: size)
+        .clipShape(Circle())
+    }
+    private var letter: some View {
+        Text(user.initial).font(Fonts.song(size * 0.44, bold: true, grow: Fonts.fixed)).foregroundStyle(.white)
+            .frame(width: size, height: size).background(Ink.cinnabar.gradient)
+    }
+}
+
+/// 书桌右上角的账号入口:未登录显示「登录」,已登录是头像。
 struct AccountButton: View {
     var scale: CGFloat = 1
     let open: () -> Void
@@ -9,9 +30,7 @@ struct AccountButton: View {
     var body: some View {
         Button(action: open) {
             if let u = account.user {
-                Text(u.initial).font(Fonts.song(17 * scale, bold: true, grow: Fonts.growGrid)).foregroundStyle(.white)
-                    .frame(width: 38 * scale, height: 38 * scale)
-                    .background(Ink.cinnabar.gradient, in: Circle())
+                AvatarView(user: u, size: 38 * scale)
                     .overlay(alignment: .bottomTrailing) {
                         if SyncEngine.shared.failing {
                             Circle().fill(Ink.faint).frame(width: 10 * scale, height: 10 * scale).overlay(Circle().stroke(Ink.paper, lineWidth: 2))
@@ -367,9 +386,7 @@ private struct SignedInView: View {
         if let u = account.user {
             VStack(alignment: .leading, spacing: 20) {
                 HStack(spacing: 16) {
-                    Text(u.initial).font(Fonts.song(28, bold: true, grow: Fonts.growGrid)).foregroundStyle(.white)
-                        .frame(width: 64, height: 64).background(Ink.cinnabar.gradient, in: Circle())
-                        .accessibilityHidden(true)
+                    AvatarView(user: u, size: 64).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(u.displayName).font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text).lineLimit(1)
                         if let e = u.email {
@@ -399,7 +416,7 @@ private struct SignedInView: View {
                                 Text(sync.syncing && !sync.failing ? "正在同步…" : sync.statusText(now: ctx.date))
                                     .font(Fonts.sys(16, weight: .semibold)).foregroundStyle(Ink.text)
                             }
-                            Text("进度、划线与批注、学习时长、学完的书跟着账号走；书桌上摆哪几本只存这台设备。")
+                            Text("书单、进度、划线与批注、学习时长、学完的书跟着账号走；书桌上摆哪几本只存这台设备。")
                                 .font(Fonts.sys(12)).foregroundStyle(Ink.soft).fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: 0)

@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getReadDays, getReadRecent } from '../yijing/storage.js'
+import { getReadDays } from '../yijing/storage.js'
 import { computeStats, fmtSec, READ_STATS_NOTE, WINDOWS } from '../reading/readStats.js'
 import ReadHeatmap from '../reading/ReadHeatmap.jsx'
 import { accentVar } from './books.js'
 
 // 「我的书房」里的「读了多久」(原研读统计页 /stats,2027-01-01 owner 定并进书房)。
-// 全部从本机 readDays / readRecent 算(登录后 readDays 随云同步跨设备合并),不向服务端另发请求。
+// 全部从本机 readDays 算(登录后随云同步跨设备合并,书桌上读的也在),不向服务端另发请求。rev:同步回来了就重算。
 const RECENT = 5
 
 function timeLabel(ms) {
@@ -15,10 +15,10 @@ function timeLabel(ms) {
   return d.toDateString() === new Date().toDateString() ? `今天 ${hm}` : `${d.getMonth() + 1}/${d.getDate()} ${hm}`
 }
 
-export default function ReadTime({ shared }) {
+export default function ReadTime({ shared, rev }) {
   const [win, setWin] = useState('d7')
   const [allRecent, setAllRecent] = useState(false)
-  const stats = useMemo(() => computeStats(getReadDays(), getReadRecent()), [])
+  const stats = useMemo(() => computeStats(getReadDays()), [rev])
   if (!stats.windows.all.sec) return null
   const w = stats.windows[win]
   const recent = allRecent ? stats.recent.slice(0, 30) : stats.recent.slice(0, RECENT)
@@ -63,7 +63,7 @@ export default function ReadTime({ shared }) {
               {recent.map((r) => (
                 <li key={r.id}>
                   <Link to={r.href || '/'}>
-                    <span>{r.title}{r.ch === 'daodu' ? ' · 导读' : r.ch ? ` · 第 ${r.ch} ${r.unit}` : ''}</span>
+                    <span>{r.title}{r.ch === 'daodu' ? ' · 导读' : /^\d+$/.test(r.ch || '') ? ` · 第 ${r.ch} ${r.unit}` : ''}</span>
                     <span>{timeLabel(r.t)} · {fmtSec(r.sec)}</span>
                   </Link>
                 </li>

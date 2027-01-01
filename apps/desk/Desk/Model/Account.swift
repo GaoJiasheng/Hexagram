@@ -60,8 +60,16 @@ final class AccountStore {
         if dataOwnerID == nil, token != nil, let u = user { setOwner(u) }
     }
 
+    @ObservationIgnored private var bootAt: Date?
+    /// 回到前台:隔了十分钟以上就再认一次账号——在网站上换的头像、改的昵称,不必重开 App 才看得到。
+    func refreshIfStale() {
+        guard let b = bootAt, Date().timeIntervalSince(b) > 600 else { return }
+        Task { await bootstrap() }
+    }
+
     /// 启动时:用存着的令牌取 /me。服务端说没这个会话就清掉令牌;连不上就先照旧(离线也显示上次的账号)。
     func bootstrap() async {
+        bootAt = Date()
         guard let t = token else { return }
         do {
             let r = try await API.call("GET", "me", token: t)
@@ -296,6 +304,7 @@ enum LocalData {
         DeskSettings.shared.resetAll()
         ReviewStore.shared.resetAll()          // 温习进度 2026-12-07 起入云,随账号走
         RecStore.list.resetAll(); RecStore.marks.resetAll()
+        KeptStore.shared.resetAll()
         DrillSync.shared.resetAll()            // 背诵 / 自测记录同日起入云(drillRecs)
         Stats.shared.recompute()
     }

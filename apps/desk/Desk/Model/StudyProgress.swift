@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 
 // 我的书房(2027-01-01):书单、一章怎样算读过、一本书读了多少。
 // 规则与网站 src/features/shufang/progress.js 逐条相同,改一边要改另一边(规格 docs/reading-stats-plan.md §9)。
@@ -183,10 +184,10 @@ enum StudyShelf {
         RecStore.list.put(ks.map { ($0, .init(at: now, deleted: on ? nil : true)) })
     }
 
-    /// 书单里的书,后放进来的在前。网站上只放了庄子内篇的,这里的庄子也只算内篇。
+    /// 书单里的书,先放进来的在前(次序与网站同)。网站上只放了庄子内篇的,这里的庄子也只算内篇。
     static func books() -> [BookInfo] {
         func at(_ b: BookInfo) -> Date { keys(b.id).compactMap { k in RecStore.list.isOn(listKey(k)) ? RecStore.list.recs[listKey(k)]?.at : nil }.max() ?? .distantPast }
-        return (Library.shared.manifest?.books ?? []).filter(isOn).map { ($0, at($0)) }.sorted { $0.1 > $1.1 }.map(\.0)
+        return (Library.shared.manifest?.books ?? []).filter(isOn).map { ($0, at($0)) }.sorted { $0.1 < $1.1 }.map(\.0)
     }
 
     struct Cell: Identifiable, Equatable { var src: Src; var no: Int; var v: Double; var id: Src { src } }
@@ -225,13 +226,73 @@ enum StudyShelf {
         RecStore.marks.put(cells.filter { ($0.v >= 1) != read }.map { (StudyRules.chapterKey($0.src), .init(at: now, done: read)) })
     }
 
-    /// 接着读:书单里最近读的那一本;上次那一章读完了就往后找第一章没读的。
-    static func next(_ items: [(BookInfo, Progress)]) -> (book: BookInfo, no: Int)? {
-        let pos = ProgressStore.shared.pos
-        for (b, p) in items.filter({ pos[$0.0.id] != nil && !$0.1.finished }).sorted(by: { pos[$0.0.id]!.at > pos[$1.0.id]!.at }) {
-            let at = p.cells.firstIndex { $0.no == pos[b.id]!.ch } ?? 0
+    /// 最近读过的一章:同一天同一章各设备合成一行,时刻取最晚一次、时长相加(网站 readStats.js 的 recentReads 同)。
+    struct Read: Identifiable, Equatable { var id: String; var corpus: String; var slug: String; var ch: String; var at: Date; var sec: Int }
+    nonisolated static func recentReads(_ days: [String: ReadDay]) -> [Read] {
+        var rows: [String: Read] = [:]
+        for (k, e) in days {
+            let p = k.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+            guard p.count >= 4, !p[1].isEmpty, !p[2].isEmpty, e.at > .distantPast else { continue }
+            let id = p[0..<4].joined(separator: "|")
+            if let r = rows[id] { rows[id]!.sec = r.sec + e.sec; rows[id]!.at = max(r.at, e.at) }
+            else { rows[id] = Read(id: id, corpus: p[1], slug: p[2], ch: p[3], at: e.at, sec: e.sec) }
+        }
+        return rows.values.filter { $0.sec > 0 }.sorted { ($0.at, $0.id) > ($1.at, $1.id) }
+    }
+
+    /// 站内坐标 → 书桌的书与书内章号;没下载的书也认得。
+    static func locate(_ corpus: String, _ slug: String, _ ch: Int) -> (book: BookInfo, no: Int)? {
+        let key = "\(corpus):\(slug)"
+        guard let id = bookOfKey[key], let b = Library.shared.book(id), let n = StudySizes.shared.sizes[key]?.c.count, ch >= 1, ch <= n else { return nil }
+        let before = keys(id).prefix { $0 != key }.reduce(0) { $0 + (StudySizes.shared.sizes[$1]?.c.count ?? 0) }
+        return (b, before + ch)
+    }
+    /// 键 `corpus:slug` → 书桌的书。
+    static let bookOfKey: [String: String] = Dictionary(StudySizes.shared.books.flatMap { id, ks in ks.map { ($0, id) } }, uniquingKeysWith: { a, _ in a })
+
+    /// 案头一句:书单里的书,一天一句;与网站同一条规矩(scene.js 的 lineOfDay),同一天两边是同一句。
+    struct Quote: Equatable { var q: String; var label: String; var corpus: String; var slug: String; var ch: Int }
+    static let quotes: [Quote] = {
+        guard let d = ShufangArt.data("quotes.json"), let rows = try? JSONSerialization.jsonObject(with: d) as? [[Any]] else { return [] }
+        return rows.compactMap { r in
+            guard r.count == 5, let q = r[0] as? String, let l = r[1] as? String, let c = r[2] as? String, let s = r[3] as? String, let n = r[4] as? Int else { return nil }
+            return Quote(q: q, label: l, corpus: c, slug: s, ch: n)
+        }
+    }()
+    static func lineOfDay(_ all: [Quote], on: (String) -> Bool, now: Date = Date()) -> Quote? {
+        let mine = all.filter { on("\($0.corpus):\($0.slug)") }
+        let day = Int((now.timeIntervalSince1970 + Double(TimeZone.current.secondsFromGMT(for: now))) / 86400)
+        return mine.isEmpty ? nil : mine[day % mine.count]
+    }
+
+    /// 接着读:书单里最近读的那一本,哪台设备上读的都算;上次那一章读完了就往后找第一章没读的。
+    static func next(_ items: [(BookInfo, Progress)], reads: [Read]? = nil) -> (book: BookInfo, no: Int)? {
+        for r in reads ?? Stats.shared.recentReads {
+            guard let id = bookOfKey["\(r.corpus):\(r.slug)"], let (b, p) = items.first(where: { $0.0.id == id }), !p.finished else { continue }
+            let at = p.cells.firstIndex { $0.src.corpus == r.corpus && $0.src.slug == r.slug && String($0.src.ch) == r.ch } ?? 0
             if let c = p.cells[at...].first(where: { $0.v < 1 }) ?? p.cells.first(where: { $0.v < 1 }) { return (b, c.no) }
         }
         return nil
     }
+}
+
+/// 随 App 带的书房图(ShufangArt 文件夹):书斋 `shufang-<时辰>`、头像 `avatar-<键>`、封面题图 `art-<书>`。
+enum ShufangArt {
+    private static let cache = NSCache<NSString, UIImage>()
+    static func data(_ name: String) -> Data? {
+        Bundle.main.url(forResource: "ShufangArt", withExtension: nil).flatMap { try? Data(contentsOf: $0.appendingPathComponent(name)) }
+    }
+    static func image(_ name: String) -> UIImage? {
+        if let c = cache.object(forKey: name as NSString) { return c }
+        guard let i = data("\(name).webp").flatMap(UIImage.init(data:)) else { return nil }
+        cache.setObject(i, forKey: name as NSString)
+        return i
+    }
+    /// 四幅书斋按钟点换天光;深色外观一律用夜里那幅(网站 scene.js 的 sceneOf 同)。
+    static func scene(hour: Int, dark: Bool) -> String {
+        if dark || hour >= 19 || hour < 5 { return "ye" }
+        if hour < 9 { return "chen" }
+        return hour < 16 ? "zhou" : "mu"
+    }
+    static let sceneAlt = ["chen": "清晨的书斋，窗外山间有雾", "zhou": "白日的书斋，窗外青山", "mu": "傍晚的书斋，窗外落日", "ye": "夜里的书斋，案上一盏灯，窗外满月"]
 }

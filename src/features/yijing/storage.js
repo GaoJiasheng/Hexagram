@@ -186,12 +186,14 @@ function getBookmarksMap() {
   return migrated
 }
 
-export function getBookmarks() {
+export function getBookmarkRecs() {
   return Object.entries(getBookmarksMap())
     .filter(([, item]) => item?.deleted !== true)
     .sort(([, a], [, b]) => (a.at || '').localeCompare(b.at || ''))
-    .map(([id]) => Number(id))
+    .map(([id, r]) => ({ id: Number(id), at: r.at || '' }))
 }
+
+export function getBookmarks() { return getBookmarkRecs().map((r) => r.id) }
 
 export function toggleBookmark(id) {
   const bookmarks = getBookmarksMap()
@@ -368,7 +370,8 @@ export function getReadPos() {
 }
 export function saveReadPos(book, chapter, seg) {
   const p = getReadPos()
-  set('readPos', { ...p, [book]: { ch: chapter, seg } })
+  // at:哪台设备后读的说了算(服务端逐书按它合并),书桌也据此排「接着读」
+  set('readPos', { ...p, [book]: { ch: chapter, seg, at: new Date().toISOString() } })
 }
 
 // ── 读法:筛读路径(本机)、背诵与自测记录(入云同步)────────────────────
@@ -648,7 +651,7 @@ export function clearAllData() {
 // ── 阅读时长(研读统计,2026-10-01;算法在 src/features/reading/readStats.js)──────
 // readDays(入同步):day|corpus|slug|ch|dev → {sec, n, at}。dev 是本浏览器随机 id,与匿名埋点的 cid 无关、永不相连;
 // 键含设备,跨设备合并零冲突(newest-wins 只发生在同一设备的自增上)。本机保留 400 天。
-// readRecent(不同步):最近 300 次会话,给「最近看过」。
+// 「最近看过」「接着读」也从这里排(readStats.recentReads),所以跟着账号走:书桌、别的设备上读的都在。
 const READ_KEEP_DAYS = 400
 const READ_MAX_KEYS = 2500
 export function getReadDeviceId() {
@@ -663,7 +666,6 @@ function localDayOf(ms) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 export function getReadDays() { const v = get('readDays', {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {} }
-export function getReadRecent() { const v = get('readRecent', []); return Array.isArray(v) ? v : [] }
 // 「读到章末」随时长一起记(我的书房用)。e:1 = 这一天在这一章读到过末尾,0 = 读了但没到;没有 e 的是老记录,只看时长。
 // 长章分屏的另记 p:{屏号:[秒, 到没到这一屏的末尾]}。
 function noteChapterEnd(e, ev) {
@@ -695,9 +697,4 @@ export function recordReadSession(ev) {
     for (const kk of keys.slice(0, keys.length - READ_MAX_KEYS)) delete days[kk]
   }
   set('readDays', days)
-  const list = getReadRecent()
-  const i = list.findIndex((r) => r && r.id === ev.id)
-  if (i >= 0) list[i] = { ...list[i], sec: Math.round((list[i].sec || 0) + ev.sec) }
-  else list.unshift({ id: ev.id, t: ev.t, corpus: ev.corpus || null, slug: ev.slug || null, ch: (ev.pathCh === undefined ? ev.ch : ev.pathCh) || null, sec: Math.round(ev.sec) })
-  set('readRecent', list.slice(0, 300))
 }

@@ -46,7 +46,7 @@ final class ImportCenter {
 
     private(set) var state: State?
     /// 要书桌首页打开的书(装好后点了「现在读」、账号面板里的书点了读):首页收起别的面板再打开。
-    struct OpenRequest: Equatable { var id: String; var ch: Int?; var home: Bool }
+    struct OpenRequest: Equatable { var id: String; var ch: Int?; var seg: Int? = nil; var home: Bool }
     var openRequest: OpenRequest?
     @ObservationIgnored private var file: URL?
     @ObservationIgnored private weak var host: UIViewController?

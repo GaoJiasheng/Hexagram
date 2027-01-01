@@ -44,7 +44,7 @@ export default function SettingsSheet({ open, onClose }) {
   const [readSummary, setReadSummary] = useState(null)
   useEffect(() => {
     if (!open) return
-    try { const s = computeStats(getReadDays(), []); setReadSummary({ today: s.windows.today.sec, d7: s.windows.d7.sec, all: s.windows.all.sec }) } catch { setReadSummary(null) }
+    try { const s = computeStats(getReadDays()); setReadSummary({ today: s.windows.today.sec, d7: s.windows.d7.sec, all: s.windows.all.sec }) } catch { setReadSummary(null) }
   }, [open])
 
   // 锁背景滚动 + Esc 关闭 + 关闭还原焦点

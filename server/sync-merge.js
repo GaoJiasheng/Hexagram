@@ -33,6 +33,32 @@ export function mergeScalar(cloudEntry, clientEntry, serverNow) {
   return clientEntry.at > cloudEntry.at ? clientResult : cloudEntry
 }
 
+// readPos(每本书读到哪一段):一书一条,按条里的 at 新者胜——两台设备各读各的书,不再互相盖掉。
+// 老客户端写的条目没有 at:按它那整包的时刻算;位置没变的不动,免得把云端已有的 at 冲掉。
+export function mergeReadPos(cloudEntry, clientEntry, serverNow) {
+  if (clientEntry === undefined) return cloudEntry
+  const limit = serverNow + FUTURE_CLOCK_SKEW_MS
+  const at = Math.min(clientEntry.at, limit)
+  if (cloudEntry === undefined) return { value: clientEntry.value, at }
+  const cloud = objectMap(cloudEntry.value)
+  const time = (record, entryAt) => {
+    const t = parsedTime(record?.at)
+    return Number.isFinite(t) ? Math.min(t, limit) : entryAt
+  }
+  const value = { ...cloud }
+  let changed = false
+  for (const [book, record] of Object.entries(objectMap(clientEntry.value))) {
+    const old = cloud[book]
+    if (old) {
+      if (!record?.at && old.ch === record?.ch && old.seg === record?.seg) continue
+      if (time(record, at) <= time(old, cloudEntry.at)) continue
+    }
+    value[book] = record
+    changed = true
+  }
+  return changed ? { value, at: Math.max(at, cloudEntry.at) } : cloudEntry
+}
+
 export function mergeRecordMaps(cloudValue, clientValue) {
   const cloud = objectMap(cloudValue)
   const client = objectMap(clientValue)

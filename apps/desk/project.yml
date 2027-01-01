@@ -19,6 +19,10 @@ targets:
       testTargets: [DeskTests, DeskUITests]
     sources:
       - Desk
+      # 「我的书房」的书斋、头像、封面题图、案头一句(scripts/desk/build-shufang-art.py 从网站那一份出)
+      - path: ShufangArt
+        type: folder
+        buildPhase: resources
     info:
       path: Desk/Info.plist
       properties:

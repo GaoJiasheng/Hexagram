@@ -44,6 +44,7 @@ struct DeskApp: App {
                 // 记录文件此前一时读不出(设备锁着之类):回到前台再读一次
                 HighlightStore.shared.retryHeld(); ReadDaysStore.shared.retryHeld()
                 SyncEngine.shared.appActive()
+                AccountStore.shared.refreshIfStale()
             case .background: SyncEngine.shared.appBackground()
             default: break
             }

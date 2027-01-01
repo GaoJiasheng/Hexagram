@@ -13,6 +13,8 @@ enum Ink {
     static let faint = Color(UIColor.inkFaint)
     static let line = Color(UIColor.pair("#E9E2D6", "#34302B"))
     static let cinnabar = Color(UIColor.pair("#C8472F", "#E0654A"))
+    /// 竹青:书房里「读了多久」的热力图(网站 --confucian)。
+    static let bamboo = Color(UIColor.pair("#4F6F52", "#84A888"))
 }
 
 /// 五行五色(全 App 的干支着色都走这里,规格 §6.2;观数组交互设计 §1-6 重定):木青绿、火朱、土赭黄、金白银灰、水靛蓝。

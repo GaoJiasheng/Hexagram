@@ -46,6 +46,7 @@ import {
   mergeCollectionEntry,
   mergeDivinations,
   mergeProgress,
+  mergeReadPos,
   mergeRecordMaps,
   mergeScalar,
 } from '../../server/sync-merge.js'
@@ -1627,15 +1628,17 @@ app.post('/sync', async (c) => {
     const delta = deltaClient && hasMetaColumn
     const responseData = {}
     const writes = []
+    let readingOff = false   // 「把我的研读时长计入账号」关着(settings 排在 DATA_KEYS 最前)
 
     for (const dataKey of DATA_KEYS) {
       const cloudEntry = cloudEntries.get(dataKey)
-      const clientEntry = clientEntries.get(dataKey)
+      // 关着就一律不收时长:网页自己不交,书桌的老版本不知道这个开关,在这里拦
+      const clientEntry = dataKey === 'readDays' && readingOff ? undefined : clientEntries.get(dataKey)
       const kind = SCALAR_DATA_KEYS.has(dataKey) ? 'scalar' : MAP_DATA_KEYS.has(dataKey) ? 'map' : 'collection'
       let mergedEntry
 
       if (SCALAR_DATA_KEYS.has(dataKey)) {
-        mergedEntry = mergeScalar(cloudEntry, clientEntry, serverNow)
+        mergedEntry = (dataKey === 'readPos' ? mergeReadPos : mergeScalar)(cloudEntry, clientEntry, serverNow)
       } else if (MAP_DATA_KEYS.has(dataKey)) {
         mergedEntry = mergeCollectionEntry(cloudEntry, clientEntry, serverNow, mergeRecordMaps)
       } else if (dataKey === 'divinations') {
@@ -1643,6 +1646,8 @@ app.post('/sync', async (c) => {
       } else if (dataKey === 'progress') {
         mergedEntry = mergeCollectionEntry(cloudEntry, clientEntry, serverNow, mergeProgress)
       }
+
+      if (dataKey === 'settings') readingOff = mergedEntry?.value?.shareReading === false
 
       const meta = hasMetaColumn ? readMeta(kind, cloudRows.get(dataKey)) : null
       const metaAfter = meta ? nextMeta(kind, meta, cloudEntry, mergedEntry, serverNow) : null

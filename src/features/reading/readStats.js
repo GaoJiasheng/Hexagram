@@ -1,4 +1,4 @@
-// 研读统计的算法层(docs/reading-stats-plan.md §7.1):从本机 readDays(日 × 章 × 设备 → 秒/次)与 readRecent(最近会话)
+// 研读统计的算法层(docs/reading-stats-plan.md §7.1):从 readDays(日 × 章 × 设备 → 秒/次;登录后含别的设备与书桌的)
 // 算 今天 / 7 天 / 30 天 / 历史 四窗,每窗 总秒数 · 次数 · 平均每次 · 读过几部几章 · 常读的书;外加近一年逐日热力与「最近看过」。
 // 纯函数,不碰 localStorage;页面与设置浮层、各组 /me、管理员按用户视图共用同一套算法(服务端那份是同构的 JS)。
 import { bookBySlug, chapterHref } from '../reader/booksIndex.js'
@@ -18,6 +18,21 @@ function dayMinus(ms, n) { const d = new Date(ms); d.setHours(0, 0, 0, 0); d.set
 export function parseKey(k) {
   const [day, corpus, slug, ch] = k.split('|')
   return { day, corpus: corpus || null, slug: slug || null, ch: ch || null }
+}
+
+// 最近读过的章,新的在前:同一天同一章各设备合成一行,时刻取最晚一次、时长相加。跟着账号走,哪台设备上读的都算
+export function recentReads(days = {}) {
+  const rows = new Map()
+  for (const [k, e] of Object.entries(days)) {
+    const p = parseKey(k)
+    const t = Date.parse(e?.at)
+    if (!p.corpus || !p.slug || !(t > 0)) continue
+    const id = `${p.day}|${p.corpus}|${p.slug}|${p.ch || ''}`
+    const r = rows.get(id)
+    if (r) { r.sec += Number(e.sec) || 0; r.t = Math.max(r.t, t) }
+    else rows.set(id, { id, t, corpus: p.corpus, slug: p.slug, ch: p.ch, sec: Number(e.sec) || 0 })
+  }
+  return [...rows.values()].filter((r) => r.sec > 0).sort((a, b) => b.t - a.t)
 }
 
 export function bookLabel(corpus, slug) {
@@ -43,7 +58,7 @@ export function fmtSec(sec) {
   return r ? `${h} 小时 ${r} 分` : `${h} 小时`
 }
 
-export function computeStats(days = {}, recent = [], { now = Date.now(), corpus = null } = {}) {
+export function computeStats(days = {}, { now = Date.now(), corpus = null } = {}) {
   const today = localDay(now)
   const since = { today: localDay(dayMinus(now, 0)), d7: localDay(dayMinus(now, 6)), d30: localDay(dayMinus(now, 29)), all: '0000-00-00' }
   const win = {}
@@ -59,7 +74,7 @@ export function computeStats(days = {}, recent = [], { now = Date.now(), corpus 
       if (p.day < since[id]) continue
       const w = win[id]
       w.sec += sec; w.n += n
-      if (p.corpus && p.slug) {
+      if (p.corpus && sec > 0) {   // 书桌上一翻而过的章时长是 0,不算翻过
         const bk = `${p.corpus}/${p.slug}`
         w.byBook.set(bk, (w.byBook.get(bk) || 0) + sec)
         if (p.ch) w.chapters.add(`${bk}/${p.ch}`)
@@ -77,8 +92,8 @@ export function computeStats(days = {}, recent = [], { now = Date.now(), corpus 
   }
   const heat = []
   for (let i = 364; i >= 0; i--) { const d = localDay(dayMinus(now, i)); heat.push({ day: d, sec: heatMap.get(d) || 0 }) }
-  const recentRows = (Array.isArray(recent) ? recent : [])
-    .filter((r) => r?.slug && (!corpus || r.corpus === corpus))
+  const recentRows = recentReads(days)
+    .filter((r) => !corpus || r.corpus === corpus)
     .slice(0, 60)
     .map((r) => {
       const lb = bookLabel(r.corpus, r.slug)

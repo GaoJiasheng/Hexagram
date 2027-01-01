@@ -3,12 +3,33 @@ import {
   mergeCollectionEntry,
   mergeDivinations,
   mergeProgress,
+  mergeReadPos,
   mergeRecordMaps,
   mergeScalar,
 } from './sync-merge.js'
 
 const NOW = 1_800_000_000_000
 const iso = (offset) => new Date(NOW + offset).toISOString()
+
+describe('readPos:两台设备各读各的书', () => {
+  const pos = (ch, seg, offset) => ({ ch, seg, ...(offset === undefined ? {} : { at: iso(offset) }) })
+  it('逐书按 at 新者胜,整包谁新谁旧不算数', () => {
+    const cloud = { value: { lunyu: pos(5, 1, -100), daodejing: pos(8, 0, -900) }, at: NOW - 100 }
+    const client = { value: { lunyu: pos(2, 0, -5000), daodejing: pos(9, 3, -200) }, at: NOW - 200 }
+    expect(mergeReadPos(cloud, client, NOW)).toEqual({ value: { lunyu: pos(5, 1, -100), daodejing: pos(9, 3, -200) }, at: NOW - 100 })
+  })
+  it('客户端没带来的书留着;没有新东西时原样返回云端那份(不写库)', () => {
+    const cloud = { value: { lunyu: pos(5, 1, -100) }, at: NOW - 100 }
+    expect(mergeReadPos(cloud, { value: {}, at: NOW }, NOW)).toBe(cloud)
+    expect(mergeReadPos(cloud, { value: { lunyu: pos(5, 1) }, at: NOW }, NOW)).toBe(cloud)   // 老客户端:位置没变,云端的 at 不被冲掉
+    expect(mergeReadPos(cloud, undefined, NOW)).toBe(cloud)
+  })
+  it('老客户端的条目没有 at:按整包的时刻算', () => {
+    const cloud = { value: { lunyu: pos(5, 1, -100) }, at: NOW - 100 }
+    expect(mergeReadPos(cloud, { value: { lunyu: pos(6, 0) }, at: NOW - 50 }, NOW).value.lunyu).toEqual(pos(6, 0))
+    expect(mergeReadPos(cloud, { value: { lunyu: pos(6, 0) }, at: NOW - 500 }, NOW)).toBe(cloud)
+  })
+})
 
 describe('scalar sync merge', () => {
   it('uploads the client value on a first login with an empty cloud', () => {

@@ -38,6 +38,9 @@ ARCHIVE="$WORK/Desk.xcarchive"
 EXPORT="$WORK/export"
 rm -rf "$WORK"; mkdir -p "$WORK"
 
+echo "▶ 书房的图与名句(与网站同一份)"
+python3 "$ROOT/scripts/desk/build-shufang-art.py"
+
 echo "▶ 生成工程(xcodegen)"
 xcodegen >/dev/null
 

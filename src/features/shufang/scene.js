@@ -9,5 +9,6 @@ export const SCENE_ALT = { chen: '清晨的书斋，窗外山间有雾', zhou: '
 // 案头一句:从书单里的书挑,一天一句;书单里没有入选的就从全部里挑
 export function lineOfDay(all, keys, day) {
   const mine = all.filter((m) => keys.has(`${m.corpus}:${m.slug}`) && m.q.length <= 28)
-  return mine.length ? mine[day % mine.length] : null
+  const m = mine.length ? mine[day % mine.length] : null
+  return m && { ...m, q: m.q.replace(/([，。；：、]) +/g, '$1') }   // 个别底本标点后带空格,摆出来时去掉
 }

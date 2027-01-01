@@ -7,11 +7,14 @@ import {
 } from '../yijing/storage.js'
 
 const SYNC_DEBOUNCE_MS = 60_000
+// 回到前台:离上一轮超过这么久才再取一次(书桌、别的设备上读的,切回来就看得到)
+const RESUME_GAP_MS = 30_000
 
 let listening = false
 let debounceTimer = null
 let lifecycleGeneration = 0
 let requestSerial = 0
+let lastRunAt = 0
 
 function sameSnapshotTimes(left, right) {
   return DATA_KEYS.every((key) => left[key]?.at === right[key]?.at)
@@ -20,6 +23,7 @@ function sameSnapshotTimes(left, right) {
 export async function syncNow() {
   const generation = lifecycleGeneration
   const serial = ++requestSerial
+  lastRunAt = Date.now()
   const snapshot = getSyncSnapshot()
 
   try {
@@ -62,8 +66,21 @@ function onDataChanged() {
   }, SYNC_DEBOUNCE_MS)
 }
 
+// 退到后台:有没推的马上推(App 被系统收走以后,那一分钟的延时就等不到了)。推到下一拍:阅读时钟也在这个事件里结最后一笔
+function onVisibility() {
+  if (document.visibilityState === 'hidden') {
+    window.setTimeout(() => {
+      if (!listening || debounceTimer === null) return
+      window.clearTimeout(debounceTimer)
+      debounceTimer = null
+      void syncNow()
+    }, 0)
+  } else if (Date.now() - lastRunAt > RESUME_GAP_MS) void syncNow()
+}
+
 export function startSyncLoop() {
   if (listening || typeof window === 'undefined') return
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility)
   window.addEventListener('gx:data-changed', onDataChanged)
   listening = true
 }
@@ -73,6 +90,7 @@ export function stopSyncLoop() {
   requestSerial += 1
   if (typeof window !== 'undefined') {
     if (listening) window.removeEventListener('gx:data-changed', onDataChanged)
+    if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility)
     if (debounceTimer !== null) window.clearTimeout(debounceTimer)
   }
   listening = false

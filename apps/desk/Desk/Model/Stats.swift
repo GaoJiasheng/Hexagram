@@ -23,7 +23,7 @@ enum StatsWindow: String, CaseIterable, Identifiable {
     case today, week, month, all
     var id: String { rawValue }
     var label: String {
-        switch self { case .today: "今天"; case .week: "本周"; case .month: "30 天"; case .all: "全部" }
+        switch self { case .today: "今天"; case .week: "近 7 天"; case .month: "近 30 天"; case .all: "全部" }
     }
 }
 
@@ -58,13 +58,17 @@ struct DayTotals: Equatable {
 
     /// 一条记录计入(sign = 1)或撤出(sign = -1)。bookOf:章 → 书桌的书(归不上的进 "_other")。
     mutating func add(_ k: String, _ e: ReadDay, sign: Int, bookOf: [Src: String]) {
-        guard let (d, src) = Self.parse(k) else { return }
+        let parts = k.split(separator: "|", omittingEmptySubsequences: false)
+        guard parts.count >= 4, !parts[2].isEmpty else { return }
+        // 网站上读的导读、细粒度白话(章号不是一个数):时长照算在这本书上,不归哪一章(与网站的合计对得上)
+        let no = Int(parts[3])
+        let d = String(parts[0]), src = Src(corpus: String(parts[1]), slug: String(parts[2]), ch: no ?? 1)
         let sec = sign * e.sec, chars = sign * e.c
-        if sec != 0 {
+        if no != nil, sec != 0 {
             let v = bySrc[src, default: 0] + sec
             bySrc[src] = v == 0 ? nil : v
         }
-        if let x = e.e {
+        if no != nil, let x = e.e {
             var t = tally[src] ?? ReadTally()
             t.add(sec: sec, end: sign * x, p: e.p, sign: sign)
             tally[src] = t.isZero ? nil : t
@@ -130,6 +134,7 @@ final class Stats {
     @ObservationIgnored private var marks: [(day: String, book: String, note: Bool)] = []
     @ObservationIgnored private var books: [String: BookIndex] = [:]
     @ObservationIgnored private var windowCache: [StatsWindow: WindowStats] = [:]
+    @ObservationIgnored private var recentCache: (rev: Int, rows: [StudyShelf.Read])?
     @ObservationIgnored private var pending = false
     @ObservationIgnored private var need: Set<Need> = []
     private enum Need { case all, marks, days, touch }
@@ -232,6 +237,13 @@ final class Stats {
             if let o = p.overview { bookOf[o] = b.id }
             idx[b.id] = BookIndex(srcNo: m, chapterChars: p.chars)
         }
+        // 没下载的书:照随 App 带的逐章字数表认书,网站上读的时长才归得到它名下
+        for (id, keys) in StudySizes.shared.books where idx[id] == nil {
+            for k in keys {
+                let p = k.split(separator: ":", maxSplits: 1).map(String.init)
+                for ch in 0..<(StudySizes.shared.sizes[k]?.c.count ?? 0) { bookOf[Src(corpus: p[0], slug: p[1], ch: ch + 1)] = id }
+            }
+        }
         books = idx
         self.bookOf = bookOf
         _ = ReadDaysStore.shared.drainJournal()           // 整体算,此前的流水作废
@@ -274,7 +286,7 @@ final class Stats {
         let today = Self.dayString(now)
         switch w {
         case .today: return (today, today)
-        case .week: return (Self.dayString(Self.monday(of: now)), today)
+        case .week: return (Self.dayString(Self.add(-6, to: now)), today)   // 与网站同;每周目标另按周一算
         case .month: return (Self.dayString(Self.add(-29, to: now)), today)
         case .all: return ("0000", "9999")
         }
@@ -294,7 +306,7 @@ final class Stats {
         for m in marks where m.day >= lo && m.day <= hi {
             s.marks += 1
             if m.note { s.notes += 1 }
-            bookMarks[books[m.book] == nil ? "_other" : m.book, default: 0] += 1
+            bookMarks[books[m.book] == nil && StudySizes.shared.books[m.book] == nil ? "_other" : m.book, default: 0] += 1
         }
         var rows: [String: WindowStats.BookRow] = [:]
         for (b, days) in perBookDay {
@@ -365,6 +377,15 @@ final class Stats {
     func place(_ src: Src) -> (book: String, no: Int)? {
         guard let b = bookOf[src], let no = books[b]?.srcNo[src] else { return nil }
         return (b, no)
+    }
+
+    /// 最近读过的章,新的在前(哪台设备上读的都算,见 StudyShelf.recentReads)。
+    var recentReads: [StudyShelf.Read] {
+        _ = rev
+        if let c = recentCache, c.rev == rev { return c.rows }
+        let rows = StudyShelf.recentReads(ReadDaysStore.shared.days)
+        recentCache = (rev, rows)
+        return rows
     }
 
     /// 本周(周一起)读过、且已学过的章(温故 · 温习二期的「本周学过的章」)。
