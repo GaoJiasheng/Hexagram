@@ -102,7 +102,7 @@ export function MePage() {
       <div className="app-page__list">
         <Row to="/ba" tag="跋" title="跋 · 落款" sub="这个站是怎么来的" />
         <Row to="/about" tag="凡例" title="关于本站" sub="底本、编写说明与声明" />
-        <Row to="/kanwu" tag="勘误" title="勘误" sub="改过的错处:原作什么、改成什么、依据何在" />
+        <Row to="/kanwu" tag="勘误" title="勘误" sub="读者来信指出的错处:原作什么、改成什么、依据何在" />
         <Row to="/privacy" tag="隐私" title="隐私说明" />
         <Row to="/legal" tag="许可" title="开源许可" />
       </div>

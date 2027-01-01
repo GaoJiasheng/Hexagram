@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { validateErrata } from '../../../../scripts/lib/check-errata.mjs'
 import errata from '../../../data/errata.json'
 
-const ok = { id: '2027-01-01-a', date: '2027-01-01', group: 'yijing', kind: '图', where: '某页', href: '/hexagrams', by: '自查', fixes: [{ was: '甲', now: '乙', why: '丙' }] }
+const ok = { id: '2027-01-01-a', date: '2027-01-01', group: 'yijing', kind: '图', where: '某页', href: '/hexagrams', by: '读者来信', fixes: [{ was: '甲', now: '乙', why: '丙' }] }
 const run = (...items) => validateErrata({ items }, new Set(['yijing']), '2027-01-02')
 
 describe('勘误数据闸', () => {
@@ -19,10 +19,10 @@ describe('勘误数据闸', () => {
     expect(run({ ...ok, fixes: [{ was: '甲', now: '乙' }] }).join()).toContain('写全')
     expect(run({ ...ok, fixes: [{ was: '甲', now: '甲', why: '丙' }] }).join()).toContain('一样')
   })
-  it('勘误人:只在读者来信上,1–20 字,不像号码', () => {
-    const r = { ...ok, by: '读者来信' }
+  it('只登读者来信,自查改的不登', () => expect(run({ ...ok, by: '自查' }).join()).toContain('来源只能是'))
+  it('勘误人:1–20 字,不像号码', () => {
+    const r = ok
     expect(run({ ...r, finder: '某君' })).toEqual([])
-    expect(run({ ...ok, finder: '某君' }).join()).toContain('只用在')
     expect(run({ ...r, finder: ' ' }).join()).toContain('1–20 字')
     expect(run({ ...r, finder: '13800138000' }).join()).toContain('像是号码')
     expect(run({ ...r, finder: 'a@b.c' }).join()).toContain('邮箱')

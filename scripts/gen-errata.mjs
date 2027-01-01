@@ -28,7 +28,7 @@ fs.writeFileSync(path.join(ROOT, 'public/kanwu.xml'), `${[
   '<channel>',
   '<title>观象 · 勘误</title>',
   `<link>${ORIGIN}/kanwu</link>`,
-  '<description>古籍学习站「观象」改过的错处:原作什么、改成什么、依据何在。</description>',
+  '<description>古籍学习站「观象」读者来信指出的错处:原作什么、改成什么、依据何在。</description>',
   '<language>zh-CN</language>',
   `<atom:link href="${ORIGIN}/kanwu.xml" rel="self" type="application/rss+xml" />`,
   ...items.slice(0, 50).map((e) => `<item><title>${esc(`勘误 · ${e.where}`)}</title><link>${ORIGIN}/kanwu#${e.id}</link><guid isPermaLink="false">kanwu-${e.id}</guid><pubDate>${when(e.date)}</pubDate><description>${esc(body(e))}</description></item>`),
