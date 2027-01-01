@@ -74,15 +74,15 @@ export function calcTiYong(upper, lower, dongYao) {
 
   let relation, text
   if (yongEl === tiEl) {
-    relation = '比和'; text = '谋事易成'
+    relation = '比和'; text = '百事顺遂'
   } else if (SHENG[yongEl] === tiEl) {
-    relation = '用生体'; text = '顺遂有助'
+    relation = '用生体'; text = '有进益之喜'
   } else if (SHENG[tiEl] === yongEl) {
-    relation = '体生用'; text = '泄耗，劳而少功'
+    relation = '体生用'; text = '有耗失之患'
   } else if (KE[yongEl] === tiEl) {
-    relation = '用克体'; text = '多阻，不利'
+    relation = '用克体'; text = '诸事凶'
   } else {
-    relation = '体克用'; text = '可成而费力'
+    relation = '体克用'; text = '诸事吉'
   }
 
   return { ti, yong, tiEl, yongEl, relation, text }

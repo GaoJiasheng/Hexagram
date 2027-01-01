@@ -11,14 +11,7 @@ import { usePageTitle } from '../hooks/usePageTitle.js'
 
 const hexById = Object.fromEntries(allHexagrams.map(h => [h.id, h]))
 
-// 自综卦(综卦=自身): 乾坤坎离颐大过中孚小过
-const SELF_ZONG = new Set()
-for (const h of allHexagrams) {
-  if (getZongGua(h.binary) === h.binary) SELF_ZONG.add(h.id)
-}
-
 function getPairLabel(h1, h2) {
-  if (h1.id === h2.id) return '自综'
   const z = getZongGua(h1.binary)
   if (z === h2.binary) return '综'
   const c = getCuoGua(h1.binary)
@@ -101,25 +94,14 @@ function MatrixView({ filterUpper, filterLower }) {
 }
 
 function SequenceView() {
-  const pairs = []
-  let i = 0
+  // 两两相配,非覆即变:倒转还是自己的八卦(乾坤、颐大过、坎离、中孚小过)以错卦相配
   const hexs = [...allHexagrams].sort((a, b) => a.id - b.id)
-  while (i < hexs.length) {
-    const h1 = hexs[i]
-    if (SELF_ZONG.has(h1.id)) {
-      pairs.push({ h1, h2: null })
-      i++
-    } else {
-      const h2 = hexs[i + 1]
-      pairs.push({ h1, h2 })
-      i += 2
-    }
-  }
+  const pairs = hexs.filter((_, i) => i % 2 === 0).map((h1, i) => ({ h1, h2: hexs[i * 2 + 1] }))
   const upperSection = pairs.filter(p => p.h1.id <= 30)
   const lowerSection = pairs.filter(p => p.h1.id > 30)
 
   const PairRow = ({ h1, h2 }) => {
-    const label = h2 ? getPairLabel(h1, h2) : '自综'
+    const label = getPairLabel(h1, h2)
     return (
       <div className="seq-pair">
         <Link to={`/hexagram/${h1.id}`} className="seq-item">
@@ -128,15 +110,11 @@ function SequenceView() {
           <span className="seq-item__name">{h1.name}</span>
         </Link>
         <span className="seq-pair__rel" title={label === '综' ? '倒转覆卦' : label === '错' ? '阴阳旁通' : label}>{label}</span>
-        {h2 ? (
-          <Link to={`/hexagram/${h2.id}`} className="seq-item seq-item--right">
-            <span className="seq-item__name">{h2.name}</span>
-            <HexagramFigure binary={h2.binary} size="sm" label={h2.fullName} />
-            <span className="seq-item__no">{String(h2.id).padStart(2, '0')}</span>
-          </Link>
-        ) : (
-          <span className="seq-item seq-item--right seq-item--empty" />
-        )}
+        <Link to={`/hexagram/${h2.id}`} className="seq-item seq-item--right">
+          <span className="seq-item__name">{h2.name}</span>
+          <HexagramFigure binary={h2.binary} size="sm" label={h2.fullName} />
+          <span className="seq-item__no">{String(h2.id).padStart(2, '0')}</span>
+        </Link>
       </div>
     )
   }

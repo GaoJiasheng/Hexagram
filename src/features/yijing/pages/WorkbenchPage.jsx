@@ -597,7 +597,7 @@ function TiYongCard({ hex, movingLines, origin }) {
         <div className="tiyong-relation">
           <div className="tiyong-relation__text">{relation}</div>
           <div className="tiyong-relation__verdict">{text}</div>
-          <div className="tiyong-source text-soft">传统断法谓之「{text}」（出处：《梅花易数·体用总诀》）</div>
+          <div className="tiyong-source text-soft">《梅花易数·体用总诀》原话，照录供研习，不是对所问之事的判断</div>
         </div>
         <div className="tiyong-side">
           <div className="tiyong-label">用</div>

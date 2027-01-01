@@ -16,3 +16,8 @@ export const XIAOXI_SEQUENCE = [
   { id: 23, name: '剥',  binary: '000001', yinYang: '阴', yaoCount: 5, month: '九月',   zhi: '戌', jieqi: '霜降' },
   { id:  2, name: '坤',  binary: '000000', yinYang: '阴', yaoCount: 6, month: '十月',   zhi: '亥', jieqi: '小雪' },
 ]
+
+// 环上第 i 卦的角度(自正上方起、顺时针):子月在下(北)、午月在上(南)、卯左(东)酉右(西)
+export function xiaoxiAngle(i) {
+  return (180 + i * 30) % 360
+}

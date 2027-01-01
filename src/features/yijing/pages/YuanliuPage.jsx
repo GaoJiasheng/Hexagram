@@ -53,7 +53,7 @@ const NODES = [
     people: ['chentuan', 'shaoyong'],
   },
   {
-    era: '南宋',
+    era: '两宋',
     who: '程颐《伊川易传》 · 朱熹《周易本义》',
     text: '程颐纯以义理说经，朱熹兼采象数、占筮以求经文本义——二书合称「程传朱义」，元明以降科举定本。本站译文遇歧义时取程朱主流注解，依据即在此。',
     tags: ['程朱', '译文取径'],
@@ -103,7 +103,7 @@ export default function YuanliuPage() {
       <section className="basics-section">
         <h2 className="basics-section__title">易学源流</h2>
         <div className="basics-text">
-          <p>「易历三圣，世历三古。」从伏羲画卦到程朱集成，易学三千年的脉络大体是象数与义理两条线的交替消长。下面按时代列出主要节点——也是本站各功能的出处地图。</p>
+          <p>《汉书·艺文志》说《易》「人更三圣，世历三古」。从伏羲画卦到程朱集成，易学三千年的脉络大体是象数与义理两条线的交替消长。下面按时代列出主要节点——也是本站各功能的出处地图。</p>
         </div>
 
         <div className="yuanliu-timeline">

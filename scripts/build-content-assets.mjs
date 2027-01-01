@@ -558,6 +558,16 @@ function indexPages(records) {
     text: '百家争鸣 对辩 诸子 儒 道 佛 法 墨 兵 纵横 心学 中医',
   })
   addRecord(records, {
+    id: 'page:kanwu',
+    kind: '页面',
+    site: 'portal',
+    siteTitle: '关于本站',
+    title: '勘误',
+    subtitle: '改过的错处与依据',
+    href: '/kanwu',
+    text: '勘误 纠错 报错 更正 改过的错处 原作 改为 依据',
+  })
+  addRecord(records, {
     id: 'page:about',
     kind: '页面',
     site: 'portal',
@@ -968,7 +978,7 @@ function buildOgIndex(records) {
 
   // 首页:原先中间件对 `/` 直接放行,爬虫拿到的是空壳。这里给它一条(t: 'home' → 中间件只写正文与链接,不动站点级 meta)
   const allBooks = [...bookHref.values()]
-  const hubs = ['/timeline', '/renwu', '/mingju', '/concepts', '/debates', '/hexagrams', '/classics', '/about', '/apps'].filter((h) => entries.has(h))
+  const hubs = ['/timeline', '/renwu', '/mingju', '/concepts', '/debates', '/hexagrams', '/classics', '/about', '/kanwu', '/apps'].filter((h) => entries.has(h))
   entries.set('/', [
     '观象 · 古籍研读站', '',
     compact(`观象是一个古籍研读站。${allBooks.length + 1} 部典籍，每部都有原文、白话译文、字词注疏、每章延伸与白话深读，分 ${visibleSites.length} 个分站：`

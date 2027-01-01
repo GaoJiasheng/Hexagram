@@ -4,22 +4,9 @@ import QuizCard from '../components/QuizCard.jsx'
 import { markRead } from '../storage.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import LearnNextLink from '../components/LearnNextLink.jsx'
+import { hetuDots, LUOSHU_GRID, luoshuLines, cellDots } from '../engine/hetuLuoshu.js'
 
-// 河图：每组 { label, positions:[{cx,cy}], odd } 其中 odd=true 为阳（白点）
-const HETU_GROUPS = [
-  { label: '一六共宗，水居北', note: '一(阳·白)在北，六(阴·黑)在北', odd: [1], even: [6],
-    positions: [{ cx: 120, cy: 200 }], ePositions: [{ cx: 120, cy: 170 }] },
-  { label: '二七同道，火居南', note: '二(阴·黑)在南，七(阳·白)在南', odd: [7], even: [2],
-    positions: [{ cx: 120, cy: 70 }], ePositions: [{ cx: 120, cy: 40 }] },
-  { label: '三八为朋，木居东', note: '三(阳·白)在东，八(阴·黑)在东', odd: [3], even: [8],
-    positions: [{ cx: 190, cy: 120 }], ePositions: [{ cx: 220, cy: 120 }] },
-  { label: '四九为友，金居西', note: '四(阴·黑)在西，九(阳·白)在西', odd: [9], even: [4],
-    positions: [{ cx: 50, cy: 120 }], ePositions: [{ cx: 20, cy: 120 }] },
-  { label: '五十居中，土为尊', note: '五(阳·白)居中，十(阴·黑)居中', odd: [5], even: [10],
-    positions: [{ cx: 120, cy: 120 }], ePositions: [{ cx: 120, cy: 145 }] },
-]
-
-// 河图 SVG 点阵
+// 点:阳白阴黑
 function Dot({ cx, cy, yang, r = 5 }) {
   return (
     <circle
@@ -31,52 +18,24 @@ function Dot({ cx, cy, yang, r = 5 }) {
   )
 }
 
-// 生成 n 个点，以 cx,cy 为中心排成一行
-function DotRow({ cx, cy, n, yang, spacing = 13 }) {
-  const offset = ((n - 1) * spacing) / 2
-  return (
-    <>
-      {Array.from({ length: n }, (_, i) => (
-        <Dot key={i} cx={cx - offset + i * spacing} cy={cy} yang={yang} />
-      ))}
-    </>
-  )
-}
-
-const HETU_DATA = [
-  // [number, cx, cy, isYang(odd)]
-  [1,  120, 205, true],
-  [2,  120,  35, false],
-  [3,  215, 120, true],
-  [4,   25, 120, false],
-  [5,  120, 120, true],
-  [6,  120, 175, false],
-  [7,  120,  65, true],
-  [8,  215, 148, false],
-  [9,   25,  92, true],
-  [10, 120, 148, false],
-]
+const HETU = hetuDots()
+const COMPASS = [['南', 120, -8], ['北', 120, 256], ['东', -12, 125], ['西', 252, 125]]
 
 function HetuSvg({ highlighted }) {
   return (
-    <svg viewBox="0 0 240 240" width="240" height="240" className="hetu-svg">
-      <rect x={0} y={0} width={240} height={240} fill="var(--paper-raised)" rx={4} />
-      {HETU_DATA.map(([n, cx, cy, yang]) => (
+    <svg viewBox="-26 -26 292 292" width="292" height="292" className="hetu-svg" role="img" aria-label="河图：一六居北在下，二七居南在上，三八居东在左，四九居西在右，五十居中">
+      <rect x={-26} y={-26} width={292} height={292} fill="var(--paper-raised)" rx={4} />
+      {COMPASS.map(([t, x, y]) => (
+        <text key={t} x={x} y={y} textAnchor="middle" style={{ fontSize: 13, fill: 'var(--ink-soft)', fontFamily: 'var(--font-serif)' }}>{t}</text>
+      ))}
+      {HETU.map(({ n, yang, dots }) => (
         <g key={n} opacity={highlighted !== null && highlighted !== n ? 0.25 : 1}>
-          <DotRow cx={cx} cy={cy} n={n} yang={yang} />
+          {dots.map(([x, y]) => <Dot key={`${x},${y}`} cx={x} cy={y} yang={yang} />)}
         </g>
       ))}
     </svg>
   )
 }
-
-// 洛书九宫 grid 坐标(0-indexed row,col)
-const LUOSHU_GRID = [
-  [4, 9, 2],
-  [3, 5, 7],
-  [8, 1, 6],
-]
-// row=0 top, row=2 bottom; 戴九履一、左三右七
 
 function LuoshuSvg({ highlighted }) {
   const SIZE = 240
@@ -102,8 +61,8 @@ function LuoshuSvg({ highlighted }) {
                 fill={isHighlighted ? 'var(--cinnabar-bg)' : 'transparent'}
                 rx={2}
               />
-              <DotRow cx={cx} cy={cy} n={n} yang={yang} spacing={11} />
-              <text x={cx} y={cy + 26} textAnchor="middle" style={{ fontSize: 11, fill: 'var(--ink-soft)', fontFamily: 'var(--font-serif)' }}>{n}</text>
+              {cellDots(n).map(([dx, dy]) => <Dot key={`${dx},${dy}`} cx={cx + dx} cy={cy - 8 + dy} yang={yang} />)}
+              <text x={cx} y={cy + 31} textAnchor="middle" style={{ fontSize: 11, fill: 'var(--ink-soft)', fontFamily: 'var(--font-serif)' }}>{n}</text>
             </g>
           )
         })
@@ -126,10 +85,9 @@ export default function HetuLuoshuPage() {
 
   useEffect(() => { markRead('hetu-luoshu') }, [])
 
-  const hetuGroupOf = n => HETU_DATA.find(d => d[0] === n)
+  const hetuCur = HETU.find(d => d.n === hetuHL)
   const luoshuRowColSum = n => {
-    for (const row of LUOSHU_GRID) if (row.includes(n)) return '该行/列/对角之和为 15'
-    return ''
+    return luoshuLines(n).map(l => `${l.kind} ${l.nums.join(' + ')}`).join('，') + '，都是 15'
   }
 
   return (
@@ -141,13 +99,13 @@ export default function HetuLuoshuPage() {
       <section className="basics-section">
         <h2 className="basics-section__title">河图</h2>
         <div className="basics-text">
-          <p>河图以黑白圆点表示一至十数：白点为奇（阳），黑点为偶（阴）。一六居北、二七居南、三八居东、四九居西、五十居中，奇偶相配，象五方五行之生成。</p>
-          <p>《系辞》："河出图，洛出书，圣人则之。"河图与先天八卦相配，象天地生成之数。</p>
+          <p>河图以黑白圆点表示一至十数：白点为奇（阳），黑点为偶（阴）。一六居北、二七居南、三八居东、四九居西、五十居中，奇偶相配，象五方五行之生成。一至五叫「生数」，画在里圈；六至十叫「成数」，画在外圈。图依古法上南下北、左东右西。</p>
+          <p>《系辞》："河出图，洛出书，圣人则之。"宋以来的图书之学，多把河图与先天八卦相配；黑白点的图式本身也是到宋代才流传开的。</p>
         </div>
         <div className="hetu-container">
           <HetuSvg highlighted={hetuHL} />
           <div className="hetu-legend">
-            {HETU_DATA.map(([n, , , yang]) => (
+            {HETU.map(({ n, yang }) => (
               <button
                 key={n}
                 className={`hetu-legend__item ${hetuHL === n ? 'hetu-legend__item--active' : ''}`}
@@ -165,7 +123,7 @@ export default function HetuLuoshuPage() {
         </div>
         {hetuHL !== null && (
           <p className="hetu-info text-soft">
-            <strong>{hetuHL}</strong> — {hetuGroupOf(hetuHL)?.[3] ? '奇数·阳' : '偶数·阴'}
+            <strong>{hetuHL}</strong> — {hetuCur.yang ? '奇数·阳' : '偶数·阴'}，{hetuCur.side === '中' ? '居中' : `居${hetuCur.side}`}，属{hetuCur.element}
           </p>
         )}
       </section>
@@ -174,7 +132,7 @@ export default function HetuLuoshuPage() {
         <h2 className="basics-section__title">洛书</h2>
         <div className="basics-text">
           <p>洛书以九宫排列一至九数：戴九履一（上九下一）、左三右七、二四为肩、六八为足、五居中央。任意一行、一列或对角线之和均为十五。</p>
-          <p>洛书与后天八卦相配，象万物流行运化之序。点选或悬停任意格可见行列高亮。</p>
+          <p>宋人多以洛书与后天八卦相配。点选或悬停任意格可见行列高亮。</p>
         </div>
         <div className="luoshu-container">
           <div>
@@ -207,7 +165,7 @@ export default function HetuLuoshuPage() {
       <QuizCard topic="hetu-luoshu" />
 
       <div className="basics-cta">
-        <p className="text-soft">这套数字正是梅花易数取数的依据——先天卦数即由此而来。</p>
+        <p className="text-soft">接着看数怎样成卦：梅花易数另用一套「先天卦数」，由八卦的生成次序而来。</p>
         <Link to="/basics/meihua" className="btn btn--primary">学梅花易数 →</Link>
       </div>
       <LearnNextLink id="hetu-luoshu" />

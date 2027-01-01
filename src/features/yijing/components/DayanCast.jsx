@@ -106,7 +106,7 @@ export default function DayanCast({ compact = false, onResult, resultLabel = '�
             <div key={i} className="dayan-change">
               <div className="dayan-change__title">第{CHANGE_NAMES[i]}变</div>
               <div className="dayan-change__body">
-                <div className="dayan-step">四十九→分二：左 <strong>{step.left}</strong> / 右 <strong>{step.right}</strong></div>
+                <div className="dayan-step">{step.left + step.right} 策→分二：左 <strong>{step.left}</strong> / 右 <strong>{step.right}</strong></div>
                 <div className="dayan-step">挂一→右余 <strong>{step.right - 1}</strong></div>
                 <div className="dayan-step">揲四→左余 <strong>{step.leftRem}</strong>，右余 <strong>{step.rightRem}</strong></div>
                 <div className="dayan-step dayan-step--result">

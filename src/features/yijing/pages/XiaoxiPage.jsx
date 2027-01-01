@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import HexagramFigure from '../components/HexagramFigure.jsx'
 import QuizCard from '../components/QuizCard.jsx'
 import { markRead } from '../storage.js'
-import { XIAOXI_SEQUENCE } from '../engine/xiaoxi.js'
+import { XIAOXI_SEQUENCE, xiaoxiAngle } from '../engine/xiaoxi.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import LearnNextLink from '../components/LearnNextLink.jsx'
 
@@ -33,7 +33,7 @@ export default function XiaoxiPage() {
         <h2 className="basics-section__title">十二消息卦</h2>
         <div className="basics-text">
           <p>消息卦，又称「十二辟卦」。以复卦（一阳生于子月）起，阳气逐渐增长（息）至乾（六阳），再由姤卦（一阴生于午月）起，阴气逐渐增长（消）至坤（六阴），共十二卦，对应十二月与十二地支。</p>
-          <p>消息卦把六十四卦与时间的流转贯通，是「卦气」学说的核心。悬停任意卦可见月份、地支与节气中气。</p>
+          <p>消息卦把六十四卦与时间的流转贯通，是「卦气」学说的核心。环图依古法上南下北：子月复在正下，午月姤在正上，顺时针而行。悬停任意卦可见月份、地支与节气中气。</p>
         </div>
 
         <div className="xiaoxi-layout">
@@ -43,7 +43,7 @@ export default function XiaoxiPage() {
             <circle cx={CENTER} cy={CENTER} r={RADIUS - 30} fill="none" stroke="var(--line)" strokeWidth="0.5" strokeDasharray="3 4" />
 
             {XIAOXI_SEQUENCE.map((item, i) => {
-              const angle = i * 30  // 12卦均分360°
+              const angle = xiaoxiAngle(i)
               const { x, y } = polarToCart(angle, RADIUS)
               const isHovered = hovered === item.id
               const scale = isHovered ? 1.08 : 1
@@ -56,7 +56,7 @@ export default function XiaoxiPage() {
                   aria-label={`${item.name}卦 ${item.month}`}
                   aria-pressed={isHovered}
                   transform={`translate(${x}, ${y}) scale(${scale})`}
-                  style={{ transformOrigin: `${x}px ${y}px`, cursor: 'pointer', transition: 'transform 0.15s' }}
+                  style={{ transformOrigin: '0 0', cursor: 'pointer', transition: 'transform 0.15s' }}
                   onMouseEnter={() => setHovered(item.id)}
                   onMouseLeave={() => setHovered(null)}
                   onClick={() => setHovered((h) => (h === item.id ? null : item.id))}

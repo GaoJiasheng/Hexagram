@@ -431,6 +431,7 @@ async function main() {
     '/zhaji',
     '/timeline',
     '/renwu',
+    '/kanwu',
     '/debates',
     '/about',
     '/apps',
@@ -738,6 +739,7 @@ async function main() {
     if (!Array.isArray(texts)) continue
     for (const t of texts) if (t?.shape?.href) checkDataLink(`src/data/${g}/texts.json ${t.slug}.shape.href`, t.shape.href)
   }
+  for (const e of JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/errata.json'), 'utf8')).items) checkDataLink(`src/data/errata.json ${e.id}`, e.href)
   const homePlans = path.join(ROOT, 'src/data/reading-home.json')
   if (exists(homePlans)) {
     for (const [g, plan] of Object.entries(readJson(homePlans))) {

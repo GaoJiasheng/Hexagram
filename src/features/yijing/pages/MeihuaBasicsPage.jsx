@@ -28,7 +28,7 @@ export default function MeihuaBasicsPage() {
       <section className="basics-section">
         <h2 className="basics-section__title">先天卦数</h2>
         <div className="basics-text">
-          <p>梅花取数一律用<strong>先天卦数</strong>：乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。这是先天八卦（伏羲八卦）的生成次序，与河图洛书同属一套数理——参见<Link to="/basics/hetu-luoshu" className="learn-inline">河图洛书</Link>与<Link to="/basics/yinyang" className="learn-inline">先天方位图</Link>。</p>
+          <p>梅花取数一律用<strong>先天卦数</strong>：乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。这是先天八卦（伏羲八卦）的生成次序：太极分两仪、两仪分四象、四象分八卦，依次数去就是一到八——参见<Link to="/basics/yinyang" className="learn-inline">先天方位图</Link>。</p>
         </div>
         <XianTianTable />
       </section>
@@ -59,11 +59,11 @@ export default function MeihuaBasicsPage() {
         <div className="basics-text">
           <p>成卦后看<TermTip term="tiyong">体用</TermTip>：<strong>动者为用，静者为体</strong>——动爻在下卦则下卦为用、上卦为体，反之亦然。体为己、为所占之主；用为事、为外应。再以八卦五行论生克：</p>
           <ul className="basics-list">
-            <li>用生体：顺遂有助（吉）</li>
-            <li>比和（同五行）：谋事易成（吉）</li>
-            <li>体克用：可成而费力（小吉）</li>
-            <li>体生用：泄耗，劳而少功</li>
-            <li>用克体：多阻，不利</li>
+            <li>用生体：有进益之喜</li>
+            <li>比和（同五行）：百事顺遂</li>
+            <li>体克用：诸事吉</li>
+            <li>体生用：有耗失之患</li>
+            <li>用克体：诸事凶</li>
           </ul>
           <p>互卦看事之中、变卦看事之终，皆与体卦论生克为参断。断语出处：《梅花易数·体用总诀》。本站照录传统断法、注明出处，供研习参考。</p>
         </div>

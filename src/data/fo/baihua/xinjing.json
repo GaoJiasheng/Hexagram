@@ -33,7 +33,7 @@
     "type": "figure",
     "ftype": "timeline",
     "svg": "<svg viewBox=\"0 0 720 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"font-family:var(--font-serif)\"><line x1=\"40\" y1=\"120\" x2=\"672\" y2=\"120\" style=\"stroke:var(--line);stroke-width:1.5\"/><polygon points=\"668,114 668,126 680,120\" style=\"fill:var(--line)\"/><circle cx=\"110\" cy=\"120\" r=\"6\" style=\"fill:var(--cinnabar)\"/><line x1=\"110\" y1=\"114\" x2=\"110\" y2=\"100\" style=\"stroke:var(--line)\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:12.5px;font-weight:bold\">五世纪初 · 后秦</text><text x=\"110\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:12px\">鸠摩罗什(传)《大明咒经》(略本)</text><circle cx=\"290\" cy=\"120\" r=\"6\" style=\"fill:var(--cinnabar)\"/><line x1=\"290\" y1=\"126\" x2=\"290\" y2=\"140\" style=\"stroke:var(--line)\"/><text x=\"290\" y=\"162\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:12.5px;font-weight:bold\">649 · 唐贞观廿三年</text><text x=\"290\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:12px\">玄奘译本(略本 · 今通行本)</text><circle cx=\"460\" cy=\"120\" r=\"6\" style=\"fill:var(--cinnabar)\"/><line x1=\"460\" y1=\"114\" x2=\"460\" y2=\"100\" style=\"stroke:var(--line)\"/><text x=\"460\" y=\"68\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:12.5px;font-weight:bold\">八世纪 · 唐</text><text x=\"460\" y=\"90\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:12px\">法月、般若共利言等广本</text><circle cx=\"610\" cy=\"120\" r=\"6\" style=\"fill:var(--cinnabar)\"/><line x1=\"610\" y1=\"126\" x2=\"610\" y2=\"140\" style=\"stroke:var(--line)\"/><text x=\"610\" y=\"162\" text-anchor=\"middle\" style=\"fill:var(--cinnabar);font-size:12.5px;font-weight:bold\">唐五代以降</text><text x=\"610\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink);font-size:12px\">敦煌写本 · 历代抄刻与书法</text></svg>",
-    "caption": "心经汉译与流传的大脉络：罗什本（传，五世纪初）→玄奘略本（649，今通行本）→唐代诸广本（补齐开场与收尾）→敦煌写本与历代抄刻。本站底本为玄奘略本（《大正藏》No.251）。"
+    "caption": "心经汉译与流传的大脉络：罗什本（传，五世纪初）→玄奘略本（649，今通行本）→唐代诸广本（补齐开场与收尾）→敦煌写本与历代抄刻。本站底本为玄奘略本（《大正藏》第 251 章）。"
    },
    {
     "type": "p",
@@ -244,7 +244,7 @@
    {
     "type": "refs",
     "items": [
-     "底本：唐·玄奘译《般若波罗蜜多心经》（略本，贞观二十三年/公元 649 年译），原文据《大正新修大藏经》第八册 No.251；本文引文与译文均取本站《心经》原文及逐段对照译文",
+     "底本：唐·玄奘译《般若波罗蜜多心经》（略本，贞观二十三年/公元 649 年译），原文据《大正新修大藏经》第八册第 251 章；本文引文与译文均取本站《心经》原文及逐段对照译文",
      "对读：旧题后秦·鸠摩罗什译《摩诃般若波罗蜜大明咒经》（略本，译者归属学界或有疑）；唐·法月、般若共利言等诸广本（有序分与流通分）",
      "传记与经录：慧立、彦悰《大慈恩寺三藏法师传》（玄奘沙漠持诵本经的记载）、智升《开元释教录》；唐《怀仁集王羲之圣教序》碑附刻玄奘译心经",
      "注家参考：唐·窥基《般若波罗蜜多心经幽赞》、法藏《般若波罗蜜多心经略疏》；文本来源问题另见那体慧（Jan Nattier）之假说，学界尚存争议，本文如实标出、不作定论",

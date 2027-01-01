@@ -74,7 +74,7 @@ export default function AboutPage() {
           <li><strong>发布时会过一道自动过滤</strong>。它只拦最露骨的一层,难免有误判——若你的正常发言被拦,请直接来信告诉我。</li>
           <li><strong>iOS App 内暂不支持发表评论</strong>,可在网页版参与;App 里仍可阅读、举报与屏蔽。</li>
         </ul>
-        <p>任何问题、申诉、侵权或纠错,来信:<a href="mailto:hexa@gavin.pub">hexa@gavin.pub</a>;网页版 <a href="https://hexa.gavin.pub" target="_blank" rel="noreferrer">hexa.gavin.pub</a>。这是个人学习站,我会尽快回复,但不保证即时。</p>
+        <p>站里改过的错处都记在 <Link to="/kanwu">勘误</Link>。任何问题、申诉、侵权或纠错,来信:<a href="mailto:hexa@gavin.pub">hexa@gavin.pub</a>;网页版 <a href="https://hexa.gavin.pub" target="_blank" rel="noreferrer">hexa.gavin.pub</a>。这是个人学习站,我会尽快回复,但不保证即时。</p>
       </section>
 
       <div className="about-back">

@@ -11,9 +11,7 @@ const RULE_TERM_MAP = {
   '三爻变': 'zhenhui',
   '四爻变': 'dongyao',
   '五爻变': 'dongyao',
-  '六爻变': 'dongyao',
-  '用九': 'dongyao',
-  '用六': 'dongyao',
+  '六爻皆变': 'dongyao',
 }
 
 // 所占经文:卦辞/爻辞挂词典模式字词注释(annotate),传文挂锚定注疏(anchorRef)

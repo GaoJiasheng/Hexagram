@@ -65,6 +65,11 @@ export function hasAuthHint() { return get('authHint', false) === true }
 export function saveAuthHint() { return set('authHint', true) }
 export function clearAuthHint() { remove('authHint') }
 
+// ── 勘误:上次看到哪天 ─────────────────────────────────────
+// 只管页脚那个小点亮不亮,记在本机,不同步、不导出。
+export function getErrataSeen() { return get('errataSeen', null) }
+export function setErrataSeen(date) { return set('errataSeen', date) }
+
 // ── Settings ─────────────────────────────────────────────
 const FONT_SCALE_TIER = 2
 const LEGACY_FONT_SCALES = [0.9, 1, 1.15, 1.35]

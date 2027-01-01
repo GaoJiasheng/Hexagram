@@ -22,8 +22,8 @@ export const PALACE_NAME = {
   xun: '巽宫', kan: '坎宫', gen: '艮宫', kun: '坤宫',
 }
 
-// 八宫排列顺序（京房）
-const PALACE_ORDER = ['qian', 'dui', 'li', 'zhen', 'xun', 'kan', 'gen', 'kun']
+// 八宫排列顺序（京房：乾统三男震坎艮，坤统三女巽离兑）
+const PALACE_ORDER = ['qian', 'zhen', 'kan', 'gen', 'kun', 'xun', 'li', 'dui']
 
 // 代别名称
 const GENERATION_NAMES = ['本宫', '一世', '二世', '三世', '四世', '五世', '游魂', '归魂']

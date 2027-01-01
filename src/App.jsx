@@ -1,4 +1,5 @@
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { ErrataNote, ErrataLink } from './features/errata/ErrataNote.jsx'
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react'
 import { SettingsProvider } from './features/yijing/SettingsContext.jsx'
 import { AuthProvider } from './features/auth/AuthContext.jsx'
@@ -104,6 +105,7 @@ const PrivacyPage = lazy(() => import('./features/PrivacyPage.jsx'))
 const ConceptsPage = lazy(() => import('./features/ConceptsPage.jsx'))
 const TimelinePage = lazy(() => import('./features/TimelinePage.jsx'))
 const RenwuPage = lazy(() => import('./features/RenwuPage.jsx'))
+const ErrataPage = lazy(() => import('./features/errata/ErrataPage.jsx'))
 const MingjuPage = lazy(() => import('./features/MingjuPage.jsx'))
 const DebateListPage = lazy(() => import('./features/debates/DebateListPage.jsx'))
 const DebatePage = lazy(() => import('./features/debates/DebatePage.jsx'))
@@ -134,7 +136,7 @@ const AppMePage = lazy(() => import('./shell/AppPages.jsx').then((m) => ({ defau
 
 // 中立外壳路径(总门户 / 义理专题 / 百家争鸣):不套分站 nav/搜索/底栏,域名着陆豁免
 function isNeutralPath(p) {
-  return p === '/' || p === MASTER_PORTAL_PATH || p === '/concepts' || p === '/stats' || p === '/zhaji' || p === '/timeline' || p === '/renwu' || p === '/mingju' || p === '/rhyme' || p === '/privacy' || p === '/apps' || p === '/ba' || p === '/legal' || p === '/admin/stats' || p === '/debates' || p.startsWith('/debates/') || p === '/zhuzi' || p === '/books' || p.startsWith('/books/') || p.startsWith('/app/')
+  return p === '/' || p === MASTER_PORTAL_PATH || p === '/concepts' || p === '/stats' || p === '/zhaji' || p === '/timeline' || p === '/renwu' || p === '/kanwu' || p === '/mingju' || p === '/rhyme' || p === '/privacy' || p === '/apps' || p === '/ba' || p === '/legal' || p === '/admin/stats' || p === '/debates' || p.startsWith('/debates/') || p === '/zhuzi' || p === '/books' || p.startsWith('/books/') || p.startsWith('/app/')
 }
 // 全站设置浮层(Tier 0):任何站 nav 齿轮就地打开(主题/字号/译文 + 数据导出导入)
 const SettingsSheet = lazy(() => import('./features/SettingsSheet.jsx'))
@@ -640,6 +642,7 @@ function AppContent() {
           <Route path="/rhyme" element={<RhymeBooksPage />} />
           <Route path="/timeline" element={<TimelinePage />} />
           <Route path="/renwu" element={<RenwuPage />} />
+          <Route path="/kanwu" element={<ErrataPage />} />
           <Route path="/mingju" element={<MingjuPage />} />
           <Route path="/debates" element={<DebateListPage />} />
           <Route path="/debates/map" element={<ZhuziTopologyPage />} />
@@ -673,6 +676,7 @@ function AppContent() {
         </Routes>
         </Suspense>
         </ErrorBoundary>
+        <ErrataNote />
         </div>
       </main>
       {appLayout && <AppTabs onSearch={openSearch} />}
@@ -680,7 +684,7 @@ function AppContent() {
         {!isPortal && (
           <div className="app-footer__copy">
             <span>观象 · 个人学习站</span>
-            <span>本站为个人学习用途，解读内容仅供研习参考 · <NavLink to="/about" className="app-footer__link">关于本站</NavLink> · <NavLink to="/apps" className="app-footer__link">App</NavLink></span>
+            <span>本站为个人学习用途，解读内容仅供研习参考 · <NavLink to="/about" className="app-footer__link">关于本站</NavLink> · <ErrataLink className="app-footer__link" /> · <NavLink to="/apps" className="app-footer__link">App</NavLink></span>
           </div>
         )}
         <button className="colophon-trigger" onClick={openColophon} aria-label="落款" title="落款">

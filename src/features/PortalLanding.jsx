@@ -21,6 +21,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import DebatesShowcase from './debates/DebatesShowcase.jsx'
 import colophon from '../data/colophon.json'
+import { ErrataLink } from './errata/ErrataNote.jsx'
 
 const num = (n) => (n >= 1000 ? n.toLocaleString('en-US') : String(n))
 
@@ -110,7 +111,7 @@ export default function PortalLanding({ shelf, groupCount }) {
         <section className="landing-recent" aria-label="最近新收">
           <header className="master-portal__head">
             <h2 className="master-portal__title">最近新收</h2>
-            <p className="master-portal__sub">新入库的书 · <a className="landing-recent__rss" href="/feed.xml" title="订阅更新">RSS</a></p>
+            <p className="master-portal__sub">新入库的书 · <a className="landing-recent__rss" href="/feed.xml" title="订阅更新">RSS</a> · <ErrataLink className="landing-recent__errata" /></p>
           </header>
           <ul className="landing-recent__list">
             {recent.map((r) => (

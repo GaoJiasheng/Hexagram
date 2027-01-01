@@ -82,6 +82,12 @@ const REGISTRY = [
     casts: [{ ben: 11, zhi: null, label: '泰之八' }] },
 ]
 
+// 底本断句错位的两处(2027-01-01 自查):字一个不动,只挪一个句点。依据是传文自身的对文与通行句读
+const POINT_FIX = [
+  ['故曰垂其翼象．日之动．', '故曰垂其翼．象日之动．'], // 昭公五年:「故曰明夷于飞」「故曰垂其翼」对举,「象日之动」领「君子于行」
+  ['孟絷之足不良．能行孔成子以周易筮之曰．', '孟絷之足不良能行．孔成子以周易筮之曰．'], // 昭公七年:「不良能行」连读,杜注「跛也」
+]
+
 // 整页清洗为简体文本(段落以 \n 相接;== 标题行剔除)
 function cleanPage(wikitext) {
   const out = []
@@ -91,7 +97,7 @@ function cleanPage(wikitext) {
     if (isJunk(text)) continue
     out.push(t2s(text))
   }
-  return out.join('\n')
+  return POINT_FIX.reduce((t, [a, b]) => t.replace(a, b), out.join('\n'))
 }
 
 async function main() {

@@ -25,7 +25,7 @@ export default function ShicaoPage() {
         <div className="basics-text">
           <blockquote className="dayan-quote">
             <p>{XICI_QUOTE}</p>
-            <footer>——《周易·系辞上》 <Link to="/classics/xici-shang/1" className="dayan-source-link">读原文 →</Link></footer>
+            <footer>——《周易·系辞上》 <Link to="/classics/xici-shang/9" className="dayan-source-link">读原文 →</Link></footer>
           </blockquote>
           <p>大衍之数五十，去一不用，以四十九枚蓍草反复揲数——三变成一爻，六爻成一卦。老阳九、老阴六为动爻，少阳七、少阴八不动。演示模式固定种子，任何时候步进结果一致。</p>
         </div>

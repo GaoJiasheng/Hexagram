@@ -413,9 +413,9 @@
    {
     "type": "refs",
     "items": [
-     "原文出处：《周易·序卦传·上篇》（站内 classics/xugua.json,no.1），自「有天地，然后万物生焉」至「陷必有所丽，故受之以离；离者丽也」，凡上经三十卦（乾坤起、坎离止）。",
+     "原文出处：《周易·序卦传·上篇》（第 1 章），自「有天地，然后万物生焉」至「陷必有所丽，故受之以离；离者丽也」，凡上经三十卦（乾坤起、坎离止）。",
      "本篇引文与白话均取自本站语料管线译文，逐句对应原文段。",
-     "卦名、卦象、卦序参校站内 hexagrams.json（乾#1、坤#2、屯#3……坎#29、离#30）；泰为坤上乾下、复为一阳来复（初爻阳）、大过卦辞「栋桡」彖传「本末弱也」、坎为重险、离为火，均依原文及数据，卦画自下而上。",
+     "卦名、卦象、卦序参校本站卦表（乾#1、坤#2、屯#3……坎#29、离#30）；泰为坤上乾下、复为一阳来复（初爻阳）、大过卦辞「栋桡」彖传「本末弱也」、坎为重险、离为火，均依原文及数据，卦画自下而上。",
      "义理诠释参用程朱一系主流注解（《周易程氏传》《周易本义》）的通行讲法；《序卦》部分承接历来有异说，本篇取其大义，异解存而不论。",
      "《序卦传》为《易传》（十翼）之一，专释六十四卦次序，与逐爻断吉凶无关；本篇为义理研习，只作训读，不作占断、不预言命运、不教趋避。"
     ]
@@ -547,7 +547,7 @@
    {
     "type": "figure",
     "ftype": "flow",
-    "caption": "恒（32）→遁→大壮→晋→明夷→家人（37）这一段卦序流程图。每一环的承接之由都标在下方，合起来是一条「在外打拼、受挫归家」的完整链条。卦名与卦序据《序卦》下篇及 hexagrams.json。",
+    "caption": "恒（32）→遁→大壮→晋→明夷→家人（37）这一段卦序流程图。每一环的承接之由都标在下方，合起来是一条「在外打拼、受挫归家」的完整链条。卦名与卦序据《序卦》下篇及本站卦表。",
     "svg": "<svg viewBox=\"0 0 660 200\" xmlns=\"http://www.w3.org/2000/svg\"><style>.gn{font-family:var(--font-serif);fill:var(--cinnabar);text-anchor:middle;font-weight:bold;font-size:16px}.gs{font-family:var(--font-serif);fill:var(--ink);text-anchor:middle;font-size:12px}.gc{fill:none;stroke:var(--line);stroke-width:1.3}</style><text class=\"gn\" x=\"330\" y=\"26\" font-size=\"17\">由恒到家人：一段「外出受伤、回归家庭」的链</text><g><circle class=\"gc\" cx=\"60\" cy=\"95\" r=\"34\"/><text class=\"gn\" x=\"60\" y=\"92\">恒</text><text class=\"gs\" x=\"60\" y=\"112\">长久</text></g><g><circle class=\"gc\" cx=\"160\" cy=\"95\" r=\"34\"/><text class=\"gn\" x=\"160\" y=\"92\">遁</text><text class=\"gs\" x=\"160\" y=\"112\">退避</text></g><g><circle class=\"gc\" cx=\"260\" cy=\"95\" r=\"34\"/><text class=\"gn\" x=\"260\" y=\"92\">大壮</text><text class=\"gs\" x=\"260\" y=\"112\">壮大</text></g><g><circle class=\"gc\" cx=\"360\" cy=\"95\" r=\"34\"/><text class=\"gn\" x=\"360\" y=\"92\">晋</text><text class=\"gs\" x=\"360\" y=\"112\">前进</text></g><g><circle class=\"gc\" cx=\"460\" cy=\"95\" r=\"34\"/><text class=\"gn\" x=\"460\" y=\"90\" font-size=\"14\">明夷</text><text class=\"gs\" x=\"460\" y=\"112\">受伤</text></g><g><circle class=\"gc\" cx=\"580\" cy=\"95\" r=\"34\"/><text class=\"gn\" x=\"580\" y=\"90\" font-size=\"14\">家人</text><text class=\"gs\" x=\"580\" y=\"112\">归家</text></g><g style=\"stroke:var(--cinnabar)\" stroke-width=\"2\" fill=\"none\"><path d=\"M94 95 L126 95\" marker-end=\"url(#a2)\"/><path d=\"M194 95 L226 95\" marker-end=\"url(#a2)\"/><path d=\"M294 95 L326 95\" marker-end=\"url(#a2)\"/><path d=\"M394 95 L426 95\" marker-end=\"url(#a2)\"/><path d=\"M494 95 L546 95\" marker-end=\"url(#a2)\"/></g><defs><marker id=\"a2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" style=\"fill:var(--cinnabar)\"/></marker></defs><text class=\"gs\" x=\"330\" y=\"175\">守久 → 该退则退 → 蓄力反弹 → 向上奋进 → 闯出伤来 → 回家疗伤</text></svg>"
    },
    {
@@ -694,7 +694,7 @@
    {
     "type": "figure",
     "ftype": "trigram",
-    "caption": "震卦（雷·动）与艮卦（山·止）的卦画与取象对照。震为长子主动、艮为山主止，一动一静相承。卦画自下而上读、下标0为初爻：震下一阳上二阴、艮下二阴上一阳，与 hexagrams.json 一致；「动/止」之义据《序卦》及说卦取象。",
+    "caption": "震卦（雷·动）与艮卦（山·止）的卦画与取象对照。震为长子主动、艮为山主止，一动一静相承。卦画自下而上读、最左一位是初爻：震下一阳上二阴、艮下二阴上一阳，与本站卦表一致；「动/止」之义据《序卦》及说卦取象。",
     "svg": "<svg viewBox=\"0 0 540 220\" xmlns=\"http://www.w3.org/2000/svg\"><style>.ti{font-family:var(--font-serif);fill:var(--cinnabar);text-anchor:middle;font-weight:bold;font-size:22px}.tn{font-family:var(--font-serif);fill:var(--ink);text-anchor:middle;font-size:14px}.cap{font-family:var(--font-serif);fill:var(--ink);text-anchor:middle;font-size:12px}.yl{stroke:var(--ink);stroke-width:7}</style><text class=\"ti\" x=\"270\" y=\"34\" font-size=\"19\">震动 ⇄ 艮止：一动一静的搭配</text><g><text class=\"ti\" x=\"150\" y=\"80\">震</text><line class=\"yl\" x1=\"112\" y1=\"100\" x2=\"143\" y2=\"100\"/><line class=\"yl\" x1=\"157\" y1=\"100\" x2=\"188\" y2=\"100\"/><line class=\"yl\" x1=\"112\" y1=\"118\" x2=\"143\" y2=\"118\"/><line class=\"yl\" x1=\"157\" y1=\"118\" x2=\"188\" y2=\"118\"/><line class=\"yl\" x1=\"112\" y1=\"136\" x2=\"188\" y2=\"136\"/><text class=\"tn\" x=\"150\" y=\"168\">象雷 · 长子 · 主「动」</text><text class=\"tn\" x=\"150\" y=\"190\">奋起 · 新生力量登场</text></g><g><text class=\"ti\" x=\"390\" y=\"80\">艮</text><line class=\"yl\" x1=\"352\" y1=\"100\" x2=\"428\" y2=\"100\"/><line class=\"yl\" x1=\"352\" y1=\"118\" x2=\"383\" y2=\"118\"/><line class=\"yl\" x1=\"397\" y1=\"118\" x2=\"428\" y2=\"118\"/><line class=\"yl\" x1=\"352\" y1=\"136\" x2=\"383\" y2=\"136\"/><line class=\"yl\" x1=\"397\" y1=\"136\" x2=\"428\" y2=\"136\"/><text class=\"tn\" x=\"390\" y=\"168\">象山 · 主「止」</text><text class=\"tn\" x=\"390\" y=\"190\">安住 · 该停就停的定力</text></g><path d=\"M210 118 L330 118\" style=\"stroke:var(--cinnabar)\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a5)\"/><defs><marker id=\"a5\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" style=\"fill:var(--cinnabar)\"/></marker></defs><text class=\"cap\" x=\"270\" y=\"212\">物不可以终动，止之——震下实上虚、艮下虚上实</text></svg>"
    },
    {
@@ -871,10 +871,10 @@
    {
     "type": "refs",
     "items": [
-     "原文出处：《易经·序卦传》下篇（站内 src/data/yijing/classics/xugua.json，chapters no=2），对应下经三十四卦（咸 31 至未济 64）的卦序说明。",
-     "卦名、卦序、八卦取象（震为长子主动、艮为山主止、巽为风主入、兑为泽主悦等）据站内 hexagrams.json 及《说卦传》取象，与原文一致；震卦下一阳上二阴、艮卦下二阴上一阳，binary 自下而上。",
+     "原文出处：《易经·序卦传》下篇（站内数据，第 2 章），对应下经三十四卦（咸 31 至未济 64）的卦序说明。",
+     "卦名、卦序、八卦取象（震为长子主动、艮为山主止、巽为风主入、兑为泽主悦等）据本站卦表及《说卦传》取象，与原文一致；震卦下一阳上二阴、艮卦下二阴上一阳，卦画自下而上。",
      "「既济/未济」一对、「损/益」「革/鼎」成对之说，本于《序卦》卦序排列；「欧阳修疑《序卦》非孔子作」之说见其《易童子问》，此处如实标出历代对《序卦》逻辑的分歧，不替读者论定。",
-     "白话译文与站内逐段 translation 字段保持一致；义理解说守本站「研习不算命」红线，只释卦序事理，不作命运占断。"
+     "白话译文与站内逐段译文保持一致；义理解说守本站「研习不算命」红线，只释卦序事理，不作命运占断。"
     ]
    }
   ]

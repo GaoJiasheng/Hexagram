@@ -73,7 +73,7 @@ export function describePosition(a) {
     desc = `${yangYin}居${qiOu}位（失位），与${a.corresTitle}敌应——位不正且乏应，宜慎。`
   }
   if (a.deZhong && !a.zhongZheng) desc += '居卦中，得中。'
-  if (a.chengGang) desc += '阴乘刚下，势位不安。'
+  if (a.chengGang) desc += '阴乘刚上，势位不安。'
   desc += `居${a.sancai}位，${a.shenfen}之象。`
 
   return { chips, desc }

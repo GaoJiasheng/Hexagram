@@ -39,7 +39,7 @@ export default function ShishiPage() {
       <div className="page-header">
         <h1 className="page-title">爻辞中的商周史事</h1>
         <p className="page-subtitle">
-          王亥、高宗、帝乙、箕子、康侯——卦爻辞里嵌着的人名与战事，是商周之际的历史化石。本篇取王国维、顾颉刚以来学界较有共识的考证。
+          高宗、帝乙、箕子、康侯，还有没点名的王亥——卦爻辞里嵌着的人名与战事，是商周之际的历史化石。本篇取王国维、顾颉刚以来学界较有共识的考证。
         </p>
       </div>
 

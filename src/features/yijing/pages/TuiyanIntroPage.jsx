@@ -66,7 +66,7 @@ export default function TuiyanIntroPage() {
           <table className="intro-rule-table">
             <thead><tr><th>动爻数</th><th>以何为占</th></tr></thead>
             <tbody>
-              <tr><td>无动爻</td><td>以本卦卦辞占，兼参大象传</td></tr>
+              <tr><td>无动爻</td><td>以本卦卦辞占（本站另附大象传参看）</td></tr>
               <tr><td>一爻变</td><td>以本卦那条变爻的爻辞占</td></tr>
               <tr><td>二爻变</td><td>以两条变爻的爻辞占，上爻为主</td></tr>
               <tr><td>三爻变</td><td>以本卦、变卦两卦辞占（本卦贞、变卦悔）</td></tr>

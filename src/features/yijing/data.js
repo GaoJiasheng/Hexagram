@@ -16,7 +16,7 @@ export function getHexagramByBinary(binary) {
   return hexagramByBinary.get(binary)
 }
 
-// 经卦按王弼卦序排列(乾兑离震巽坎艮坤)
+// 经卦按先天次序排列(乾兑离震巽坎艮坤)
 export const TRIGRAM_ORDER = ['qian', 'dui', 'li', 'zhen', 'xun', 'kan', 'gen', 'kun']
 
 // 8×8 上下卦矩阵 — TABLE[upper][lower] = hexagram

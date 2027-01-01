@@ -8,8 +8,8 @@
  * @returns {{ left, right, gui:1, leftRem, rightRem, guiqi, remaining }}
  */
 function oneChange(total, rng) {
-  // 分二：左堆 1..total-1，右堆 total-left
-  const left  = Math.floor(rng() * (total - 1)) + 1
+  // 分二：左堆 1..total-2，右堆 total-left（至少 2 根，挂一之后仍有可揲）
+  const left  = Math.floor(rng() * (total - 2)) + 1
   const right = total - left
   const gui   = 1                               // 挂一（从右堆取）
   const rightCount = right - gui
@@ -77,4 +77,4 @@ export function cryptoRng() {
 }
 
 /** 爻值 → 显示标签 */
-export const LINE_LABELS = { 6: '—— ✕ 老阴', 7: '——— 少阳', 8: '— — 少阴', 9: '——— ○ 老阳' }
+export const LINE_LABELS = { 6: '— — ✕ 老阴', 7: '——— 少阳', 8: '— — 少阴', 9: '——— ○ 老阳' }

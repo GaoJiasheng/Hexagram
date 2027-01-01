@@ -29,7 +29,7 @@ export function getDivinationResult(hexagram, movingLines, hexagramByBinary) {
   if (n === 0) {
     return {
       ruleName: '无动爻',
-      ruleNote: '依《易学启蒙》：无动爻者，以本卦卦辞占，兼参大象传。',
+      ruleNote: '依《易学启蒙》：无动爻者，以本卦卦辞占。本站另附大象传参看。',
       primaryTexts: [
         { label: hexagram.name + '·卦辞', text: judgment(hexagram), annotate: true, commentary: tuanOf(hexagram) },
       ],

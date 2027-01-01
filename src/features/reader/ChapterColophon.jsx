@@ -11,6 +11,7 @@
 //   校不了事实对错(已吃过亏)。靠一个人读完几千页不现实,
 //   **让读到的人能顺手指出来**才是真的解法。owner 定了走邮件,不入库不建后台。
 
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 
 const MAIL = 'hexa@gavin.pub'
@@ -80,6 +81,7 @@ export default function ChapterColophon({ bookTitle, chapterLabel, attribution, 
         <a className="colophon__report" href={mailto}>
           发现错误?写信告诉我 →
         </a>
+        <Link className="colophon__report" to="/kanwu">历次勘误</Link>
       </p>
     </section>
   )

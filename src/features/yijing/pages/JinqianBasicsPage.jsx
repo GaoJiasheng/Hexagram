@@ -70,7 +70,7 @@ export default function JinqianBasicsPage() {
       <section className="basics-section">
         <h2 className="basics-section__title">与大衍揲蓍的关系</h2>
         <div className="basics-text">
-          <p>金钱卦与<Link to="/basics/shicao" className="learn-inline">大衍揲蓍</Link>共用同一套爻值：6 老阴、7 少阳、8 少阴、9 老阳。区别在繁简与概率——揲蓍三变成一爻，四象概率不均（老阳约 3/16、老阴约 1/16）；掷钱一次成一爻，老阳老阴各 1/8。古人谓「蓍短龟长」，蓍法重其郑重，钱法取其便捷。</p>
+          <p>金钱卦与<Link to="/basics/shicao" className="learn-inline">大衍揲蓍</Link>共用同一套爻值：6 老阴、7 少阳、8 少阴、9 老阳。区别在繁简与概率——揲蓍三变成一爻，四象概率不均（老阳约 3/16、老阴约 1/16）；掷钱一次成一爻，老阳老阴各 1/8。蓍法费时而郑重，钱法简便，所以后世民间多用钱。</p>
         </div>
       </section>
 
