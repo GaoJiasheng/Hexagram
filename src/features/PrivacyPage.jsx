@@ -48,7 +48,7 @@ export default function PrivacyPage() {
         <ul className="about-list">
           <li><strong>收什么</strong>:按「日 × 书 × 章」累计的阅读秒数与次数(例如「10 月 1 日 · 论语 · 学而 · 12 分钟 · 2 次」),以及一个本浏览器的随机设备编号,用来在多台设备间合并。<strong>不含</strong>具体时刻、页面路径、地理位置,也不与上一条的匿名编号(cid)相连。</li>
           <li><strong>怎么算</strong>:只在页面可见、且最近一分钟内有过滚动或点击时计时;单次最多记 30 分钟。</li>
-          <li><strong>谁看得到</strong>:你自己(「研读统计」页与设置浮层);站长在后台可看到<strong>汇总趋势</strong>与<strong>按用户的时长视图</strong>(昵称、常读的书、逐日时长),不显示邮箱。仅用于了解哪些内容被读、读多久,以改进网站;<strong>不做画像、不出售、不共享</strong>。</li>
+          <li><strong>谁看得到</strong>:你自己(「我的书房」页与设置浮层);站长在后台可看到<strong>汇总趋势</strong>与<strong>按用户的时长视图</strong>(昵称、常读的书、逐日时长),不显示邮箱。仅用于了解哪些内容被读、读多久,以改进网站;<strong>不做画像、不出售、不共享</strong>。</li>
           <li><strong>怎么关</strong>:设置 → 账号 → 关闭「把我的研读时长计入账号」。关闭后服务器上的这份记录<strong>立即删除</strong>,此后只留在本机;重新打开则从本机补传。不登录时这份记录始终只在本机。</li>
         </ul>
       </section>

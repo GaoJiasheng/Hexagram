@@ -35,7 +35,7 @@ export function ContinuePage() {
         <p className="page-subtitle">最近读过的书,点一下回到上次停下的地方。</p>
       </div>
       {recent.length === 0 ? (
-        <p className="app-page__empty">还没有读过的书。<Link to="/">去书房挑一本 →</Link></p>
+        <p className="app-page__empty">还没有读过的书。<Link to="/">去首页挑一本 →</Link></p>
       ) : (
         <div className="app-page__list">
           {recent.map((r) => (
@@ -93,10 +93,9 @@ export function MePage() {
         ) : (
           <Row onClick={() => openAuth('login')} tag="账号" title="登录 / 注册" sub="登录后足迹云同步,可发评论;不登录也能读全部内容" />
         ))}
-        <Row to="/shufang" tag="书单" title="我的书房" sub="自己挑的书,读到哪里、还剩多少" />
+        <Row to="/shufang" tag="书单" title="我的书房" sub="书单、读到哪里、读了多久" />
         <Row to="/app/continue" tag="足迹" title="接着读" sub="最近读过的书、收藏与批注" />
         <Row to="/zhaji" tag="札记" title="划线与札记" sub="读经时划的线、写的批注;与「观象 · 书桌」同一份" />
-        <Row to="/stats" tag="统计" title="研读统计" sub="读了多久、读了哪些书(数据只在本机与你的账号)" />
         <Row onClick={openSettings} tag="设置" title="设置" sub="主题、字号、正文字体、译文显示、数据导出导入" />
       </div>
       <div className="app-page__list">

@@ -500,7 +500,7 @@ final class FinishedStore {
 }
 
 /// 书桌自己的设置:跟着账号走,写在网站 settings 里自己的字段上(其余字段是网站的,原样带回)。
-/// 目前只有每周目标 deskGoal(分钟,默认 120);在统计页里设。
+/// 目前只有每周目标 deskGoal(分钟,默认 120);在「我的书房」里设。
 @MainActor
 @Observable
 final class DeskSettings {

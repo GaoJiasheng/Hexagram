@@ -4,8 +4,7 @@ import EmailVerifyPanel from './auth/EmailVerifyPanel.jsx'
 import FontFamilyControl from './reader/FontFamilyControl.jsx'
 import { useSettings } from './yijing/SettingsContext.jsx'
 import { FONT_SCALE_STEPS, exportData, importData, clearAllData, getLastSyncAt, getReadDays, saveSettings } from './yijing/storage.js'
-import { computeStats, fmtSec } from './reading/readStats.js'
-import { READ_STATS_NOTE } from './StatsPage.jsx'
+import { computeStats, fmtSec, READ_STATS_NOTE } from './reading/readStats.js'
 import { useAuth } from './auth/AuthContext.jsx'
 import { syncNow } from './auth/sync.js'
 import { apiFetch } from './auth/apiClient.js'
@@ -364,14 +363,13 @@ export default function SettingsSheet({ open, onClose }) {
         )}
 
         <div className="settings-section settings-read">
-          <h3 className="settings-section__title">研读统计</h3>
+          <h3 className="settings-section__title">我的书房</h3>
           <div className="settings-read__row">
-            {[['今天', readSummary?.today], ['近 7 天', readSummary?.d7], ['累计', readSummary?.all]].map(([l, v]) => (
+            {[['今天读了', readSummary?.today], ['近 7 天', readSummary?.d7], ['累计', readSummary?.all]].map(([l, v]) => (
               <span key={l} className="settings-read__cell"><strong>{readSummary ? fmtSec(v) : '—'}</strong><small>{l}</small></span>
             ))}
-            <Link to="/stats" className="btn-text settings-read__more" onClick={onClose}>查看详情 →</Link>
+            <Link to="/shufang" className="btn-text settings-read__more" onClick={onClose}>打开 →</Link>
           </div>
-          <p className="settings-read__shufang"><Link to="/shufang" className="btn-text" onClick={onClose}>我的书房 →</Link><span>书单与读到哪里</span></p>
           <p className="settings-privacy settings-read__note">{READ_STATS_NOTE}</p>
         </div>
 

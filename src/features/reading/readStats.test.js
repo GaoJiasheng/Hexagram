@@ -32,18 +32,19 @@ describe('computeStats 四窗', () => {
     [`${day(3)}|guwen|guwenguanzhi|113|dev1`]: { sec: 900, n: 1, at: 'x' },
     [`${day(20)}|dao|daodejing|1|dev1`]: { sec: 300, n: 1, at: 'x' },
     [`${day(100)}|ru|lunyu|2|dev1`]: { sec: 1200, n: 3, at: 'x' },
-    [`${day(0)}||||dev1`]: { sec: 30, n: 1, at: 'x' },            // 首页/门户:只计总时长,不计书
+    [`${day(0)}||||dev1`]: { sec: 30, n: 1, at: 'x' },            // 首页/门户:没有书,不算读书
   }
-  const st = computeStats(days, [{ id: 'a', t: now, corpus: 'ru', slug: 'lunyu', ch: '1', sec: 600 }], { now })
+  const st = computeStats(days, [{ id: 'a', t: now, corpus: 'ru', slug: 'lunyu', ch: '1', sec: 600 }, { id: 'b', t: now - 9e5, corpus: 'ru', slug: 'lunyu', ch: '1', sec: 60 }, { id: 'c', t: now - 1e6, sec: 40 }, { id: 'd', t: now - 2e6, corpus: 'ru', slug: 'lunyu', ch: '2', sec: 30 }], { now })
   it('窗口累加与去重', () => {
-    expect(st.windows.today.sec).toBe(690); expect(st.windows.today.n).toBe(4); expect(st.windows.today.books).toBe(1); expect(st.windows.today.chapters).toBe(1)
-    expect(st.windows.d7.sec).toBe(1590); expect(st.windows.d30.sec).toBe(1890); expect(st.windows.all.sec).toBe(3090)
+    expect(st.windows.today.sec).toBe(660); expect(st.windows.today.n).toBe(3); expect(st.windows.today.books).toBe(1); expect(st.windows.today.chapters).toBe(1)
+    expect(st.windows.d7.sec).toBe(1560); expect(st.windows.d30.sec).toBe(1860); expect(st.windows.all.sec).toBe(3060)
     expect(st.windows.all.chapters).toBe(4); expect(st.windows.all.books).toBe(3)
     expect(st.windows.all.top[0]).toMatchObject({ slug: 'lunyu', sec: 1860 })
   })
   it('热力 365 天、最近列表带书名与链接', () => {
-    expect(st.heat).toHaveLength(365); expect(st.heat[364].sec).toBe(690); expect(st.heat[361].sec).toBe(900)
-    expect(st.recent[0]).toMatchObject({ title: '论语', href: '/ru/lunyu/1', unit: '篇' })
+    expect(st.heat).toHaveLength(365); expect(st.heat[364].sec).toBe(660); expect(st.heat[361].sec).toBe(900)
+    expect(st.recent[0]).toMatchObject({ title: '论语', href: '/ru/lunyu/1', unit: '篇', sec: 660 })
+    expect(st.recent).toHaveLength(2)   // 同一章接连两次合成一行,没有书的不列
   })
   it('按组切片', () => {
     const g = computeStats(days, [], { now, corpus: 'guwen' })

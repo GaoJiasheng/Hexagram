@@ -9,9 +9,8 @@ struct DeskHome: View {
     @State private var showCatalog = false
     @State private var showAccount = false
     @State private var showStats = false
-    @State private var showShufang = false
     @State private var showGoal = false
-    /// 正开着的「温故」(札记 / 温习):与统计一样 push 进来。
+    /// 正开着的「温故」(札记 / 温习):与我的书房一样 push 进来。
     @State private var wengu: WenguFace?
     @State private var router = WenguRouter.shared
     /// 书包的首页(第一次打开、长按「这本书」、书目里点书包那一行)。
@@ -23,10 +22,10 @@ struct DeskHome: View {
     private static let shelfCap = 12
     private var stats: Stats { .shared }
     @Environment(\.horizontalSizeClass) private var hSize
-    /// 在一级导航(DeskTabs)里:温故、统计切过去,不在书桌自己的栈里 push。
+    /// 在一级导航(DeskTabs)里:温故、我的书房切过去,不在书桌自己的栈里 push。
     @Environment(\.inDeskTabs) private var inTabs
     private func openWengu(_ f: WenguFace) { if inTabs { DeskNav.shared.openWengu(f) } else { wengu = f } }
-    private func openStats() { if inTabs { DeskNav.shared.open(.stats) } else { showStats = true } }
+    private func openStats() { if inTabs { DeskNav.shared.openTime() } else { showStats = true } }
     private var pad: Bool { hSize == .regular }
     /// iPad 放大系数
     private var k: CGFloat { pad ? 1.3 : 1 }
@@ -41,8 +40,7 @@ struct DeskHome: View {
         NavigationStack {
             page
                 .toolbar(.hidden, for: .navigationBar)
-                .navigationDestination(isPresented: $showStats) { StatsScreen() }
-                .navigationDestination(isPresented: $showShufang) { ShufangScreen() }
+                .navigationDestination(isPresented: $showStats) { ShufangScreen(atTime: true) }
                 .navigationDestination(item: $wengu) { WenguScreen(face: $0) }
         }
     }
@@ -114,7 +112,7 @@ struct DeskHome: View {
             importer.openRequest = nil
             // 先收起正开着的面板,再打开
             let busy = showCatalog || showAccount || showGoal || home != nil || reading != nil
-            showCatalog = false; showAccount = false; showGoal = false; home = nil; reading = nil; showShufang = false
+            showCatalog = false; showAccount = false; showGoal = false; home = nil; reading = nil; showStats = false
             DispatchQueue.main.asyncAfter(deadline: .now() + (busy ? 0.6 : 0)) { if r.home { home = b } else { read(b, chapter: r.ch) } }
         }
         .sheet(isPresented: $showAccount) { AccountSheet() }
@@ -139,7 +137,7 @@ struct DeskHome: View {
             guard ProcessInfo.processInfo.environment["DESK_OPEN"] == "shufang" else { return }
             try? await Task.sleep(nanoseconds: 1_500_000_000)
             for id in (ProcessInfo.processInfo.environment["DESK_SHUFANG"] ?? "").split(separator: ",") { if let b = library.book(String(id)) { StudyShelf.set(b, true) } }
-            showShufang = true
+            DeskNav.shared.open(.stats)
         }
         // DESK_OPEN=wengu / review:直接打开温故的札记 / 温习
         .task {
@@ -228,7 +226,7 @@ struct DeskHome: View {
             .padding(.horizontal, 10).padding(.vertical, 5).background(Ink.cinnabar.opacity(0.1), in: Capsule())
     }
 
-    /// 本周目标:进度环、已学 / 目标、周一到周日哪几天学过(今天描一圈)。点卡进统计页;没设过目标给「设定目标」。
+    /// 本周目标:进度环、已学 / 目标、周一到周日哪几天学过(今天描一圈)。点卡进我的书房的「读了多久」;没设过目标给「设定目标」。
     private func week(wide: Bool) -> some View {
         let goal = DeskSettings.shared.deskGoal * 60
         let done = stats.thisWeekSec
@@ -307,7 +305,7 @@ struct DeskHome: View {
             .contentShape(RoundedRectangle(cornerRadius: 22))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("本周目标，已学 \(Fmt.dur(done))，目标 \(Fmt.dur(goal))，打开统计")
+        .accessibilityLabel("本周目标，已学 \(Fmt.dur(done))，目标 \(Fmt.dur(goal))，打开我的书房")
     }
 
     private func weekFact(_ v: String, _ label: String) -> some View {

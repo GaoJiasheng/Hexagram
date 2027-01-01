@@ -49,10 +49,7 @@ export default function CorpusMePage({ corpus }) {
       <div className="page-header">
         <h1 className="page-title">我的 · {site.portalTitle}</h1>
         <p className="page-subtitle text-soft">本站的续读、收藏与批注(仅存本机)。</p>
-        {rs.all.sec > 0 && (
-          <p className="me-read-line text-faint">本组累计 {fmtSec(rs.all.sec)} · 近 7 天 {fmtSec(rs.d7.sec)} · <Link to="/stats">研读统计 →</Link></p>
-        )}
-        <p className="me-read-line text-faint"><Link to="/shufang">我的书房 →</Link>(自己挑的书,读到哪里)</p>
+        <p className="me-read-line text-faint">{rs.all.sec > 0 && `本组累计 ${fmtSec(rs.all.sec)} · 近 7 天 ${fmtSec(rs.d7.sec)} · `}<Link to="/shufang">我的书房 →</Link>(书单、读到哪里、读了多久)</p>
         <p className="me-read-line text-faint"><Link to="/zhaji">划线与札记{hlN ? ` · 本组 ${hlN} 条` : ''} →</Link>(读经时选中原文或译文即可划线)</p>
         {milestoneText(stats.total) && <p className="me-milestone">{milestoneText(stats.total)}</p>}
       </div>

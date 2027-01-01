@@ -5,13 +5,13 @@ import { useBooksSecretTap } from '../features/books/booksSecretTap.js'
 
 // App 外壳的固定导航(docs/ipad-app-plan.md §4.1):平板竖屏是底部标签栏,宽屏(iPad 横屏 / 13 吋 / Mac)是左侧栏。
 // 两种摆法是同一份 DOM,由 [data-form] 的 CSS 决定横排还是竖排——窗口拖宽拖窄不重挂载、不丢状态。
-// 五个入口是**全站级**的(书房 / 接着读 / 搜索 / 索引 / 我的);各分站自己的栏目(经典 / 学脉 / 推演…)仍在顶栏。
+// 五个入口是**全站级**的(首页 / 接着读 / 搜索 / 索引 / 我的);各分站自己的栏目(经典 / 学脉 / 推演…)仍在顶栏。
 // 手机形态不出这一条,沿用原来的手机底栏(各站栏目 + 搜索 + 我的)。
 
 const INDEX_PATHS = ['/app/index', '/mingju', '/renwu', '/timeline', '/concepts', '/rhyme']
 const ME_PATHS = ['/app/me', '/shufang', '/stats', '/zhaji', '/about', '/kanwu', '/privacy', '/ba', '/legal']
 
-// 每个标签记住自己最后停在哪一页(第二档):从「索引」切到「书房」再切回来,还在刚才那一页。
+// 每个标签记住自己最后停在哪一页(第二档):从「索引」切到「首页」再切回来,还在刚才那一页。
 // 点的是当前所在的标签 → 回到这个标签的根页(iOS 的习惯)。只记在本次会话里。
 const MEM_KEY = 'guanxiang.v1.tabMemory'
 function readMem() { try { return JSON.parse(sessionStorage.getItem(MEM_KEY) || '{}') } catch { return {} } }
@@ -36,7 +36,7 @@ export default function AppTabs({ onSearch }) {
   const inIndex = INDEX_PATHS.includes(pathname) || pathname.startsWith('/debates')
   const inMe = ME_PATHS.includes(pathname)
   const inResume = pathname === '/app/continue'
-  // 进了任何一本书、任何一个分站,都算还在「书房」这一格里
+  // 进了任何一本书、任何一个分站,都算还在「首页」这一格里
   const inHome = !inIndex && !inMe && !inResume
   const current = inIndex ? 'index' : inMe ? 'me' : inResume ? 'resume' : 'home'
   const { search } = useLocation()
@@ -57,7 +57,7 @@ export default function AppTabs({ onSearch }) {
 
   return (
     <nav className="app-tabs" aria-label="全站导航">
-      {item(targetOf('home'), 'home', '书房', inHome, booksTap)}
+      {item(targetOf('home'), 'home', '首页', inHome, booksTap)}
       {item(targetOf('resume'), 'resume', '接着读', inResume)}
       <button type="button" className="app-tabs__item" onClick={() => { tapFeedback(); onSearch() }} aria-label="全站搜索">
         {ICONS.search}

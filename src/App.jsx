@@ -141,7 +141,6 @@ function isNeutralPath(p) {
 // 全站设置浮层(Tier 0):任何站 nav 齿轮就地打开(主题/字号/译文 + 数据导出导入)
 const SettingsSheet = lazy(() => import('./features/SettingsSheet.jsx'))
 const Colophon = lazy(() => import('./features/Colophon.jsx'))
-const StatsPage = lazy(() => import('./features/StatsPage.jsx'))
 const ShufangPage = lazy(() => import('./features/shufang/ShufangPage.jsx'))
 const ZhajiPage = lazy(() => import('./features/highlights/ZhajiPage.jsx'))
 const AppsPage = lazy(() => import('./features/AppsPage.jsx'))
@@ -638,7 +637,7 @@ function AppContent() {
           {/* 2026-09-30 owner:「/hexagram 直接指向首页即可」——总门户与首页合一;老链接 / 已分享地址仍通 */}
           <Route path={MASTER_PORTAL_PATH} element={<Navigate to="/" replace />} />
           <Route path="/concepts" element={<ConceptsPage />} />
-          <Route path="/stats" element={<StatsPage />} />
+          <Route path="/stats" element={<Navigate to="/shufang#shichang" replace />} />
           <Route path="/shufang" element={<ShufangPage />} />
           <Route path="/zhaji" element={<ZhajiPage />} />
           <Route path="/rhyme" element={<RhymeBooksPage />} />

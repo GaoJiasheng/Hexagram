@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// 我的书房:自己挑的书读到哪里、还剩多少;下面带着划线批注与读了多久。
+/// 我的书房:上半是自己挑的书读到哪里、还剩多少,下半是读了多久(原统计页并进来,见 ReadTimeSection)。一级导航的第三项。
 /// 版式与网站 /shufang 同一套(纸、墨、一点朱:不用卡片、不弹窗、不催、不排名),规则见 Model/StudyProgress.swift。
 struct ShufangScreen: View {
+    /// 打开就落到「读了多久」(首页「本周目标」卡点进来)。
+    var atTime = false
     @State private var open: String?
     @State private var picking = false
     private var library: Library { .shared }
@@ -11,8 +13,12 @@ struct ShufangScreen: View {
         let _ = Stats.shared.rev
         let items = StudyShelf.books().map { ($0, StudyShelf.progress($0)) }
         let f = StudyShelf.overall(items.map(\.1))
+        GeometryReader { geo in
+        let w = min(geo.size.width - (geo.size.width > 700 ? 80 : 48), 780)
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(spacing: 0) {
+                VStack(spacing: 0) {
                 InkRing(f: f, empty: items.isEmpty).padding(.top, 26)
                 summary(items, f).padding(.top, 20)
                 if !items.isEmpty {
@@ -28,11 +34,21 @@ struct ShufangScreen: View {
                 }
                 .buttonStyle(.plain)
                 .padding(.top, 18)
+                }
+                ReadTimeSection(width: w).padding(.top, 30).id("time")
                 foot.padding(.top, 30)
             }
-            .frame(maxWidth: 680)
-            .padding(.horizontal, 24).padding(.bottom, 44)
+            .frame(width: w)
+            .padding(.bottom, 44)
             .frame(maxWidth: .infinity)
+        }
+        .onChange(of: DeskNav.shared.timeTick) { withAnimation { proxy.scrollTo("time", anchor: .top) } }
+        .task {
+            guard atTime || DeskNav.shared.takeTime() else { return }
+            try? await Task.sleep(nanoseconds: 350_000_000)
+            proxy.scrollTo("time", anchor: .top)
+        }
+        }
         }
         .background(Ink.paper.ignoresSafeArea())
         .navigationTitle("我的书房").navigationBarTitleDisplayMode(.inline)
@@ -150,12 +166,10 @@ struct ShufangScreen: View {
 
     private var foot: some View {
         let hs = HighlightStore.shared.items.filter { !$0.deleted }
-        let sec = Stats.shared.window(.all).sec
         return VStack(spacing: 10) {
             HStack(spacing: 24) {
                 Button { DeskNav.shared.openWengu(.notes) } label: { Text("划线 \(hs.count) ›") }
                 Button { DeskNav.shared.openWengu(.notes) } label: { Text("批注 \(hs.filter(\.hasNote).count) ›") }
-                Text(sec > 0 ? "读了 \(Fmt.dur(sec))" : "还没开始读")
             }
             .buttonStyle(.plain)
             .font(Fonts.sys(14)).foregroundStyle(Ink.soft)
@@ -258,7 +272,7 @@ private struct ShufangPicker: View {
     }
 }
 
-/// 统计页、账号页里进「我的书房」的一行。
+/// 账号页里进「我的书房」的一行。
 struct ShufangLinkRow: View {
     var body: some View {
         let _ = Stats.shared.rev
@@ -269,7 +283,7 @@ struct ShufangLinkRow: View {
                 InkRing(f: f, empty: items.isEmpty, size: 40)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("我的书房").font(Fonts.sys(16, weight: .semibold)).foregroundStyle(Ink.text)
-                    Text(items.isEmpty ? "挑几本打算读的书，看读到哪里" : "书单 \(items.count) 部 · 读了 \(StudyRules.percent(f))").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
+                    Text((items.isEmpty ? "书单还空着" : "书单 \(items.count) 部 · 读了 \(StudyRules.percent(f))") + " · 本周 \(Fmt.dur(Stats.shared.thisWeekSec))").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(Fonts.sys(13, weight: .semibold)).foregroundStyle(Ink.faint)

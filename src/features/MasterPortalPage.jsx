@@ -102,7 +102,7 @@ export default function MasterPortalPage() {
     <div className="master-portal__shelf" style={{ '--cols': COLS }}>
       <header className="master-portal__head">
         <h2 className="master-portal__title">诸学门户</h2>
-        <p className="master-portal__sub">{sites.length} 组书架 · 经、子、集三部 · 择一组进去,组内自成一站</p>
+        <p className="master-portal__sub">{sites.length} 组书架 · 经、史、子、集四部 · 择一组进去,组内自成一站</p>
       </header>
       <div className="master-portal__grid">
         {families.map((f) => (

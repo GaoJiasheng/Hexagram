@@ -1,7 +1,7 @@
 import SwiftUI
 
 // 一级导航(设计稿 docs/desk-notes-review-design.md §二「底栏 / 侧栏」,owner 2026-12-07 定做):
-// 书桌 · 温故 · 统计 三项。iPhone(紧凑宽度)用系统底栏 TabView;iPad(常规宽度,横竖都是)用自绘左栏——
+// 书桌 · 温故 · 我的书房 三项(第三项原是「统计」,2027-01-01 与书房并成一页)。iPhone(紧凑宽度)用系统底栏 TabView;iPad(常规宽度,横竖都是)用自绘左栏——
 // 系统 iPad 侧栏(TabView .sidebarAdaptable)要 iOS 18,书桌部署目标 17,不为它抬版本。
 // 阅读页、书首页照旧全屏盖在上面,不受导航影响。原来的入口都还在:首页「温故」卡与顶栏钮、「本周目标」卡、
 // 深链 guanxiangdesk://wengu[/review]——在这里都改成切到对应那一项,不再往书桌的栈里 push 一份。
@@ -10,10 +10,10 @@ enum DeskTab: String, CaseIterable, Identifiable {
     case desk, wengu, stats
     var id: String { rawValue }
     var title: String {
-        switch self { case .desk: "书桌"; case .wengu: "温故"; case .stats: "统计" }
+        switch self { case .desk: "书桌"; case .wengu: "温故"; case .stats: "我的书房" }
     }
     var icon: String {
-        switch self { case .desk: "books.vertical"; case .wengu: "text.book.closed"; case .stats: "chart.bar" }
+        switch self { case .desk: "books.vertical"; case .wengu: "text.book.closed"; case .stats: "lamp.desk" }
     }
 }
 
@@ -27,7 +27,13 @@ final class DeskNav {
     private(set) var faceTick = 0
     private(set) var face: WenguFace = .notes
 
+    /// 每次「去看读了多久」加一;书房页还没建出来时先记着,建出来再滚过去。
+    private(set) var timeTick = 0
+    private var wantsTime = false
+
     func open(_ t: DeskTab) { tab = t }
+    func openTime() { wantsTime = true; timeTick += 1; tab = .stats }
+    func takeTime() -> Bool { defer { wantsTime = false }; return wantsTime }
     func openWengu(_ f: WenguFace) {
         face = f; faceTick += 1
         tab = .wengu
@@ -74,7 +80,7 @@ struct DeskTabs: View {
                 .tabItem { Label(DeskTab.wengu.title, systemImage: DeskTab.wengu.icon) }
                 .badge(dueCount)
                 .tag(DeskTab.wengu)
-            NavigationStack { StatsScreen() }
+            NavigationStack { ShufangScreen() }
                 .tabItem { Label(DeskTab.stats.title, systemImage: DeskTab.stats.icon) }
                 .tag(DeskTab.stats)
         }
@@ -91,7 +97,7 @@ struct DeskTabs: View {
             ZStack {
                 pane(.desk) { DeskHome() }
                 pane(.wengu) { NavigationStack { WenguTabRoot() } }
-                pane(.stats) { NavigationStack { StatsScreen() } }
+                pane(.stats) { NavigationStack { ShufangScreen() } }
             }
         }
         .background(Ink.paper.ignoresSafeArea())

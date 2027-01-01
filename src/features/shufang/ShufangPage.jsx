@@ -1,17 +1,19 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import { useAuth } from '../auth/AuthContext.jsx'
+import { useSettings } from '../yijing/SettingsContext.jsx'
 import {
-  getBookmarks, getCorpusMarks, getCorpusNotes, getHighlights, getReadDays, getReadPos, getReadRecent, getStudyList, saveChapterMarks, setInStudyList,
+  getBookmarks, getCorpusMarks, getCorpusNotes, getHighlights, getReadPos, getReadRecent, getStudyList, saveChapterMarks, setInStudyList,
 } from '../yijing/storage.js'
-import { computeStats, fmtSec, parseKey } from '../reading/readStats.js'
 import { STUDY_BOOKS, STUDY_GROUPS, accentVar, bookOfSection, placeOf, studyBook } from './books.js'
 import { bookProgress, cheng, overall, percent } from './progress.js'
 import { progressContext } from './settle.js'
+import ReadTime from './ReadTime.jsx'
 import './shufang.css'
 
 // 我的书房(2027-01-01,owner:读者要看得到自己读了多少,但只统计自己挑的书;页面要雅,不打扰人)。
+// 同日 owner 又定:研读统计并进来,一页看完「读到哪里」与「读了多久」(ReadTime.jsx),/stats 转到这里。
 // 规则在 progress.js,书桌同一套。这一页不弹窗、不催、不排名。
 const R = 62
 const LEN = 2 * Math.PI * R
@@ -122,7 +124,10 @@ function collectKept() {
 const KEPT = 5
 export default function ShufangPage() {
   usePageTitle('我的书房')
+  // 老地址 /stats 转来的带 #shichang:直接落到「读了多久」
+  useEffect(() => { if (window.location.hash === '#shichang') document.getElementById('shichang')?.scrollIntoView({ block: 'start' }) }, [])
   const { user } = useAuth()
+  const { settings } = useSettings()
   const [list, setList] = useState(getStudyList)
   const [ctx, setCtx] = useState(progressContext)
   const [open, setOpen] = useState('')
@@ -133,8 +138,6 @@ export default function ShufangPage() {
   const prog = useMemo(() => new Map(books.map((b) => [b.key, bookProgress(b, ctx)])), [books, ctx])
   const kept = useMemo(collectKept, [])
   const lines = useMemo(() => Object.keys(getHighlights()).length, [])
-  // 只数读书的时间:首页、设置一类没有书的停留也在 readDays 里,不算「读了」
-  const sec = useMemo(() => computeStats(Object.fromEntries(Object.entries(getReadDays()).filter(([k]) => parseKey(k).slug)), []).windows.all.sec, [])
   // 读过、还没放进书单的:按读的时间多少排,挑书时先给出来
   const seen = useMemo(() => {
     const m = new Map()
@@ -203,6 +206,8 @@ export default function ShufangPage() {
       </div>
       {editing && <Picker list={list} onToggle={toggle} />}
 
+      <ReadTime shared={user ? settings.shareReading !== false : undefined} />
+
       {kept.all.length > 0 && (
         <section className="shufang-kept" aria-label="收藏与批注">
           <h2 className="shufang__h2">收藏与批注</h2>
@@ -223,7 +228,6 @@ export default function ShufangPage() {
       <p className="shufang-foot">
         <span>收藏 {kept.marks.length}</span><span>批注 {kept.notes.length}</span>
         <Link to="/zhaji">划线 {lines} ›</Link>
-        <Link to="/stats">{sec > 0 ? `读了 ${fmtSec(sec)}` : '研读统计'} ›</Link>
       </p>
       <p className="shufang-note">
         一章停够了时间、又读到了末尾，就算读过；算错了，点开那本书可以自己改。
