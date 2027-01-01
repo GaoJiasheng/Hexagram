@@ -55,6 +55,12 @@
 .shelf-zone--dubious .shelf-mini { border-style: dashed; }
 
 .shelf-doors { margin: 0; }
+.shelf-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px; margin-bottom: 16px; }
+.shelf-cards__item { display: flex; flex-direction: column; gap: 3px; padding: 8px 0 12px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.shelf-cards__title { font-family: var(--font-serif); font-size: 1.05rem; }
+.shelf-cards__title small { margin-left: 10px; font-family: var(--font-sans, inherit); font-size: 0.78rem; color: var(--cinnabar); }
+.shelf-cards__sub { font-size: 0.82rem; line-height: 1.65; color: var(--ink-soft); }
+.shelf-cards__item:hover .shelf-cards__title { color: var(--cinnabar); }
 /* 书少的组 / 一组一书的首页:门道行放在目录之前,不要大标题那么重 */
 .shelf-sec--compact { margin: 14px 0 6px; }
 .shelf-sec--compact .shelf-sec__title { margin-bottom: 8px; padding-bottom: 0; border-bottom: 0; font-size: 0.86rem; color: var(--ink-faint); letter-spacing: 0.08em; }

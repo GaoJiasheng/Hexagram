@@ -7,6 +7,7 @@ import SchoolEntry from './SchoolEntry.jsx'
 import BaseHomeEntry from '../base/BaseHomeEntry.jsx'
 import { agoLabel, recentBooks } from '../../shell/recent.js'
 import PLANS from '../../data/reading-home.json'
+import RoadHome from './RoadHome.jsx'
 import './ShelfHome.css'
 
 // 读经站组首页的新版(docs/reading-home-proposal.md;2026-11-15 儒、道两组先上,11-16 推到佛 / 兵 / 法 / 中医 / 谋略):
@@ -15,6 +16,8 @@ import './ShelfHome.css'
 // 路径数据在 src/data/reading-home.json(闸 check-reading-home:理由凡标出处的必须是站内导读原文);
 // 那里没有条目的组不走这里,仍是 ScriptureShelf 的平铺书架。不做随机 / 每日 / 热门——那是替读者挑。
 // 谋略组不排次序(杂纂,书与书之间没有先后):数据里没有 main,只有 zones——真书一区、托名伪书一区,伪书卡带「⚠ 托名」。
+// 路线版(RoadHome.jsx)先给这几组用;owner 看过满意再推开,推完删掉这一行与下面的旧画法
+const ROAD = new Set(['dao'])
 export const homePlan = (corpus) => PLANS[corpus] || null
 
 const unit = (t) => t.sectionUnit || '章'
@@ -83,7 +86,8 @@ export function ShelfResume({ recent }) {
 
 // 「这一家的门道」:本组的交互件(各书的 shape,多本书共用的只列一次)+ 分站导航里首页以外的栏目
 // + 名句 / 人物志 / 时间轴三个计数。compact:书少的组与一组一书的首页把它放在目录之前,留白收紧。什么都没有就整段不出。
-export function ShelfDoors({ corpus, texts, basePath, compact = false }) {
+// cards:概念卡各组的入口(路线版把它们从页顶挪到这里),一项两行,带一句说明。
+export function ShelfDoors({ corpus, texts, basePath, compact = false, cards = [] }) {
   // 门道行的三个计数(名句 / 人物志 / 时间轴)按需取:名句数据 260 KB,不该压在组首页的首屏上
   const [counts, setCounts] = useState(null)
   useEffect(() => {
@@ -107,10 +111,20 @@ export function ShelfDoors({ corpus, texts, basePath, compact = false }) {
   const seen = new Set([basePath])
   for (const n of site?.nav || []) if (!seen.has(n.to)) { seen.add(n.to); doors.push({ to: n.to, label: n.label, tag: '专题' }) }
   for (const t of texts) if (t.shape && !seen.has(t.shape.href)) { seen.add(t.shape.href); doors.push({ to: t.shape.href, label: t.shape.label, tag: t.title.replace(/[内外杂]篇$/, '') }) }
-  if (!doors.length && counts && counts.mingju + counts.renwu + counts.timeline === 0) return null
+  if (!cards.length && !doors.length && counts && counts.mingju + counts.renwu + counts.timeline === 0) return null
   return (
     <section className={`shelf-sec ${compact ? 'shelf-sec--compact' : ''}`} aria-label="这一家的门道">
       <h2 className="shelf-sec__title">这一家的门道</h2>
+      {cards.length > 0 && (
+        <div className="shelf-cards">
+          {cards.map((c) => (
+            <Link key={c.key} to={c.path} className="shelf-cards__item">
+              <span className="shelf-cards__title">{c.title}<small>{c.tag} {c.n} 张</small></span>
+              <span className="shelf-cards__sub">{c.sub}</span>
+            </Link>
+          ))}
+        </div>
+      )}
       <nav className="book-shapes shelf-doors">
         {doors.map((d) => (
           <Link key={d.to} to={d.to} className="book-shapes__item">
@@ -126,8 +140,12 @@ export function ShelfDoors({ corpus, texts, basePath, compact = false }) {
   )
 }
 
-export default function ShelfHome({ corpus, texts, title, subtitle, basePath, disclaimer }) {
-  const plan = PLANS[corpus]
+export default function ShelfHome(props) {
+  const plan = PLANS[props.corpus]
+  return ROAD.has(props.corpus) ? <RoadHome plan={plan} {...props} /> : <Shelf plan={plan} {...props} />
+}
+
+function Shelf({ plan, corpus, texts, title, subtitle, basePath, disclaimer }) {
   const progress = getReadingProgress()
   const by = (slug) => texts.find((t) => t.slug === slug)
   const recent = groupRecent(corpus)

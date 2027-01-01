@@ -7,7 +7,7 @@ import { SITE_MAP } from '../../sites/registry.js'
 // 家级导读入口(挂组首页书架之上)。点开走与白话/书级导读同款的右侧抽屉,⤢ 再进整页。
 // 位置在书架前:先知道这一架书是怎么来的,再挑一本读。
 // 没写该组导读时返回 null —— 组首页保持原样,不留空壳。
-export default function SchoolEntry({ corpus, sub = null, tag = '一家之来路' }) {
+export default function SchoolEntry({ corpus, sub = null, tag = '一家之来路', line = false }) {
   const key = sub ? `${corpus}/${sub}` : corpus
   const [meta, setMeta] = useState(null)
   const [data, setData] = useState(null)
@@ -35,19 +35,29 @@ export default function SchoolEntry({ corpus, sub = null, tag = '一家之来路
     <>
       <a
         href={fullPath}
-        className="daodu-entry school-entry"
+        className={line ? 'school-line' : 'daodu-entry school-entry'}
         onClick={(e) => {
           // ⌘/Ctrl/Shift/中键交给浏览器开新标签;普通左键弹抽屉
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
           e.preventDefault(); setOpen(true)
         }}
       >
+        {line ? (
+          <>
+            <span className="school-line__title">{meta.title}</span>
+            <span className="school-line__sub">{meta.subtitle}</span>
+            <span className="school-line__go" aria-hidden="true">›</span>
+          </>
+        ) : (
+        <>
         <span className="daodu-entry__tag">{tag}</span>
         <span className="daodu-entry__text">
           <span className="daodu-entry__title">{meta.title}</span>
           <span className="daodu-entry__sub">{meta.subtitle}</span>
         </span>
         <span className="daodu-entry__go" aria-hidden="true">›</span>
+        </>
+        )}
       </a>
       <ArticleDrawer
         open={open}
