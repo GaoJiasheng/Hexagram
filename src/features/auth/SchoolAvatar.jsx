@@ -1,7 +1,9 @@
 import { useId } from 'react'
 import { artForSeed, seedHash } from './avatarArt.js'
+import PAINTINGS from './avatarPaintings.json'
 
-// 用户头像:十一枚**流派印记** + 生成式线条几何图案(2026-10-06,种子形态见 avatarArt.js)。
+// 用户头像(种子形态见 avatarArt.js):换头像时给选的是**画出来的小品**(2027-01-01,Codex 出图,木版水印画法);
+// 没换过的老账号仍是十一枚**流派印记**里的一枚,早先选过几何图案的也照旧。
 //
 // 取代原先的 PixelAvatar —— 那是 identicon 式的随机像素块,像二维码,与站点气质不搭。
 // 这一组每枚对应站内一个组,用最少的线条取其意象,并各披本组主色
@@ -83,7 +85,17 @@ export function markForSeed(seed) {
 
 export const AVATAR_MARKS = MARKS
 
+// 'p:<key>' → 画出来的头像;清单里没有的(老版 App 遇到新图)返回空,落回流派印记
+export const AVATAR_PAINTINGS = PAINTINGS
+export function paintingForSeed(seed) {
+  return typeof seed === 'string' && seed.startsWith('p:') ? PAINTINGS.find((p) => p.key === seed.slice(2)) || null : null
+}
+
 export default function SchoolAvatar({ seed, size = 32 }) {
+  const painting = paintingForSeed(seed)
+  if (painting) {
+    return <img className="school-avatar school-avatar--painting" src={`/avatars/${painting.key}.webp`} width={size} height={size} alt={`头像 · ${painting.label}`} decoding="async" />
+  }
   if (typeof seed === 'string' && seed.startsWith('g:')) return <ArtAvatar seed={seed} size={size} />
   const mark = markForSeed(seed)
   const color = `var(--${mark.accent})`

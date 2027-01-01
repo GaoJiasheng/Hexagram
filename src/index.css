@@ -2506,6 +2506,7 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
   color: var(--ink); font-family: inherit; font-size: 0.86rem; }
 .settings-account__rename input:focus { outline: none; border-color: var(--cinnabar); }
 .school-avatar { display: block; flex: 0 0 auto; }
+.school-avatar--painting { border-radius: 50%; object-fit: cover; }
 .settings-account__danger { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
 .settings-account__danger > button { color: var(--ink-faint); font-size: 0.76rem; }
 .settings-account__danger > button:hover { color: var(--cinnabar-pure); }
@@ -4837,12 +4838,11 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
 .avatar-picker-overlay { z-index: 210; }
 .avatar-picker { max-width: 440px; padding-bottom: 16px; }
 .avatar-picker__preview { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px 0 14px; color: var(--ink-soft); font-size: 0.85rem; }
-.avatar-picker__group + .avatar-picker__group { margin-top: 14px; }
 .avatar-picker__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
 .avatar-picker__head .settings-section__title { margin: 0; }
-.avatar-picker__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-@media (max-width: 420px) { .avatar-picker__grid { grid-template-columns: repeat(4, 1fr); } }
-.avatar-picker__cell { display: flex; align-items: center; justify-content: center; padding: 4px; border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; aspect-ratio: 1; }
+.avatar-picker__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.avatar-picker__cell { min-width: 0; display: flex; align-items: center; justify-content: center; padding: 4px; border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; aspect-ratio: 1; }
+.avatar-picker__cell .school-avatar { min-width: 0; max-width: 100%; flex-shrink: 1; height: auto; }
 .avatar-picker__cell:hover { border-color: var(--line); }
 .avatar-picker__cell.is-picked { border-color: var(--cinnabar); }
 .avatar-picker__actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 18px; }

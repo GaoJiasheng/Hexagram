@@ -2,6 +2,10 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# 头像小图:文件名不带哈希,可能重画,缓存一周
+/avatars/*
+  Cache-Control: public, max-age=604800
+
 /index.html
   Cache-Control: no-cache, no-store, must-revalidate
 

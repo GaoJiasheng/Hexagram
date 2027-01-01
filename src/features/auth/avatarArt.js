@@ -1,12 +1,13 @@
-// 头像种子的三种形态(2026-10-06 起可换头像;**不收上传**,头像永远是种子算出来的图):
-//   'g:<token>'  生成式图案 —— 线条 + 基本几何,由 token 决定性地算出(本文件)
+// 头像种子的四种形态(2026-10-06 起可换头像;**不收上传**,头像只能从站内的图里选):
+//   'p:<key>'    画出来的头像(2027-01-01 起换头像只给选这一种)—— 清单 avatarPaintings.json,图在 public/avatars/<key>.webp
+//   'g:<token>'  早先的生成式图案(不再给选,已在用的照常显示) —— 线条 + 基本几何,由 token 决定性地算出(本文件)
 //   'm:<key>'    指定一枚流派印记(SchoolAvatar 的 MARKS)
 //   其他(老账号注册时的 UUID)→ 按散列落到一枚流派印记,与换头像功能上线前一致
 //
 // 生成式图案守 SchoolAvatar 的两条:只用线条与基本几何、颜色只走 CSS 变量(明暗主题自动成立)。
 // 头像最小 22px,所以每张图只放「一个结构 + 一层纹理 + 至多两个点」,不堆。
 
-export const AVATAR_SEED_RE = /^(g:[a-z0-9]{6,24}|m:[a-z]{2,12})$/
+export const AVATAR_SEED_RE = /^(p:[a-z]{2,16}|g:[a-z0-9]{6,24}|m:[a-z]{2,12})$/
 
 // FNV-1a:与 SchoolAvatar 同一套散列
 export function seedHash(seed) {
@@ -155,10 +156,4 @@ export function artForSeed(seed) {
     dots.push([r2(C + Math.cos(a) * d), r2(C + Math.sin(a) * d), d === 0 ? 2.2 : 1.6])
   }
   return { accent, accent2, texture, structure, dots }
-}
-
-export function randomArtSeed() {
-  const bytes = new Uint8Array(8)
-  globalThis.crypto.getRandomValues(bytes)
-  return `g:${Array.from(bytes, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 12)}`
 }

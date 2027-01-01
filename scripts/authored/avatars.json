@@ -1,0 +1,599 @@
+{
+ "_readme": "可选头像(2027-01-01,owner:原来的随机几何图案丑,换成 Codex 画的)。一条一张:key 进种子 p:<key>(出过的别改名、别删,有人在用;不想给人选的标 off:true),bg 取 _bg。出图 node scripts/gen-avatars.mjs gen,看样 sheet,落 public/avatars/<key>.webp 用 export。 主体略贴边的加 pad(底色):导出时外面补一圈同色底。",
+ "_style": "Square illustration in the manner of Chinese coloured woodblock prints (木版水印) and small Qi Baishi album leaves. ONE single subject only: {scene}. The subject is large and centred, and every part of it stays inside an imaginary centred circle whose diameter is 72 percent of the canvas width (the picture will be cropped to a circle, nothing may touch that crop), with a bold simplified silhouette, a few confident ink brush lines and soft translucent colour washes, gentle and charming but restrained and elegant. The background is one flat even colour, {bg}, with only the faintest paper grain, filling the whole square edge to edge. Strong clear contrast between subject and background; only two or three harmonious muted colours besides the background. It must read clearly when shrunk to a 32-pixel circle, so avoid tiny details and keep the four corners empty. No text, no letters, no numerals, no seal, no signature, no border, no frame, no circle around the subject, no people.",
+ "_bg": {
+  "qing": "pale celadon blue-green (#B9D2CB)",
+  "yue": "moon-white pale blue (#CFDDE6)",
+  "dai": "deep muted indigo (#3E5068)",
+  "zhe": "warm ochre (#D9A766)",
+  "ou": "dusty lotus pink (#E3C0BC)",
+  "zhu": "soft cinnabar red (#C2573F)",
+  "qiu": "autumn yellow-brown (#E2C77F)",
+  "song": "deep pine green (#456152)",
+  "mi": "warm cream (#EFE3C8)",
+  "zi": "muted mauve (#A993B0)",
+  "hui": "warm grey (#C9C2B5)",
+  "tan": "dark sandalwood brown (#6A4A3C)"
+ },
+ "items": [
+  {
+   "key": "crane",
+   "label": "仙鹤",
+   "scene": "a red-crowned crane standing on one leg, neck curved, seen from the side",
+   "bg": "zhu"
+  },
+  {
+   "key": "ox",
+   "label": "青牛",
+   "scene": "a resting water buffalo lying down, big curved horns, seen from the side",
+   "bg": "qing"
+  },
+  {
+   "key": "deer",
+   "label": "鹿",
+   "scene": "the head and neck of a spotted deer with young antlers looking back",
+   "bg": "song"
+  },
+  {
+   "key": "cat",
+   "label": "狸猫",
+   "scene": "a plump tabby cat sitting, tail curled around its feet, looking up",
+   "bg": "zhe"
+  },
+  {
+   "key": "rabbit",
+   "label": "兔",
+   "scene": "a white rabbit crouching, long ears back",
+   "bg": "dai"
+  },
+  {
+   "key": "fox",
+   "label": "狐",
+   "scene": "a red fox curled asleep into a round ball, tail over its nose",
+   "bg": "mi"
+  },
+  {
+   "key": "turtle",
+   "label": "龟",
+   "scene": "a tortoise seen from above at an angle, with clear hexagonal shell plates",
+   "bg": "qing"
+  },
+  {
+   "key": "carp",
+   "label": "鲤",
+   "scene": "a red carp curving in an arc, seen from above",
+   "bg": "yue"
+  },
+  {
+   "key": "goose",
+   "label": "雁",
+   "scene": "a single wild goose in flight, wings spread",
+   "bg": "qiu"
+  },
+  {
+   "key": "egret",
+   "label": "白鹭",
+   "scene": "a white egret with a long plume standing still",
+   "bg": "song"
+  },
+  {
+   "key": "kingfisher",
+   "label": "翠鸟",
+   "scene": "a bright blue kingfisher perched on a bent reed",
+   "bg": "ou"
+  },
+  {
+   "key": "swallow",
+   "label": "燕",
+   "scene": "a swallow diving with forked tail",
+   "bg": "mi"
+  },
+  {
+   "key": "magpie",
+   "label": "喜鹊",
+   "scene": "a black-and-white magpie on a short branch",
+   "bg": "yue"
+  },
+  {
+   "key": "duck",
+   "label": "鸳鸯",
+   "scene": "a colourful mandarin duck floating, side view",
+   "bg": "qing"
+  },
+  {
+   "key": "owl",
+   "label": "猫头鹰",
+   "scene": "a round little owl facing front with big eyes",
+   "bg": "tan"
+  },
+  {
+   "key": "squirrel",
+   "label": "松鼠",
+   "scene": "a squirrel holding a pine cone, bushy tail raised",
+   "bg": "qiu"
+  },
+  {
+   "key": "cicada",
+   "label": "蝉",
+   "scene": "a cicada seen from above with transparent wings",
+   "bg": "mi"
+  },
+  {
+   "key": "butterfly",
+   "label": "蝶",
+   "scene": "one large butterfly with open wings",
+   "bg": "dai"
+  },
+  {
+   "key": "mantis",
+   "label": "螳螂",
+   "scene": "a green praying mantis in side view with raised forelegs",
+   "bg": "ou"
+  },
+  {
+   "key": "dragonfly",
+   "label": "蜻蜓",
+   "scene": "a red dragonfly seen from above",
+   "bg": "qing"
+  },
+  {
+   "key": "frog",
+   "label": "蛙",
+   "scene": "a small green frog sitting, front three-quarter view",
+   "bg": "qiu"
+  },
+  {
+   "key": "crab",
+   "label": "蟹",
+   "scene": "a river crab seen from above, painted in ink with wet brush",
+   "bg": "zhe"
+  },
+  {
+   "key": "shrimp",
+   "label": "虾",
+   "scene": "one translucent ink shrimp with long feelers, curved body",
+   "bg": "mi"
+  },
+  {
+   "key": "horse",
+   "label": "马",
+   "scene": "the head and neck of a horse with flowing mane, side view",
+   "bg": "zhu"
+  },
+  {
+   "key": "tiger",
+   "label": "虎",
+   "scene": "the head of a friendly tiger facing front, folk-art simplicity",
+   "bg": "dai"
+  },
+  {
+   "key": "monkey",
+   "label": "猿",
+   "scene": "a long-armed gibbon hanging from a branch by one arm",
+   "bg": "yue"
+  },
+  {
+   "key": "panda",
+   "label": "熊猫",
+   "scene": "a giant panda sitting and eating bamboo",
+   "bg": "ou"
+  },
+  {
+   "key": "whale",
+   "label": "鲲",
+   "scene": "a huge dark fish-whale leaping, with a small wave under it",
+   "bg": "yue",
+   "pad": "CBDCE5"
+  },
+  {
+   "key": "hedgehog",
+   "label": "刺猬",
+   "scene": "a small hedgehog with one red berry beside it",
+   "bg": "hui"
+  },
+  {
+   "key": "goat",
+   "label": "羊",
+   "scene": "a white goat lying down with curled horns",
+   "bg": "song"
+  },
+  {
+   "key": "rooster",
+   "label": "雄鸡",
+   "scene": "a rooster with red comb and long tail feathers",
+   "bg": "qiu"
+  },
+  {
+   "key": "sparrow",
+   "label": "雀",
+   "scene": "a round fluffy sparrow standing, front view",
+   "bg": "ou"
+  },
+  {
+   "key": "plum",
+   "label": "梅",
+   "scene": "one short gnarled plum branch with five red blossoms",
+   "bg": "mi"
+  },
+  {
+   "key": "orchid",
+   "label": "兰",
+   "scene": "a small clump of orchid, a few long arching leaves and two flowers",
+   "bg": "hui"
+  },
+  {
+   "key": "bamboo",
+   "label": "竹",
+   "scene": "two bamboo stalks with a spray of leaves",
+   "bg": "qing"
+  },
+  {
+   "key": "chrysanthemum",
+   "label": "菊",
+   "scene": "one large yellow chrysanthemum bloom seen from the front",
+   "bg": "song"
+  },
+  {
+   "key": "lotus",
+   "label": "荷",
+   "scene": "one pink lotus flower just opening, with a single round leaf",
+   "bg": "qing"
+  },
+  {
+   "key": "lotuspod",
+   "label": "莲蓬",
+   "scene": "a single lotus seed pod on a bent stem",
+   "bg": "ou"
+  },
+  {
+   "key": "pine",
+   "label": "松",
+   "scene": "a small wind-bent pine tree with flat cloud-like foliage",
+   "bg": "yue"
+  },
+  {
+   "key": "peony",
+   "label": "牡丹",
+   "scene": "one full deep-pink peony bloom",
+   "bg": "dai"
+  },
+  {
+   "key": "camellia",
+   "label": "山茶",
+   "scene": "one red camellia flower with two dark green leaves",
+   "bg": "hui"
+  },
+  {
+   "key": "magnolia",
+   "label": "玉兰",
+   "scene": "two white magnolia blossoms on a bare twig",
+   "bg": "dai"
+  },
+  {
+   "key": "narcissus",
+   "label": "水仙",
+   "scene": "a narcissus with white flowers and a round bulb",
+   "bg": "zi"
+  },
+  {
+   "key": "banana",
+   "label": "芭蕉",
+   "scene": "two large banana leaves crossing",
+   "bg": "mi"
+  },
+  {
+   "key": "ginkgo",
+   "label": "银杏",
+   "scene": "three yellow ginkgo leaves",
+   "bg": "dai"
+  },
+  {
+   "key": "maple",
+   "label": "枫",
+   "scene": "a red maple leaf, one large and one small",
+   "bg": "qing"
+  },
+  {
+   "key": "willow",
+   "label": "柳",
+   "scene": "a few hanging willow strands with young leaves in the breeze",
+   "bg": "yue"
+  },
+  {
+   "key": "peach",
+   "label": "桃",
+   "scene": "one ripe peach with two leaves",
+   "bg": "qing",
+   "pad": "B4D2C8"
+  },
+  {
+   "key": "pomegranate",
+   "label": "石榴",
+   "scene": "a split-open pomegranate showing red seeds",
+   "bg": "mi"
+  },
+  {
+   "key": "persimmon",
+   "label": "柿",
+   "scene": "two orange persimmons side by side",
+   "bg": "hui"
+  },
+  {
+   "key": "loquat",
+   "label": "枇杷",
+   "scene": "a bunch of yellow loquats with one large leaf",
+   "bg": "dai"
+  },
+  {
+   "key": "lychee",
+   "label": "荔枝",
+   "scene": "three red lychees, one peeled",
+   "bg": "song"
+  },
+  {
+   "key": "grape",
+   "label": "葡萄",
+   "scene": "a hanging bunch of purple grapes with a tendril",
+   "bg": "qiu"
+  },
+  {
+   "key": "gourd",
+   "label": "葫芦",
+   "scene": "a double gourd with a vine leaf",
+   "bg": "zhu"
+  },
+  {
+   "key": "cabbage",
+   "label": "白菜",
+   "scene": "one napa cabbage, white stalks and green leaves",
+   "bg": "ou"
+  },
+  {
+   "key": "radish",
+   "label": "萝卜",
+   "scene": "a round red radish with green leaves",
+   "bg": "yue"
+  },
+  {
+   "key": "mushroom",
+   "label": "山菌",
+   "scene": "two wild mushrooms, one tall one short",
+   "bg": "song"
+  },
+  {
+   "key": "wheat",
+   "label": "麦",
+   "scene": "three ears of golden wheat",
+   "bg": "zhu"
+  },
+  {
+   "key": "inkstone",
+   "label": "砚",
+   "scene": "a round stone inkstone with a stick of ink resting on it",
+   "bg": "ou"
+  },
+  {
+   "key": "brush",
+   "label": "笔",
+   "scene": "one short fat Chinese calligraphy brush, tilted slightly, thick short bamboo handle, big plump white hair tip soaked in black ink, no cord; generous empty margin on every side",
+   "bg": "mi",
+   "pad": "F5E2C2"
+  },
+  {
+   "key": "lantern",
+   "label": "灯笼",
+   "scene": "a round red paper lantern with a tassel, glowing",
+   "bg": "dai"
+  },
+  {
+   "key": "oillamp",
+   "label": "油灯",
+   "scene": "an ancient bronze oil lamp with a small flame",
+   "bg": "tan"
+  },
+  {
+   "key": "teapot",
+   "label": "茶壶",
+   "scene": "a small brown Yixing clay teapot, side view",
+   "bg": "qing"
+  },
+  {
+   "key": "teacup",
+   "label": "茶盏",
+   "scene": "a dark glazed tea bowl with a wisp of steam",
+   "bg": "qiu"
+  },
+  {
+   "key": "guqin",
+   "label": "琴",
+   "scene": "a seven-string guqin zither standing upright at a slight angle",
+   "bg": "hui"
+  },
+  {
+   "key": "weiqi",
+   "label": "棋",
+   "scene": "a wooden bowl of black go stones with one white stone in front",
+   "bg": "zhe"
+  },
+  {
+   "key": "censer",
+   "label": "香炉",
+   "scene": "a small round bronze incense burner with three legs and a curl of smoke",
+   "bg": "zi"
+  },
+  {
+   "key": "bell",
+   "label": "铜铃",
+   "scene": "a small bronze bell hanging from a red cord",
+   "bg": "song"
+  },
+  {
+   "key": "fan",
+   "label": "折扇",
+   "scene": "an open folding fan with one painted mountain on it",
+   "bg": "zhu"
+  },
+  {
+   "key": "umbrella",
+   "label": "油纸伞",
+   "scene": "an open oil-paper umbrella seen from the side, red",
+   "bg": "yue"
+  },
+  {
+   "key": "vase",
+   "label": "瓷瓶",
+   "scene": "a celadon bottle vase holding a single twig",
+   "bg": "zhe"
+  },
+  {
+   "key": "scrolls",
+   "label": "简册",
+   "scene": "a partly unrolled bundle of blank bamboo slips tied with cord",
+   "bg": "song"
+  },
+  {
+   "key": "book",
+   "label": "书卷",
+   "scene": "a stack of two blue-covered thread-bound books with blank covers",
+   "bg": "qiu"
+  },
+  {
+   "key": "mirror",
+   "label": "铜镜",
+   "scene": "the back of a round bronze mirror with simple cloud relief",
+   "bg": "dai"
+  },
+  {
+   "key": "hat",
+   "label": "斗笠",
+   "scene": "a wide flat conical bamboo farmer hat lying by itself, seen slightly from above so its round brim and pointed top are clear, woven bamboo pattern, a loose red chin cord hanging from it, no stick, no handle, not an umbrella",
+   "bg": "qing"
+  },
+  {
+   "key": "boat",
+   "label": "小舟",
+   "scene": "a tiny wooden boat with an arched canopy on still water",
+   "bg": "mi"
+  },
+  {
+   "key": "kite",
+   "label": "纸鸢",
+   "scene": "a swallow-shaped paper kite flying with its string",
+   "bg": "yue"
+  },
+  {
+   "key": "compass",
+   "label": "司南",
+   "scene": "an ancient lodestone spoon resting on a square bronze plate without any markings",
+   "bg": "zhu"
+  },
+  {
+   "key": "jade",
+   "label": "玉佩",
+   "scene": "a round pale-green jade disc with a red tassel",
+   "bg": "tan"
+  },
+  {
+   "key": "chime",
+   "label": "编钟",
+   "scene": "one ancient bronze chime bell hanging from a beam",
+   "bg": "qing"
+  },
+  {
+   "key": "armillary",
+   "label": "浑仪",
+   "scene": "a small bronze armillary sphere of interlocking rings",
+   "bg": "dai"
+  },
+  {
+   "key": "drum",
+   "label": "鼓",
+   "scene": "a red drum with brass studs on a small stand",
+   "bg": "mi"
+  },
+  {
+   "key": "bow",
+   "label": "弓",
+   "scene": "an ancient recurve bow standing vertically without any arrow, taut bowstring, a red cord wrapped around its grip, drawn thick and bold",
+   "bg": "song"
+  },
+  {
+   "key": "scales",
+   "label": "权衡",
+   "scene": "a hand-held balance scale with one pan and a weight",
+   "bg": "hui"
+  },
+  {
+   "key": "basket",
+   "label": "竹篮",
+   "scene": "a woven bamboo basket holding a few spring flowers",
+   "bg": "zi"
+  },
+  {
+   "key": "jar",
+   "label": "酒坛",
+   "scene": "a round earthen wine jar with a red cloth cover",
+   "bg": "qiu"
+  },
+  {
+   "key": "moonhill",
+   "label": "远山月",
+   "scene": "three layered distant hills under a large full moon",
+   "bg": "dai"
+  },
+  {
+   "key": "sun",
+   "label": "红日",
+   "scene": "a large red sun half hidden by one band of cloud",
+   "bg": "mi"
+  },
+  {
+   "key": "newmoon",
+   "label": "残月",
+   "scene": "a thin crescent moon above a curl of cloud",
+   "bg": "tan"
+  },
+  {
+   "key": "waterfall",
+   "label": "飞瀑",
+   "scene": "a narrow waterfall falling between two dark cliffs",
+   "bg": "qing"
+  },
+  {
+   "key": "bridge",
+   "label": "石桥",
+   "scene": "an arched stone bridge with its reflection forming a circle",
+   "bg": "yue"
+  },
+  {
+   "key": "pavilion",
+   "label": "茅亭",
+   "scene": "a small thatched pavilion under one tree",
+   "bg": "qiu"
+  },
+  {
+   "key": "pagoda",
+   "label": "塔",
+   "scene": "a slender pagoda rising above mist",
+   "bg": "zi"
+  },
+  {
+   "key": "snow",
+   "label": "雪庐",
+   "scene": "a small hut with thick snow on its roof and one bare tree",
+   "bg": "hui"
+  },
+  {
+   "key": "wave",
+   "label": "浪",
+   "scene": "one large curling wave with white foam",
+   "bg": "ou"
+  },
+  {
+   "key": "cliff",
+   "label": "奇石",
+   "scene": "a tall pierced scholar's rock with holes",
+   "bg": "qiu"
+  }
+ ]
+}

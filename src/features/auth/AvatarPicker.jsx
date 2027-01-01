@@ -1,21 +1,17 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import SchoolAvatar, { AVATAR_MARKS } from './SchoolAvatar.jsx'
-import { randomArtSeed } from './avatarArt.js'
+import SchoolAvatar, { AVATAR_PAINTINGS } from './SchoolAvatar.jsx'
+import { deal, shuffle } from './avatarDeck.js'
 import { useAuth } from './AuthContext.jsx'
 import { apiFetch } from './apiClient.js'
 
-// 换头像(2026-10-06,owner):**不许上传**;一屏随机生成的线条几何图案任选、可「换一批」,
-// 另列十一枚流派印记——像 macOS 选头像那样点一下即选中,「用这个」才保存。
-const BATCH = 12
-
-function batch() {
-  return Array.from({ length: BATCH }, randomArtSeed)
-}
+// 换头像(2026-10-06,owner):**不许上传**,只从站内画好的小品里选,一次十二张,可「换一批」;点一下即选中,「用这个」才保存。
+// 2027-01-01 换成 Codex 画的近百张(原来的随机几何图案与流派印记 owner 嫌丑,不再给选,已在用的照常显示)。
+const CHOICES = AVATAR_PAINTINGS.filter((p) => !p.off)
 
 export default function AvatarPicker({ onClose }) {
   const { user, refresh } = useAuth()
-  const [seeds, setSeeds] = useState(batch)
+  const [dealt, setDealt] = useState(() => deal(shuffle(CHOICES), 0))
   const [picked, setPicked] = useState(user?.avatarSeed || '')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -56,7 +52,7 @@ export default function AvatarPicker({ onClose }) {
       title={label}
       onClick={() => setPicked(seed)}
     >
-      <SchoolAvatar seed={seed} size={48} />
+      <SchoolAvatar seed={seed} size={76} />
     </button>
   )
 
@@ -69,26 +65,17 @@ export default function AvatarPicker({ onClose }) {
         </div>
 
         <div className="avatar-picker__preview">
-          <SchoolAvatar seed={picked || user?.avatarSeed} size={72} />
+          <SchoolAvatar seed={picked || user?.avatarSeed} size={88} />
           <span>{user?.displayName}</span>
         </div>
 
         <div className="avatar-picker__group">
           <div className="avatar-picker__head">
-            <h3 className="settings-section__title">随机图案</h3>
-            <button type="button" className="btn-text" onClick={() => setSeeds(batch())}>换一批</button>
+            <h3 className="settings-section__title">选一张</h3>
+            <button type="button" className="btn-text" onClick={() => setDealt((s) => deal(s.deck, s.at))}>换一批</button>
           </div>
           <div className="avatar-picker__grid">
-            {seeds.map((seed) => cell(seed, '随机图案'))}
-          </div>
-        </div>
-
-        <div className="avatar-picker__group">
-          <div className="avatar-picker__head">
-            <h3 className="settings-section__title">流派印记</h3>
-          </div>
-          <div className="avatar-picker__grid">
-            {AVATAR_MARKS.map((m) => cell(`m:${m.key}`, `流派印记 · ${m.label}`))}
+            {dealt.hand.map((p) => cell(`p:${p.key}`, p.label))}
           </div>
         </div>
 
