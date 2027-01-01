@@ -3,6 +3,7 @@
 import { readdirSync, existsSync, writeFileSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { computeChapterSizes, serialize, SIZES_PATH } from './lib/chapter-sizes.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CORPORA = ['fo', 'ru', 'xin', 'fa', 'mo', 'bing', 'zong', 'zhongyi', 'moulue', 'dao', 'tangshi', 'songci', 'yuanqu', 'guwen', 'mingli', 'meng', 'shi']
@@ -22,3 +23,8 @@ for (const corpus of CORPORA) {
 
 writeFileSync(join(root, 'src/data/bookSizes.json'), JSON.stringify(sizes) + '\n')
 console.log(`bookSizes.json: ${Object.keys(sizes).length} 部书`)
+
+// 逐章字数与分屏数(「我的书房」用)
+const chapters = computeChapterSizes(root)
+writeFileSync(join(root, SIZES_PATH), serialize(chapters))
+console.log(`chapterSizes.json: ${Object.keys(chapters).length} 种`)

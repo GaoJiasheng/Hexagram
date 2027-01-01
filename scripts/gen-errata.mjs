@@ -20,7 +20,7 @@ for (const e of items) {
 fs.mkdirSync(path.join(ROOT, 'public/content'), { recursive: true })
 fs.writeFileSync(path.join(ROOT, 'public/content/kanwu.json'), JSON.stringify({ latest: items[0]?.date || null, n: items.length, pages }))
 
-const body = (e) => [e.note, ...(e.fixes || []).map((f) => `原作:${f.was};改为:${f.now}。${f.why}`)].filter(Boolean).join(' / ')
+const body = (e) => [e.finder && `勘误人:${e.finder}`, e.note, ...(e.fixes || []).map((f) => `原作:${f.was};改为:${f.now}。${f.why}`)].filter(Boolean).join(' / ')
 const when = (d) => new Date(`${d}T00:00:00+08:00`).toUTCString()
 fs.writeFileSync(path.join(ROOT, 'public/kanwu.xml'), `${[
   '<?xml version="1.0" encoding="UTF-8"?>',

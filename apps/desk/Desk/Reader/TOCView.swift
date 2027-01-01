@@ -20,7 +20,7 @@ struct TOCSheet: View {
 
     /// 一次算好的每章标记(划线数、批注数、有无白话、时长),行里只查表。
     /// goal:这一章「学过」的门槛(秒,按章长算,走查 U-16)。
-    private struct Marks { var hl = 0; var notes = 0; var deep = false; var sec = 0; var goal = Stats.learnedCap }
+    private struct Marks { var hl = 0; var notes = 0; var deep = false; var sec = 0; var goal = Stats.learnedCap; var learned = false }
 
     /// 条目按 group: 标签分组的第二目录(诗经三百零五篇);没有的书是 nil。
     private var groupedIndex: StudyPack.Index? {
@@ -309,7 +309,7 @@ struct TOCSheet: View {
                 }
                 Spacer(minLength: 6)
                 indicators(m)
-                ChapterMark(sec: m.sec, goal: m.goal, color: accent)
+                ChapterMark(sec: m.sec, goal: m.goal, learned: m.learned, color: accent)
             }
             .opacity(off ? 0.36 : 1)
             .padding(.horizontal, 20).padding(.vertical, 11)
@@ -344,7 +344,7 @@ struct TOCSheet: View {
     private func accessibility(_ c: Chapter, title: String, _ m: Marks, current: Bool) -> String {
         var s = c.kind == "text" ? title : "第\(Numerals.chinese(c.no))\(book.unit)，\(title)"
         if current { s += ",正在读" }
-        if m.sec >= m.goal { s += ",学过" }
+        if m.learned { s += ",学过" }
         if m.hl > 0 { s += ",\(m.hl) 条划线" }
         if m.notes > 0 { s += ",有批注" }
         if m.deep { s += ",有白话深读" }
@@ -406,6 +406,7 @@ struct TOCSheet: View {
         for c in model.pack.chapters {
             out[c.no, default: Marks()].sec = stats.sec(c.src)
             out[c.no, default: Marks()].goal = stats.learnedSec(c.src)
+            out[c.no, default: Marks()].learned = stats.learned(c.src)
             out[c.no, default: Marks()].deep = BaihuaStore.shared.has(book, c.no)
         }
         return out

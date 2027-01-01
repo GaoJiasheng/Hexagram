@@ -750,6 +750,7 @@ final class ReaderModel {
             ReadOffset.set(book.id, ch: current.ch, seg: anchorSeg, off: fp.seg == anchorSeg ? fp.off : 0)
         }
         if active { clock.start(chapter(current.ch).src); clock.touch(); armDwell(); arm() }
+        if active, isEndPageSafe { reachEnd(current.ch) }
         schedulePrefetch()
     }
 
@@ -766,14 +767,21 @@ final class ReaderModel {
         let src = chapter(ch ?? current.ch).src
         guard armedFrom != src else { return }
         armedFrom = src
-        armed = storedSec(src) < Stats.shared.learnedSec(src) ? src : nil
+        // 自己划掉过的章不再自动盖印
+        armed = RecStore.marks.recs[StudyRules.chapterKey(src)] != nil || Stats.shared.learned(src) ? nil : src
     }
 
-    /// 时钟每拍:已存的 + 还没存的 ≥ 这一章的读完时长,就是刚学过。
+    /// 读到了这一章的末尾(末段那一页停满 3 秒、翻到章末页、沉浸阅读的章末屏)。
+    func reachEnd(_ ch: Int) {
+        ReadDaysStore.shared.markEnd(chapter(ch).src)
+        checkLearned()
+    }
+
+    /// 时钟每拍、读到章末时:时间够了、又到过章末,就是刚学过。书包的章只看时间。
     private func checkLearned() {
         guard let a = armed, let src = clock.src, src == a else { return }
         let total = storedSec(src) + clock.unflushed
-        guard total >= Stats.shared.learnedSec(src) else { return }
+        guard total >= Stats.shared.learnedSec(src), StudySizes.shared.chars(src) == nil || ReadDaysStore.shared.hasEnd(src) else { return }
         armed = nil
         guard let no = pack.chapters.first(where: { $0.src == src })?.no else { return }
         UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.8)
@@ -845,6 +853,8 @@ final class ReaderModel {
             let c = self.chapter(z.ch)
             let segs = z.segs.compactMap { i in c.segs[safe: i].map { (seg: i, chars: Self.charCount($0.o)) } }
             ReadDaysStore.shared.addChars(c.src, segs: segs)
+            // 末段切成几屏的,要到最后那一屏才算
+            if let last = c.segs.indices.last, z.segs.contains(last), z.segs.count > 1 || z.end == 0 || z.end >= c.segs[last].o.count { self.reachEnd(z.ch) }
         }
         dwell = item
         DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: item)
@@ -869,8 +879,9 @@ final class ReaderModel {
         let item = DispatchWorkItem { [weak self] in
             guard let self, self.active, self.current == r, self.isLaidOut, !self.isEndPage(r) else { return }
             let c = self.chapter(r.ch)
-            let segs = self.layout(r.ch).segs(onPage: r.page).compactMap { i in c.segs[safe: i].map { (seg: i, chars: Self.charCount($0.o)) } }
-            ReadDaysStore.shared.addChars(c.src, segs: segs)
+            let shown = self.layout(r.ch).segs(onPage: r.page)
+            ReadDaysStore.shared.addChars(c.src, segs: shown.compactMap { i in c.segs[safe: i].map { (seg: i, chars: Self.charCount($0.o)) } })
+            if r.page >= self.layout(r.ch).pageCount - 1, let last = c.segs.indices.last, shown.contains(last) { self.reachEnd(r.ch) }
         }
         dwell = item
         DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: item)

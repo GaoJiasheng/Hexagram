@@ -131,7 +131,7 @@ describe('/sync 增量回传', () => {
     await sync(token, { since: null, data: { highlights: { value: { a: h(1) }, at: 1 } } })
     const res = await sync(token, { data: { settings: { value: { theme: 'dark' }, at: 5 } } })
     expect(Object.keys(res).sort()).toEqual(['data', 'ok'])
-    expect(Object.keys(res.data).length).toBe(16)
+    expect(Object.keys(res.data).length).toBe(18)
     expect(res.data.highlights.value).toEqual({ a: h(1) })
     expect(res.data.bookmarks).toEqual({ value: {}, at: 0 })
   })
@@ -267,7 +267,7 @@ describe('/sync 增量回传', () => {
     const r = await sync(token, { since: null, data: { highlights: { value: { x: h(1) }, at: 1 } } })
     expect(r.delta).toBeUndefined()
     expect(r.data.highlights.value).toEqual({ x: h(1) })
-    expect(Object.keys(r.data).length).toBe(16)
+    expect(Object.keys(r.data).length).toBe(18)
   })
 
   it('迁移 0009 在线上现有结构上能跑、旧行不丢', async () => {

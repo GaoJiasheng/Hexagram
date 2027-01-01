@@ -8,6 +8,7 @@ import { usePageTitle } from '../hooks/usePageTitle.js'
 import SchoolEntry from '../../reader/SchoolEntry.jsx'
 import StudyHomeEntry from '../../study/StudyHomeEntry.jsx'
 import BaseHomeEntry from '../../base/BaseHomeEntry.jsx'
+import StudyToggle from '../../shufang/StudyToggle.jsx'
 import DaoduEntry from '../../reader/DaoduEntry.jsx'
 
 // 易经首页(owner 2026-10-01 review):去掉「今日一卦」与道藏入口,把四个模块直接在首页展开——
@@ -86,6 +87,7 @@ export default function HomePage() {
           <Link to="/workbench" className="btn btn--secondary">开始推演</Link>
           {/* 全站搜索不在首页占位:顶栏已有放大镜图标,/ 或 ⌘K 亦可触发 */}
         </div>
+        <StudyToggle corpus="yijing" slug="hexagrams" />
       </section>
 
       {/* 继续研习 */}

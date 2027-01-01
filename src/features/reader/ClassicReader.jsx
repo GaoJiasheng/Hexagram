@@ -18,6 +18,7 @@ import { useReadLayer, planPara, pathPlan, groupForPath } from '../study/readLay
 import { SectionHead, StepHead, LabelLine, GistLine, ThesisLine, StanzaCompare, PathBar, SkipRow, LinesSwitch } from '../study/ReadLayer.jsx'
 import HighlightLayer from '../highlights/HighlightLayer.jsx'
 import { useHighlights } from '../highlights/useHighlights.js'
+import { ReadEnd, useReadSpot } from '../reading/readSpot.jsx'
 
 // 本章注疏一览(Tier 1):遍历该章各段 anchors,折叠列出,替逐词悬停。
 function ChapterNotes({ chapter, getAnchors }) {
@@ -120,6 +121,14 @@ export default function ClassicReader({
   // 当前章 = 顶部已越过工具条线(130px)的最后一章;rAF 节流,挂载即同步算一次(不依赖后台 rAF)。
   const [activeAnchor, setActiveAnchor] = useState(null)
   const [sheetOpen, setSheetOpen] = useState(false)
+  // 报给阅读时钟:停在哪一章、哪一屏;正文末尾另有 ReadEnd 记号(「我的书房」据此判读过)
+  const at = markCtx || commentCtx
+  const spotCh = single ? (activeAnchor || chapters[0]?.no) : chapter
+  const spotCur = single ? null : chapters.find((c) => c.no === chapter)
+  const spotParts = spotCur ? partsOf(spotCur) : null
+  useReadSpot(at?.corpus, at?.slug, single || spotCur ? spotCh : null, {
+    screen: spotParts ? Math.min(Math.max(1, part), spotParts.length) : 1, screens: spotParts?.length || 1, single,
+  })
   // 详注分片:逐章模式取当前章;单页模式取当前读到的章及前后各一(随滚动补,不一次取全书)
   const xzNos = (() => {
     if (!xiangzhu) return []
@@ -738,6 +747,7 @@ export default function ClassicReader({
               {multi && chapterSub?.(c) && <p className="read-chapter-sub">{chapterSub(c)}</p>}
               {chapterTop(c.no)}
               {renderParas(c.no, c.paragraphs.map((p, i) => [p, i]))}
+              {at && <ReadEnd corpus={at.corpus} slug={at.slug} ch={c.no} />}
               <ChapterNotes chapter={c} getAnchors={getAnchors} />
               {renderYanyi(c.no)}
               {renderBaihua(c.no)}
@@ -816,6 +826,7 @@ export default function ClassicReader({
                 </div>
               )}
               {renderParas(cur.no, slice)}
+              {at && <ReadEnd corpus={at.corpus} slug={at.slug} ch={cur.no} screen={curPart} />}
               {/* 分层档位把这一屏的段全藏了(滴天髓有两屏整屏是任氏命例、没有纲领)→ 给一句话,别留白屏 */}
               {hiddenHint && slice.length > 0 && slice.every(([p, i]) => /--hidden\b/.test(paraClass(cur.no, p, i))) && (
                 <p className="read-hidden-hint">{hiddenHint}</p>

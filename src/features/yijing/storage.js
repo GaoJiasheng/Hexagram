@@ -4,7 +4,7 @@ const PREFIX = 'guanxiang.v1.'
 
 // Keep this client list in sync with the independent backend allow-list in
 // functions/api/[[route]].js.
-export const DATA_KEYS = ['settings', 'quoteTheme', 'bookmarks', 'notes', 'divinations', 'reading', 'readPos', 'recentHexagrams', 'progress', 'corpusMarks', 'corpusNotes', 'readDays', 'highlights', 'finished', 'reviews', 'drillRecs']
+export const DATA_KEYS = ['settings', 'quoteTheme', 'bookmarks', 'notes', 'divinations', 'reading', 'readPos', 'recentHexagrams', 'progress', 'corpusMarks', 'corpusNotes', 'readDays', 'highlights', 'finished', 'reviews', 'drillRecs', 'studyList', 'chapterMarks']
 const DATA_KEY_SET = new Set(DATA_KEYS)
 const SYNC_DEFAULTS = {
   settings: null,
@@ -24,6 +24,9 @@ const SYNC_DEFAULTS = {
   finished: {},   // 学完的书:'corpus:slug' → {at} 或 {deleted:true, at}
   reviews: {},    // 书桌「温故 · 温习」进度(2026-12-07):划线 id → 温习卡;'log|日|设备' → 记账。网页端同样只原样收发
   drillRecs: {},  // 背诵与自测「会了 / 再来」(2026-12-07 入云):'<组>#<条>' → {n, last?, again?, at} 或 {deleted:true, at}
+  // 我的书房(2027-01-01):书单 'corpus:slug' → {at} 或墓碑;逐章「读过」'corpus|slug|ch' → {done:true|false, at}(false = 手动划掉,自动判定不再动它)
+  studyList: {},
+  chapterMarks: {},
 }
 let applyingSyncResult = false
 
@@ -322,6 +325,30 @@ export function deleteHighlight(id) {
   return getHighlights()
 }
 
+// ── 我的书房:书单与逐章「读过」(2027-01-01)──────────────────
+// 书单默认空,读者自己开;移出书单只留墓碑,阅读记录不动。规则与计算在 features/shufang/progress.js。
+const objectOf = (k) => { const v = get(k, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {} }
+export function getStudyList() { return withoutDeleted(objectOf('studyList')) }
+export function setInStudyList(bookKey, on) {
+  const m = objectOf('studyList')
+  if (!!on === !!(m[bookKey] && m[bookKey].deleted !== true)) return getStudyList()
+  const at = new Date().toISOString()
+  m[bookKey] = on ? { at } : { deleted: true, at }
+  set('studyList', m)
+  return getStudyList()
+}
+export function getChapterMarks() { return withoutDeleted(objectOf('chapterMarks')) }
+/** 记几章的「读过」:entries = [[key, done, at?]]。at 不给 = 此刻(手动);自动判定给那一次阅读的时间,免得盖过别的设备上更晚的手动改动。 */
+export function saveChapterMarks(entries) {
+  if (!entries.length) return
+  const m = objectOf('chapterMarks')
+  const now = new Date().toISOString()
+  for (const [k, done, at] of entries) m[k] = { done: !!done, at: at || now }
+  set('chapterMarks', m)
+}
+/** 学完的书(书桌那边点的「学完」):'corpus:slug' → {at} */
+export function getFinished() { return withoutDeleted(objectOf('finished')) }
+
 // ── Reading progress ──────────────────────────────────────
 export function getReadingProgress() {
   const reading = get('reading', {})
@@ -549,7 +576,7 @@ export function applySyncSnapshot(data, syncedAt = Date.now()) {
 
 // 增量回包(服务端回 delta:true,docs/sync-delta.md):data 里只有与本机所交不同的键;
 // 逐条合并的键是「部分表」,逐条盖进本机那份;其余键整值替换;回包里没有的键本机那份就是对的,不动。
-const SYNC_MAP_KEYS = new Set(['corpusMarks', 'corpusNotes', 'bookmarks', 'readDays', 'highlights', 'finished', 'reviews', 'drillRecs'])
+const SYNC_MAP_KEYS = new Set(['corpusMarks', 'corpusNotes', 'bookmarks', 'readDays', 'highlights', 'finished', 'reviews', 'drillRecs', 'studyList', 'chapterMarks'])
 export function applySyncDelta(data, syncedAt = Date.now()) {
   const savedMeta = get('syncMeta', {})
   const nextMeta = savedMeta && typeof savedMeta === 'object' && !Array.isArray(savedMeta) ? { ...savedMeta } : {}
@@ -637,6 +664,18 @@ function localDayOf(ms) {
 }
 export function getReadDays() { const v = get('readDays', {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {} }
 export function getReadRecent() { const v = get('readRecent', []); return Array.isArray(v) ? v : [] }
+// 「读到章末」随时长一起记(我的书房用)。e:1 = 这一天在这一章读到过末尾,0 = 读了但没到;没有 e 的是老记录,只看时长。
+// 长章分屏的另记 p:{屏号:[秒, 到没到这一屏的末尾]}。
+function noteChapterEnd(e, ev) {
+  if (!/^\d+$/.test(String(ev.ch || ''))) return
+  const screens = ev.screens || 1
+  e.e = e.e || (ev.end && (ev.screen || 1) >= screens) ? 1 : 0
+  if (screens < 2 || !ev.screen) return
+  const p = e.p && typeof e.p === 'object' ? e.p : {}
+  const [sec, end] = Array.isArray(p[ev.screen]) ? p[ev.screen] : [0, 0]
+  p[ev.screen] = [Math.round(sec + ev.sec), end || ev.end ? 1 : 0]
+  e.p = p
+}
 export function recordReadSession(ev) {
   if (!ev || !(ev.sec >= 0)) return
   const days = getReadDays()
@@ -644,6 +683,7 @@ export function recordReadSession(ev) {
   const e = days[k] && typeof days[k] === 'object' ? days[k] : { sec: 0, n: 0 }
   e.sec = Math.round((Number(e.sec) || 0) + ev.sec)
   if (!ev.partial) e.n = (Number(e.n) || 0) + 1
+  noteChapterEnd(e, ev)
   e.at = new Date().toISOString()
   days[k] = e
   const floor = localDayOf(Date.now() - READ_KEEP_DAYS * 86400000)
@@ -658,6 +698,6 @@ export function recordReadSession(ev) {
   const list = getReadRecent()
   const i = list.findIndex((r) => r && r.id === ev.id)
   if (i >= 0) list[i] = { ...list[i], sec: Math.round((list[i].sec || 0) + ev.sec) }
-  else list.unshift({ id: ev.id, t: ev.t, corpus: ev.corpus || null, slug: ev.slug || null, ch: ev.ch || null, sec: Math.round(ev.sec) })
+  else list.unshift({ id: ev.id, t: ev.t, corpus: ev.corpus || null, slug: ev.slug || null, ch: (ev.pathCh === undefined ? ev.ch : ev.pathCh) || null, sec: Math.round(ev.sec) })
   set('readRecent', list.slice(0, 300))
 }

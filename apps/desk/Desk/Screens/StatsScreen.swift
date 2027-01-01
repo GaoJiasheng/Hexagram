@@ -15,6 +15,7 @@ struct StatsScreen: View {
             let all = stats.window(.all)
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
+                    ShufangLinkRow()
                     if all.isEmpty {
                         emptyAll
                         goalCard
@@ -94,7 +95,7 @@ struct StatsScreen: View {
                 Image(systemName: "leaf").font(Fonts.sys(26, weight: .medium)).foregroundStyle(Ink.cinnabar.opacity(0.7))
                 VStack(alignment: .leading, spacing: 4) {
                     Text(emptyTitle).font(Fonts.song(19, bold: true)).foregroundStyle(Ink.text)
-                    Text("翻开一章，读满 3 分钟就算学过；这里的数字会跟着长。").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
+                    Text("翻开一章，停够时间、读到章末就算学过；这里的数字会跟着长。").font(Fonts.sys(14)).foregroundStyle(Ink.soft)
                 }
                 Spacer(minLength: 0)
             }
@@ -326,7 +327,7 @@ struct StatsScreen: View {
                 Image(systemName: "book.pages").font(Fonts.sys(36, weight: .regular)).foregroundStyle(Ink.cinnabar)
             }
             Text("这里会记下你读过的每一章").font(Fonts.song(22, bold: true)).foregroundStyle(Ink.text)
-            Text("读了多久、多少字、划了几处、哪几天翻过书，一年下来铺成一张图。从书桌上挑一本，读满 3 分钟，这一章就算学过。")
+            Text("读了多久、多少字、划了几处、哪几天翻过书，一年下来铺成一张图。从书桌上挑一本，停够时间、读到章末，这一章就算学过。")
                 .font(Fonts.sys(15)).foregroundStyle(Ink.soft).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
         }
         .padding(24)

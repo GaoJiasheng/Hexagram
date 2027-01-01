@@ -53,13 +53,14 @@ import { nextMeta, readMeta, readSince, selectDelta, serializeMeta } from '../..
 
 const MAX_BODY_BYTES = 4096
 const COMMENTS_MAX_BODY_BYTES = 8192
-// 整包上限:highlights、reviews、drillRecs 单键各 1MB + 其余 13 键各 200KB ≈ 5.6MB,取 6MB(Workers 请求体上限 100MB,远够)
-const SYNC_MAX_BODY_BYTES = 6_000_000
+// 整包上限:highlights、reviews、drillRecs 单键各 1MB + readDays、chapterMarks 各 500KB + 其余 13 键各 200KB ≈ 6.6MB,取 7MB(Workers 请求体上限 100MB,远够)
+const SYNC_MAX_BODY_BYTES = 7_000_000
 const SYNC_MAX_VALUE_BYTES = 200_000
 // 单键另设上限:原生 App 的划线与批注(highlights)会比别的键大得多
 // reviews(书桌温习进度)一条卡约 150 字节,划线多的用户上千条,同样放宽到 1MB
 // drillRecs(背诵 / 自测「会了 / 再来」)一条约 120 字节,八十本书背下来上万条,同样放宽到 1MB
-const SYNC_MAX_VALUE_BYTES_BY_KEY = { highlights: 1_000_000, reviews: 1_000_000, drillRecs: 1_000_000 }
+// readDays 一条里加了「读到章末没有、长章分屏读到哪」,2500 条会过 200KB;chapterMarks 全站三千多章全读过约 260KB,两样放宽到 500KB
+const SYNC_MAX_VALUE_BYTES_BY_KEY = { highlights: 1_000_000, reviews: 1_000_000, drillRecs: 1_000_000, readDays: 500_000, chapterMarks: 500_000 }
 const ADMIN_PASSPHRASE_HEADER = 'X-Admin-Passphrase'
 const DAY_MS = 24 * 60 * 60 * 1000
 const SESSION_COOKIE = 'gx_session'
@@ -72,7 +73,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // Keep this backend allow-list in sync with DATA_KEYS in
 // src/features/yijing/storage.js. It is intentionally duplicated so the API
 // never trusts a client-provided key as a D1 row key.
-const DATA_KEYS = ['settings', 'quoteTheme', 'bookmarks', 'notes', 'divinations', 'reading', 'readPos', 'recentHexagrams', 'progress', 'corpusMarks', 'corpusNotes', 'readDays', 'highlights', 'finished', 'reviews', 'drillRecs']
+const DATA_KEYS = ['settings', 'quoteTheme', 'bookmarks', 'notes', 'divinations', 'reading', 'readPos', 'recentHexagrams', 'progress', 'corpusMarks', 'corpusNotes', 'readDays', 'highlights', 'finished', 'reviews', 'drillRecs', 'studyList', 'chapterMarks']
 const DATA_KEY_SET = new Set(DATA_KEYS)
 // readPos(段级续读,客户端 2026-07-30 起就在发)此前漏登记 → 服务端整包拒收 400、云同步两个月静默失效;2026-10-01 补上,按整体最新胜出(同 reading)
 const SCALAR_DATA_KEYS = new Set(['settings', 'quoteTheme', 'reading', 'readPos', 'recentHexagrams', 'notes'])
@@ -81,7 +82,7 @@ const SCALAR_DATA_KEYS = new Set(['settings', 'quoteTheme', 'reading', 'readPos'
 // 「log|日|设备」→ 那台设备那天的温习记账 {r, m, f, n, at}。同 highlights 逐条 at 新者胜
 // drillRecs(2026-12-07,背诵与自测):「<组>#<条>」→ {n, last?, again?, at}(last / again 为 Unix 秒,at = 两者较晚那个的 ISO)。
 // 组 =「书|recite|背诵组名」或「书|题型[|背诵组名]」,同书桌 ReciteStore / QuizStore 的记录键;同 highlights 逐条 at 新者胜
-const MAP_DATA_KEYS = new Set(['corpusMarks', 'corpusNotes', 'bookmarks', 'readDays', 'highlights', 'finished', 'reviews', 'drillRecs'])
+const MAP_DATA_KEYS = new Set(['corpusMarks', 'corpusNotes', 'bookmarks', 'readDays', 'highlights', 'finished', 'reviews', 'drillRecs', 'studyList', 'chapterMarks'])
 const SYNC_DEFAULTS = {
   settings: null,
   quoteTheme: null,
@@ -99,6 +100,8 @@ const SYNC_DEFAULTS = {
   finished: {},   // 学完的书:'corpus:slug' → {at} 或墓碑
   reviews: {},    // 书桌温习进度:划线 id → 卡;'log|日|设备' → 记账(2026-12-07)
   drillRecs: {},  // 背诵与自测记录:'<组>#<条>' → {n, last?, again?, at} 或墓碑(2026-12-07)
+  studyList: {},    // 我的书房·书单:'corpus:slug' → {at} 或墓碑(2027-01-01)
+  chapterMarks: {}, // 我的书房·逐章读过:'corpus|slug|ch' → {done, at};done:false = 手动划掉(2027-01-01)
 }
 
 // Pages Functions receives the original /api/* URL, so keep the public prefix

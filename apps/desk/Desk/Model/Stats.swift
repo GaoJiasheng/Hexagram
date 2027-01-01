@@ -46,6 +46,8 @@ struct DayTotals: Equatable {
     var bySrc: [Src: Int] = [:]
     var perDay: [String: Stats.Agg] = [:]
     var perBookDay: [String: [String: Stats.Agg]] = [:]
+    /// 带章末记号的那部分(老记录不进)。
+    var tally: [Src: ReadTally] = [:]
 
     /// 键 `YYYY-MM-DD|corpus|slug|ch|dev` → (日, 章)。
     static func parse(_ k: String) -> (day: String, src: Src)? {
@@ -61,6 +63,11 @@ struct DayTotals: Equatable {
         if sec != 0 {
             let v = bySrc[src, default: 0] + sec
             bySrc[src] = v == 0 ? nil : v
+        }
+        if let x = e.e {
+            var t = tally[src] ?? ReadTally()
+            t.add(sec: sec, end: sign * x, p: e.p, sign: sign)
+            tally[src] = t.isZero ? nil : t
         }
         func bump(_ a: inout Stats.Agg?) {
             var x = a ?? Stats.Agg()
@@ -96,25 +103,17 @@ struct DayTotals: Equatable {
 /// 走查 P-7:分三路——书目变了整体重算;划线变了只重扫划线;时长变了按 ReadDaysStore 的改动流水增量加减(此前每看满一页都整体重算,
 /// 2500 条时长约 40 ms)。
 /// 口径:
-/// - 学过:某一章(按站内坐标 Src)累计活跃秒数 ≥ 这一章的「读完时长」,跨天、跨设备合计,
-///   再与本机累计卷(ReadTotalsStore,走查 U-7:裁掉老日子以后印不消失)取较大。
-///   门槛一律 3 分钟(owner 2026-12-06 定;走查 U-16 曾试「短章按字数算、下限 45 秒」,learnedFloor 调低即可恢复)。
+/// - 学过(网站叫「读过」,同一条规则,见 StudyProgress.swift 与 src/features/shufang/progress.js):
+///   手动标过的听手动的;否则停够了按字数算的时间、并且读到过章末。老记录没记章末,只看时长。
+///   够了条件就落一条记号(StudyMarks),随账号走,以后不再重算。书包的章照旧满 3 分钟。
 /// - 书:日聚合的 corpus/slug/ch 用本机已下载内容包里各章的 `Chapter.src` 归到书桌的书与章;归不上的(网站上读的别的书)只进总数和「其他」一行。
 /// - 周:周一起。连续周数:从上周往回数连续达标的周,本周已达标再加一。过去的周按那一周生效的目标判(本机留目标改动史)。
 @MainActor
 @Observable
 final class Stats {
     static let shared = Stats()
-    /// 「学过」的时长门槛(秒):按原文字数估的读完时长,夹在 learnedFloor…learnedCap 之间。
-    /// owner 2026-12-06 定一律 3 分钟:learnedFloor = learnedCap = 180。想让短章按字数算,把 learnedFloor 调低(走查 U-16 试过 45)。
+    /// 书包的章、字数算不出的章:一律满 3 分钟算学过。站内典籍按 StudyRules(字数定时长 + 读到章末,与网站同一条)。
     nonisolated static let learnedCap = 180
-    nonisolated static let learnedFloor = 180
-    /// 估读速:每分钟多少字(原文字数,不含标点)。
-    nonisolated static let charsPerMinute = 300
-    nonisolated static func learnedSec(chars: Int) -> Int {
-        guard chars > 0 else { return learnedCap }
-        return min(learnedCap, max(learnedFloor, Int((Double(chars) * 60 / Double(charsPerMinute)).rounded())))
-    }
 
     struct Agg: Equatable { var sec = 0; var chars = 0 }
     private struct BookIndex { var srcNo: [Src: Int]; var chapterChars: [Int] }
@@ -149,6 +148,7 @@ final class Stats {
         track(.days) { _ = ReadDaysStore.shared.rev }
         track(.touch) {
             _ = FinishedStore.shared.recs
+            _ = RecStore.marks.recs
             _ = DeskSettings.shared.deskGoal
         }
     }
@@ -186,6 +186,7 @@ final class Stats {
                     ReadTotalsStore.shared.observe(self.totals.bySrc)
                 }
             }
+            if n.contains(.days) { self.settleMarks() }
             if n.contains(.marks) { self.rebuildMarks() }
             self.windowCache = [:]
             self.rev += 1
@@ -237,6 +238,8 @@ final class Stats {
         totals = .full(ReadDaysStore.shared.days, archive: ReadDaysStore.shared.archive?.asDays ?? [:], bookOf: bookOf)
         // 累计卷(走查 U-7):整张报一遍——老用户第一次升到新版、盘上还没有这一卷时,这一遍就是从现有 days 现算的那一份
         ReadTotalsStore.shared.observe(totals.bySrc)
+        seedMarks()
+        settleMarks()
         rebuildMarks()
         windowCache = [:]
         rev += 1
@@ -307,10 +310,50 @@ final class Stats {
 
     /// 某一章累计秒数:当前日聚合的合计与本机累计卷取较大(走查 U-7)。
     func sec(_ src: Src) -> Int { ReadTotalsStore.shared.total(src, now: secBySrc[src] ?? 0) }
-    func learned(_ src: Src) -> Bool { sec(src) >= learnedSec(src) }
+    func learned(_ src: Src) -> Bool { fraction(src) >= 1 }
 
-    /// 这一章算「学过」要读多久(秒,走查 U-16)。字数取内容包摘要里的原文字数;书没下、算不出字数的按上限。
-    func learnedSec(_ src: Src) -> Int { Self.learnedSec(chars: chapterChars(src) ?? 0) }
+    /// 这一章读了几成(0–1;只有网站分屏的长章会出中间数)。
+    func fraction(_ src: Src) -> Double {
+        _ = rev
+        guard let chars = StudySizes.shared.chars(src) else { return sec(src) >= Self.learnedCap ? 1 : 0 }
+        if let m = RecStore.marks.recs[StudyRules.chapterKey(src)] { return m.done == true ? 1 : 0 }
+        return measured(src, chars: chars)
+    }
+
+    private func measured(_ src: Src, chars: Int) -> Double {
+        var t = totals.tally[src] ?? ReadTally(), all = totals.bySrc[src] ?? 0
+        // 只有一章的单页书,网站的老记录不带章号(键里那一格是空的),统计归不到这一章:不补,手动可标
+        if all < t.sec { all = t.sec }
+        t.legacy = all - t.sec
+        return StudyRules.measured(chars: chars, screens: StudySizes.shared.screens(src), t)
+    }
+
+    /// 够条件、还没有记号的章:落一条(随账号走)。
+    private func settleMarks() {
+        let marks = RecStore.marks
+        var ripe: [Src] = []
+        for src in Set(totals.bySrc.keys).union(totals.tally.keys) where marks.recs[StudyRules.chapterKey(src)] == nil {
+            if let c = StudySizes.shared.chars(src), measured(src, chars: c) >= 1 { ripe.append(src) }
+        }
+        markRead(ripe)
+    }
+
+    /// 升到这一版的头一次:此前满 3 分钟已经盖了印的章,一条条记下来(规则换了,印不能没了)。
+    private func seedMarks() {
+        let flag = "desk.marks.seeded"
+        guard !UserDefaults.standard.bool(forKey: flag), !ReadDaysStore.shared.held, !ReadTotalsStore.shared.held else { return }
+        UserDefaults.standard.set(true, forKey: flag)
+        markRead(totals.bySrc.keys.filter { StudySizes.shared.chars($0) != nil && sec($0) >= Self.learnedCap && RecStore.marks.recs[StudyRules.chapterKey($0)] == nil })
+    }
+
+    private func markRead(_ srcs: [Src]) {
+        guard !srcs.isEmpty else { return }
+        let at = ReadDaysStore.shared.lastAt()
+        RecStore.marks.put(srcs.map { (StudyRules.chapterKey($0), .init(at: at[$0] ?? Date(), done: true)) })
+    }
+
+    /// 这一章算「学过」要读多久(秒):站内典籍按字数,书包的章 3 分钟。
+    func learnedSec(_ src: Src) -> Int { StudySizes.shared.chars(src).map(StudyRules.needSec) ?? Self.learnedCap }
 
     /// 这一章的原文字数(摘要里的);归不到本机任何一本书时 nil。
     func chapterChars(_ src: Src) -> Int? {

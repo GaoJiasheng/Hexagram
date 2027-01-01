@@ -7,6 +7,10 @@ struct ReadDay: Codable, Equatable {
     var n: Int = 0
     var at: Date = Date()
     var c: Int = 0
+    /// 读到过章末没有(1 / 0);nil = 2027-01 以前的老记录,没记这一项(「读过」只看时长)。
+    var e: Int? = nil
+    /// 网站长章分屏:屏号 → [秒, 读到屏末没有]。书桌不写,只原样带着。
+    var p: [String: [Int]]? = nil
 }
 
 /// 学习时长日聚合。键与网站一致:`YYYY-MM-DD|corpus|slug|ch|dev`(日期按本地时区)。别的设备的记录也存着(统计用,M4)。
@@ -99,6 +103,7 @@ final class ReadDaysStore {
             for (k, v) in days {
                 guard var e = disk[k] else { disk[k] = v; continue }
                 e.sec += v.sec; e.n += v.n; e.c += v.c; e.at = max(e.at, v.at)
+                if let x = v.e { e.e = max(e.e ?? 0, x) }
                 disk[k] = e
             }
             for k in dirty.keys { dDirty.mark(k) }
@@ -157,6 +162,7 @@ final class ReadDaysStore {
         let k = key(src, at: day)
         var e = days[k] ?? ReadDay()
         e.sec += max(0, sec)
+        e.e = e.e ?? 0
         if final { e.n += 1 }
         e.at = Date()
         put(k, e)
@@ -181,9 +187,35 @@ final class ReadDaysStore {
         let k = key(src, at: now)
         var e = days[k] ?? ReadDay()
         e.c += add
+        e.e = e.e ?? 0
         e.at = Date()
         put(k, e)
         changed(k)
+    }
+
+    /// 读到了这一章的末尾(今天这一条上记一笔;记过了就不动)。书包的章不按这条规则,不记。
+    func markEnd(_ src: Src, now: Date = Date()) {
+        guard StudySizes.shared.chars(src) != nil else { return }
+        let k = key(src, at: now)
+        var e = days[k] ?? ReadDay(sec: 0, n: 0, at: now, c: 0)
+        guard e.e != 1 else { return }
+        e.e = 1
+        e.at = now
+        put(k, e)
+        changed(k)
+    }
+
+    /// 这一章读到过末尾没有(任何一天、任何设备);直接扫日聚合,计时那一拍用。
+    func hasEnd(_ src: Src) -> Bool {
+        let needle = "|\(src.corpus)|\(src.slug)|\(src.ch)|"
+        return days.contains { $0.value.e == 1 && $0.key.dropFirst(10).hasPrefix(needle) }
+    }
+
+    /// 每章最近一次的时刻(落「读过」记号时用)。
+    func lastAt() -> [Src: Date] {
+        var out: [Src: Date] = [:]
+        for (k, e) in days { if let s = DayTotals.parse(k)?.src { out[s] = max(out[s] ?? .distantPast, e.at) } }
+        return out
     }
 
     private func changed(_ k: String) {
@@ -280,7 +312,10 @@ final class ReadDaysStore {
 
     func wire(_ k: String) -> [String: Any]? {
         guard let e = days[k] else { return nil }
-        return ["sec": e.sec, "n": e.n, "at": API.iso(e.at), "c": e.c]
+        var w: [String: Any] = ["sec": e.sec, "n": e.n, "at": API.iso(e.at), "c": e.c]
+        if let x = e.e { w["e"] = x }
+        if let p = e.p { w["p"] = p }
+        return w
     }
     func markAllDirty() { for k in days.keys { dirty.mark(k) }; flush() }
     func clearDirty(_ snap: [String: Int]) { dirty.clear(snap); scheduleWrite() }
@@ -367,7 +402,9 @@ final class ReadDaysStore {
     nonisolated static func parseRemote(_ map: [String: Any]) -> [(key: String, day: ReadDay)] {
         map.compactMap { k, raw in
             guard let r = raw as? [String: Any], r["deleted"] as? Bool != true, let at = API.date(r["at"]) else { return nil }
-            return (k, ReadDay(sec: (r["sec"] as? NSNumber)?.intValue ?? 0, n: (r["n"] as? NSNumber)?.intValue ?? 0, at: at, c: (r["c"] as? NSNumber)?.intValue ?? 0))
+            return (k, ReadDay(sec: (r["sec"] as? NSNumber)?.intValue ?? 0, n: (r["n"] as? NSNumber)?.intValue ?? 0, at: at, c: (r["c"] as? NSNumber)?.intValue ?? 0,
+                               e: (r["e"] as? NSNumber)?.intValue,
+                               p: (r["p"] as? [String: [Any]])?.mapValues { $0.map { ($0 as? NSNumber)?.intValue ?? 0 } }))
         }
     }
 

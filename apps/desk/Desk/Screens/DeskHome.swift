@@ -9,6 +9,7 @@ struct DeskHome: View {
     @State private var showCatalog = false
     @State private var showAccount = false
     @State private var showStats = false
+    @State private var showShufang = false
     @State private var showGoal = false
     /// 正开着的「温故」(札记 / 温习):与统计一样 push 进来。
     @State private var wengu: WenguFace?
@@ -41,6 +42,7 @@ struct DeskHome: View {
             page
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(isPresented: $showStats) { StatsScreen() }
+                .navigationDestination(isPresented: $showShufang) { ShufangScreen() }
                 .navigationDestination(item: $wengu) { WenguScreen(face: $0) }
         }
     }
@@ -112,7 +114,7 @@ struct DeskHome: View {
             importer.openRequest = nil
             // 先收起正开着的面板,再打开
             let busy = showCatalog || showAccount || showGoal || home != nil || reading != nil
-            showCatalog = false; showAccount = false; showGoal = false; home = nil; reading = nil
+            showCatalog = false; showAccount = false; showGoal = false; home = nil; reading = nil; showShufang = false
             DispatchQueue.main.asyncAfter(deadline: .now() + (busy ? 0.6 : 0)) { if r.home { home = b } else { read(b, chapter: r.ch) } }
         }
         .sheet(isPresented: $showAccount) { AccountSheet() }
@@ -132,6 +134,13 @@ struct DeskHome: View {
         .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "bookhome", let b = library.book(ProcessInfo.processInfo.environment["DESK_BOOK"] ?? "") { try? await Task.sleep(nanoseconds: 1_200_000_000); home = b } }
         .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "stats" { try? await Task.sleep(nanoseconds: 900_000_000); openStats() } }
         .task { if ProcessInfo.processInfo.environment["DESK_OPEN"] == "around" { try? await Task.sleep(nanoseconds: 1_200_000_000); around = AroundOpen(topic: nil) } }
+        // DESK_OPEN=shufang:我的书房(配 DESK_SHUFANG=书id,书id 先放几本进书单)
+        .task {
+            guard ProcessInfo.processInfo.environment["DESK_OPEN"] == "shufang" else { return }
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            for id in (ProcessInfo.processInfo.environment["DESK_SHUFANG"] ?? "").split(separator: ",") { if let b = library.book(String(id)) { StudyShelf.set(b, true) } }
+            showShufang = true
+        }
         // DESK_OPEN=wengu / review:直接打开温故的札记 / 温习
         .task {
             let o = ProcessInfo.processInfo.environment["DESK_OPEN"]
@@ -373,6 +382,7 @@ struct DeskHome: View {
             .contextMenu {
                 if b.isDeskbook { Button("这本书", systemImage: "book.closed") { home = b } }
                 if b.isArticleBook || b.isDeskbook { Button("目录", systemImage: "list.bullet") { home = b } }
+                if StudyShelf.canList(b) { Button(StudyShelf.isOn(b) ? "移出书单" : "加入书单", systemImage: "list.bullet.rectangle") { StudyShelf.set(b, !StudyShelf.isOn(b)) } }
                 Button("从书桌收起", systemImage: "tray.and.arrow.down") { library.remove(b.id) }
             }
             .accessibilityAddTraits(.isButton)

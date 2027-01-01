@@ -267,6 +267,7 @@ private struct OutlineBody: View {
         let ch = no.flatMap { pack.chapter($0) }
         let sec = ch.map { Stats.shared.sec($0.src) } ?? 0
         let goal = ch.map { Stats.shared.learnedSec($0.src) } ?? Stats.learnedCap
+        let learned = ch.map { Stats.shared.learned($0.src) } ?? false
         let isCur = no != nil && no == current && !single      // 一章到底的书,每个节点都在第一章:不标「正在读」
         return HStack(alignment: .top, spacing: 8) {
             Button { go(c) } label: {
@@ -281,7 +282,7 @@ private struct OutlineBody: View {
                         if isCur { Text("正在读").font(Fonts.sys(11, weight: .semibold)).foregroundStyle(accent) }
                     }
                     Spacer(minLength: 4)
-                    ChapterMark(sec: sec, goal: goal, color: accent).padding(.top, 1)
+                    ChapterMark(sec: sec, goal: goal, learned: learned, color: accent).padding(.top, 1)
                 }
                 .padding(.vertical, 10)
                 .contentShape(Rectangle())
@@ -289,7 +290,7 @@ private struct OutlineBody: View {
             .buttonStyle(.plain)
             .contextMenu { cardMenu(c) }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(childSpoken(c, sec: sec, learned: sec >= goal, current: isCur))
+            .accessibilityLabel(childSpoken(c, sec: sec, learned: learned, current: isCur))
             .accessibilityAddTraits(.isButton)
             .modifier(CardAction(card: c.card, show: showCard))
             if let card = c.card { infoButton(card, name: c.title).padding(.top, 6) }
@@ -459,7 +460,7 @@ private struct OutlineBody: View {
                         HStack(spacing: 4) {
                             if let n = cell.n { Text("\(n)").font(Fonts.num(11, weight: .medium, grow: Fonts.growGrid)).foregroundStyle(Ink.faint) }
                             Spacer(minLength: 0)
-                            ChapterMark(sec: sec, goal: ch.map { Stats.shared.learnedSec($0.src) } ?? Stats.learnedCap, color: accent).scaleEffect(0.8)
+                            ChapterMark(sec: sec, goal: ch.map { Stats.shared.learnedSec($0.src) } ?? Stats.learnedCap, learned: cellLearned, color: accent).scaleEffect(0.8)
                         }
                     }
                 }

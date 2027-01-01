@@ -284,7 +284,7 @@ enum LocalData {
     static var hasAny: Bool {
         HighlightStore.shared.items.contains { !$0.deleted } || !ReadDaysStore.shared.days.isEmpty
             || FinishedStore.shared.hasAny || !ProgressStore.shared.pos.isEmpty || DeskSettings.shared.isGoalSet
-            || !ReviewStore.shared.cards.isEmpty || DrillSync.shared.hasAny
+            || !ReviewStore.shared.cards.isEmpty || DrillSync.shared.hasAny || RecStore.list.hasAny || RecStore.marks.hasAny
     }
 
     /// 「不并入」:全部清掉(不可恢复),登录后由云端那一份补上。
@@ -295,6 +295,7 @@ enum LocalData {
         ProgressStore.shared.resetAll()
         DeskSettings.shared.resetAll()
         ReviewStore.shared.resetAll()          // 温习进度 2026-12-07 起入云,随账号走
+        RecStore.list.resetAll(); RecStore.marks.resetAll()
         DrillSync.shared.resetAll()            // 背诵 / 自测记录同日起入云(drillRecs)
         Stats.shared.recompute()
     }

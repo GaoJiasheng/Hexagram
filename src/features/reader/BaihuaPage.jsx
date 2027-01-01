@@ -5,6 +5,7 @@ import { BaihuaArticle } from './BaihuaBlock.jsx'
 import { SITE_MAP } from '../../sites/registry.js'
 import { usePageTitle } from '../yijing/hooks/usePageTitle.js'
 import QuoteCard from './QuoteCard.jsx'
+import { ReadEnd, useReadSpot } from '../reading/readSpot.jsx'
 
 function plain(text) { return (text || '').replace(/\*\*/g, '') }
 
@@ -26,6 +27,7 @@ export default function BaihuaPage({ corpus }) {
   usePageTitle(data?.title || '白话', site?.brand)
 
   useEffect(() => { window.scrollTo(0, 0); setQuoteOpen(false) }, [slug, ch])
+  useReadSpot(corpus, slug, data && typeof ch === 'number' ? ch : null)
 
   useEffect(() => {
     let alive = true
@@ -64,6 +66,7 @@ export default function BaihuaPage({ corpus }) {
       </div>
       <article className="baihua-page__body">
         <BaihuaArticle data={data} />
+        {typeof ch === 'number' && <ReadEnd corpus={corpus} slug={slug} ch={ch} />}
       </article>
       {quoteOpen && (
         <QuoteCard

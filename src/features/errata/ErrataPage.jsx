@@ -10,7 +10,7 @@ import { markErrataSeen } from './errataIndex.js'
 // 勘误(2027-01-01,owner:「网站上正式加一个勘误的模块……通知不要做那种侵入式的,有人关注能看到就可以了」)。
 // 数据只有 src/data/errata.json 一份;改一处错就在那里补一条(规矩见 CLAUDE.md)。
 const MAIL = 'hexa@gavin.pub'
-const MAILTO = `mailto:${MAIL}?subject=${encodeURIComponent('【观象·报错】')}&body=${encodeURIComponent('页面地址:\n\n哪里不对:\n\n应当是什么、依据何在:\n')}`
+const MAILTO = `mailto:${MAIL}?subject=${encodeURIComponent('【观象·报错】')}&body=${encodeURIComponent('页面地址:\n\n哪里不对:\n\n应当是什么、依据何在:\n\n愿意在勘误页留的名字(可不填):\n')}`
 const labelOf = (g) => (g === 'site' ? '全站' : SITE_MAP[g]?.portalTitle.replace(/(研读|研习|典籍)$/, '') || g)
 const accentOf = (g) => { const a = SITE_MAP[g]?.accent; return !a || a === 'cinnabar' ? 'var(--cinnabar-pure)' : `var(--${a})` }
 
@@ -24,7 +24,7 @@ function Entry({ e, fresh, folded }) {
         <span className="tl-item__group" style={{ color: accent, borderColor: accent }}>{labelOf(e.group)}</span>
         <span className="errata-entry__where">{e.where}</span>
         {fresh && <span className="errata-entry__new">新</span>}
-        <span className="errata-entry__by">{e.fixes?.length ? `${e.fixes.length} 处 · ` : ''}{e.by}</span>
+        <span className="errata-entry__by">{e.fixes?.length ? `${e.fixes.length} 处 · ` : ''}{e.finder ? <>勘误人 <b>{e.finder}</b></> : e.by}</span>
       </summary>
       {e.note && <p className="errata-entry__note">{e.note}</p>}
       {(e.fixes || []).map((f, i) => (
@@ -68,7 +68,7 @@ export default function ErrataPage() {
         <p className="page-subtitle text-soft">站里改过的错处：原来怎么写的、改成了什么、依据在哪。共 {errata.items.length} 条，逐处列出的有 {total} 处。</p>
       </div>
       <p className="errata-lead">
-        看到不对的地方，请写信到 <a href={MAILTO}>{MAIL}</a>。核实以后会改正，并记在这一页。想跟着看，可以订阅 <a href="/kanwu.xml">勘误 RSS</a>。
+        看到不对的地方，请写信到 <a href={MAILTO}>{MAIL}</a>。核实以后会改正，并记在这一页；愿意留名的，请在信里写上想用的名字，会标作这一条的勘误人。想跟着看，可以订阅 <a href="/kanwu.xml">勘误 RSS</a>。
       </p>
 
       {page ? (

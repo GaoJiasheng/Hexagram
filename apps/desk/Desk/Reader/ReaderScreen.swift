@@ -1479,14 +1479,15 @@ struct NoteContent: View {
 /// 说明卡的表单见 SetSheet.swift(StudyBrowser / StudyCardPage):卡、汇读、第二目录同一张表单里一层层点。
 
 /// 目录里一章的状态:学过(满这一章的读完时长)一枚小印;读到一半(有时长、不满)空心圈;没读不标。
-/// goal 是这一章的门槛(Stats.learnedSec(src),owner 定一律 3 分钟)。
+/// learned 由统计那边判(时间够 + 读到章末,或手动标过);goal 只用来画圈走到哪了。
 struct ChapterMark: View {
     let sec: Int
     var goal: Int = Stats.learnedCap
+    let learned: Bool
     let color: Color
     var body: some View {
         Group {
-            if sec >= goal {
+            if learned {
                 Image(systemName: "checkmark").font(Fonts.sys(10, weight: .heavy)).foregroundStyle(.white)
                     .frame(width: 20, height: 20)
                     .background(color, in: RoundedRectangle(cornerRadius: 5))
@@ -1503,8 +1504,8 @@ struct ChapterMark: View {
         }
         // 对勾图标在旁白里会带出「已选」特征:整个标记只读一个词
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(sec >= goal ? "学过" : sec > 0 ? "读到一半" : "")
-        .accessibilityHidden(sec <= 0)
+        .accessibilityLabel(learned ? "学过" : sec > 0 ? "读到一半" : "")
+        .accessibilityHidden(!learned && sec <= 0)
     }
 }
 
@@ -1540,9 +1541,9 @@ struct ChapterLearnedTag: View {
     var body: some View {
         let sec = Stats.shared.sec(src)
         let goal = Stats.shared.learnedSec(src)
-        if sec >= goal {
+        if Stats.shared.learned(src) {
             LearnedStamp(color: color)
-        } else if sec > 0 {
+        } else if sec > 0, sec < goal {
             Text((sec < 60 ? "已读不到 1 分钟" : "已读 \(sec / 60) 分钟") + " · " + Self.toGo(goal - sec)).font(Fonts.sys(12)).foregroundStyle(Ink.faint)
         }
     }

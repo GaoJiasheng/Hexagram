@@ -29,7 +29,7 @@ export default function PortalStudyTrail({ hideResume = false }) {
 
   return (
     <section className="portal-trail" aria-label="我的研读">
-      <h2 className="portal-trail__heading">我的研读</h2>
+      <h2 className="portal-trail__heading">我的研读<Link to="/shufang" className="portal-trail__all">我的书房 →</Link></h2>
 
       {!hideResume && resume.length > 0 && (
         <div className="portal-trail__group">

@@ -38,7 +38,7 @@ struct AccountSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 22) {
-                    StatsLinkRow()
+                    VStack(spacing: 10) { ShufangLinkRow(); StatsLinkRow() }
                     if account.user != nil { SignedInView() } else { SignInView() }
                     VStack(spacing: 10) {
                         CustomImportLinkRow()

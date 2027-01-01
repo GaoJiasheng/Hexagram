@@ -95,6 +95,7 @@ export default function StatsPage() {
         </p>
       </div>
       <StatsBody stats={stats} win={win} setWin={setWin} />
+      <p className="read-stats__note text-faint"><Link to="/shufang">我的书房 →</Link> 自己挑的书,读到哪里、还剩多少。</p>
       <p className="read-stats__note text-faint">{READ_STATS_NOTE}可在设置里关闭「把我的研读时长计入账号」,关闭后只留在本机。</p>
     </div>
   )

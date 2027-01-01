@@ -5111,3 +5111,11 @@ g.yao-interactive:hover .yao-hover-bg { fill: var(--cinnabar-bg); }
   .apps-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .landing-apps a { flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
 }
+
+/* 正文末尾的记号(reading/readSpot.jsx):看不见,只用来判断读到了章末 */
+.read-end { display: block; height: 1px; }
+.errata-entry__by b { font-family: var(--font-serif); font-weight: 500; color: var(--ink); }
+.portal-trail__all { margin-left: 12px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none; }
+.portal-trail__all:hover { color: var(--cinnabar-pure); }
+.settings-read__shufang { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
+.settings-read__shufang .btn-text { color: var(--cinnabar); text-decoration: none; }

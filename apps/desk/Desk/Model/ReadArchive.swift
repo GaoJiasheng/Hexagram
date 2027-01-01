@@ -79,8 +79,9 @@ final class ReadArchiveStore {
     var canFold: Bool { retryHeld(); return !held }
 
     /// 统计层用:按日条目化成 ReadDay(键是 4 段,`DayTotals.parse` 认)。
+    /// 归档不存章末记号:2027 年起的日子记成「没到过章末」(读过的章早落了记号),不能当只看时长的老记录算。
     var asDays: [String: ReadDay] {
-        rows.mapValues { ReadDay(sec: $0.sec, n: 0, at: .distantPast, c: $0.c) }
+        Dictionary(uniqueKeysWithValues: rows.map { k, a in (k, ReadDay(sec: a.sec, n: 0, at: .distantPast, c: a.c, e: k >= "2027-01" ? 0 : nil)) })
     }
 
     /// 把裁掉的几条折进来。键 `日|corpus|slug|ch|dev`;早于水位的已折过、跳过。折完水位抬到 newThrough。

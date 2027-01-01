@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { getReadingProgress, getReadDays } from '../yijing/storage.js'
+import { getReadingProgress } from '../yijing/storage.js'
+import { readSet } from '../shufang/settle.js'
+import StudyToggle from '../shufang/StudyToggle.jsx'
 import { getMeta, loadText } from './corpus.js'
 import { chapterAnchors, chapterParts } from './chapterParts.js'
 import { sizeTier } from './bookSizes.js'
@@ -29,15 +31,6 @@ const NO_WORDS = []
 // 观数三本书有一个同名旧字段 lens(字符串,三派镜头),不是透镜词表
 const lensWords = (t) => (Array.isArray(t?.lens) && t.lens.length ? t.lens : null)
 
-function readChapters(corpus, slug) {
-  const set = new Set()
-  for (const k of Object.keys(getReadDays())) {
-    const [, c, s, ch] = k.split('|')
-    if (c === corpus && s === slug && ch) set.add(ch)
-  }
-  return set
-}
-
 // hideResume:组首页顶上已经有「接着读」(落到段)指向这本书时,书头里那条章级的「继续读」就不重复出
 export default function BookOutline({ corpus, slug, basePath, volumes, beforeToc = null, named = false, hideResume = false }) {
   const meta = getMeta(corpus, slug)
@@ -56,7 +49,7 @@ export default function BookOutline({ corpus, slug, basePath, volumes, beforeToc
   const flatLike = !!meta && !meta.poemTitles && (!meta.pieces || somePieces) && !meta.singlePage
   const words = flatLike ? lensWords(meta) : null
   const { activeSet } = useLens(chapters || NO_WORDS, words || NO_WORDS, lensActive)
-  const read = useMemo(() => readChapters(corpus, slug), [corpus, slug])
+  const read = useMemo(() => readSet(corpus, slug), [corpus, slug])
 
   if (!meta) return null
 
@@ -106,6 +99,7 @@ export default function BookOutline({ corpus, slug, basePath, volumes, beforeToc
       </p>
       <p className="dao-text-brief">{meta.brief}</p>
       {meta.howto && <p className="book-howto"><span className="book-howto__tag">读法</span>{meta.howto}</p>}
+      <StudyToggle key={`${corpus}:${slug}`} corpus={corpus} slug={slug} done={read.size} count={meta.sections} unit={meta.sectionUnit} />
       {meta.dubious && <p className="dubious-badge">⚠ 托名·真伪存疑：学界多判为现代伪作。本站作文献批判材料研读，非处世权术教程。</p>}
       {meta.caveat && !meta.dubious && <p className="caveat-badge">⚠ {meta.caveat}——详见撰人小传，本站作文献存疑研读。</p>}
     </>

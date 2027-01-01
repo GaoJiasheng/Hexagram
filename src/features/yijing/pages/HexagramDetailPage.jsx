@@ -32,6 +32,7 @@ import QuoteCard from '../../reader/QuoteCard.jsx'
 import { useSettings } from '../SettingsContext.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import { hexSegs } from '../hexSegs.js'
+import { ReadEnd, useReadSpot } from '../../reading/readSpot.jsx'
 import HighlightLayer from '../../highlights/HighlightLayer.jsx'
 import { useHighlights } from '../../highlights/useHighlights.js'
 import CommentSection from '../../comments/CommentSection.jsx'
@@ -207,6 +208,7 @@ export default function HexagramDetailPage() {
   const hlFor = (part) => { const i = segNo(part); return i < 0 ? null : { 'data-hl-ch': hex.id, 'data-hl-seg': i } }
   const hlCount = Object.values(allHighlights).filter((h) => h.corpus === MARK_CORPUS && h.slug === MARK_SLUG).length
 
+  useReadSpot('yijing', 'hexagrams', hex?.id)
   const sp = (seg) => (hex ? { corpus: 'yijing', slug: 'hexagrams', ch: hex.id, seg, hlSeg: segNo(seg) } : null)
 
   if (!hex) {
@@ -518,6 +520,9 @@ export default function HexagramDetailPage() {
             )}
           </div>
         </section>
+
+        {/* 卦辞到六爻读完就算这一卦读到了末尾;文言、纳甲、关联是附在后面的 */}
+        <ReadEnd corpus="yijing" slug="hexagrams" ch={hex.id} />
 
         {/* ⑤ 文言传(仅乾坤) */}
         {hex.extra?.wenyan?.length > 0 && (

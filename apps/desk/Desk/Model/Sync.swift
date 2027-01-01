@@ -43,6 +43,8 @@ final class SyncEngine {
         var reviewsOK: Bool? = nil
         /// 服务端认不认 `drillRecs` 键(同 reviewsOK)。
         var drillOK: Bool? = nil
+        /// 服务端认不认 `studyList` / `chapterMarks`(同 reviewsOK,两个键同时上的)。
+        var shufangOK: Bool? = nil
         /// 增量同步游标(服务端上一轮回包的 cursor,毫秒);nil = 下一轮要整表。
         var cursor: Int64? = nil
         /// 整值键云端那份的缓存(JSON 的 {value, at}):增量回包里没变的键不回,拿这份做底。
@@ -64,6 +66,8 @@ final class SyncEngine {
     init() {
         if let d = UserDefaults.standard.data(forKey: "desk.sync.meta"), let m = try? JSONDecoder().decode(Meta.self, from: d) {
             meta = m; pending = m.pending; lastSyncAt = m.lastSyncAt
+            // 上一版不认这两个键,游标已经越过了别的设备写下的那些:头一回从头要整表
+            if m.shufangOK == nil { meta.cursor = nil }
         }
     }
 
@@ -131,6 +135,7 @@ final class SyncEngine {
         FinishedStore.shared.markAllDirty()
         ReviewStore.shared.markAllDirty()
         DrillSync.shared.markAllDirty()
+        RecStore.list.markAllDirty(); RecStore.marks.markAllDirty()
         DeskSettings.shared.markDirty()
         save()
         retryAt = nil; failures = 0
@@ -196,6 +201,8 @@ final class SyncEngine {
         let vSnap = (rv.held || meta.reviewsOK != true) ? [:] : rv.dirty.stamps
         let dr = DrillSync.shared
         let dSnap = meta.drillOK != true ? [:] : dr.dirty.stamps
+        let sl = RecStore.list, cm = RecStore.marks
+        let lSnap = meta.shufangOK != true ? [:] : sl.dirty.stamps, cSnap = meta.shufangOK != true ? [:] : cm.dirty.stamps
         var data: [String: Any] = [:]
         func pack(_ snap: [String: Int], _ wire: (String) -> [String: Any]?) -> [String: Any]? {
             var m: [String: Any] = [:]
@@ -207,10 +214,12 @@ final class SyncEngine {
         if let v = pack(fSnap, fin.wire) { data["finished"] = v }
         if let v = pack(vSnap, rv.wire) { data["reviews"] = v }
         if let v = pack(dSnap, dr.wire) { data["drillRecs"] = v }
+        if let v = pack(lSnap, sl.wire) { data[sl.name] = v }
+        if let v = pack(cSnap, cm.wire) { data[cm.name] = v }
         dlog("push① \(data.keys.sorted()) h=\(hSnap.count) r=\(rSnap.count) f=\(fSnap.count) v=\(vSnap.count) d=\(dSnap.count)")
         let since: Any = meta.cursor.map { NSNumber(value: $0) } ?? NSNull()
         let r1 = try await API.call("POST", "sync", body: ["data": data, "since": since], token: t, timeout: 30)
-        hs.clearDirty(hSnap); rd.clearDirty(rSnap); fin.clearDirty(fSnap); rv.clearDirty(vSnap); dr.clearDirty(dSnap)
+        hs.clearDirty(hSnap); rd.clearDirty(rSnap); fin.clearDirty(fSnap); rv.clearDirty(vSnap); dr.clearDirty(dSnap); sl.clearDirty(lSnap); cm.clearDirty(cSnap)
         var cache = meta.cloud ?? [:]
         let a1 = Self.absorb(r1, sent: [:], cache: &cache)
         meta.cloud = cache
@@ -223,12 +232,15 @@ final class SyncEngine {
         let dOK = a1.keys.map { $0.contains("drillRecs") } ?? (d1["drillRecs"] != nil)
         if dOK, meta.drillOK != true, !dr.dirty.isEmpty { again = true }
         meta.drillOK = dOK
+        let sOK = a1.keys.map { $0.contains(sl.name) } ?? (d1[sl.name] != nil)
+        if sOK, meta.shufangOK != true, !sl.dirty.isEmpty || !cm.dirty.isEmpty { again = true }
+        meta.shufangOK = sOK
         // 逐条合并的表在后台解好,主线程只做比较与并入(走查 P-8;新服务端只回变了的条目,老服务端仍是整表)
         let parsed = await Task.detached(priority: .utility) { RemoteTables(d1) }.value
         apply(d1, parsed)
         // 游标:老服务端作废;本机哪张表一时读不出、云端的没并进去,游标不前进(下一轮从旧游标再取)
         if !a1.delta { meta.cursor = nil }
-        else if !(hs.held || rd.held || rv.held) { meta.cursor = a1.cursor }
+        else if !(hs.held || rd.held || rv.held || sl.held || cm.held) { meta.cursor = a1.cursor }
 
         if loginMerge {
             // 登录那一刻:本机有位置、云端没提示冲突的书,把本机位置推上去(有冲突的先不推,等用户选)
@@ -305,6 +317,8 @@ final class SyncEngine {
         var finished: [(key: String, rec: FinishedStore.Rec)]?
         var reviews: [ReviewStore.Remote]?
         var drill: [DrillSync.Remote]?
+        var list: [(key: String, rec: RecStore.Rec)]?
+        var marks: [(key: String, rec: RecStore.Rec)]?
         nonisolated init(_ d: [String: Any]) {
             func value(_ k: String) -> [String: Any]? { (d[k] as? [String: Any])?["value"] as? [String: Any] }
             highlights = value("highlights").map(HighlightStore.parseRemote)
@@ -312,6 +326,8 @@ final class SyncEngine {
             finished = value("finished").map(FinishedStore.parseRemote)
             reviews = value("reviews").map(ReviewStore.parseRemote)
             drill = value("drillRecs").map(DrillSync.parseRemote)
+            list = value("studyList").map(RecStore.parseRemote)
+            marks = value("chapterMarks").map(RecStore.parseRemote)
         }
     }
 
@@ -321,6 +337,8 @@ final class SyncEngine {
         if let m = t.finished { FinishedStore.shared.applyRemote(parsed: m) }
         if let m = t.reviews { ReviewStore.shared.applyRemote(parsed: m, known: Set(HighlightStore.shared.items.map(\.id))) }
         if let m = t.drill { DrillSync.shared.applyRemote(parsed: m) }
+        if let m = t.list { RecStore.list.applyRemote(parsed: m) }
+        if let m = t.marks { RecStore.marks.applyRemote(parsed: m) }
         if let s = d["settings"] as? [String: Any], let v = s["value"] as? [String: Any], let at = (s["at"] as? NSNumber)?.doubleValue {
             DeskSettings.shared.applyRemote(v, at: Date(timeIntervalSince1970: at / 1000))
         }

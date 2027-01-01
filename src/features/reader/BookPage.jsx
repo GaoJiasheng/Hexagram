@@ -7,7 +7,9 @@ import { getMeta, loadText } from './corpus.js'
 import daoTexts from '../../data/dao/texts.json'
 import { loadDaoText } from '../dao/data.js'
 import { tocTitleOf } from './tocTitle.js'
-import { getReadingProgress, getReadPos, getReadDays } from '../yijing/storage.js'
+import { getReadingProgress, getReadPos } from '../yijing/storage.js'
+import { readSet } from '../shufang/settle.js'
+import StudyToggle from '../shufang/StudyToggle.jsx'
 import DaoduEntry from './DaoduEntry.jsx'
 import CorpusSinglePage from './CorpusSinglePage.jsx'
 import DaoSinglePage from '../dao/pages/DaoSinglePage.jsx'
@@ -49,16 +51,6 @@ function tierMap(chapters) {
   return (c) => { const n = charsOf(c); return n < q1 ? 1 : n < q2 ? 2 : 3 }
 }
 
-// 读过的章:研读统计的日聚合键 day|corpus|slug|ch|dev
-function readChapters(corpus, slug) {
-  const set = new Set()
-  for (const k of Object.keys(getReadDays())) {
-    const [, c, s, ch] = k.split('|')
-    if (c === corpus && s === slug && ch) set.add(ch)
-  }
-  return set
-}
-
 function firstSentence(s) {
   if (!s) return ''
   const m = /^[^。！？；]{2,40}[。！？；]?/.exec(s)
@@ -95,7 +87,7 @@ export default function BookPage({ corpus }) {
   const words = lensWords(text)
   const { activeSet } = useLens(chapters || [], words || [], lensActive)
   const tierOf = useMemo(() => (chapters ? tierMap(chapters) : () => 2), [chapters])
-  const read = useMemo(() => readChapters(corpus, slug), [corpus, slug])
+  const read = useMemo(() => readSet(corpus, slug), [corpus, slug])
   // 组包回流(docs/desk-reading-spec.md §7):有概念卡的书、有典故表的书各加一项(index 异步到手,没有就不加)
   const base = useBaseBook(corpus, slug)
 
@@ -178,6 +170,7 @@ export default function BookPage({ corpus }) {
           {text.howto && <p className="book-howto"><span className="book-howto__tag">读法</span>{text.howto}</p>}
           {/* 读法页入口(书桌读法包回流);概念卡 / 典故两样已在下面「这本书的形状」里,这里只出读法 */}
           <BookEntryRow corpus={corpus} slug={slug} show={['dufa']} />
+          {readable && <StudyToggle key={`${corpus}:${slug}`} corpus={corpus} slug={slug} done={read.size} count={text.sections} unit={text.sectionUnit} />}
           {text.dubious && <p className="dubious-badge">⚠ 托名·真伪存疑：学界多判为现代伪作。本站作文献批判材料研读，非处世权术教程。</p>}
           {text.caveat && !text.dubious && <p className="caveat-badge">⚠ {text.caveat}——详见撰人小传，本站作文献存疑研读。</p>}
         </div>

@@ -106,11 +106,18 @@ export function useTelemetry() {
   useEffect(() => {
     if (!enabledRef.current) return undefined
     if (cidRef.current === null) cidRef.current = getOrCreateClientId()
+    // 同一页里换屏 / 滚到另一章结的那几笔(split)先攒着,随这次阅读的下一笔一起发:一次阅读还是一条
+    let held = { id: null, sec: 0 }
     const onSession = (e) => {
       const ev = e.detail
-      if (!ev || !(ev.sec > 0)) return
+      if (!ev) return
+      if (held.id !== ev.id) held = { id: ev.id, sec: 0 }
+      if (ev.split) { held.sec += ev.sec; return }
+      const sec = ev.sec + held.sec
+      held.sec = 0
+      if (!(sec > 0)) return
       navigator.sendBeacon(BEAT_URL, JSON.stringify({
-        cid: cidRef.current, path: ev.path, corpus: ev.corpus, slug: ev.slug, chapter: ev.ch, dwell_ms: Math.round(ev.sec * 1000),
+        cid: cidRef.current, path: ev.path, corpus: ev.corpus, slug: ev.slug, chapter: ev.pathCh, dwell_ms: Math.round(sec * 1000),
       }))
     }
     window.addEventListener('gx:read-session', onSession)

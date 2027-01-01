@@ -1,7 +1,7 @@
 // 勘误(/kanwu)的校验闸。数据 src/data/errata.json 是唯一一份,页面 / 首页 / 页末提示 / 订阅源都从它来。
 //   · id 唯一;日期合法、不晚于今天、新的在前;组是站内真有的(或 site = 全站)
 //   · 每条至少一处改动:原作 / 改为 / 依据 三样齐,原作与改为不能一样
-//   · 来源只写「读者来信 / 自查」:不登读者的名字、邮箱(凡出现 @ 即拒)
+//   · 来源只写「读者来信 / 自查」;读者同意留名的,另写 finder(勘误人,≤20 字)。邮箱一律不登(凡出现 @ 即拒)
 //   · 去处 href 必须以 / 开头;能不能打开由 check-links 逐条核
 import fs from 'node:fs'
 import path from 'node:path'
@@ -25,6 +25,11 @@ export function validateErrata(data, groups, today = new Date().toLocaleDateStri
     last = e.date
     if (e.group !== 'site' && !groups.has(e.group)) errs.push(`${at}: 没有「${e.group}」这一组`)
     if (!BY.includes(e.by)) errs.push(`${at}: 来源只能是 ${BY.join(' / ')}`)
+    if (e.finder !== undefined) {
+      if (e.by !== '读者来信') errs.push(`${at}: 勘误人只用在「读者来信」的条目上`)
+      if (typeof e.finder !== 'string' || !e.finder.trim() || e.finder.length > 20) errs.push(`${at}: 勘误人要写 1–20 字`)
+      if (/\d{6,}/.test(e.finder)) errs.push(`${at}: 勘误人像是号码,不登`)
+    }
     if (!KINDS.includes(e.kind)) errs.push(`${at}: 类别只能是 ${KINDS.join(' / ')}`)
     if (!e.where) errs.push(`${at}: 缺「在哪里」`)
     if (!/^\/[^\s]*$/.test(e.href || '')) errs.push(`${at}: href 要以 / 开头`)
@@ -34,7 +39,7 @@ export function validateErrata(data, groups, today = new Date().toLocaleDateStri
       else if (f.was === f.now) errs.push(`${at}: 原作与改为一样`)
       for (const k of ['was', 'now', 'why']) if ((f[k] || '').length > 160) errs.push(`${at}: 「${k}」太长(${f[k].length} 字,限 160)`)
     }
-    if (/[@＠]/.test(JSON.stringify(e))) errs.push(`${at}: 不登读者的名字与邮箱(出现了 @)`)
+    if (/[@＠]/.test(JSON.stringify(e))) errs.push(`${at}: 不登读者的邮箱(出现了 @)`)
   }
   return errs
 }

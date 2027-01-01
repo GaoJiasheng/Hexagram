@@ -165,6 +165,7 @@ struct BaihuaScreen: View {
                                         .id(i)
                                 }
                                 ending(c, col: col).padding(.trailing, reserve).id(-2)
+                                    .onAppear { ReadDaysStore.shared.markEnd(target.chapter.src) }      // 读到篇末
                             }
                             .scrollTargetLayout()
                         }

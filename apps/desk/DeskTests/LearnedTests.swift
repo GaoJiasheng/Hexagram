@@ -128,14 +128,7 @@ final class LearnedTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: bk[0]), raw)
     }
 
-    // MARK: 「学过」门槛(owner 2026-12-06 定一律 3 分钟)
-
-    /// 不论章长短,门槛都是 180 秒。
-    func testLearnedSecFlatThreeMinutes() {
-        for n in [0, 40, 225, 300, 900, 5000] {
-            XCTAssertEqual(Stats.learnedSec(chars: n), 180, "\(n) 字")
-        }
-    }
+    // MARK: 章末页的话(门槛的测试在 StudyProgressTests)
 
     /// 章末页「再读 N 分钟 / N 秒就算学过」。
     func testToGoWording() {
@@ -200,6 +193,7 @@ final class LearnedTests: XCTestCase {
         XCTAssertEqual(perDay.count, 24)
         var after = DayTotals.full(s.days, archive: a.asDays, bookOf: [:])
         after.add(s.key(other, at: today), ReadDay(sec: 10, n: 0, at: today, c: 0), sign: -1, bookOf: [:])
+        after.tally = [:]                                        // 章末记号不进归档,另测
         XCTAssertEqual(after, before)
     }
 

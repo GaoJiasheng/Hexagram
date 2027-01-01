@@ -535,7 +535,7 @@ struct ZenEndPage: View {
         let theme = book.theme
         let next = state.after(.end(ch))
         let src = model.chapter(ch).src
-        let learned = Stats.shared.sec(src) >= Stats.shared.learnedSec(src)
+        let learned = Stats.shared.learned(src)
         return VStack(spacing: 22) {
             Spacer()
             Text(model.chapter(ch).numberedLabel(unit: book.unit)).font(Fonts.sys(14, weight: .medium)).foregroundStyle(Ink.faint)

@@ -371,6 +371,7 @@ export default function SettingsSheet({ open, onClose }) {
             ))}
             <Link to="/stats" className="btn-text settings-read__more" onClick={onClose}>查看详情 →</Link>
           </div>
+          <p className="settings-read__shufang"><Link to="/shufang" className="btn-text" onClick={onClose}>我的书房 →</Link><span>书单与读到哪里</span></p>
           <p className="settings-privacy settings-read__note">{READ_STATS_NOTE}</p>
         </div>
 

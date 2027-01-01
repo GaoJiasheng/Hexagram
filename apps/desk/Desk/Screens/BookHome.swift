@@ -108,7 +108,7 @@ struct DeskbookChapterRow: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(marks) 条划线")
             }
-            ChapterMark(sec: Stats.shared.sec(c.src), goal: Stats.shared.learnedSec(c.src), color: accent).padding(.top, 1)
+            ChapterMark(sec: Stats.shared.sec(c.src), goal: Stats.shared.learnedSec(c.src), learned: Stats.shared.learned(c.src), color: accent).padding(.top, 1)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
@@ -731,6 +731,27 @@ struct BookHomeScreen: View {
                 Button { library.putOnShelf(book.id) } label: { shelfLabel(on: false) }
                     .buttonStyle(.plain)
             }
+        }
+        if StudyShelf.canList(book) { listRow }
+    }
+
+    /// 放进书单:「我的书房」才替这本书记进度。
+    private var listRow: some View {
+        let on = StudyShelf.isOn(book)
+        return HStack(spacing: 10) {
+            Button { StudyShelf.set(book, !on) } label: {
+                Text(on ? "已在书单" : "加入书单").font(Fonts.sys(14)).foregroundStyle(on ? Ink.soft : Ink.text)
+                    .padding(.horizontal, 14).frame(minHeight: 44)
+                    .overlay { RoundedRectangle(cornerRadius: 4).stroke(Ink.line, lineWidth: 1).padding(.vertical, 4) }
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(on ? .isSelected : [])
+            if on {
+                let p = StudyShelf.progress(book)
+                Text("读过 \(p.done) / \(p.cells.count) \(StudyShelf.unit(book))").font(Fonts.sys(13)).foregroundStyle(Ink.soft)
+            }
+            Spacer(minLength: 0)
         }
     }
 
