@@ -39,7 +39,7 @@ EXPORT="$WORK/export"
 rm -rf "$WORK"; mkdir -p "$WORK"
 
 echo "▶ 书房的图与名句(与网站同一份)"
-python3 "$ROOT/scripts/desk/build-shufang-art.py"
+/usr/bin/python3 "$ROOT/scripts/desk/build-shufang-art.py"   # 要 Pillow;Homebrew 那个 python3 没装
 
 echo "▶ 生成工程(xcodegen)"
 xcodegen >/dev/null
