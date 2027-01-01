@@ -563,7 +563,7 @@ function indexPages(records) {
     site: 'portal',
     siteTitle: '关于本站',
     title: '勘误',
-    subtitle: '改过的错处与依据',
+    subtitle: '读者来信指出的错处与依据',
     href: '/kanwu',
     text: '勘误 纠错 报错 更正 改过的错处 原作 改为 依据',
   })
