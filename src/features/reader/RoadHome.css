@@ -53,7 +53,9 @@
 .road-seal { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 8px; border-radius: 3px; background: var(--cinnabar-pure); color: #fff; font-size: 0.72rem; line-height: 1; vertical-align: 3px; }
 
 /* 分叉:线从右边下来,横过去,往每一路各落一笔 */
-.road-fork { position: relative; margin: 0 0 0 5px; padding: 26px 30px 18px 0; border-right: 2px solid var(--road); border-bottom: 2px solid var(--road); border-bottom-right-radius: 20px; text-indent: -5px; font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; color: var(--ink); }
+.road-fork { position: relative; margin: 0; padding: 26px 30px 20px 0; font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; color: var(--ink); }
+/* clip-path 剪掉圆角边框在两头漏出的细毛边 */
+.road-fork::before { content: ''; position: absolute; inset: -4px 0 0 5px; border-right: 2px solid var(--road); border-bottom: 2px solid var(--road); border-bottom-right-radius: 20px; clip-path: inset(4px 0 0 1px); }
 .road-branches { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); grid-template-rows: auto auto 1fr; gap: 0 32px; }
 .road-branch { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 3; min-width: 0; padding-top: 40px; }
 .road-branch::before { content: ''; position: absolute; left: 5px; top: 0; height: 22px; border-left: 2px solid var(--road); }
@@ -86,8 +88,8 @@
   .road-step__sign { margin: 0; padding: 0; }
   .road-step__body { grid-column: 2; padding: 0; }
   .road-step__title { font-size: 1.55rem; }
-  .road-fork { margin: 0; padding: 6px 0 20px var(--in); border: 0; border-radius: 0; text-indent: 0; }
-  .road-fork::before, .road-branch::before { content: ''; position: absolute; left: calc(var(--node) / 2 - 1px); top: 0; bottom: 0; height: auto; border-left: 2px solid var(--road); }
+  .road-fork { padding: 6px 0 20px var(--in); }
+  .road-fork::before, .road-branch::before { inset: 0 auto 0 calc(var(--node) / 2 - 1px); height: auto; border: 0; border-radius: 0; clip-path: none; border-left: 2px solid var(--road); }
   .road-branch { display: block; padding: 0 0 26px var(--in); }
   .road-branch:last-child::before { bottom: auto; height: 10px; }
   .road-branch::after { left: calc(var(--node) / 2 - 6px); top: 8px; }
