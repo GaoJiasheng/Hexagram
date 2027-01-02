@@ -77,5 +77,5 @@ export const BOOKS = [
   // 难经补全(扩展):《黄帝八十一难经》单页,81 == 难 标题,splitHeadings 切;问答体,守研习不诊疗。
   { slug: 'nanjing', widenPunct: '?;:,()', title: '难经', pages: ['難經'], splitHeadings: true, exactChapters: 81,
     // 二十七难「?霈妄行」缺字:难经悬解、图书编(四库本)、奇经八脉考引均作「霶霈妄行」(2026-12-07)
-    inlineFixes: [{ ch: 27, from: '?霈', to: '霶霈', reason: '缺字补「霶」,据难经悬解 / 图书编 / 奇经八脉考' }] },
+    inlineFixes: [{ ch: 40, from: '火舌心', to: '火者心', reason: '「者」讹「舌」,与同段「金者肺」对句(2027-01-02)' }, { ch: 27, from: '?霈', to: '霶霈', reason: '缺字补「霶」,据难经悬解 / 图书编 / 奇经八脉考' }] },
 ]
