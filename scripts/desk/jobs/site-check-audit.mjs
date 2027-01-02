@@ -8,8 +8,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT, jobDir, rj, wj } from './jobs-lib.mjs'
+import { hexNotes } from './site-check.mjs'
 
-const DIR = jobDir('site-check'), AU = path.join(DIR, 'audit')
+const DIR = jobDir(process.env.SITE_JOB || 'site-check'), AU = path.join(DIR, 'audit')
 const src = (...p) => path.join(ROOT, 'src/data', ...p)
 const auth = (f) => path.join(ROOT, 'scripts/authored', f)
 const PER = 36, MAXC = 26000
@@ -28,7 +29,9 @@ function prep(args) {
     if (seen[k] || (want && !want.has(k)) || us.some((u) => !fs.existsSync(path.join(DIR, 'out', u + '.json')))) continue
     seen[k] = batch; books++
     const title = rj(path.join(DIR, 'in', us[0] + '.json')).book
-    for (const u of us) rj(path.join(DIR, 'out', u + '.json')).issues.forEach((x, i) => {
+    for (const u of us) rj(path.join(DIR, 'out', u + '.json')).issues.map((x, i) => ({ x, i }))
+      // 同一段、同一层、同一条注的排到一起(两道提案是前后拼的),二审才看得出互相冲突的
+      .sort((a, b) => Number(a.x.ch) - Number(b.x.ch) || a.x.seg - b.x.seg || String(a.x.layer).localeCompare(b.x.layer) || String(a.x.term).localeCompare(b.x.term) || a.i - b.i).forEach(({ x, i }) => {
       const it = { id: `${u}#${i}`, book: title, ch: x.ch, seg: x.seg, layer: x.layer, ...(x.term ? { term: x.term } : {}), proposal: x.verdict, original: x.original, current: x.current, from: x.from, to: x.to, why: x.why }
       const last = cur.at(-1); if (last && last.original === it.original && last.current === it.current) { it.original = it.current = '(同上一条)' }
       const z = JSON.stringify(it).length
@@ -40,6 +43,19 @@ function prep(args) {
   shards.forEach((s, i) => wj(path.join(AU, 'in', `${batch}-${String(i + 1).padStart(3, '0')}.json`), s))
   wj(doneF, seen)
   console.log(`${batch}:${books} 本 · ${total} 条 → ${shards.length} 片\nargs ${JSON.stringify({ dir: AU, batch, n: shards.length })}`)
+}
+
+/** 二审领片:mkdir 原子占位;领到的打印编号,没有了打印「没有了」 */
+function claim(who) {
+  fs.mkdirSync(path.join(AU, 'out'), { recursive: true }); fs.mkdirSync(path.join(AU, 'lock'), { recursive: true })
+  for (const f of ls(path.join(AU, 'in'))) {
+    const n = f.slice(0, -5)
+    if (fs.existsSync(path.join(AU, 'out', f))) continue
+    try { fs.mkdirSync(path.join(AU, 'lock', n)) } catch { continue }
+    fs.writeFileSync(path.join(AU, 'lock', n, 'who'), who + ' ' + new Date().toISOString())
+    return console.log(n)
+  }
+  console.log('没有了')
 }
 
 const HALF = /[,;:?!“”‘’]/
@@ -98,6 +114,12 @@ function apply(dry) {
           swap(hit[0][2], hit[0][0], hit[0][1])
         } else swap(A, holder, key)
         swap(G, g, 'translation')
+      } else if (slug === 'shili') { // 筮例:真源按 id 存,落点按全文相等找
+        const A = open(auth('shili.json')), G = open(src('yijing/shili.json')), p = G.obj.find((q) => q.id === x.ch)?.paragraphs[x.seg]
+        if (!once(p?.translation, from)) { fail('筮例译文找不到唯一'); continue }
+        const hit = []; const walk = (v) => { if (v && typeof v === 'object') for (const k of Object.keys(v)) v[k] === p.translation ? hit.push([v, k]) : walk(v[k]) }; walk(A.obj[x.ch])
+        if (hit.length !== 1) { fail(`筮例真源命中 ${hit.length}`); continue }
+        swap(A, hit[0][0], hit[0][1]); swap(G, p, 'translation')
       } else {
         const A = open(authFile(c)), arr = A.obj[slug]?.[String(x.ch)], G = open(src(c, 'classics', slug + '.json')), p = G.obj.chapters.find((q) => q.no === x.ch)?.paragraphs[x.seg]
         if (!once(p?.translation, from)) { fail('译文找不到唯一'); continue }
@@ -107,9 +129,7 @@ function apply(dry) {
         if (fs.existsSync(bf)) { const B = open(bf); for (const [k, d] of Object.entries(B.obj)) if (k === String(x.ch) || k.startsWith(x.ch + '-')) for (const b of d.blocks || []) if (b.type === 'quote' && typeof b.translation === 'string' && b.translation.includes(from)) { b.translation = b.translation.split(from).join(to); B.dirty = true } }
       }
     } else if (x.layer === 'note') {
-      const zslug = slug === 'hexagrams' ? null : src(c, 'zhushi-anchored', slug + '.json')
-      if (!zslug) { fail('卦文没有锚注档'); continue }
-      const Z = open(zslug), ns = (Z.obj[String(x.ch)]?.[String(x.seg)] || []).filter((n) => n.term === x.term && (once(n.note, from) || once(n.reading, from)))
+      const Z = open(src(c, 'zhushi-anchored', slug + '.json')), ns = ((slug === 'hexagrams' ? hexNotes(Z.obj[String(x.ch)], x.part) : Z.obj[String(x.ch)]?.[String(x.seg)]) || []).filter((n) => n.term === x.term && (once(n.note, from) || once(n.reading, from)))
       if (ns.length !== 1) { fail(`锚注命中 ${ns.length}`); continue }
       swap(Z, ns[0], once(ns[0].note, from) ? 'note' : 'reading')
       if (ns[0].note.length > 40) log.push({ id: it.id + '!', warn: `锚注 ${ns[0].note.length} 字` })
@@ -134,4 +154,4 @@ function verify() {
   console.log(`真源 / 生成物比对 ${n} 段 · 不等 ${diff}`)
 }
 const [cmd, ...rest] = process.argv.slice(2)
-if (cmd === 'prep') prep(rest); else if (cmd === 'check') check(); else if (cmd === 'apply') apply(rest.includes('--dry')); else if (cmd === 'verify') verify(); else console.log('prep / check / apply / verify')
+if (cmd === 'prep') prep(rest); else if (cmd === 'claim') claim(rest[0] || '?'); else if (cmd === 'check') check(); else if (cmd === 'apply') apply(rest.includes('--dry')); else if (cmd === 'verify') verify(); else console.log('prep / claim / check / apply / verify')
