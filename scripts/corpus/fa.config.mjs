@@ -43,7 +43,12 @@ const GUANZI = [
 ]
 
 export const BOOKS = [
-  { slug: 'hanfeizi', title: '韩非子', widenPunct: ',', pages: HANFEIZI_PAGES, exactChapters: 55 },
+  { slug: 'hanfeizi', title: '韩非子', widenPunct: ',', pages: HANFEIZI_PAGES, exactChapters: 55,
+    // 源页这两处把「閒」(闲)录成了「間」(2027-01-02)
+    inlineFixes: [
+      { ch: 29, from: '澹然间静', to: '澹然闲静', reason: '「閒」(闲)误录作「間」,闲静义' },
+      { ch: 45, from: '而间居之士尊显', to: '而闲居之士尊显', reason: '「閒」(闲)误录作「間」,闲居义' },
+    ] },
   // 商君书:5 卷,splitHeadings 跨卷切篇。篇数待 fetch 实测(亡篇剔除后约 24),实测后锁 exactChapters。
   // 商君书:5 卷,splitHeadings 跨卷切篇;刑约第十六、御盗第二十一亡篇有目无文自动剔除,实得 24 篇。
   { slug: 'shangjunshu', widenPunct: '[]', title: '商君书', pages: ['商君書/卷一', '商君書/卷二', '商君書/卷三', '商君書/卷四', '商君書/卷五'], splitHeadings: true, exactChapters: 24 },
@@ -57,7 +62,7 @@ export const BOOKS = [
     // 维基以拆字模板 {{？|…}} 录的三个字随模板被清洗剔掉,按四庫全書本(房玄龄注)同处补;一处「□」同此。
     inlineFixes: [
       // 以下录文讹字,与四庫本全文逐字对校时发现,文义亦以四庫为是
-      { ch: 2, from: '飞蓬之闲，不在所宾', to: '飞蓬之问，不在所宾', reason: '「問」讹「閒」,据四庫本' },
+      { ch: 2, from: '飞蓬之间，不在所宾', to: '飞蓬之问，不在所宾', reason: '「問」讹「閒」,据四庫本' },
       { ch: 3, from: '鬼神骤崇', to: '鬼神骤祟', reason: '「祟」讹「崇」,据四庫本' },
       { ch: 5, from: '无市则民之。', to: '无市则民乏。', reason: '「乏」讹「之」,据四庫本' },
       { ch: 5, from: '则视贷离之实', to: '则视货离之实', reason: '「貨」讹「貸」,据四庫本' },

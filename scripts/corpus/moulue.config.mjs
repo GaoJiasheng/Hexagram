@@ -65,5 +65,6 @@ export const BOOKS = [
     pages: Array.from({ length: 12 }, (_, i) => `小窗幽記/卷${i + 1}`),
     chapterTitles: ['集醒', '集情', '集峭', '集灵', '集素', '集景', '集韵', '集奇', '集绮', '集豪', '集法', '集倩'],
     exactChapters: 12,
+    inlineFixes: [{ ch: 12, from: '间人情何似？', to: '问人情何似？', reason: '「問」讹「間」,与下句「问世事何似」对举(2027-01-02)' }],
   },
 ]
