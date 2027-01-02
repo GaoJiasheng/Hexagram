@@ -51,6 +51,8 @@ export const BOOKS = [
     // 四庫 / 叢刊扫描页是无标点白文:原文仍是白文,断句另存 scripts/authored/songci-punct.json(punctLayer,去标点逐字核)。
     // 未补的 3 首仍作「（小序略）」——维基文库现有各本此词前都不载序:洞仙歌(李元膺,第 93)、惜黄花慢(吴文英,第 236)、曲游春(周密,第 258)。
     punctLayer: true,
+    // 源页作「人閒別久」,「閒」是「間」的旧写法,简化时误成「闲」(2027-01-02)
+    inlineFixes: [{ ch: 183, from: '人闲别久不成悲', to: '人间别久不成悲', reason: '「閒」通「間」,通行本作「人间」' }],
     prefaceExcerpts: [
       { no: 66, title: '洞仙歌（苏轼）', page: '洞仙歌（冰肌玉骨）', start: '仆七岁时，见眉山老尼', end: '洞仙歌令》乎？乃为足之。', replaceFirst: '（小序略）' },
       // 白石道人歌曲 (四庫全書本)/卷3(无标点白文,断句在 songci-punct.json)
