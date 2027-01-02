@@ -10,7 +10,7 @@ struct FigContext {
     /// 宽版:并排放得下(iPad、手机横放的大屏)。
     var wide: Bool { width >= 540 }
 
-    /// 图注写着「朱色 / 红框」的图用真朱红画,不跟书的主色(规则同网站 src/features/reader/figureZhu.js;照原图画的那种打包时已换好)。
+    /// 图注、图题或图底写着「朱色 / 红框」的图用真朱红画,不跟书的主色(规则同网站 src/features/reader/figureZhu.js;照原图画的那种打包时已换好)。
     func forCaption(_ cap: String) -> FigContext {
         guard Self.namesRed(cap) else { return self }
         var c = self
@@ -33,7 +33,7 @@ struct FigBlockView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let fig {
-                FigCard(fig: fig, ctx: ctx.forCaption(cap))
+                FigCard(fig: fig, ctx: ctx.forCaption(([cap, fig.title ?? ""] + fig.foot).joined(separator: " ")))
                 if !cap.isEmpty {
                     Text(cap).font(Fonts.sys(13)).lineSpacing(4).foregroundStyle(Ink.faint)
                         .padding(.horizontal, 6)

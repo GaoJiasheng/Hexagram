@@ -184,7 +184,7 @@
     },
     {
       "type": "table",
-      "caption": "赋文里有什么、没有什么。计数在本站底本上以脚本逐字检得，可复核；赋文一千九百二十二字，注文一万八千七百七十九字。",
+      "caption": "赋文里有什么、没有什么。计数在本站底本上以脚本逐字检得，可复核；赋文一千九百二十二字，注文一万八千七百八十字。",
       "head": [
         "赋文里的词",
         "出自哪一路",
@@ -252,8 +252,8 @@
     {
       "type": "figure",
       "ftype": "对照",
-      "caption": "十二个字，两家读法。左边是本站所收的徐子平注，右边是明代万民英在《三命通会》里的解——两家隔着数百年，读的是同一行字。",
-      "svg": "<svg viewBox=\"0 0 660 290\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"330\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">同一行十二个字，两家读出两套系统</text><rect x=\"55\" y=\"38\" width=\"550\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.3\"/><text x=\"330\" y=\"63\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14.5\">以干为禄，向背定其贫富；以支为命，详顺逆以循环</text><path d=\"M200 76 L200 96\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><path d=\"M460 76 L460 96\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><rect x=\"25\" y=\"96\" width=\"290\" height=\"150\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"170\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">徐子平注（宋）</text><path d=\"M50 134 L290 134\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"170\" y=\"160\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">干 ＝ 生日天元（日干）</text><text x=\"170\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">支 ＝ 日干之下的地支</text><text x=\"170\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">纳音 ＝ 人元</text><text x=\"170\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">主位落在「日」</text><rect x=\"345\" y=\"96\" width=\"290\" height=\"150\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/><text x=\"490\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">万民英解（明）</text><path d=\"M370 134 L610 134\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"490\" y=\"160\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">干为禄 ＝ 天元</text><text x=\"490\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">支为命 ＝ 人元</text><text x=\"490\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">纳音为身 ＝ 地元</text><text x=\"490\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">主位落在「年」</text><text x=\"330\" y=\"272\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">一个字没换。徐注把「干」钉在生日上，万民英仍读作年本位的旧「三命」。</text></svg>"
+      "caption": "二十个字，两家读法。左边是本站所收的徐子平注，右边是明代万民英在《三命通会》里的解——两家隔着数百年，读的是同一行字。",
+      "svg": "<svg viewBox=\"0 0 660 290\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:var(--font-serif)\"><text x=\"330\" y=\"24\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"16\">同一行二十个字，两家读出两套系统</text><rect x=\"55\" y=\"38\" width=\"550\" height=\"38\" rx=\"6\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.3\"/><text x=\"330\" y=\"63\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"14.5\">以干为禄，向背定其贫富；以支为命，详顺逆以循环</text><path d=\"M200 76 L200 96\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><path d=\"M460 76 L460 96\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1.1\"/><rect x=\"25\" y=\"96\" width=\"290\" height=\"150\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--cinnabar)\" stroke-width=\"1.2\"/><text x=\"170\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">徐子平注（宋）</text><path d=\"M50 134 L290 134\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"170\" y=\"160\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">干 ＝ 生日天元（日干）</text><text x=\"170\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">支 ＝ 日干之下的地支</text><text x=\"170\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">纳音 ＝ 人元</text><text x=\"170\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--cinnabar)\" font-size=\"12.5\">主位落在「日」</text><rect x=\"345\" y=\"96\" width=\"290\" height=\"150\" rx=\"7\" style=\"fill:var(--paper-raised);stroke:var(--line)\" stroke-width=\"1\"/><text x=\"490\" y=\"122\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"14\">万民英解（明）</text><path d=\"M370 134 L610 134\" fill=\"none\" style=\"stroke:var(--line)\" stroke-width=\"1\"/><text x=\"490\" y=\"160\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">干为禄 ＝ 天元</text><text x=\"490\" y=\"184\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12\">支为命 ＝ 人元</text><text x=\"490\" y=\"208\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"12\">纳音为身 ＝ 地元</text><text x=\"490\" y=\"234\" text-anchor=\"middle\" style=\"fill:var(--ink)\" font-size=\"12.5\">主位落在「年」</text><text x=\"330\" y=\"272\" text-anchor=\"middle\" style=\"fill:var(--ink-soft)\" font-size=\"11.5\">一个字没换。徐注把「干」钉在生日上，万民英仍读作年本位的旧「三命」。</text></svg>"
     },
     {
       "type": "p",
@@ -269,7 +269,7 @@
     },
     {
       "type": "p",
-      "text": "体例极简单：赋一段，注一段，从头相间到尾。本站底本卷上六十四段、卷下九十段，合一百五十四段，正好赋七十七、注七十七。可字数是另一回事——赋一千九百二十二字，注一万八千七百七十九字，将近十倍。"
+      "text": "体例极简单：赋一段，注一段，从头相间到尾。本站底本卷上六十四段、卷下九十段，合一百五十四段，正好赋七十七、注七十七。可字数是另一回事——赋一千九百二十二字，注一万八千七百八十字，将近十倍。"
     },
     {
       "type": "figure",

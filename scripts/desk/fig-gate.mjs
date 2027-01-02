@@ -43,8 +43,14 @@ const bag = (strs) => {
 export function diffText(fig, svg) {
   // 角上的印章:SVG 里单独成一个 <text> 的「观」「象」「观象」,fig 里可以没有(这几个字漏了不算漏)
   const texts = svgTexts(svg)
-  const a = bag(texts), b = bag(figStrings(fig))
+  // cap 是书桌自己的图注,不在 SVG 里,不比。adj 是申报的增删:书桌不照原图画,
+  // 「朱字」「虚线」「左栏」这类只在原图上成立的话要删或改,删补的字逐个写在 adj.drop / adj.add 里,
+  // 申报与实际差额必须一字不差(多报少报都算漏字、多字),不能拿它当口子随便删内容。
+  const { cap: _cap, adj, ...body } = fig
+  const a = bag(texts), b = bag(figStrings(body))
   const seal = bag(texts.filter((t) => ['观', '象', '观象'].includes(t)))
+  for (const [c, n] of bag([adj?.drop || ''])) b.set(c, (b.get(c) || 0) + n)
+  for (const [c, n] of bag([adj?.add || ''])) a.set(c, (a.get(c) || 0) + n)
   let missing = '', extra = ''
   for (const [c, n] of a) { const d = n - (b.get(c) || 0) - (seal.get(c) || 0); if (d > 0) missing += c.repeat(d) }
   for (const [c, n] of b) { const d = n - (a.get(c) || 0); if (d > 0) extra += c.repeat(d) }
@@ -61,6 +67,11 @@ export function checkFig(fig, svg) {
   if (!fig || typeof fig !== 'object' || Array.isArray(fig)) return ['不是对象']
   if (!KINDS.includes(fig.kind)) return [`kind「${fig.kind}」不认识`]
   if (fig.title !== undefined && !isStr(fig.title)) p.push('title 不是字符串')
+  if (fig.cap !== undefined && !isStr(fig.cap)) p.push('cap 不是字符串')
+  if (fig.adj !== undefined) {
+    const { drop = '', add = '', ...rest } = fig.adj || {}
+    if (typeof drop !== 'string' || typeof add !== 'string' || Object.keys(rest).length || !(drop + add)) p.push('adj 只能有 drop / add 两个字符串,且不能都空')
+  }
   if (fig.foot !== undefined && !(Array.isArray(fig.foot) && fig.foot.every(isStr))) p.push('foot 应为字符串数组')
   const list = (v, name, min = 1) => { if (!Array.isArray(v) || v.length < min) { p.push(`${name} 应为至少 ${min} 项的数组`); return [] } return v }
   switch (fig.kind) {

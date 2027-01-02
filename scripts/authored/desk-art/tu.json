@@ -1588,7 +1588,7 @@
   "k": "浮云蔽日",
   "title": "云遮太阳，只是一会儿",
   "say": "底子扎实的，偶尔一年不顺，不过像云飘过来挡了太阳、树影横在地上，过去就好了。",
-  "prompt": "Chinese ink-wash painting with light translucent color washes (淡彩水墨): soft ink lines and wet brush gradients, tinted with pale mineral blue-green, warm ochre and a touch of cinnabar; warm off-white rice-paper ground; airy, luminous, lots of breathing space. A wide quiet meadow in daytime; one drifting cloud is passing in front of the sun, whose bright golden rim and rays show clearly all around the cloud's edge; below, a single large leafy tree casts one long soft shadow across the grass, while the land beyond the shadow is already in warm sunlight again. Calm and open, nothing threatening. Everything belongs to ancient China. Layout: landscape 3:2; the scene fills the whole width with the main subject clearly readable at small size, and all four edges dissolve softly into blank rice paper. No text, letters, numerals, seals, signatures or frames anywhere in the picture; no human faces, and any people are small, seen from behind or far away.",
+  "prompt": "Chinese ink-wash painting with light translucent color washes (淡彩水墨): soft ink lines and wet brush gradients, tinted with pale mineral blue-green, warm ochre and a touch of cinnabar; warm off-white rice-paper ground; airy, luminous, lots of breathing space. A wide quiet meadow in daytime; one drifting cloud is passing in front of the sun, whose bright golden rim and rays show clearly all around the cloud's edge; the cloud and sun are in the upper right, behind the tree; below at left, a single large leafy tree casts one long soft shadow that falls AWAY from the sun, toward the viewer and the lower left corner, never toward the right; the meadow on the right is already in warm sunlight again. Calm and open, nothing threatening. Everything belongs to ancient China. Layout: landscape 3:2; the scene fills the whole width with the main subject clearly readable at small size, and all four edges dissolve softly into blank rice paper. No text, letters, numerals, seals, signatures or frames anywhere in the picture; no human faces, and any people are small, seen from behind or far away.",
   "basis": [
    "乃浮云蔽日、树影横阴而已"
   ]
@@ -1744,7 +1744,7 @@
   "seg": 84,
   "k": "未焰而先烟",
   "title": "火苗还没起，烟先冒出来",
-  "say": "刚生的火还没旺，力气先散掉了：书里比作只见冒烟、不见火苗。注里说，是土太多压着。",
+  "say": "刚生的火还没旺，力气先散掉了：书里比作只见冒烟、不见火苗。注里说，是因为土多，火的气先泄给了土。",
   "prompt": "Chinese ink-wash painting with light translucent color washes (淡彩水墨): soft ink lines and wet brush gradients, tinted with pale mineral blue-green, warm ochre and a touch of cinnabar; warm off-white rice-paper ground; airy, luminous, lots of breathing space. A newly lit little fire on open ground at dusk: a small pile of dry twigs half covered with heavy clods of earth; between the clods only a few dim cinnabar embers can be seen, while a thick soft column of grey smoke rises tall into the pale evening sky and drifts away. No flame anywhere. The column of smoke is the largest thing in the picture. Everything belongs to ancient China. Layout: landscape 3:2; the scene fills the whole width with the main subject clearly readable at small size, and all four edges dissolve softly into blank rice paper. No text, letters, numerals, seals, signatures or frames anywhere in the picture; no human faces, and any people are small, seen from behind or far away.",
   "basis": [
    "火未焰而先烟"

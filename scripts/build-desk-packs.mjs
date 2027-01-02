@@ -210,7 +210,12 @@ function normBlocks(srcBlocks, where, figs, R, fc, wctx = {}) {
         if (fig) {
           const bad = checkFig(fig, b.svg)
           if (bad.length) err(`${where}:图解 ${figKey(b.svg)} 未过闸 —— ${bad[0]}`)
-          else { blk.fig = fig; fc.done++ }
+          else {
+            // 书桌把图重画成别的形式时,网站图注里的「左边 / 外圈 / 虚线」未必对得上:图解稿可带一句自己的图注
+            const { cap, adj: _adj, ...rest } = fig
+            if (cap) blk.cap = cap
+            blk.fig = rest; fc.done++
+          }
         }
         blocks.push(blk)
         break
